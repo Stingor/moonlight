@@ -1238,7 +1238,11 @@ TIMER_FUNC(npc_secure_timeout_timer){
 		// Le garde-fou : si le script tournait encore, pc_close_npc a differe la
 		// fermeture de 500 ms (pc_close_npc_timer) sans rien fermer. La fenetre est
 		// alors encore legitime, on ne l'efface pas.
+		//
+		// L'illustration part avec la fenetre, comme a l'abandon d'un PNJ : le
+		// `cutin "",255` qui suit d'ordinaire un close2 ne sera jamais atteint.
 		if( sd->npc_id == 0 ){
+			clif_cutin( *sd, "", 255 );
 			clif_scriptclear( *sd, timeout_npc_id );
 		}
 	} else if(sd->st && (sd->st->state == END || sd->st->state == CLOSE)){
