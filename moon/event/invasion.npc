@@ -111,6 +111,8 @@ OnLaunchInvasion:
 	setmapflag $mapinvasion$, mf_nightenabled;	// night on
 	night;
 	$eventinvasion = 1;
+	// [Stingor] La pastille de moonclient, sur la carte envahie.
+	moonlighteventon MOONLIGHT_EVENT_INVASION, 0, 0, $mapinvasion$;
 	setmapflag $mapinvasion$, mf_noaoeskill;	// AOE SKILL OFF
 	setmapflag $mapinvasion$, mf_noteleport;	// TELEPORT OFF
 	setmapflag $mapinvasion$, mf_monster_noteleport;	// MONSTER TELEPORT OFF
@@ -336,6 +338,7 @@ L_UpdateLeaderboard:
 function	script	end_invasion	{
 	announce "L'invasion des Monstres a été stoppée !!!",bc_all|bc_npc,0xFFFF00;
 	$eventinvasion = 0;
+	moonlighteventoff MOONLIGHT_EVENT_INVASION; // [Stingor]
 	$nbmobinvasion = 0;
 	$@MobUndead1 = 0;
 	$@MobUndead2 = 0;

@@ -56,6 +56,7 @@
 #include "mapreg.hpp"
 #include "mercenary.hpp"
 #include "mob.hpp"
+#include "moonlight_events.hpp" // [Stingor] moonlighteventon / moonlighteventoff
 #include "npc.hpp"
 #include "party.hpp"
 #include "path.hpp"

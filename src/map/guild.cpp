@@ -22,6 +22,7 @@
 #include "battle.hpp"
 #include "channel.hpp"
 #include "cheat_watch.hpp"
+#include "moonlight_events.hpp"
 #include "clif.hpp"
 #include "instance.hpp"
 #include "intif.hpp"
@@ -2574,6 +2575,7 @@ bool guild_agit_start(void){
 
 	npc_event_runall( script_config.agit_start_event_name );
 	cheat_watch_fair_play_war_started();
+	moonlight_event_flagged_on(MOONLIGHT_EVENT_WOE, 0); // [Stingor] moonlight_events.hpp
 
 	return true;
 }
@@ -2590,6 +2592,8 @@ bool guild_agit_end(void){
 	voice_bridge_send_guild_war_state(is_agit_start());
 
 	npc_event_runall( script_config.agit_end_event_name );
+	if( !agit_flag && !agit2_flag && !agit3_flag )
+		moonlight_event_off(MOONLIGHT_EVENT_WOE); // [Stingor] moonlight_events.hpp
 
 	return true;
 }
@@ -2607,6 +2611,7 @@ bool guild_agit2_start(void){
 
 	npc_event_runall( script_config.agit_start2_event_name );
 	cheat_watch_fair_play_war_started();
+	moonlight_event_flagged_on(MOONLIGHT_EVENT_WOE, 0); // [Stingor] moonlight_events.hpp
 
 	return true;
 }
@@ -2623,6 +2628,8 @@ bool guild_agit2_end(void){
 	voice_bridge_send_guild_war_state(is_agit_start());
 
 	npc_event_runall( script_config.agit_end2_event_name );
+	if( !agit_flag && !agit2_flag && !agit3_flag )
+		moonlight_event_off(MOONLIGHT_EVENT_WOE); // [Stingor] moonlight_events.hpp
 
 	return true;
 }
@@ -2640,6 +2647,7 @@ bool guild_agit3_start(void){
 
 	npc_event_runall( script_config.agit_start3_event_name );
 	cheat_watch_fair_play_war_started();
+	moonlight_event_flagged_on(MOONLIGHT_EVENT_WOE, 0); // [Stingor] moonlight_events.hpp
 
 	return true;
 }
@@ -2656,6 +2664,8 @@ bool guild_agit3_end(void){
 	voice_bridge_send_guild_war_state(is_agit_start());
 
 	npc_event_runall( script_config.agit_end3_event_name );
+	if( !agit_flag && !agit2_flag && !agit3_flag )
+		moonlight_event_off(MOONLIGHT_EVENT_WOE); // [Stingor] moonlight_events.hpp
 
 	return true;
 }

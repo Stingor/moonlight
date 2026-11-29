@@ -477,9 +477,28 @@ BUILDIN_FUNC(getusersnbr)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// [Stingor] La pastille des événements en cours : le multiplicateur, en
+// pourcent, borné à ce que le paquet porte.
+static uint16 moonlight_event_rate(int32 percent) {
+	return static_cast<uint16>(cap_value(percent, 0, UINT16_MAX));
+}
+
+// [Stingor] Une durée facultative, en secondes : la pastille de moonclient en
+// fait un compte à rebours (moonlight_events.hpp).
+static uint32 moonlight_event_seconds(script_state* st, int32 arg) {
+	if (!script_hasdata(st, arg))
+		return 0;
+	return static_cast<uint32>(cap_value(script_getnum(st, arg), 0, INT32_MAX));
+}
+
+/*==========================================
+ * starteventexp {<secondes>};
+ *------------------------------------------*/
 BUILDIN_FUNC(starteventexp)
 {
 	event_exp = true;
+	moonlight_event_on(MOONLIGHT_EVENT_EXP, moonlight_event_seconds(st, 2),
+		moonlight_event_rate(battle_config.mult_eventexp), nullptr);
 
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -487,6 +506,7 @@ BUILDIN_FUNC(starteventexp)
 BUILDIN_FUNC(stopeventexp)
 {
 	event_exp = false;
+	moonlight_event_off(MOONLIGHT_EVENT_EXP);
 
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -497,9 +517,14 @@ BUILDIN_FUNC(eventexp)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/*==========================================
+ * starteventdrop {<secondes>};
+ *------------------------------------------*/
 BUILDIN_FUNC(starteventdrop)
 {
 	event_drop = true;
+	moonlight_event_on(MOONLIGHT_EVENT_DROP, moonlight_event_seconds(st, 2),
+		moonlight_event_rate(battle_config.mult_eventdrop), nullptr);
 
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -507,6 +532,7 @@ BUILDIN_FUNC(starteventdrop)
 BUILDIN_FUNC(stopeventdrop)
 {
 	event_drop = false;
+	moonlight_event_off(MOONLIGHT_EVENT_DROP);
 
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -514,6 +540,43 @@ BUILDIN_FUNC(stopeventdrop)
 BUILDIN_FUNC(eventdrop)
 {
 	script_pushint(st, event_drop);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/*==========================================
+ * [Stingor] moonlighteventon <genre> {, <secondes> {, <pourcent> {, "<détail>"}}};
+ * Un événement est en cours, ou se précise : moonclient le montre en pastille
+ * sous sa minimap. <genre> : une constante MOONLIGHT_EVENT_*. <secondes> 0 ou
+ * absent : fin inconnue. <pourcent> : son ampleur (x2 = 200). <détail> : le
+ * château en jeu, la carte envahie... Voir moonlight_events.hpp.
+ *------------------------------------------*/
+BUILDIN_FUNC(moonlighteventon)
+{
+	const int64 kind = script_getnum64(st, 2);
+	if (!moonlight_event_valid(kind)) {
+		ShowError("buildin_moonlighteventon: genre d'événement inconnu %" PRId64 ".\n", kind);
+		return SCRIPT_CMD_FAILURE;
+	}
+	const uint16 percent = script_hasdata(st, 4) ? moonlight_event_rate(script_getnum(st, 4)) : 0;
+	const char* detail = script_hasdata(st, 5) ? script_getstr(st, 5) : nullptr;
+	moonlight_event_on(static_cast<e_moonlight_event>(kind), moonlight_event_seconds(st, 3), percent, detail);
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/*==========================================
+ * [Stingor] moonlighteventoff <genre>;
+ * L'événement est fini : sa pastille disparaît.
+ *------------------------------------------*/
+BUILDIN_FUNC(moonlighteventoff)
+{
+	const int64 kind = script_getnum64(st, 2);
+	if (!moonlight_event_valid(kind)) {
+		ShowError("buildin_moonlighteventoff: genre d'événement inconnu %" PRId64 ".\n", kind);
+		return SCRIPT_CMD_FAILURE;
+	}
+	moonlight_event_off(static_cast<e_moonlight_event>(kind));
+
 	return SCRIPT_CMD_SUCCESS;
 }
 /*==========================================

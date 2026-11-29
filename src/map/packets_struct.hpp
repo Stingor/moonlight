@@ -7600,6 +7600,40 @@ struct PACKET_CZ_MOONLIGHT_ATTENDANCE_COLLECT {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_ATTENDANCE_COLLECT, 0x0f70);
 
+// [Stingor] LES ÉVÉNEMENTS EN COURS (ZC 0x0F71), que moonclient montre en
+// pastilles sous sa minimap : WoE, event exp, event drop, invasion, Happy Hour
+// du champ de bataille. Voir moonlight_events.hpp.
+//
+// ZC (serveur -> client) : l'état ENTIER, jamais une différence. Il part à
+// l'arrivée sur une carte, et à toutes les sessions à chaque changement. Aucun
+// bloc : rien n'est en cours.
+//
+// 🔴 NE PART QU'AUX SESSIONS VÉRIFIÉES : un client qui ne connaît pas l'opcode
+// vide son tampon de réception.
+// Layout: [packetType:2][packetLength:2] puis N x [kind:1][flags:1]
+//         [secondsLeft:4][value:2][detail:32]
+//   kind        : e_moonlight_event.
+//   flags       : réservé, 0.
+//   secondsLeft : ce qui reste, en secondes, à l'envoi ; 0 si la fin n'est pas
+//                 connue.
+//   value       : l'ampleur en pourcent (x2 = 200) ; 0 si elle ne se dit pas.
+//   detail      : le château en jeu, la carte envahie... terminé par un zéro,
+//                 vide sinon.
+struct PACKET_ZC_MOONLIGHT_EVENTS_sub {
+	uint8  kind;
+	uint8  flags;
+	uint32 secondsLeft;
+	uint16 value;
+	char   detail[32];
+} __attribute__((packed));
+
+struct PACKET_ZC_MOONLIGHT_EVENTS {
+	int16  packetType;
+	int16  packetLength;
+	struct PACKET_ZC_MOONLIGHT_EVENTS_sub entries[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_EVENTS, 0x0f71);
+
 
 // [Stingor] ZC_MOONLIGHT_INSTANCE_INFO (0x0F40) — ce que la fenêtre d'instance
 // ne lit pas dans 0x02CB / 0x02CD : la difficulté (HM) et le mode turbo choisis

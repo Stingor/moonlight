@@ -56,7 +56,7 @@ L_menu:
 			close2;
 			$qtyedropper = 0;
 			$eventdrop = gettimetick(2) + 1800;
-			starteventdrop();
+			starteventdrop(1800);
 			initnpctimer;
 			end;
 		}

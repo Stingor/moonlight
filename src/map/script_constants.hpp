@@ -11116,6 +11116,13 @@
 	export_constant(GUILDINFO_MASTERID);
 	export_constant(GUILDINFO_MASTERNAME);
 
+	/* [Stingor] moonlighteventon / moonlighteventoff : moonlight_events.hpp */
+	export_constant(MOONLIGHT_EVENT_WOE);
+	export_constant(MOONLIGHT_EVENT_EXP);
+	export_constant(MOONLIGHT_EVENT_DROP);
+	export_constant(MOONLIGHT_EVENT_INVASION);
+	export_constant(MOONLIGHT_EVENT_BG_HAPPY_HOUR);
+
 	#undef export_constant
 	#undef export_constant2
 	#undef export_parameter

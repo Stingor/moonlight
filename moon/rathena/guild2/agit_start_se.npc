@@ -13,6 +13,13 @@
 //= 1.0 Copy/Paste of the original setter.
 //============================================================
 
+// [Stingor] Les secondes d'ici <heure>:<minute> aujourd'hui, 0 si l'heure est
+// passée : la durée d'une pastille d'événement de moonclient.
+function	script	F_MoonlightSecondsUntil	{
+	.@left = getarg(0) * 3600 + getarg(1) * 60 - (gettime(DT_HOUR) * 3600 + gettime(DT_MINUTE) * 60 + gettime(DT_SECOND));
+	return (.@left > 0 ? .@left : 0);
+}
+
 -	script	Agit2_Event	-1,{
 	end;
 
@@ -54,6 +61,8 @@ OnAgitInit2:
 					callfunc "announce2", "La WoE SE commence !",bc_all|bc_woe;
 					callfunc "announce2", "Le château de "+getcastlename($@maps_se$[$moon_castle_se])+" ("+$@maps_se$[$moon_castle_se]+") est en jeu!",bc_all|bc_woe;
 					AgitStart2;
+					// [Stingor] La pastille de moonclient : le château en jeu, jusqu'à 22h30.
+					moonlighteventon MOONLIGHT_EVENT_WOE, callfunc("F_MoonlightSecondsUntil", 22, 30), 0, getcastlename($@maps_se$[$moon_castle_se]);
 				}
 				break;
 			}
@@ -77,11 +86,14 @@ OnAgitInit2:
 			if( gettime(DT_HOUR) >= 21 && gettime(DT_HOUR) < 22 ) {
 				callfunc "announce2", "-- Battleground Happy Hour ! Double de Badges pendant 1h! --",bc_all;
 				$bghappyhour = 1;
+				// [Stingor] Double de badges jusqu'à 22h30 : 200 %.
+				moonlighteventon MOONLIGHT_EVENT_BG_HAPPY_HOUR, callfunc("F_MoonlightSecondsUntil", 22, 30), 200;
 				break;
 			}
 			if( gettime(DT_HOUR) == 22 ) {
 				callfunc "announce2", "-- Fin de Battleground Happy Hour ! --",bc_all;
 				$bghappyhour = 0;
+				moonlighteventoff MOONLIGHT_EVENT_BG_HAPPY_HOUR; // [Stingor]
 				break;
 			}
 			break;

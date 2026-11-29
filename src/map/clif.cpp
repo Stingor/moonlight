@@ -37,6 +37,7 @@
 #include "channel.hpp"
 #include "chat.hpp"
 #include "cheat_watch.hpp"
+#include "moonlight_events.hpp"
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
@@ -7286,6 +7287,9 @@ static void clif_moonclient_grant_verified(map_session_data* sd) {
 	// ⚠ Elle part AVANT l'annonce des capacités (CZ 0x0F24) : jamais de queue
 	// d'origine sur celle-ci, quel que soit le client.
 	clif_moonclient_mvp_invite(*sd, MVP_INVITE_FROM_HANDSHAKE);
+	// [Stingor] Les événements en cours : l'arrivée sur la carte a précédé la
+	// vérification, et son envoi a été jeté.
+	moonlight_events_send(*sd);
 	// SES PROPRES couleurs de corps. Sans ce push, la recette est bien stockée
 	// mais le joueur retrouverait son apparence native à chaque connexion : la
 	// diffusion au spawn ne concerne que les AUTRES joueurs, jamais soi-même.
@@ -19236,6 +19240,8 @@ void clif_parse_LoadEndAck(int32 fd, map_session_data* sd)
 	// [Stingor] Sur un château pendant une guerre de guilde : le rappel de
 	// fair-play, si la garde du client a signalé un outil (cheat_watch.hpp).
 	cheat_watch_fair_play_on_arrival(*sd);
+	// [Stingor] Les événements en cours (moonlight_events.hpp).
+	moonlight_events_send(*sd);
 }
 
 

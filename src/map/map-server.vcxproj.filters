@@ -278,6 +278,9 @@
     <ClInclude Include="cheat_watch.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="moonlight_events.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="pc_attendance.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -434,6 +437,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="storage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="moonlight_events.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="pc_attendance.cpp">
