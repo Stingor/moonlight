@@ -2645,7 +2645,10 @@ static enum e_CASHSHOP_ACK npc_cashshop_process_payment(npc_data *nd, int32 pric
 int32 npc_cashshop_buylist( map_session_data *sd, int32 points, std::vector<s_npc_buy_list>& item_list ){
 	// [Stingor] Ce que la liste ajoute de chaque objet, toutes lignes comprises.
 	std::unordered_map<t_itemid, int32> wanted;
-	int32 i, j, amount, new_, vt;
+	int32 i, j, amount, vt;
+	// [Stingor] Les cases neuves, par plage du sac : un objet de quête n'en prend
+	// aucune du sac ordinaire.
+	s_inventory_room new_;
 	int64 w; // [Stingor] Poids en 64 bits : quelques piles de MAX_AMOUNT d'un objet lourd dépassent un int32.
 	t_itemid nameid;
 	npc_data *nd = (npc_data *)map_id2bl(sd->npc_shopid);
@@ -2656,7 +2659,6 @@ int32 npc_cashshop_buylist( map_session_data *sd, int32 points, std::vector<s_np
 	if( sd->state.trading )
 		return ERROR_TYPE_EXCHANGE;
 
-	new_ = 0;
 	w = 0;
 	vt = 0; // Global Value
 
@@ -2690,7 +2692,7 @@ int32 npc_cashshop_buylist( map_session_data *sd, int32 points, std::vector<s_np
 		switch( pc_checkadditem(sd,nameid,wanted[nameid] += amount) ) // [Stingor] cumul par objet
 		{
 			case CHKADDITEM_NEW:
-				new_ += id->inventorySlotNeeded(amount);
+				new_.add( id.get(), id->inventorySlotNeeded(amount) );
 				break;
 			case CHKADDITEM_OVERAMOUNT:
 				return ERROR_TYPE_INVENTORY_WEIGHT;
@@ -2712,7 +2714,7 @@ int32 npc_cashshop_buylist( map_session_data *sd, int32 points, std::vector<s_np
 
 	if( w + sd->weight > sd->max_weight )
 		return ERROR_TYPE_INVENTORY_WEIGHT;
-	if( pc_inventoryblank(sd) < new_ )
+	if( !new_.fits( sd ) )
 		return ERROR_TYPE_INVENTORY_WEIGHT;
 	if( points > vt ) points = vt;
 
@@ -2854,7 +2856,7 @@ int32 npc_cashshop_buy(map_session_data *sd, t_itemid nameid, int32 amount, int3
 	switch( pc_checkadditem(sd, nameid, amount) )
 	{
 		case CHKADDITEM_NEW:
-			if( pc_inventoryblank(sd) < id->inventorySlotNeeded(amount) )
+			if( pc_inventoryblank( sd, id.get() ) < id->inventorySlotNeeded(amount) )
 				return ERROR_TYPE_INVENTORY_WEIGHT;
 			break;
 		case CHKADDITEM_OVERAMOUNT:
@@ -2937,7 +2939,10 @@ e_purchase_result npc_buylist( map_session_data* sd, std::vector<s_npc_buy_list>
 	npc_data* nd;
 	struct npc_item_list *shop = nullptr;
 	double z;
-	int32 j,k,skill,new_;
+	int32 j,k,skill;
+	// [Stingor] Les cases neuves, par plage du sac : un objet de quête n'en prend
+	// aucune du sac ordinaire.
+	s_inventory_room new_;
 	int64 w; // [Stingor] Poids en 64 bits : quelques piles de MAX_AMOUNT d'un objet lourd dépassent un int32.
 	uint8 market_index[MAX_INVENTORY];
 
@@ -2962,7 +2967,6 @@ e_purchase_result npc_buylist( map_session_data* sd, std::vector<s_npc_buy_list>
 
 	z = 0;
 	w = 0;
-	new_ = 0;
 
 	shop = nd->u.shop.shop_item;
 
@@ -3019,7 +3023,7 @@ e_purchase_result npc_buylist( map_session_data* sd, std::vector<s_npc_buy_list>
 				break;
 
 			case CHKADDITEM_NEW:
-				new_ += id->inventorySlotNeeded(amount);
+				new_.add( id.get(), id->inventorySlotNeeded(amount) );
 				break;
 
 			case CHKADDITEM_OVERAMOUNT:
@@ -3043,7 +3047,7 @@ e_purchase_result npc_buylist( map_session_data* sd, std::vector<s_npc_buy_list>
 
 	if( w + sd->weight > sd->max_weight )
 		return e_purchase_result::PURCHASE_FAIL_WEIGHT;	// Too heavy
-	if( pc_inventoryblank(sd) < new_ )
+	if( !new_.fits( sd ) )
 		return e_purchase_result::PURCHASE_FAIL_COUNT;	// Not enough space to store items
 
 	pc_payzeny(sd, static_cast<int64>(z), LOG_TYPE_NPC); // [Stingor] z <= solde, qui dépasse 2^31
@@ -3303,7 +3307,9 @@ e_purchase_result npc_barter_purchase( map_session_data& sd, std::shared_ptr<s_n
 	// exigences au-delà d'un uint32, et les cases au-delà d'un uint16.
 	uint64 requiredWeight = 0;
 	uint64 reducedWeight = 0;
-	int32 requiredSlots = 0;
+	// [Stingor] Par plage du sac : un objet de quête n'en prend aucune du sac
+	// ordinaire.
+	s_inventory_room requiredSlots;
 	uint64 requiredItems[MAX_INVENTORY] = { 0 };
 
 	for( s_barter_purchase& purchase : purchases ){
@@ -3330,7 +3336,7 @@ e_purchase_result npc_barter_purchase( map_session_data& sd, std::shared_ptr<s_n
 		if( result == CHKADDITEM_OVERAMOUNT ){
 			return e_purchase_result::PURCHASE_FAIL_COUNT;
 		}else if( result == CHKADDITEM_NEW ){
-			requiredSlots += purchase.data->inventorySlotNeeded( amount );
+			requiredSlots.add( purchase.data, purchase.data->inventorySlotNeeded( amount ) );
 		}
 
 		// [Stingor] En uint64 AVANT le produit : prix x quantité déborde d'un uint32.
@@ -3506,7 +3512,7 @@ e_purchase_result npc_barter_purchase( map_session_data& sd, std::shared_ptr<s_n
 		return e_purchase_result::PURCHASE_FAIL_WEIGHT;
 	}
 
-	if( pc_inventoryblank( &sd ) < requiredSlots ){
+	if( !requiredSlots.fits( &sd ) ){
 		return e_purchase_result::PURCHASE_FAIL_COUNT;
 	}
 

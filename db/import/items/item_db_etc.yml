@@ -1866,21 +1866,33 @@ Body:
   - Id: 6006
     AegisName: Rice_Cake_Delivery_Box
     Name: Rice Cake Delivery Box
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6007
     AegisName: New_Year_Rice_Cake_Soup
     Name: New Year Rice Cake Soup
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6008
     AegisName: Wood
     Name: Wood
@@ -1890,11 +1902,17 @@ Body:
   - Id: 6009
     AegisName: Large_Magical_Fan
     Name: Big Fan Of Magic
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6010
     AegisName: Pickaxe
     Name: Hoe
@@ -2044,12 +2062,19 @@ Body:
   - Id: 6039
     AegisName: Piece_Of_Fish
     Name: Piece of Fish
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6040
     AegisName: Some_Of_Report
     Name: Part of a Report
@@ -2076,12 +2101,19 @@ Body:
   - Id: 6048
     AegisName: Unidentified_Mineral
     Name: Unidentified Mineral
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6049
     AegisName: Marlin
     Name: Marlin
@@ -2093,12 +2125,18 @@ Body:
   - Id: 6051
     AegisName: Gray_Hollow
     Name: Gray Hollow
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6052
     AegisName: Ornamental_Hairpin
     Name: Ornament Hairpin
@@ -2202,77 +2240,138 @@ Body:
   - Id: 6074
     AegisName: Bazetts_Order
     Name: Bazett's Order
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6075
     AegisName: Crystalized_Teardrop
     Name: Crystalized Teardrop
     Flags:
       BuyingStore: true
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6076
     AegisName: Portable_Toolbox
     Name: Portable Toolbox
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6077
     AegisName: Rough_Mineral
     Name: Rough Mineral
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6078
     AegisName: Stone_Fragments
     Name: Stone Fragment
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6079
     AegisName: Flower_Of_Alfheim
     Name: Flower Of Alfheim
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6080
     AegisName: Manuk_Coin
     Name: Manuk Coin
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6081
     AegisName: Splendide_Coin
     Name: Splendide Coin
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6082
     AegisName: Spirit_Of_Alfheim
     Name: Spirit Of Alfheim
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6083
     AegisName: Dolly_Capsule
     Name: Capsule Dolls
@@ -2280,19 +2379,33 @@ Body:
   - Id: 6084
     AegisName: Bradium_Fragments
     Name: Bradium Fragments
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6085
     AegisName: Shaggy_Muffler
     Name: Shaggy Muffler
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6086
     AegisName: Withered_Flower
     Name: Withered Flower
@@ -2913,19 +3026,33 @@ Body:
   - Id: 6218
     AegisName: Disin_Delivery_Box
     Name: Delivery Daishin Box
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6219
     AegisName: Para_Team_Mark
     Name: Eden Group Mark
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6220
     AegisName: Mysterious_Dyestuff
     Name: Mysterious Dyestuff
@@ -2989,11 +3116,18 @@ Body:
   - Id: 6237
     AegisName: Guarana_Fruit
     Name: Guarana Fruit
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 6238
     AegisName: Guarantee_Weapon_11Up
     Name: +11 Weapon Refine Ticket
@@ -6870,6 +7004,8 @@ Body:
   - Id: 7177
     AegisName: Part_Of_Stars_Sob
     Name: Crumb of Sobbing Starlight
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -6883,6 +7019,8 @@ Body:
   - Id: 7178
     AegisName: Stars_Sob
     Name: Sobbing Starlight
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7608,6 +7746,8 @@ Body:
   - Id: 7304
     AegisName: Witchs_Spell_Book
     Name: Witch's Spell Scroll
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7621,6 +7761,8 @@ Body:
   - Id: 7305
     AegisName: Authority_Of_Nine_World
     Name: Symbol of the Nine Realms
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7634,6 +7776,8 @@ Body:
   - Id: 7306
     AegisName: Fragment_Of_Soul
     Name: Piece of Spirit
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7647,6 +7791,8 @@ Body:
   - Id: 7307
     AegisName: Whisper_Of_Soul
     Name: Spiritual Whispers
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7660,6 +7806,8 @@ Body:
   - Id: 7308
     AegisName: Witchs_Potion
     Name: Witch's Tonic
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7673,6 +7821,8 @@ Body:
   - Id: 7309
     AegisName: Wing_Of_Crow
     Name: Crow Wing
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7821,6 +7971,8 @@ Body:
   - Id: 7332
     AegisName: Slate
     Name: Complete Tablet
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7834,6 +7986,8 @@ Body:
   - Id: 7333
     AegisName: Piece_Of_Slate_1
     Name: Prontera Tablet
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7847,6 +8001,8 @@ Body:
   - Id: 7334
     AegisName: Piece_Of_Slate_2
     Name: Payon Tablet
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7860,6 +8016,8 @@ Body:
   - Id: 7335
     AegisName: Piece_Of_Slate_3
     Name: Morocc Tablet
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7873,6 +8031,8 @@ Body:
   - Id: 7336
     AegisName: Piece_Of_Slate_4
     Name: Geffen Tablet
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -7892,6 +8052,8 @@ Body:
   - Id: 7339
     AegisName: RO_Transportation_Card_
     Name: Commemorative Travel Card
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8377,6 +8539,8 @@ Body:
   - Id: 7421
     AegisName: Key_Red
     Name: Red Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8389,6 +8553,8 @@ Body:
   - Id: 7422
     AegisName: Key_Yellow
     Name: Yellow Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8401,6 +8567,8 @@ Body:
   - Id: 7423
     AegisName: Key_Blue
     Name: Blue Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8413,6 +8581,8 @@ Body:
   - Id: 7424
     AegisName: Key_Green
     Name: Green Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8425,6 +8595,8 @@ Body:
   - Id: 7425
     AegisName: Key_Black
     Name: Black Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8437,6 +8609,8 @@ Body:
   - Id: 7426
     AegisName: Magic_Gem_Red
     Name: Red Charm Stone
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8449,6 +8623,8 @@ Body:
   - Id: 7427
     AegisName: Magic_Gem_Yellow
     Name: Yellow Charm Stone
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8461,6 +8637,8 @@ Body:
   - Id: 7428
     AegisName: Magic_Gem_Blue
     Name: Blue Charm Stone
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8473,6 +8651,8 @@ Body:
   - Id: 7429
     AegisName: Magic_Gem_Green
     Name: Green Charm Stone
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8485,6 +8665,8 @@ Body:
   - Id: 7430
     AegisName: Magic_Gem_Black
     Name: Black Charm Stone
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8497,6 +8679,8 @@ Body:
   - Id: 7431
     AegisName: Several_Books
     Name: Pile of Books
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8509,6 +8693,8 @@ Body:
   - Id: 7432
     AegisName: Leather_Pouch
     Name: Leather Pouch
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8901,7 +9087,9 @@ Body:
   - Id: 7484
     AegisName: Warrior_Symbol
     Name: Symbol of a Brave Warrior
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8915,7 +9103,9 @@ Body:
   - Id: 7485
     AegisName: 2nd_Floor_Pass
     Name: Cloud General
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8929,7 +9119,9 @@ Body:
   - Id: 7486
     AegisName: 3rd_Floor_Pass
     Name: Wind General
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8943,6 +9135,8 @@ Body:
   - Id: 7487
     AegisName: Tavern_Wine
     Name: Culinary Wine
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8956,6 +9150,8 @@ Body:
   - Id: 7488
     AegisName: Delivery_Box
     Name: Delivery Package
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8969,6 +9165,8 @@ Body:
   - Id: 7489
     AegisName: Villa_Spare_Key
     Name: Cottage Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8982,6 +9180,8 @@ Body:
   - Id: 7490
     AegisName: Kyll_Hire_Letter
     Name: Letter to Elly
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8995,6 +9195,8 @@ Body:
   - Id: 7491
     AegisName: Iron_Box
     Name: Steel Box
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9008,6 +9210,8 @@ Body:
   - Id: 7492
     AegisName: Yellow_Key_Card
     Name: Yellow Keycard
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9021,6 +9225,8 @@ Body:
   - Id: 7493
     AegisName: Golden_Key
     Name: Golden Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9034,6 +9240,8 @@ Body:
   - Id: 7494
     AegisName: Kiel_Button
     Name: Luxurious Button
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9047,6 +9255,8 @@ Body:
   - Id: 7495
     AegisName: Blue_Key_Card
     Name: Blue Keycard
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9060,6 +9270,8 @@ Body:
   - Id: 7496
     AegisName: Red_Key_Card
     Name: Red Keycard
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9073,6 +9285,8 @@ Body:
   - Id: 7497
     AegisName: Steel_Piece
     Name: Metal Fragment
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9086,6 +9300,8 @@ Body:
   - Id: 7498
     AegisName: Rosimier_Key
     Name: Rosimier Mansion Keys
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9099,6 +9315,8 @@ Body:
   - Id: 7499
     AegisName: Family_Portrait
     Name: Family Portrait
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9112,6 +9330,8 @@ Body:
   - Id: 7500
     AegisName: Elysia_Portrait
     Name: Woman's Portrait
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9125,6 +9345,8 @@ Body:
   - Id: 7501
     AegisName: Kyll_Hire_Letter2
     Name: K.H's Letter
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9138,6 +9360,8 @@ Body:
   - Id: 7502
     AegisName: Piece_Memo_Of_James
     Name: James's Note
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9151,6 +9375,8 @@ Body:
   - Id: 7503
     AegisName: Man_Portrait
     Name: Man's Portrait
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9164,6 +9390,8 @@ Body:
   - Id: 7504
     AegisName: Toy_Motor
     Name: Power Device
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9177,6 +9405,8 @@ Body:
   - Id: 7505
     AegisName: Toy_Key
     Name: Toy Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9190,6 +9420,8 @@ Body:
   - Id: 7506
     AegisName: Black_Key_Card
     Name: Black Keycard
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9209,6 +9441,8 @@ Body:
   - Id: 7508
     AegisName: Elysia_Ring
     Name: Allysia's Ring
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9272,6 +9506,8 @@ Body:
   - Id: 7516
     AegisName: Green_Key_Card
     Name: Green Keycard
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9289,7 +9525,9 @@ Body:
   - Id: 7518
     AegisName: Womens_Medal
     Name: Women's Medal
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9356,7 +9594,9 @@ Body:
   - Id: 7527
     AegisName: Life_Book
     Name: Book About True Life
-    Weight: 100
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoTrade: true
@@ -9375,6 +9615,8 @@ Body:
   - Id: 7530
     AegisName: Travel_Brochure_01
     Name: Travel Brochure [Amatsu]
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9388,6 +9630,8 @@ Body:
   - Id: 7531
     AegisName: Travel_Brochure_02
     Name: Travel Brochure [Kunlun]
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9401,6 +9645,8 @@ Body:
   - Id: 7532
     AegisName: Travel_Brochure_03
     Name: Travel Brochure [Luoyang]
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9414,6 +9660,8 @@ Body:
   - Id: 7533
     AegisName: Travel_Brochure_04
     Name: Travel Brochure [Ayothaya]
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9427,6 +9675,8 @@ Body:
   - Id: 7534
     AegisName: Photo_Album_01
     Name: Amatsu Completed Photo Album
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9440,6 +9690,8 @@ Body:
   - Id: 7535
     AegisName: Photo_Album_02
     Name: Kunlun Completed Photo Album
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9453,6 +9705,8 @@ Body:
   - Id: 7536
     AegisName: Photo_Album_03
     Name: Luoyang Completed Photo Album
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9466,6 +9720,8 @@ Body:
   - Id: 7537
     AegisName: Photo_Album_04
     Name: Ayothaya Completed Photo Album
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9479,6 +9735,8 @@ Body:
   - Id: 7538
     AegisName: Sifted_Sand
     Name: Sand for Work
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9491,6 +9749,8 @@ Body:
   - Id: 7539
     AegisName: Poring_Coin
     Name: Poring Coin
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9615,6 +9875,8 @@ Body:
   - Id: 7553
     AegisName: Lotus_Flower
     Name: Lotus Flower
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9627,6 +9889,8 @@ Body:
   - Id: 7554
     AegisName: Striped_Candle
     Name: Striped Candle
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -9639,6 +9903,8 @@ Body:
   - Id: 7555
     AegisName: Green_Incense
     Name: Green Incense
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -10061,7 +10327,9 @@ Body:
   - Id: 7603
     AegisName: RO_Party_Ticket
     Name: RO Party Invitation Ticket
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -10424,7 +10692,9 @@ Body:
   - Id: 7712
     AegisName: Nokia5500
     Name: Nokia 5500
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 99
       NoDrop: true
@@ -10733,6 +11003,8 @@ Body:
   - Id: 7773
     AegisName: War_Badge
     Name: Wat Badge
+    Flags:
+      QuestItem: true
     Trade:
       Override: 99
       NoDrop: true
@@ -10740,6 +11012,7 @@ Body:
       TradePartner: true
       NoSell: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
@@ -10965,6 +11238,8 @@ Body:
   - Id: 7801
     AegisName: Girl_Fan_Letter
     Name: Girl's Letter
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -10977,6 +11252,8 @@ Body:
   - Id: 7802
     AegisName: Autograph_Book
     Name: Signature Notebook
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11053,6 +11330,8 @@ Body:
   - Id: 7820
     AegisName: Morroc_Skin
     Name: Piece of Morocc Skin
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11093,6 +11372,8 @@ Body:
   - Id: 7826
     AegisName: Continental_Guard_Paper
     Name: Continental Guard Paper
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11198,19 +11479,32 @@ Body:
   - Id: 7839
     AegisName: Crystal_Key
     Name: Crystal Key
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 7840
     AegisName: Valkyrie_Gift
     Name: Valkyrie's Gift
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
       NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoStorage: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 7841
     AegisName: Spotted_Paper
     Name: Stained Piece Of Paper
@@ -11404,7 +11698,9 @@ Body:
   - Id: 7876
     AegisName: Gold_Key
     Name: Golden Key
-    Weight: 50
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11417,7 +11713,9 @@ Body:
   - Id: 7877
     AegisName: Red_Ring
     Name: Red Ring
-    Weight: 100
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11430,7 +11728,9 @@ Body:
   - Id: 7878
     AegisName: Lusalka_Hair
     Name: Lusalka's Hair
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11443,7 +11743,9 @@ Body:
   - Id: 7879
     AegisName: Golden_Thread
     Name: Golden Thread
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11456,7 +11758,9 @@ Body:
   - Id: 7880
     AegisName: Babayaga_Silver_Spoon
     Name: Baba Yaga's Silver Spoon
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11469,7 +11773,9 @@ Body:
   - Id: 7881
     AegisName: Book_Of_Magic
     Name: Mystery Magic Book
-    Weight: 50
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11482,6 +11788,8 @@ Body:
   - Id: 7882
     AegisName: Pointed_Branch
     Name: Sharp Branch
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -11494,6 +11802,8 @@ Body:
   - Id: 7883
     AegisName: Pointed_Wooden_Flute
     Name: Wooden Flute
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -12847,6 +13157,8 @@ Body:
     AegisName: Old_Doll
     Name: Old Doll
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -12943,10 +13255,13 @@ Body:
     AegisName: Sticky_Blood
     Name: Sticky Blood
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
@@ -12954,10 +13269,13 @@ Body:
     AegisName: Mushroom_Sap
     Name: Mushroom Sap
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
@@ -12965,10 +13283,13 @@ Body:
     AegisName: Swaying_Mane
     Name: Wavy Mane
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
@@ -13004,11 +13325,14 @@ Body:
     AegisName: Dry_Branch
     Name: Dry Twig
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
@@ -13044,6 +13368,8 @@ Body:
     AegisName: Piece_Of_Shell
     Name: Shell Fragment
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13056,10 +13382,13 @@ Body:
     AegisName: Shabby_Metal_Chip
     Name: Old Metal Pieces
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
@@ -13213,6 +13542,8 @@ Body:
     AegisName: Siroods_Fish_Rod
     Name: Searud's Fishing Rod
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13492,6 +13823,8 @@ Body:
     AegisName: Dienes_Envelope
     Name: Dien's Precious Envelope
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13504,6 +13837,8 @@ Body:
     AegisName: Id_Card
     Name: Identification Bracelet
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13722,7 +14057,9 @@ Body:
     AegisName: AUTODOLL_PARTS
     Name: Autodoll Parts
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13736,6 +14073,8 @@ Body:
     AegisName: Autodoll_Communicator
     Name: Communication Chip of Automatic Doll
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13754,6 +14093,8 @@ Body:
     AegisName: Broken_AutoDoll_Parts
     Name: Parts of Broken Automatic Doll
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13766,6 +14107,8 @@ Body:
     AegisName: Broken_Dollcore
     Name: Core of a Broken Doll
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13778,7 +14121,9 @@ Body:
     AegisName: ELYUMINA_RADAR
     Name: Elyumina Radar
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13791,7 +14136,9 @@ Body:
     AegisName: EMERGENCY_KEY
     Name: Emergency Key
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13805,7 +14152,9 @@ Body:
     AegisName: FREEZING_TRAP
     Name: Freezing Trap
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13819,7 +14168,9 @@ Body:
     AegisName: GARDENERS_COOKIE
     Name: Gardener's Cookie
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13844,7 +14195,9 @@ Body:
     AegisName: PITAYA_TAIL_B
     Name: Blue Pitaya Tail
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13857,7 +14210,9 @@ Body:
     AegisName: PITAYA_TAIL_BOSS
     Name: Boss Pitaya Tail
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13870,7 +14225,9 @@ Body:
     AegisName: PITAYA_TAIL_G
     Name: Green Pitaya Tail
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13883,7 +14240,9 @@ Body:
     AegisName: PITAYA_TAIL_P
     Name: Purple Pitaya Tail
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13896,7 +14255,9 @@ Body:
     AegisName: PITAYA_TAIL_R
     Name: Red Pitaya Tail
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -13909,7 +14270,9 @@ Body:
     AegisName: PITAYA_TAIL_Y
     Name: Yellow Pitaya Tail
     Type: Etc
-    Weight: 10
+    Weight: 0
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14408,6 +14771,8 @@ Body:
     AegisName: Ep18_Docu_File
     Name: Document Files
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14420,6 +14785,8 @@ Body:
     AegisName: Ep18_Half_Flower
     Name: Half Flower
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14432,6 +14799,8 @@ Body:
     AegisName: Ep18_Purified_Bucket
     Name: Purified Water
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14444,6 +14813,8 @@ Body:
     AegisName: Ep18_Recording_Note
     Name: Recording Note
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14456,6 +14827,8 @@ Body:
     AegisName: Ep18_Trapped01
     Name: Trapped Bird
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14468,6 +14841,8 @@ Body:
     AegisName: Ep18_Trapped02
     Name: Trapped Lizard
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14480,6 +14855,8 @@ Body:
     AegisName: Ep18_Trapped03
     Name: Trapped Pear
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14492,6 +14869,8 @@ Body:
     AegisName: Ep18_Very_Ddan_Crystal
     Name: Very Unusual Crystal
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14504,6 +14883,8 @@ Body:
     AegisName: Ep18_Water_Filter
     Name: Water Filter
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14983,6 +15364,8 @@ Body:
     AegisName: Ep19_HS_FEELER
     Name: High-sensitivity Feeler
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -14995,6 +15378,8 @@ Body:
     AegisName: Ep19_Ice_Cookie
     Name: Ice Cookie
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15007,6 +15392,8 @@ Body:
     AegisName: Ep19_Ice_Meat
     Name: Frozen Meat
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15019,6 +15406,8 @@ Body:
     AegisName: Ep19_Juncea_Tube
     Name: Juncea Test Tube
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15031,6 +15420,8 @@ Body:
     AegisName: Ep19_Ledger
     Name: Ledger
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15043,6 +15434,8 @@ Body:
     AegisName: Ep19_Letter
     Name: Guardian Invitation
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15056,6 +15449,8 @@ Body:
     AegisName: Ep19_Purified_Core
     Name: Purified Magic Core
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15068,6 +15463,8 @@ Body:
     AegisName: Ep19_Red_Tube
     Name: Red Liquid Test Tube
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15080,6 +15477,8 @@ Body:
     AegisName: Ep19_Rgan_Core
     Name: Rgan's Magic Core
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15092,6 +15491,8 @@ Body:
     AegisName: Ep19_Rgans_Egg_Shell
     Name: Greater Rgan Eggshell
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -15839,6 +16240,8 @@ Body:
     AegisName: MD_Geffen_Win
     Name: Geffen Arena Championship
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -16060,6 +16463,8 @@ Body:
     AegisName: Ep20_Jor_Berry
     Name: Snake Strawberry
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -16078,6 +16483,8 @@ Body:
     AegisName: Ep20_Jor_Device
     Name: Power Recovery Device
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -16090,6 +16497,8 @@ Body:
     AegisName: Ep20_Ymir_Heart
     Name: Corrupted Heart Fragment of Ymir
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -16464,10 +16873,13 @@ Body:
     AegisName: MD_Airboat_Ore
     Name: Contaminated Stone
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true

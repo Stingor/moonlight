@@ -131,6 +131,10 @@ ACMD_FUNC(storeall)
 
 	for (int32 i = 0; i < MAX_INVENTORY; i++) {
 		if (sd->inventory.u.items_inventory[i].amount) { // [Stingor]
+			// [Stingor] Le sac de quete ne se range pas : ses objets sont sautes, sans
+			// un refus ecrit par pile.
+			if (pc_item_is_quest(sd->inventory_data[i]))
+				continue;
 			if(sd->inventory.u.items_inventory[i].equip == 0 && !sd->inventory.u.items_inventory[i].favorite)
 			storage_storageadd(sd, &sd->storage, i, sd->inventory.u.items_inventory[i].amount);
 		}

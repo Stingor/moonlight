@@ -9363,6 +9363,10 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		{ MOONCLIENT_RULE_ITEM_AMOUNT_MAX, MAX_AMOUNT },
 		// Le poids total des pièces jointes d'un courrier (0 : aucune limite).
 		{ MOONCLIENT_RULE_MAIL_ATTACHMENT_WEIGHT, battle_config.mail_attachment_weight },
+		// Le sac de quête : sa première place, numérotée comme dans les trames
+		// d'objets, et ce qu'il contient au plus.
+		{ MOONCLIENT_RULE_QUEST_INVENTORY_FIRST_SLOT, client_index( QUEST_INVENTORY_START ) },
+		{ MOONCLIENT_RULE_QUEST_INVENTORY_SIZE,       QUEST_INVENTORY_SIZE },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
@@ -24980,7 +24984,10 @@ void clif_parse_Mail_getattach( int32 fd, map_session_data *sd ){
 	}
 
 	if( attachment&MAIL_ATT_ITEM ){
-		int32 slots = 0, totalweight = 0;
+		int32 totalweight = 0;
+		// [Stingor] Les cases attendues, par plage du sac, celles des courriers déjà
+		// demandés comprises : un objet de quête n'en prend aucune du sac ordinaire.
+		s_inventory_room slots = sd->mail.pending_slots;
 
 		for( i = 0; i < MAIL_MAX_ITEM; i++ ){
 			struct item* item = &msg->item[i];
@@ -24993,7 +25000,7 @@ void clif_parse_Mail_getattach( int32 fd, map_session_data *sd ){
 
 				switch( pc_checkadditem(sd, item->nameid, item->amount) ){
 					case CHKADDITEM_NEW:
-						slots += data->inventorySlotNeeded( item->amount );
+						slots.add( data.get(), data->inventorySlotNeeded( item->amount ) );
 						break;
 					case CHKADDITEM_OVERAMOUNT:
 						clif_mail_getattachment(sd, msg, 2, MAIL_ATT_ITEM);
@@ -25007,7 +25014,7 @@ void clif_parse_Mail_getattach( int32 fd, map_session_data *sd ){
 		if( ( totalweight + sd->weight + sd->mail.pending_weight ) > sd->max_weight ){
 			clif_mail_getattachment(sd, msg, 2, MAIL_ATT_ITEM);
 			return;
-		}else if( pc_inventoryblank(sd) < ( slots + sd->mail.pending_slots ) ){
+		}else if( !slots.fits( sd ) ){
 			clif_mail_getattachment(sd, msg, 2, MAIL_ATT_ITEM);
 			return;
 		}
@@ -25018,7 +25025,7 @@ void clif_parse_Mail_getattach( int32 fd, map_session_data *sd ){
 		// Store the pending weight (required for the "retrieve all" feature)
 		sd->mail.pending_weight += totalweight;
 		// Store the pending slots (required for the "retrieve all" feature)
-		sd->mail.pending_slots += slots;
+		sd->mail.pending_slots = slots;
 	}
 
 	intif_mail_getattach(sd,msg, (enum mail_attachment_type)attachment);
@@ -31758,7 +31765,8 @@ void clif_parse_inventory_expansion_request( int32 fd, map_session_data* sd ){
 	}
 
 	// Check if the player already reached the maximum
-	if( sd->status.inventory_slots >= MAX_INVENTORY ){
+	// [Stingor] Le sac ordinaire s'arrête où commence le sac de quête.
+	if( sd->status.inventory_slots >= QUEST_INVENTORY_START ){
 		clif_inventory_expansion_response( sd, e_inventory_expansion_response::MAXIMUM_REACHED );
 		return;
 	}
@@ -31782,7 +31790,7 @@ void clif_parse_inventory_expansion_request( int32 fd, map_session_data* sd ){
 		// Found an item
 		if( index >= 0 ){
 			// Check if the player would exceed the maximum
-			if( sd->status.inventory_slots + entry.second > MAX_INVENTORY ){
+			if( sd->status.inventory_slots + entry.second > QUEST_INVENTORY_START ){
 				found_over_limit = true;
 			}else{
 				found_over_limit = false;
@@ -31848,7 +31856,7 @@ void clif_parse_inventory_expansion_confirm( int32 fd, map_session_data* sd ){
 	}
 
 	// Check if the player already reached the maximum
-	if( sd->status.inventory_slots >= MAX_INVENTORY ){
+	if( sd->status.inventory_slots >= QUEST_INVENTORY_START ){
 		clif_inventory_expansion_result( sd, e_inventory_expansion_result::MAXIMUM_REACHED );
 		return;
 	}
@@ -31863,7 +31871,7 @@ void clif_parse_inventory_expansion_confirm( int32 fd, map_session_data* sd ){
 	}
 
 	// Check if the player would exceed the maximum
-	if( sd->status.inventory_slots + sd->state.inventory_expansion_amount > MAX_INVENTORY ){
+	if( sd->status.inventory_slots + sd->state.inventory_expansion_amount > QUEST_INVENTORY_START ){
 		clif_inventory_expansion_result( sd, e_inventory_expansion_result::MAXIMUM_REACHED );
 		return;
 	}

@@ -135,7 +135,10 @@ static double vending_calc_tax(map_session_data *sd, double zeny)
  */
 void vending_purchasereq(map_session_data* sd, int32 aid, int32 uid, const uint8* data, int32 count)
 {
-	int32 i, j, cursor, new_ = 0, blank, vend_list[MAX_VENDING];
+	int32 i, j, cursor, vend_list[MAX_VENDING];
+	// [Stingor] Les cases neuves, par plage du sac de l'acheteur : un objet de
+	// quête n'en prend aucune de son sac ordinaire.
+	s_inventory_room new_;
 	int64 w; // [Stingor] Poids en 64 bits : quelques piles de MAX_AMOUNT d'un objet lourd dépassent un int32.
 	double z;
 	struct s_vending vending[MAX_VENDING]; // against duplicate packets
@@ -157,8 +160,6 @@ void vending_purchasereq(map_session_data* sd, int32 aid, int32 uid, const uint8
 
 	if( count < 1 || count > MAX_VENDING || count > vsd->vend_num )
 		return; // invalid amount of purchased items
-
-	blank = pc_inventoryblank(sd); //number of free cells in the buyer's inventory
 
 	// duplicate item in vending to check hacker with multiple packets
 	memcpy(&vending, &vsd->vending, sizeof(vsd->vending)); // copy vending list
@@ -222,8 +223,8 @@ void vending_purchasereq(map_session_data* sd, int32 aid, int32 uid, const uint8
 		case CHKADDITEM_EXIST:
 			break;	//We'd add this item to the existing one (in buyers inventory)
 		case CHKADDITEM_NEW:
-			new_++;
-			if (new_ > blank)
+			new_.add( item_db.find( vsd->cart.u.items_cart[idx].nameid ).get(), 1 );
+			if( !new_.fits( sd ) )
 				return; //Buyer has no space in his inventory
 			break;
 		case CHKADDITEM_OVERAMOUNT:

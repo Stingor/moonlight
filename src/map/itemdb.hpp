@@ -3535,6 +3535,7 @@ struct item_data
 		bool bindOnEquip; ///< Set item as bound when equipped
 		e_item_drop_effect dropEffect; ///< Drop Effect Mode
 		unsigned gradable : 1;
+		bool quest; ///< [Stingor] Rangé dans le sac de quête, hors du sac ordinaire (Flags: QuestItem)
 	} flag;
 	struct {// item stacking limitation
 		uint16 amount;

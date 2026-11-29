@@ -302,8 +302,14 @@ int32 trade_check(map_session_data *sd, map_session_data *tsd)
 			}
 
 			if (i == MAX_INVENTORY) { // look for an empty slot.
-				for(i = 0; i < MAX_INVENTORY && inventory2[i].nameid; i++);
-				if (i == MAX_INVENTORY)
+				// [Stingor] Dans la plage où pc_additem rangera l'objet, pas dans tout
+				// le tableau : une case vide de l'autre plage ferait passer un échange
+				// dont l'objet sera refusé, zénys versés quand même.
+				int32 first, end;
+
+				pc_inventory_range( tsd, data, first, end );
+				for( i = first; i < end && inventory2[i].nameid; i++ );
+				if( i == end )
 					return 0;
 
 				memcpy(&inventory2[i], &inventory[n], sizeof(struct item));
@@ -341,8 +347,12 @@ int32 trade_check(map_session_data *sd, map_session_data *tsd)
 		}
 
 		if (i == MAX_INVENTORY) {
-			for(i = 0; i < MAX_INVENTORY && inventory[i].nameid; i++);
-			if (i == MAX_INVENTORY)
+			// [Stingor] La même règle dans l'autre sens.
+			int32 first, end;
+
+			pc_inventory_range( sd, data, first, end );
+			for( i = first; i < end && inventory[i].nameid; i++ );
+			if( i == end )
 				return 0;
 
 			memcpy(&inventory[i], &inventory2[n], sizeof(struct item));
@@ -440,8 +450,12 @@ void trade_tradeadditem(map_session_data *sd, int16 index, int32 amount)
 	// If the 'trade_count_stackable' config is enabled, the item will be counted separately even if the recipient already has it.
 	bool count_stackable = (battle_config.trade_count_stackable == 1) || (add_item != CHKADDITEM_EXIST);
 
+	// [Stingor] Les cases que l'échange prendra se comptent par plage du sac du
+	// partenaire : un objet de quête n'en prend aucune de son sac ordinaire.
+	uint8& inventory_space = pc_item_is_quest( sd->inventory_data[index] ) ? sd->deal.quest_inventory_space : sd->deal.inventory_space;
+
 	// Fail to add the item if the inventory will be full
-	if (count_stackable && pc_inventoryblank(target_sd) < sd->deal.inventory_space + 1) {
+	if (count_stackable && pc_inventoryblank( target_sd, sd->inventory_data[index] ) < inventory_space + 1) {
 		clif_tradeitemok(*sd, index, EXITEM_ADD_FAILED_OVERCOUNT);
 		return;
 	}
@@ -467,7 +481,7 @@ void trade_tradeadditem(map_session_data *sd, int16 index, int32 amount)
 	sd->deal.weight += trade_weight;
 
 	if (count_stackable)
-		sd->deal.inventory_space++;
+		inventory_space++;
 
 	clif_tradeitemok(*sd, index, EXITEM_ADD_SUCCEED); // Return the index as it was received
 	clif_tradeadditem(sd, target_sd, index+2, amount);

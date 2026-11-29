@@ -61,6 +61,27 @@
 	#endif
 #endif
 
+// [Stingor] LE SAC TIENT DEUX PLAGES, dans le même tableau. Les cases
+// [0, QUEST_INVENTORY_START) sont le sac ordinaire, dont `inventory_slots`
+// ouvre le début ; les cases [QUEST_INVENTORY_START, MAX_INVENTORY) sont le sac
+// de quête, où ne se rangent que les objets marqués `Flags: QuestItem`. Qui
+// compte ou retire un objet parcourt tout le tableau : il n'a pas à savoir dans
+// quelle plage l'objet se tient.
+//
+// La base ne retient pas la case d'un objet : la répartition se refait à chaque
+// chargement du sac (pc_inventory_partition).
+//
+// 🔴 Le char-server et le map-server se bâtissent ENSEMBLE : un char-server
+// resté sur un autre MAX_INVENTORY effacerait de la base les cases qu'il ne
+// parcourt pas. Le map-server refuse alors le sac (intif_parse_StorageReceived).
+#ifndef QUEST_INVENTORY_SIZE
+	#define QUEST_INVENTORY_SIZE 0 // Amount of inventory slots kept for quest items
+#endif
+#define QUEST_INVENTORY_START ( MAX_INVENTORY - QUEST_INVENTORY_SIZE ) // First slot of the quest inventory
+#if QUEST_INVENTORY_START < ( INVENTORY_BASE_SIZE + INVENTORY_EXPANSION_SIZE )
+	#error QUEST_INVENTORY_SIZE leaves too few slots for the ordinary inventory
+#endif
+
 /** Max number of characters per account. Note that changing this setting alone is not enough if the client is not hexed to support more characters as well.
 * Max value tested was 265 */
 #ifndef MAX_CHARS
@@ -569,6 +590,10 @@ struct s_storage {
 		struct item items_guild[MAX_GUILD_STORAGE];
 	} u;
 };
+
+// [Stingor] La structure voyage entière entre les serveurs, dans une trame dont
+// la longueur tient sur seize bits et dont l'en-tête prend treize octets au plus.
+static_assert( sizeof( struct s_storage ) + 13 <= UINT16_MAX, "struct s_storage does not fit in an inter-server packet anymore" );
 
 struct s_storage_table {
 	char name[NAME_LENGTH];

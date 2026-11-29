@@ -644,7 +644,7 @@ e_card_album_result card_album_get( map_session_data* sd, t_itemid nameid, uint3
 		return CARD_ALBUM_INVENTORY_FULL;
 	}
 
-	if( pc_checkadditem( sd, nameid, amount ) == CHKADDITEM_NEW && pc_inventoryblank( sd ) == 0 ){
+	if( pc_checkadditem( sd, nameid, amount ) == CHKADDITEM_NEW && pc_inventoryblank( sd, item_db.find( nameid ).get() ) == 0 ){
 		return CARD_ALBUM_INVENTORY_FULL;
 	}
 

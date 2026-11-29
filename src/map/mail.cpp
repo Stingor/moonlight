@@ -372,7 +372,7 @@ void mail_getattachment(map_session_data* sd, struct mail_message* msg, int32 ze
 			if( pet != nullptr && item[i].card[0] == 0 ){
 				// Create a new pet
 				if( pet_create_egg( sd, item[i].nameid ) ){
-					sd->mail.pending_slots--;
+					sd->mail.pending_slots.add( id, -1 );
 					item_received = true;
 				}else{
 					// Do not send receive packet so that the mail is still displayed with item attachment
@@ -389,7 +389,7 @@ void mail_getattachment(map_session_data* sd, struct mail_message* msg, int32 ze
 
 					// Only reduce slots if it really required a new slot
 					if( check == CHKADDITEM_NEW ){
-						sd->mail.pending_slots -= id->inventorySlotNeeded( item[i].amount );
+						sd->mail.pending_slots.add( id, -id->inventorySlotNeeded( item[i].amount ) );
 					}
 				}else{
 					// Do not send receive packet so that the mail is still displayed with item attachment

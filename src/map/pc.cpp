@@ -2078,7 +2078,7 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	sd->count_rewarp = 0;
 	sd->mail.pending_weight = 0;
 	sd->mail.pending_zeny = 0;
-	sd->mail.pending_slots = 0;
+	sd->mail.pending_slots = {};
 
 	sd->regs.vars = i64db_alloc(DB_OPT_BASE);
 	sd->regs.arrays = nullptr;
@@ -6017,6 +6017,40 @@ int32 pc_modifysellvalue( const map_session_data* sd, int32 orig_value )
 	return val;
 }
 
+/**
+ * [Stingor] L'objet se range-t-il dans le sac de quête ? Jamais quand le
+ * serveur est bâti sans cette plage.
+ */
+bool pc_item_is_quest( const item_data* id ){
+	return QUEST_INVENTORY_SIZE > 0 && id != nullptr && id->flag.quest;
+}
+
+/**
+ * [Stingor] La case `index` est-elle de celles que le joueur peut remplir ?
+ * Tout le sac de quête l'est ; le sac ordinaire s'arrête à `inventory_slots`.
+ */
+static bool pc_inventory_slot_open( const map_session_data* sd, int32 index ){
+	return index >= QUEST_INVENTORY_START || index < sd->status.inventory_slots;
+}
+
+/**
+ * [Stingor] Les bornes [first, end) de la plage où `id` se range. Un objet
+ * inconnu (nullptr) se range dans le sac ordinaire.
+ *
+ * Qui simule un ajout sans passer par pc_additem cherche sa case libre entre
+ * ces bornes, pas dans tout le tableau : une case vide de l'autre plage n'est
+ * pas une place pour cet objet.
+ */
+void pc_inventory_range( const map_session_data* sd, const item_data* id, int32& first, int32& end ){
+	if( pc_item_is_quest( id ) ){
+		first = QUEST_INVENTORY_START;
+		end = MAX_INVENTORY;
+	}else{
+		first = 0;
+		end = std::min<int32>( sd->status.inventory_slots, QUEST_INVENTORY_START );
+	}
+}
+
 /*==========================================
  * Checking if we have enough place on inventory for new item
  * Make sure to take 30k as limit (for client I guess)
@@ -6052,7 +6086,7 @@ char pc_checkadditem( const map_session_data* sd, t_itemid nameid, int32 amount 
 			if( amount > MAX_AMOUNT - sd->inventory.u.items_inventory[i].amount || ( data->stack.inventory && amount > data->stack.amount - sd->inventory.u.items_inventory[i].amount ) )
 				return CHKADDITEM_OVERAMOUNT;
 			// If the item is in the inventory already, but the player is not allowed to use that many slots anymore
-			if( i >= sd->status.inventory_slots ){
+			if( !pc_inventory_slot_open( sd, i ) ){
 				return CHKADDITEM_OVERAMOUNT;
 			}
 			return CHKADDITEM_EXIST;
@@ -6062,25 +6096,153 @@ char pc_checkadditem( const map_session_data* sd, t_itemid nameid, int32 amount 
 	return CHKADDITEM_NEW;
 }
 
-/*==========================================
- * Return number of available place in inventory
- * Each non stackable item will reduce place by 1
+/**
+ * [Stingor] La première case libre de la plage où `id` se range.
+ * @return La case, ou -1 quand la plage est pleine
+ */
+static int16 pc_inventory_free_slot( const map_session_data* sd, const item_data* id ){
+	int32 first, end;
+
+	pc_inventory_range( sd, id, first, end );
+
+	for( int32 i = first; i < end; i++ ){
+		if( sd->inventory.u.items_inventory[i].nameid == 0 ){
+			return static_cast<int16>( i );
+		}
+	}
+
+	return -1;
+}
+
+/**
+ * [Stingor] Les cases libres de [first, end). Sur seize bits : le sac de quête
+ * en compte plus que huit bits n'en tiennent.
+ */
+static uint16 pc_inventory_blank_between( const map_session_data* sd, int32 first, int32 end ){
+	uint16 blank = 0;
+
+	for( int32 i = first; i < end; i++ ){
+		if( sd->inventory.u.items_inventory[i].nameid == 0 ){
+			blank++;
+		}
+	}
+
+	return blank;
+}
+
+/**
+ * [Stingor] Les cases libres de la plage où `id` se range.
  * @param sd
+ * @param id
  * @return Number of empty slots
- *------------------------------------------*/
-uint8 pc_inventoryblank( const map_session_data* sd )
-{
-	uint16 i;
-	uint8 b;
+ */
+uint16 pc_inventoryblank( const map_session_data* sd, const item_data* id ){
+	int32 first, end;
 
 	nullpo_ret(sd);
 
-	for(i = 0, b = 0; i < sd->status.inventory_slots; i++){
-		if(sd->inventory.u.items_inventory[i].nameid == 0)
-			b++;
+	pc_inventory_range( sd, id, first, end );
+
+	return pc_inventory_blank_between( sd, first, end );
+}
+
+/*==========================================
+ * Return number of available place in the ORDINARY inventory
+ * Each non stackable item will reduce place by 1
+ * [Stingor] Le sac de quête se compte à part : pc_inventoryblank( sd, id ).
+ * @param sd
+ * @return Number of empty slots
+ *------------------------------------------*/
+uint16 pc_inventoryblank( const map_session_data* sd )
+{
+	return pc_inventoryblank( sd, nullptr );
+}
+
+void s_inventory_room::add( const item_data* id, int32 slots ){
+	// Un compte ne descend pas sous zéro : rendre plus de cases qu'il n'en a été
+	// compté (un drapeau rechargé entre le compte et le retour) ne doit pas
+	// laisser un crédit de places dans la plage.
+	if( pc_item_is_quest( id ) ){
+		this->quest = std::max<int32>( this->quest + slots, 0 );
+	}else{
+		this->ordinary = std::max<int32>( this->ordinary + slots, 0 );
+	}
+}
+
+bool s_inventory_room::fits( const map_session_data* sd ) const {
+	nullpo_retr( false, sd );
+
+	// Une plage où le lot ne demande rien ne se compte pas : elle peut être
+	// pleine sans que le lot soit refusé.
+	if( this->ordinary > 0 && pc_inventoryblank( sd ) < this->ordinary ){
+		return false;
 	}
 
-	return b;
+	if( this->quest > 0 && pc_inventory_blank_between( sd, QUEST_INVENTORY_START, MAX_INVENTORY ) < this->quest ){
+		return false;
+	}
+
+	return true;
+}
+
+/**
+ * [Stingor] Répartit le sac qui vient d'être chargé entre ses deux plages. La
+ * base ne retient pas la case d'un objet, et le char-server les tasse depuis la
+ * case 0 dans l'ordre de leurs rangées : c'est ici que les objets de quête
+ * rejoignent leur plage. L'ordre relatif est gardé dans chacune.
+ *
+ * Rien ne se perd. Ce qui déborde d'une plage (un objet dont la marque a changé
+ * dans la base) prend les cases libres de l'autre, et y reste tant que la
+ * sienne est pleine.
+ *
+ * À appeler AVANT pc_setinventorydata et pc_setequipindex, qui relèvent les
+ * cases.
+ */
+void pc_inventory_partition( map_session_data& sd ){
+#if QUEST_INVENTORY_SIZE > 0
+	// Le sac ordinaire ne s'ouvre jamais sur la plage de quête.
+	if( sd.status.inventory_slots > QUEST_INVENTORY_START ){
+		sd.status.inventory_slots = QUEST_INVENTORY_START;
+	}
+
+	struct item* items = sd.inventory.u.items_inventory;
+	std::vector<struct item> ordinary, quest;
+
+	for( int32 i = 0; i < MAX_INVENTORY; i++ ){
+		if( items[i].nameid == 0 ){
+			continue;
+		}
+
+		if( pc_item_is_quest( item_db.find( items[i].nameid ).get() ) ){
+			quest.push_back( items[i] );
+		}else{
+			ordinary.push_back( items[i] );
+		}
+	}
+
+	const size_t ordinary_kept = std::min<size_t>( ordinary.size(), QUEST_INVENTORY_START );
+	const size_t quest_kept = std::min<size_t>( quest.size(), QUEST_INVENTORY_SIZE );
+
+	memset( items, 0, sizeof( sd.inventory.u.items_inventory ) );
+
+	size_t ordinary_next = 0;
+	size_t quest_next = QUEST_INVENTORY_START;
+
+	for( size_t i = 0; i < ordinary_kept; i++ ){
+		items[ordinary_next++] = ordinary[i];
+	}
+	for( size_t i = 0; i < quest_kept; i++ ){
+		items[quest_next++] = quest[i];
+	}
+	// Les deux plages ne débordent jamais ensemble : le sac chargé tient dans le
+	// tableau, donc le surplus de l'une tient dans le reste de l'autre.
+	for( size_t i = ordinary_kept; i < ordinary.size() && quest_next < MAX_INVENTORY; i++ ){
+		items[quest_next++] = ordinary[i];
+	}
+	for( size_t i = quest_kept; i < quest.size() && ordinary_next < QUEST_INVENTORY_START; i++ ){
+		items[ordinary_next++] = quest[i];
+	}
+#endif
 }
 
 /**
@@ -6351,7 +6513,7 @@ enum e_additem_result pc_additem(map_session_data *sd,struct item *item,int32 am
 				if( amount > MAX_AMOUNT - sd->inventory.u.items_inventory[i].amount || ( id->stack.inventory && amount > id->stack.amount - sd->inventory.u.items_inventory[i].amount ) )
 					return ADDITEM_OVERAMOUNT;
 				// If the item is in the inventory already, but the player is not allowed to use that many slots anymore
-				if( i >= sd->status.inventory_slots ){
+				if( !pc_inventory_slot_open( sd, i ) ){
 					return ADDITEM_OVERAMOUNT;
 				}
 				sd->inventory.u.items_inventory[i].amount += amount;
@@ -6364,12 +6526,11 @@ enum e_additem_result pc_additem(map_session_data *sd,struct item *item,int32 am
  	}
 
 	if (i >= MAX_INVENTORY) {
-		i = pc_search_inventory(sd,0);
+		// [Stingor] Un objet de quête prend une case du sac de quête, tout autre
+		// une case ouverte du sac ordinaire : aucun ne déborde sur l'autre plage.
+		i = pc_inventory_free_slot( sd, id );
 		if( i < 0 )
 			return ADDITEM_OVERITEM;
-		if( i >= sd->status.inventory_slots ){
-			return ADDITEM_OVERITEM;
-		}
 
 		memcpy(&sd->inventory.u.items_inventory[i], item, sizeof(sd->inventory.u.items_inventory[0]));
 		// clear equip and equip switch fields first, just in case

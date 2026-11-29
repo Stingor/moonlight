@@ -422,6 +422,23 @@ struct s_qi_display {
 	e_questinfo_markcolor color;
 };
 
+class map_session_data;
+
+// [Stingor] LES CASES QU'UN LOT D'OBJETS À RECEVOIR OCCUPERA, comptées par plage
+// du sac (voir QUEST_INVENTORY_START, mmo.hpp) : un objet de quête ne prend
+// aucune case du sac ordinaire, et l'inverse. Qui compte les cases d'un lot
+// avant de le donner les additionne ici, puis demande `fits`.
+struct s_inventory_room {
+	int32 ordinary = 0;
+	int32 quest = 0;
+
+	/// Compte `slots` cases pour l'objet `id`, dans la plage où il se range.
+	/// Un nombre négatif rend des cases déjà comptées.
+	void add( const item_data* id, int32 slots );
+	/// Le sac de `sd` a-t-il ces cases libres, dans chacune des deux plages ?
+	bool fits( const map_session_data* sd ) const;
+};
+
 class map_session_data : public block_list {
 public:
 	struct unit_data ud;
@@ -965,6 +982,7 @@ public:
 		} item[10];
 		int32 zeny, weight;
 		uint8 inventory_space;
+		uint8 quest_inventory_space; ///< [Stingor] Les cases que l'échange prendra dans le sac de quête du partenaire
 	} deal;
 
 	bool party_creating; // whether the char is requesting party creation
@@ -1044,7 +1062,7 @@ public:
 		bool changed; // if true, should sync with charserver on next mailbox request
 		uint32 pending_weight;
 		int64 pending_zeny; ///< [Stingor] int64 : la somme de plusieurs courriers dépasse 2^32
-		uint16 pending_slots;
+		s_inventory_room pending_slots; ///< [Stingor] Par plage : une pièce jointe de quête n'attend aucune case ordinaire
 		uint32 dest_id;
 	} mail;
 
@@ -1675,7 +1693,11 @@ char pc_randomwarp(map_session_data *sd,clr_type type,bool ignore_mapflag = fals
 bool pc_memo(map_session_data* sd, int32 pos);
 
 char pc_checkadditem( const map_session_data* sd, t_itemid nameid, int32 amount );
-uint8 pc_inventoryblank( const map_session_data* sd );
+uint16 pc_inventoryblank( const map_session_data* sd );
+uint16 pc_inventoryblank( const map_session_data* sd, const item_data* id ); // [Stingor] dans la plage où `id` se range
+bool pc_item_is_quest( const item_data* id ); // [Stingor]
+void pc_inventory_range( const map_session_data* sd, const item_data* id, int32& first, int32& end ); // [Stingor]
+void pc_inventory_partition( map_session_data& sd ); // [Stingor]
 int16 pc_search_inventory( const map_session_data* sd, t_itemid nameid);
 char pc_payzeny(map_session_data *sd, int64 zeny, enum e_log_pick_type type, uint32 log_charid = 0);
 enum e_additem_result pc_additem(map_session_data *sd, struct item *item, int32 amount, e_log_pick_type log_type, bool favorite=false);

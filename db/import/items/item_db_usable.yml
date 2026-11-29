@@ -11800,13 +11800,15 @@ Body:
     AegisName: Abyss_itembox
     Name: Dragon Treasure
     Type: Usable
-    Weight: 100
+    Weight: 0
     Flags:
       Container: true
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
@@ -11845,13 +11847,15 @@ Body:
     AegisName: Odin_itembox
     Name: Odin Relic
     Type: Usable
-    Weight: 100
+    Weight: 0
     Flags:
       Container: true
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
       NoCart: true
+      NoStorage: true
       NoGuildStorage: true
       NoMail: true
       NoAuction: true

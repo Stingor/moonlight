@@ -243,6 +243,11 @@ BindOnEquip  - If the item is bound to the character upon equipping.
 DropAnnounce - If the item has a special announcement to self on drop.
 NoConsume    - If the item is consumed on use.
 DropEffect   - If the item has a special effect on the ground when dropped by a monster.
+QuestItem    - If the item is kept in the quest inventory: slots of their own that follow the
+               regular inventory and do not count against it (QUEST_INVENTORY_SIZE). Only for
+               stackable items that cannot be equipped. Scripts still find the item with
+               countitem/delitem. Takes effect the next time the character logs in.
+               A quest item weighs nothing: its Weight is reset to 0, with a warning.
 
 ---------------------------------------
 

@@ -751,6 +751,21 @@ uint64 ItemDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			if (!exists)
 				item->flag.dropEffect = DROPEFFECT_NONE;
 		}
+
+		// [Stingor] QuestItem : l'objet se range dans le sac de quête. Qu'il
+		// s'empile et ne se porte pas se vérifie en fin de chargement, une fois le
+		// type de l'objet arrêté par toutes ses entrées.
+		if (this->nodeExists(flagNode, "QuestItem")) {
+			bool active;
+
+			if (!this->asBool(flagNode, "QuestItem", active))
+				return 0;
+
+			item->flag.quest = active;
+		} else {
+			if (!exists)
+				item->flag.quest = false;
+		}
 	} else {
 		if (!exists) {
 			item->flag.buyingstore = false;
@@ -762,6 +777,7 @@ uint64 ItemDatabase::parseBodyNode(const ryml::NodeRef& node) {
 			if (!(item->flag.delay_consume & DELAYCONSUME_TEMP))
 				item->flag.delay_consume = DELAYCONSUME_NONE;
 			item->flag.dropEffect = DROPEFFECT_NONE;
+			item->flag.quest = false;
 		}
 	}
 
@@ -1133,6 +1149,21 @@ void ItemDatabase::loadingFinished(){
 			item->flag.delay_consume |= DELAYCONSUME_TEMP;
 		} else {
 			item->flag.delay_consume &= ~DELAYCONSUME_TEMP; // Remove delayed consumption flag if switching types
+		}
+
+		// [Stingor] Le sac de quête ne tient que des piles : une pièce d'équipement
+		// ou une munition s'y trouverait hors des cases où on la porte.
+		if( item->flag.quest && ( !itemdb_isstackable2( item.get() ) || item->type == IT_AMMO ) ){
+			ShowWarning( "Item %s (%u) is marked QuestItem, but only stackable items that cannot be equipped go to the quest inventory. Defaulting QuestItem to false.\n", item->name.c_str(), item->nameid );
+			item->flag.quest = false;
+		}
+
+		// [Stingor] Un objet de quête ne pèse rien. Presque aucun ne se range, ne se
+		// cède ni ne se jette : son poids resterait dans la jauge du joueur sans
+		// qu'il puisse jamais l'en sortir.
+		if( item->flag.quest && item->weight != 0 ){
+			ShowWarning( "Item %s (%u) is marked QuestItem and weighs %u, but quest items weigh nothing. Defaulting Weight to 0.\n", item->name.c_str(), item->nameid, item->weight );
+			item->weight = 0;
 		}
 
 		if( item->type == IT_WEAPON ){

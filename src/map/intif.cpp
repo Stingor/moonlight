@@ -3526,6 +3526,15 @@ static bool intif_parse_StorageReceived(int32 fd)
 		return false;
 	}
 
+	// [Stingor] Un char-server bâti avec un autre MAX_INVENTORY ne charge ni ne
+	// sauve les mêmes cases, et la structure garde pourtant la même taille : à la
+	// première sauvegarde, il effacerait de la base ce qu'il ne parcourt pas. Le
+	// sac est refusé, et le personnage n'entre pas.
+	if (type == TABLE_INVENTORY && p->max_amount != MAX_INVENTORY) {
+		ShowError("intif_parse_StorageReceived: the char-server was built with MAX_INVENTORY %d, this map-server with %d. Rebuild both servers together. (AID: %d)\n", p->max_amount, MAX_INVENTORY, account_id);
+		return false;
+	}
+
 	// [Stingor] Un AUTRE storage remplace celui en mémoire : rien de ce qui y a
 	// été modifié ne se perd. Il est sauvé tel quel avant d'être écrasé — la
 	// sauvegarde copie la structure dans le tampon d'envoi, et le char-server la
@@ -3548,6 +3557,9 @@ static bool intif_parse_StorageReceived(int32 fd)
 #ifdef BOUND_ITEMS
 			int32 j, idxlist[MAX_INVENTORY];
 #endif
+			// [Stingor] Les objets de quête rejoignent leur plage avant que quiconque
+			// ne relève une case.
+			pc_inventory_partition( *sd );
 			pc_setinventorydata( *sd );
 			pc_setequipindex(sd);
 			pc_check_expiration(sd);
@@ -3745,6 +3757,13 @@ bool intif_storage_save( const map_session_data* sd, const s_storage* stor )
 
 	nullpo_retr(false, sd);
 	nullpo_retr(false, stor);
+
+	// [Stingor] Un contenant que le char-server n'a jamais livré est resté à zéro
+	// depuis pc_authok, type compris : il n'y a rien à sauver. Le char-server
+	// écarte déjà une sauvegarde sans type ; la règle se dit ici pour qu'un sac
+	// refusé au chargement ne parte jamais vers lui.
+	if (stor->type == 0)
+		return false;
 
 	if (CheckForCharServer())
 		return false;

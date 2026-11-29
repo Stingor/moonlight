@@ -452,7 +452,10 @@ static void cashshop_read_db( void ){
 bool cashshop_buylist( map_session_data* sd, uint32 kafrapoints, int32 n, const PACKET_CZ_SE_PC_BUY_CASHITEM_LIST_sub* item_list ){
 	uint32 totalcash = 0;
 	uint32 totalweight = 0;
-	int32 i,new_;
+	int32 i;
+	// [Stingor] Les cases neuves, par plage du sac : un objet de quête n'en prend
+	// aucune du sac ordinaire.
+	s_inventory_room new_;
 
 	if( sd == nullptr || item_list == nullptr ){
 		clif_cashshop_result( sd, 0, CASHSHOP_RESULT_ERROR_UNKNOWN );
@@ -472,8 +475,6 @@ bool cashshop_buylist( map_session_data* sd, uint32 kafrapoints, int32 n, const 
 		Sql_ShowDebug( mmysql_handle );
 	}
 	Sql_FreeResult(mmysql_handle);
-
-	new_ = 0;
 
 	for( i = 0; i < n; ++i ){
 		t_itemid nameid = item_list[i].itemId;
@@ -534,7 +535,7 @@ bool cashshop_buylist( map_session_data* sd, uint32 kafrapoints, int32 n, const 
 				break;
 
 			case CHKADDITEM_NEW:
-				new_ += id->inventorySlotNeeded(quantity);
+				new_.add( id.get(), id->inventorySlotNeeded(quantity) );
 				break;
 
 			case CHKADDITEM_OVERAMOUNT:
@@ -549,7 +550,7 @@ bool cashshop_buylist( map_session_data* sd, uint32 kafrapoints, int32 n, const 
 	if( ( totalweight + sd->weight ) > sd->max_weight ){
 		clif_cashshop_result( sd, 0, CASHSHOP_RESULT_ERROR_INVENTORY_WEIGHT );
 		return false;
-	}else if( pc_inventoryblank( sd ) < new_ ){
+	}else if( !new_.fits( sd ) ){
 		clif_cashshop_result( sd, 0, CASHSHOP_RESULT_ERROR_INVENTORY_ITEMCNT );
 		return false;
 	}

@@ -7014,6 +7014,14 @@ enum e_moonclient_server_rule : uint16 {
 	// l'AJOUT EN COURS (quantité × poids) / 10, puis refuse au-delà. 0 : aucune
 	// limite. Un client qui ne la connaît pas ne peut que dire « trop lourd ».
 	MOONCLIENT_RULE_MAIL_ATTACHMENT_WEIGHT   = 32, ///< mail_attachment_weight
+	// Le sac de quête (QUEST_INVENTORY_START, mmo.hpp) : les objets marqués
+	// `Flags: QuestItem` s'y rangent, hors du sac ordinaire et de son compte.
+	// Aucune trame d'objet ne change : c'est la PLACE de l'objet qui dit où il
+	// est. La première place part numérotée comme dans ces trames (client_index),
+	// et les deux clés partent toujours ensemble. Un client qui ne les connaît
+	// pas range ces objets avec les autres.
+	MOONCLIENT_RULE_QUEST_INVENTORY_FIRST_SLOT = 33, ///< client_index( QUEST_INVENTORY_START )
+	MOONCLIENT_RULE_QUEST_INVENTORY_SIZE       = 34, ///< QUEST_INVENTORY_SIZE (0 : pas de sac de quête)
 };
 
 struct PACKET_ZC_MOONLIGHT_SERVER_RULES_entry {

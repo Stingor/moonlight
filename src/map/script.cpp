@@ -7538,8 +7538,9 @@ BUILDIN_FUNC(rentalcountitem)
  *------------------------------------------*/
 BUILDIN_FUNC(checkweight)
 {
-	int32 slots = 0;
-	int32 amount2 = 0; // [Stingor] int32 : une quantité va jusqu'à MAX_AMOUNT
+	// [Stingor] Les cases se comptent par plage du sac : un objet de quête n'en
+	// prend aucune du sac ordinaire.
+	s_inventory_room needed;
 	uint32 weight = 0, i, nbargs;
 	std::shared_ptr<item_data> id;
 	map_session_data* sd;
@@ -7553,7 +7554,6 @@ BUILDIN_FUNC(checkweight)
 		script_pushint(st,0);
 		return SCRIPT_CMD_FAILURE;
 	}
-	slots = pc_inventoryblank(sd); //nb of empty slot
 
 	for (i = 2; i < nbargs; i += 2) {
 		t_itemid nameid;
@@ -7589,20 +7589,11 @@ BUILDIN_FUNC(checkweight)
 				// item is already in inventory, but there is still space for the requested amount
 				break;
 			case CHKADDITEM_NEW:
-				if( itemdb_isstackable(nameid) ) {
-					// stackable
-					amount2++;
-					if( slots < amount2 ) {
-						script_pushint(st,0);
-						return SCRIPT_CMD_SUCCESS;
-					}
-				} else {
-					// non-stackable
-					amount2 += amount;
-					if( slots < amount2) {
-						script_pushint(st,0);
-						return SCRIPT_CMD_SUCCESS;
-					}
+				// One slot for a stackable item, one per piece otherwise
+				needed.add( id.get(), itemdb_isstackable(nameid) ? 1 : amount );
+				if( !needed.fits( sd ) ) {
+					script_pushint(st,0);
+					return SCRIPT_CMD_SUCCESS;
 				}
 				break;
 			case CHKADDITEM_OVERAMOUNT:
@@ -7618,9 +7609,11 @@ BUILDIN_FUNC(checkweight)
 BUILDIN_FUNC(checkweight2)
 {
 	//variable sub checkweight
-	int32 i = 0, slots = 0, weight = 0;
+	int32 i = 0, weight = 0;
 	int16 fail = 0;
-	int32 amount2 = 0; // [Stingor] int32 : une quantité va jusqu'à MAX_AMOUNT
+	// [Stingor] Les cases se comptent par plage du sac : un objet de quête n'en
+	// prend aucune du sac ordinaire.
+	s_inventory_room needed;
 
 	//variable for array parsing
 	struct script_data* data_it;
@@ -7664,7 +7657,6 @@ BUILDIN_FUNC(checkweight2)
 		fail = 1;
 	}
 
-	slots = pc_inventoryblank(sd);
 	for(i=0; i<nb_it; i++) {
 		t_itemid nameid = (t_itemid)get_val2_num( st, reference_uid( id_it, idx_it + i ), reference_getref( data_it ) );
 		int32 amount = (int32)get_val2_num( st, reference_uid( id_nb, idx_nb + i ), reference_getref( data_nb ) );
@@ -7693,16 +7685,10 @@ BUILDIN_FUNC(checkweight2)
 				// item is already in inventory, but there is still space for the requested amount
 				break;
 			case CHKADDITEM_NEW:
-				if( itemdb_isstackable(nameid) ) {// stackable
-					amount2++;
-					if( slots < amount2 )
-						fail = 1;
-				} else {// non-stackable
-					amount2 += amount;
-					if( slots < amount2 ) {
-						fail = 1;
-					}
-				}
+				// One slot for a stackable item, one per piece otherwise
+				needed.add( item_db.find( nameid ).get(), itemdb_isstackable(nameid) ? 1 : amount );
+				if( !needed.fits( sd ) )
+					fail = 1;
 				break;
 			case CHKADDITEM_OVERAMOUNT:
 				fail = 1;
@@ -23571,7 +23557,7 @@ BUILDIN_FUNC(getrandgroupitem) {
 		get_count = 1;
 	}
 
-	if( pc_inventoryblank( sd ) < get_count ){
+	if( pc_inventoryblank( sd, item_db.find( entry->nameid ).get() ) < get_count ){
 		ShowError( "buildin_getrandgroupitem: Not enough free space in inventory.\n" );
 		return SCRIPT_CMD_FAILURE;
 	}
