@@ -2069,7 +2069,7 @@ Body:
             Rate: 10000
           - Index: 21
             Item: Vila_Basement_Key
-            Rate: 1000
+            Rate: 10000
       - Monster: EP18_MD_DEMI_FREYJA_R
         Drops:
           - Index: 0
@@ -2140,7 +2140,7 @@ Body:
             Rate: 10000
           - Index: 22
             Item: Vila_Basement_Key
-            Rate: 1000
+            Rate: 10000
       - Monster: EP18_MD_SANARE_R
         Drops:
           - Index: 0
