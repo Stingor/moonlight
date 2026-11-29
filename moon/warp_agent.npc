@@ -1171,6 +1171,15 @@ L_Bijou:
 			warp_fct("thana_step", 154, 364);
 		}
 		case INST_TOMB_OF_REMORSE: { // Tombeau du Remords : la Princesse, a Dali02 (chaine 16461-16463)
+			// La Princesse de dali02 reste invisible tant que 16463 n'est pas posee :
+			// sans la chaine, on envoie a son debut (Princesse cachee a dali 123,88, niveau 220).
+			if( isbegin_quest(16463) == 0 ) {
+				mes "[ ^1F81D4" + strnpcinfo(0) + "^000000 ]";
+				mes "Le Tombeau du Remords se débloque par une courte quête.";
+				mes "La Princesse du Remords vous attend à Dali : avancez de quelques pas vers l'est pour la faire apparaître (niveau 220 requis).";
+				close2;
+				warp_fct("dali", 119, 88);
+			}
 			warp_fct("dali02", 76, 114);
 		}
 		case INST_TEMPLE_OF_THE_DEMON_GOD: { // Temple of Demon God
