@@ -1888,7 +1888,7 @@ L_Fields:
 		 "• Einbroch (ein_fild)" + LvRange(.wm_fld_ein$),          L_fld_ein,
 		 "• El Dicastes (dic_fild)" + LvRange(.wm_fld_dic$),       L_fld_dic,
 		 "• Geffen (gef_fild)" + LvRange(.wm_fld_gef$),            L_fld_gef,
-		 "• Grey Wolf (gw_fild)" + LvRange(.wm_gwf$),        L_fld_gwf,
+		 "• Gray Wolf (gw_fild)" + LvRange(.wm_gwf$),        L_fld_gwf,
 		 "• Hugel (hu_fild)" + LvRange(.wm_fld_hug$),              L_fld_hug,
 		 "• Kiwawa (Rockridge - rockrdg)" + LvRange(.wm_fld_roc$), L_fld_roc,
 		 "• Kunlun (Gonryun - gon_fild)" + LvRange(.wm_fld_gon$),  L_fld_gon,
