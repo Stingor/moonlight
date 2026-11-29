@@ -438,12 +438,14 @@ L_Instance:
 			.@col$ = ( instance_delay_cellar < gettimetick(2) ? "^000000" : "^FF0000" );
 		else if ( .@inst[.@i] == INST_GEFFEN_NIGHT_ARENA ) // delai tenu par GNA_Next, la quete 69990 n'est qu'un acces
 			.@col$ = ( GNA_Next > gettimetick(2) ? "^FF0000" : "^000000" );
-		else {
-			.@col$ = GetColor(.@cd[.@i]);
-			// la ligne couvre les deux modes, chacun avec son delai : elle rougit des que l'un court
-			if ( .@inst[.@i] == INST_GLASTHEIM_PURIFICATION && .@col$ == "^000000" )
-				.@col$ = GetColor(12461);
+		else if ( .@inst[.@i] == INST_GLASTHEIM_PURIFICATION ) {
+			// la ligne couvre les deux modes, chacun avec son delai :
+			// orange quand l'un court, rouge quand les deux courent
+			.@faits = (GetColor(12460) == "^FF0000") + (GetColor(12461) == "^FF0000");
+			.@col$ = ( .@faits == 2 ? "^FF0000" : ( .@faits == 1 ? "^FF8800" : "^000000" ) );
 		}
+		else
+			.@col$ = GetColor(.@cd[.@i]);
 		.@menu$ += .@col$ + "• " + replacestr(.@lbl$[.@i], ":", " -") + "^000000:";
 	}
 	.@menu$ += "• ^e64c00Menu Précédent.^000000";
