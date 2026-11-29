@@ -1245,7 +1245,14 @@ function GetMobs {
 // detour des qu'un de ses etages est a sa mesure. La couleur ouvre la plage sans
 // se refermer (chaque option du menu se lit seule) : 7 octets par entree, et le
 // menu Donjons reste sous les 2047 octets ou buildin_menu tronque.
+// Le menu Donjons appelle LvRange pour quelque 150 cartes en une seule passe,
+// au-dela des 20480 sauts que check_gotocount laisse entre deux pauses du
+// dialogue : la fonction suspend ce controle le temps de son calcul, borne par
+// les tableaux de cartes, et le rend tel qu'elle l'a trouve. Un seul parcours
+// des spawns par carte donne la plage et la moyenne (celle d'AvgLv).
 function LvRange {
+	.@was_free = freeloop();
+	freeloop(1);
 	.@obj = MD_IGNOREMELEE|MD_IGNOREMAGIC|MD_IGNORERANGED|MD_IGNOREMISC;
 	.@min = 0;
 	.@max = 0;
@@ -1255,25 +1262,24 @@ function LvRange {
 		for (.@k = 0; .@k < .@sz; .@k++) {
 			deletearray .@tmp$[0], getarraysize(.@tmp$);
 			explode(.@tmp$[0], getelementofarray(getarg(.@a), .@k), ",");
-			if (WarpaLvColor) {
-				.@avg = AvgLv(.@tmp$[0]);
-				if (.@avg > 0 && (.@nearest == 0 || max(.@avg - BaseLevel, BaseLevel - .@avg) < max(.@nearest - BaseLevel, BaseLevel - .@nearest)))
-					.@nearest = .@avg;
-			}
 			deletearray .@mobids[0], getarraysize(.@mobids);
 			deletearray .@mobnums[0], getarraysize(.@mobnums);
 			.@mobtotal = 0;
 			getmapspawns(.@tmp$[0]);
+			.@lvsum = 0;
+			.@lvcount = 0;
 			for (.@j = 0; .@j < getarraysize(.@mobids); .@j++) {
 				.@id = .@mobids[.@j];
+				if (IsChampion(.@id))
+					continue;
+				.@lv = getmonsterinfo(.@id, MOB_LV);
+				.@lvsum += .@lv * .@mobnums[.@j];
+				.@lvcount += .@mobnums[.@j];
 				.@mode = getmonsterinfo(.@id, MOB_MODE);
 				if (.@mode & MD_MVP || getmonsterinfo(.@id, MOB_MVPEXP) > 0)
 					continue;
 				if ((.@mode & .@obj) == .@obj)
 					continue;
-				if (IsChampion(.@id))
-					continue;
-				.@lv = getmonsterinfo(.@id, MOB_LV);
 				if (.@lv <= 0)
 					continue;
 				if (.@min == 0 || .@lv < .@min)
@@ -1281,8 +1287,14 @@ function LvRange {
 				if (.@lv > .@max)
 					.@max = .@lv;
 			}
+			if (WarpaLvColor && .@lvcount > 0) {
+				.@avg = .@lvsum / .@lvcount;
+				if (.@avg > 0 && (.@nearest == 0 || max(.@avg - BaseLevel, BaseLevel - .@avg) < max(.@nearest - BaseLevel, BaseLevel - .@nearest)))
+					.@nearest = .@avg;
+			}
 		}
 	}
+	freeloop(.@was_free);
 	if (.@max == 0)
 		return "";
 	if (.@min == .@max)
