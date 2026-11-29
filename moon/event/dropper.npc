@@ -70,22 +70,6 @@ OnTimer1000:
 		callfunc "announce2","Attention chance de drop cards, item communs et equippements multipliés par "+(getBattleFlag("mult_eventdrop")/100)+" pour 30min !!!",bc_all;
 	end;
 
-OnTimer900000:
-	if( eventdrop() )
-		callfunc "announce2","Il reste 15min d'event drop !!",bc_all;
-	end;
-OnTimer1200000:
-	if( eventdrop() )
-		Announce "Il reste 10min d'event drop !!",bc_all;
-	end;
-OnTimer1500000:
-	if( eventdrop() )
-		Announce "Il reste 5min d'event drop !!",bc_all;
-	end;
-OnTimer1740000:
-	if( eventdrop() )
-		Announce "Il reste 1min d'event drop !!",bc_all;
-	end;
 OnTimer1800000:
 	if( eventdrop() ) {
 		$eventdrop = 0;

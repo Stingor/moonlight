@@ -466,32 +466,12 @@ OnInit:
 	bindatcmd("eventexp",strnpcinfo(0)+"::OnCommand",80,99);
 	end;
 
-OnTimer900000:
-	if( eventexp() )
-		callfunc "announce2","Il reste 15min d'event exp !!",bc_all;
-	end;
-
-OnTimer1200000:
-	if( eventexp() )
-		Announce "Il reste 10min d'event exp !!",bc_all;
-	end;
-
-OnTimer1500000:
-	if( eventexp() )
-		Announce "Il reste 5min d'event exp !!",bc_all;
-	end;
-
-OnTimer1740000:
-	if( eventexp() )
-		Announce "Il reste 1min d'event exp !!",bc_all;
-	end;
-
 OnCommand:
 	if( !eventexp() ) {
 		$eventexp = gettimetick(2) + 1800;
 		$eventexprate = cap_value(atoi(.@atcmd_parameters$[0]), 200, 1000);
 		setBattleFlag "mult_eventexp", $eventexprate;
-		starteventexp();
+		starteventexp(1800);
 		setBattleFlag "party_even_share_bonus", 35;
 		// setBattleFlag "aoe_teleport_acd", 2000;
 		callfunc "announce2","Attention rates augmentées pour 30min, base & job "+(1000*(getBattleFlag("mult_eventexp")/100))+" et bonus party share 35%!",bc_all;
@@ -517,31 +497,11 @@ OnInit:
 	bindatcmd("eventdrop",strnpcinfo(0)+"::OnCommand",80,99);
 	end;
 
-OnTimer900000:
-	if( eventdrop() )
-		callfunc "announce2","Il reste 15min d'event drop !!",bc_all;
-	end;
-
-OnTimer1200000:
-	if( eventdrop() )
-		Announce "Il reste 10min d'event drop !!",bc_all;
-	end;
-
-OnTimer1500000:
-	if( eventdrop() )
-		Announce "Il reste 5min d'event drop !!",bc_all;
-	end;
-
-OnTimer1740000:
-	if( eventdrop() )
-		Announce "Il reste 1min d'event drop !!",bc_all;
-	end;
-
 OnCommand:
 	if( !eventdrop() ) {
 		$@qtyedropper = 0;
 		$eventdrop = gettimetick(2) + 1800;
-		starteventdrop();
+		starteventdrop(1800);
 		callfunc "announce2","Attention chance de drop cards, item communs et equippements multipliés par "+(getBattleFlag("mult_eventdrop")/100)+" pour 30min !!!",bc_all;
 		initnpctimer;
 		end;

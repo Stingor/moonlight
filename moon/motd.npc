@@ -72,36 +72,6 @@ OnMinute30:
 	}
 	end;
 
-OnTimer900000:
-	if( eventexp() )
-		announce "Il reste 45min d'event exp !!", bc_all;
-	end;
-
-OnTimer1800000:
-	if( eventexp() )
-		announce "Il reste 30min d'event exp !!", bc_all;
-	end;
-
-OnTimer2700000:
-	if( eventexp() )
-		announce "Il reste 15min d'event exp !!", bc_all;
-	end;
-
-OnTimer3000000:
-	if( eventexp() )
-		announce "Il reste 10min d'event exp !!", bc_all;
-	end;
-
-OnTimer3300000:
-	if( eventexp() )
-		announce "Il reste 5min d'event exp !!", bc_all;
-	end;
-
-OnTimer3540000:
-	if( eventexp() )
-		announce "Il reste 1min d'event exp !!", bc_all;
-	end;
-
 OnTimer3600000:
 	if( eventexp() ) {
 		stopeventexp();
