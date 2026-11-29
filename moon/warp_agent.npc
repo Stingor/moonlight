@@ -9,6 +9,7 @@ gonryun,165,129,3	script	Warp Agent::warp_agent	4_F_01,{
 	function LvRange;
 	function AvgLv;
 	function IsChampion;
+	function LvColor;
 	function IllusionMenu;
 	function QuestDunMenu;
 	.@npc_name$ = "[ ^1F81D4"+strnpcinfo(0)+"^000000 ]";
@@ -56,6 +57,7 @@ L_warpa:
 		"• ^2f9e8fÉpisodes (Clear Tickets)^000000", L_Episodes,
 		"• ^f279acRooms^000000", L_Rooms,
 		"• ^3655ffDétail des maps^000000 ("+(WarpaDetail?"^20ff1fON":"^ff0000OFF")+"^000000)", L_Option,
+		"• ^3655ffCouleur selon mon niveau^000000 ("+(WarpaLvColor?"^20ff1fON":"^ff0000OFF")+"^000000)", L_OptionLvColor,
 		.@save$, L_Save;
 	warp_fct(lastm_warpa$, lastx_warpa, lasty_warpa);
 	end;
@@ -65,6 +67,9 @@ L_Episodes:
 	goto L_warpa;
 L_Option:
 	WarpaDetail = !WarpaDetail;
+	goto L_warpa;
+L_OptionLvColor:
+	WarpaLvColor = !WarpaLvColor;
 	goto L_warpa;
 L_Invasion:
 	warp_fct($mapinvasion$);
@@ -1234,18 +1239,27 @@ function GetMobs {
 // IsChampion). Les objets aussi : quatre
 // modes Ignore* = 1 degat par coup (plantes, champignons, cristaux, Emperium),
 // sans quoi Louyang et ses pareils commenceraient au niveau 1. Lue a chaque affichage,
-// elle suit les spawns charges et les cartes peuplees par script. Sans code
-// couleur : buildin_menu tronque au-dela de 2047 octets, et le menu Donjons
-// (49 entrees) y passerait.
+// elle suit les spawns charges et les cartes peuplees par script.
+// Avec l'option WarpaLvColor, la plage prend la couleur (LvColor) de la carte du
+// groupe dont le niveau moyen est le plus proche du joueur : un donjon vaut le
+// detour des qu'un de ses etages est a sa mesure. La couleur ouvre la plage sans
+// se refermer (chaque option du menu se lit seule) : 7 octets par entree, et le
+// menu Donjons reste sous les 2047 octets ou buildin_menu tronque.
 function LvRange {
 	.@obj = MD_IGNOREMELEE|MD_IGNOREMAGIC|MD_IGNORERANGED|MD_IGNOREMISC;
 	.@min = 0;
 	.@max = 0;
+	.@nearest = 0;
 	for (.@a = 0; .@a < getargcount(); .@a++) {
 		.@sz = getarraysize(getarg(.@a));
 		for (.@k = 0; .@k < .@sz; .@k++) {
 			deletearray .@tmp$[0], getarraysize(.@tmp$);
 			explode(.@tmp$[0], getelementofarray(getarg(.@a), .@k), ",");
+			if (WarpaLvColor) {
+				.@avg = AvgLv(.@tmp$[0]);
+				if (.@avg > 0 && (.@nearest == 0 || max(.@avg - BaseLevel, BaseLevel - .@avg) < max(.@nearest - BaseLevel, BaseLevel - .@nearest)))
+					.@nearest = .@avg;
+			}
 			deletearray .@mobids[0], getarraysize(.@mobids);
 			deletearray .@mobnums[0], getarraysize(.@mobnums);
 			.@mobtotal = 0;
@@ -1272,8 +1286,8 @@ function LvRange {
 	if (.@max == 0)
 		return "";
 	if (.@min == .@max)
-		return " (LV " + .@min + ")";
-	return " (LV " + .@min + "-" + .@max + ")";
+		return LvColor(.@nearest) + " (LV " + .@min + ")";
+	return LvColor(.@nearest) + " (LV " + .@min + "-" + .@max + ")";
 }
 
 // Niveau moyen des monstres d'une carte (ARG0), pondere par leur nombre : le
@@ -1304,6 +1318,28 @@ function IsChampion {
 	.@first_champion_id = 2603;
 	.@last_champion_id = 2913;
 	return (getarg(0) >= .@first_champion_id && getarg(0) <= .@last_champion_id);
+}
+
+// Couleur d'un niveau de monstres (ARG0) au regard du BaseLevel du joueur, si
+// l'option WarpaLvColor est active ; "" sinon, ou pour un niveau inconnu (0).
+// Le serveur n'applique aucune penalite d'experience selon l'ecart de niveau :
+// les bandes disent la difficulte, pas un taux. Vert de 10 niveaux sous le
+// joueur a 5 au-dessus, orange jusqu'a 15 au-dessus, rouge au-dela, bleu plus de
+// 10 niveaux sous lui.
+function LvColor {
+	if (!WarpaLvColor || getarg(0) <= 0)
+		return "";
+	.@weaker_max = 10;
+	.@stronger_ok = 5;
+	.@stronger_max = 15;
+	.@diff = getarg(0) - BaseLevel;
+	if (.@diff > .@stronger_max)
+		return "^E02020";
+	if (.@diff > .@stronger_ok)
+		return "^E07800";
+	if (.@diff + .@weaker_max < 0)
+		return "^4A90D0";
+	return "^20A020";
 }
 
 // ARG0..N = tableaux de cartes (.wm_*$) ; builds a menu with getmapname, calls warp_fct on selection
@@ -1348,7 +1384,7 @@ function IllusionMenu {
 		.@label$ = getmapname(.@mname$[.@i]) + " (" + .@mname$[.@i] + ")";
 		if (.@staff || (BaseLevel >= .@minlv[.@i] && .@open[.@i])) {
 			if (.@avglv[.@i] > 0)
-				.@label$ += " ~LV" + .@avglv[.@i];
+				.@label$ += LvColor(.@avglv[.@i]) + " ~LV" + .@avglv[.@i];
 			.@sel$ += "• " + .@label$;
 		} else if (BaseLevel < .@minlv[.@i])
 			.@sel$ += "^999999• " + .@label$ + " [niv. " + .@minlv[.@i] + "]^000000";
@@ -1513,7 +1549,7 @@ function QuestDunMenu {
 		.@label$ = getmapname(.@mname$[.@i]) + " (" + .@mname$[.@i] + ")";
 		if (.@staff || (BaseLevel >= .@minlv[.@i] && .@open[.@i])) {
 			if (.@avglv[.@i] > 0)
-				.@label$ += " ~LV" + .@avglv[.@i];
+				.@label$ += LvColor(.@avglv[.@i]) + " ~LV" + .@avglv[.@i];
 			.@sel$ += "• " + .@label$;
 		} else if (BaseLevel < .@minlv[.@i])
 			.@sel$ += "^999999• " + .@label$ + " [niv. " + .@minlv[.@i] + "]^000000";
@@ -1573,7 +1609,7 @@ function WarpMenu {
 	if (WarpaDetail) clear;
 	for (.@i = 0; .@i < .@n; .@i++) {
 		if (.@i > 0) .@sel$ += ":";
-		.@avglv$ = .@avglv[.@i] > 0 ? " ~LV" + .@avglv[.@i] : "";
+		.@avglv$ = .@avglv[.@i] > 0 ? LvColor(.@avglv[.@i]) + " ~LV" + .@avglv[.@i] : "";
 		.@sel$ += "• " + getmapname(.@mname$[.@i]) + " (" + .@mname$[.@i] + ")" + .@avglv$;
 		if (WarpaDetail) GetMobs(.@mname$[.@i]);
 	}
@@ -1825,7 +1861,9 @@ L_Fields:
 	clear;
 	mes .@npc_name$;
 	mes "Sélectionnez le <<Field>> de votre choix :";
-	setdialogsize(300,80);
+	if (WarpaLvColor)
+		mes "^20A020Vert^000000 : à votre niveau. ^E07800Orange^000000 : plus fort. ^E02020Rouge^000000 : trop fort. ^4A90D0Bleu^000000 : trop faible.";
+	setdialogsize(300, WarpaLvColor ? 120 : 80);
 	// Ajouter un field: une ligne dans le menu + un label L_fld_xxx ci-dessous
 	// + son tableau .wm_fld_xxx$ dans OnInit
 	menu "• Amatsu (ama_fild)" + LvRange(.wm_fld_ama$),           L_fld_ama,
@@ -1966,7 +2004,9 @@ L_Donjons:
 	clear;
 	mes .@npc_name$;
 	mes "Sélectionnez le donjon de votre choix puis le niveau que vous désirez.";
-	setdialogsize(280,120);
+	if (WarpaLvColor)
+		mes "^20A020Vert^000000 : à votre niveau. ^E07800Orange^000000 : plus fort. ^E02020Rouge^000000 : trop fort. ^4A90D0Bleu^000000 : trop faible.";
+	setdialogsize(280, WarpaLvColor ? 160 : 120);
 	menu "• Abbey Donjon" + LvRange(.wm_abb$),L_abb,
 		 "• Amicitia" + LvRange(.wm_ami$),L_ami,
 		 "• Abyss Lake" + LvRange(.wm_aby$),L_aby,
