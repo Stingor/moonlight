@@ -16694,7 +16694,7 @@ OnTouch_:
 		mes "I'll tell you where the laboratory Yai is.";
 		mes "If you follow this road and head east...";
 		mes "it's where I marked. ";
-		viewpoint 1,237,307,1,0x0A82FF;
+		viewpoint 1,307,237,1,0x0A82FF;
 		next;
 		mes "[Hisie]";
 		mes "You have the materials for experiment, right?";
