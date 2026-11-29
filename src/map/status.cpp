@@ -1340,7 +1340,10 @@ int32 status_set_maxhp(block_list *bl, uint32 maxhp, int32 flag)
 	if (maxhp == status->max_hp)
 		return 0;
 
-	heal = maxhp - status->max_hp;
+	// [Stingor] L'écart se calcule en 64 bits signés : en `uint32`, un maximum
+	// qui BAISSE s'enroule en un soin de quatre milliards, la vie déborde le
+	// nouveau maximum, et le retrait qui suit, borné à INT_MAX, n'y suffit pas.
+	heal = static_cast<int64>(maxhp) - static_cast<int64>(status->max_hp);
 	status->max_hp = maxhp;
 
 	if (heal > 0)
