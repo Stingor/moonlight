@@ -16824,7 +16824,7 @@ icecastle,59,123,6	script	Koraryo#icecastle	EP19_NPC_IWIN,{
 			mes "<NAVI>[Ice Castle]<INFO>icecastle,213,174,0,101,0</INFO></NAVI>";
 			mes "If you click, I'll give you directions. You may be wondering where you want to go, so I'll Mark it on the minimap as well!";
 			mes "Do you need guidance elsewhere?";
-			viewpoint 0,213,174,1,0x0A82FF;
+			viewpoint 1,213,174,0,0x0A82FF;
 			break;
 		case 2:
 			mes "[Koraryo]";
@@ -16838,31 +16838,31 @@ icecastle,59,123,6	script	Koraryo#icecastle	EP19_NPC_IWIN,{
 			mes "<NAVI>[Vellgunde Lab]<INFO>icas_in,167,61,0,101,0</INFO></NAVI>";
 			mes "If you click, I will guide you. In Vellgunde's lab, a man named Maram said that he was selling everything necessary for adventurers.";
 			mes "Do you need guidance elsewhere?";
-			viewpoint 2,186,222,1,0x008080;
+			viewpoint 1,186,222,2,0x008080;
 			break;
 		case 4:
 			mes "[Koraryo]";
 			mes "<NAVI>[Restaurant]<INFO>icecastle,124,171,0,101,0</INFO></NAVI>";
 			mes "If you click this, I will guide you. The restaurant also runs a daycare center for working Iwin. They take the kids because they are cute and then they wear eye drops!!";
 			mes "Do you need guidance elsewhere?";
-			viewpoint 3,124,171,1,0xFF1493;
+			viewpoint 1,124,171,3,0xFF1493;
 			break;
 		case 5:
 			mes "[Koraryo]";
 			mes "<NAVI>[B&B]<INFO>icecastle,64,224,0,101,0</INFO></NAVI>";
 			mes "Click on this and I will guide you. Oh! If you want to stay overnight, ask the owner of the house on the roof if accommodation is available.";
 			mes "Do you need guidance elsewhere?";
-			viewpoint 4,64,224,1,0x8B4513;
+			viewpoint 1,64,224,4,0x8B4513;
 			break;
 		case 6:
 			mes "[Koraryo]";
 			mes "The Mark has been removed!";
 			mes "Do you need any other help?";
-			viewpoint 0,1,1,2,0xFFFFFF;
-			viewpoint 1,1,1,2,0xFFFFFF;
+			viewpoint 2,1,1,0,0xFFFFFF;
+			viewpoint 2,1,1,1,0xFFFFFF;
 			viewpoint 2,1,1,2,0xFFFFFF;
-			viewpoint 3,1,1,2,0xFFFFFF;
-			viewpoint 4,1,1,2,0xFFFFFF;
+			viewpoint 2,1,1,3,0xFFFFFF;
+			viewpoint 2,1,1,4,0xFFFFFF;
 			break;
 		case 7:
 			mes "[Koraryo]";
