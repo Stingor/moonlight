@@ -14772,8 +14772,10 @@ ecl_in03,41,90,3	script	Mayor Jun Kardui#tl01	4_M_FARIYKING,{
 		completequest 7427;
 		ep14_2_mylord = 12;
 		getexp 200000,200000;
+		goto L_ep14_2_mylord12;
 	}
 	else if (ep14_2_mylord == 12) {
+L_ep14_2_mylord12:
 		cutin "kardui01",1;
 		mes "How do you like staying in Eclage?";
 		mes "Since you people don't have wings, we've made roads for your convenience...";
@@ -14794,8 +14796,10 @@ ecl_in03,41,90,3	script	Mayor Jun Kardui#tl01	4_M_FARIYKING,{
 		mes "[Kardui]";
 		mes "So, the two of us should build good relationships.";
 		ep14_2_mylord = 13;
+		goto L_ep14_2_mylord13;
 	}
 	else if (ep14_2_mylord == 13) {
+L_ep14_2_mylord13:
 		if (BaseLevel < 120) {
 			cutin "kardui01",1;
 			mes "I was going to tell you when we first met,";
