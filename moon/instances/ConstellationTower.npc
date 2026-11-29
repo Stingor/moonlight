@@ -345,21 +345,32 @@ OnSummon:
 		case 4: .@x1 = 266; .@y1 = 177; .@x2 = 275; .@y2 = 217; break;
 		case 5: .@x1 = 350; .@y1 = 177; .@x2 = 360; .@y2 = 217; break;
 	}
+	// La reduction des degats recus croit avec l'etage, a 10 % par niveau :
+	// aucune sur les premiers etages, 90 % au dernier.
+	.@floor_count = 75;
+	.@relieve_level_max = 9;
+	.@relieve_level = .@floor * .@relieve_level_max / .@floor_count;
 	for ( .@i = 0; .@i < getarraysize(.@T$); ++.@i ){
 		areamonster .@map$,.@x1,.@y1,.@x2,.@y2,"--ja--",atoi(.@T$[.@i]),1,.@event$;
-		unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",9;
+		if(.@relieve_level) unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",.@relieve_level;
 	}
 	if(.@floor % 5 == 0){
 		areamonster .@map$,365,207,375,218,"--ja--",get_instance_var("floor_" + .@floor + "_mvp"),1,.@event2$;
-		unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",9;
+		if(.@relieve_level) unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",.@relieve_level;
 	}
+	mapannounce .@map$,"Floor " + .@floor + " : " + mobcount(.@map$,.@event$) + " monsters to defeat to lift the seal.",bc_map,0xCCFF99;
 end;
 
 OnMobKill:
 	.@map$ = get_instance_var("map$");
 	.@event$ = instance_npcname(strnpcinfo(0)) + "::OnMobKill";
-	if(!mobcount(.@map$,.@event$))
-		set_instance_var("unlocked_" + get_instance_var("area"),1);
+	.@remaining = mobcount(.@map$,.@event$);
+	if(.@remaining){
+		mapannounce .@map$,"Floor " + get_instance_var("floor") + " : " + .@remaining + " monster" + (.@remaining > 1 ? "s" : "") + " left.",bc_map,0xCCFF99;
+		end;
+	}
+	set_instance_var("unlocked_" + get_instance_var("area"),1);
+	mapannounce .@map$,"Floor " + get_instance_var("floor") + " : all monsters are defeated, the seal is lifted.",bc_map,0xCCFF99;
 end;
 
 OnBossKill: //Nothing happens when you kill the boss, you can unlock the floor without killing it
