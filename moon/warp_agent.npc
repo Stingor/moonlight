@@ -7,6 +7,8 @@ gonryun,165,129,3	script	Warp Agent::warp_agent	4_F_01,{
 	function GetMobs;
 	function WarpMenu;
 	function LvRange;
+	function AvgLv;
+	function IsChampion;
 	function IllusionMenu;
 	function QuestDunMenu;
 	.@npc_name$ = "[ ^1F81D4"+strnpcinfo(0)+"^000000 ]";
@@ -1228,7 +1230,8 @@ function GetMobs {
 
 // Plage de niveau des monstres des cartes recues (tableaux .wm_*$, "carte" ou
 // "carte,x,y"), pour les menus Donjons et Fields. Les MVP en sont exclus : un
-// boss unique ecraserait la plage d'un donjon entier. Les objets aussi : quatre
+// boss unique ecraserait la plage d'un donjon entier. Les champions aussi (voir
+// IsChampion). Les objets aussi : quatre
 // modes Ignore* = 1 degat par coup (plantes, champignons, cristaux, Emperium),
 // sans quoi Louyang et ses pareils commenceraient au niveau 1. Lue a chaque affichage,
 // elle suit les spawns charges et les cartes peuplees par script. Sans code
@@ -1254,6 +1257,8 @@ function LvRange {
 					continue;
 				if ((.@mode & .@obj) == .@obj)
 					continue;
+				if (IsChampion(.@id))
+					continue;
 				.@lv = getmonsterinfo(.@id, MOB_LV);
 				if (.@lv <= 0)
 					continue;
@@ -1269,6 +1274,36 @@ function LvRange {
 	if (.@min == .@max)
 		return " (LV " + .@min + ")";
 	return " (LV " + .@min + "-" + .@max + ")";
+}
+
+// Niveau moyen des monstres d'une carte (ARG0), pondere par leur nombre : le
+// "~LV" des menus. Les champions n'y comptent pas : trop peu nombreux pour dire
+// ou l'on gagne son experience, et plus hauts que le reste de la carte. 0 si la
+// carte n'a aucun autre monstre.
+function AvgLv {
+	.@mobtotal = 0;
+	getmapspawns(getarg(0));
+	.@lvsum = 0;
+	.@lvcount = 0;
+	for (.@j = 0; .@j < getarraysize(.@mobids); .@j++) {
+		if (IsChampion(.@mobids[.@j]))
+			continue;
+		.@lvsum += getmonsterinfo(.@mobids[.@j], MOB_LV) * .@mobnums[.@j];
+		.@lvcount += .@mobnums[.@j];
+	}
+	if (.@lvcount == 0)
+		return 0;
+	return .@lvsum / .@lvcount;
+}
+
+// Un monstre champion (ARG0 = son id) : Swift, Solid, Ringleader, Furious ou
+// Elusive (AegisName C1_ a C5_). Ils occupent seuls, et sans trou, les ids 2603
+// a 2913. Le nom ne suffit pas : Solid Icicle et Solid Earth Spirit sont des
+// monstres ordinaires.
+function IsChampion {
+	.@first_champion_id = 2603;
+	.@last_champion_id = 2913;
+	return (getarg(0) >= .@first_champion_id && getarg(0) <= .@last_champion_id);
 }
 
 // ARG0..N = tableaux de cartes (.wm_*$) ; builds a menu with getmapname, calls warp_fct on selection
@@ -1302,17 +1337,7 @@ function IllusionMenu {
 			setd .@k$, 1;
 		.@open[.@i] = (.@prog[.@i] >= .@need[.@i] || getd(.@k$));
 
-		deletearray .@mobids[0], getarraysize(.@mobids);
-		deletearray .@mobnums[0], getarraysize(.@mobnums);
-		.@mobtotal = 0;
-		getmapspawns(.@mname$[.@i]);
-		.@avglv[.@i] = 0;
-		if (.@mobtotal > 0) {
-			.@lvsum = 0;
-			for (.@j = 0; .@j < getarraysize(.@mobids); .@j++)
-				.@lvsum += getmonsterinfo(.@mobids[.@j], MOB_LV) * .@mobnums[.@j];
-			.@avglv[.@i] = .@lvsum / .@mobtotal;
-		}
+		.@avglv[.@i] = AvgLv(.@mname$[.@i]);
 	}
 
 	.@sel$ = "";
@@ -1477,17 +1502,7 @@ function QuestDunMenu {
 	.@staff = (getgroupid() >= 99);
 
 	for (.@i = 0; .@i < .@n; .@i++) {
-		deletearray .@mobids[0], getarraysize(.@mobids);
-		deletearray .@mobnums[0], getarraysize(.@mobnums);
-		.@mobtotal = 0;
-		getmapspawns(.@mname$[.@i]);
-		.@avglv[.@i] = 0;
-		if (.@mobtotal > 0) {
-			.@lvsum = 0;
-			for (.@j = 0; .@j < getarraysize(.@mobids); .@j++)
-				.@lvsum += getmonsterinfo(.@mobids[.@j], MOB_LV) * .@mobnums[.@j];
-			.@avglv[.@i] = .@lvsum / .@mobtotal;
-		}
+		.@avglv[.@i] = AvgLv(.@mname$[.@i]);
 	}
 
 	.@sel$ = "";
@@ -1549,16 +1564,7 @@ function WarpMenu {
 
 	// Phase 1 : collecte spawns et LV moyen
 	for (.@i = 0; .@i < .@n; .@i++) {
-		deletearray .@mobids[0], getarraysize(.@mobids);
-		deletearray .@mobnums[0], getarraysize(.@mobnums);
-		.@mobtotal = 0;
-		getmapspawns(.@mname$[.@i]);
-		if (.@mobtotal > 0) {
-			.@lvsum = 0;
-			for (.@j = 0; .@j < getarraysize(.@mobids); .@j++)
-				.@lvsum += getmonsterinfo(.@mobids[.@j], MOB_LV) * .@mobnums[.@j];
-			.@avglv[.@i] = .@lvsum / .@mobtotal;
-		}
+		.@avglv[.@i] = AvgLv(.@mname$[.@i]);
 	}
 
 	// Phase 2 : construction menu et affichage detail
