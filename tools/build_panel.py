@@ -52,6 +52,10 @@ SYMBOLS_CONFIGURATION = "Release"
 # Une ligne de la sortie MSBuild qui contient l'un de ces motifs passe en rouge.
 ERROR_MARKERS = (": error ", ": fatal error ", "CMake Error", "FAILED:")
 WARNING_MARKERS = (": warning ", "CMake Warning")
+# Le client déposé dans l'installation, et l'option qui lui fait sauter la mise
+# à jour : ni miroir interrogé, ni fichier du jeu réécrit.
+CLIENT_EXE = "MoonClient.exe"
+NO_PATCH_FLAG = "--no-patch"
 
 BOOL_OPTIONS = {
     # clé .ini : (défaut, libellé)
@@ -272,6 +276,8 @@ class BuildWindow:
             ttk.Button(actions, text="Vérifier les tables générées", command=self._verify_tables),
             ttk.Button(actions, text="Miroir (à blanc)", command=lambda: self._mirror(False)),
             ttk.Button(actions, text="Publier le miroir…", command=lambda: self._mirror(True)),
+            ttk.Button(actions, text="▶ Jouer", command=lambda: self._launch_client(False)),
+            ttk.Button(actions, text="▶ Jouer sans patch", command=lambda: self._launch_client(True)),
         ]
         for b in self.tool_btns:
             b.pack(side="left", padx=4)
@@ -526,6 +532,26 @@ class BuildWindow:
         repo = self._repo()
         self._run_single(Step("Tables générées",
                               (python, os.path.join(repo, "scripts", "regen_all.py"), "--verifier"), repo))
+
+    def _launch_client(self, no_patch):
+        """Lance le client de l'installation, détaché du panneau. Ses boutons se
+        grisent pendant une chaîne : un dépôt ne remplace pas un exe qui tourne."""
+        install = self.paths["installation"].get().strip()
+        exe = os.path.join(install, CLIENT_EXE)
+        if not os.path.isfile(exe):
+            self._write(f"Client introuvable : {exe}", "fail")
+            return
+        argv = [exe, NO_PATCH_FLAG] if no_patch else [exe]
+        try:
+            # Le dossier courant est l'installation : le client y écrit son
+            # journal et ses rapports de plantage.
+            subprocess.Popen(argv, cwd=install, close_fds=True,
+                             creationflags=subprocess.DETACHED_PROCESS
+                             | subprocess.CREATE_NEW_PROCESS_GROUP)
+        except OSError as exc:
+            self._write(f"Lancement impossible : {exc}", "fail")
+            return
+        self._write(f"── Client lancé  > {subprocess.list2cmdline(argv)}", "cmd")
 
     def _open_build_dir(self):
         path = self._build_dir()
