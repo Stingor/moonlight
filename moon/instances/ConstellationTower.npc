@@ -468,6 +468,9 @@ end;
 					mes "This is an important decision to make, please think wisely.";
 					end;
 				}
+				// La breche du 25e mene a Naght Sieger, quel que soit le choix
+				// fait plus tot sur un etage encore scelle.
+				set_instance_var("mode",0);
 				instance_warpall instance_mapname("3@ch_t"),32,17,instance_id();
 				end;
 
@@ -491,6 +494,7 @@ end;
 					mes "This is an important decision to make, please think wisely.";
 					end;
 				}
+				set_instance_var("mode",1);
 				instance_warpall instance_mapname("3@ch_t"),32,17,instance_id();
 				end;
 
@@ -500,6 +504,7 @@ end;
 		}
 	}
 	if ( get_instance_var("floor") == 75 ) {
+		set_instance_var("mode", 2);
 		set_instance_var("HP", 3);
 		set_instance_var("ATK", 3);
 		set_instance_var("RECO", 3);
