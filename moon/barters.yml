@@ -2834,6 +2834,11 @@ Body:
           - Index: 1
             Item: Amber
             Amount: 1
+      # Seule source de la Benediction du forgeron : la Poussiere d'Etel benie et
+      # l'interface de raffinage (+8 a +10) la consomment.
+      - Index: 6
+        Item: Blacksmith_Blessing
+        Zeny: 500000
   # Episode 19 : le parchemin de deguisement Rgan de la chaine (PR rAthena #8527). Les autres
   # barters de l'episode attendent le lot economie.
   - Name: barter_Ep19_Rgan_Scroll

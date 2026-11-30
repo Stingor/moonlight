@@ -27,6 +27,7 @@ gon_in,93,20,4	script	Sratos::grade_gon	4_JP_GARM_H,{
 		mes .@npc_name$;
 		mes "De la Poussière d'Etel, un joyau de base et quelques zenys,";
 		mes "et je vous les change en joyaux d'Etel.";
+		mes "Je vends aussi la Bénédiction du forgeron, 500 000 zenys.";
 		close2;
 		callshop "EnchantGradeExchange";
 		end;
