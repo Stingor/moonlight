@@ -9714,3 +9714,178 @@ Body:
       bonus2 bMagicAddRace,RC_Player_Human,-.@val;
       bonus2 bMagicAddRace,RC_Player_Doram,-.@val;
       bonus bDelayrate,-10;
+  # Combos amont manquants, lot 1/1 (port_combos.py, controle 8 d'audit_episode)
+  - Combos:
+      - Combo:
+          - Overwhelm_Str_Armor
+          - Temporal_Str_Boots_
+      - Combo:
+          - Overwhelm_Str_Armor
+          - Modified_Str_Boots_
+    Script: |
+      bonus2 bAddClass,Class_All,10;
+      .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
+      if (.@r >= 15) {
+         bonus2 bIgnoreDefRaceRate,RC_Brute,20;
+         bonus2 bIgnoreDefRaceRate,RC_Demon,20;
+      }
+  - Combos:
+      - Combo:
+          - Overwhelm_Int_Armor
+          - Temporal_Int_Boots_
+      - Combo:
+          - Overwhelm_Int_Armor
+          - Modified_Int_Boots_
+    Script: |
+      bonus bMatkRate,10;
+      .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
+      if (.@r >= 15) {
+         bonus2 bIgnoreMdefRaceRate,RC_Brute,20;
+         bonus2 bIgnoreMdefRaceRate,RC_Demon,20;
+      }
+  - Combos:
+      - Combo:
+          - Overwhelm_Luk_Armor
+          - Temporal_Luk_Boots_
+      - Combo:
+          - Overwhelm_Luk_Armor
+          - Modified_Luk_Boots_
+    Script: |
+      bonus bCritAtkRate,10;
+      .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
+      if (.@r >= 15) {
+         bonus2 bIgnoreDefRaceRate,RC_Brute,20;
+         bonus2 bIgnoreDefRaceRate,RC_Demon,20;
+      }
+  - Combos:
+      - Combo:
+          - Overwhelm_Vit_Armor
+          - Temporal_Vit_Boots_
+      - Combo:
+          - Overwhelm_Vit_Armor
+          - Modified_Vit_Boots_
+    Script: |
+      bonus bMaxHPrate,10;
+      .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
+      if (.@r >= 15) {
+         bonus2 bIgnoreDefRaceRate,RC_Brute,20;
+         bonus2 bIgnoreDefRaceRate,RC_Demon,20;
+      }
+  - Combos:
+      - Combo:
+          - Overwhelm_Agi_Armor
+          - Temporal_Agi_Boots_
+      - Combo:
+          - Overwhelm_Agi_Armor
+          - Modified_Agi_Boots_
+    Script: |
+      bonus bAspd,1;
+      .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
+      if (.@r >= 15) {
+         bonus2 bIgnoreDefRaceRate,RC_Brute,20;
+         bonus2 bIgnoreDefRaceRate,RC_Demon,20;
+      }
+  - Combos:
+      - Combo:
+          - Overwhelm_Dex_Armor
+          - Temporal_Dex_Boots_
+      - Combo:
+          - Overwhelm_Dex_Armor
+          - Modified_Dex_Boots_
+    Script: |
+      bonus bLongAtkRate,5;
+      .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
+      if (.@r >= 15) {
+         bonus2 bIgnoreDefRaceRate,RC_Brute,20;
+         bonus2 bIgnoreDefRaceRate,RC_Demon,20;
+      }
+  - Combos:
+      - Combo:
+          - Temporal_M_Str
+          - Temporal_Str_Boots_
+      - Combo:
+          - Temporal_M_Str
+          - Modified_Str_Boots_
+    Script: |
+      bonus bBaseAtk,50;
+      if (getequiprefinerycnt(EQI_SHOES) >= 10) {
+         bonus2 bIgnoreDefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreDefRaceRate,RC_Brute,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Brute,30;
+      }
+  - Combos:
+      - Combo:
+          - Temporal_M_Agi
+          - Temporal_Agi_Boots_
+      - Combo:
+          - Temporal_M_Agi
+          - Modified_Agi_Boots_
+    Script: |
+      bonus bCritAtkRate,7;
+      if (getequiprefinerycnt(EQI_SHOES) >= 10) {
+         bonus2 bIgnoreDefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreDefRaceRate,RC_Brute,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Brute,30;
+      }
+  - Combos:
+      - Combo:
+          - Temporal_M_Vit
+          - Temporal_Vit_Boots_
+      - Combo:
+          - Temporal_M_Vit
+          - Modified_Vit_Boots_
+    Script: |
+      bonus bDelayrate,-5;
+      if (getequiprefinerycnt(EQI_SHOES) >= 10) {
+         bonus2 bIgnoreDefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreDefRaceRate,RC_Brute,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Brute,30;
+      }
+  - Combos:
+      - Combo:
+          - Temporal_M_Int
+          - Temporal_Int_Boots_
+      - Combo:
+          - Temporal_M_Int
+          - Modified_Int_Boots_
+    Script: |
+      bonus bMatk,50;
+      if (getequiprefinerycnt(EQI_SHOES) >= 10) {
+         bonus2 bIgnoreDefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreDefRaceRate,RC_Brute,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Brute,30;
+      }
+  - Combos:
+      - Combo:
+          - Temporal_M_Dex
+          - Temporal_Dex_Boots_
+      - Combo:
+          - Temporal_M_Dex
+          - Modified_Dex_Boots_
+    Script: |
+      bonus bLongAtkRate,7;
+      if (getequiprefinerycnt(EQI_SHOES) >= 10) {
+         bonus2 bIgnoreDefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreDefRaceRate,RC_Brute,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Brute,30;
+      }
+  - Combos:
+      - Combo:
+          - Temporal_M_Luk
+          - Temporal_Luk_Boots_
+      - Combo:
+          - Temporal_M_Luk
+          - Modified_Luk_Boots_
+    Script: |
+      bonus bAspd,1;
+      if (getequiprefinerycnt(EQI_SHOES) >= 10) {
+         bonus2 bIgnoreDefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreDefRaceRate,RC_Brute,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Demon,30;
+         bonus2 bIgnoreMdefRaceRate,RC_Brute,30;
+      }

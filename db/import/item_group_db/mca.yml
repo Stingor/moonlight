@@ -857,3 +857,6 @@ Body:
           - Index: 269
             Item: MD_Airboat_Card6
             Rate: 1
+          - Index: 270
+            Item: Schmidt_Card
+            Rate: 1

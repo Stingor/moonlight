@@ -1433,11 +1433,13 @@
 	mes "[ Oscar ]";
 	mes "Oh, I think this dimension will start to collapse. Let's get out first.";
 	if(checkquest('hunt,HUNTING) == 2){
-		if(!'mode)
+		if(!'mode) {
 			getitem 25739,9;
-		else {
+			getitem 102550,1;	// Antiquity Glast Heim (Curse-swallowed King)
+		} else {
 			getitem 25739,5;
 			getitem 25740,6;
+			getitem 102551,1;	// Antiquity Glast Heim (Curse-swallowed King (Hard))
 		}
 		erasequest 'hunt;
 	}

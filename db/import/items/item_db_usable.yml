@@ -12610,3 +12610,24 @@ Body:
       Sitting: true
     Script: |
       pet;
+  # EDDA La Chute de Glast Heim : boites remises par Oscar en fin de Purification.
+  - Id: 102550
+    AegisName: Schmidt_Antiquity
+    Name: Antiquity Glast Heim (Curse-swallowed King)
+    Type: Usable
+    Weight: 200
+    Flags:
+      Container: true
+      DropEffect: CLIENT
+    Script: |
+      getgroupitem(IG_SCHMIDT_ANTIQUITY,true);
+  - Id: 102551
+    AegisName: Schmidt_Antiquity2
+    Name: Antiquity Glast Heim (Curse-swallowed King (Hard))
+    Type: Usable
+    Weight: 200
+    Flags:
+      Container: true
+      DropEffect: CLIENT
+    Script: |
+      getgroupitem(IG_SCHMIDT_ANTIQUITY2,true);

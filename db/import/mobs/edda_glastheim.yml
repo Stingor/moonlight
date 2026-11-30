@@ -34,6 +34,31 @@ Body:
     Modes:
       CastSensorIdle: true
       Mvp: true
+    Drops:
+      - Item: Yggdrasilberry
+        Rate: 8000
+      - Item: Old_Violet_Box
+        Rate: 10000
+      - Item: Old_Card_Album
+        Rate: 3000
+      - Item: Magic_Card_Album
+        Rate: 500
+      - Item: Temporal_Crystal
+        Rate: 4000
+      - Item: GH_Cursed_Crystal
+        Rate: 5000
+      - Item: GH_Cursed_Crystal
+        Rate: 1500
+      - Item: Schmidt_Card
+        Rate: 1
+        StealProtected: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5000
+      - Item: Magic_Card_Album
+        Rate: 2000
+      - Item: Old_Card_Album
+        Rate: 3000
   - Id: 20387
     AegisName: MD_GH_KING_SCHMIDT_H
     Name: Cursed King
@@ -64,6 +89,31 @@ Body:
     Modes:
       CastSensorIdle: true
       Mvp: true
+    Drops:
+      - Item: Yggdrasilberry
+        Rate: 8000
+      - Item: Old_Violet_Box
+        Rate: 10000
+      - Item: Old_Card_Album
+        Rate: 6000
+      - Item: Magic_Card_Album
+        Rate: 1000
+      - Item: Temporal_Crystal
+        Rate: 4000
+      - Item: GH_Cursed_Gemstone
+        Rate: 5000
+      - Item: GH_Cursed_Gemstone
+        Rate: 1500
+      - Item: Schmidt_Card
+        Rate: 1
+        StealProtected: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5000
+      - Item: Magic_Card_Album
+        Rate: 2000
+      - Item: Old_Card_Album
+        Rate: 3000
   - Id: 20388
     AegisName: MD_GH_KHALITZBURG
     Name: Mad Knight

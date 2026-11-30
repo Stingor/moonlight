@@ -12469,3 +12469,16 @@ Body:
       bonus bMaxSPrate,10;
       bonus2 bSkillAtk,"SU_SV_STEMSPEAR",10;
       bonus2 bSkillAtk,"SU_SCAROFTAROU",10;
+  # EDDA La Chute de Glast Heim : Cursed King (MD_GH_KING_SCHMIDT_N/H), Purification.
+  - Id: 27329
+    AegisName: Schmidt_Card
+    Name: Curse Eater King Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Armor: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bAddEle,Ele_Fire,40;
