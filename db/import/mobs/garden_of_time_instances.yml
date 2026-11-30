@@ -1,0 +1,235 @@
+# Jardin du Temps : instances Lake of Fire (1@f_lake) et Hall of Life (1@ba_go).
+# Stats de patnawa/rathena_pn (db/import/mob_db.yml, PN Development Team, GPL-3.0-or-later) :
+# rAthena amont n'a que les AegisName. Resistance/MagicResistance (inertes en pre-re) et
+# DamageTaken retires ; HP, DEF, MDEF et EXP convertis par tools/util/re_to_prere_mob.py.
+# Les PV de Rigel (22174, 22175) sont reposes par le script selon le niveau de barriere.
+# Sans drops : patnawa posait nomobloot/nomvploot, la recompense passe par la sortie du Lac.
+# Boss du Lac : noms et 22180 (Dragon/Eau 1) d'apres garden_of_time_combat_mob_db.yml.
+Header:
+  Type: MOB_DB
+  Version: 5
+
+Body:
+  - Id: 22174
+    AegisName: MD_PRI_RIGEL
+    Name: Rigel
+    Level: 275
+    Hp: 10985810
+    Attack: 24998
+    Attack2: 37102
+    Defense: 77
+    MagicDefense: 44
+    Str: 515
+    Agi: 330
+    Vit: 413
+    Int: 408
+    Dex: 584
+    Luk: 580
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 678
+    AttackMotion: 374
+    ClientAttackMotion: 374
+    DamageMotion: 376
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+  - Id: 22175
+    AegisName: MD_PRI_RIGEL_AC
+    Name: Rigel
+    Level: 275
+    Hp: 10985810
+    Attack: 24998
+    Attack2: 37102
+    Defense: 77
+    MagicDefense: 44
+    Str: 515
+    Agi: 330
+    Vit: 413
+    Int: 408
+    Dex: 584
+    Luk: 580
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 120
+    AttackDelay: 678
+    AttackMotion: 374
+    ClientAttackMotion: 374
+    DamageMotion: 376
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+  - Id: 22176
+    AegisName: MD_PRI_RIGEL_ACS
+    Name: Rigel's Illusion
+    Level: 275
+    Hp: 152908
+    Attack: 24998
+    Attack2: 37102
+    Defense: 77
+    MagicDefense: 44
+    Str: 515
+    Agi: 330
+    Vit: 413
+    Int: 408
+    Dex: 584
+    Luk: 580
+    AttackRange: 10
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 2
+    WalkSpeed: 1000
+    AttackDelay: 678
+    AttackMotion: 374
+    ClientAttackMotion: 374
+    DamageMotion: 376
+    Ai: 21
+    Class: Boss
+    Modes:
+      CanMove: false
+  - Id: 22177
+    AegisName: MD_PRI_DRAGON_1
+    Name: Floral Pegasus
+    Level: 275
+    Hp: 10102584
+    Attack: 45409
+    Attack2: 67733
+    Defense: 77
+    MagicDefense: 44
+    Str: 486
+    Agi: 390
+    Vit: 386
+    Int: 311
+    Dex: 552
+    Luk: 520
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 8
+    Size: Large
+    Race: Angel
+    Element: Poison
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 930
+    AttackMotion: 874
+    ClientAttackMotion: 568
+    DamageMotion: 376
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+  - Id: 22178
+    AegisName: MD_PRI_DRAGON_2
+    Name: Coral Marine
+    Level: 275
+    Hp: 10102584
+    Attack: 43805
+    Attack2: 65408
+    Defense: 77
+    MagicDefense: 44
+    Str: 324
+    Agi: 303
+    Vit: 330
+    Int: 445
+    Dex: 521
+    Luk: 520
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 8
+    Size: Large
+    Race: Fish
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 930
+    AttackMotion: 874
+    ClientAttackMotion: 568
+    DamageMotion: 376
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+  - Id: 22179
+    AegisName: MD_PRI_DRAGON_3
+    Name: Maple Tree
+    Level: 275
+    Hp: 10102584
+    Attack: 35450
+    Attack2: 52830
+    Defense: 77
+    MagicDefense: 44
+    Str: 415
+    Agi: 213
+    Vit: 241
+    Int: 485
+    Dex: 532
+    Luk: 525
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 8
+    Size: Large
+    Race: Plant
+    Element: Wind
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 680
+    AttackMotion: 874
+    ClientAttackMotion: 568
+    DamageMotion: 376
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+  - Id: 22180
+    AegisName: MD_PRI_DRAGON_4
+    Name: Monarch Penguin
+    Level: 275
+    Hp: 10102584
+    Attack: 45786
+    Attack2: 68299
+    Defense: 77
+    MagicDefense: 44
+    Str: 486
+    Agi: 390
+    Vit: 386
+    Int: 311
+    Dex: 552
+    Luk: 515
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 8
+    Size: Large
+    Race: Dragon
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 130
+    AttackDelay: 870
+    AttackMotion: 874
+    ClientAttackMotion: 568
+    DamageMotion: 376
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+  - Id: 21810
+    AegisName: 20TH_GATE_GREEN_S
+    Name: NPC
+  - Id: 21812
+    AegisName: 20TH_GATE_PURPLE_S
+    Name: NPC

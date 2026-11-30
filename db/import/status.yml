@@ -670,3 +670,70 @@ Body:
       NoDispell: true
       NoBanishingBuster: true
       NoClearance: true
+  # Lake of Fire et Hall of Life (Jardin du Temps) : statuts des competences 785, 788, 790, 792 et du
+  # parchemin 102434, d'apres patnawa/rathena_pn (garden_of_time_combat_status.yml).
+  # NoSave : l'enum est propre a Moonlight, rien ne doit atterrir en sc_data.
+  - Status: Groggy
+    DurationLookup: NPC_GROGGY_ON
+    Icon: EFST_GROGGY
+    States:
+      NoMove: true
+      NoCast: true
+      NoAttack: true
+    Flags:
+      BlEffect: true
+      DisplayPc: true
+      NoSave: true
+      NoDispell: true
+      NoBanishingBuster: true
+      NoClearance: true
+      StopWalking: true
+      StopAttacking: true
+      StopCasting: true
+  - Status: Target_Marker
+    DurationLookup: NPC_TARGET_MARKER
+    Icon: EFST_TARGET_MARKER
+    Flags:
+      BlEffect: true
+      DisplayPc: true
+      NoSave: true
+      NoDispell: true
+      NoBanishingBuster: true
+      NoClearance: true
+  - Status: Block_Seal
+    DurationLookup: NPC_BLOCK_SEAL
+    Icon: EFST_BLOCK_SEAL
+    States:
+      NoMove: true
+      NoCast: true
+      NoAttack: true
+    Flags:
+      BlEffect: true
+      DisplayPc: true
+      NoSave: true
+      NoDispell: true
+      NoBanishingBuster: true
+      NoClearance: true
+      SetStand: true
+      StopWalking: true
+      StopAttacking: true
+      StopCasting: true
+  - Status: Frost_Storm
+    DurationLookup: NPC_FROST_FIELD
+    Icon: EFST_FROST_STORM
+    Flags:
+      BlEffect: true
+      DisplayPc: true
+      NoSave: true
+      NoDispell: true
+      NoBanishingBuster: true
+      NoClearance: true
+  - Status: Warm_Shield
+    Icon: EFST_WARM_SHIELD
+    Flags:
+      BlEffect: true
+      DisplayPc: true
+      NoSave: true
+      NoDispell: true
+      NoBanishingBuster: true
+      NoClearance: true

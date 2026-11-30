@@ -197,3 +197,7 @@ Body:
     Value: 89
   - Name: INST_IMMORTAL_HARD
     Value: 90
+  - Name: INST_LAKE_OF_FIRE
+    Value: 91
+  - Name: INST_HALL_OF_LIFE
+    Value: 92

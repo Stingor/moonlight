@@ -281,6 +281,7 @@ L_Instance:
 					"Ghost Palace (Solo)",
 					"Glastheim Purification",
 					"Half Moon In The Daylight",
+					"Hall of Life",
 					"Hazy Forest",
 					"Heart Hunter War Base",
 					"Hey! Sweety",
@@ -290,6 +291,7 @@ L_Instance:
 					"Infinite Space (HM sur place)",
 					"Isle Of Bios",
 					"Iwin Patrol",
+					"Lake of Fire",
 					"Last Room",
 					"Malangdo Culvert",
 					"Morse Cave",
@@ -338,6 +340,7 @@ L_Instance:
 					INST_GHOST_PALACE,
 					INST_GLASTHEIM_PURIFICATION,
 					INST_HALF_MOON_IN_THE_DAYLIGHT,
+					INST_HALL_OF_LIFE,
 					INST_MISTWOOD_MAZE,
 					INST_HEART_HUNTER_WAR_BASE_1,
 					INST_HEY_SWEETY,
@@ -347,6 +350,7 @@ L_Instance:
 					INST_INFINITE_SPACE,
 					INST_ISLE_OF_BIOS,
 					INST_IWIN_PATROL,
+					INST_LAKE_OF_FIRE,
 					INST_LAST_ROOM,
 					INST_CULVERT,
 					INST_MORSES_CAVE,
@@ -396,6 +400,7 @@ L_Instance:
 					1261,  // INST_GHOST_PALACE
 					12460, // INST_GLASTHEIM_PURIFICATION (normal ; le difficile a 12461)
 					14586, // INST_HALF_MOON_IN_THE_DAYLIGHT
+					12612, // INST_HALL_OF_LIFE (recompense du jour)
 					7211,  // INST_MISTWOOD_MAZE
 					12375, // INST_HEART_HUNTER_WAR_BASE_1 (Base maintenance)
 					18023, // INST_HEY_SWEETY (Hey! Sweetie - Waiting)
@@ -405,6 +410,7 @@ L_Instance:
 					12365, // INST_INFINITE_SPACE
 					15005, // INST_ISLE_OF_BIOS
 					5973,  // INST_IWIN_PATROL
+					12611, // INST_LAKE_OF_FIRE
 					11379, // INST_LAST_ROOM
 					12254, // INST_CULVERT
 					9319,  // INST_MORSES_CAVE
@@ -1160,6 +1166,20 @@ L_Bijou:
 		}
 		case INST_GEFFEN_NIGHT_ARENA: { // Arene Nocturne de Geffen : l'homme louche, a geffen_in
 			warp_fct("geffen_in", 82, 60);
+		}
+		case INST_LAKE_OF_FIRE:
+		case INST_HALL_OF_LIFE: { // Jardin du Temps : portes a t_garden (LakeOfFire.npc, HallOfLife.npc)
+			// Sans l'acces au Jardin (12597), on envoie a la barriere de xmas_fild01 (niveau 250).
+			if( isbegin_quest(12597) != 2 ) {
+				mes "[ ^1F81D4" + strnpcinfo(0) + "^000000 ]";
+				mes "Le Lake of Fire et le Hall of Life se trouvent au Jardin du Temps.";
+				mes "Son accès se débloque par la barrière dimensionnelle de Lutie (niveau 250 requis).";
+				close2;
+				warp_fct("xmas_fild01", 150, 240);
+			}
+			if( .@inst[.@sel - 1] == INST_LAKE_OF_FIRE )
+				warp_fct("t_garden", 159, 231);
+			warp_fct("t_garden", 172, 231);
 		}
 		case INST_AIRSHIP_CRASH: { // Crash d'aeronef : Dr. Strong, a dali02
 			warp_fct("dali02", 137, 84);
@@ -2920,6 +2940,10 @@ OnInit:
 	setarray .@navm$[476], "verus02", "verus03";
 	setarray .@navx[476], 0, 0;
 	setarray .@navy[476], 0, 0;
+	// Jardin du Temps (Lake of Fire, Hall of Life), ajoute le 2026-11-30.
+	setarray .@navm$[478], "t_garden";
+	setarray .@navx[478], 166;
+	setarray .@navy[478], 222;
 	// Les destinations que SEUL le menu des instances atteint, au bout de
 	// plusieurs sous-menus ("Se rendre sur place", puis l'entree) : declarees,
 	// elles faisaient passer le guidage par une salle d'instance au lieu des
@@ -2932,7 +2956,7 @@ OnInit:
 		"dali", "dali02", "gef_tower", "geffen_in", "glast_01", "jor_nest",
 		"jor_twig", "ma_scene01", "mal_in01",
 		"monk_test", "moro_cav", "nyd_dun02", "pay_arche", "prt_cas_q", "prt_lib_q",
-		"prt_q", "sp_cor", "thana_step", "un_myst";
+		"prt_q", "sp_cor", "t_garden", "thana_step", "un_myst";
 	for (.@i = 0; .@i < getarraysize(.@navm$); .@i++) {
 		// Un agent ne se declare pas une arete vers sa propre carte.
 		if (strnpcinfo(4) == .@navm$[.@i]) continue;

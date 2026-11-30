@@ -162,6 +162,17 @@
 #include "windattributeattack.cpp"
 #include "windattributechange.cpp"
 
+// Jardin du Temps : Lake of Fire et Hall of Life [Stingor]
+#include "aimedshower.cpp"
+#include "blockexplosion.cpp"
+#include "blockseal.cpp"
+#include "frostfield.cpp"
+#include "groggyon.cpp"
+#include "lightningjudgement.cpp"
+#include "resetefst.cpp"
+#include "seedtrap.cpp"
+#include "targetmarker.cpp"
+
 std::unique_ptr<const SkillImpl> SkillFactoryNpc::create(const e_skill skill_id) const {
 	switch( skill_id ){
 		case NPC_ACIDBREATH:
@@ -506,6 +517,27 @@ std::unique_ptr<const SkillImpl> SkillFactoryNpc::create(const e_skill skill_id)
 			return std::make_unique<SkillWideWeb>();
 		case NPC_WINDATTACK:
 			return std::make_unique<SkillWindAttributeAttack>();
+
+		// Jardin du Temps : Lake of Fire et Hall of Life [Stingor]
+		case NPC_AIMED_SHOWER:
+		case NPC_BLAZING_ERUPTION:
+			return std::make_unique<SkillNpcMarkedShower>(skill_id);
+		case NPC_BLOCK_EXPLOSION:
+			return std::make_unique<SkillNpcBlockExplosion>();
+		case NPC_BLOCK_SEAL:
+			return std::make_unique<SkillNpcBlockSeal>();
+		case NPC_FROST_FIELD:
+			return std::make_unique<SkillNpcFrostField>();
+		case NPC_GROGGY_ON:
+			return std::make_unique<SkillNpcGroggyOn>();
+		case NPC_LIGHTNING_JUDGEMENT:
+			return std::make_unique<SkillNpcLightningJudgement>();
+		case NPC_RESET_EFST:
+			return std::make_unique<SkillNpcResetEfst>();
+		case NPC_SEEDTRAP:
+			return std::make_unique<SkillNpcSeedTrap>();
+		case NPC_TARGET_MARKER:
+			return std::make_unique<SkillNpcTargetMarker>();
 
 		default:
 			return nullptr;

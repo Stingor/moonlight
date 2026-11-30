@@ -702,8 +702,9 @@ OnTouch:
 		end;
 	case 2:
 		cloakoffnpcself( "Sealing Spirit Stone#life2" );
-		// "Dimensional Prison#1" et "#2" ne sont definis nulle part (instance non portee) :
-		// les reveler echouait a chaque passage.
+		// "Dimensional Prison#1" et "#2" n'existent pas ici : les portes des instances sont
+		// "Lake of Fire#pn_gate" (159,235) et "Hall of Life#pn_hol" (172,235), toujours
+		// visibles (moon/instances/LakeOfFire.npc, HallOfLife.npc) ; elles verifient 12597.
 		end;
 	}
 	end;
@@ -886,7 +887,7 @@ t_garden,166,235,3	script(CLOAKED)	Sealing Spirit Stone#life2	HEROS_OUT_ORB,{
 			mes "Remember that, with the exception of the one-hour dungeon time limit, you can enter as many times as you want as long as you have the key.";
 			next;
 			mes "[Access information information]";
-			mes "However, if you receive the reward once, you will not be able to receive the reward again in the Hall of Life for ^ff0000one week.^000000 Of course, even in that case, entry is free.";
+			mes "However, if you receive the reward once, you will not be able to receive the reward again in the Hall of Life ^ff0000until the next 04:00 reset.^000000 Of course, even in that case, entry is free.";
 			mes " ";
 			mes "Do you need any additional information?";
 			break;

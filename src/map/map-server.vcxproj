@@ -1154,6 +1154,15 @@
     <ClInclude Include="skills/npc/widestun.hpp" />
     <ClInclude Include="skills/npc/widestun2.hpp" />
     <ClInclude Include="skills/npc/widesuck.hpp" />
+    <ClInclude Include="skills/npc/aimedshower.hpp" />
+    <ClInclude Include="skills/npc/blockexplosion.hpp" />
+    <ClInclude Include="skills/npc/blockseal.hpp" />
+    <ClInclude Include="skills/npc/frostfield.hpp" />
+    <ClInclude Include="skills/npc/groggyon.hpp" />
+    <ClInclude Include="skills/npc/lightningjudgement.hpp" />
+    <ClInclude Include="skills/npc/resetefst.hpp" />
+    <ClInclude Include="skills/npc/seedtrap.hpp" />
+    <ClInclude Include="skills/npc/targetmarker.hpp" />
     <ClInclude Include="skills/npc/wideweb.hpp" />
     <ClInclude Include="skills/npc/windattributeattack.hpp" />
     <ClInclude Include="skills/npc/windattributechange.hpp" />
@@ -4228,6 +4237,33 @@
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="skills/npc/widesuck.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/aimedshower.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/blockexplosion.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/blockseal.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/frostfield.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/groggyon.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/lightningjudgement.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/resetefst.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/seedtrap.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/npc/targetmarker.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="skills/npc/wideweb.cpp">

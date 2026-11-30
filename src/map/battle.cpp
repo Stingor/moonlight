@@ -6441,6 +6441,10 @@ struct Damage battle_calc_misc_attack(block_list *src,block_list *target,uint16 
 		case NPC_KILLING_AURA:
 			md.damage = 10000;
 			break;
+		case NPC_SEEDTRAP: // Jardin du Temps, d'apres patnawa/rathena_pn [Stingor]
+			// Courbe non publiee par Gravity : valeurs de l'implementation publique.
+			md.damage = 10000 + 10000 * skill_lv - 5000 * (rnd() % (skill_lv + 2));
+			break;
 #ifdef RENEWAL
 		case HT_LANDMINE:
 		case MA_LANDMINE:

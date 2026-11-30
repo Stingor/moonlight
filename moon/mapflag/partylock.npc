@@ -317,3 +317,7 @@ silk_lair	mapflag	partylock
 1@twas	mapflag	partylock
 1@twbs	mapflag	partylock
 1@twsd	mapflag	partylock
+
+// Lake of Fire et Hall of Life (Jardin du Temps)
+1@f_lake	mapflag	partylock
+1@ba_go	mapflag	partylock

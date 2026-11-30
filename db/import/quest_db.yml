@@ -4268,3 +4268,36 @@ Body:
   - Id: 12254
     Title: Now it's cleaning
     TimeLimit: 4h
+  # Lake of Fire et Hall of Life : quetes de db/re. 12611 (attente du Lac) et 12612 (recompense du
+  # Hall) passent au reset quotidien de 4 h ; 12619 = delai de 1 min entre deux entrees du Hall.
+  - Id: 12611
+    Title: Interview completed
+    TimeLimit: 4h
+  - Id: 12612
+    Title: Rewarded
+    TimeLimit: 4h
+  - Id: 12613
+    Title: Divine Beast of Spring
+    Targets:
+      - Mob: MD_PRI_DRAGON_1
+        Count: 1
+  - Id: 12614
+    Title: The Divine Beast of Summer
+    Targets:
+      - Mob: MD_PRI_DRAGON_2
+        Count: 1
+  - Id: 12615
+    Title: Divine Beast of Autumn
+    Targets:
+      - Mob: MD_PRI_DRAGON_3
+        Count: 1
+  - Id: 12616
+    Title: The Divine Beast of Winter
+    Targets:
+      - Mob: MD_PRI_DRAGON_4
+        Count: 1
+  - Id: 12617
+    Title: Dimensional Criminal Correction
+  - Id: 12619
+    Title: Take a break
+    TimeLimit: +1mn

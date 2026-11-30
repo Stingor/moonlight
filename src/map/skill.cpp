@@ -11645,6 +11645,16 @@ int32 skill_trap_splash(block_list *bl, va_list ap)
 		case UNT_REVERBERATION: // For proper skill delay animation when used with Dominion Impulse
 			skill_addtimerskill(ss, tick + 50, bl->id, 0, 0, NPC_REVERBERATION_ATK, sg->skill_lv, BF_WEAPON, 0);
 			break;
+		case UNT_SEEDTRAP: { // Jardin du Temps, d'apres patnawa/rathena_pn [Stingor]
+			// La graine explose depuis sa case et repousse les ennemis proches.
+			if (skill_attack(skill_get_type(sg->skill_id), ss, src, bl, sg->skill_id, sg->skill_lv, tick, sg->val1 | SD_LEVEL)) {
+				const int32 knockback = max(0, 7 - distance_bl(src, bl));
+
+				if (knockback > 0)
+					skill_blown(src, bl, knockback, -1, BLOWN_NONE);
+			}
+			break;
+		}
 		case UNT_FIRINGTRAP:
 		case UNT_ICEBOUNDTRAP:
 			if( src->id == bl->id ) break;
@@ -12551,6 +12561,14 @@ static int32 skill_unit_timer_sub(DBKey key, DBData *data, va_list ap)
 				group->limit = DIFF_TICK(tick,group->tick) + 1000;
 				unit->limit = DIFF_TICK(tick,group->tick) + 1000;
 				group->unit_id = UNT_USED_TRAPS;
+				break;
+
+			case UNT_SEEDTRAP: // Jardin du Temps, d'apres patnawa/rathena_pn [Stingor]
+				// Une seule explosion quand l'unite d'avertissement (1 s) expire.
+				clif_changetraplook(bl, UNT_USED_TRAPS);
+				map_foreachinrange(skill_trap_splash, bl,
+					skill_get_splash(group->skill_id, group->skill_lv), group->bl_flag, bl, tick);
+				skill_delunit(unit);
 				break;
 
 			case UNT_FEINTBOMB: {

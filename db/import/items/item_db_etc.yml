@@ -16997,3 +16997,17 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # Lake of Fire et Hall of Life : recompenses du Hall of Life (table du serveur de reference), de db/re.
+  - Id: 1001593
+    AegisName: R_Outside_Rune
+    Name: Faint Magical Rune Stone
+    Type: Etc
+    Flags:
+      BuyingStore: true
+  - Id: 1001601
+    AegisName: Genesis_Of_Life
+    Name: Genesis of Life
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true

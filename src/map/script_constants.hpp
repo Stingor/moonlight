@@ -2008,6 +2008,11 @@
 	export_constant(SC_WATER_CHARM_POWER);
 	export_constant(SC_WIND_CHARM_POWER);
 	export_constant(SC_GROUND_CHARM_POWER);
+	export_constant(SC_GROGGY);
+	export_constant(SC_TARGET_MARKER);
+	export_constant(SC_BLOCK_SEAL);
+	export_constant(SC_FROST_STORM);
+	export_constant(SC_WARM_SHIELD);
 
 /// Do not modify code below this, until the end of the API hook, since it will be automatically generated again
 /// @APIHOOK_START(EFST_CONST)

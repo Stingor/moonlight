@@ -771,3 +771,9 @@ icas_in2	mapflag	noteleport
 // Hall of Life
 for_dun01	mapflag	noteleport
 for_dun02	mapflag	noteleport
+
+// Lake of Fire et Hall of Life (Jardin du Temps)
+1@f_lake	mapflag	noteleport
+1@f_lake	mapflag	monster_noteleport
+1@ba_go	mapflag	noteleport
+1@ba_go	mapflag	monster_noteleport

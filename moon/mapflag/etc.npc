@@ -404,3 +404,7 @@ icas_in2	mapflag	noicewall
 1@twbs	mapflag	noicewall
 1@twsd	mapflag	nomemo
 1@twsd	mapflag	noicewall
+
+// Lake of Fire et Hall of Life (Jardin du Temps)
+1@f_lake	mapflag	nomemo
+1@ba_go	mapflag	nomemo

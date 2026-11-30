@@ -12457,6 +12457,7 @@ Body:
     Script: |
       item_reform();
   # Hall of Life (episode 20) : cristaux de retour, parchemins.
+  # Lake of Fire et Hall of Life : parades de Block Seal et Frost Storm (patnawa, 60 s de Warm Shield).
   - Id: 102433
     AegisName: Unsealing_Scroll
     Name: Unsealing Scroll
@@ -12464,6 +12465,9 @@ Body:
     Weight: 100
     Flags:
       BuyingStore: true
+    Script: |
+      if (getstatus(SC_BLOCK_SEAL))
+        sc_end SC_BLOCK_SEAL;
   - Id: 102434
     AegisName: Warm_Shield_Scroll
     Name: Warm Shield Scroll
@@ -12471,6 +12475,10 @@ Body:
     Weight: 100
     Flags:
       BuyingStore: true
+    Script: |
+      if (getstatus(SC_FROST_STORM))
+        sc_end SC_FROST_STORM;
+      sc_start SC_WARM_SHIELD,60000,0;
   - Id: 102795
     AegisName: Forgotten_Crystal_1
     Name: Crystal of Forgotten Time (Area 1)

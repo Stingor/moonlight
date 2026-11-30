@@ -4711,3 +4711,203 @@ Body:
     Hit: Single
     HitCount: 1
     SplashArea: -1
+  # Lake of Fire et Hall of Life (Jardin du Temps) : competences NPC des boss, d'apres
+  # patnawa/rathena_pn (garden_of_time_combat_skill_db.yml, GPL-3.0). Code dans
+  # src/map/skills/npc/ ; 792 NPC_GROGGY_ON ajoute par Moonlight (5 s au Lac, 20 s au Hall).
+  - Id: 775
+    Name: NPC_SEEDTRAP
+    Description: Seed Trap
+    MaxLevel: 5
+    Type: Misc
+    TargetType: Ground
+    Flags:
+      IsNpc: true
+    DamageFlags:
+      IgnoreFlee: true
+      IgnoreDefCard: true
+      Splash: true
+    Range: 10
+    SplashArea:
+      - Level: 1
+        Area: 3
+      - Level: 2
+        Area: 3
+      - Level: 3
+        Area: 5
+      - Level: 4
+        Area: 7
+      - Level: 5
+        Area: 7
+    Hit: Single
+    HitCount: 1
+    Duration1: 1000
+    Unit:
+      Id: Seedtrap
+      Range: 14
+      Interval: 1000
+      Target: Enemy
+      Flag:
+        PathCheck: true
+  - Id: 785
+    Name: NPC_TARGET_MARKER
+    Description: Target Marker
+    MaxLevel: 7
+    Type: Magic
+    TargetType: Self
+    DamageFlags:
+      NoDamage: true
+      Splash: true
+    Flags:
+      IsNpc: true
+    Hit: Single
+    HitCount: 1
+    Duration1: 30000
+    SplashArea:
+      - Level: 1
+        Area: 3
+      - Level: 2
+        Area: 7
+      - Level: 3
+        Area: 11
+      - Level: 4
+        Area: 15
+      - Level: 5
+        Area: 19
+      - Level: 6
+        Area: 21
+      - Level: 7
+        Area: 27
+    Status: Target_Marker
+  - Id: 786
+    Name: NPC_AIMED_SHOWER
+    Description: Aimed Shower
+    MaxLevel: 10
+    Type: Weapon
+    TargetType: Self
+    Hit: Multi_Hit
+    HitCount: 5
+    Element: Poison
+    DamageFlags:
+      Splash: true
+    Flags:
+      IsNpc: true
+    SplashArea: 27
+  - Id: 787
+    Name: NPC_BLAZING_ERUPTION
+    Description: Blazing Eruption
+    MaxLevel: 10
+    Type: Weapon
+    TargetType: Self
+    Hit: Multi_Hit
+    HitCount: 5
+    Element: Fire
+    DamageFlags:
+      Splash: true
+    Flags:
+      IsNpc: true
+    SplashArea: 27
+  - Id: 788
+    Name: NPC_BLOCK_SEAL
+    Description: Seal
+    MaxLevel: 10
+    Type: Magic
+    TargetType: Self
+    DamageFlags:
+      NoDamage: true
+      Splash: true
+    Flags:
+      IsNpc: true
+    Hit: Single
+    HitCount: 1
+    SplashArea: 27
+    Duration1: 5000
+    Status: Block_Seal
+  - Id: 789
+    Name: NPC_BLOCK_EXPLOSION
+    Description: Seal Explosion
+    MaxLevel: 10
+    Type: Magic
+    TargetType: Self
+    Hit: Single
+    HitCount: 1
+    DamageFlags:
+      Splash: true
+    Flags:
+      IsNpc: true
+    SplashArea: 27
+  - Id: 790
+    Name: NPC_FROST_FIELD
+    Description: Frost Field
+    MaxLevel: 10
+    Type: Magic
+    TargetType: Self
+    Hit: Single
+    HitCount: 1
+    DamageFlags:
+      NoDamage: true
+      Splash: true
+    Flags:
+      IsNpc: true
+    SplashArea: 27
+    Duration1: 30000
+    Status: Frost_Storm
+  - Id: 791
+    Name: NPC_LIGHTNING_JUDGEMENT
+    Description: Lightning Judgment
+    MaxLevel: 10
+    Type: Magic
+    TargetType: Self
+    Hit: Single
+    HitCount: 5
+    Element: Wind
+    DamageFlags:
+      Splash: true
+    Flags:
+      IsNpc: true
+    SplashArea: 27
+  - Id: 793
+    Name: NPC_RESET_EFST
+    Description: Effect Off
+    MaxLevel: 1
+    Type: Magic
+    TargetType: Self
+    DamageFlags:
+      NoDamage: true
+    Flags:
+      IsNpc: true
+    Hit: Single
+    HitCount: 1
+  - Id: 792
+    Name: NPC_GROGGY_ON
+    Description: Groggy
+    MaxLevel: 10
+    Type: Magic
+    TargetType: Self
+    DamageFlags:
+      NoDamage: true
+    Flags:
+      IsNpc: true
+    Hit: Single
+    HitCount: 1
+    Duration1:
+      - Level: 1
+        Time: 5000
+      - Level: 2
+        Time: 5000
+      - Level: 3
+        Time: 5000
+      - Level: 4
+        Time: 5000
+      - Level: 5
+        Time: 5000
+      - Level: 6
+        Time: 8000
+      - Level: 7
+        Time: 11000
+      - Level: 8
+        Time: 14000
+      - Level: 9
+        Time: 17000
+      - Level: 10
+        Time: 20000
+    Status: Groggy

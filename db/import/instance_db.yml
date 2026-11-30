@@ -663,3 +663,18 @@ Body:
       Map: 1@twbs
       X: 101
       Y: 68
+  # Lake of Fire et Hall of Life (Jardin du Temps, episode 20), entrees du Jardin t_garden.
+  - Id: 91
+    Name: Lake of Fire
+    TimeLimit: 3600
+    Enter:
+      Map: 1@f_lake
+      X: 23
+      Y: 192
+  - Id: 92
+    Name: Hall of Life
+    TimeLimit: 3600
+    Enter:
+      Map: 1@ba_go
+      X: 53
+      Y: 42
