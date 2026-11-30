@@ -6,7 +6,7 @@
 | Date kRO | **2023‑03‑02** |
 | Arc | fin de la traque de Bagot — le labyrinthe du serpent |
 | Niveau kRO visé | **215+** |
-| État Moonlight | **mobs, C++, terrain, objets, quêtes et instances portés** depuis brHades (Capuche) (2026‑11‑18, non validés en jeu) ; tables client, Dim Glacier (D2a), cartes EP19/EP20 (D2b) et familiers Icewind (D2c) faits ; Hall of Life porté |
+| État Moonlight | **mobs, C++, terrain, objets, quêtes et instances portés** depuis brHades (Capuche) (2026‑11‑18, non validés en jeu) ; tables client, Dim Glacier (D2a), cartes EP19/EP20 (D2b) et familiers Icewind (D2c) faits ; zone du Hall of Life (Jardin du Temps, donjons de terrain `for_dun01`/`for_dun02`) portée, **mais pas ses deux instances** (Lake of Fire, Hall of Life), voir § 5 |
 
 Suite directe d'Issgard : on descend dans le canyon de glace ancien, on démasque les
 infiltrés (les faux soldats Iwin), on cherche l'entrée du repaire du serpent avant qu'un
@@ -93,7 +93,7 @@ issu. Aucune PR amont pour le 20 au 2026‑11‑17. Le même dépôt a aussi l'�
 | Quêtes | **lot E fait** (2026‑11‑18) : voir ci-dessous |
 | Instances | **lot F fait** (2026‑11‑18) : voir ci-dessous |
 | C++ | **lot B fait** (2026‑11‑17) : voir ci-dessous |
-| Hall of Life | `moon/rathena/dungeons/for_dun.npc` toujours **commenté** (`scripts_moon.conf:836`), 32 mobs `SPIRIT_*` à écrire |
+| Hall of Life | zone de terrain **faite** (2026‑11‑18) ; instances Lake of Fire et Hall of Life **non portées** : voir § 5 |
 
 ### Lot A — mobs et compétences (porté le 2026‑11‑17, non validé en jeu)
 
@@ -316,11 +316,32 @@ lot se valide au boot du serveur avant le suivant.
 | **F — Instances** | 7 entrées `instance_db`, 6 scripts | Id libres côté Moonlight ; Warp Agent (enum généré depuis `instance_db.yml`) ; hard mode |
 | **G — Client** | tables moonclient (quêtes, réputation, objets) | fait le 2026‑11‑18 ; cutins à vérifier dans les GRF |
 
-## 5. Hall of Life (porté le 2026‑11‑18, non validé en jeu)
+## 5. Hall of Life (zone de terrain portée le 2026‑11‑18, non validée en jeu ; instances non portées)
 
-Le donjon (`for_dun01`, `for_dun02`) et le **Jardin du Temps** (`t_garden`), qui y donne
+Le donjon de terrain (`for_dun01`, `for_dun02`) et le **Jardin du Temps** (`t_garden`), qui y donne
 accès par la barrière dimensionnelle de `xmas_fild01` (niveau 250). Source : `npc/re`
 (Atemo), `db/re`.
+
+**Les deux instances du Jardin ne sont pas portées.** Il s'agit de **Lake of Fire**
+(`1@f_lake`, une bête divine de saison, entrée quotidienne) et de **Hall of Life** en
+instance (`1@ba_go`, Rigel, clé `MD_Hol_Key`, barrière à 20 niveaux, récompense
+hebdomadaire). rAthena amont n'a ni entrée `instance_db` ni script pour elles. Les
+entrées `Dimensional Prison#1` et `#2` du Jardin ne sont définies nulle part
+(`garden_of_time.npc:705`). Le PNJ guide les décrit quand même, et l'enchanteur des
+« équipements du Lake of Fire » renvoie à du contenu absent.
+
+Source possible, relevée le 2026‑11‑30 :
+[patnawa/rathena_pn](https://github.com/patnawa/rathena_pn) (GPL‑3.0),
+`npc/custom/instances/LakeOfFire.txt` et `HallOfLife.txt`, écrits en clean-room. Exceptions :
+les formules de stats et les portails mobiles du Hall, repris de crazyarashi
+(hayakawakaki, « don't redistribute »). Pour porter ces instances :
+- convertir les boss `MD_PRI_DRAGON_1` à `_4` (22177‑22180, absents) et `MD_PRI_RIGEL`,
+  `_AC`, `_ACS` (22174‑22176, commentés dans `hall_of_life.yml`) ;
+- ajouter les deux entrées `instance_db` ;
+- ramener les resets (minuit, vendredi 9 h 45) à la règle des 4 h ;
+- raccorder les entrées du Jardin et le Warp Agent.
+
+Les cartes sont déjà dans le cache.
 
 | Élément | Fichier | Détail |
 |---|---|---|
@@ -343,9 +364,9 @@ Branches (§12), écrites le 2026‑11‑18 : les 32 `SPIRIT_*` de terrain dans
 | | |
 |---|---|
 | Intérêt | **élevé** — la suite directe d'Issgard, complète, du même auteur que la conversion du 19 |
-| Porté | lots A à G, sous-lots D2a à D2c, Hall of Life (2026‑11‑17 et 18) ; chargement sans erreur ni avertissement, 74 cutin présentes dans les GRF |
+| Porté | lots A à G, sous-lots D2a à D2c, zone de terrain du Hall of Life (2026‑11‑17 et 18) ; chargement sans erreur ni avertissement, 74 cutin présentes dans les GRF |
 | Choix Moonlight | `Aquila_Card`, `Snow_Angel_Card`, `Rgan_Chief_Clean_Card` n'ont aucun drop amont (ni db/re, ni brHades) : 0,01 % protégé du vol sur Aquila (`EP19_MD_AQUILA`, Crash d'aéronef), le Chef Nettoyeur (`jor_root3`) et Snowstorm Angel (`jor_back4`), et rangées aux albums magique et MVP (2026‑11‑18) |
-| Reste à faire | validation en jeu (rien n'est testé) ; taux des matériaux du Hall of Life |
+| Reste à faire | validation en jeu (rien n'est testé) ; taux des matériaux du Hall of Life ; instances Lake of Fire et Hall of Life (§ 5) |
 
 ## Sources
 
