@@ -123,6 +123,15 @@ def known_item_ids():
     return ids
 
 
+def max_storage():
+    """MAX_STORAGE lu dans src/common/mmo.hpp (le binaire en dépend)."""
+    text = (REPO / "src" / "common" / "mmo.hpp").read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"^#define\s+MAX_STORAGE\s+(\d+)", text, re.M)
+    if m is None:
+        sys.exit("MAX_STORAGE introuvable dans src/common/mmo.hpp.")
+    return int(m.group(1))
+
+
 def columns_of(cur, table):
     cur.execute("SHOW COLUMNS FROM `%s`" % table)
     return [row[0] for row in cur.fetchall()]
@@ -187,6 +196,11 @@ def cmd_fill(args):
         sys.exit("Refusé : `fill` écrit dans la base. Confirmer avec --base-de-test.")
     if args.table not in STORAGE_TABLES:
         sys.exit("Table inconnue : %s (attendu : %s)" % (args.table, ", ".join(STORAGE_TABLES)))
+    # Au-delà de MAX_STORAGE lignes, le char-server ignore le surplus au
+    # chargement et l'efface à la sauvegarde suivante (rAthena d'origine).
+    capacity = max_storage()
+    if not 0 < args.count <= capacity:
+        sys.exit("--count doit être entre 1 et MAX_STORAGE (%d)." % capacity)
 
     known = known_item_ids()
     missing = [i for i in STACKABLE_IDS + EQUIP_IDS + CARD_IDS if i not in known]

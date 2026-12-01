@@ -702,6 +702,48 @@ Pour 10 et 11, exporter aussi `inventory` du personnage : un objet sorti du
 coffre doit se trouver dans l'un des deux, jamais dans les deux ni dans aucun.
 L'outil n'exporte que les coffres ; l'inventaire se compare à la main.
 
+### Banc joué (2026-12-01, base `rathena-test`, `Max: 3600`)
+
+Scénarios 1 à 9, 11 et 12 : résultat attendu. Le 10 (changement de
+map-server) n'est pas joué, faute d'un second map-server. Vu en passant : le
+dépôt ne cherche que la première pile de même clé, et un refus est muet (voir
+le lot 7 bis).
+
+### R3 (2026-12-01)
+
+Trois lectures indépendantes : perte ou duplication ; pile et usages de
+`MAX_STORAGE` dans tout `src/` ; dialogue avec moonclient et favoris. Aucun
+débordement de mémoire, de pile ni de trame. Corrigé :
+
+- **Purge à la déconnexion d'un map-server.** `chmapif_parse` mettait
+  `map_server[id].fd = -1` avant `chmapif_server_reset`, qui purgeait par ce
+  fd : rien n'était purgé, les assemblages traînaient 60 s, et un map-server
+  reconnecté sur le même fd voyait sa première sauvegarde refusée. La purge
+  se fait maintenant avant.
+- **`WFIFO_MAX` à 4 Mo** (1 Mo dans rAthena). Une ouverture de coffre plein
+  pèse ~300 Ko ; quelques bascules empilées sur un client lent déconnectaient
+  le joueur.
+- **Bascule d'onglet (0x0F1D)** ignorée tant que plus de 512 Ko attendent
+  d'être envoyés au client.
+- **`storage_bench.py fill`** refuse plus de `MAX_STORAGE` objets : au-delà, le
+  char-server ignore le surplus au chargement et l'efface à la sauvegarde.
+
+Noté, sans correctif ici :
+- Accusé de sauvegarde sans numéro de transfert (préexistant) : voir le lot
+  7 bis.
+- Plusieurs map-servers : un chargement sur B peut précéder la fin d'une
+  sauvegarde partie de A (préexistant, fenêtre élargie). Sans objet avec un
+  seul map-server.
+- Mémoire : ~664 Ko par session (190 Ko avant), même à `Max: 600`.
+- Préexistants rendus plus visibles par la taille : `@clearstorage` borne sa
+  boucle à `amount` (laisse les objets après un trou) ; `getstoragelist` pose
+  ~25 variables `@` par case et `ClearVars` (`moon/atcommands.npc`) en oublie ;
+  `@storeall` est quadratique ; `@storagelist` envoie une ligne par case.
+- moonclient : le test de remplissage envoie les cases dans l'ordre (il
+  passerait sans le tri par `lower_bound`) ; `Max` inférieur au nombre
+  d'objets n'est pas testé ; le remplissage est en O(N²) déplacements (insertion
+  dans un `std::vector`), pas en N log N comme dit au lot 6.
+
 ## Lot 7 bis — Piles du coffre au-delà de 99 999 (D8)
 
 Rien à élargir : `struct item::amount`, les colonnes SQL (`int(11)`) et les
@@ -714,6 +756,19 @@ ne reste que des règles.
 - **Dépôt.** L'empilage au coffre de compte (`storage_additem`,
   `storage.cpp:334`) borne à `MAX_STORAGE_AMOUNT` au lieu de `MAX_AMOUNT`. La
   limite `stack.storage` de l'item_db reste appliquée telle quelle.
+- **Plusieurs piles du même objet.** Le dépôt (`storage.cpp:332`) s'arrête à
+  la **première** pile de même clé : si elle n'a pas la place, tout le dépôt
+  est refusé, même quand une autre pile en a (vu au banc, scénario 7,
+  2026-12-01 : piles créées par `fill`). Des doublons légitimes existeront
+  après le lot 8. Le dépôt choisit donc une pile de même clé qui a la place,
+  puis à défaut une case libre.
+- **Refus muet.** Coffre plein (`STORAGE_ADD_NOROOM`) ou pile pleine : le
+  serveur renvoie l'objet au sac sans rien dire (comportement rAthena). Un
+  message au joueur, au dépôt depuis le sac et depuis le chariot.
+- **Accusé de sauvegarde (R3).** 0x388b ne dit pas quel envoi il confirme :
+  deux sauvegardes rapprochées, la première réussie et la seconde échouée,
+  remettent `dirty` à faux et la seconde n'est jamais rejouée. Renvoyer le
+  `transfer_id` et ne blanchir que le dernier envoi.
 - **Retrait partiel.** Une pile plus grande que ce que le sac peut recevoir ne
   sort jamais d'un coup : `storage_storageget` et `storage_storagegettocart`
   ramènent la quantité demandée à ce que la destination accepte

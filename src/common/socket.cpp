@@ -260,7 +260,9 @@ static time_t socket_data_last_tick = 0;
 
 // Maximum size of pending data in the write fifo. (for non-server connections)
 // The connection is closed if it goes over the limit.
-#define WFIFO_MAX (1*1024*1024)
+// [Stingor] 4 Mo (rAthena : 1 Mo) : une ouverture d'un coffre de 3 600 cases
+// pèse ~300 Ko (liste + prix 0x0F0F). Le tampon ne grandit que s'il sert.
+#define WFIFO_MAX (4*1024*1024)
 
 struct socket_data* session[MAXCONN];
 

@@ -6210,6 +6210,10 @@ void clif_moonclient_channel_list(map_session_data* sd) {
 	WFIFOSET(fd, pkt_len);
 }
 
+// Au-delà de ce qui attend encore d'être envoyé au client, une bascule d'onglet
+// est refusée (WFIFO_MAX : 4 Mo, socket.cpp).
+static constexpr size_t MOONLIGHT_STORAGE_TAB_BACKLOG_MAX = 512 * 1024;
+
 // Ouvre le storage demandé, ou BASCULE depuis celui qui est ouvert.
 // [type:2][len:2][stor_id:1]
 void clif_parse_moonlight_open_storage(int32 fd, map_session_data* sd) {
@@ -6223,6 +6227,12 @@ void clif_parse_moonlight_open_storage(int32 fd, map_session_data* sd) {
 	// Un storage alternatif demandé n'est pas encore arrivé : aucune bascule,
 	// et rien n'est fermé. Ignoré en silence, l'onglet attendu s'ouvrira seul.
 	if (storage_premiumStorage_loading(sd))
+		return;
+
+	// [Stingor] La liste précédente n'est pas encore partie : une ouverture de
+	// coffre plein pèse ~300 Ko, et des bascules empilées sur un client lent
+	// dépasseraient WFIFO_MAX (déconnexion). Ignoré en silence, comme ci-dessus.
+	if (session[fd]->wdata_size > MOONLIGHT_STORAGE_TAB_BACKLOG_MAX)
 		return;
 
 	// Id absent de inter_server.yml : liste périmée côté client, on ignore en

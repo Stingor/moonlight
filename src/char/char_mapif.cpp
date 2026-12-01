@@ -1408,6 +1408,11 @@ int32 chmapif_parse(int32 fd){
 	}
 	if( session[fd]->flag.eof )
 	{
+		// [Stingor] Avant fd = -1 : chmapif_server_reset relit map_server[id].fd,
+		// et ses sauvegardes de coffre incomplètes se purgent par ce fd. Sinon
+		// elles traînent 60 s, et un map-server reconnecté sur le même fd verrait
+		// sa première sauvegarde refusée.
+		inter_storage_on_mapserver_disconnect(fd);
 		do_close(fd);
 		map_server[id].fd = -1;
 		chmapif_on_disconnect(id);
@@ -1527,6 +1532,8 @@ void chmapif_server_reset(int32 id){
 	}
 
 	// [Stingor] Ses sauvegardes de coffre incomplètes ne seront jamais finies.
+	// Sur une déconnexion, fd vaut déjà -1 (purge faite dans chmapif_parse) ;
+	// l'appel reste pour les autres chemins de remise à zéro.
 	inter_storage_on_mapserver_disconnect( fd );
 
 	chmapif_server_destroy(id);
