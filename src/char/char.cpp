@@ -31,6 +31,7 @@
 
 #include "char_clif.hpp"
 #include "char_cnslif.hpp"
+#include "char_itemmatch.hpp"
 #include "char_logif.hpp"
 #include "char_mapif.hpp"
 #include "inter.hpp"
@@ -636,23 +637,19 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 	// bit array indicating which inventory items have already been matched
 	flag = (bool*) aCalloc(max, sizeof(bool));
 
+	// [Stingor] Lot 3 : chaque ligne prend la première case libre de sa clé
+	// (nameid, card[0..3], unique_id), comme l'ancienne recherche, mais sans
+	// parcourir le tableau. Voir char_itemmatch.hpp.
+	itemmatch::c_matcher matcher( items, max );
+
 	while( SQL_SUCCESS == stmt.NextRow() )
 	{
 		found = false;
-		// search for the presence of the item in the char's inventory
-		for( i = 0; i < max; ++i )
-		{
-			// skip empty and already matched entries
-			if( items[i].nameid == 0 || flag[i] )
-				continue;
+		i = matcher.take( item );
 
-			if( items[i].nameid == item.nameid
-			&&  items[i].card[0] == item.card[0]
-			&&  items[i].card[1] == item.card[1]
-			&&  items[i].card[2] == item.card[2]
-			&&  items[i].card[3] == item.card[3]
-			&&  items[i].unique_id == item.unique_id
-			) {	//They are the same item.
+		if( i >= 0 )
+		{
+			{	//They are the same item.
 				int32 k;
 				
 				ARR_FIND( 0, MAX_SLOTS, j, items[i].card[j] != item.card[j] );
@@ -695,7 +692,6 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 				}
 
 				found = flag[i] = true; //Item dealt with,
-				break; //skip to next item in the db.
 			}
 		}
 		if( !found )

@@ -1557,6 +1557,9 @@ void chrif_on_disconnect(void) {
 		ShowWarning("Connection to Char Server lost.\n\n");
 	chrif_connected = 0;
 
+	// [Stingor] Les chargements de coffre inachevés ne seront jamais finis.
+	intif_storage_on_charserver_disconnect();
+
 	other_mapserver_count = 0; //Reset counter. We receive ALL maps from all map-servers on reconnect.
 	map_eraseallipport();
 

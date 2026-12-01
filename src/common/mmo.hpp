@@ -607,11 +607,11 @@ struct s_account_storage : s_storage_header {
 
 static_assert( sizeof( struct item ) == 79, "struct item changed size: the inter-server storage packets and the plan in docs/plan-storage-etendu.md assume 79 bytes" );
 
-// [Stingor] Les deux structures voyagent entières entre les serveurs, dans une
-// trame dont la longueur tient sur seize bits et dont l'en-tête prend treize
-// octets au plus.
+// [Stingor] Le sac, le chariot et le coffre de guilde voyagent entiers entre
+// les serveurs, dans une trame dont la longueur tient sur seize bits et dont
+// l'en-tête prend treize octets au plus. Le coffre de compte voyage par
+// entrées (common/storage_entries.hpp) et n'a plus cette limite.
 static_assert( sizeof( struct s_storage ) + 13 <= UINT16_MAX, "struct s_storage does not fit in an inter-server packet anymore" );
-static_assert( sizeof( struct s_account_storage ) + 13 <= UINT16_MAX, "struct s_account_storage does not fit in an inter-server packet anymore" );
 
 struct s_storage_table {
 	char name[NAME_LENGTH];

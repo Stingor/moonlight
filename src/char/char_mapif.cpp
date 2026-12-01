@@ -18,6 +18,7 @@
 #include "char.hpp"
 #include "char_logif.hpp"
 #include "inter.hpp"
+#include "int_storage.hpp"
 
 using namespace rathena;
 
@@ -1524,6 +1525,9 @@ void chmapif_server_reset(int32 id){
 	for( const auto& pair : char_get_onlinedb() ){
 		char_db_setoffline( pair.second, id );
 	}
+
+	// [Stingor] Ses sauvegardes de coffre incomplètes ne seront jamais finies.
+	inter_storage_on_mapserver_disconnect( fd );
 
 	chmapif_server_destroy(id);
 	chmapif_server_init(id);

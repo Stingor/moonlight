@@ -6,17 +6,24 @@
 
 #include <cstdlib>
 #include <cstring>
+#include <memory>
 
 #include <common/malloc.hpp>
 #include <common/mmo.hpp>
 #include <common/showmsg.hpp>
 #include <common/socket.hpp>
 #include <common/sql.hpp>
+#include <common/storage_entries.hpp>
 #include <common/strlib.hpp> // StringBuf
 
 #include "char.hpp"
 #include "inter.hpp"
 #include "int_guild.hpp"
+
+// [Stingor] Sauvegardes du coffre de compte en cours d'assemblage (0x308c).
+static storage_entries::c_assembler storage_save_assembler( "mapif_parse_StorageSaveEntries" );
+// Numéro du prochain chargement envoyé en 0x388d.
+static uint32 storage_load_transfer_id = 0;
 
 /**
  * Save inventory entries to SQL
@@ -459,16 +466,17 @@ bool mapif_parse_StorageLoad(int32 fd) {
 	stor_id = RFIFOB(fd,11);
 	mode = RFIFOB(fd, 12);
 
-	// [Stingor] Le coffre de compte n'a pas la taille du sac ni du chariot : la
-	// structure, donc la longueur de la trame, dépend du type demandé.
+	// [Stingor] Le coffre de compte part par entrées (0x388d) : seules les cases
+	// occupées, en autant de trames qu'il faut. Sur le tas, sa taille suit
+	// MAX_STORAGE.
 	if( type == TABLE_STORAGE ){
-		struct s_account_storage stor{};
+		auto stor = std::make_unique<s_account_storage>();
 
-		stor.stor_id = stor_id;
-		res = storage_fromsql(aid, &stor);
-		stor.state.put = (mode&STOR_MODE_PUT) ? 1 : 0;
-		stor.state.get = (mode&STOR_MODE_GET) ? 1 : 0;
-		mapif_storage_data_loaded(fd, aid, type, &stor, sizeof(stor), res);
+		stor->stor_id = stor_id;
+		res = storage_fromsql(aid, stor.get());
+		stor->state.put = (mode&STOR_MODE_PUT) ? 1 : 0;
+		stor->state.get = (mode&STOR_MODE_GET) ? 1 : 0;
+		storage_entries::send( fd, 0x388d, aid, 0, ++storage_load_transfer_id, res, *stor );
 		return true;
 	}
 
@@ -506,23 +514,19 @@ bool mapif_parse_StorageSave(int32 fd) {
 	aid = RFIFOL(fd, 5);
 	cid = RFIFOL(fd, 9);
 
-	// [Stingor] La longueur annoncée doit être celle de la structure du type :
-	// une trame d'un autre type, ou d'un map-server bâti avec d'autres plafonds,
-	// serait recopiée de travers puis écrite en base.
-	const size_t expected = ( type == TABLE_STORAGE ) ? sizeof( struct s_account_storage ) : sizeof( struct s_storage );
-
-	if( RFIFOW( fd, 2 ) - 13 != expected ){
-		ShowError( "mapif_parse_StorageSave: data size error %d != %" PRIuPTR " (AID: %d, type: %d). Rebuild map-server and char-server together.\n", RFIFOW( fd, 2 ) - 13, expected, aid, type );
+	// [Stingor] Le coffre de compte se sauve par entrées (0x308c). Ici, seuls le
+	// sac et le chariot, dont la longueur annoncée doit être celle de la
+	// structure : une trame d'un map-server bâti avec d'autres plafonds serait
+	// recopiée de travers puis écrite en base.
+	if( type == TABLE_STORAGE ){
+		ShowError( "mapif_parse_StorageSave: account storage received through 0x308b (AID: %d). Rebuild map-server and char-server together.\n", aid );
 		mapif_storage_saved( fd, aid, cid, false, type, 0 );
 		return true;
 	}
 
-	if( type == TABLE_STORAGE ){
-		struct s_account_storage stor;
-
-		memcpy(&stor, RFIFOP(fd, 13), sizeof(stor));
-		res = storage_tosql(aid, &stor) == 0;
-		mapif_storage_saved(fd, aid, cid, res, type, stor.stor_id);
+	if( RFIFOW( fd, 2 ) - 13 != sizeof( struct s_storage ) ){
+		ShowError( "mapif_parse_StorageSave: data size error %d != %" PRIuPTR " (AID: %d, type: %d). Rebuild map-server and char-server together.\n", RFIFOW( fd, 2 ) - 13, sizeof( struct s_storage ), aid, type );
+		mapif_storage_saved( fd, aid, cid, false, type, 0 );
 		return true;
 	}
 
@@ -546,6 +550,54 @@ bool mapif_parse_StorageSave(int32 fd) {
 	return true;
 }
 
+/**
+ * [Stingor] Sauvegarde du coffre de compte, par entrées (lot 2).
+ * ZI 0x308c : mise en page dans common/storage_entries.hpp
+ * Rien n'est écrit en base avant la dernière trame, et l'accusé ne part
+ * qu'après l'écriture SQL.
+ */
+static bool mapif_parse_StorageSaveEntries( int32 fd ){
+	const size_t len = RFIFOW( fd, 2 );
+	storage_entries::s_complete done;
+
+	storage_save_assembler.expire( storage_entries::TIMEOUT );
+
+	switch( storage_save_assembler.feed( fd, len, done ) ){
+		case storage_entries::FEED_PENDING:
+			return true;
+
+		case storage_entries::FEED_ERROR:
+			// La sauvegarde n'a pas eu lieu : le map-server garde le coffre « à
+			// sauver » et le renverra.
+			if( len >= storage_entries::HEAD_SIZE ){
+				s_storage_header head;
+
+				memcpy( &head, RFIFOP( fd, storage_entries::OFS_HEADER ), sizeof( head ) );
+				mapif_storage_saved( fd, RFIFOL( fd, storage_entries::OFS_AID ), RFIFOL( fd, storage_entries::OFS_CID ), false, TABLE_STORAGE, head.stor_id );
+			}
+			return true;
+
+		case storage_entries::FEED_DONE:
+			break;
+	}
+
+	if( done.stor->type != TABLE_STORAGE ){
+		ShowError( "mapif_parse_StorageSaveEntries: unexpected storage type %d (AID: %u).\n", done.stor->type, done.account_id );
+		mapif_storage_saved( fd, done.account_id, done.char_id, false, TABLE_STORAGE, done.stor->stor_id );
+		return true;
+	}
+
+	const bool res = storage_tosql( done.account_id, done.stor.get() ) == 0;
+
+	mapif_storage_saved( fd, done.account_id, done.char_id, res, TABLE_STORAGE, done.stor->stor_id );
+	return true;
+}
+
+/// [Stingor] Un map-server s'est déconnecté : ses sauvegardes incomplètes sont jetées.
+void inter_storage_on_mapserver_disconnect( int32 fd ){
+	storage_save_assembler.drop_fd( fd );
+}
+
 
 /*==========================================
  * Parse packet from map-server
@@ -560,6 +612,7 @@ bool inter_storage_parse_frommap(int32 fd)
 #endif
 		case 0x308a: mapif_parse_StorageLoad(fd); break;
 		case 0x308b: mapif_parse_StorageSave(fd); break;
+		case 0x308c: mapif_parse_StorageSaveEntries(fd); break;
 		default:
 			return false;
 	}
