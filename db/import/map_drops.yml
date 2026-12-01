@@ -2774,3 +2774,699 @@ Body:
       - Index: 5
         Item: Etel_Topaz
         Rate: 30
+  # Episode 20 : les 25 armes Dim Glacier tombent de tout monstre des cartes de terrain du 20,
+  # a 0,5 % chacune (choix Moonlight : Divine Pride ne leur donne aucun monstre, seulement
+  # l'Antiquity Issgard (Aquila (First Class)) et le Laphine).
+  - Map: jor_back4
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500
+  - Map: jor_back5
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500
+  - Map: jor_back6
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500
+  - Map: jor_maze
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500
+  - Map: jor_root1
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500
+  - Map: jor_root2
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500
+  - Map: jor_root3
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500
+  - Map: jor_twice
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500
+  - Map: jor_twig
+    GlobalDrops:
+      - Index: 0
+        Item: D_Glacier_T_Sword
+        Rate: 500
+      - Index: 1
+        Item: D_Glacier_Lance
+        Rate: 500
+      - Index: 2
+        Item: D_Glacier_Sword
+        Rate: 500
+      - Index: 3
+        Item: D_Glacier_B_Sword
+        Rate: 500
+      - Index: 4
+        Item: D_Glacier_Spear
+        Rate: 500
+      - Index: 5
+        Item: D_Glacier_T_Axe
+        Rate: 500
+      - Index: 6
+        Item: D_Glacier_Axe
+        Rate: 500
+      - Index: 7
+        Item: D_Glacier_Mace
+        Rate: 500
+      - Index: 8
+        Item: D_Glacier_M_Mace
+        Rate: 500
+      - Index: 9
+        Item: D_Glacier_R_Knife
+        Rate: 500
+      - Index: 10
+        Item: D_Glacier_B_Knife
+        Rate: 500
+      - Index: 11
+        Item: D_Glacier_Bow
+        Rate: 500
+      - Index: 12
+        Item: D_Glacier_Knuckle
+        Rate: 500
+      - Index: 13
+        Item: D_Glacier_Book
+        Rate: 500
+      - Index: 14
+        Item: D_Glacier_Katar
+        Rate: 500
+      - Index: 15
+        Item: D_Glacier_Wand
+        Rate: 500
+      - Index: 16
+        Item: D_Glacier_Staff
+        Rate: 500
+      - Index: 17
+        Item: D_Glacier_Violin
+        Rate: 500
+      - Index: 18
+        Item: D_Glacier_Whip
+        Rate: 500
+      - Index: 19
+        Item: D_Glacier_Humma
+        Rate: 500
+      - Index: 20
+        Item: D_Glacier_Revolver
+        Rate: 500
+      - Index: 21
+        Item: D_Glacier_Rifle
+        Rate: 500
+      - Index: 22
+        Item: D_Glacier_Shotgun
+        Rate: 500
+      - Index: 23
+        Item: D_Glacier_Gatling
+        Rate: 500
+      - Index: 24
+        Item: D_Glacier_Launcher
+        Rate: 500

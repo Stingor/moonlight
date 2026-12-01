@@ -1,6 +1,6 @@
 # Episode 20 : The Undying. Base : glitzhXEC/brHades c2196f9be (conversion de Capuche),
 # convertie par tools/util/re_to_prere_mob.py, sans Resistance, MagicResistance ni DamageTaken.
-# Cartes EP20 (sous-lot D2b) et armes Dim Glacier (D2a) remises. EP20_NPC_NYAR / EP20_NPC_LASGAND : sprites de PNJ. MD_EP20_BOSS_LASGAND :
+# Cartes EP20 (sous-lot D2b) remises ; les armes Dim Glacier tombent par map_drops.yml (cartes jor_*). EP20_NPC_NYAR / EP20_NPC_LASGAND : sprites de PNJ. MD_EP20_BOSS_LASGAND :
 # Immortal retouche ses stats par setunitdata (lot F).
 Header:
   Type: MOB_DB
@@ -233,10 +233,6 @@ Body:
         Rate: 2301
       - Item: Ep20_Fluor_Cell_Sweet
         Rate: 328
-      - Item: D_Glacier_M_Mace
-        Rate: 100
-      - Item: D_Glacier_Knuckle
-        Rate: 100
       - Item: Melibe_Iceslug_Card
         Rate: 1
         StealProtected: true
@@ -321,8 +317,6 @@ Body:
         Rate: 2081
       - Item: Light_Granule
         Rate: 693
-      - Item: D_Glacier_Wand
-        Rate: 100
       - Item: Jormun_Guardian_Card
         Rate: 1
         StealProtected: true
@@ -903,8 +897,6 @@ Body:
         Rate: 240
       - Item: Etel_Dust
         Rate: 100
-      - Item: D_Glacier_B_Knife
-        Rate: 100
       - Item: S_Rgan_Healer_Card
         Rate: 1
         StealProtected: true
@@ -950,8 +942,6 @@ Body:
         Rate: 50
       - Item: Snow_F_Stone1
         Rate: 177
-      - Item: D_Glacier_Whip
-        Rate: 100
       - Item: E_Rgan_Warlock_Card
         Rate: 1
         StealProtected: true
@@ -993,8 +983,6 @@ Body:
         Rate: 283
       - Item: Zelunium_Ore
         Rate: 60
-      - Item: D_Glacier_Spear
-        Rate: 100
       - Item: E_Rgan_Healer_Card
         Rate: 1
         StealProtected: true
@@ -1040,8 +1028,6 @@ Body:
         Rate: 83
       - Item: Snow_F_Ore
         Rate: 27
-      - Item: D_Glacier_Axe
-        Rate: 100
       - Item: E_Rgan_Guardian_Card
         Rate: 1
         StealProtected: true
@@ -1083,8 +1069,6 @@ Body:
         Rate: 1040
       - Item: Shadowdecon_Ore
         Rate: 260
-      - Item: D_Glacier_Katar
-        Rate: 100
       - Item: E_Rgan_Cleaner_Card
         Rate: 1
         StealProtected: true
