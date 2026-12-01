@@ -127,11 +127,21 @@ enum e_feed {
 	FEED_ERROR, ///< trame refusée ; tout assemblage de ce compte est jeté
 };
 
-/// Assemblages en cours, par compte. Les trames d'un transfert se suivent sur
-/// un seul flux TCP : un compte n'en a jamais deux en même temps.
+/// Assemblages en cours, par (session, compte). Les trames d'un transfert se
+/// suivent sur un seul flux TCP : une session n'en a jamais deux en même temps
+/// pour un compte. Deux map-servers peuvent en revanche sauver le même compte
+/// à la suite (changement de map-server) : chacun garde son assemblage (R2).
 class c_assembler {
-	std::unordered_map<uint32, s_assembly> pending;
+	std::unordered_map<uint64, s_assembly> pending;
 	const char* name;
+
+	static uint64 key_of( int32 fd, uint32 account_id ){
+		return ( static_cast<uint64>( static_cast<uint32>( fd ) ) << 32 ) | account_id;
+	}
+
+	static uint32 account_of( uint64 key ){
+		return static_cast<uint32>( key & 0xFFFFFFFFu );
+	}
 
 public:
 	explicit c_assembler( const char* name ) : name( name ) {}
@@ -154,11 +164,12 @@ public:
 
 		if( len != HEAD_SIZE + count * ENTRY_SIZE || total > CAPACITY ){
 			ShowError( "%s: malformed storage entries packet (AID: %u, len %" PRIuPTR ", count %u, total %u). Rebuild map-server and char-server together.\n", name, account_id, len, count, total );
-			drop( account_id );
+			pending.erase( key_of( fd, account_id ) );
 			return FEED_ERROR;
 		}
 
-		auto it = pending.find( account_id );
+		const uint64 key = key_of( fd, account_id );
+		auto it = pending.find( key );
 
 		if( offset == 0 ){
 			if( it != pending.end() ){
@@ -180,11 +191,11 @@ public:
 			a.stor = std::make_unique<s_account_storage>();
 			a.seen.assign( CAPACITY, false );
 			memcpy( static_cast<s_storage_header*>( a.stor.get() ), RFIFOP( fd, OFS_HEADER ), sizeof( s_storage_header ) );
-			it = pending.emplace( account_id, std::move( a ) ).first;
+			it = pending.emplace( key, std::move( a ) ).first;
 		}else if( it == pending.end() || it->second.transfer_id != transfer_id || it->second.fd != fd
 			|| it->second.received != offset || it->second.total != total ){
 			ShowError( "%s: storage entries packet out of sequence (AID: %u, transfer %u, offset %u). Transfer discarded.\n", name, account_id, transfer_id, offset );
-			drop( account_id );
+			pending.erase( key );
 			return FEED_ERROR;
 		}
 
@@ -233,19 +244,32 @@ public:
 		return FEED_DONE;
 	}
 
-	/// Jette l'assemblage d'un compte (sortie du joueur).
+	/// Jette les assemblages d'un compte, quelle que soit la session (sortie du joueur).
 	void drop( uint32 account_id ){
-		pending.erase( account_id );
-	}
-
-	/// Jette les assemblages venus d'une session (déconnexion), ou tous si fd < 0.
-	void drop_fd( int32 fd ){
 		for( auto it = pending.begin(); it != pending.end(); ){
-			if( fd < 0 || it->second.fd == fd )
+			if( account_of( it->first ) == account_id )
 				it = pending.erase( it );
 			else
 				++it;
 		}
+	}
+
+	/// Jette les assemblages venus d'une session (déconnexion). Un fd négatif
+	/// (emplacement de map-server vide) ne désigne rien.
+	void drop_fd( int32 fd ){
+		if( fd < 0 )
+			return;
+		for( auto it = pending.begin(); it != pending.end(); ){
+			if( it->second.fd == fd )
+				it = pending.erase( it );
+			else
+				++it;
+		}
+	}
+
+	/// Jette tous les assemblages (perte du char-server).
+	void drop_all(){
+		pending.clear();
 	}
 
 	/// Jette les assemblages plus vieux que `timeout` ms.
@@ -254,7 +278,7 @@ public:
 
 		for( auto it = pending.begin(); it != pending.end(); ){
 			if( DIFF_TICK( now, it->second.started ) > timeout ){
-				ShowWarning( "%s: storage transfer %u timed out (AID: %u, %u/%u entries). Discarded.\n", name, it->second.transfer_id, it->first, it->second.received, it->second.total );
+				ShowWarning( "%s: storage transfer %u timed out (AID: %u, %u/%u entries). Discarded.\n", name, it->second.transfer_id, account_of( it->first ), it->second.received, it->second.total );
 				it = pending.erase( it );
 			}else
 				++it;

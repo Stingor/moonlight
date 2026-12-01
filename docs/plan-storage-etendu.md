@@ -378,6 +378,46 @@ coffre est ouvert ; fermeture puis réouverture immédiate pendant que la
 sauvegarde est en vol ; changement de map-server ; coupure du joueur au milieu
 d'un transfert ; garde `storage_flag` (voir le correctif de `@searchid`).
 
+### Fait (2026-12-01, branche `storage-unique`, f5d4389de)
+
+- Opcodes libres sur `main` : **0x388d** (chargement, char → map) et
+  **0x308c** (sauvegarde, map → char), à -1 dans les deux tables de longueurs.
+- `src/common/storage_entries.hpp`, en-tête seul partagé par les deux
+  serveurs : une seule mise en page dans les deux sens, `send()` et la classe
+  `c_assembler`.
+  `<cmd>.W <len>.W <aid>.L <cid>.L <transfer_id>.L <result>.B <last>.B
+  <total>.L <offset>.L <s_storage_header> <count>.W { <index>.W <item> }*`.
+  L'en-tête du coffre part dans chaque trame ; le récepteur garde celui de
+  la première. `offset` (entrées déjà envoyées) remplace un numéro de trame :
+  toute trame hors séquence est refusée. 808 entrées par trame (en-tête de
+  52 octets, 81 octets par entrée) : un coffre de 600 cases tient en une
+  trame, et un coffre de 3 600 en cinq.
+- Contrôles avant application : longueur = en-tête + `count` entrées,
+  `total` ≤ capacité, `offset` = entrées déjà reçues, même `transfer_id`,
+  même session, index < capacité, aucun index deux fois, `received == total`
+  à la trame `last`. Une trame qui ouvre un transfert (`offset == 0`) alors
+  qu'un autre est inachevé jette les deux.
+- **Écart voulu avec le plan** : l'index est borné par la capacité du tableau
+  (`MAX_STORAGE`), pas par `max_amount`. Avec `VIP_ENABLE`, un compte non VIP
+  voit `max_amount` ramené à `MIN_STORAGE` après le chargement, mais garde ses
+  cases au-delà ; les refuser à la sauvegarde rendrait le coffre impossible à
+  sauver.
+- Le coffre reconstruit est alloué sur le tas des deux côtés
+  (`std::make_unique<s_account_storage>`), ce qui prépare le lot 4.
+- Char : `mapif_parse_StorageSaveEntries` n'écrit en base qu'à la dernière
+  trame et répond 0x388b **après** `storage_tosql`. Une trame refusée répond
+  `success = false` : le map-server garde le coffre `dirty`.
+- Map : `intif_parse_StorageReceived` devient `intif_storage_received_apply`,
+  appelé par 0x388a (sac, chariot) et 0x388d (coffre). Une trame 0x388d
+  refusée est traitée comme un échec de chargement, ce qui libère
+  `premium_storage_pending_id` et un `@storeall` en attente.
+- 0x388a et 0x308b refusent désormais `TABLE_STORAGE`.
+- Nettoyage : déconnexion du map-server (`chmapif_server_reset`), sortie du
+  joueur (`map_quit`), perte du char-server (`chrif_on_disconnect`),
+  expiration à 60 s, vérifiée à chaque trame reçue.
+- Le `static_assert` « `s_account_storage` tient dans une trame » de
+  `mmo.hpp` est retiré : la structure ne voyage plus entière.
+
 ## Lot 3 — Sauvegarde SQL linéaire
 
 - `char_memitemdata_to_sql` indexe le tableau par la **clé qu'il compare déjà**
@@ -393,6 +433,63 @@ d'un transfert ; garde `storage_flag` (voir le correctif de `@searchid`).
   un corpus de coffres aléatoires (doublons de même `nameid` et mêmes cartes,
   objets neufs à `id = 0`, objets retirés, quantités changées), puis on compare
   les **listes triées de requêtes** champ par champ, pas des empreintes.
+
+### Fait (2026-12-01, branche `storage-unique`, f5d4389de)
+
+- `src/char/char_itemmatch.hpp` : `itemmatch::c_matcher` range les cases non
+  vides par clé (`nameid`, `card[0..3]`, `unique_id`), dans l'ordre du
+  tableau, avec un curseur par clé. `take(ligne)` rend la première case libre
+  de la clé de la ligne, ou -1 (ligne à effacer). Le reste de
+  `char_memitemdata_to_sql` (comparaison des champs, UPDATE, DELETE, INSERT
+  des cases non appariées) est inchangé.
+- Preuve : `tools/storage_match_test.cpp` contient une copie fidèle de
+  l'ancienne boucle et le `c_matcher` réel. Il compare les requêtes produites
+  sur un corpus aléatoire : 1 à 700 cases, 1 à 13 `nameid` (beaucoup de
+  doublons de même clé), cases vides, objets neufs, lignes retirées, quantités
+  changées, cartes modifiées, `unique_id`, lignes à `nameid` 0, ordre de
+  lecture mélangé.
+  Résultat : 30 000 cas sur 3 graines, 4,9 millions de requêtes, identiques
+  **dans le même ordre**, preuve plus forte que les listes triées.
+  `cl /O2 /EHsc /std:c++17 /I src\char tools\storage_match_test.cpp`.
+
+### R2 (2026-12-01)
+
+Agent indépendant, relecture adversariale de f5d4389de : « peut-on perdre ou
+dupliquer un objet ? ». **Aucun constat bloquant à 600 cases.** Un coffre plein
+(48 652 octets) tient en une seule trame : aucun assemblage ne reste en
+attente entre deux trames.
+
+- Vérifié sans constat :
+  - pas d'application partielle ;
+  - accusé après `storage_tosql`, et accusé d'échec sur une trame refusée
+    (`dirty` reste posé) ;
+  - cases non envoyées effacées en base, `total == 0` compris ;
+  - en-tête cohérent entre `send` et `feed` ;
+  - tables de longueurs ;
+  - échec de chargement sans copie (`data = nullptr` jamais lu) ;
+  - plus aucun chemin du coffre de compte en 0x388a / 0x308b (`src/custom/`
+    compris) ;
+  - ordre « sauver l'ancien coffre alternatif, puis remplacer » inchangé ;
+  - lot 3 strictement équivalent : types sans perte, flux de contrôle après le
+    retrait du `for`, test probant (l'UPDATE porte `row.id` et des quantités
+    distinctes).
+- **Corrigé** (pour le lot 4, où un coffre prendra plusieurs trames) :
+  l'assemblage était indexé par le seul compte. Après un changement de
+  map-server, la sauvegarde de B aurait jeté celle encore en vol de A.
+  L'index est désormais (session, compte).
+- **Corrigé** : `drop_fd(-1)` voulait dire « tout jeter », alors que -1 est
+  aussi le `fd` d'un emplacement de map-server vide (`chmapif_server_reset` sur
+  un emplacement inutilisé). Un fd négatif ne désigne désormais rien, et
+  `drop_all()` sert à la perte du char-server.
+- Remarque, gardée : une sauvegarde abandonnée (expiration, déconnexion) ne
+  reçoit pas d'accusé. Si le joueur est déjà parti, le coffre en base reste à
+  l'état précédent, alors que l'inventaire sauvé contient ce qui en est sorti.
+  C'est le comportement d'avant (la trame 0x308b perdue à la déconnexion
+  faisait de même). C'est à tester au banc du lot 7, et c'est plus probable au
+  lot 4 avec plusieurs trames.
+- Build : MSVC (char, map, generator) et `g++ -std=c++17 -fsyntax-only -Wall`
+  sous WSL Ubuntu 24.04 sur les cinq fichiers touchés : sans erreur ni
+  avertissement.
 
 ## Lot 4 — Monter le plafond
 

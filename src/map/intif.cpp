@@ -3723,7 +3723,7 @@ void intif_storage_on_logout( const map_session_data& sd )
 /// [Stingor] Le char-server est perdu : aucun chargement inachevé ne sera fini.
 void intif_storage_on_charserver_disconnect()
 {
-	storage_load_assembler.drop_fd( -1 );
+	storage_load_assembler.drop_all();
 }
 
 /**
