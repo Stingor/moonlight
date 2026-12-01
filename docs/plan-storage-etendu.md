@@ -557,6 +557,39 @@ non supprimé), et ajouter les chaînes dans `lang/*.txt`.
 - Analyseur `storage_list` : aucune hypothèse de taille ; essai d'une liste
   répartie sur 11 trames.
 
+### Fait (2026-12-01, moonclient branche `storage-unique`, 0303f5a4f)
+
+Aucune correction de code : le client ne fige nulle part la taille du coffre.
+Seuls des essais sont ajoutés.
+
+- ⚠ Dans moonclient, `storage_list` est la liste des **coffres** (les
+  onglets). Le contenu arrive par `ZcInventoryStart` (0x0B08), les listes
+  0x0B09 / 0x0B0A, puis `ZcInventoryEnd` (0x0B0B) dans
+  `libs/net/src/inventory.cpp`. `Inventory::Put` insère par recherche
+  dichotomique (N log N au remplissage), et `BeginFill` vide la liste
+  d'avant. La capacité (0x00F2) se lit en `uint16`. Les prix (0x0F0F) sont
+  déjà découpés, avec le drapeau « première trame ».
+- Côté serveur, `clif_storagelist` découpe déjà à 32 767 octets
+  (`MAX_STORAGE_ITEM_PACKET_*`) : 910 piles ou 481 équipements par trame.
+- `tests/net/storage_fill_test.cpp` couvre 600, 3 600, 5 000 et 10 000 cases.
+  Les 5 000 équipements prennent 11 trames de liste, et les 10 000 cases
+  17 trames au total.
+  - Chaque place arrive une seule fois, avec la quantité que portait sa
+    trame.
+  - La capacité n'est pas tronquée.
+  - Une réouverture remplace la liste.
+- `tests/ui/storage_window_test.cpp` couvre 3 600 puis 10 000 lignes.
+  - L'ascenseur mène à la dernière ligne.
+  - Défiler ne change pas l'empreinte du tri.
+  - L'essai entier, des dizaines d'images dont une par pixel balayé, prend
+    56 ms en Release : l'empreinte recalculée à chaque image ne coûte rien de
+    mesurable.
+- Suite complète : 12 448 cas, tous verts, en Release.
+  - En Debug, l'édition des liens de `ro_tests` bute sur `LNK1140` (PDB trop
+    gros). Le problème existait avant ce lot et n'a pas de lien avec lui.
+- Reste pour le lot 7 bis : `MOONCLIENT_RULE_STORAGE_AMOUNT_MAX` et la
+  fenêtre de quantité (D8).
+
 ## Lot 7 — Banc de test (base de test)
 
 - Script SQL qui remplit un coffre de N objets mélangés : empilables,
