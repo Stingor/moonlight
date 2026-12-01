@@ -799,6 +799,43 @@ ne reste que des règles.
 
 Indépendant des lots 1 à 6 ; à faire avant le lot 8.
 
+### Fait (2026-12-01, branche `storage-lot7bis`, dérivée de `storage-lot4`)
+
+- `MAX_STORAGE_AMOUNT` 9 999 999 et ses deux `static_assert` (`mmo.hpp`).
+- **Dépôt** (`storage_additem`) : un objet sans limite `Stack:` va dans une pile
+  du même objet qui a la place, cherchée dans tout le tableau (au-delà de
+  `Max` compris), sinon dans une case libre ; plafond `MAX_STORAGE_AMOUNT`. Un
+  objet limité par `Stack:` garde l'empilage d'origine (première pile, refus
+  si pleine). Codes de retour : 2 coffre plein, 3 pile pleine.
+- **Refus dit au joueur** : `storage_storageadd` et `storage_storageaddfromcart`
+  renvoient un `e_storage_add` (nouveau : `STORAGE_ADD_STACKFULL`) ; seuls les
+  dépôts faits à la main (handlers clif) affichent
+  `storage_add_refused_message` — `@storeall` et `@storecard` restent muets
+  objet par objet. Messages 1883 et 1884 (`map_msg.conf`,
+  `import/map_msg_eng_conf.txt`).
+- **Retrait partiel** : `storage_storageget` et `storage_storagegettocart`
+  ramènent la quantité à la place de la destination (`storage_bag_room`, mêmes
+  critères que `pc_additem` / `pc_cart_additem`) ; le reste demeure.
+- **Sommes** : `script_countitem_sub` compte en `int64` et plafonne à
+  `INT32_MAX`. La valeur d'une case côté moonclient était déjà en 64 bits
+  (`storage_view.cpp`). `@deepsearchid` passe par `getstoragelist` (entiers de
+  script, 64 bits).
+- **Accusé de sauvegarde** : 0x388b passe à 13 octets et porte le
+  `transfer_id` ; `s_account_storage::save_transfer_id` (hors en-tête, ne
+  voyage pas) retient le dernier envoi, et seul son accusé blanchit `dirty`.
+  ⚠ Change la longueur d'une trame : char et map ensemble.
+- **Coffre de guilde** : sans objet ici. `BOUND_ITEMS` n'est pas défini
+  (`config/core.hpp`), et la récupération ne lit que l'inventaire (≤ 99 999).
+- **moonclient** : règle 35 `MOONCLIENT_RULE_STORAGE_AMOUNT_MAX`
+  (`SessionSettings::storage_amount_max`, `StorageAmountMax()` retombe sur
+  `item_amount_max`). La place proposée au dépôt (`StorageRoomIn`) suit
+  l'empilage du serveur : plafond entier s'il reste une case, sinon la plus
+  grande place sous une pile du même objet. Le coffre de guilde, reconnu à son
+  nom fixe « Guild Storage », garde l'ancien calcul. Au retrait, la place du
+  sac était déjà bornée à `item_amount_max`.
+- Reste ouvert : un coffre alternatif « sale » remplacé par un autre (R3) ; la
+  largeur des colonnes « Qté » et « Prix » à 7 chiffres, à voir en jeu.
+
 ## Lot 8 — Fusionner les coffres (D6 : 6 → 2, ou 6 → 1)
 
 Ce lot est le seul **irréversible** du chantier : il déplace des objets

@@ -7022,6 +7022,11 @@ enum e_moonclient_server_rule : uint16 {
 	// pas range ces objets avec les autres.
 	MOONCLIENT_RULE_QUEST_INVENTORY_FIRST_SLOT = 33, ///< client_index( QUEST_INVENTORY_START )
 	MOONCLIENT_RULE_QUEST_INVENTORY_SIZE       = 34, ///< QUEST_INVENTORY_SIZE (0 : pas de sac de quête)
+	// Le plafond d'une pile du COFFRE DE COMPTE, MAX_STORAGE_AMOUNT (le coffre de
+	// guilde reste à MAX_AMOUNT). Un retrait se ramène côté serveur à ce que le
+	// sac accepte : la fenêtre de quantité peut proposer toute la pile. Un client
+	// qui ne la connaît pas garde MOONCLIENT_RULE_ITEM_AMOUNT_MAX au dépôt.
+	MOONCLIENT_RULE_STORAGE_AMOUNT_MAX         = 35, ///< MAX_STORAGE_AMOUNT
 };
 
 struct PACKET_ZC_MOONLIGHT_SERVER_RULES_entry {

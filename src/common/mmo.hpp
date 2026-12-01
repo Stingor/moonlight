@@ -110,6 +110,13 @@ typedef uint32 t_itemid;
 // uint16 (recettes, paquets d'objets, récompenses, prérequis) : MAX_AMOUNT,
 // dans la limite du type.
 #define MAX_AMOUNT_UINT16 ( MAX_AMOUNT < UINT16_MAX ? MAX_AMOUNT : UINT16_MAX )
+// [Stingor] Une pile du COFFRE DE COMPTE (storage, storagealt*, storagecard) :
+// jusqu'à 9 999 999 (D8, docs/plan-storage-etendu.md, lot 7 bis). Sac, chariot
+// et coffre de guilde restent à MAX_AMOUNT ; un retrait se ramène à ce que la
+// destination accepte, le reste demeure au coffre.
+#define MAX_STORAGE_AMOUNT 9999999
+static_assert( MAX_STORAGE_AMOUNT >= MAX_AMOUNT, "Une pile du coffre tient au moins une pile du sac." );
+static_assert( MAX_STORAGE_AMOUNT <= INT32_MAX, "item::amount est un int32." );
 // [Stingor] Le plafond du SOLDE d'un personnage : 999 999 999 999 zeny, douze
 // chiffres. Le solde est un int64 (`mmo_charstatus::zeny`), `char`.`zeny` un
 // bigint (sql-files/upgrade_char_zeny_bigint.sql, à exécuter AVANT de démarrer
@@ -605,6 +612,12 @@ struct s_storage : s_storage_header {
 // ne doit la contourner.
 struct s_account_storage : s_storage_header {
 	struct item items[MAX_STORAGE];
+	// [Stingor] Map-server : le numéro du dernier envoi de sauvegarde (0x308c).
+	// Seul l'accusé de CE transfert (0x388b) blanchit `dirty` : celui d'un envoi
+	// plus ancien laisserait croire sauvé un contenu qui ne l'est pas. Hors de
+	// l'en-tête, il ne voyage pas ; `mutable` parce que la sauvegarde reçoit le
+	// coffre en lecture seule.
+	mutable uint32 save_transfer_id;
 };
 
 static_assert( sizeof( struct item ) == 79, "struct item changed size: the inter-server storage packets and the plan in docs/plan-storage-etendu.md assume 79 bytes" );

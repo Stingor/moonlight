@@ -438,15 +438,18 @@ void mapif_storage_data_loaded(int32 fd, uint32 account_id, char type, const voi
  * @param success
  * @param type
  * @param stor_id
+ * @param transfer_id [Stingor] the 0x308c transfer this acknowledges (0 for inventory and cart)
+ * IZ 0x388b <account_id>.L <result>.B <type>.B <storage_id>.B <transfer_id>.L
  */
-void mapif_storage_saved(int32 fd, uint32 account_id, uint32 char_id, bool success, char type, uint8 stor_id) {
-	WFIFOHEAD(fd,9);
+void mapif_storage_saved(int32 fd, uint32 account_id, uint32 char_id, bool success, char type, uint8 stor_id, uint32 transfer_id = 0) {
+	WFIFOHEAD(fd,13);
 	WFIFOW(fd, 0) = 0x388b;
 	WFIFOL(fd, 2) = account_id;
 	WFIFOB(fd, 6) = success;
 	WFIFOB(fd, 7) = type;
 	WFIFOB(fd, 8) = stor_id;
-	WFIFOSET(fd,9);
+	WFIFOL(fd, 9) = transfer_id;
+	WFIFOSET(fd,13);
 }
 
 /**
@@ -573,7 +576,7 @@ static bool mapif_parse_StorageSaveEntries( int32 fd ){
 				s_storage_header head;
 
 				memcpy( &head, RFIFOP( fd, storage_entries::OFS_HEADER ), sizeof( head ) );
-				mapif_storage_saved( fd, RFIFOL( fd, storage_entries::OFS_AID ), RFIFOL( fd, storage_entries::OFS_CID ), false, TABLE_STORAGE, head.stor_id );
+				mapif_storage_saved( fd, RFIFOL( fd, storage_entries::OFS_AID ), RFIFOL( fd, storage_entries::OFS_CID ), false, TABLE_STORAGE, head.stor_id, RFIFOL( fd, storage_entries::OFS_TRANSFER ) );
 			}
 			return true;
 
@@ -583,13 +586,13 @@ static bool mapif_parse_StorageSaveEntries( int32 fd ){
 
 	if( done.stor->type != TABLE_STORAGE ){
 		ShowError( "mapif_parse_StorageSaveEntries: unexpected storage type %d (AID: %u).\n", done.stor->type, done.account_id );
-		mapif_storage_saved( fd, done.account_id, done.char_id, false, TABLE_STORAGE, done.stor->stor_id );
+		mapif_storage_saved( fd, done.account_id, done.char_id, false, TABLE_STORAGE, done.stor->stor_id, done.transfer_id );
 		return true;
 	}
 
 	const bool res = storage_tosql( done.account_id, done.stor.get() ) == 0;
 
-	mapif_storage_saved( fd, done.account_id, done.char_id, res, TABLE_STORAGE, done.stor->stor_id );
+	mapif_storage_saved( fd, done.account_id, done.char_id, res, TABLE_STORAGE, done.stor->stor_id, done.transfer_id );
 	return true;
 }
 

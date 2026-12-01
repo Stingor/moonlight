@@ -45,7 +45,7 @@ static const int32 packet_len_table[] = {
 	-1,-1, 7, 7,  7,11, 8,-1,  0, 0, 0, 0,  0, 0,  0, 0, //0x3850  Auctions [Zephyrus] itembound[Akinari]
 	-1, 7,-1, 7, 14, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0, //0x3860  Quests [Kevin] [Inkfish] / Achievements [Aleos]
 	-1, 3, 3, 0,  0, 0, 0, 0,  0, 0, 0, 0, -1, 3,  3, 0, //0x3870  Mercenaries [Zephyrus] / Elemental [pakpil]
-	12,-1, 7, 3,  0, 0, 0, 0,  0, 0,-1, 9, -1,-1,  0, 0, //0x3880  Pet System,  Storages (0x388d = coffre de compte par entrées)
+	12,-1, 7, 3,  0, 0, 0, 0,  0, 0,-1,13, -1,-1,  0, 0, //0x3880  Pet System,  Storages (0x388b = 13 avec le n° de transfert, 0x388d = coffre de compte par entrées)
 	-1,-1, 7, 3,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0, //0x3890  Homunculus [albator]
 	-1,-1, 8, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0, //0x38A0  Clans
 };
@@ -3728,7 +3728,7 @@ void intif_storage_on_charserver_disconnect()
 
 /**
  * Save inventory/cart/storage data for a player
- * IZ 0x388b <account_id>.L <result>.B <type>.B <storage_id>.B
+ * IZ 0x388b <account_id>.L <result>.B <type>.B <storage_id>.B <transfer_id>.L
  * @param fd
  */
 static void intif_parse_StorageSaved(int32 fd)
@@ -3764,7 +3764,10 @@ static void intif_parse_StorageSaved(int32 fd)
 						}
 					}
 
-					if( stor ){
+					// [Stingor] Et seulement l'accusé du DERNIER envoi : si une
+					// sauvegarde plus récente est partie (ou a échoué), celui-ci ne
+					// dit rien de ce qu'elle portait.
+					if( stor && stor->save_transfer_id == RFIFOL( fd, 9 ) ){
 						stor->dirty = false;
 					}
 				}
@@ -3912,7 +3915,8 @@ bool intif_storage_save( const map_session_data* sd, const s_account_storage* st
 	// [Stingor] Lot 2 : par entrées (0x308c), en autant de trames qu'il faut,
 	// toutes écrites ici dans le tampon d'envoi. Le char-server n'écrit en base
 	// qu'à la dernière.
-	storage_entries::send( inter_fd, 0x308c, sd->status.account_id, sd->status.char_id, ++storage_save_transfer_id, true, *stor );
+	stor->save_transfer_id = ++storage_save_transfer_id;
+	storage_entries::send( inter_fd, 0x308c, sd->status.account_id, sd->status.char_id, stor->save_transfer_id, true, *stor );
 	return true;
 }
 

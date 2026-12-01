@@ -1786,3 +1786,5 @@
 1879: Vous n'ignorez personne.
 1880: Personnes ignorées (%d/%d) :
 1881: Vous ne pouvez pas ignorer un membre de l'équipe du serveur.
+1883: Votre coffre est plein (%d/%d).
+1884: Votre coffre ne peut pas contenir davantage de cet objet.

@@ -7187,7 +7187,9 @@ static int32 script_countitem_sub(struct item *items, std::shared_ptr<item_data>
 	nullpo_retr(-1, items);
 	nullpo_retr(-1, st);
 
-	int32 count = 0;
+	// [Stingor] 64 bits : 3 600 piles du coffre à MAX_STORAGE_AMOUNT dépassent
+	// INT32_MAX. Le résultat se plafonne à INT32_MAX (-1 reste l'erreur).
+	int64 count = 0;
 
 	if (!expanded) { // For non-expanded functions
 		t_itemid nameid = id->nameid;
@@ -7257,7 +7259,7 @@ static int32 script_countitem_sub(struct item *items, std::shared_ptr<item_data>
 		}
 	}
 
-	return count;
+	return static_cast<int32>( std::min<int64>( count, INT32_MAX ) );
 }
 
 /**

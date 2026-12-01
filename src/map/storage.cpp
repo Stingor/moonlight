@@ -303,7 +303,7 @@ static enum e_storage_add storage_canGetItem(struct s_account_storage *stor, int
  * @param stor : Storage data
  * @param item_data : item to add
  * @param amount : quantity of items
- * @return 0:success, 1:failed, 2:failed because of room or stack checks
+ * @return 0:success, 1:failed, 2:storage full, 3:stack limit reached
  */
 static int32 storage_additem(map_session_data* sd, struct s_account_storage *stor, struct item *it, int32 amount)
 {
@@ -316,7 +316,7 @@ static int32 storage_additem(map_session_data* sd, struct s_account_storage *sto
 	data = itemdb_search(it->nameid);
 
 	if( data->stack.storage && amount > data->stack.amount ) // item stack limitation
-		return 2;
+		return 3;
 
 	if( !itemdb_canstore(it, pc_get_group_level(sd)) ) { // Check if item is storable. [Skotlex]
 		clif_displaymessage (sd->fd, msg_txt(sd,264));
@@ -329,19 +329,39 @@ static int32 storage_additem(map_session_data* sd, struct s_account_storage *sto
 	}
 
 	if( itemdb_isstackable2(data) ) { // Stackable
-		for( i = 0; i < stor->max_amount; i++ ) {
-			if( compare_item(&stor->items[i], it) ) { // existing items found, stack them
-				if( amount > MAX_AMOUNT - stor->items[i].amount || ( data->stack.storage && amount > data->stack.amount - stor->items[i].amount ) )
-					return 2;
+		if( data->stack.storage ) {
+			// Pile limitée par l'item_db : comportement d'origine, une seule pile,
+			// refus si elle est pleine.
+			for( i = 0; i < stor->max_amount; i++ ) {
+				if( compare_item(&stor->items[i], it) ) {
+					if( amount > MAX_STORAGE_AMOUNT - stor->items[i].amount || amount > data->stack.amount - stor->items[i].amount )
+						return 3;
 
-				stor->items[i].amount += amount;
-				stor->dirty = true;
-				clif_storageitemadded(sd,&stor->items[i],i,amount);
+					stor->items[i].amount += amount;
+					stor->dirty = true;
+					clif_storageitemadded(sd,&stor->items[i],i,amount);
 
-				return 0;
+					return 0;
+				}
+			}
+		} else {
+			// [Stingor] Une pile du même objet qui a la place, où qu'elle soit dans
+			// le tableau (Max a pu baisser sous le remplissage) : un coffre peut en
+			// porter plusieurs (fusion du lot 8, pile pleine). À défaut, une case libre.
+			for( i = 0; i < ARRAYLENGTH(stor->items); i++ ) {
+				if( compare_item(&stor->items[i], it) && amount <= MAX_STORAGE_AMOUNT - stor->items[i].amount ) {
+					stor->items[i].amount += amount;
+					stor->dirty = true;
+					clif_storageitemadded(sd,&stor->items[i],i,amount);
+
+					return 0;
+				}
 			}
 		}
 	}
+
+	if( amount > MAX_STORAGE_AMOUNT )
+		return 3;
 
 	if( stor->amount >= stor->max_amount )
 		return 2;
@@ -396,32 +416,60 @@ int32 storage_delitem(map_session_data* sd, struct s_account_storage *stor, int3
  * @param stor : Storage data
  * @param index : inventory index to take the item from
  * @param amount : number of item to take
- * @return 0:fail, 1:success
+ * @return STORAGE_ADD_OK on success, else why it failed (nothing is said to the player:
+ *  storage_add_refused_message() is for the callers that want it)
  */
-void storage_storageadd(map_session_data* sd, struct s_account_storage *stor, int32 index, int32 amount)
+/// [Stingor] Ce que storage_additem() renvoie, en e_storage_add.
+static enum e_storage_add storage_additem_result( int32 code ){
+	switch( code ){
+		case 0: return STORAGE_ADD_OK;
+		case 2: return STORAGE_ADD_NOROOM;
+		case 3: return STORAGE_ADD_STACKFULL;
+		default: return STORAGE_ADD_INVALID; // 1 : refus déjà expliqué au joueur
+	}
+}
+
+enum e_storage_add storage_storageadd(map_session_data* sd, struct s_account_storage *stor, int32 index, int32 amount)
 {
 	enum e_storage_add result;
 
-	nullpo_retv(sd);
+	nullpo_retr(STORAGE_ADD_INVALID, sd);
 
 	result = storage_canAddItem(stor, index, sd->inventory.u.items_inventory, amount, MAX_INVENTORY);
 	if (result == STORAGE_ADD_INVALID)
-		return;
+		return result;
 	else if (result == STORAGE_ADD_OK) {
-		switch( storage_additem(sd, stor, &sd->inventory.u.items_inventory[index], amount) ){
-			case 0:
-				pc_delitem(sd,index,amount,0,4,LOG_TYPE_STORAGE);
-				return;
-			case 1:
-				break;
-			case 2:
-				result = STORAGE_ADD_NOROOM;
-				break;
+		result = storage_additem_result( storage_additem(sd, stor, &sd->inventory.u.items_inventory[index], amount) );
+		if( result == STORAGE_ADD_OK ){
+			pc_delitem(sd,index,amount,0,4,LOG_TYPE_STORAGE);
+			return result;
 		}
 	}
 
 	clif_storageitemremoved( *sd, index, 0 );
 	clif_dropitem( *sd, index, 0 );
+	return result;
+}
+
+/**
+ * [Stingor] Tell the player why a deposit he made by hand was refused. The
+ * storage functions stay silent: @storeall would otherwise repeat it per item.
+ */
+void storage_add_refused_message(map_session_data& sd, const struct s_account_storage& stor, enum e_storage_add result)
+{
+	char output[CHAT_SIZE_MAX];
+
+	switch( result ){
+		case STORAGE_ADD_NOROOM:
+			safesnprintf(output, sizeof(output), msg_txt(&sd, 1883), stor.amount, stor.max_amount); // Le coffre est plein (%d/%d).
+			break;
+		case STORAGE_ADD_STACKFULL:
+			safestrncpy(output, msg_txt(&sd, 1884), sizeof(output)); // Le coffre n'accepte pas davantage de cet objet.
+			break;
+		default:
+			return;
+	}
+	clif_displaymessage(sd.fd, output);
 }
 
 /**
@@ -431,6 +479,36 @@ void storage_storageadd(map_session_data* sd, struct s_account_storage *stor, in
  * @param amount : number of item to take
  * @return 0:fail, 1:success
  */
+/**
+ * [Stingor] How many of `it` a bag (inventory or cart) still accepts: MAX_AMOUNT (or the
+ * item_db stack limit) minus the bag's stack of the same item, or the whole of it for a new
+ * slot. A storage stack goes up to MAX_STORAGE_AMOUNT, a bag stack only to MAX_AMOUNT: the
+ * withdrawal is cut down to this, the rest stays in storage. Same matching as pc_additem()
+ * and pc_cart_additem().
+ * @param bag_expire_zero : the bag stack must not be a rental (pc_additem() checks it)
+ */
+static int32 storage_bag_room( const struct item* bag, int32 size, const struct item& it, bool stack_limited, bool bag_expire_zero ){
+	const item_data* data = itemdb_search( it.nameid );
+	int32 cap = MAX_AMOUNT;
+
+	if( stack_limited )
+		cap = min( cap, (int32)data->stack.amount );
+
+	if( !itemdb_isstackable2( data ) || it.expire_time != 0 )
+		return cap;
+
+	for( int32 i = 0; i < size; i++ ){
+		const struct item& b = bag[i];
+
+		if( b.nameid == it.nameid && b.bound == it.bound && b.unique_id == it.unique_id
+			&& ( !bag_expire_zero || b.expire_time == 0 )
+			&& memcmp( b.card, it.card, sizeof( it.card ) ) == 0 )
+			return max( 0, cap - b.amount );
+	}
+
+	return cap;
+}
+
 void storage_storageget(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount, bool favorite)
 {
 	unsigned char flag = 0;
@@ -441,6 +519,17 @@ void storage_storageget(map_session_data *sd, struct s_account_storage *stor, in
 	result = storage_canGetItem(stor, index, amount);
 	if (result != STORAGE_ADD_OK)
 		return;
+
+	// [Stingor] Une pile du coffre peut dépasser ce que le sac accepte : le
+	// retrait se ramène à la place du sac, le reste demeure. Sans place du tout,
+	// la quantité demandée passe telle quelle et pc_additem dit pourquoi.
+	{
+		const struct item_data* data = itemdb_search( stor->items[index].nameid );
+		int32 room = storage_bag_room( sd->inventory.u.items_inventory, MAX_INVENTORY, stor->items[index], data->stack.inventory, true );
+
+		if( room > 0 && amount > room )
+			amount = room;
+	}
 
 	if ((flag = pc_additem(sd,&stor->items[index],amount,LOG_TYPE_STORAGE, favorite)) == ADDITEM_SUCCESS)
 		storage_delitem(sd,stor,index,amount);
@@ -458,33 +547,29 @@ void storage_storageget(map_session_data *sd, struct s_account_storage *stor, in
  * @param amount : number of item to take
  * @return 0:fail, 1:success
  */
-void storage_storageaddfromcart(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount)
+enum e_storage_add storage_storageaddfromcart(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount)
 {
 	enum e_storage_add result;
-	nullpo_retv(sd);
-	
+	nullpo_retr(STORAGE_ADD_INVALID, sd);
+
 	if (sd->state.prevend) {
-		return;
+		return STORAGE_ADD_INVALID;
 	}
 
 	result = storage_canAddItem(stor, index, sd->cart.u.items_cart, amount, MAX_CART);
 	if (result == STORAGE_ADD_INVALID)
-		return;
+		return result;
 	else if (result == STORAGE_ADD_OK) {
-		switch( storage_additem(sd, stor, &sd->cart.u.items_cart[index], amount) ){
-			case 0:
-				pc_cart_delitem(sd,index,amount,0,LOG_TYPE_STORAGE);
-				return;
-			case 1:
-				break;
-			case 2:
-				result = STORAGE_ADD_NOROOM;
-				break;
+		result = storage_additem_result( storage_additem(sd, stor, &sd->cart.u.items_cart[index], amount) );
+		if( result == STORAGE_ADD_OK ){
+			pc_cart_delitem(sd,index,amount,0,LOG_TYPE_STORAGE);
+			return result;
 		}
 	}
 
 	clif_storageitemremoved( *sd, index, 0 );
 	clif_dropitem( *sd, index, 0 );
+	return result;
 }
 
 /**
@@ -509,6 +594,15 @@ void storage_storagegettocart(map_session_data* sd, struct s_account_storage *st
 	result = storage_canGetItem(stor, index, amount);
 	if (result != STORAGE_ADD_OK)
 		return;
+
+	// [Stingor] Même règle que storage_storageget, vers le chariot.
+	{
+		const struct item_data* data = itemdb_search( stor->items[index].nameid );
+		int32 room = storage_bag_room( sd->cart.u.items_cart, MAX_CART, stor->items[index], data->stack.cart, false );
+
+		if( room > 0 && amount > room )
+			amount = room;
+	}
 
 	if ((flag = pc_cart_additem(sd,&stor->items[index],amount,LOG_TYPE_STORAGE)) == 0)
 		storage_delitem(sd,stor,index,amount);

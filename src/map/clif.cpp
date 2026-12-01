@@ -9381,6 +9381,8 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		// d'objets, et ce qu'il contient au plus.
 		{ MOONCLIENT_RULE_QUEST_INVENTORY_FIRST_SLOT, client_index( QUEST_INVENTORY_START ) },
 		{ MOONCLIENT_RULE_QUEST_INVENTORY_SIZE,       QUEST_INVENTORY_SIZE },
+		// Le plafond d'une pile du coffre de compte.
+		{ MOONCLIENT_RULE_STORAGE_AMOUNT_MAX, MAX_STORAGE_AMOUNT },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
@@ -21977,12 +21979,13 @@ void clif_parse_MoveToKafra(int32 fd, map_session_data *sd)
 		return;
 	}
 
+	// [Stingor] Un dépôt refusé faute de place se dit au joueur (rAthena : en silence).
 	if (sd->state.storage_flag == 1)
-		storage_storageadd(sd, &sd->storage, item_index, item_amount);
+		storage_add_refused_message(*sd, sd->storage, storage_storageadd(sd, &sd->storage, item_index, item_amount));
 	else if (sd->state.storage_flag == 2)
 		storage_guild_storageadd(sd, item_index, item_amount);
 	else if (sd->state.storage_flag == 3)
-		storage_storageadd(sd, &sd->premiumStorage, item_index, item_amount);
+		storage_add_refused_message(*sd, sd->premiumStorage, storage_storageadd(sd, &sd->premiumStorage, item_index, item_amount));
 }
 
 
@@ -22027,11 +22030,11 @@ void clif_parse_MoveToKafraFromCart(int32 fd, map_session_data *sd){
 
 
 	if (sd->state.storage_flag == 1)
-		storage_storageaddfromcart( sd, &sd->storage, idx, p->amount );
+		storage_add_refused_message( *sd, sd->storage, storage_storageaddfromcart( sd, &sd->storage, idx, p->amount ) );
 	else if (sd->state.storage_flag == 2)
 		storage_guild_storageaddfromcart( sd, idx, p->amount );
 	else if (sd->state.storage_flag == 3)
-		storage_storageaddfromcart( sd, &sd->premiumStorage, idx, p->amount );
+		storage_add_refused_message( *sd, sd->premiumStorage, storage_storageaddfromcart( sd, &sd->premiumStorage, idx, p->amount ) );
 }
 
 

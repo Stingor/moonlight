@@ -22,6 +22,7 @@ enum e_storage_add {
 	STORAGE_ADD_NOROOM,
 	STORAGE_ADD_NOACCESS,
 	STORAGE_ADD_INVALID,
+	STORAGE_ADD_STACKFULL, ///< [Stingor] aucune pile du même objet n'a la place, et pas de case pour une nouvelle
 };
 
 /// Guild storage flags
@@ -54,9 +55,10 @@ bool storage_exists(uint8 id);
 
 int32 storage_delitem(map_session_data* sd, struct s_account_storage *stor, int32 index, int32 amount);
 int32 storage_storageopen(map_session_data *sd);
-void storage_storageadd(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount);
+enum e_storage_add storage_storageadd(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount);
 void storage_storageget(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount, bool favorite=false);
-void storage_storageaddfromcart(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount);
+enum e_storage_add storage_storageaddfromcart(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount);
+void storage_add_refused_message(map_session_data& sd, const struct s_account_storage& stor, enum e_storage_add result);
 void storage_storagegettocart(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount);
 void storage_storagesave(map_session_data *sd);
 void storage_storageclose(map_session_data *sd);

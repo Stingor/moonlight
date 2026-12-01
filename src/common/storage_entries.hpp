@@ -117,6 +117,7 @@ struct s_assembly {
 struct s_complete {
 	uint32 account_id = 0;
 	uint32 char_id = 0;
+	uint32 transfer_id = 0; ///< [Stingor] renvoyé dans l'accusé de sauvegarde (0x388b)
 	bool result = false;
 	std::unique_ptr<s_account_storage> stor;
 };
@@ -238,6 +239,7 @@ public:
 
 		out.account_id = account_id;
 		out.char_id = a.char_id;
+		out.transfer_id = a.transfer_id;
 		out.result = a.result;
 		out.stor = std::move( a.stor );
 		pending.erase( it );
