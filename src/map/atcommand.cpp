@@ -6721,7 +6721,7 @@ ACMD_FUNC(clearstorage)
 
 	j = sd->storage.amount;
 	for (i = 0; i < j; ++i) {
-		storage_delitem(sd, &sd->storage, i, sd->storage.u.items_storage[i].amount);
+		storage_delitem(sd, &sd->storage, i, sd->storage.items[i].amount);
 	}
 	sd->state.storage_flag = 1;
 	storage_storageclose(sd);
@@ -10223,7 +10223,7 @@ ACMD_FUNC(itemlist)
 
 	if( strcmp(parent_cmd, "storagelist") == 0 ) {
 		location = "storage";
-		items = sd->storage.u.items_storage;
+		items = sd->storage.items;
 		size = sd->storage.max_amount;
 	} else if( strcmp(parent_cmd, "cartlist") == 0 ) {
 		location = "cart";

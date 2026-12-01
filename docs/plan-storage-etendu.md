@@ -247,6 +247,42 @@ fusion pour reprendre les anciens coffres).
   600, 5 000 et 10 000 cases, pour remplacer l'estimation du tableau D.
 - Trancher D1 à D5.
 
+### Résultats (prod, 2026-12-01)
+
+| Table | Lignes | Comptes | Max par compte | Comptes ≥ 590 | Disque | o/ligne |
+|---|---|---|---|---|---|---|
+| `storage` | 385 225 | 1 799 | 600 | 281 | 50,1 Mo | 137 |
+| `storagealt1` | 39 235 | 284 | 598 | 1 | 6,0 Mo | 162 |
+| `storagealt2` | 5 852 | 29 | 598 | 2 | 1,7 Mo | 294 |
+| `storagealt3` | 4 895 | 32 | 589 | 0 | 1,6 Mo | 352 |
+| `storagealt4` | 7 941 | 52 | 595 | 1 | 1,6 Mo | 214 |
+| `storagecard` | 77 954 | 362 | 600 | 41 | 11,0 Mo | 149 |
+
+Les 6 tables réunies, par compte (cases brutes, sans empilage) :
+
+| Tranche | Comptes | Max de la tranche |
+|---|---|---|
+| ≤ 600 | 1 467 | 599 |
+| 601 – 1 000 | 251 | 998 |
+| 1 001 – 2 000 | 91 | 1 939 |
+| 2 001 – 3 000 | 4 | 2 718 |
+| > 3 000 | 0 | — |
+
+- **Plancher de N : 2 718** (compte 2004655), sans compter l'empilage. Avec
+  l'empilage, ce compte descend à 1 988 au plus bas (borne basse : la requête
+  empile aussi les équipements de même clé). **D1 = 3 600 est confirmé**, avec
+  880 cases de marge au plus serré.
+- **5 piles** dépasseraient `MAX_AMOUNT` (99 999) une fois fusionnées : le
+  script du lot 8 doit bien découper le surplus en seconde pile.
+- 281 comptes sont à ≥ 590 dans `storage` : la demande est réelle.
+- Au moment de la mesure : 16 connectés, map-server à 458 Mo de RSS, 5 Go de
+  RAM disponibles. Le coût du tableau A (≈ 284 Ko par coffre chargé à 3 600)
+  reste négligeable. ⚠ 440 Mo de swap utilisés sur la machine : à surveiller,
+  sans lien direct avec ce chantier.
+- Reste à mesurer : le temps de `char_memitemdata_to_sql` sur un coffre
+  synthétique. Il se fera avec le banc du lot 3, qui en a besoin de toute
+  façon.
+
 ## Lot 1 — Sortir le coffre de compte de l'union (plafond 600)
 
 - Nouveau type `s_account_storage` : l'en-tête d'aujourd'hui plus
@@ -273,6 +309,43 @@ fusion pour reprendre les anciens coffres).
 Ordre de grandeur : une centaine de lignes, contre plus de 800 pour la
 séparation complète (781 `u.items_inventory/cart/guild` à renommer en plus).
 Le lot est donc bien plus robuste aux conflits avec un `main` qui bouge.
+
+### Fait (2026-12-01, branche `storage-unique`)
+
+- `s_storage_header` (en-tête commun), `s_storage : s_storage_header` (union
+  sac / chariot / guilde), `s_account_storage : s_storage_header`
+  (`items[MAX_STORAGE]`). `storage` et `premiumStorage` prennent le nouveau
+  type ; 56 `u.items_storage` deviennent `items`.
+- Dédoublés : `char_memitemdata_from_sql` (cœur commun `_sub`),
+  `storage_tosql` / `storage_fromsql`, `mapif_storage_data_loaded` (taille
+  passée en paramètre), `mapif_parse_StorageLoad` / `Save`,
+  `intif_storage_save` (deux surcharges), `intif_parse_StorageReceived`
+  (taille attendue selon le type, copie dans l'objet concret).
+- `mapif_parse_StorageSave` vérifie désormais la longueur reçue (elle ne le
+  faisait pas) et répond `success = false` sur une taille fausse.
+- `pc.cpp` : les `memset(..., sizeof(struct s_storage))` des quatre contenants
+  passent au `sizeof` du membre, cas que le compilateur ne voit pas.
+- ⚠ Les trames `TABLE_STORAGE` raccourcissent de 7 900 octets
+  (`MAX_INVENTORY` = 700 dans `src/custom/defines_pre.hpp`, donc l'union faisait
+  700 cases) : map-server et char-server se déploient **ensemble**. Les deux
+  côtés rejettent une longueur inattendue.
+
+### R1 (2026-12-01)
+
+Agent indépendant, diff + liste ci-dessous. Aucun constat bloquant.
+
+- **Corrigé** : `char_memitemdata_from_sql` ne mettait plus à zéro que la
+  capacité du type ; pour la guilde (600), les cases 600 à 699 de l'union
+  partaient avec des octets résiduels du tampon. La structure entière est de
+  nouveau mise à zéro dans les deux surcharges.
+- Remarque, gardée : les deux structures locales de `mapif_parse_StorageLoad` /
+  `Save` peuvent cohabiter sur la pile (≈ 103 Ko). Le lot 4 les passe sur le
+  tas de toute façon.
+- Vérifié sans constat : transtypages restants (guilde seulement), cohérence
+  des longueurs émetteur / récepteur pour les trois types, lectures de l'en-tête
+  seul avant le choix de la destination, ordre des contrôles de
+  `intif_parse_StorageReceived` inchangé, aucun autre émetteur de
+  0x308a / 0x308b / 0x388a.
 
 ## Lot 2 — Échange map ↔ char par entrées (plafond 600)
 

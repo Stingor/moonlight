@@ -35,9 +35,9 @@ int32 inventory_tosql(uint32 char_id, struct s_storage* p)
  * @param p: Storage entries
  * @return 0 if success, or error count
  */
-int32 storage_tosql(uint32 account_id, struct s_storage* p)
+int32 storage_tosql(uint32 account_id, struct s_account_storage* p)
 {
-	return char_memitemdata_to_sql(p->u.items_storage, MAX_STORAGE, account_id, TABLE_STORAGE, p->stor_id);
+	return char_memitemdata_to_sql(p->items, ARRAYLENGTH(p->items), account_id, TABLE_STORAGE, p->stor_id);
 }
 
 /**
@@ -80,9 +80,9 @@ bool cart_fromsql(uint32 char_id, struct s_storage* p)
  * @param stor_id: Storage ID
  * @return True if success, False if failed
  */
-bool storage_fromsql(uint32 account_id, struct s_storage* p)
+bool storage_fromsql(uint32 account_id, struct s_account_storage* p)
 {
-	return char_memitemdata_from_sql( p, MAX_STORAGE, account_id, TABLE_STORAGE, p->stor_id );
+	return char_memitemdata_from_sql( p, MAX_STORAGE, account_id, p->stor_id );
 }
 
 /**
@@ -409,16 +409,16 @@ bool mapif_parse_itembound_retrieve(int32 fd)
  * @param entries Inventory/cart/storage entries
  * @param result
  */
-void mapif_storage_data_loaded(int32 fd, uint32 account_id, char type, struct s_storage* entries, bool result) {
-	uint16 size = sizeof(struct s_storage) + 10;
-	
+void mapif_storage_data_loaded(int32 fd, uint32 account_id, char type, const void* entries, size_t entries_size, bool result) {
+	uint16 size = (uint16)( entries_size + 10 );
+
 	WFIFOHEAD(fd, size);
 	WFIFOW(fd, 0) = 0x388a;
 	WFIFOW(fd, 2) = size;
 	WFIFOB(fd, 4) = type;
 	WFIFOL(fd, 5) = account_id;
 	WFIFOB(fd, 9) = result;
-	memcpy(WFIFOP(fd, 10), entries, sizeof(struct s_storage));
+	memcpy(WFIFOP(fd, 10), entries, entries_size);
 	WFIFOSET(fd, size);
 }
 
@@ -451,13 +451,28 @@ bool mapif_parse_StorageLoad(int32 fd) {
 	uint32 aid, cid;
 	int32 type;
 	uint8 stor_id, mode;
-	struct s_storage stor;
 	bool res = true;
 
 	type = RFIFOB(fd,2);
 	aid = RFIFOL(fd,3);
 	cid = RFIFOL(fd,7);
 	stor_id = RFIFOB(fd,11);
+	mode = RFIFOB(fd, 12);
+
+	// [Stingor] Le coffre de compte n'a pas la taille du sac ni du chariot : la
+	// structure, donc la longueur de la trame, dépend du type demandé.
+	if( type == TABLE_STORAGE ){
+		struct s_account_storage stor{};
+
+		stor.stor_id = stor_id;
+		res = storage_fromsql(aid, &stor);
+		stor.state.put = (mode&STOR_MODE_PUT) ? 1 : 0;
+		stor.state.get = (mode&STOR_MODE_GET) ? 1 : 0;
+		mapif_storage_data_loaded(fd, aid, type, &stor, sizeof(stor), res);
+		return true;
+	}
+
+	struct s_storage stor;
 
 	memset(&stor, 0, sizeof(struct s_storage));
 	stor.stor_id = stor_id;
@@ -465,20 +480,16 @@ bool mapif_parse_StorageLoad(int32 fd) {
 	//ShowInfo("Loading storage for AID=%d.\n", aid);
 	switch (type) {
 		case TABLE_INVENTORY: res = inventory_fromsql(cid, &stor); break;
-		case TABLE_STORAGE:
-			res = storage_fromsql(aid, &stor);
-			break;
 		case TABLE_CART:      res = cart_fromsql(cid, &stor);      break;
 		default:
 			res = false;
 			break;
 	}
 
-	mode = RFIFOB(fd, 12);
 	stor.state.put = (mode&STOR_MODE_PUT) ? 1 : 0;
 	stor.state.get = (mode&STOR_MODE_GET) ? 1 : 0;
 
-	mapif_storage_data_loaded(fd, aid, type, &stor, res);
+	mapif_storage_data_loaded(fd, aid, type, &stor, sizeof(stor), res);
 	return true;
 }
 
@@ -489,23 +500,40 @@ bool mapif_parse_StorageLoad(int32 fd) {
  */
 bool mapif_parse_StorageSave(int32 fd) {
 	int32 aid, cid, type;
-	struct s_storage stor;
 	bool res = false;
 
 	type = RFIFOB(fd, 4);
 	aid = RFIFOL(fd, 5);
 	cid = RFIFOL(fd, 9);
-	
-	memset(&stor, 0, sizeof(struct s_storage));
+
+	// [Stingor] La longueur annoncée doit être celle de la structure du type :
+	// une trame d'un autre type, ou d'un map-server bâti avec d'autres plafonds,
+	// serait recopiée de travers puis écrite en base.
+	const size_t expected = ( type == TABLE_STORAGE ) ? sizeof( struct s_account_storage ) : sizeof( struct s_storage );
+
+	if( RFIFOW( fd, 2 ) - 13 != expected ){
+		ShowError( "mapif_parse_StorageSave: data size error %d != %" PRIuPTR " (AID: %d, type: %d). Rebuild map-server and char-server together.\n", RFIFOW( fd, 2 ) - 13, expected, aid, type );
+		mapif_storage_saved( fd, aid, cid, false, type, 0 );
+		return true;
+	}
+
+	if( type == TABLE_STORAGE ){
+		struct s_account_storage stor;
+
+		memcpy(&stor, RFIFOP(fd, 13), sizeof(stor));
+		res = storage_tosql(aid, &stor) == 0;
+		mapif_storage_saved(fd, aid, cid, res, type, stor.stor_id);
+		return true;
+	}
+
+	struct s_storage stor;
+
 	memcpy(&stor, RFIFOP(fd, 13), sizeof(struct s_storage));
 
 	//ShowInfo("Saving storage data for AID=%d.\n", aid);
 	switch(type){
 		case TABLE_INVENTORY:
 			res = inventory_tosql(cid, &stor) == 0;
-			break;
-		case TABLE_STORAGE:
-			res = storage_tosql(aid, &stor) == 0;
 			break;
 		case TABLE_CART:
 			res = cart_tosql(cid, &stor) == 0;

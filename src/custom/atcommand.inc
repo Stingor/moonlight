@@ -164,7 +164,7 @@ ACMD_FUNC(clearstorage)
 
 	j = sd->storage.amount;
 	for (i = 0; i < j; ++i) {
-		storage_delitem(sd, &sd->storage, i, sd->storage.u.items_storage[i].amount);
+		storage_delitem(sd, &sd->storage, i, sd->storage.items[i].amount);
 	}
 	sd->state.storage_flag = 1;
 	storage_storageclose(sd);

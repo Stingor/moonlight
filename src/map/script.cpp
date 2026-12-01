@@ -7416,7 +7416,7 @@ BUILDIN_FUNC(cartcountitem)
 		return SCRIPT_CMD_SUCCESS;
 	}
 
-	int32 count = script_countitem_sub(sd->storage.u.items_storage, id, MAX_STORAGE, expanded, st);
+	int32 count = script_countitem_sub(sd->storage.items, id, MAX_STORAGE, expanded, st);
 	if (count < 0) {
 		st->state = END;
 		return SCRIPT_CMD_FAILURE;
@@ -8410,7 +8410,7 @@ static void buildin_delitem_delete(map_session_data* sd, int32 idx, int32* amoun
 			itm = &sd->cart.u.items_cart[idx];
 			break;
 		case TABLE_STORAGE:
-			itm = &sd->storage.u.items_storage[idx];
+			itm = &sd->storage.items[idx];
 			break;
 		case TABLE_GUILD_STORAGE:
 		{
@@ -8490,7 +8490,7 @@ static bool buildin_delitem_search(map_session_data* sd, struct item* it, uint8 
 			break;
 		case TABLE_STORAGE:
 			size = MAX_STORAGE;
-			items = sd->storage.u.items_storage;
+			items = sd->storage.items;
 			break;
 		case TABLE_GUILD_STORAGE:
 		{

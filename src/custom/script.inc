@@ -665,9 +665,9 @@ BUILDIN_FUNC(getstoragelist)
 	}
 
 	if (stor_id == 0)
-		items = sd->storage.u.items_storage;
+		items = sd->storage.items;
 	else
-		items = sd->premiumStorage.u.items_storage;
+		items = sd->premiumStorage.items;
 
 	for (i = 0; i < MAX_STORAGE; i++) {
 		if (items[i].nameid > 0 && items[i].amount > 0) {
@@ -864,9 +864,9 @@ BUILDIN_FUNC(storagecountitem)
 	}
 
 	if (stor_id == 0)
-		count = script_countitem_sub(sd->storage.u.items_storage, id, MAX_STORAGE, expanded, st);
+		count = script_countitem_sub(sd->storage.items, id, MAX_STORAGE, expanded, st);
 	else
-		count = script_countitem_sub(sd->premiumStorage.u.items_storage, id, MAX_STORAGE, expanded, st);
+		count = script_countitem_sub(sd->premiumStorage.items, id, MAX_STORAGE, expanded, st);
 
 	if (count < 0) {
 		st->state = END;

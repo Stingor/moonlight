@@ -570,7 +570,10 @@ enum e_storage_mode {
 	STOR_MODE_ALL = 0x3,
 };
 
-struct s_storage {
+// [Stingor] L'en-tête commun à tous les contenants d'objets. Seul ce que les
+// deux structures partagent passe par lui : une fonction qui le reçoit ne voit
+// jamais les cases.
+struct s_storage_header {
 	bool dirty; ///< Dirty status, data needs to be saved
 	bool status; ///< Current status of storage (opened or closed)
 	uint16 amount; ///< Amount of items in storage
@@ -583,17 +586,32 @@ struct s_storage {
 		unsigned get : 1;
 		unsigned put : 1;
 	} state;
-	union { // Max for inventory, storage, cart, and guild storage are 818 each without changing this struct and struct item [2016/08/14]
+};
+
+// Sac, chariot et coffre de guilde.
+struct s_storage : s_storage_header {
+	union {
 		struct item items_inventory[MAX_INVENTORY];
-		struct item items_storage[MAX_STORAGE];
 		struct item items_cart[MAX_CART];
 		struct item items_guild[MAX_GUILD_STORAGE];
 	} u;
 };
 
-// [Stingor] La structure voyage entière entre les serveurs, dans une trame dont
-// la longueur tient sur seize bits et dont l'en-tête prend treize octets au plus.
+// [Stingor] Le coffre de compte, principal ou alternatif, hors de l'union : sa
+// taille suit MAX_STORAGE sans faire grossir le sac, le chariot ni la guilde.
+// Confondre les deux types est une erreur de compilation ; aucun transtypage
+// ne doit la contourner.
+struct s_account_storage : s_storage_header {
+	struct item items[MAX_STORAGE];
+};
+
+static_assert( sizeof( struct item ) == 79, "struct item changed size: the inter-server storage packets and the plan in docs/plan-storage-etendu.md assume 79 bytes" );
+
+// [Stingor] Les deux structures voyagent entières entre les serveurs, dans une
+// trame dont la longueur tient sur seize bits et dont l'en-tête prend treize
+// octets au plus.
 static_assert( sizeof( struct s_storage ) + 13 <= UINT16_MAX, "struct s_storage does not fit in an inter-server packet anymore" );
+static_assert( sizeof( struct s_account_storage ) + 13 <= UINT16_MAX, "struct s_account_storage does not fit in an inter-server packet anymore" );
 
 struct s_storage_table {
 	char name[NAME_LENGTH];

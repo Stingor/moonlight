@@ -760,11 +760,13 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 	return errors;
 }
 
-bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum storage_type tableswitch, uint8 stor_id) {
+// [Stingor] Le cœur commun aux deux structures : il reçoit l'en-tête et les
+// cases séparément, avec la capacité réelle du tableau.
+static bool char_memitemdata_from_sql_sub(struct s_storage_header* p, struct item* items, size_t capacity, int32 max, int32 id, enum storage_type tableswitch, uint8 stor_id) {
 	StringBuf buf;
 	SqlStmt stmt{ *sql_handle };
 	int32 i,j, offset = 0, max2;
-	struct item item, *storage;
+	struct item item;
 	const char *tablename, *selectoption, *printname;
 
 	switch (tableswitch) {
@@ -772,14 +774,12 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 			printname = "Inventory";
 			tablename = schema_config.inventory_db;
 			selectoption = "char_id";
-			storage = p->u.items_inventory;
 			max2 = MAX_INVENTORY;
 			break;
 		case TABLE_CART:
 			printname = "Cart";
 			tablename = schema_config.cart_db;
 			selectoption = "char_id";
-			storage = p->u.items_cart;
 			max2 = MAX_CART;
 			break;
 		case TABLE_STORAGE: {
@@ -793,14 +793,12 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 			printname = storage_info->name;
 			tablename = storage_info->table;
 			selectoption = "account_id";
-			storage = p->u.items_storage;
 			max2 = storage_info->max_num;
 			} break;
 		case TABLE_GUILD_STORAGE:
 			printname = "Guild Storage";
 			tablename = schema_config.guild_storage_db;
 			selectoption = "guild_id";
-			storage = p->u.items_guild;
 			max2 = inter_guild_storagemax(id);
 			break;
 		default:
@@ -808,7 +806,8 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 			return false;
 	}
 
-	memset(p, 0, sizeof(struct s_storage)); //clean up memory
+	*p = s_storage_header{};
+	memset(items, 0, sizeof(struct item) * capacity);
 	p->id = id;
 	p->type = tableswitch;
 	p->stor_id = stor_id;
@@ -861,13 +860,42 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 		stmt.BindColumn(13+offset+MAX_SLOTS+i*3, SQLDT_CHAR, &item.option[i].param);
  	}
 
+	if( max > (int32)capacity )
+		max = (int32)capacity;
+
 	for( i = 0; i < max && SQL_SUCCESS == stmt.NextRow(); ++i )
-		memcpy(&storage[i], &item, sizeof(item));
+		memcpy(&items[i], &item, sizeof(item));
 
 	p->amount = i;
 	ShowInfo("Loaded %s data from table %s for %s: %d (total: %d)\n", printname, tablename, selectoption, id, p->amount);
 
 	return true;
+}
+
+bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum storage_type tableswitch, uint8 stor_id) {
+	struct item* items;
+	size_t capacity;
+
+	switch( tableswitch ){
+		case TABLE_INVENTORY: items = p->u.items_inventory; capacity = ARRAYLENGTH( p->u.items_inventory ); break;
+		case TABLE_CART: items = p->u.items_cart; capacity = ARRAYLENGTH( p->u.items_cart ); break;
+		case TABLE_GUILD_STORAGE: items = p->u.items_guild; capacity = ARRAYLENGTH( p->u.items_guild ); break;
+		default:
+			ShowError( "char_memitemdata_from_sql: table %d is not held in a s_storage.\n", tableswitch );
+			return false;
+	}
+
+	// L'union entière, et pas seulement le tableau du type : la structure part
+	// telle quelle vers le map-server, octets au-delà de la capacité compris.
+	memset( p, 0, sizeof( *p ) );
+
+	return char_memitemdata_from_sql_sub( p, items, capacity, max, id, tableswitch, stor_id );
+}
+
+bool char_memitemdata_from_sql(struct s_account_storage* p, int32 max, int32 id, uint8 stor_id) {
+	memset( p, 0, sizeof( *p ) );
+
+	return char_memitemdata_from_sql_sub( p, p->items, ARRAYLENGTH( p->items ), max, id, TABLE_STORAGE, stor_id );
 }
 
 /**

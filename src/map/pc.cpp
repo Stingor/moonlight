@@ -2038,10 +2038,10 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	if (!(battle_config.display_skill_fail&2))
 		sd->state.showdelay = 1;
 
-	memset(&sd->inventory, 0, sizeof(struct s_storage));
-	memset(&sd->cart, 0, sizeof(struct s_storage));
-	memset(&sd->storage, 0, sizeof(struct s_storage));
-	memset(&sd->premiumStorage, 0, sizeof(struct s_storage));
+	memset(&sd->inventory, 0, sizeof(sd->inventory));
+	memset(&sd->cart, 0, sizeof(sd->cart));
+	memset(&sd->storage, 0, sizeof(sd->storage));
+	memset(&sd->premiumStorage, 0, sizeof(sd->premiumStorage));
 	memset(&sd->equip_index, -1, sizeof(sd->equip_index));
 	memset(&sd->equip_switch_index, -1, sizeof(sd->equip_switch_index));
 
@@ -13485,19 +13485,19 @@ void pc_check_available_item(map_session_data *sd, uint8 type)
 
 	if (battle_config.item_check&ITMCHK_STORAGE && type&ITMCHK_STORAGE) { // Check for invalid(ated) items in storage.
 		for(i = 0; i < sd->storage.max_amount; i++) {
-			nameid = sd->storage.u.items_storage[i].nameid;
+			nameid = sd->storage.items[i].nameid;
 
 			if (!nameid)
 				continue;
 			if (!itemdb_available(nameid)) {
 				sprintf(output, msg_txt(sd, 711), nameid); // Item %u has been removed from your storage.
 				clif_displaymessage(sd->fd, output);
-				ShowWarning("Removed invalid/disabled item (ID: %u, amount: %d) from storage (char_id: %d).\n", nameid, sd->storage.u.items_storage[i].amount, sd->status.char_id);
-				storage_delitem(sd, &sd->storage, i, sd->storage.u.items_storage[i].amount);
+				ShowWarning("Removed invalid/disabled item (ID: %u, amount: %d) from storage (char_id: %d).\n", nameid, sd->storage.items[i].amount, sd->status.char_id);
+				storage_delitem(sd, &sd->storage, i, sd->storage.items[i].amount);
 				continue;
 			}
-			if (!sd->storage.u.items_storage[i].unique_id && !itemdb_isstackable(nameid))
-				sd->storage.u.items_storage[i].unique_id = pc_generate_unique_id(sd);
+			if (!sd->storage.items[i].unique_id && !itemdb_isstackable(nameid))
+				sd->storage.items[i].unique_id = pc_generate_unique_id(sd);
  		}
 	}
 }

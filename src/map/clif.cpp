@@ -17654,8 +17654,8 @@ void clif_npc_talk(const block_list* bl, unsigned long color, const char* msg, b
 void clif_refresh_storagewindow(map_session_data *sd) {
 	// Notify the client that the storage is open
 	if( sd->state.storage_flag == 1 ) {
-		storage_sortitem(sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage));
-		clif_storagelist(sd, sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage), storage_getName(0));
+		storage_sortitem(sd->storage.items, ARRAYLENGTH(sd->storage.items));
+		clif_storagelist(sd, sd->storage.items, ARRAYLENGTH(sd->storage.items), storage_getName(0));
 		clif_updatestorageamount(*sd, sd->storage.amount, sd->storage.max_amount);
 	}
 	// Notify the client that the gstorage is open otherwise it will
@@ -17673,8 +17673,8 @@ void clif_refresh_storagewindow(map_session_data *sd) {
 	}
 	// Notify the client that the premium storage is open
 	if (sd->state.storage_flag == 3) {
-		storage_sortitem(sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage));
-		clif_storagelist(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), storage_getName(sd->premiumStorage.stor_id));
+		storage_sortitem(sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items));
+		clif_storagelist(sd, sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items), storage_getName(sd->premiumStorage.stor_id));
 		clif_updatestorageamount(*sd, sd->premiumStorage.amount, sd->premiumStorage.max_amount);
 	}
 }

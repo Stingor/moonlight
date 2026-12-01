@@ -3464,15 +3464,20 @@ static bool intif_parse_StorageReceived(int32 fd)
 	char type =  RFIFOB(fd,4);
 	uint32 account_id = RFIFOL(fd, 5);
 	map_session_data *sd = map_id2sd(account_id);
-	struct s_storage *stor, *p; //storage
-	size_t sz_stor = sizeof(struct s_storage);
+	// [Stingor] Le coffre de compte n'a pas la structure du sac ni du chariot.
+	// Seul l'en-tête, commun aux deux, se lit avant d'avoir choisi la destination ;
+	// les cases ne se touchent qu'à travers l'objet concret (`dest`).
+	const s_storage_header *p; // en-tête reçu
+	s_storage_header *stor; // en-tête de la destination
+	void *dest; // la destination entière, pour la copie
+	const size_t sz_stor = ( type == TABLE_STORAGE ) ? sizeof( struct s_account_storage ) : sizeof( struct s_storage );
 
 	if (!sd) {
 		ShowError("intif_parse_StorageReceived: No player online for receiving inventory/cart/storage data (AID: %d)\n", account_id);
 		return false;
 	}
 
-	p = (struct s_storage *)RFIFOP(fd,10);
+	p = (const s_storage_header *)RFIFOP(fd,10);
 
 	// [Stingor] La réponse attendue est arrivée, chargée ou non : les storages
 	// alternatifs s'ouvrent de nouveau. Le char-server joint toujours la
@@ -3496,15 +3501,20 @@ static bool intif_parse_StorageReceived(int32 fd)
 	switch (type) {
 		case TABLE_INVENTORY:
 			stor = &sd->inventory;
+			dest = &sd->inventory;
 			break;
 		case TABLE_STORAGE:
-			if (p->stor_id == 0)
+			if (p->stor_id == 0) {
 				stor = &sd->storage;
-			else
+				dest = &sd->storage;
+			} else {
 				stor = &sd->premiumStorage;
+				dest = &sd->premiumStorage;
+			}
 			break;
 		case TABLE_CART:
 			stor = &sd->cart;
+			dest = &sd->cart;
 			break;
 		default:
 			return false;
@@ -3540,7 +3550,12 @@ static bool intif_parse_StorageReceived(int32 fd)
 	// sauvegarde copie la structure dans le tampon d'envoi, et le char-server la
 	// traite avant toute demande ultérieure — et refermé s'il était affiché.
 	if (stor->stor_id != p->stor_id) {
-		if (stor->dirty && !intif_storage_save(sd, stor)) {
+		const bool saved = !stor->dirty
+			|| ( type == TABLE_STORAGE
+				? intif_storage_save( sd, static_cast<s_account_storage*>( dest ) )
+				: intif_storage_save( sd, static_cast<s_storage*>( dest ) ) );
+
+		if (!saved) {
 			ShowWarning("intif_parse_StorageReceived: modified storage %d could not be saved, storage %d refused (User %d:%d)\n", stor->stor_id, p->stor_id, sd->status.account_id, sd->status.char_id);
 			return false;
 		}
@@ -3550,7 +3565,7 @@ static bool intif_parse_StorageReceived(int32 fd)
 		}
 	}
 
-	memcpy(stor, p, sz_stor); //copy the items data to correct destination
+	memcpy(dest, p, sz_stor); //copy the items data to correct destination
 
 	switch (type) {
 		case TABLE_INVENTORY: {
@@ -3642,7 +3657,7 @@ static void intif_parse_StorageSaved(int32 fd)
 			case TABLE_STORAGE: //storage
 				{
 					map_session_data *sd = map_id2sd( RFIFOL( fd, 2 ) );
-					struct s_storage* stor = nullptr;
+					struct s_account_storage* stor = nullptr;
 
 					if( RFIFOB( fd, 8 ) ){
 						// ShowInfo("Storage %d has been saved (AID: %d).\n", RFIFOL(fd, 2), RFIFOB(fd, 8) );
@@ -3706,7 +3721,7 @@ void intif_parse_StorageInfo_recv(int32 fd) {
 		storage->id = ptr->id;
 
 		// Un char-server qui ne bornerait pas Max ne doit pas faire déborder
-		// items_storage[], dimensionné à MAX_STORAGE.
+		// s_account_storage::items[], dimensionné à MAX_STORAGE.
 		if( storage->max_num > MAX_STORAGE ){
 			ShowWarning( "intif_parse_StorageInfo_recv: storage %d (%s) Max %d exceeds MAX_STORAGE, capping to %d.\n", storage->id, storage->name, storage->max_num, MAX_STORAGE );
 			storage->max_num = MAX_STORAGE;
@@ -3751,10 +3766,8 @@ bool intif_storage_request( const map_session_data* sd, enum storage_type type, 
  * @param stor: Storage data
  * @ return false - error, true - message sent
  */
-bool intif_storage_save( const map_session_data* sd, const s_storage* stor )
+static bool intif_storage_save_sub( const map_session_data* sd, const s_storage_header* stor, size_t stor_size )
 {
-	int32 stor_size = sizeof(struct s_storage);
-
 	nullpo_retr(false, sd);
 	nullpo_retr(false, stor);
 
@@ -3770,13 +3783,41 @@ bool intif_storage_save( const map_session_data* sd, const s_storage* stor )
 
 	WFIFOHEAD(inter_fd, stor_size+13);
 	WFIFOW(inter_fd, 0) = 0x308b;
-	WFIFOW(inter_fd, 2) = stor_size+13;
+	WFIFOW(inter_fd, 2) = (uint16)( stor_size+13 );
 	WFIFOB(inter_fd, 4) = stor->type;
 	WFIFOL(inter_fd, 5) = sd->status.account_id;
 	WFIFOL(inter_fd, 9) = sd->status.char_id;
 	memcpy(WFIFOP(inter_fd, 13), stor, stor_size);
 	WFIFOSET(inter_fd, stor_size+13);
 	return true;
+}
+
+/// Sac ou chariot.
+bool intif_storage_save( const map_session_data* sd, const s_storage* stor )
+{
+	nullpo_retr(false, stor);
+
+	if( stor->type == TABLE_STORAGE ){
+		ShowError( "intif_storage_save: an account storage was handed over as a s_storage.\n" );
+		return false;
+	}
+
+	return intif_storage_save_sub( sd, stor, sizeof( *stor ) );
+}
+
+/// Coffre de compte, principal ou alternatif.
+bool intif_storage_save( const map_session_data* sd, const s_account_storage* stor )
+{
+	nullpo_retr(false, stor);
+
+	// Un coffre jamais livré est resté à zéro, type compris : intif_storage_save_sub
+	// l'écarte. Tout autre type que TABLE_STORAGE est une confusion.
+	if( stor->type != 0 && stor->type != TABLE_STORAGE ){
+		ShowError( "intif_storage_save: account storage with type %d.\n", stor->type );
+		return false;
+	}
+
+	return intif_storage_save_sub( sd, stor, sizeof( *stor ) );
 }
 
 int32 intif_clan_requestclans(){

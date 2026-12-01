@@ -205,10 +205,10 @@ int32 storage_storageopen(map_session_data *sd)
 	}
 
 	sd->state.storage_flag = 1;
-	storage_sortitem(sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage));
-	clif_storagelist(sd, sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage), storage_getName(0));
+	storage_sortitem(sd->storage.items, ARRAYLENGTH(sd->storage.items));
+	clif_storagelist(sd, sd->storage.items, ARRAYLENGTH(sd->storage.items), storage_getName(0));
 	clif_updatestorageamount(*sd, sd->storage.amount, sd->storage.max_amount);
-	clif_moonclient_storage_prices(sd, sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage), true);
+	clif_moonclient_storage_prices(sd, sd->storage.items, ARRAYLENGTH(sd->storage.items), true);
 	// [Stingor] Onglets du viewer : quel storage est ouvert, et lesquels
 	// sont accessibles. Envoyé à CHAQUE ouverture, quelle qu'en soit l'origine
 	// (commande @storage, script NPC, onglet) — no-op si le client n'est pas vérifié.
@@ -253,7 +253,7 @@ int32 compare_item(struct item *a, struct item *b)
  * @param max_num Max inventory/cart
  * @return @see enum e_storage_add
  **/
-static enum e_storage_add storage_canAddItem(struct s_storage *stor, int32 idx, struct item items[], int32 amount, int32 max_num) {
+static enum e_storage_add storage_canAddItem(struct s_account_storage *stor, int32 idx, struct item items[], int32 amount, int32 max_num) {
 	if (idx < 0 || idx >= max_num)
 		return STORAGE_ADD_INVALID;
 
@@ -279,16 +279,16 @@ static enum e_storage_add storage_canAddItem(struct s_storage *stor, int32 idx, 
  * @param amount Number of item
  * @return @see enum e_storage_add
  **/
-static enum e_storage_add storage_canGetItem(struct s_storage *stor, int32 idx, int32 amount) {
+static enum e_storage_add storage_canGetItem(struct s_account_storage *stor, int32 idx, int32 amount) {
 	// If last index check is sd->storage_size, if player isn't VIP anymore but there's item, player can't take it
 	// Example the storage size when not VIP anymore is 350/300, player still can take the 301st~349th item.
-	if( idx < 0 || idx >= ARRAYLENGTH(stor->u.items_storage) )
+	if( idx < 0 || idx >= ARRAYLENGTH(stor->items) )
 		return STORAGE_ADD_INVALID;
 
-	if( stor->u.items_storage[idx].nameid <= 0 )
+	if( stor->items[idx].nameid <= 0 )
 		return STORAGE_ADD_INVALID; //Nothing there
 
-	if( amount < 1 || amount > stor->u.items_storage[idx].amount )
+	if( amount < 1 || amount > stor->items[idx].amount )
 		return STORAGE_ADD_INVALID;
 
 	if (!stor->state.get)
@@ -305,7 +305,7 @@ static enum e_storage_add storage_canGetItem(struct s_storage *stor, int32 idx, 
  * @param amount : quantity of items
  * @return 0:success, 1:failed, 2:failed because of room or stack checks
  */
-static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struct item *it, int32 amount)
+static int32 storage_additem(map_session_data* sd, struct s_account_storage *stor, struct item *it, int32 amount)
 {
 	struct item_data *data;
 	int32 i;
@@ -330,13 +330,13 @@ static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struc
 
 	if( itemdb_isstackable2(data) ) { // Stackable
 		for( i = 0; i < stor->max_amount; i++ ) {
-			if( compare_item(&stor->u.items_storage[i], it) ) { // existing items found, stack them
-				if( amount > MAX_AMOUNT - stor->u.items_storage[i].amount || ( data->stack.storage && amount > data->stack.amount - stor->u.items_storage[i].amount ) )
+			if( compare_item(&stor->items[i], it) ) { // existing items found, stack them
+				if( amount > MAX_AMOUNT - stor->items[i].amount || ( data->stack.storage && amount > data->stack.amount - stor->items[i].amount ) )
 					return 2;
 
-				stor->u.items_storage[i].amount += amount;
+				stor->items[i].amount += amount;
 				stor->dirty = true;
-				clif_storageitemadded(sd,&stor->u.items_storage[i],i,amount);
+				clif_storageitemadded(sd,&stor->items[i],i,amount);
 
 				return 0;
 			}
@@ -347,16 +347,16 @@ static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struc
 		return 2;
 
 	// find free slot
-	ARR_FIND( 0, stor->max_amount, i, stor->u.items_storage[i].nameid == 0 );
+	ARR_FIND( 0, stor->max_amount, i, stor->items[i].nameid == 0 );
 	if( i >= stor->max_amount )
 		return 2;
 
 	// add item to slot
-	memcpy(&stor->u.items_storage[i],it,sizeof(stor->u.items_storage[0]));
+	memcpy(&stor->items[i],it,sizeof(stor->items[0]));
 	stor->amount++;
-	stor->u.items_storage[i].amount = amount;
+	stor->items[i].amount = amount;
 	stor->dirty = true;
-	clif_storageitemadded(sd,&stor->u.items_storage[i],i,amount);
+	clif_storageitemadded(sd,&stor->items[i],i,amount);
 	clif_updatestorageamount(*sd, stor->amount, stor->max_amount);
 
 	return 0;
@@ -369,16 +369,16 @@ static int32 storage_additem(map_session_data* sd, struct s_storage *stor, struc
  * @param amount :number of item to remove
  * @return 0:success, 1:fail
  */
-int32 storage_delitem(map_session_data* sd, struct s_storage *stor, int32 index, int32 amount)
+int32 storage_delitem(map_session_data* sd, struct s_account_storage *stor, int32 index, int32 amount)
 {
-	if( stor->u.items_storage[index].nameid == 0 || stor->u.items_storage[index].amount < amount )
+	if( stor->items[index].nameid == 0 || stor->items[index].amount < amount )
 		return 1;
 
-	stor->u.items_storage[index].amount -= amount;
+	stor->items[index].amount -= amount;
 	stor->dirty = true;
 
-	if( stor->u.items_storage[index].amount == 0 ) {
-		memset(&stor->u.items_storage[index],0,sizeof(stor->u.items_storage[0]));
+	if( stor->items[index].amount == 0 ) {
+		memset(&stor->items[index],0,sizeof(stor->items[0]));
 		stor->amount--;
 		if( sd->state.storage_flag == 1 || sd->state.storage_flag == 3 )
 			clif_updatestorageamount(*sd, stor->amount, stor->max_amount);
@@ -398,7 +398,7 @@ int32 storage_delitem(map_session_data* sd, struct s_storage *stor, int32 index,
  * @param amount : number of item to take
  * @return 0:fail, 1:success
  */
-void storage_storageadd(map_session_data* sd, struct s_storage *stor, int32 index, int32 amount)
+void storage_storageadd(map_session_data* sd, struct s_account_storage *stor, int32 index, int32 amount)
 {
 	enum e_storage_add result;
 
@@ -431,7 +431,7 @@ void storage_storageadd(map_session_data* sd, struct s_storage *stor, int32 inde
  * @param amount : number of item to take
  * @return 0:fail, 1:success
  */
-void storage_storageget(map_session_data *sd, struct s_storage *stor, int32 index, int32 amount, bool favorite)
+void storage_storageget(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount, bool favorite)
 {
 	unsigned char flag = 0;
 	enum e_storage_add result;
@@ -442,7 +442,7 @@ void storage_storageget(map_session_data *sd, struct s_storage *stor, int32 inde
 	if (result != STORAGE_ADD_OK)
 		return;
 
-	if ((flag = pc_additem(sd,&stor->u.items_storage[index],amount,LOG_TYPE_STORAGE, favorite)) == ADDITEM_SUCCESS)
+	if ((flag = pc_additem(sd,&stor->items[index],amount,LOG_TYPE_STORAGE, favorite)) == ADDITEM_SUCCESS)
 		storage_delitem(sd,stor,index,amount);
 	else {
 		clif_storageitemremoved( *sd, index, 0 );
@@ -458,7 +458,7 @@ void storage_storageget(map_session_data *sd, struct s_storage *stor, int32 inde
  * @param amount : number of item to take
  * @return 0:fail, 1:success
  */
-void storage_storageaddfromcart(map_session_data *sd, struct s_storage *stor, int32 index, int32 amount)
+void storage_storageaddfromcart(map_session_data *sd, struct s_account_storage *stor, int32 index, int32 amount)
 {
 	enum e_storage_add result;
 	nullpo_retv(sd);
@@ -495,7 +495,7 @@ void storage_storageaddfromcart(map_session_data *sd, struct s_storage *stor, in
  * @param amount : number of item to take
  * @return 0:fail, 1:success
  */
-void storage_storagegettocart(map_session_data* sd, struct s_storage *stor, int32 index, int32 amount)
+void storage_storagegettocart(map_session_data* sd, struct s_account_storage *stor, int32 index, int32 amount)
 {
 	unsigned char flag = 0;
 	enum e_storage_add result;
@@ -510,7 +510,7 @@ void storage_storagegettocart(map_session_data* sd, struct s_storage *stor, int3
 	if (result != STORAGE_ADD_OK)
 		return;
 
-	if ((flag = pc_cart_additem(sd,&stor->u.items_storage[index],amount,LOG_TYPE_STORAGE)) == 0)
+	if ((flag = pc_cart_additem(sd,&stor->items[index],amount,LOG_TYPE_STORAGE)) == 0)
 		storage_delitem(sd,stor,index,amount);
 	else {
 		clif_storageitemremoved( *sd, index, 0 );
@@ -1195,10 +1195,10 @@ void storage_premiumStorage_open(map_session_data *sd) {
 	nullpo_retv(sd);
 
 	sd->state.storage_flag = 3;
-	storage_sortitem(sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage));
-	clif_storagelist(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), storage_getName(sd->premiumStorage.stor_id));
+	storage_sortitem(sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items));
+	clif_storagelist(sd, sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items), storage_getName(sd->premiumStorage.stor_id));
 	clif_updatestorageamount(*sd, sd->premiumStorage.amount, sd->premiumStorage.max_amount);
-	clif_moonclient_storage_prices(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), true);
+	clif_moonclient_storage_prices(sd, sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items), true);
 	// [Stingor] Onglets du viewer (cf. storage_storageopen) : c'est ce
 	// paquet qui dit au client SUR QUEL storage il vient d'atterrir — le nom seul
 	// ne suffit pas à identifier l'onglet actif.
