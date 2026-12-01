@@ -5089,6 +5089,10 @@ BUILDIN_FUNC(close2)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// [Stingor] Longueur maximale d'un menu (hors NUL) : ZC_MENU_LIST porte sa longueur
+/// dans un int16, entete de 8 octets compris.
+static constexpr int32 MENU_MAX_LENGTH = INT16_MAX - static_cast<int32>( sizeof( PACKET_ZC_MENU_LIST ) ) - 1;
+
 /// Counts the number of valid and total number of options in 'str'
 /// If max_count > 0 the counting stops when that valid option is reached
 /// total is incremented for each option (nullptr is supported)
@@ -5195,14 +5199,14 @@ BUILDIN_FUNC(menu)
 		st->state = RERUNLINE;
 		sd->state.menu_or_input = 1;
 
-		/**
-		 * menus beyond this length crash the client (see bugreport:6402)
-		 **/
-		if( StringBuf_Length(&buf) >= 2047 ) {
+		// [Stingor] La garde rAthena a 2047 (bugreport:6402) protegeait le client
+		// officiel ; moonclient lit le menu en std::string, sans plafond. Reste la
+		// limite du protocole : packetLength est un int16 (cf. MENU_MAX_LENGTH).
+		if( StringBuf_Length(&buf) > MENU_MAX_LENGTH ) {
 			npc_data * nd = map_id2nd(st->oid);
 			char* menu;
-			CREATE(menu, char, 2048);
-			safestrncpy(menu, StringBuf_Value(&buf), 2047);
+			CREATE(menu, char, MENU_MAX_LENGTH + 1);
+			safestrncpy(menu, StringBuf_Value(&buf), MENU_MAX_LENGTH + 1);
 			ShowWarning("buildin_menu: NPC Menu too long! (source:%s / length:%d)\n",nd?nd->name:"Unknown",StringBuf_Length(&buf));
 			clif_scriptmenu( *sd, st->oid, menu );
 			aFree(menu);
@@ -5297,14 +5301,14 @@ BUILDIN_FUNC(select)
 		st->state = RERUNLINE;
 		sd->state.menu_or_input = 1;
 
-		/**
-		 * menus beyond this length crash the client (see bugreport:6402)
-		 **/
-		if( StringBuf_Length(&buf) >= 2047 ) {
+		// [Stingor] La garde rAthena a 2047 (bugreport:6402) protegeait le client
+		// officiel ; moonclient lit le menu en std::string, sans plafond. Reste la
+		// limite du protocole : packetLength est un int16 (cf. MENU_MAX_LENGTH).
+		if( StringBuf_Length(&buf) > MENU_MAX_LENGTH ) {
 			npc_data * nd = map_id2nd(st->oid);
 			char* menu;
-			CREATE(menu, char, 2048);
-			safestrncpy(menu, StringBuf_Value(&buf), 2047);
+			CREATE(menu, char, MENU_MAX_LENGTH + 1);
+			safestrncpy(menu, StringBuf_Value(&buf), MENU_MAX_LENGTH + 1);
 			ShowWarning("buildin_select: NPC Menu too long! (source:%s / length:%d)\n",nd?nd->name:"Unknown",StringBuf_Length(&buf));
 			clif_scriptmenu( *sd, st->oid, menu );
 			aFree(menu);
@@ -5374,14 +5378,14 @@ BUILDIN_FUNC(prompt)
 		st->state = RERUNLINE;
 		sd->state.menu_or_input = 1;
 
-		/**
-		 * menus beyond this length crash the client (see bugreport:6402)
-		 **/
-		if( StringBuf_Length(&buf) >= 2047 ) {
+		// [Stingor] La garde rAthena a 2047 (bugreport:6402) protegeait le client
+		// officiel ; moonclient lit le menu en std::string, sans plafond. Reste la
+		// limite du protocole : packetLength est un int16 (cf. MENU_MAX_LENGTH).
+		if( StringBuf_Length(&buf) > MENU_MAX_LENGTH ) {
 			npc_data * nd = map_id2nd(st->oid);
 			char* menu;
-			CREATE(menu, char, 2048);
-			safestrncpy(menu, StringBuf_Value(&buf), 2047);
+			CREATE(menu, char, MENU_MAX_LENGTH + 1);
+			safestrncpy(menu, StringBuf_Value(&buf), MENU_MAX_LENGTH + 1);
 			ShowWarning("buildin_prompt: NPC Menu too long! (source:%s / length:%d)\n",nd?nd->name:"Unknown",StringBuf_Length(&buf));
 			clif_scriptmenu( *sd, st->oid, menu );
 			aFree(menu);
