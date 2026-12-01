@@ -599,6 +599,13 @@ non supprimé), et ajouter les chaînes dans `lang/*.txt`.
   serveur ne lit pas ces définitions.
 - **Plafond : 255 partitions par compte.** Passer en `uint16` coûte 5 Ko de
   plus à 5 000 cases, si un jour il le faut.
+- **Commandes (demande du joueur, 2026-12-01).** `@storage [p]` ouvre le coffre
+  sur la partition `p` (sans argument : tout, ou la dernière ouverte) ;
+  `@storeall [p]` range dans la partition `p`. Les numéros des anciens coffres
+  sont ceux des partitions reprises au lot 8 (`partition_id` = ancien
+  `stor_id`) : `@storagealtN` et ses alias deviennent `@storage N`, et les
+  habitudes des joueurs restent justes. Le rangement différé vers un coffre
+  premium (`pending_storeall*`) se nettoie dans le même mouvement.
 
 ## Lot 6 — moonclient
 
@@ -883,6 +890,47 @@ sauvegarde complète.
 
 Ce lot vient **après** le lot 4 et après la montée de `Max`. On ne fusionne
 que dans un coffre qui peut déjà tout recevoir.
+
+### Fait (2026-12-01, branche `storage-lot8`, dérivée de `storage-lot7bis`)
+
+Ordre changé à la demande du joueur : le lot 8 passe **avant** le lot 5 bis.
+La reprise exacte des anciens coffres est gardée quand même : chaque ligne
+déplacée garde son ancien `stor_id` dans une colonne `partition_id` de
+`storage` (et non `partition`, mot réservé de MariaDB), et les piles de deux
+coffres différents ne fusionnent **pas** (le serveur sait porter plusieurs
+piles du même objet depuis le lot 7 bis). Le serveur ignore la colonne jusqu'au
+lot 5 bis : un `UPDATE` la garde, un `INSERT` la met à 0. C'est un souvenir au
+mieux, pas encore un invariant.
+
+- **Outil** `tools/storage_merge.py` (essai à blanc par défaut, `--appliquer`,
+  base confirmée par `--base <nom>`) : copie des six tables en `*_ancien` (une
+  fois, rejouable), `ALTER TABLE storage ADD partition_id`, puis compte par
+  compte, dans une transaction (tables InnoDB), copie des lignes annexes dans
+  `storage` et effacement de leur table. Un compte qui dépasserait `Max` est
+  listé et laissé intact. Preuve : les six coffres avant et après, sans `id`,
+  triés, une ligne de `storage` lue sous le nom de la table de sa
+  `partition_id` ; les deux fichiers doivent être identiques.
+- **Essai à blanc sur `rathena-test`** (copie de la prod) : 514 comptes,
+  135 886 lignes à déplacer, plus gros coffre après fusion 2 718 cases, aucun
+  compte refusé à `Max: 3600`.
+- **Conf** : `conf/import/inter_server.yml` ne garde que l'ID 0, `Max: 3600`.
+- **Commandes** : `@storagealt1-5` et leurs alias ouvrent le coffre et disent
+  que les annexes l'ont rejoint (msg 1850), en attendant le lot 5 bis ;
+  `@storecard` et ses alias deviennent des alias de `@storealbum` (les cartes
+  vont dans l'album) ; `@storeall N` (N > 0) affiche son aide. Le code des
+  coffres premium reste, générique. Reste mort jusqu'au lot 5 bis : le
+  rangement différé des cartes (`pending_storeall_cards_only`,
+  `storage_premiumStorage_storecards`), que plus rien n'arme.
+- **Login** : le préchargement du coffre 5 (`pc.cpp`) ne part plus que si ce
+  coffre est déclaré ; il valait un « Invalid storage » à chaque connexion.
+- **Scripts** : `@deepsearchid` ne cherche plus dans les annexes
+  (`moon/atcommands.npc`) ; la quête de `quests_13_2.npc` ne lit plus les
+  tables annexes en SQL.
+- **moonclient** : rien. Avec un seul coffre annoncé, la barre d'onglets se
+  masque déjà (`storage_shelves.cpp`, moins de deux coffres).
+- ⚠ **Hors dépôt** : tout ce qui lit `storagealt1-4` / `storagecard` ailleurs
+  (site web, outils d'administration) est à relever avant la fusion en
+  production.
 
 ---
 

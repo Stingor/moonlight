@@ -1753,8 +1753,8 @@
 1844: Ce monstre ne peut pas être apprivoisé avec cet objet.
 
 // @storagealt
-1850: Storage alternatif %d ouvert.
-1851: Toutes les Cards sont stockées dans le storage alternatif 5.
+1850: Les storages alternatifs ont rejoint votre storage.
+1851: Toutes les Cards sont stockées dans votre storage.
 1852: Tous les objets sont stockés dans le storage alternatif %d.
 
 1860: Vous affichez désormais la race et l'élement des monstres.

@@ -59,25 +59,25 @@ Body:
       - storage1
       - altstorage1
     Help: |
-      Acceder au storage alternatif 1.
+      Ouvre votre storage : le storage alternatif 1 l'a rejoint.
   - Command: storagealt2
     Aliases:
       - storage2
       - altstorage2
     Help: |
-      Acceder au storage alternatif 2.
+      Ouvre votre storage : le storage alternatif 2 l'a rejoint.
   - Command: storagealt3
     Aliases:
       - storage3
       - altstorage3
     Help: |
-      Acceder au storage alternatif 3.
+      Ouvre votre storage : le storage alternatif 3 l'a rejoint.
   - Command: storagealt4
     Aliases:
       - storage4
       - altstorage4
     Help: |
-      Acceder au storage alternatif 4.
+      Ouvre votre storage : le storage alternatif 4 l'a rejoint.
   - Command: storagealt5
     Aliases:
       - storagecard
@@ -86,20 +86,19 @@ Body:
       - cardstorage
       - altstorage5
     Help: |
-      Acceder au storage alternatif 5 pratique pour les cards @storecard.
-  - Command: storecard
-    Aliases:
-      - cardstore
-      - cardsstore
-      - storeallcard
-      - storeallcards
-    Help: |
-      Envoie toutes vos cards dans le storagecard.
+      Ouvre votre storage : le storage des cards l'a rejoint.
   - Command: storealbum
     Aliases:
       - albumstore
       - storeallalbum
       - cardalbum
+      # [Stingor] Lot 8 : @storecard rangeait les cartes dans le storage des
+      # cartes, qui a rejoint le storage ; ses noms rangent dans l'album.
+      - storecard
+      - cardstore
+      - cardsstore
+      - storeallcard
+      - storeallcards
     Help: |
       Range dans l'album de cartes toutes les cards de votre inventaire dont
       l'emplacement est DEJA debloque. Les autres sont laissees en place et

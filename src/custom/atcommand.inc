@@ -1106,7 +1106,6 @@ ACMD_FUNC(stats)
 	return 0;
 }
 
-
 /*==========================================
  * @storagealt [Stingor]
  * Ouverture des storages alternatifs
@@ -1125,19 +1124,6 @@ ACMD_FUNC(storagealt)
 		return -1;
 	}
 
-	// Résoudre l'alias vers la commande principale (ex: "cardstorage" -> "storagealt5")
-	const char *resolved = atcommand_alias_db.checkAlias(command + 1);
-	const char *p = resolved;
-	uint8 num = 1;
-
-	while (*p) {
-		if (*p >= '1' && *p <= '5') {
-			num = (uint8)(*p - '0');
-			break;
-		}
-		p++;
-	}
-
 	if (sd->state.storage_flag == 1) {
 		storage_storageclose(sd);
 		return 0;
@@ -1147,90 +1133,25 @@ ACMD_FUNC(storagealt)
 		return 0;
 	}
 
-	if (storage_premiumStorage_load(sd, num, STOR_MODE_ALL) == 0) {
+	// [Stingor] Lot 8 : les storages alternatifs 1 a 5 ont rejoint le storage
+	// (docs/plan-storage-etendu.md). La commande, et ses alias que les joueurs
+	// ont dans les doigts, ouvrent donc le storage, et le disent.
+	if (storage_storageopen(sd) != 0) {
 		clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
 		return -1;
 	}
-	char output[128];
-	sprintf(output, msg_txt(sd,1850), num); // Storage alternatif %d ouvert.
-	clif_displaymessage(fd, output);
+	clif_displaymessage(fd, msg_txt(sd,1850)); // Les storages alternatifs ont rejoint votre storage.
 
-	return 0;
-}
-
-/*==========================================
- * @storecard [Stingor]
- * Met toutes les cards dans le card storage
- *------------------------------------------*/
-#define STORECARD_STORAGE_ID 5		// le storage alternatif dedie aux cartes (cf. msg 1851)
-
-ACMD_FUNC(storecard)
-{	
-	nullpo_retr(-1, sd);
-
-	if (pc_istrading2(sd)) {
-		clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
-		return -1;
-	}
-
-	if (sd->state.storage_flag == 2) {
-		clif_displaymessage(fd, msg_txt(sd,251)); // You have already opened your guild storage. Close it first.
-		return -1;
-	}
-
-	if (sd->state.storage_flag == 1) {
-		storage_storageclose(sd);
-		return 0;
-	}
-	if (sd->state.storage_flag == 3) {
-		storage_premiumStorage_close(sd);
-		return 0;
-	}
-
-	// [Stingor] 2026-09-02 — CORRECTIF d'une course asynchrone.
-	// storage_premiumStorage_load() ne fait qu'EMETTRE une requete au char-server quand le coffre
-	// demande n'est pas deja celui en memoire (storage.cpp, `stor_id != num` -> intif_storage_request) :
-	// elle rend la main AVANT que le coffre soit charge. Ranger et fermer ici revenait donc, au
-	// PREMIER appel d'une session, a travailler sur un coffre encore vide — rien n'etait range, et
-	// le coffre s'ouvrait tout seul chez le joueur quand la reponse finissait par arriver. Au second
-	// appel le coffre etait deja en memoire, la branche synchrone s'appliquait et tout marchait :
-	// c'est ce qui rendait le defaut discret.
-	// Le transfert est desormais DIFFERE jusqu'a storage_premiumStorage_open(), exactement comme
-	// @storeall N — c'est le seul endroit ou le coffre est vraiment charge.
-	// Meme garde que @storeall N : sans elle, un coffre non declare dans inter_server.yml
-	// laisserait le drapeau arme sans qu'aucun storage_premiumStorage_open() ne vienne le
-	// desarmer — les deux commandes seraient alors bloquees jusqu'a la deconnexion.
-	if (!storage_exists(STORECARD_STORAGE_ID)) {
-		clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
-		return -1;
-	}
-
-	if (sd->state.pending_storeall && storage_premiumStorage_loading(sd)) { // [Stingor] cf. @storeall N
-		clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
-		return -1;
-	}
-
-	sd->state.pending_storeall = true;
-	sd->state.pending_storeall_cards_only = true;
-
-	if (storage_premiumStorage_load(sd, STORECARD_STORAGE_ID, STOR_MODE_PUT) == 0) {
-		sd->state.pending_storeall = false;
-		sd->state.pending_storeall_cards_only = false;
-		clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
-		return -1;
-	}
-	
 	return 0;
 }
 
 /*==========================================
  * @storealbum [Stingor]
  * Range dans l'ALBUM toutes les cartes de l'inventaire dont l'emplacement est
- * DEJA debloque. Pendant de @storecard, mais bien plus simple :
+ * DEJA debloque. @storecard et ses alias y menent aussi depuis le lot 8 (le
+ * storage des cartes a rejoint le storage) : conf/import/atcommands.yml.
  *
- * @storecard doit ouvrir un vrai coffre premium, donc attendre le char-server
- * (d'ou tout son mecanisme de pending_storeall et le correctif de course qui va
- * avec). L'album, lui, ne passe jamais par le char-server : il vit en memoire
+ * L'album ne passe jamais par le char-server : il vit en memoire
  * dans sd->card_album et s'ecrit directement en SQL. Il n'y a donc RIEN a
  * attendre, et pas un seul drapeau differe a armer.
  *
