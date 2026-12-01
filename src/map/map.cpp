@@ -5,6 +5,7 @@
 
 #include <cstdlib>
 #include <cmath>
+#include <memory>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -4310,7 +4311,10 @@ int32 parse_console(const char* buf){
 	int16 x = 0;
 	int16 y = 0;
 	int32 n;
-	map_session_data sd;
+	// [Stingor] Sur le tas : avec ses deux coffres de compte, une session dépasse
+	// le demi-mégaoctet, et la pile principale de Windows n'en fait qu'un.
+	std::unique_ptr<map_session_data> sd_heap = std::make_unique<map_session_data>();
+	map_session_data& sd = *sd_heap;
 
 	strcpy(sd.status.name, "console");
 

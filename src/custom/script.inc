@@ -721,7 +721,8 @@ BUILDIN_FUNC(getguildstoragelist)
 		return SCRIPT_CMD_FAILURE;
 	}
 
-	for (i = 0; i < MAX_STORAGE; i++) {
+	// [Stingor] Le coffre de guilde a sa propre taille, qui ne suit pas MAX_STORAGE.
+	for (i = 0; i < MAX_GUILD_STORAGE; i++) {
 		if (gstor->u.items_guild[i].nameid > 0 && gstor->u.items_guild[i].amount > 0) {
 			pc_setreg(sd, reference_uid(add_str("@guildstoragelist_id"), j), gstor->u.items_guild[i].nameid);
 			pc_setreg(sd, reference_uid(add_str("@guildstoragelist_idx"), j), i);

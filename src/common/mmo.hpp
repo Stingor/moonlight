@@ -140,7 +140,9 @@ typedef uint32 t_itemid;
 #define DEFAULT_NPC_WALK_SPEED 200 ///Default NPC walk speed
 #define MIN_WALK_SPEED 20 ///Min walk speed
 #define MAX_WALK_SPEED 1000 ///Max walk speed
-#define MAX_STORAGE 600 ///Max number of storage slots a player can have
+// [Stingor] Taille du tableau d'un coffre de compte (D1, docs/plan-storage-etendu.md).
+// La capacité offerte aux joueurs se règle par `Max` dans conf/import/inter_server.yml.
+#define MAX_STORAGE 3600 ///Max number of storage slots a player can have
 #define MAX_GUILD_STORAGE 600 ///Max number of storage slots a guild
 #define MAX_PARTY 24 ///Max party member
 #define MAX_GUILD 40+10*6	///Increased max guild members +6 per 1 extension levels [Lupus]

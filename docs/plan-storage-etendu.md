@@ -510,6 +510,58 @@ attente entre deux trames.
 - Monter `Max` dans `conf/import/inter_server.yml` par paliers : 1 000, puis la
   cible.
 
+### Fait (2026-12-01, branche `storage-lot4`, issue de `storage-unique`)
+
+La branche est séparée pour que le déploiement à 600 (lots 1 à 3) puisse
+partir de `storage-unique` sans embarquer ce lot.
+
+- `MAX_STORAGE` = **3 600** (`src/common/mmo.hpp`).
+- **Le piège évité : la capacité aurait suivi la constante.**
+  - Aucun coffre n'avait de `Max` dans `inter_server.yml`, et un coffre sans
+    `Max` prend `MAX_STORAGE` (`inter.cpp`).
+  - Monter la constante aurait donc ouvert les 3 600 cases d'un coup, sur les
+    six coffres.
+  - `conf/import/inter_server.yml` pose désormais `Max: 600` sur les six
+    coffres : 0 par l'import, 1 à 5 dans leur entrée.
+  - **Les paliers se font en ne changeant que ce fichier**, puis en
+    redémarrant char et map.
+  - VIP est désactivé (`MIN_STORAGE` = `MAX_STORAGE`) : aucune autre source de
+    capacité.
+- **Corrigé**, un vrai débordement que le lot aurait déclenché :
+  `getguildstoragelist` (`src/custom/script.inc`) parcourait le coffre de
+  **guilde** jusqu'à `MAX_STORAGE`. À 3 600, la boucle aurait lu bien au-delà
+  de `items_guild[600]`. Elle s'arrête désormais à `MAX_GUILD_STORAGE`.
+- **Pile → tas** : le `map_session_data` de la console (`parse_console`,
+  `map.cpp`), qui porte deux coffres de compte (≈ 570 Ko à 3 600). Les
+  coffres reconstruits des lots 1-2 étaient déjà sur le tas. Il ne reste aucun
+  autre local `s_account_storage` ni `map_session_data`.
+- Relus sans changement :
+  - `getstoragelist`, `countitem` sur le coffre et `script.cpp:8492` : ils
+    parcourent le tableau du coffre de compte.
+  - Le plafonnement de `inter.cpp` et `intif.cpp`.
+  - `vip_storage_increase` et `chrif.cpp:1632` : VIP inactif.
+  - `storage_canGetItem`, borné par `ARRAYLENGTH`, ce qui laisse une case
+    au-delà de `max_amount` retirable.
+  - L'empilage et la recherche de case libre, bornés par `max_amount`.
+  - « Tout déposer », qui parcourt l'inventaire.
+  - `clif_storagelist`, déjà découpé à 32 767 octets, et les prix 0x0F0F, déjà
+    découpés.
+  - Aucun script NPC ne lit `MAX_STORAGE`.
+  - `storagecountitem` : 3 600 × 99 999 = 360 M < 2³¹. La somme sur 64 bits
+    reste due au lot 7 bis.
+- Commentaire de `card_album.hpp` mis à jour (il donnait 850 cases pour limite
+  dure de l'ancien format).
+- Coût mémoire : `MAX_ITEMLIST` passe à 3 600, soit environ 1 Mo de tampons
+  `static` pour les listes. Par joueur connecté, environ 570 Ko pour les deux
+  coffres, contre 95 Ko à 600.
+- Build : MSVC (char, map, generator) ; `g++ -fsyntax-only -Wall` (WSL) sur
+  int_storage, inter, intif, map, script, storage et clif, sans erreur.
+- **Non testé en exécution** : c'est l'objet du lot 7 (banc), avant R3.
+
+**À déployer ensemble** : map-server, char-server et
+`conf/import/inter_server.yml`. Le binaire sans le fichier ouvrirait 3 600
+cases d'un coup.
+
 ## Lot 5 — Favoris (selon D3, indépendant des lots 1 à 4)
 
 Voir le tableau E. Côté moonclient : retirer `coffre_favoris.yml` **après** la

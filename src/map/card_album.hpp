@@ -14,11 +14,9 @@ class map_session_data;
 /**
  * Card album [Stingor] - a card container that lives OUTSIDE the storage system.
  *
- * A storage caps at MAX_STORAGE (600) and that cap is not negotiable: `struct
- * s_storage` travels between map-server and char-server as a raw memcpy inside a
- * packet whose length is a uint16 (see mapif_storage_data_loaded in
- * src/char/int_storage.cpp). The hard ceiling of that design is 850 slots. The
- * album does not try to raise the cap - it steps out of it.
+ * A storage slot is a whole `struct item` that travels between map-server and
+ * char-server (see common/storage_entries.hpp) and is bounded by MAX_STORAGE.
+ * The album does not take storage slots - it steps out of the storage system.
  *
  * It can, because a CARD carries no instance state: no refine, no options, no
  * inserted cards, no attribute. The pair (nameid, amount) describes it entirely,
