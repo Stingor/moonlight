@@ -653,6 +653,55 @@ Seuls des essais sont ajoutés.
 - Preuve : export **complet** des lignes avant et après, trié, puis comparé
   ligne à ligne. Pas d'empreinte.
 
+### Outil (2026-12-01) : `tools/storage_bench.py`
+
+- **`fill`** : remplit un coffre de N objets, sans quantité au-delà de 99 999.
+  Il refuse `DB_HOST` = pc-serv et exige `--base-de-test`. Le mélange :
+  - piles, dont 5 % pleines à 99 999 ;
+  - équipements avec 0 à 3 cartes, raffinement et option aléatoire ;
+  - environ 10 % de doublons de même clé (même équipement, mêmes cartes), le
+    cas du lot 3 ;
+  - objets liés au compte et objets loués ;
+  - environ 2 % de `unique_id`.
+
+  Les 30 objets employés sont vérifiés présents dans `db/pre-re/` et
+  `db/import/` : un objet inconnu serait retiré au chargement.
+- **`export`** : écrit toutes les lignes des six coffres d'un compte, toutes
+  colonnes sauf `id`, dans une liste triée qui garde les doublons.
+- **`compare`** : fusionne deux exports ligne à ligne et sort en code 1 au
+  moindre écart, y compris un doublon perdu.
+- Connexion par `DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME`.
+
+### Protocole
+
+**Préalable.** Base de test, binaires de `storage-lot4`, et `Max: 3600` sur
+`storage` dans le `conf/import/inter_server.yml` **de la base de test** : un
+coffre plein doit prendre plusieurs trames (5 à 3 600 cases). Un compte de
+test, serveur arrêté pendant `fill`.
+
+Pour chaque scénario : `export` avant (serveur arrêté, ou coffre fermé et
+sauvé), le geste, puis `export` après (même condition) et `compare`. Ce qui
+est attendu :
+
+| # | Scénario | Attendu |
+|---|---|---|
+| 1 | `fill --count 3600`, ouvrir, fermer sans rien toucher | **IDENTIQUES** |
+| 2 | Se déconnecter puis se reconnecter, rouvrir | IDENTIQUES ; journal char : aucune erreur `storage entries` |
+| 3 | Déposer 5 objets, en retirer 5 autres, fermer | Exactement ces 10 lignes changent |
+| 4 | Coffre ouvert, attendre la sauvegarde automatique, puis fermer | La fermeture sauve de nouveau ; rien de perdu |
+| 5 | Fermer et rouvrir aussitôt, plusieurs fois de suite | IDENTIQUES |
+| 6 | Coffre plein (3 600/3 600) : déposer un objet neuf | Refusé ; rien ne change |
+| 7 | Déposer une pile d'un objet déjà présent | La pile grossit, aucune ligne neuve |
+| 8 | « Tout déposer » (`@storeall`) depuis un sac plein | Le sac se vide dans les cases libres ; le total d'objets est conservé |
+| 9 | Coffres alternatifs : ouvrir alt 1, y déposer, ouvrir alt 2, revenir | Chaque coffre garde ses objets |
+| 10 | Changer de map-server, coffre modifié et non encore sauvé | Rien de perdu ni de dupliqué |
+| 11 | Couper le map-server (arrêt brutal) juste après un dépôt | Au plus le dernier geste perdu, jamais dupliqué (comparer aussi l'inventaire) |
+| 12 | Descendre `Max` à 600 avec 3 600 objets (**test seulement**) | Les cases au-delà restent retirables, aucune n'est effacée |
+
+Pour 10 et 11, exporter aussi `inventory` du personnage : un objet sorti du
+coffre doit se trouver dans l'un des deux, jamais dans les deux ni dans aucun.
+L'outil n'exporte que les coffres ; l'inventaire se compare à la main.
+
 ## Lot 7 bis — Piles du coffre au-delà de 99 999 (D8)
 
 Rien à élargir : `struct item::amount`, les colonnes SQL (`int(11)`) et les
