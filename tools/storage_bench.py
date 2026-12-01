@@ -11,6 +11,9 @@ Trois commandes, pour la BASE DE TEST seulement :
            sauf `id`, triées : un fichier texte par état à comparer.
   compare  compare deux exports ligne à ligne et liste ce qui manque ou
            ce qui est en trop. Code de sortie 1 au moindre écart.
+  merge    fusionne les piles en double d'un même objet empilable (même
+           clé que `compare_item`), en piles de MAX_STORAGE_AMOUNT au plus.
+           --dry-run dit ce qui serait fait sans rien écrire.
 
 Le serveur réécrit une ligne modifiée en UPDATE (même id) et un objet neuf en
 INSERT (id neuf) : l'`id` n'est pas une propriété de l'objet et n'entre pas
@@ -43,6 +46,7 @@ import time
 from pathlib import Path
 
 import pymysql
+import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -121,6 +125,15 @@ def known_item_ids():
                     if m:
                         ids.add(int(m.group(1)))
     return ids
+
+
+def max_storage_amount():
+    """MAX_STORAGE_AMOUNT lu dans src/common/mmo.hpp (plafond d'une pile du coffre)."""
+    text = (REPO / "src" / "common" / "mmo.hpp").read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"^#define\s+MAX_STORAGE_AMOUNT\s+(\d+)", text, re.M)
+    if m is None:
+        sys.exit("MAX_STORAGE_AMOUNT introuvable dans src/common/mmo.hpp.")
+    return int(m.group(1))
 
 
 def max_storage():
@@ -284,6 +297,133 @@ def cmd_compare(args):
     return 0
 
 
+# Types d'objets qui ne s'empilent jamais (itemdb_isstackable2, itemdb.hpp).
+NON_STACKABLE_TYPES = {"weapon", "armor", "petegg", "petarmor", "shadowgear"}
+
+
+def load_item_db():
+    """Id -> entrée de l'item_db, en suivant les `Imports` comme le serveur.
+
+    db/pre-re/item_db.yml puis db/import/item_db.yml ; une entrée importée
+    complète celle d'avant champ par champ (ce que fait le serveur).
+    """
+    try:
+        loader = yaml.CSafeLoader
+    except AttributeError:
+        loader = yaml.SafeLoader
+    items = {}
+    seen = set()
+
+    def load(rel):
+        path = (REPO / rel).resolve()
+        if path in seen or not path.exists():
+            return
+        seen.add(path)
+        with open(path, encoding="utf-8") as f:
+            doc = yaml.load(f, Loader=loader) or {}
+        for entry in doc.get("Body") or []:
+            if isinstance(entry, dict) and "Id" in entry:
+                items.setdefault(int(entry["Id"]), {}).update(entry)
+        for imp in doc.get("Footer", {}).get("Imports") or []:
+            load(imp["Path"])
+
+    load("db/pre-re/item_db.yml")
+    load("db/import/item_db.yml")
+    return items
+
+
+def storage_stackable(entry):
+    """Vrai si le coffre de compte empile cet objet sans limite propre."""
+    if entry is None:
+        return False
+    if str(entry.get("Type", "Etc")).lower() in NON_STACKABLE_TYPES:
+        return False
+    stack = entry.get("Stack") or {}
+    return not stack.get("Storage", False)
+
+
+def item_has_guid(entry):
+    """Vrai si l'item_db donne un identifiant unique à chaque exemplaire (Flags: UniqueId)."""
+    return bool(entry and (entry.get("Flags") or {}).get("UniqueId", False))
+
+
+def cmd_merge(args):
+    """Fusionne les piles en double d'un même objet dans les coffres d'un compte.
+
+    Deux lignes forment la même pile quand tout ce que le serveur compare
+    (`compare_item`) est égal : toutes les colonnes sauf `id` et `amount`.
+    Seuls les objets que le coffre empile librement sont fusionnés ; les
+    objets loués (`expire_time`) et ceux limités par `Stack:` restent tels
+    quels. Le total se répartit en piles de MAX_STORAGE_AMOUNT au plus.
+    """
+    refuse_production()
+    if not args.base_de_test:
+        sys.exit("Refusé : `merge` écrit dans la base. Confirmer avec --base-de-test.")
+    tables = args.tables.split(",")
+    for table in tables:
+        if table not in STORAGE_TABLES:
+            sys.exit("Table inconnue : %s (attendu : %s)" % (table, ", ".join(STORAGE_TABLES)))
+
+    cap = max_storage_amount()
+    items = load_item_db()
+    conn = connect()
+    merged_rows = 0
+    try:
+        with conn.cursor() as cur:
+            args.account = resolve_account(cur, args.account)
+            for table in tables:
+                cols = columns_of(cur, table)
+                key_cols = [c for c in cols if c not in ("id", "amount")]
+                cur.execute("SELECT `id`, `amount`, %s FROM `%s` WHERE `account_id`=%%s ORDER BY `id`"
+                            % (", ".join("`%s`" % c for c in key_cols), table), (args.account,))
+                groups = {}
+                nameid_at = key_cols.index("nameid")
+                expire_at = key_cols.index("expire_time")
+                unique_at = key_cols.index("unique_id")
+                cleared = []
+                for row in cur.fetchall():
+                    key = list(row[2:])
+                    # --ignorer-unique-id : un objet empilable sans `Flags: UniqueId`
+                    # n'a pas d'identifiant en jeu (pc_additem ne lui en donne
+                    # pas) ; celui que `fill` a posé n'est qu'un artefact du banc.
+                    if (args.ignorer_unique_id and key[unique_at]
+                            and not item_has_guid(items.get(int(key[nameid_at])))
+                            and storage_stackable(items.get(int(key[nameid_at])))):
+                        key[unique_at] = 0
+                        cleared.append(row[0])
+                    groups.setdefault(tuple(key), []).append((row[0], row[1]))
+                if cleared:
+                    print("%s : unique_id remis à 0 sur %d ligne(s) d'objets empilables" % (table, len(cleared)))
+                    if not args.dry_run:
+                        for row_id in cleared:
+                            cur.execute("UPDATE `%s` SET `unique_id`=0 WHERE `id`=%%s" % table, (row_id,))
+                for key, rows in groups.items():
+                    if len(rows) < 2 or key[expire_at] or not storage_stackable(items.get(int(key[nameid_at]))):
+                        continue
+                    total = sum(int(amount) for _, amount in rows)
+                    piles = [cap] * (total // cap) + ([total % cap] if total % cap else [])
+                    ids = [row_id for row_id, _ in rows]
+                    print("%s : objet %d, %d piles -> %d (total %d)"
+                          % (table, key[nameid_at], len(rows), len(piles), total))
+                    merged_rows += len(rows) - len(piles)
+                    if args.dry_run:
+                        continue
+                    # On garde les plus anciennes lignes, on efface le reste.
+                    for row_id, amount in zip(ids, piles):
+                        cur.execute("UPDATE `%s` SET `amount`=%%s WHERE `id`=%%s" % table, (amount, row_id))
+                    for row_id in ids[len(piles):]:
+                        cur.execute("DELETE FROM `%s` WHERE `id`=%%s" % table, (row_id,))
+        if args.dry_run:
+            conn.rollback()
+        else:
+            conn.commit()
+    finally:
+        conn.close()
+    print("%d ligne(s) %s dans %s pour le compte %d."
+          % (merged_rows, "à retirer (essai à blanc, rien d'écrit)" if args.dry_run else "retirées",
+             db_settings()["database"], args.account))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -301,6 +441,14 @@ def main():
     p.add_argument("--tables", default=",".join(STORAGE_TABLES))
     p.add_argument("--out", required=True)
 
+    p = sub.add_parser("merge", help="fusionner les piles en double d'un même objet (base de test)")
+    p.add_argument("--account", required=True, help="numéro de compte ou identifiant de connexion")
+    p.add_argument("--tables", default=",".join(STORAGE_TABLES))
+    p.add_argument("--dry-run", action="store_true", help="dire ce qui serait fusionné, sans rien écrire")
+    p.add_argument("--ignorer-unique-id", action="store_true",
+                   help="remettre à 0 le unique_id des objets empilables sans Flags: UniqueId (artefacts de fill)")
+    p.add_argument("--base-de-test", action="store_true", help="confirme que la base visée est une base de test")
+
     p = sub.add_parser("compare", help="comparer deux exports ligne à ligne")
     p.add_argument("before")
     p.add_argument("after")
@@ -312,6 +460,9 @@ def main():
         return 0
     if args.cmd == "export":
         cmd_export(args)
+        return 0
+    if args.cmd == "merge":
+        cmd_merge(args)
         return 0
     return cmd_compare(args)
 
