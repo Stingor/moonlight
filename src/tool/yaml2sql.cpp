@@ -47,6 +47,7 @@
 #include <map/instance.hpp>
 #include <map/mercenary.hpp>
 #include <map/mob.hpp>
+#include <map/moonlight_events.hpp> // [Stingor] MOONLIGHT_EVENT_* de script_constants.hpp
 #include <map/npc.hpp>
 #include <map/pc.hpp>
 #include <map/pet.hpp>
