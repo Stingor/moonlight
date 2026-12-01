@@ -195,6 +195,7 @@
     <ClInclude Include="loginlog.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(SolutionDir)3rdparty\crypt_blowfish\crypt_blowfish.c" />
     <ClCompile Include="account.cpp" />
     <ClCompile Include="ipban.cpp" />
     <ClCompile Include="login.cpp" />

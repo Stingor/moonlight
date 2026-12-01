@@ -11,6 +11,15 @@
 
 #ifndef _WIN32
 #include <crypt.h>
+#else
+// [Moonlight] Pas de crypt_r sous Windows : bcrypt d'Openwall, le même code
+// que libxcrypt (3rdparty/crypt_blowfish/README.moonlight.md).
+#include <common/winapi.hpp>
+#include <bcrypt.h>
+#pragma comment( lib, "bcrypt.lib" )
+extern "C" {
+#include "../../3rdparty/crypt_blowfish/crypt_blowfish.h"
+}
 #endif
 
 static bool login_bcrypt_make( const char* md5hex, char* out, size_t outlen ); // [Moonlight]
@@ -561,7 +570,9 @@ int32 login_mmo_auth(struct login_session_data* sd, bool isServer) {
 	acc.unban_time = 0;
 	acc.logincount++;
 	// [Moonlight] MD5 nu qui vient de correspondre : enveloppé en bcrypt(md5).
-	if( sd->password_rehash && !login_bcrypt_make( sd->passwd, acc.pass, sizeof( acc.pass ) ) )
+	// Pas les comptes serveur (sexe S) : leur mot de passe est en clair dans la
+	// conf de char et map, le hacher n'apporte rien.
+	if( sd->password_rehash && acc.sex != 'S' && !login_bcrypt_make( sd->passwd, acc.pass, sizeof( acc.pass ) ) )
 		ShowWarning( "bcrypt indisponible : mot de passe de '%s' laissé en MD5.\n", sd->userid );
 	accounts->save(accounts, &acc, true);
 
@@ -596,6 +607,10 @@ static bool login_bcrypt_check( const char* md5hex, const char* hash ){
 #ifndef _WIN32
 	static struct crypt_data data; // login-server mono-thread
 	const char* out = crypt_r( md5hex, hash, &data );
+#else
+	static char data[7 + 22 + 31 + 1]; // "$2y$10$" + sel + hash + NUL
+	const char* out = _crypt_blowfish_rn( md5hex, hash, data, sizeof( data ) );
+#endif
 
 	if( out == nullptr || out[0] == '*' || strlen( out ) != strlen( hash ) )
 		return false;
@@ -606,9 +621,6 @@ static bool login_bcrypt_check( const char* md5hex, const char* hash ){
 		diff |= (unsigned char)( out[i] ^ hash[i] );
 
 	return diff == 0;
-#else
-	return false;
-#endif
 }
 
 /// Écrit bcrypt(md5hex) dans out (taille >= 61). false si indisponible.
@@ -621,15 +633,25 @@ static bool login_bcrypt_make( const char* md5hex, char* out, size_t outlen ){
 		return false;
 
 	const char* hash = crypt_r( md5hex, setting, &data );
+#else
+	static char data[7 + 22 + 31 + 1];
+	char setting[7 + 22 + 1];
+	char salt[16];
+
+	if( !BCRYPT_SUCCESS( BCryptGenRandom( nullptr, reinterpret_cast<PUCHAR>( salt ), sizeof( salt ), BCRYPT_USE_SYSTEM_PREFERRED_RNG ) ) )
+		return false;
+
+	if( _crypt_gensalt_blowfish_rn( "$2y$", 10, salt, sizeof( salt ), setting, sizeof( setting ) ) == nullptr )
+		return false;
+
+	const char* hash = _crypt_blowfish_rn( md5hex, setting, data, sizeof( data ) );
+#endif
 
 	if( hash == nullptr || !login_is_bcrypt( hash ) || strlen( hash ) >= outlen )
 		return false;
 
 	safestrncpy( out, hash, outlen );
 	return login_bcrypt_check( md5hex, out );
-#else
-	return false;
-#endif
 }
 
 bool login_check_password( struct login_session_data& sd, struct mmo_account& acc ){
