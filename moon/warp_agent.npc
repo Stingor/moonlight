@@ -437,9 +437,19 @@ L_Instance:
 					12378, // INST_WEEKEND_DUNGEON
 					5112;  // INST_WOLFCHEVS_LABORATORY
 
+	// Menu pagine : buildin_select tronque tout menu au-dela de 2046 caracteres
+	// (garde anti-crash client, script.cpp). A 58 instances la liste depassait et
+	// la coupe tombait dans "Menu Precedent". Chaque page reste loin de la limite.
 	.@n = getarraysize(.@inst);
+	.@par_page = 30;
+	.@page = 0;
+L_InstMenu:
+	.@debut = .@page * .@par_page;
+	.@fin = .@debut + .@par_page;
+	if ( .@fin > .@n )
+		.@fin = .@n;
 	.@menu$ = "";
-	for ( .@i = 0; .@i < .@n; .@i++ ) {
+	for ( .@i = .@debut; .@i < .@fin; .@i++ ) {
 		if ( .@cd[.@i] == 0 )
 			.@col$ = ( instance_delay_cellar < gettimetick(2) ? "^000000" : "^FF0000" );
 		else if ( .@inst[.@i] == INST_GEFFEN_NIGHT_ARENA ) // delai tenu par GNA_Next, la quete 69990 n'est qu'un acces
@@ -454,12 +464,32 @@ L_Instance:
 			.@col$ = GetColor(.@cd[.@i]);
 		.@menu$ += .@col$ + "• " + replacestr(.@lbl$[.@i], ":", " -") + "^000000:";
 	}
+	// trois options fixes, toujours a la meme position ; "" masque une option
+	// sans decaler la numerotation
+	if ( .@fin < .@n )
+		.@menu$ += "• ^0055FFInstances suivantes...^000000:";
+	else
+		.@menu$ += ":";
+	if ( .@page > 0 )
+		.@menu$ += "• ^0055FFInstances précédentes...^000000:";
+	else
+		.@menu$ += ":";
 	.@menu$ += "• ^e64c00Menu Précédent.^000000";
 
 	.@sel = select(.@menu$);
-	if ( .@sel > .@n )
+	.@k = .@sel - (.@fin - .@debut);
+	if ( .@k == 1 ) {
+		.@page++;
+		goto L_InstMenu;
+	}
+	if ( .@k == 2 ) {
+		.@page--;
+		goto L_InstMenu;
+	}
+	if ( .@k > 0 )
 		goto L_warpa;
-	switch( .@inst[.@sel - 1] ) {
+	.@choix = .@inst[.@debut + .@sel - 1];
+	switch( .@choix ) {
 		// EPISODE 17.2 : chaque instance s'ouvre par la chaine de quetes, et son PNJ d'entree
 		// pose lui-meme ses quetes (modes, recompenses, cooldown). Le warp agent envoie donc
 		// pres de lui, sans rien sauter. Le Jardin du Crepuscule ne se joue que dans la chaine
@@ -1177,7 +1207,7 @@ L_Bijou:
 				close2;
 				warp_fct("xmas_fild01", 150, 240);
 			}
-			if( .@inst[.@sel - 1] == INST_LAKE_OF_FIRE )
+			if( .@choix == INST_LAKE_OF_FIRE )
 				warp_fct("t_garden", 159, 231);
 			warp_fct("t_garden", 172, 231);
 		}
