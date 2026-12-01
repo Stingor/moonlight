@@ -40,6 +40,7 @@ moonclient dessine la liste avec un `ImGuiListClipper`.
 | D4 | Coffre de guilde | reste à 600 / s'agrandit aussi | **600, décidé** : hors du sujet pour l'instant. Il garde l'union |
 | D5 | Ampleur de la séparation | minimale : on sort le coffre de compte de l'union / complète : 4 types, comme la branche | **Minimale, décidé (2026-11-25)** (voir lot 1). La complète reste possible plus tard, en lot à part (voir « Plus tard ») |
 | D7 | Coffres virtuels | V1 règles / V2 par identifiant / V3 marque par case | **V3, décidé (2026-11-25)** : la plus libre, et la seule qui reprenne exactement les anciens coffres. Voir F, G et le lot 5 bis |
+| D8 | Piles du coffre de compte au-delà de `MAX_AMOUNT` (99 999) | non / oui, plafond propre | **Oui, `MAX_STORAGE_AMOUNT` = 9 999 999, décidé (2026-12-01)**. Coffre de compte seulement : sac, chariot et coffre de guilde restent à 99 999. Voir le lot 7 bis |
 | D6 | Combien de coffres à la fin | 1 seul / 2 (`storage` + `storagecard`) | **1 seul** (orientation du joueur, 2026-11-25), à confirmer par le plancher que mesure le lot 0. Les 6 tables (`storage`, `storagealt1-4`, `storagecard`) se fusionnent dans `storage` au lot 8 |
 
 Pour D1 et D2 : avec des tableaux dans la struct, **c'est le plafond de
@@ -470,6 +471,48 @@ non supprimé), et ajouter les chaînes dans `lang/*.txt`.
 - Preuve : export **complet** des lignes avant et après, trié, puis comparé
   ligne à ligne. Pas d'empreinte.
 
+## Lot 7 bis — Piles du coffre au-delà de 99 999 (D8)
+
+Rien à élargir : `struct item::amount`, les colonnes SQL (`int(11)`) et les
+trames vers moonclient sont déjà en 32 bits (`plan-item-amount-int32.md`). Il
+ne reste que des règles.
+
+- **Constante.** `MAX_STORAGE_AMOUNT` (9 999 999) dans `mmo.hpp`, à côté de
+  `MAX_AMOUNT`, avec `static_assert( MAX_STORAGE_AMOUNT >= MAX_AMOUNT )` et
+  `static_assert( MAX_STORAGE_AMOUNT <= INT32_MAX )`.
+- **Dépôt.** L'empilage au coffre de compte (`storage_additem`,
+  `storage.cpp:334`) borne à `MAX_STORAGE_AMOUNT` au lieu de `MAX_AMOUNT`. La
+  limite `stack.storage` de l'item_db reste appliquée telle quelle.
+- **Retrait partiel.** Une pile plus grande que ce que le sac peut recevoir ne
+  sort jamais d'un coup : `storage_storageget` et `storage_storagegettocart`
+  ramènent la quantité demandée à ce que la destination accepte
+  (`MAX_AMOUNT` moins la pile déjà présente), et le reste demeure au coffre.
+  Aujourd'hui, `pc_additem` refuserait tout le retrait au-delà de 99 999.
+- **Sommes.** Relire chaque addition de quantités du coffre : `storagecountitem`
+  (`script_countitem_sub`, `int32`), `@searchid`, le total des prix
+  `clif_moonclient_storage_prices` / 0x0F0F côté moonclient (quantité × prix,
+  à faire en 64 bits). Sur un même objet, 3 600 piles pleines dépasseraient
+  `INT32_MAX` : le compteur passe en `int64`, ou se plafonne à `INT32_MAX`
+  avec un journal.
+- **Coffre de guilde.** ⚠ `storage_guild_additem2` (`storage.cpp:889`)
+  **tronque** à 99 999 ce qui entre au coffre de guilde, et le surplus disparaît.
+  Le cas touche la récupération des objets liés à la guilde (`BOUND_ITEMS`)
+  quand un membre part : une telle pile venue du coffre de compte serait
+  découpée en plusieurs cases, ou refusée et laissée en place, jamais tronquée.
+- **moonclient.** Règle neuve `MOONCLIENT_RULE_STORAGE_AMOUNT_MAX` à côté de
+  `MOONCLIENT_RULE_ITEM_AMOUNT_MAX` (`clif.cpp:9367`), lue dans la session.
+  La fenêtre de quantité au retrait propose au plus `item_amount_max` moins la
+  pile du sac ; au dépôt, au plus `storage_amount_max` moins la pile du coffre.
+  Vérifier que 7 chiffres tiennent dans les cases et les infobulles.
+- **Lot 8.** Avec D8, une pile fusionnée ne se découpe qu'au-delà de
+  9 999 999 : les 5 piles mesurées au lot 0 restent entières.
+- **Tests (banc du lot 7).** Dépôt qui franchit 99 999 ; retrait d'une pile de
+  500 000 vers un sac vide, puis vers un sac qui en a déjà 60 000 ; vers le
+  chariot ; « tout déposer » ; départ de guilde avec une pile liée de plus de
+  99 999 ; `storagecountitem` sur plusieurs grosses piles.
+
+Indépendant des lots 1 à 6 ; à faire avant le lot 8.
+
 ## Lot 8 — Fusionner les coffres (D6 : 6 → 2, ou 6 → 1)
 
 Ce lot est le seul **irréversible** du chantier : il déplace des objets
@@ -483,8 +526,8 @@ sauvegarde complète.
 - **Empilage.** Deux piles du même objet fusionnent selon la règle de
   `compare_item` (`nameid`, `identify`, `refine`, `attribute`, `expire_time`,
   `bound`, `unique_id`, cartes), et **seulement pour un objet empilable**. Un
-  équipement garde sa case. Une pile fusionnée ne dépasse pas `MAX_AMOUNT`
-  (99 999) : le surplus reste dans une seconde pile.
+  équipement garde sa case. Une pile fusionnée ne dépasse pas
+  `MAX_STORAGE_AMOUNT` (9 999 999, D8) : le surplus reste dans une seconde pile.
 - **Capacité.** À 3 600 (D1), la somme des 6 coffres tient par construction.
   Le contrôle reste quand même dans le script, comme garde-fou : un compte dont
   le contenu fusionné dépasserait `Max` **ne se fusionne pas**, le script le
@@ -562,8 +605,8 @@ vérifiés, corrigés, puis consignés ici, comme dans `plan-zeny-int64.md`.
 ## Ordre conseillé
 
 Lot 0 → lot 1 → R1 → lots 2 et 3 → R2 → déploiement à 600 → lot 6 → lot 4 →
-lot 7 → R3 → montée par paliers → lot 5 bis (partitions) → R5 → lot 8 → R4 →
-fusion. La colonne `partition` existe donc **avant** la fusion, qui s'en sert
+lot 7 → R3 → montée par paliers → lot 7 bis (piles > 99 999) → lot 5 bis
+(partitions) → R5 → lot 8 → R4 → fusion. La colonne `partition` existe donc **avant** la fusion, qui s'en sert
 pour reprendre les anciens coffres. Le lot 5 (favoris F1) se fait avec le
 lot 5 bis, sur la seule table `storage` : inutile d'ajouter la colonne à des
 tables qui vont disparaître. Les définitions de partitions attendent le
