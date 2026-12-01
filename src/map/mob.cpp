@@ -3488,6 +3488,10 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 					final_rate = it.second->rate;
 				}
 
+				if( event_drop ) { // Stingor
+					final_rate = min( static_cast<uint32>( apply_rate( final_rate, battle_config.mult_eventdrop ) ), 100000u );
+				}
+
 				if( rnd_chance( final_rate, 100000u ) ){
 					// 'Cheat' for autoloot command: rate is changed from n/100000 to n/10000
 					int32 map_drops_rate = max(1, (final_rate / 10));
@@ -3507,6 +3511,10 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 						final_rate = mob_getdroprate(first_sd, md->db, it.second->rate, drop_modifier, md, 10);
 					} else {
 						final_rate = it.second->rate;
+					}
+
+					if( event_drop ) { // Stingor
+						final_rate = min( static_cast<uint32>( apply_rate( final_rate, battle_config.mult_eventdrop ) ), 100000u );
 					}
 
 					if( rnd_chance( final_rate, 100000u ) ){
