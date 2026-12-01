@@ -56,6 +56,12 @@ WARNING_MARKERS = (": warning ", "CMake Warning")
 # à jour : ni miroir interrogé, ni fichier du jeu réécrit.
 CLIENT_EXE = "MoonClient.exe"
 NO_PATCH_FLAG = "--no-patch"
+# L'option qui présélectionne le serveur de l'écran de connexion : la
+# production, ou le serveur test du moonclient.yml (proposé même s'il ne répond
+# pas encore). Le joueur peut encore en changer à l'écran.
+SERVER_FLAG = "--serveur"
+LAUNCH_SERVERS = (("live", "Live"), ("test", "Test"))
+DEFAULT_LAUNCH_SERVER = "live"
 
 BOOL_OPTIONS = {
     # clé .ini : (défaut, libellé)
@@ -190,6 +196,10 @@ class BuildWindow:
                       for k, (default, _label) in BOOL_OPTIONS.items()}
         self.choices = {k: tk.StringVar(value=settings.get(SETTINGS_SECTION, k, ""))
                         for k in CHOICE_OPTIONS}
+        server = settings.get(SETTINGS_SECTION, "launch_server", DEFAULT_LAUNCH_SERVER)
+        if server not in dict(LAUNCH_SERVERS):
+            server = DEFAULT_LAUNCH_SERVER
+        self.launch_server = tk.StringVar(value=server)
         self._bind_copy_menu = bind_copy_menu
         self._presets = Presets({}, {}, {}, [])
         self._queue = []          # étapes restantes de la chaîne en cours
@@ -202,6 +212,7 @@ class BuildWindow:
     def settings_data(self):
         data = {k: v.get() for k, v in self.flags.items()}
         data.update({k: v.get() for k, v in self.choices.items()})
+        data["launch_server"] = self.launch_server.get()
         return data
 
     def busy(self):
@@ -276,13 +287,25 @@ class BuildWindow:
             ttk.Button(actions, text="Vérifier les tables générées", command=self._verify_tables),
             ttk.Button(actions, text="Miroir (à blanc)", command=lambda: self._mirror(False)),
             ttk.Button(actions, text="Publier le miroir…", command=lambda: self._mirror(True)),
-            ttk.Button(actions, text="▶ Jouer", command=lambda: self._launch_client(False)),
-            ttk.Button(actions, text="▶ Jouer sans patch", command=lambda: self._launch_client(True)),
         ]
         for b in self.tool_btns:
             b.pack(side="left", padx=4)
         ttk.Button(actions, text="Dossier de build", command=self._open_build_dir).pack(side="right", padx=4)
         ttk.Button(actions, text="Effacer la sortie", command=self._clear).pack(side="right", padx=4)
+
+        play = ttk.Frame(body)
+        play.pack(fill="x", padx=8, pady=(0, 4))
+        ttk.Label(play, text="Serveur :").pack(side="left", padx=(0, 4))
+        for value, label in LAUNCH_SERVERS:
+            ttk.Radiobutton(play, text=label, value=value,
+                            variable=self.launch_server).pack(side="left", padx=4)
+        play_btns = [
+            ttk.Button(play, text="▶ Jouer", command=lambda: self._launch_client(False)),
+            ttk.Button(play, text="▶ Jouer sans patch", command=lambda: self._launch_client(True)),
+        ]
+        for b in play_btns:
+            b.pack(side="left", padx=4)
+        self.tool_btns += play_btns
 
         out = ttk.LabelFrame(body, text="Sortie")
         out.pack(fill="both", expand=True, padx=8, pady=(4, 8))
@@ -541,7 +564,9 @@ class BuildWindow:
         if not os.path.isfile(exe):
             self._write(f"Client introuvable : {exe}", "fail")
             return
-        argv = [exe, NO_PATCH_FLAG] if no_patch else [exe]
+        argv = [exe, SERVER_FLAG, self.launch_server.get()]
+        if no_patch:
+            argv.append(NO_PATCH_FLAG)
         try:
             # Le dossier courant est l'installation : le client y écrit son
             # journal et ses rapports de plantage.
