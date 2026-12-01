@@ -931,6 +931,39 @@ mieux, pas encore un invariant.
 - ⚠ **Hors dépôt** : tout ce qui lit `storagealt1-4` / `storagecard` ailleurs
   (site web, outils d'administration) est à relever avant la fusion en
   production.
+- **Appliqué sur `rathena-test`** (2026-12-01) : preuve identique, 522 728
+  lignes. Il a fallu `CREATE` et `ALTER` pour l'utilisateur de la base.
+
+### R4 (2026-12-01)
+
+Lecture adversariale de `tools/storage_merge.py`. Sur le chemin nominal, rien
+de perdu ni de créé ; hors de lui, plusieurs trous, tous corrigés :
+
+- **Sauvegarde partielle acceptée à la relance** (`CREATE TABLE … LIKE` valide
+  de lui-même ; une copie interrompue laissait une table vide, prise pour une
+  sauvegarde). Corrigé par la **photo invariante** : la photo des six coffres,
+  une ligne de `storage` lue sous la table de sa `partition_id`, ne change pas
+  avec la fusion. Elle doit être identique à celle des `*_ancien` avant de
+  commencer (sinon : arrêt, rien fusionné) et après avoir fini. Une relance
+  après coupure est ainsi prouvée contre l'original, pas contre l'état à demi
+  fusionné.
+- **Capacité lue sur le poste** : `--capacite` (le `Max` de la prod) est exigé
+  et comparé à la conf locale ; l'outil rappelle les prérequis de redémarrage.
+  Règle de retour en arrière du plan corrigée (Déploiement, point 4).
+- **Moteur** : refus si une des six tables n'est pas en InnoDB (un
+  `upgrade_*.sql` du dépôt les dit MyISAM : sans transaction, une coupure
+  entre INSERT et DELETE dupliquerait).
+- **Serveurs allumés** : refus si `PROCESSLIST` montre une autre connexion à la
+  base ; sans le droit `PROCESS` (qui seul les rend visibles), refus sauf
+  `--serveurs-arretes`.
+- **Comptes refusés** : leurs annexes ne seraient plus lues en jeu ; s'il y en
+  a, la fusion ne part pas.
+- **Hôte** : `--hote` exigé en plus de `--base`, connexion affichée.
+- **Par compte** : lignes copiées = effacées = attendues, sinon annulation.
+- **Preuves** horodatées, jamais écrasées.
+- Noté pour le lot 5 bis : `partition_id` dérive dès qu'une pile de même clé
+  existe dans deux partitions (la clé d'appariement de la sauvegarde ne la
+  contient pas) ; à ajouter à la clé et à l'`UPDATE`.
 
 ---
 
@@ -955,8 +988,15 @@ vérifiés, corrigés, puis consignés ici, comme dans `plan-zeny-int64.md`.
 3. Lot 4 avec `Max` à 1 000, puis à la cible.
 4. **Retour en arrière** : on ne descend jamais `Max` sous le remplissage le
    plus élevé (requête du lot 0). Au-delà, des cases deviendraient
-   inaccessibles. Le rollback du code reste possible tant que `Max` n'a pas
-   dépassé 600.
+   inaccessibles. Le rollback du code reste possible tant que **aucun coffre
+   ne dépasse 600 lignes** : c'est vrai tant que `Max` n'a pas dépassé 600 **et
+   que la fusion du lot 8 n'a pas eu lieu**. Après la fusion, environ 350 comptes
+   dépassent 600 lignes : un char-server bâti avec `MAX_STORAGE` 600 n'en lirait
+   que 600 et effacerait le reste à la première sauvegarde. Le retour en arrière
+   passe alors par la restauration des tables `*_ancien`, pas par le code seul.
+5. **Fusion (lot 8)** : serveurs arrêtés, `tools/storage_merge.py` lancé depuis
+   la branche déployée, puis redémarrage avec ce binaire (MAX_STORAGE ≥ 3 600)
+   et `Max` ≥ le plus gros coffre annoncé par l'outil.
 
 ## Plus tard (hors de ce chantier)
 
