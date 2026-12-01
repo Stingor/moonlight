@@ -25,25 +25,25 @@ ecl_hub01,132,12,3	script	Chief of Staff#tl02	435,{
 		close;
 	}
 	if (ep14_2_mylord == 29) {
-		mes "[Shenime]";
+		mes "[Shnayim]";
 		mes "This place is set up with lighting for Orb.";
 		mes "If you favor Mayor, you should be cautious here.";
 		next;
 		switch (select("Enter it.:Forget it.")) {
 		case 1:
 			if (instance_create(.@md_name$) < 0) {
-				mes "[Shenime]";
+				mes "[Shnayim]";
 				mes "There are some soldiers dispatched by Mayor not too long ago.";
 				mes "I should sure hope that you aren't the disturbance they're looking for, right?";
 				close;
 			}
 			ecl_interior_time = gettimetick(2) + 20 * 60;
-			mes "[Shenime]";
+			mes "[Shnayim]";
 			mes "Given the tight internal security, you should prepare yourself.";
 			mes "Wait here for a minute.";
 			close;
 		case 2:
-			mes "[Shenime]";
+			mes "[Shnayim]";
 			mes "It's not an easy task.";
 			close;
 		}
@@ -69,7 +69,7 @@ ecl_hub01,130,15,0	script	It is closed shut.	844,{
 				close;
 			}
 			if (gettimetick(2) >= ecl_interior_time){
-				mes "[Shenime]";
+				mes "[Shnayim]";
 				mes "Looks like the soldiers inside are really tense.";
 				mes "It is pretty difficult to guide an outsider like you.";
 				close;
@@ -95,13 +95,13 @@ ecl_hub01,130,15,0	script	It is closed shut.	844,{
 	close;
 }
 
-1@ecl,58,69,3	script	Shenime#ecl01	435,{
-	mes "[Shenime]";
+1@ecl,58,69,3	script	Shnayim#ecl01	435,{
+	mes "[Shnayim]";
 	mes "Oh, what's going on here?";
 	mes "They destroyed additional troops that Mayor sent?";
 	next;
 	select("What...?:I fought monsters off!");
-	mes "[Shenime]";
+	mes "[Shnayim]";
 	mes "It doesn't matter.";
 	mes "Your job ends here.";
 	mes "Now you became a betrayer.";
@@ -167,8 +167,8 @@ OnEnable:
 
 OnMyMobDead:
 	if (mobcount(instance_mapname("1@ecl"),instance_npcname("#sndmaster")+"::OnMyMobDead") == 0) {
-		donpcevent instance_npcname("Shenime#ecl01")+"::OnEnable";
-		mapannounce instance_mapname("1@ecl"),"Shenime: Good, I got here just in time.",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
+		donpcevent instance_npcname("Shnayim#ecl01")+"::OnEnable";
+		mapannounce instance_mapname("1@ecl"),"Shnayim: Good, I got here just in time.",bc_map,"0xffff00"; //FW_NORMAL 12 0 0
 	}
 	end;
 
@@ -268,7 +268,7 @@ OnMyMobDead:
 	mes "There was a subtle and magical echo to it.";
 	mes "Immediately after that, you were thrown here.";
 	next;
-	if (select("It's all because of you!:Shenime said...") == 1) {
+	if (select("It's all because of you!:Shnayim said...") == 1) {
 		mes "[Avant]";
 		mes "I don't understand a word you're saying.";
 		mes "Can't you organize your story? Don't you know 'five W's and one H' rule?";
@@ -276,7 +276,7 @@ OnMyMobDead:
 	}
 	mes "[Avant]";
 	mes "Ooh...so that's what happened.";
-	mes "So you're saying that Shenime was after the Orb?";
+	mes "So you're saying that Shnayim was after the Orb?";
 	next;
 	mes "[Avant]";
 	mes "hehehe...hahahhaha ahahahahha";
@@ -287,7 +287,7 @@ OnMyMobDead:
 	select("What do you mean?");
 	mes "[Avant]";
 	mes "I was doing a research on the power of the Orb on my own.";
-	mes "But Shenime just urged me persistently.";
+	mes "But Shnayim just urged me persistently.";
 	cutin "avant01",1;
 	next;
 	mes "[Avant]";
@@ -296,7 +296,7 @@ OnMyMobDead:
 	next;
 	mes "[Avant]";
 	mes "All Laphines think of the Orb as something natural as air and water, but he was the first one to make me perceive it differently and investigate its origin.";
-	mes "Right...Shenime. He excited my curiosity on purpose.";
+	mes "Right...Shnayim. He excited my curiosity on purpose.";
 	next;
 	mes "[Avant]";
 	mes "Stimulate a person who wasn't aware of air and water, and make him recognize and carry on investigating!";
@@ -375,24 +375,24 @@ OnMyMobDead:
 	mes "[Loki]";
 	mes "It's because of this.";
 	mes "" + strcharinfo(0) + "It was inside the body of -";
-	mes "This is how powerful Shenime is.";
+	mes "This is how powerful Shnayim is.";
 	next;
 	mes "On Loki's palm, there rested a small, thin, and dried piece of thorn.";
 	next;
 	cutin "hisie03",0;
 	mes "[Hisie]";
-	mes "Shenime, the Chief of Staff?";
+	mes "Shnayim, the Chief of Staff?";
 	mes "Why is he related to this?";
 	npcskill "AL_HEAL",9,99,80;
 	next;
 	cutin "",255;
 	mes "[Loki]";
-	mes "Shenime is one of the subordinates of Morroc.";
+	mes "Shnayim is one of the subordinates of Morroc.";
 	mes "His power enbales him to control another person directly or mentally influence that person indirectly through a part of his body.";
 	next;
 	select("Now that I think about it...");
 	mes "[" + strcharinfo(0) + "]";
-	mes "Right before coming here, Shenime reached his hand out to me and I felt a spark when I held his hand.";
+	mes "Right before coming here, Shnayim reached his hand out to me and I felt a spark when I held his hand.";
 	mes "I thought it was just my imagination and ignored it...maybe that's when he...";
 	next;
 	mes "[Nydhog]";
@@ -443,7 +443,7 @@ OnMyMobDead:
 	mes "[Hisie]";
 	mes "......these two gentlemen here cleared up all charges related to the Orb,";
 	mes "but both you and Karr won't be able to avoid your responsibility.";
-	mes "you'll have to catch Shenime.";
+	mes "you'll have to catch Shnayim.";
 	npcskill "AL_HEAL",9,99,80;
 	next;
 	cutin "hisie01",0;
