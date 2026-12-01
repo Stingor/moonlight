@@ -19,9 +19,11 @@ l'export est une liste triée, pas un ensemble, et un doublon perdu ou ajouté
 se voit.
 
 Connexion par variables d'environnement, comme les autres outils :
-  DB_HOST (localhost), DB_PORT (3306), DB_USER (ragnarok), DB_PASSWORD, DB_NAME.
+  DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME ; à défaut, la base du
+  char-server lue dans conf/import/inter_conf.txt (char_server_*).
 
-🔴 GARDE-FOU : `fill` ÉCRIT. Il refuse le serveur de production et exige
+🔴 GARDE-FOU : `fill` ÉCRIT. Il refuse la base de production (`rathena`, et toute base
+sans « test » dans son nom sur le serveur de prod) et exige
 --base-de-test. `export` et `compare` ne font que lire.
 
 Exemples :
@@ -45,7 +47,8 @@ import pymysql
 REPO = Path(__file__).resolve().parent.parent
 
 # Le serveur de production : jamais d'écriture par ce banc.
-PRODUCTION_HOSTS = {"192.168.1.13", "pc-serv"}
+PRODUCTION_HOSTS = {"192.168.1.13", "pc-serv", "moonlight-destiny.fr"}
+PRODUCTION_DATABASES = {"rathena"}
 
 # Les six coffres de compte (conf/inter_server.yml + conf/import/inter_server.yml).
 STORAGE_TABLES = ["storage", "storagealt1", "storagealt2", "storagealt3", "storagealt4", "storagecard"]
@@ -63,15 +66,43 @@ EXPIRE_IN_S = 30 * 24 * 3600  # un objet loué qui n'expire pas pendant le banc
 MAX_REFINE = 10  # serveur pré-renewal
 
 
+def inter_conf():
+    """La base du char-server lue dans conf/import/inter_conf.txt (latin-1)."""
+    conf = {}
+    path = REPO / "conf" / "import" / "inter_conf.txt"
+    if path.exists():
+        for line in path.read_text(encoding="latin-1").splitlines():
+            m = re.match(r"^\s*char_server_(ip|port|id|pw|db)\s*:\s*(.*?)\s*$", line)
+            if m:
+                conf[m.group(1)] = m.group(2)
+    return conf
+
+
+def db_settings():
+    """Variables d'environnement, sinon la conf du char-server, sinon les défauts."""
+    conf = inter_conf()
+    return {
+        "host": os.environ.get("DB_HOST", conf.get("ip", "localhost")),
+        "port": int(os.environ.get("DB_PORT", conf.get("port", "3306"))),
+        "user": os.environ.get("DB_USER", conf.get("id", "ragnarok")),
+        "password": os.environ.get("DB_PASSWORD", conf.get("pw", "")),
+        "database": os.environ.get("DB_NAME", conf.get("db", "ragnarok")),
+    }
+
+
 def connect():
-    return pymysql.connect(
-        host=os.environ.get("DB_HOST", "localhost"),
-        port=int(os.environ.get("DB_PORT", "3306")),
-        user=os.environ.get("DB_USER", "ragnarok"),
-        password=os.environ.get("DB_PASSWORD", ""),
-        database=os.environ.get("DB_NAME", "ragnarok"),
-        charset="latin1",
-    )
+    return pymysql.connect(charset="latin1", **db_settings())
+
+
+def resolve_account(cur, account):
+    """Un numéro de compte, ou un identifiant de connexion (table login)."""
+    if account.isdigit():
+        return int(account)
+    cur.execute("SELECT account_id FROM login WHERE userid=%s", (account,))
+    row = cur.fetchone()
+    if row is None:
+        sys.exit("Compte inconnu : %s" % account)
+    return int(row[0])
 
 
 def known_item_ids():
@@ -98,9 +129,13 @@ def columns_of(cur, table):
 
 
 def refuse_production():
-    host = os.environ.get("DB_HOST", "localhost")
-    if host in PRODUCTION_HOSTS:
-        sys.exit("Refusé : DB_HOST=%s est le serveur de production." % host)
+    # La base de test vit sur le même MariaDB que la prod : c'est le NOM de la
+    # base qui tranche, pas l'hôte.
+    s = db_settings()
+    if s["database"].lower() in PRODUCTION_DATABASES:
+        sys.exit("Refusé : la base %s est celle de la production." % s["database"])
+    if s["host"] in PRODUCTION_HOSTS and "test" not in s["database"].lower():
+        sys.exit("Refusé : %s sur %s n'est pas une base de test." % (s["database"], s["host"]))
 
 
 def make_rows(count, seed):
@@ -162,6 +197,7 @@ def cmd_fill(args):
     conn = connect()
     try:
         with conn.cursor() as cur:
+            args.account = resolve_account(cur, args.account)
             present = set(columns_of(cur, args.table))
             cur.execute("SELECT COUNT(*) FROM `%s` WHERE `account_id`=%%s" % args.table, (args.account,))
             already = cur.fetchone()[0]
@@ -177,7 +213,8 @@ def cmd_fill(args):
         conn.commit()
     finally:
         conn.close()
-    print("%d objets écrits dans %s pour le compte %d (graine %d)." % (len(rows), args.table, args.account, args.seed))
+    print("%d objets écrits dans %s.%s pour le compte %d (graine %d)."
+          % (len(rows), db_settings()["database"], args.table, args.account, args.seed))
 
 
 def cmd_export(args):
@@ -185,6 +222,7 @@ def cmd_export(args):
     lines = []
     try:
         with conn.cursor() as cur:
+            args.account = resolve_account(cur, args.account)
             for table in args.tables.split(","):
                 cols = [c for c in columns_of(cur, table) if c != "id"]
                 cur.execute("SELECT %s FROM `%s` WHERE `account_id`=%%s" % (", ".join("`%s`" % c for c in cols), table),
@@ -237,7 +275,7 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("fill", help="remplir un coffre (base de test)")
-    p.add_argument("--account", type=int, required=True)
+    p.add_argument("--account", required=True, help="numéro de compte ou identifiant de connexion")
     p.add_argument("--table", default="storage")
     p.add_argument("--count", type=int, default=600)
     p.add_argument("--seed", type=int, default=20261201)
@@ -245,7 +283,7 @@ def main():
     p.add_argument("--base-de-test", action="store_true", help="confirme que la base visée est une base de test")
 
     p = sub.add_parser("export", help="exporter toutes les lignes des coffres d'un compte")
-    p.add_argument("--account", type=int, required=True)
+    p.add_argument("--account", required=True, help="numéro de compte ou identifiant de connexion")
     p.add_argument("--tables", default=",".join(STORAGE_TABLES))
     p.add_argument("--out", required=True)
 
