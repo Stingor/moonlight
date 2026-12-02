@@ -1753,8 +1753,8 @@
 1844: Ce monstre ne peut pas être apprivoisé avec cet objet.
 
 // @storagealt
-1850: Storage alternatif %d ouvert.
-1851: Toutes les Cards sont stockées dans le storage alternatif 5.
+1850: Les storages alternatifs ont rejoint votre storage.
+1851: Toutes les Cards sont stockées dans votre storage.
 1852: Tous les objets sont stockés dans le storage alternatif %d.
 
 1860: Vous affichez désormais la race et l'élement des monstres.
@@ -1786,3 +1786,8 @@
 1879: Vous n'ignorez personne.
 1880: Personnes ignorées (%d/%d) :
 1881: Vous ne pouvez pas ignorer un membre de l'équipe du serveur.
+1883: Votre storage est plein (%d/%d).
+1884: Votre storage ne peut pas contenir davantage de cet item.
+1885: Partition du storage : 0 (vrac) à %d.
+1886: Cette partition du storage est pleine (%d/%d).
+1887: La partition %d du storage n'existe pas.

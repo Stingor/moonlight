@@ -356,6 +356,7 @@ enum e_moonlight_throttle : uint8 {
 	MOONLIGHT_THROTTLE_STAFF_ROSTER, ///< joueurs en ligne du staff (parcourt toutes les sessions)
 	MOONLIGHT_THROTTLE_QUEST_PROGRESS, ///< avancée des parcours du journal (quêtes achevées, variables)
 	MOONLIGHT_THROTTLE_ATTENDANCE_COLLECT, ///< récupération des récompenses de présence du site (SQL synchrone)
+	MOONLIGHT_THROTTLE_STORAGE_PARTITION, ///< gestionnaire de partitions du coffre (SQL synchrone)
 	MOONLIGHT_THROTTLE_MAX
 };
 
@@ -597,7 +598,7 @@ public:
 	struct mmo_charstatus status;
 
 	// Item Storages
-	struct s_storage storage, premiumStorage;
+	struct s_account_storage storage, premiumStorage;
 	struct s_storage inventory;
 	struct s_storage cart;
 
@@ -746,6 +747,28 @@ public:
 	// PREMIUM_STORAGE_REQUEST_TIMEOUT si la réponse ne vient jamais.
 	uint8 premium_storage_pending_id = 0;
 	t_tick premium_storage_request_tick = 0;
+
+	// [Stingor] Lot 5 bis : la partition du coffre ouverte à l'écran, où vont
+	// les dépôts (0 = non classé). Posée par @storage / @storeall N et par
+	// l'onglet de moonclient (CZ 0x0F72) ; remise à 0 à chaque connexion.
+	uint8 storage_partition = 0;
+	// [Stingor] Lot 5 ter : les définitions des partitions du coffre, indexées par
+	// numéro (l'entrée 0, le raw, n'en a pas). Lues en SQL à la connexion
+	// (`storage_partition`), écrites à chaque opération du gestionnaire.
+	struct s_storage_partition_def {
+		bool defined = false;
+		uint16 size = 0;         ///< quota de cases
+		uint8 order = 0;         ///< rang d'affichage
+		uint32 icon_item_id = 0; ///< 0 : aucune icône
+		char name[NAME_LENGTH] = {};
+	} storage_partitions[MAX_STORAGE_PARTITION + 1];
+	// [Stingor] R5 : vrai seulement si la lecture SQL des définitions a réussi.
+	// Faux, rien n'est écrit : la réconciliation et le gestionnaire écraseraient
+	// les vraies définitions avec des définitions recréées à l'aveugle.
+	bool storage_partitions_loaded = false;
+	// [Stingor] R5 : la reprise des favoris locaux (CZ 0x0F79) est servie une
+	// fois par session ; les suivantes sont ignorées.
+	bool storage_favorites_imported = false;
 
 	// [Stingor] Dernière simulation de dégâts acceptée (CZ_MOONLIGHT_REQ_DAMAGE) :
 	// la suivante attend MOONLIGHT_REQDAMAGE_DELAY. Zéro : aucune.

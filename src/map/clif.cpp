@@ -353,6 +353,7 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{ 2000, 2 },  // MOONLIGHT_THROTTLE_STAFF_ROSTER : la fenêtre redemande toutes les dix secondes, et « Actualiser » est un clic
 	{ 1000, 3 },  // MOONLIGHT_THROTTLE_QUEST_PROGRESS : le journal redemande quand une quête bouge, pas plus d'une fois par seconde
 	{ 2000, 2 },  // MOONLIGHT_THROTTLE_ATTENDANCE_COLLECT : « Récupérer » est un clic, et chaque demande lit et écrit SQL
+	{  250, 4 },  // MOONLIGHT_THROTTLE_STORAGE_PARTITION : les boutons du gestionnaire, jusqu'à dix écritures SQL chacun
 };
 
 // [Stingor] Vrai si la demande de la famille `family` est dans la cadence, et
@@ -6007,6 +6008,220 @@ void clif_moonclient_storage_prices(map_session_data* sd, const struct item* ite
 	} while( sent < total );
 }
 
+// ── partitions du coffre de compte (ZC 0x0F74 / CZ 0x0F72, 0x0F73) ─
+// [Stingor] Lot 5 bis. Format : PACKET_ZC_MOONLIGHT_STORAGE_PARTITIONS.
+static constexpr int32 STORAGE_PARTITIONS_FIXED_SIZE = sizeof( PACKET_ZC_MOONLIGHT_STORAGE_PARTITIONS );
+static constexpr int32 STORAGE_PARTITIONS_ENTRY_SIZE = 3; // [index:2][partition:1]
+static constexpr int32 STORAGE_PARTITIONS_ENTRIES_PER_FRAME =
+	( INT16_MAX - STORAGE_PARTITIONS_FIXED_SIZE ) / STORAGE_PARTITIONS_ENTRY_SIZE;
+
+static void clif_moonclient_storage_partitions_frame( map_session_data& sd, uint8 flags, const std::vector<uint16>& slots, size_t from, size_t count ){
+	const int32 fd = sd.fd;
+	const int32 len = STORAGE_PARTITIONS_FIXED_SIZE + static_cast<int32>( count ) * STORAGE_PARTITIONS_ENTRY_SIZE;
+
+	WFIFOHEAD( fd, len );
+	WFIFOW( fd, 0 ) = HEADER_ZC_MOONLIGHT_STORAGE_PARTITIONS;
+	WFIFOW( fd, 2 ) = static_cast<uint16>( len );
+	WFIFOB( fd, 4 ) = sd.storage_partition;
+	WFIFOB( fd, 5 ) = flags;
+	WFIFOW( fd, 6 ) = static_cast<uint16>( count );
+	for( size_t k = 0; k < count; ++k ){
+		const uint16 i = slots[from + k];
+		const int32 pos = STORAGE_PARTITIONS_FIXED_SIZE + static_cast<int32>( k ) * STORAGE_PARTITIONS_ENTRY_SIZE;
+
+		WFIFOW( fd, pos ) = client_storage_index( i );
+		WFIFOB( fd, pos + 2 ) = sd.storage.partition[i];
+	}
+	WFIFOSET( fd, len );
+}
+
+void clif_moonclient_storage_partitions( map_session_data* sd, bool fresh ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified || !session_isActive( sd->fd ) )
+		return;
+
+	std::vector<uint16> slots;
+
+	if( fresh ){
+		for( size_t i = 0; i < ARRAYLENGTH( sd->storage.items ); ++i ){
+			if( sd->storage.items[i].nameid != 0 && sd->storage.partition[i] != 0 )
+				slots.push_back( static_cast<uint16>( i ) );
+		}
+	}
+
+	// Une liste neuve envoie toujours au moins une trame FIRST, même vide :
+	// c'est elle qui efface les marques du coffre précédent.
+	size_t sent = 0;
+	do{
+		const size_t count = std::min( slots.size() - sent, static_cast<size_t>( STORAGE_PARTITIONS_ENTRIES_PER_FRAME ) );
+
+		clif_moonclient_storage_partitions_frame( *sd, ( fresh && sent == 0 ) ? MOONLIGHT_STORAGE_PARTITIONS_FIRST : 0, slots, sent, count );
+		sent += count;
+	}while( sent < slots.size() );
+}
+
+void clif_moonclient_storage_partition_cell( map_session_data* sd, int32 index ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified || !session_isActive( sd->fd ) )
+		return;
+	if( index < 0 || index >= static_cast<int32>( ARRAYLENGTH( sd->storage.items ) ) )
+		return;
+
+	const std::vector<uint16> slots{ static_cast<uint16>( index ) };
+
+	clif_moonclient_storage_partitions_frame( *sd, 0, slots, 0, 1 );
+}
+
+void clif_parse_moonlight_storage_partition_select( int32 fd, map_session_data* sd ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified )
+		return;
+
+	const PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_SELECT* p =
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_SELECT*>( RFIFOP( fd, 0 ) );
+
+	storage_partition_select( sd, p->partition );
+}
+
+void clif_parse_moonlight_storage_partition_move( int32 fd, map_session_data* sd ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified )
+		return;
+
+	const PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_MOVE* p =
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_MOVE*>( RFIFOP( fd, 0 ) );
+
+	// La case 0 du client n'existe pas : server_storage_index la rend hors
+	// tableau, et storage_partition_move la refuse.
+	storage_partition_move( sd, static_cast<int32>( p->index ) - 1, p->partition );
+}
+
+// ── favoris du coffre (ZC 0x0F78 / CZ 0x0F77, 0x0F79) ─────────────
+// [Stingor] Lot 5 (F1).
+void clif_moonclient_storage_favorite( map_session_data* sd, int32 index ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified || !session_isActive( sd->fd ) )
+		return;
+	if( index < 0 || index >= static_cast<int32>( ARRAYLENGTH( sd->storage.items ) ) )
+		return;
+
+	PACKET_ZC_MOONLIGHT_STORAGE_FAVORITE p{};
+
+	p.packetType = HEADER_ZC_MOONLIGHT_STORAGE_FAVORITE;
+	p.packetLength = sizeof( p );
+	p.index = client_storage_index( static_cast<uint16>( index ) );
+	p.favorite = sd->storage.items[index].favorite ? 1 : 0;
+	clif_send( &p, sizeof( p ), sd, SELF );
+}
+
+void clif_parse_moonlight_storage_favorite( int32 fd, map_session_data* sd ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified )
+		return;
+
+	const PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE* p =
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE*>( RFIFOP( fd, 0 ) );
+
+	// La case 0 du client n'existe pas : elle devient -1, refusée.
+	storage_favorite_set( sd, static_cast<int32>( p->index ) - 1, p->favorite != 0 );
+}
+
+void clif_parse_moonlight_storage_favorite_import( int32 fd, map_session_data* sd ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified )
+		return;
+
+	const PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT* p =
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT*>( RFIFOP( fd, 0 ) );
+	const size_t fixed = sizeof( *p );
+	const size_t len = static_cast<uint16>( p->packetLength );
+
+	// 🔴 LE COMPTE EST CRU, MAIS PAS SUR PAROLE : borné à ce que la trame porte.
+	if( len < fixed )
+		return;
+	// [Stingor] R5 : une reprise par session, et pas plus d'identifiants que le
+	// coffre n'a de cases. Sans cela, chaque trame coûtait 3600 × 8190 comparaisons.
+	if( sd->storage_favorites_imported )
+		return;
+	sd->storage_favorites_imported = true;
+
+	const size_t count = std::min( { static_cast<size_t>( p->count ), ( len - fixed ) / 4, static_cast<size_t>( MAX_STORAGE ) } );
+	std::vector<t_itemid> ids( count );
+
+	for( size_t k = 0; k < count; ++k )
+		ids[k] = RFIFOL( fd, fixed + k * 4 );
+	storage_favorite_import( sd, ids.data(), ids.size() );
+}
+
+// ── gestionnaire de partitions (ZC 0x0F75 / CZ 0x0F76) ───────────
+// [Stingor] Lot 5 ter. Format : PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS.
+void clif_moonclient_storage_partition_defs( map_session_data* sd, uint8 result ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified || !session_isActive( sd->fd ) )
+		return;
+
+	uint8 count = 0;
+
+	for( uint8 p = 1; p <= MAX_STORAGE_PARTITION; ++p ){
+		if( sd->storage_partitions[p].defined )
+			++count;
+	}
+
+	const int32 fd = sd->fd;
+	const int32 len = sizeof( PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS )
+		+ count * sizeof( PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS_entry );
+
+	WFIFOHEAD( fd, len );
+
+	PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS*>( WFIFOP( fd, 0 ) );
+
+	p->packetType = HEADER_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS;
+	p->packetLength = static_cast<int16>( len );
+	p->result = result;
+	p->count = count;
+
+	PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS_entry* entry =
+		reinterpret_cast<PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS_entry*>( WFIFOP( fd, sizeof( *p ) ) );
+
+	for( uint8 i = 1; i <= MAX_STORAGE_PARTITION; ++i ){
+		const auto& def = sd->storage_partitions[i];
+
+		if( !def.defined )
+			continue;
+		entry->id = i;
+		entry->order = def.order;
+		entry->size = def.size;
+		entry->icon_item_id = def.icon_item_id;
+		safestrncpy( entry->name, def.name, sizeof( entry->name ) );
+		++entry;
+	}
+	WFIFOSET( fd, len );
+}
+
+void clif_parse_moonlight_storage_partition_edit( int32 fd, map_session_data* sd ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified )
+		return;
+
+	const PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_EDIT* p =
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_EDIT*>( RFIFOP( fd, 0 ) );
+	char name[NAME_LENGTH];
+
+	// [Stingor] R5 : chaque opération écrit en SQL, de façon synchrone. Hors
+	// cadence, refusée et dite : le client garde ses définitions.
+	if( !clif_moonlight_throttle_pass( *sd, MOONLIGHT_THROTTLE_STORAGE_PARTITION ) ){
+		clif_moonclient_storage_partition_defs( sd, STORAGE_PARTITION_BUSY );
+		return;
+	}
+
+	// ⚠ LE NOM N'EST PAS FORCÉMENT TERMINÉ sur le fil.
+	safestrncpy( name, p->name, sizeof( name ) );
+
+	const uint8 result = storage_partition_edit( sd, p->op, p->id, p->size, p->order, p->icon_item_id, name );
+
+	clif_moonclient_storage_partition_defs( sd, result );
+}
+
 // ── onglets de storage (ZC 0x0F1E / CZ 0x0F1D) ────────────────────
 //
 // Le viewer affiche un onglet par storage accessible et bascule de l'un
@@ -6210,6 +6425,10 @@ void clif_moonclient_channel_list(map_session_data* sd) {
 	WFIFOSET(fd, pkt_len);
 }
 
+// Au-delà de ce qui attend encore d'être envoyé au client, une bascule d'onglet
+// est refusée (WFIFO_MAX : 4 Mo, socket.cpp).
+static constexpr size_t MOONLIGHT_STORAGE_TAB_BACKLOG_MAX = 512 * 1024;
+
 // Ouvre le storage demandé, ou BASCULE depuis celui qui est ouvert.
 // [type:2][len:2][stor_id:1]
 void clif_parse_moonlight_open_storage(int32 fd, map_session_data* sd) {
@@ -6223,6 +6442,12 @@ void clif_parse_moonlight_open_storage(int32 fd, map_session_data* sd) {
 	// Un storage alternatif demandé n'est pas encore arrivé : aucune bascule,
 	// et rien n'est fermé. Ignoré en silence, l'onglet attendu s'ouvrira seul.
 	if (storage_premiumStorage_loading(sd))
+		return;
+
+	// [Stingor] La liste précédente n'est pas encore partie : une ouverture de
+	// coffre plein pèse ~300 Ko, et des bascules empilées sur un client lent
+	// dépasseraient WFIFO_MAX (déconnexion). Ignoré en silence, comme ci-dessus.
+	if (session[fd]->wdata_size > MOONLIGHT_STORAGE_TAB_BACKLOG_MAX)
 		return;
 
 	// Id absent de inter_server.yml : liste périmée côté client, on ignore en
@@ -9371,6 +9596,12 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		// d'objets, et ce qu'il contient au plus.
 		{ MOONCLIENT_RULE_QUEST_INVENTORY_FIRST_SLOT, client_index( QUEST_INVENTORY_START ) },
 		{ MOONCLIENT_RULE_QUEST_INVENTORY_SIZE,       QUEST_INVENTORY_SIZE },
+		// Le plafond d'une pile du coffre de compte.
+		{ MOONCLIENT_RULE_STORAGE_AMOUNT_MAX, MAX_STORAGE_AMOUNT },
+		// Le plus grand numéro de partition du coffre (lot 5 bis).
+		{ MOONCLIENT_RULE_STORAGE_PARTITION_MAX, MAX_STORAGE_PARTITION },
+		// Les favoris du coffre, par pile, sont au serveur (lot 5, F1).
+		{ MOONCLIENT_RULE_STORAGE_FAVORITES, 1 },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
@@ -17654,9 +17885,10 @@ void clif_npc_talk(const block_list* bl, unsigned long color, const char* msg, b
 void clif_refresh_storagewindow(map_session_data *sd) {
 	// Notify the client that the storage is open
 	if( sd->state.storage_flag == 1 ) {
-		storage_sortitem(sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage));
-		clif_storagelist(sd, sd->storage.u.items_storage, ARRAYLENGTH(sd->storage.u.items_storage), storage_getName(0));
+		storage_sortitem(sd->storage); // [Stingor] lot 5 bis : les marques suivent les cases
+		clif_storagelist(sd, sd->storage.items, ARRAYLENGTH(sd->storage.items), storage_getName(0));
 		clif_updatestorageamount(*sd, sd->storage.amount, sd->storage.max_amount);
+		clif_moonclient_storage_partitions(sd, true);
 	}
 	// Notify the client that the gstorage is open otherwise it will
 	// remain locked forever and nobody will be able to access it
@@ -17673,8 +17905,8 @@ void clif_refresh_storagewindow(map_session_data *sd) {
 	}
 	// Notify the client that the premium storage is open
 	if (sd->state.storage_flag == 3) {
-		storage_sortitem(sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage));
-		clif_storagelist(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), storage_getName(sd->premiumStorage.stor_id));
+		storage_sortitem(sd->premiumStorage);
+		clif_storagelist(sd, sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items), storage_getName(sd->premiumStorage.stor_id));
 		clif_updatestorageamount(*sd, sd->premiumStorage.amount, sd->premiumStorage.max_amount);
 	}
 }
@@ -21967,12 +22199,13 @@ void clif_parse_MoveToKafra(int32 fd, map_session_data *sd)
 		return;
 	}
 
+	// [Stingor] Un dépôt refusé faute de place se dit au joueur (rAthena : en silence).
 	if (sd->state.storage_flag == 1)
-		storage_storageadd(sd, &sd->storage, item_index, item_amount);
+		storage_add_refused_message(*sd, sd->storage, storage_storageadd(sd, &sd->storage, item_index, item_amount));
 	else if (sd->state.storage_flag == 2)
 		storage_guild_storageadd(sd, item_index, item_amount);
 	else if (sd->state.storage_flag == 3)
-		storage_storageadd(sd, &sd->premiumStorage, item_index, item_amount);
+		storage_add_refused_message(*sd, sd->premiumStorage, storage_storageadd(sd, &sd->premiumStorage, item_index, item_amount));
 }
 
 
@@ -22017,11 +22250,11 @@ void clif_parse_MoveToKafraFromCart(int32 fd, map_session_data *sd){
 
 
 	if (sd->state.storage_flag == 1)
-		storage_storageaddfromcart( sd, &sd->storage, idx, p->amount );
+		storage_add_refused_message( *sd, sd->storage, storage_storageaddfromcart( sd, &sd->storage, idx, p->amount ) );
 	else if (sd->state.storage_flag == 2)
 		storage_guild_storageaddfromcart( sd, idx, p->amount );
 	else if (sd->state.storage_flag == 3)
-		storage_storageaddfromcart( sd, &sd->premiumStorage, idx, p->amount );
+		storage_add_refused_message( *sd, sd->premiumStorage, storage_storageaddfromcart( sd, &sd->premiumStorage, idx, p->amount ) );
 }
 
 

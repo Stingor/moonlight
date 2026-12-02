@@ -110,6 +110,17 @@ typedef uint32 t_itemid;
 // uint16 (recettes, paquets d'objets, récompenses, prérequis) : MAX_AMOUNT,
 // dans la limite du type.
 #define MAX_AMOUNT_UINT16 ( MAX_AMOUNT < UINT16_MAX ? MAX_AMOUNT : UINT16_MAX )
+// [Stingor] Une pile du COFFRE DE COMPTE (storage, storagealt*, storagecard) :
+// jusqu'à 9 999 999 (D8, docs/plan-storage-etendu.md, lot 7 bis). Sac, chariot
+// et coffre de guilde restent à MAX_AMOUNT ; un retrait se ramène à ce que la
+// destination accepte, le reste demeure au coffre.
+#define MAX_STORAGE_AMOUNT 9999999
+// [Stingor] Les partitions du coffre de compte (lot 5 bis) : 1 à
+// MAX_STORAGE_PARTITION, 0 = non classé. Les anciens coffres alternatifs 1 à 5
+// (lot 8) y gardent leur numéro. Annoncé à moonclient (règle 36).
+#define MAX_STORAGE_PARTITION 10
+static_assert( MAX_STORAGE_AMOUNT >= MAX_AMOUNT, "Une pile du coffre tient au moins une pile du sac." );
+static_assert( MAX_STORAGE_AMOUNT <= INT32_MAX, "item::amount est un int32." );
 // [Stingor] Le plafond du SOLDE d'un personnage : 999 999 999 999 zeny, douze
 // chiffres. Le solde est un int64 (`mmo_charstatus::zeny`), `char`.`zeny` un
 // bigint (sql-files/upgrade_char_zeny_bigint.sql, à exécuter AVANT de démarrer
@@ -140,7 +151,9 @@ typedef uint32 t_itemid;
 #define DEFAULT_NPC_WALK_SPEED 200 ///Default NPC walk speed
 #define MIN_WALK_SPEED 20 ///Min walk speed
 #define MAX_WALK_SPEED 1000 ///Max walk speed
-#define MAX_STORAGE 600 ///Max number of storage slots a player can have
+// [Stingor] Taille du tableau d'un coffre de compte (D1, docs/plan-storage-etendu.md).
+// La capacité offerte aux joueurs se règle par `Max` dans conf/import/inter_server.yml.
+#define MAX_STORAGE 3600 ///Max number of storage slots a player can have
 #define MAX_GUILD_STORAGE 600 ///Max number of storage slots a guild
 #define MAX_PARTY 24 ///Max party member
 #define MAX_GUILD 40+10*6	///Increased max guild members +6 per 1 extension levels [Lupus]
@@ -570,7 +583,10 @@ enum e_storage_mode {
 	STOR_MODE_ALL = 0x3,
 };
 
-struct s_storage {
+// [Stingor] L'en-tête commun à tous les contenants d'objets. Seul ce que les
+// deux structures partagent passe par lui : une fonction qui le reçoit ne voit
+// jamais les cases.
+struct s_storage_header {
 	bool dirty; ///< Dirty status, data needs to be saved
 	bool status; ///< Current status of storage (opened or closed)
 	uint16 amount; ///< Amount of items in storage
@@ -583,16 +599,43 @@ struct s_storage {
 		unsigned get : 1;
 		unsigned put : 1;
 	} state;
-	union { // Max for inventory, storage, cart, and guild storage are 818 each without changing this struct and struct item [2016/08/14]
+};
+
+// Sac, chariot et coffre de guilde.
+struct s_storage : s_storage_header {
+	union {
 		struct item items_inventory[MAX_INVENTORY];
-		struct item items_storage[MAX_STORAGE];
 		struct item items_cart[MAX_CART];
 		struct item items_guild[MAX_GUILD_STORAGE];
 	} u;
 };
 
-// [Stingor] La structure voyage entière entre les serveurs, dans une trame dont
-// la longueur tient sur seize bits et dont l'en-tête prend treize octets au plus.
+// [Stingor] Le coffre de compte, principal ou alternatif, hors de l'union : sa
+// taille suit MAX_STORAGE sans faire grossir le sac, le chariot ni la guilde.
+// Confondre les deux types est une erreur de compilation ; aucun transtypage
+// ne doit la contourner.
+struct s_account_storage : s_storage_header {
+	struct item items[MAX_STORAGE];
+	// [Stingor] Lot 5 bis : la partition de chaque case (0 = non classé), À CÔTÉ
+	// des cases pour que `struct item` ne change pas (sac, chariot, guilde).
+	// 🔴 Elle suit la case : chaque écriture ou effacement de items[i] écrit ou
+	// remet à 0 partition[i] dans la même fonction (storage.cpp). Gardée en base
+	// dans `storage`.`partition_id` (coffre principal seulement).
+	uint8 partition[MAX_STORAGE]; // 0 à MAX_STORAGE_PARTITION
+	// [Stingor] Map-server : le numéro du dernier envoi de sauvegarde (0x308c).
+	// Seul l'accusé de CE transfert (0x388b) blanchit `dirty` : celui d'un envoi
+	// plus ancien laisserait croire sauvé un contenu qui ne l'est pas. Hors de
+	// l'en-tête, il ne voyage pas ; `mutable` parce que la sauvegarde reçoit le
+	// coffre en lecture seule.
+	mutable uint32 save_transfer_id;
+};
+
+static_assert( sizeof( struct item ) == 79, "struct item changed size: the inter-server storage packets and the plan in docs/plan-storage-etendu.md assume 79 bytes" );
+
+// [Stingor] Le sac, le chariot et le coffre de guilde voyagent entiers entre
+// les serveurs, dans une trame dont la longueur tient sur seize bits et dont
+// l'en-tête prend treize octets au plus. Le coffre de compte voyage par
+// entrées (common/storage_entries.hpp) et n'a plus cette limite.
 static_assert( sizeof( struct s_storage ) + 13 <= UINT16_MAX, "struct s_storage does not fit in an inter-server packet anymore" );
 
 struct s_storage_table {

@@ -10,6 +10,7 @@
 #include <common/nullpo.hpp>
 #include <common/showmsg.hpp>
 #include <common/socket.hpp>
+#include <common/storage_entries.hpp>
 #include <common/strlib.hpp>
 #include <common/timer.hpp>
 
@@ -44,7 +45,7 @@ static const int32 packet_len_table[] = {
 	-1,-1, 7, 7,  7,11, 8,-1,  0, 0, 0, 0,  0, 0,  0, 0, //0x3850  Auctions [Zephyrus] itembound[Akinari]
 	-1, 7,-1, 7, 14, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0, //0x3860  Quests [Kevin] [Inkfish] / Achievements [Aleos]
 	-1, 3, 3, 0,  0, 0, 0, 0,  0, 0, 0, 0, -1, 3,  3, 0, //0x3870  Mercenaries [Zephyrus] / Elemental [pakpil]
-	12,-1, 7, 3,  0, 0, 0, 0,  0, 0,-1, 9, -1, 0,  0, 0, //0x3880  Pet System,  Storages
+	12,-1, 7, 3,  0, 0, 0, 0,  0, 0,-1,13, -1,-1,  0, 0, //0x3880  Pet System,  Storages (0x388b = 13 avec le n° de transfert, 0x388d = coffre de compte par entrées)
 	-1,-1, 7, 3,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0, //0x3890  Homunculus [albator]
 	-1,-1, 8, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0, //0x38A0  Clans
 };
@@ -3455,38 +3456,38 @@ void intif_parse_itembound_store2gstorage(int32 fd) {
 #endif
 
 /**
- * Receive inventory/cart/storage data for player
- * IZ 0x388a <size>.W <type>.B <account_id>.L <result>.B <storage>.?B
- * @param fd
+ * [Stingor] Applique un sac, un chariot ou un coffre de compte reçu du
+ * char-server, qu'il soit venu entier (0x388a) ou par entrées (0x388d).
+ * @param sd: joueur
+ * @param type: type de contenant
+ * @param result: chargement réussi côté char-server
+ * @param p: en-tête reçu
+ * @param data: la structure entière reçue (s_storage ou s_account_storage selon le type)
+ * @param size_ok: la longueur reçue est celle de la structure
  */
-static bool intif_parse_StorageReceived(int32 fd)
+static bool intif_storage_received_apply( map_session_data* sd, char type, bool result, const s_storage_header* p, const void* data, bool size_ok )
 {
-	char type =  RFIFOB(fd,4);
-	uint32 account_id = RFIFOL(fd, 5);
-	map_session_data *sd = map_id2sd(account_id);
-	struct s_storage *stor, *p; //storage
-	size_t sz_stor = sizeof(struct s_storage);
-
-	if (!sd) {
-		ShowError("intif_parse_StorageReceived: No player online for receiving inventory/cart/storage data (AID: %d)\n", account_id);
-		return false;
-	}
-
-	p = (struct s_storage *)RFIFOP(fd,10);
+	const uint32 account_id = sd->status.account_id;
+	// [Stingor] Le coffre de compte n'a pas la structure du sac ni du chariot.
+	// Seul l'en-tête, commun aux deux, se lit avant d'avoir choisi la destination ;
+	// les cases ne se touchent qu'à travers l'objet concret (`dest`).
+	s_storage_header *stor; // en-tête de la destination
+	void *dest; // la destination entière, pour la copie
+	const size_t sz_stor = ( type == TABLE_STORAGE ) ? sizeof( struct s_account_storage ) : sizeof( struct s_storage );
 
 	// [Stingor] La réponse attendue est arrivée, chargée ou non : les storages
-	// alternatifs s'ouvrent de nouveau. Le char-server joint toujours la
-	// structure, en échec comme en succès.
-	if (type == TABLE_STORAGE && RFIFOW(fd,2)-10 == sz_stor && p->stor_id != 0
+	// alternatifs s'ouvrent de nouveau. Le char-server joint toujours l'en-tête,
+	// en échec comme en succès.
+	if (type == TABLE_STORAGE && size_ok && p->stor_id != 0
 		&& sd->premium_storage_pending_id == p->stor_id)
 		sd->premium_storage_pending_id = 0;
 
-	if (!RFIFOB(fd, 9)) {
+	if (!result) {
 		ShowError("intif_parse_StorageReceived: Failed to load! (AID: %d, type: %d)\n", account_id, type);
 		// [Stingor] Aucun storage_premiumStorage_open() ne suivra : un @storeall N /
 		// @storecard en attente est abandonné, sinon il resterait armé et partirait
 		// à la prochaine ouverture manuelle d'un storage alternatif.
-		if (type == TABLE_STORAGE && RFIFOW(fd,2)-10 == sz_stor && p->stor_id != 0) {
+		if (type == TABLE_STORAGE && size_ok && p->stor_id != 0) {
 			sd->state.pending_storeall = false;
 			sd->state.pending_storeall_cards_only = false;
 		}
@@ -3496,15 +3497,20 @@ static bool intif_parse_StorageReceived(int32 fd)
 	switch (type) {
 		case TABLE_INVENTORY:
 			stor = &sd->inventory;
+			dest = &sd->inventory;
 			break;
 		case TABLE_STORAGE:
-			if (p->stor_id == 0)
+			if (p->stor_id == 0) {
 				stor = &sd->storage;
-			else
+				dest = &sd->storage;
+			} else {
 				stor = &sd->premiumStorage;
+				dest = &sd->premiumStorage;
+			}
 			break;
 		case TABLE_CART:
 			stor = &sd->cart;
+			dest = &sd->cart;
 			break;
 		default:
 			return false;
@@ -3520,8 +3526,8 @@ static bool intif_parse_StorageReceived(int32 fd)
 			return false;
 		}
 	}
-	if (RFIFOW(fd,2)-10 != sz_stor) {
-		ShowError("intif_parse_StorageReceived: data size error %d %" PRIuPTR "\n",RFIFOW(fd,2)-10 , sz_stor);
+	if (!size_ok) {
+		ShowError("intif_parse_StorageReceived: data size error, expected %" PRIuPTR " (AID: %d, type: %d). Rebuild map-server and char-server together.\n", sz_stor, account_id, type);
 		stor->status = false;
 		return false;
 	}
@@ -3540,7 +3546,12 @@ static bool intif_parse_StorageReceived(int32 fd)
 	// sauvegarde copie la structure dans le tampon d'envoi, et le char-server la
 	// traite avant toute demande ultérieure — et refermé s'il était affiché.
 	if (stor->stor_id != p->stor_id) {
-		if (stor->dirty && !intif_storage_save(sd, stor)) {
+		const bool saved = !stor->dirty
+			|| ( type == TABLE_STORAGE
+				? intif_storage_save( sd, static_cast<s_account_storage*>( dest ) )
+				: intif_storage_save( sd, static_cast<s_storage*>( dest ) ) );
+
+		if (!saved) {
 			ShowWarning("intif_parse_StorageReceived: modified storage %d could not be saved, storage %d refused (User %d:%d)\n", stor->stor_id, p->stor_id, sd->status.account_id, sd->status.char_id);
 			return false;
 		}
@@ -3550,7 +3561,7 @@ static bool intif_parse_StorageReceived(int32 fd)
 		}
 	}
 
-	memcpy(stor, p, sz_stor); //copy the items data to correct destination
+	memcpy(dest, data, sz_stor); //copy the items data to correct destination
 
 	switch (type) {
 		case TABLE_INVENTORY: {
@@ -3603,6 +3614,10 @@ static bool intif_parse_StorageReceived(int32 fd)
 			break;
 
 		case TABLE_STORAGE:
+			// [Stingor] Lot 5 ter : les marques du coffre principal doivent désigner
+			// des partitions définies (voir storage_partition_reconcile).
+			if (stor == &sd->storage)
+				storage_partition_reconcile(sd);
 			 if (stor->stor_id && (stor->state.get == 1 || stor->state.put == 1))
 				 if (sd->state.pc_loaded) {
 					 // [Stingor] Un autre storage déjà affiché garde la main : celui-ci
@@ -3628,8 +3643,96 @@ static bool intif_parse_StorageReceived(int32 fd)
 }
 
 /**
+ * Receive inventory/cart data for player
+ * IZ 0x388a <size>.W <type>.B <account_id>.L <result>.B <storage>.?B
+ * [Stingor] Le coffre de compte arrive par entrées, en 0x388d.
+ * @param fd
+ */
+static bool intif_parse_StorageReceived(int32 fd)
+{
+	char type =  RFIFOB(fd,4);
+	uint32 account_id = RFIFOL(fd, 5);
+	map_session_data *sd = map_id2sd(account_id);
+
+	if (!sd) {
+		ShowError("intif_parse_StorageReceived: No player online for receiving inventory/cart/storage data (AID: %d)\n", account_id);
+		return false;
+	}
+
+	if (type == TABLE_STORAGE) {
+		ShowError("intif_parse_StorageReceived: account storage received through 0x388a (AID: %d). Rebuild map-server and char-server together.\n", account_id);
+		return false;
+	}
+
+	return intif_storage_received_apply( sd, type, RFIFOB( fd, 9 ) != 0, (const s_storage_header*)RFIFOP( fd, 10 ), RFIFOP( fd, 10 ),
+		RFIFOW( fd, 2 ) - 10 == sizeof( struct s_storage ) );
+}
+
+/// [Stingor] Chargements du coffre de compte en cours d'assemblage (0x388d).
+static storage_entries::c_assembler storage_load_assembler( "intif_parse_StorageEntries" );
+/// Numéro de la prochaine sauvegarde envoyée en 0x308c.
+static uint32 storage_save_transfer_id = 0;
+
+/**
+ * [Stingor] Coffre de compte reçu par entrées (lot 2).
+ * IZ 0x388d : mise en page dans common/storage_entries.hpp
+ * Rien n'est appliqué avant la dernière trame.
+ * @param fd
+ */
+static bool intif_parse_StorageEntries( int32 fd )
+{
+	storage_entries::s_complete done;
+	const size_t len = RFIFOW( fd, 2 );
+
+	storage_load_assembler.expire( storage_entries::TIMEOUT );
+
+	switch( storage_load_assembler.feed( fd, len, done ) ){
+		case storage_entries::FEED_PENDING:
+			return true;
+
+		case storage_entries::FEED_ERROR:
+			// Rien n'est appliqué. Le joueur est traité comme sur un échec de
+			// chargement, pour qu'un coffre alternatif « en attente » ne le
+			// bloque pas jusqu'à sa déconnexion.
+			if( len >= storage_entries::HEAD_SIZE ){
+				map_session_data *sd = map_id2sd( RFIFOL( fd, storage_entries::OFS_AID ) );
+				s_storage_header head;
+
+				memcpy( &head, RFIFOP( fd, storage_entries::OFS_HEADER ), sizeof( head ) );
+				if( sd != nullptr )
+					intif_storage_received_apply( sd, TABLE_STORAGE, false, &head, nullptr, true );
+			}
+			return false;
+
+		case storage_entries::FEED_DONE:
+			break;
+	}
+
+	map_session_data *sd = map_id2sd( done.account_id );
+
+	if( sd == nullptr ){
+		ShowError( "intif_parse_StorageEntries: No player online for receiving storage data (AID: %u)\n", done.account_id );
+		return false;
+	}
+
+	return intif_storage_received_apply( sd, TABLE_STORAGE, done.result, done.stor.get(), done.stor.get(), true );
+}
+
+/// [Stingor] Le joueur sort : un chargement de coffre inachevé est jeté.
+void intif_storage_on_logout( const map_session_data& sd )
+{
+	storage_load_assembler.drop( sd.status.account_id );
+}
+
+/// [Stingor] Le char-server est perdu : aucun chargement inachevé ne sera fini.
+void intif_storage_on_charserver_disconnect()
+{
+	storage_load_assembler.drop_all();
+}
+
+/**
  * Save inventory/cart/storage data for a player
- * IZ 0x388b <account_id>.L <result>.B <type>.B <storage_id>.B
+ * IZ 0x388b <account_id>.L <result>.B <type>.B <storage_id>.B <transfer_id>.L
  * @param fd
  */
 static void intif_parse_StorageSaved(int32 fd)
@@ -3642,7 +3745,7 @@ static void intif_parse_StorageSaved(int32 fd)
 			case TABLE_STORAGE: //storage
 				{
 					map_session_data *sd = map_id2sd( RFIFOL( fd, 2 ) );
-					struct s_storage* stor = nullptr;
+					struct s_account_storage* stor = nullptr;
 
 					if( RFIFOB( fd, 8 ) ){
 						// ShowInfo("Storage %d has been saved (AID: %d).\n", RFIFOL(fd, 2), RFIFOB(fd, 8) );
@@ -3665,7 +3768,10 @@ static void intif_parse_StorageSaved(int32 fd)
 						}
 					}
 
-					if( stor ){
+					// [Stingor] Et seulement l'accusé du DERNIER envoi : si une
+					// sauvegarde plus récente est partie (ou a échoué), celui-ci ne
+					// dit rien de ce qu'elle portait.
+					if( stor && stor->save_transfer_id == RFIFOL( fd, 9 ) ){
 						stor->dirty = false;
 					}
 				}
@@ -3706,7 +3812,7 @@ void intif_parse_StorageInfo_recv(int32 fd) {
 		storage->id = ptr->id;
 
 		// Un char-server qui ne bornerait pas Max ne doit pas faire déborder
-		// items_storage[], dimensionné à MAX_STORAGE.
+		// s_account_storage::items[], dimensionné à MAX_STORAGE.
 		if( storage->max_num > MAX_STORAGE ){
 			ShowWarning( "intif_parse_StorageInfo_recv: storage %d (%s) Max %d exceeds MAX_STORAGE, capping to %d.\n", storage->id, storage->name, storage->max_num, MAX_STORAGE );
 			storage->max_num = MAX_STORAGE;
@@ -3751,10 +3857,8 @@ bool intif_storage_request( const map_session_data* sd, enum storage_type type, 
  * @param stor: Storage data
  * @ return false - error, true - message sent
  */
-bool intif_storage_save( const map_session_data* sd, const s_storage* stor )
+static bool intif_storage_save_sub( const map_session_data* sd, const s_storage_header* stor, size_t stor_size )
 {
-	int32 stor_size = sizeof(struct s_storage);
-
 	nullpo_retr(false, sd);
 	nullpo_retr(false, stor);
 
@@ -3770,12 +3874,53 @@ bool intif_storage_save( const map_session_data* sd, const s_storage* stor )
 
 	WFIFOHEAD(inter_fd, stor_size+13);
 	WFIFOW(inter_fd, 0) = 0x308b;
-	WFIFOW(inter_fd, 2) = stor_size+13;
+	WFIFOW(inter_fd, 2) = (uint16)( stor_size+13 );
 	WFIFOB(inter_fd, 4) = stor->type;
 	WFIFOL(inter_fd, 5) = sd->status.account_id;
 	WFIFOL(inter_fd, 9) = sd->status.char_id;
 	memcpy(WFIFOP(inter_fd, 13), stor, stor_size);
 	WFIFOSET(inter_fd, stor_size+13);
+	return true;
+}
+
+/// Sac ou chariot.
+bool intif_storage_save( const map_session_data* sd, const s_storage* stor )
+{
+	nullpo_retr(false, stor);
+
+	if( stor->type == TABLE_STORAGE ){
+		ShowError( "intif_storage_save: an account storage was handed over as a s_storage.\n" );
+		return false;
+	}
+
+	return intif_storage_save_sub( sd, stor, sizeof( *stor ) );
+}
+
+/// Coffre de compte, principal ou alternatif.
+bool intif_storage_save( const map_session_data* sd, const s_account_storage* stor )
+{
+	nullpo_retr(false, stor);
+
+	nullpo_retr(false, sd);
+
+	// Un coffre jamais livré est resté à zéro, type compris : rien à sauver.
+	// Tout autre type que TABLE_STORAGE est une confusion.
+	if( stor->type == 0 )
+		return false;
+
+	if( stor->type != TABLE_STORAGE ){
+		ShowError( "intif_storage_save: account storage with type %d.\n", stor->type );
+		return false;
+	}
+
+	if (CheckForCharServer())
+		return false;
+
+	// [Stingor] Lot 2 : par entrées (0x308c), en autant de trames qu'il faut,
+	// toutes écrites ici dans le tampon d'envoi. Le char-server n'écrit en base
+	// qu'à la dernière.
+	stor->save_transfer_id = ++storage_save_transfer_id;
+	storage_entries::send( inter_fd, 0x308c, sd->status.account_id, sd->status.char_id, stor->save_transfer_id, true, *stor );
 	return true;
 }
 
@@ -3985,6 +4130,7 @@ int32 intif_parse(int32 fd)
 	case 0x388a:	intif_parse_StorageReceived(fd); break;
 	case 0x388b:	intif_parse_StorageSaved(fd); break;
 	case 0x388c:	intif_parse_StorageInfo_recv(fd); break;
+	case 0x388d:	intif_parse_StorageEntries(fd); break;
 
 	// Homunculus System
 	case 0x3890:	intif_parse_CreateHomunculus(fd); break;

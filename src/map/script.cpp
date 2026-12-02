@@ -7187,7 +7187,9 @@ static int32 script_countitem_sub(struct item *items, std::shared_ptr<item_data>
 	nullpo_retr(-1, items);
 	nullpo_retr(-1, st);
 
-	int32 count = 0;
+	// [Stingor] 64 bits : 3 600 piles du coffre à MAX_STORAGE_AMOUNT dépassent
+	// INT32_MAX. Le résultat se plafonne à INT32_MAX (-1 reste l'erreur).
+	int64 count = 0;
 
 	if (!expanded) { // For non-expanded functions
 		t_itemid nameid = id->nameid;
@@ -7257,7 +7259,7 @@ static int32 script_countitem_sub(struct item *items, std::shared_ptr<item_data>
 		}
 	}
 
-	return count;
+	return static_cast<int32>( std::min<int64>( count, INT32_MAX ) );
 }
 
 /**
@@ -7416,7 +7418,7 @@ BUILDIN_FUNC(cartcountitem)
 		return SCRIPT_CMD_SUCCESS;
 	}
 
-	int32 count = script_countitem_sub(sd->storage.u.items_storage, id, MAX_STORAGE, expanded, st);
+	int32 count = script_countitem_sub(sd->storage.items, id, MAX_STORAGE, expanded, st);
 	if (count < 0) {
 		st->state = END;
 		return SCRIPT_CMD_FAILURE;
@@ -8410,7 +8412,7 @@ static void buildin_delitem_delete(map_session_data* sd, int32 idx, int32* amoun
 			itm = &sd->cart.u.items_cart[idx];
 			break;
 		case TABLE_STORAGE:
-			itm = &sd->storage.u.items_storage[idx];
+			itm = &sd->storage.items[idx];
 			break;
 		case TABLE_GUILD_STORAGE:
 		{
@@ -8490,7 +8492,7 @@ static bool buildin_delitem_search(map_session_data* sd, struct item* it, uint8 
 			break;
 		case TABLE_STORAGE:
 			size = MAX_STORAGE;
-			items = sd->storage.u.items_storage;
+			items = sd->storage.items;
 			break;
 		case TABLE_GUILD_STORAGE:
 		{

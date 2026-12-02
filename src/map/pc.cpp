@@ -2038,10 +2038,10 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	if (!(battle_config.display_skill_fail&2))
 		sd->state.showdelay = 1;
 
-	memset(&sd->inventory, 0, sizeof(struct s_storage));
-	memset(&sd->cart, 0, sizeof(struct s_storage));
-	memset(&sd->storage, 0, sizeof(struct s_storage));
-	memset(&sd->premiumStorage, 0, sizeof(struct s_storage));
+	memset(&sd->inventory, 0, sizeof(sd->inventory));
+	memset(&sd->cart, 0, sizeof(sd->cart));
+	memset(&sd->storage, 0, sizeof(sd->storage));
+	memset(&sd->premiumStorage, 0, sizeof(sd->premiumStorage));
 	memset(&sd->equip_index, -1, sizeof(sd->equip_index));
 	memset(&sd->equip_switch_index, -1, sizeof(sd->equip_switch_index));
 
@@ -2649,6 +2649,7 @@ void pc_reg_received(map_session_data *sd)
 	moonclient_setting_load( sd );
 	pc_ignorechat_load(sd); // @ignore : liste des personnages dont le chat est masqué
 	card_album_load(sd); // Album de cartes : les emplacements débloqués du compte
+	storage_partition_load(sd); // [Stingor] lot 5 ter : les partitions du coffre
 	// MVP tracker : index de diffusion. Un même compte Moonlight peut avoir
 	// plusieurs comptes de jeu connectés, d'où un vecteur et non un pointeur.
 	mvp_tracker_on_login(*sd);
@@ -2659,7 +2660,11 @@ void pc_reg_received(map_session_data *sd)
 	intif_storage_request(sd, TABLE_STORAGE, 0, STOR_MODE_ALL); // Request storage data
 	intif_storage_request(sd, TABLE_CART, 0, STOR_MODE_ALL); // Request cart data
 	intif_storage_request(sd, TABLE_INVENTORY, 0, STOR_MODE_ALL); // Request inventory data
-	intif_storage_request(sd, TABLE_STORAGE, 5, STOR_MODE_ALL); // Request premium storage data
+	// [Stingor] Le préchargement du storage des cartes (5) ne vaut que s'il est
+	// déclaré : depuis le lot 8 (docs/plan-storage-etendu.md), il a rejoint le
+	// storage, et le demander valait un « Invalid storage » à chaque connexion.
+	if (storage_exists(5))
+		intif_storage_request(sd, TABLE_STORAGE, 5, STOR_MODE_ALL); // Request premium storage data
 
 	// Restore IM_CHAR instance to the player
 	for (const auto &instance : instances) {
@@ -6517,6 +6522,11 @@ enum e_additem_result pc_additem(map_session_data *sd,struct item *item,int32 am
 					return ADDITEM_OVERAMOUNT;
 				}
 				sd->inventory.u.items_inventory[i].amount += amount;
+				// [Stingor] Favoris : quand deux piles se rejoignent, le favori
+				// l'emporte. Un retrait d'une pile favorite du coffre rend favorite
+				// la pile du sac qu'il complète (l'accusé porte le drapeau).
+				if( favorite )
+					sd->inventory.u.items_inventory[i].favorite = 1;
 				clif_additem(sd,i,amount,0);
 				break;
 			}
@@ -13485,19 +13495,19 @@ void pc_check_available_item(map_session_data *sd, uint8 type)
 
 	if (battle_config.item_check&ITMCHK_STORAGE && type&ITMCHK_STORAGE) { // Check for invalid(ated) items in storage.
 		for(i = 0; i < sd->storage.max_amount; i++) {
-			nameid = sd->storage.u.items_storage[i].nameid;
+			nameid = sd->storage.items[i].nameid;
 
 			if (!nameid)
 				continue;
 			if (!itemdb_available(nameid)) {
 				sprintf(output, msg_txt(sd, 711), nameid); // Item %u has been removed from your storage.
 				clif_displaymessage(sd->fd, output);
-				ShowWarning("Removed invalid/disabled item (ID: %u, amount: %d) from storage (char_id: %d).\n", nameid, sd->storage.u.items_storage[i].amount, sd->status.char_id);
-				storage_delitem(sd, &sd->storage, i, sd->storage.u.items_storage[i].amount);
+				ShowWarning("Removed invalid/disabled item (ID: %u, amount: %d) from storage (char_id: %d).\n", nameid, sd->storage.items[i].amount, sd->status.char_id);
+				storage_delitem(sd, &sd->storage, i, sd->storage.items[i].amount);
 				continue;
 			}
-			if (!sd->storage.u.items_storage[i].unique_id && !itemdb_isstackable(nameid))
-				sd->storage.u.items_storage[i].unique_id = pc_generate_unique_id(sd);
+			if (!sd->storage.items[i].unique_id && !itemdb_isstackable(nameid))
+				sd->storage.items[i].unique_id = pc_generate_unique_id(sd);
  		}
 	}
 }

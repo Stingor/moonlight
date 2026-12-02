@@ -712,22 +712,9 @@ OnAtcommand:
 		}
 
 		// Dans le storage - sd->storage.stor_id == 0
-		.@nb1 = SearchStorage(.@itemid, .@accountid, 0, .@deep, .@iscard);
-
-		// Dans le storage1 - sd->premiumStorage.stor_id == 1
-		.@nb2 = SearchStorage(.@itemid, .@accountid, 1, .@deep, .@iscard);
-
-		// Dans le storage2 - sd->premiumStorage.stor_id == 2
-		.@nb3 = SearchStorage(.@itemid, .@accountid, 2, .@deep, .@iscard);
-
-		// Dans le storage3 - sd->premiumStorage.stor_id == 3
-		.@nb4 = SearchStorage(.@itemid, .@accountid, 3, .@deep, .@iscard);
-
-		// Dans le storage4 - sd->premiumStorage.stor_id == 4
-		.@nb5 = SearchStorage(.@itemid, .@accountid, 4, .@deep, .@iscard);
-
-		// Dans le storage5 - sd->premiumStorage.stor_id == 5
-		.@nb6 = SearchStorage(.@itemid, .@accountid, 5, .@deep, .@iscard);
+		// [Stingor] Les storages alternatifs 1 a 5 ont rejoint le storage (lot 8,
+		// docs/plan-storage-etendu.md) : plus rien a chercher ailleurs.
+		.@nbs = SearchStorage(.@itemid, .@accountid, 0, .@deep, .@iscard);
 
 		// Dans la charette - sd->cart
 		if( checkcart() )
@@ -824,7 +811,7 @@ OnAtcommand:
 		}
 
 		// Calcul du total
-		.@total = .@nbi + .@nb1 + .@nb2 + .@nb3 + .@nb4 + .@nb5 + .@nb6 + .@nbc + .@nbg;
+		.@total = .@nbi + .@nbs + .@nbc + .@nbg;
 
 		if( .@deep )
 		{

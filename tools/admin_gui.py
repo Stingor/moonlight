@@ -731,6 +731,11 @@ class AdminGUI:
                       foreground=[("disabled", "#777")])
             style.map("TCheckbutton", background=[("active", d["bg"])],
                       indicatorcolor=[("selected", "#6af"), ("!selected", d["field"])])
+            # « clam » éclaircit un bouton radio survolé : le texte clair y
+            # disparaît. Même traitement que les cases à cocher.
+            style.map("TRadiobutton", background=[("active", d["bg"])],
+                      foreground=[("disabled", "#777")],
+                      indicatorcolor=[("selected", "#6af"), ("!selected", d["field"])])
             style.configure("TEntry", fieldbackground=d["field"], foreground=d["fg"])
             # « clam » donne aux combos en lecture seule un fond clair : le texte
             # clair n'y est lisible que surligné, sur celui qui a le focus.

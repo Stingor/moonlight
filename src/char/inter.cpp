@@ -64,7 +64,7 @@ int32 inter_recv_packet_length[] = {
 	-1,-1,10,10,  0,-1,12, 0,  0, 0, 0, 0,  0, 0,  0, 0,	// 3050-  Auction System [Zephyrus]
 	 6,-1, 6,-1, 16+NAME_LENGTH+ACHIEVEMENT_NAME_LENGTH, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0,	// 3060-  Quest system [Kevin] [Inkfish] / Achievements [Aleos]
 	-1,10, 6,-1,  0, 0, 0, 0,  0, 0, 0, 0, -1,10,  6,-1,	// 3070-  Mercenary packets [Zephyrus], Elemental packets [pakpil]
-	52,14,-1, 6,  0, 0, 0, 0,  0, 0,13,-1,  0, 0,  0, 0,	// 3080-  Pet System, Storage
+	52,14,-1, 6,  0, 0, 0, 0,  0, 0,13,-1, -1, 0,  0, 0,	// 3080-  Pet System, Storage (0x308c = coffre de compte par entrées)
 	-1,10,-1, 6,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0,	// 3090-  Homunculus packets [albator]
 	 2,-1, 6, 6,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0,  0, 0,	// 30A0-  Clan packets
 };
@@ -944,8 +944,8 @@ uint64 InterServerDatabase::parseBodyNode( const ryml::NodeRef& node ){
 			return 0;
 		}
 
-		// Les tableaux de s_storage sont dimensionnés à MAX_STORAGE : au-delà,
-		// le map-server parcourrait items_storage[] après sa fin.
+		// Le tableau de s_account_storage est dimensionné à MAX_STORAGE : au-delà,
+		// le map-server parcourrait items[] après sa fin.
 		if( max > MAX_STORAGE ){
 			this->invalidWarning( node["Max"], "Max %d exceeds MAX_STORAGE, capping to %d.\n", max, MAX_STORAGE );
 			max = MAX_STORAGE;

@@ -6200,6 +6200,137 @@ struct PACKET_ZC_MOONLIGHT_COOK_MASTERY {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_COOK_MASTERY, 0x0f1c);
 
+// ── Partitions du coffre de compte (lot 5 bis, docs/plan-storage-etendu.md) ──
+//
+// Le coffre unique se range en partitions, comme un disque : une MARQUE par
+// case (0 = non classé, 1..MAX_STORAGE_PARTITION), gardée par le serveur, qui ne
+// déplace aucun objet. Les définitions (nom, icône, taille, rang) sont au
+// serveur, table `storage_partition` (lot 5 ter, ZC 0x0F75 / CZ 0x0F76).
+// 🔴 SESSIONS VÉRIFIÉES SEULEMENT, et le client n'envoie rien avant d'avoir lu
+// MOONCLIENT_RULE_STORAGE_PARTITION_MAX.
+
+// CZ (client -> server): la partition affichée, où iront les dépôts. Fixe 5.
+// Layout: [packetType:2][packetLength:2][partition:1]
+struct PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_SELECT {
+	int16 packetType;
+	int16 packetLength;
+	uint8 partition;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_PARTITION_SELECT, 0x0f72);
+
+// CZ (client -> server): ranger une case du coffre OUVERT dans une partition.
+// Fixe 7. Layout: [packetType:2][packetLength:2][index:2][partition:1]
+//   index : numéro de case du client (celui des listes du coffre).
+struct PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_MOVE {
+	int16 packetType;
+	int16 packetLength;
+	uint16 index;
+	uint8 partition;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_PARTITION_MOVE, 0x0f73);
+
+// ZC (server -> client): la partition affichée et les marques. VARIABLE.
+// Layout: [packetType:2][packetLength:2][active:1][flags:1][count:2]
+//         puis count * [index:2][partition:1]
+//   index : numéro de case du client.
+//   flags & MOONLIGHT_STORAGE_PARTITIONS_FIRST : liste neuve, juste après la
+//     liste du coffre. Le client remet TOUTES ses cases à 0, puis applique les
+//     entrées (seules les cases classées y figurent). Découpée sous INT16_MAX :
+//     seule la première trame porte FIRST.
+//   Sans FIRST : seules les cases citées changent (dépôt, rangement) ; count = 0
+//     confirme seulement `active`.
+enum e_moonlight_storage_partitions_flag : uint8 {
+	MOONLIGHT_STORAGE_PARTITIONS_FIRST = 0x01,
+};
+
+struct PACKET_ZC_MOONLIGHT_STORAGE_PARTITIONS {
+	int16 packetType;
+	int16 packetLength;
+	uint8 active;
+	uint8 flags;
+	uint16 count;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_STORAGE_PARTITIONS, 0x0f74);
+
+// ── Gestionnaire de partitions (lot 5 ter) ──────────────────────────────────
+//
+// Le joueur crée, supprime, redimensionne, renomme, décore et ordonne ses
+// partitions. Le raw (0) n'a pas de définition : sa capacité est `Max` moins la
+// somme des tailles. 🔴 SESSIONS VÉRIFIÉES SEULEMENT.
+
+// ZC (server -> client): les définitions et le verdict de la dernière
+// opération. VARIABLE.
+// Layout: [packetType:2][packetLength:2][result:1][count:1]
+//         puis count * [id:1][order:1][size:2][icon_item_id:4][name:24]
+//   result : e_storage_partition_result (0 = rien à signaler).
+// Envoyée avant la liste du coffre principal et après chaque opération.
+struct PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS_entry {
+	uint8 id;
+	uint8 order;
+	uint16 size;
+	uint32 icon_item_id;
+	char name[NAME_LENGTH];
+} __attribute__((packed));
+
+struct PACKET_ZC_MOONLIGHT_STORAGE_PARTITION_DEFS {
+	int16 packetType;
+	int16 packetLength;
+	uint8 result;
+	uint8 count;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_STORAGE_PARTITION_DEFS, 0x0f75);
+
+// CZ (client -> server): une opération du gestionnaire. Fixe 37.
+// Layout: [packetType:2][packetLength:2][op:1][id:1][order:1][size:2][icon_item_id:4][name:24]
+//   op : e_storage_partition_op. Les champs que l'opération ne lit pas sont
+//   ignorés. Le serveur répond par ZC 0x0F75.
+struct PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_EDIT {
+	int16 packetType;
+	int16 packetLength;
+	uint8 op;
+	uint8 id;
+	uint8 order;
+	uint16 size;
+	uint32 icon_item_id;
+	char name[NAME_LENGTH];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_PARTITION_EDIT, 0x0f76);
+
+// ── Favoris du coffre de compte (lot 5, F1) ─────────────────────────────────
+//
+// Un drapeau PAR PILE, gardé par le serveur (`storage`.`favorite`) et porté par la
+// liste du coffre (`PlaceETCTab`). Il suit l'objet entre le sac et le coffre.
+// 🔴 SESSIONS VÉRIFIÉES SEULEMENT, après MOONCLIENT_RULE_STORAGE_FAVORITES.
+
+// CZ (client -> server): une case du coffre OUVERT devient favorite ou non. Fixe 7.
+// Layout: [packetType:2][packetLength:2][index:2][favorite:1]
+struct PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE {
+	int16 packetType;
+	int16 packetLength;
+	uint16 index;
+	uint8 favorite;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE, 0x0f77);
+
+// ZC (server -> client): le drapeau d'une case. Fixe 7, même disposition.
+struct PACKET_ZC_MOONLIGHT_STORAGE_FAVORITE {
+	int16 packetType;
+	int16 packetLength;
+	uint16 index;
+	uint8 favorite;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_STORAGE_FAVORITE, 0x0f78);
+
+// CZ (client -> server): la reprise, une fois, des favoris que le client gardait
+// par identifiant d'objet. VARIABLE.
+// Layout: [packetType:2][packetLength:2][count:2] puis count * [item_id:4]
+struct PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT {
+	int16 packetType;
+	int16 packetLength;
+	uint16 count;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, 0x0f79);
+
 // CZ (client -> server): ouvrir un storage, ou BASCULER vers un autre depuis les
 // onglets du viewer. Fixe 5.
 // Layout: [packetType:2][packetLength:2][stor_id:1]
@@ -7022,6 +7153,19 @@ enum e_moonclient_server_rule : uint16 {
 	// pas range ces objets avec les autres.
 	MOONCLIENT_RULE_QUEST_INVENTORY_FIRST_SLOT = 33, ///< client_index( QUEST_INVENTORY_START )
 	MOONCLIENT_RULE_QUEST_INVENTORY_SIZE       = 34, ///< QUEST_INVENTORY_SIZE (0 : pas de sac de quête)
+	// Le plafond d'une pile du COFFRE DE COMPTE, MAX_STORAGE_AMOUNT (le coffre de
+	// guilde reste à MAX_AMOUNT). Un retrait se ramène côté serveur à ce que le
+	// sac accepte : la fenêtre de quantité peut proposer toute la pile. Un client
+	// qui ne la connaît pas garde MOONCLIENT_RULE_ITEM_AMOUNT_MAX au dépôt.
+	MOONCLIENT_RULE_STORAGE_AMOUNT_MAX         = 35, ///< MAX_STORAGE_AMOUNT
+	// Le plus grand numéro de partition du coffre (lot 5 bis). 🔴 PREUVE que le
+	// serveur sert les partitions : moonclient n'envoie ni 0x0F72 ni 0x0F73 avant
+	// de l'avoir lue.
+	MOONCLIENT_RULE_STORAGE_PARTITION_MAX      = 36, ///< MAX_STORAGE_PARTITION
+	// 🔴 PREUVE que le serveur garde les favoris du coffre par pile (lot 5, F1) :
+	// moonclient n'envoie ni 0x0F77 ni 0x0F79 avant de l'avoir lue, et suit alors
+	// le drapeau de la liste au lieu de sa liste locale.
+	MOONCLIENT_RULE_STORAGE_FAVORITES          = 37, ///< 1
 };
 
 struct PACKET_ZC_MOONLIGHT_SERVER_RULES_entry {

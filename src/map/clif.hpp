@@ -1673,6 +1673,21 @@ void clif_moonclient_hateffect_map(map_session_data* sd);
 // fresh_list : true pour la liste complète d'une ouverture (le client repart de
 // zéro), false pour un objet ajouté à la liste déjà envoyée.
 void clif_moonclient_storage_prices(map_session_data* sd, const struct item* items, int32 items_length, bool fresh_list);
+// [Stingor] Lot 5 bis : partitions du coffre de compte (ZC 0x0F74). `fresh` : liste
+// neuve après clif_storagelist ; sinon, seulement la partition affichée.
+void clif_moonclient_storage_partitions(map_session_data* sd, bool fresh);
+// La marque d'une seule case (dépôt, rangement).
+void clif_moonclient_storage_partition_cell(map_session_data* sd, int32 index);
+void clif_parse_moonlight_storage_partition_select(int32 fd, map_session_data* sd);
+void clif_parse_moonlight_storage_partition_move(int32 fd, map_session_data* sd);
+// [Stingor] Lot 5 ter : les définitions des partitions (ZC 0x0F75) et le verdict
+// `result` (e_storage_partition_result) de la dernière opération.
+void clif_moonclient_storage_partition_defs(map_session_data* sd, uint8 result);
+void clif_parse_moonlight_storage_partition_edit(int32 fd, map_session_data* sd);
+// [Stingor] Lot 5 (favoris F1) : le drapeau d'une case (ZC 0x0F78).
+void clif_moonclient_storage_favorite(map_session_data* sd, int32 index);
+void clif_parse_moonlight_storage_favorite(int32 fd, map_session_data* sd);
+void clif_parse_moonlight_storage_favorite_import(int32 fd, map_session_data* sd);
 // [Stingor] Re-sync autolootid list to client (clear + rebuild) — call after @alootid changes
 void clif_moonclient_sync_alootid(map_session_data* sd);
 // [Stingor] Send preset list (ZC 0x0F07) to client — call after any preset DB change

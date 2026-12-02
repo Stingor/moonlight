@@ -88,7 +88,7 @@ prt_lib,9,24,0	script	lib_to_prt_prison	WARPNPC,1,1,{
 	end;
 OnTouch_:
 	if (ep16_royal > 13)
-		warp "prt_pri00",60,127;
+		warp "prt_pri00",53,128;
 	else {
 		mes "[Guardian Knight]";
 		mes "You cannot go that way.";

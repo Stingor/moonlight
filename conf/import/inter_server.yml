@@ -15,18 +15,13 @@ Header:
   Version: 1
 
 Body:
-  - ID: 1
-    Name: "Storage Alt 1"
-    Table: "storagealt1"
-  - ID: 2
-    Name: "Storage Alt 2"
-    Table: "storagealt2"
-  - ID: 3
-    Name: "Storage Alt 3"
-    Table: "storagealt3"
-  - ID: 4
-    Name: "Storage Alt 4"
-    Table: "storagealt4"
-  - ID: 5
-    Name: "Storage Alt 5"
-    Table: "storagecard"
+  # [Stingor] Max explicite : sans lui, le coffre prend MAX_STORAGE. Ne jamais
+  # le descendre sous le remplissage le plus eleve deja atteint.
+  #
+  # Lot 8 (docs/plan-storage-etendu.md) : les coffres alternatifs 1 a 5
+  # (storagealt1-4, storagecard) ont rejoint `storage` (tools/storage_merge.py),
+  # leurs lignes gardant leur ancien numero dans `partition_id`. Les tables
+  # *_ancien sont la sauvegarde d'avant la fusion. Ne pas redeclarer ces
+  # coffres : le serveur ne les lirait plus.
+  - ID: 0
+    Max: 3600

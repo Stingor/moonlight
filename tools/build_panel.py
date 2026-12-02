@@ -62,6 +62,12 @@ NO_PATCH_FLAG = "--no-patch"
 SERVER_FLAG = "--serveur"
 LAUNCH_SERVERS = (("live", "Live"), ("test", "Test"))
 DEFAULT_LAUNCH_SERVER = "live"
+TEST_SERVER = "test"
+# La mise à jour au lancement. Le serveur test se joue TOUJOURS sans patch : le
+# miroir sert les fichiers de la production, qui écraseraient ceux qu'on essaie.
+LAUNCH_PATCHES = (("patch", "Avec patch"), ("no_patch", "Sans patch"))
+DEFAULT_LAUNCH_PATCH = "patch"
+NO_PATCH = "no_patch"
 
 BOOL_OPTIONS = {
     # clé .ini : (défaut, libellé)
@@ -200,6 +206,11 @@ class BuildWindow:
         if server not in dict(LAUNCH_SERVERS):
             server = DEFAULT_LAUNCH_SERVER
         self.launch_server = tk.StringVar(value=server)
+        patch = settings.get(SETTINGS_SECTION, "launch_patch", DEFAULT_LAUNCH_PATCH)
+        if patch not in dict(LAUNCH_PATCHES):
+            patch = DEFAULT_LAUNCH_PATCH
+        self.launch_patch = tk.StringVar(value=patch)
+        self._patch_radios = {}
         self._bind_copy_menu = bind_copy_menu
         self._presets = Presets({}, {}, {}, [])
         self._queue = []          # étapes restantes de la chaîne en cours
@@ -213,6 +224,7 @@ class BuildWindow:
         data = {k: v.get() for k, v in self.flags.items()}
         data.update({k: v.get() for k, v in self.choices.items()})
         data["launch_server"] = self.launch_server.get()
+        data["launch_patch"] = self.launch_patch.get()
         return data
 
     def busy(self):
@@ -297,15 +309,17 @@ class BuildWindow:
         play.pack(fill="x", padx=8, pady=(0, 4))
         ttk.Label(play, text="Serveur :").pack(side="left", padx=(0, 4))
         for value, label in LAUNCH_SERVERS:
-            ttk.Radiobutton(play, text=label, value=value,
-                            variable=self.launch_server).pack(side="left", padx=4)
-        play_btns = [
-            ttk.Button(play, text="▶ Jouer", command=lambda: self._launch_client(False)),
-            ttk.Button(play, text="▶ Jouer sans patch", command=lambda: self._launch_client(True)),
-        ]
-        for b in play_btns:
-            b.pack(side="left", padx=4)
-        self.tool_btns += play_btns
+            ttk.Radiobutton(play, text=label, value=value, variable=self.launch_server,
+                            command=self._sync_patch_choice).pack(side="left", padx=4)
+        ttk.Separator(play, orient="vertical").pack(side="left", fill="y", padx=8)
+        for value, label in LAUNCH_PATCHES:
+            radio = ttk.Radiobutton(play, text=label, value=value, variable=self.launch_patch)
+            radio.pack(side="left", padx=4)
+            self._patch_radios[value] = radio
+        play_btn = ttk.Button(play, text="▶ Jouer", command=self._launch_client)
+        play_btn.pack(side="left", padx=(12, 4))
+        self.tool_btns.append(play_btn)
+        self._sync_patch_choice()
 
         out = ttk.LabelFrame(body, text="Sortie")
         out.pack(fill="both", expand=True, padx=8, pady=(4, 8))
@@ -556,16 +570,25 @@ class BuildWindow:
         self._run_single(Step("Tables générées",
                               (python, os.path.join(repo, "scripts", "regen_all.py"), "--verifier"), repo))
 
-    def _launch_client(self, no_patch):
-        """Lance le client de l'installation, détaché du panneau. Ses boutons se
-        grisent pendant une chaîne : un dépôt ne remplace pas un exe qui tourne."""
+    def _sync_patch_choice(self):
+        """Le serveur test impose « Sans patch » et grise « Avec patch »."""
+        test = self.launch_server.get() == TEST_SERVER
+        if test:
+            self.launch_patch.set(NO_PATCH)
+        for value, radio in self._patch_radios.items():
+            radio.config(state="disabled" if test and value != NO_PATCH else "normal")
+
+    def _launch_client(self):
+        """Lance le client de l'installation, détaché du panneau. Son bouton se
+        grise pendant une chaîne : un dépôt ne remplace pas un exe qui tourne."""
         install = self.paths["installation"].get().strip()
         exe = os.path.join(install, CLIENT_EXE)
         if not os.path.isfile(exe):
             self._write(f"Client introuvable : {exe}", "fail")
             return
-        argv = [exe, SERVER_FLAG, self.launch_server.get()]
-        if no_patch:
+        server = self.launch_server.get()
+        argv = [exe, SERVER_FLAG, server]
+        if server == TEST_SERVER or self.launch_patch.get() == NO_PATCH:
             argv.append(NO_PATCH_FLAG)
         try:
             # Le dossier courant est l'installation : le client y écrit son
