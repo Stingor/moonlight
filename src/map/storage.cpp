@@ -802,10 +802,11 @@ uint8 storage_partition_edit( map_session_data* sd, uint8 op, uint8 id, uint16 s
 
 /**
  * [Stingor] Lot 5 bis : range la case `index` du coffre principal OUVERT dans
- * la partition `partition`. Rien ne bouge dans le coffre : seule la marque
+ * la partition `partition`. Un objet empilable complète une pile du même objet
+ * déjà rangée dans cette partition, et sa case se vide ; sinon seule la marque
  * change, et la case est à sauver. La marque fait foi au prochain dépôt : un
  * objet déposé dans une partition ne s'empile qu'avec une pile de la même.
- * @return true si la marque a été posée
+ * @return true si l'objet est rangé dans la partition
  */
 bool storage_partition_move(map_session_data* sd, int32 index, uint8 partition)
 {
@@ -817,6 +818,35 @@ bool storage_partition_move(map_session_data* sd, int32 index, uint8 partition)
 		return false;
 
 	if( sd->storage.partition[index] != partition ){
+		// [Stingor] Comme un dépôt : un objet empilable complète d'abord une pile
+		// du même objet dans la partition visée, qui n'a alors pas besoin d'une
+		// case libre. La pile entière passe, ou elle reste une case à part.
+		struct item& moved = sd->storage.items[index];
+		const struct item_data* data = itemdb_search( moved.nameid );
+
+		if( itemdb_isstackable2( data ) ){
+			for( int32 j = 0; j < ARRAYLENGTH(sd->storage.items); ++j ){
+				struct item& pile = sd->storage.items[j];
+
+				if( j == index || sd->storage.partition[j] != partition || !compare_item( &pile, &moved ) )
+					continue;
+				if( moved.amount > MAX_STORAGE_AMOUNT - pile.amount )
+					continue;
+				if( data->stack.storage && moved.amount > data->stack.amount - pile.amount )
+					continue;
+
+				const int32 amount = moved.amount;
+
+				pile.amount += amount;
+				storage_stack_favorite( sd, &sd->storage, j, moved );
+				sd->storage.dirty = true;
+				clif_storageitemadded( sd, &pile, j, amount );
+				storage_cell_redit( sd, &sd->storage, j );
+				storage_delitem( sd, &sd->storage, index, amount );
+				return true;
+			}
+		}
+
 		// [Stingor] Lot 5 ter : la partition visée doit avoir une case libre.
 		if( !storage_partition_has_room( *sd, partition ) ){
 			char output[CHAT_SIZE_MAX];
