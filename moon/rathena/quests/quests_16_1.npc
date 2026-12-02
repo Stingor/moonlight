@@ -1896,7 +1896,7 @@ prt_lib,56,61,4	script	Guardian Knight#ep16_roomguard	4_M_CRU,{
 		mes "[Guardian Knight]";
 		mes "Let's me guide you right away,";
 		close2;
-		warp "prt_pri00",60,127;
+		warp "prt_pri00",53,128;
 	}
 	end;
 OnInit:

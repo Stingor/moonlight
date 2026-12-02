@@ -341,7 +341,7 @@ OnMyMobDead:
 	mes "Let's go. I'll guide you.";
 	close2;
 	cutin "",255;
-	warp "1@ecl",146,29;
+	warp "1@ecl",146,30;
 	end;
 }
 	

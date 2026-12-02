@@ -188,7 +188,7 @@ valkyrie,48,86,4	script	Valkyrie#	811,{
 			case 4012:
 			case 4020:
 			case 4021:
-				warp "payon",69,100; break;
+				warp "payon",162,59; break;
 			case 4013:
 			case 4018:
 				warp "morocc",154,50; break;
@@ -376,7 +376,7 @@ valkyrie,44,33,5	script	Teleporter	124,{
 		switch(select("Prontera:Morroc:Payon:Geffen:Alberta:Izlude:Al De Baran:Comodo:Juno")) {
 		case 1: callsub S_Warpchar,"prontera",116,72;
 		case 2: callsub S_Warpchar,"morocc",156,46;
-		case 3: callsub S_Warpchar,"payon",69,100;
+		case 3: callsub S_Warpchar,"payon",162,59;
 		case 4: callsub S_Warpchar,"geffen",120,39;
 		case 5: callsub S_Warpchar,"alberta",117,56;
 		case 6:

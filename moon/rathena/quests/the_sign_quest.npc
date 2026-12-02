@@ -12245,7 +12245,7 @@ OnTouch_:
 	else if (.@geffenia_warp == 3) warp "gefenia03",130,206;
 	else if (.@geffenia_warp == 4) warp "gefenia04",133,88;
 	// Unreachable, but original code is like this [Lemongrass]
-	else warp "geffen",116,115;
+	else warp "geffen",118,115;
 	end;
 
 OnEnable:
