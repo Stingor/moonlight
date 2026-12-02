@@ -1046,9 +1046,10 @@ ACMD_FUNC(speed)
 /**
  * [Stingor] Lot 5 bis : ouvre le coffre, sur la partition `partition` si elle
  * vaut 0..MAX_STORAGE_PARTITION (-1 : celle déjà affichée). Coffre déjà ouvert
- * et partition donnée : il bascule sur elle au lieu de se fermer. Partagée par
+ * et autre partition donnée : il bascule sur elle au lieu de se fermer. Partagée par
  * @storage [p] et @storagealtN (custom/atcommand.inc), qui ouvre la partition N
- * reprise de l'ancien coffre N (lot 8).
+ * reprise de l'ancien coffre N (lot 8). La partition déjà affichée, elle,
+ * referme le coffre : la commande reste une bascule.
  */
 static int32 atcommand_storage_partition( const int32 fd, map_session_data* sd, int32 partition )
 {
@@ -1077,7 +1078,9 @@ static int32 atcommand_storage_partition( const int32 fd, map_session_data* sd, 
 		partition = -1;
 	}
 
-	if (partition >= 0 && sd->state.storage_flag == 1) {
+	// [Stingor] Coffre déjà ouvert : une AUTRE partition y bascule ; celle déjà
+	// affichée le referme, comme @storage sans argument.
+	if (partition >= 0 && sd->state.storage_flag == 1 && partition != sd->storage_partition) {
 		storage_partition_select(sd, static_cast<uint8>(partition));
 		return 0;
 	}
