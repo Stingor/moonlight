@@ -1756,6 +1756,7 @@ bool pc_addautobonus(std::vector<std::shared_ptr<s_autobonus>> &bonus, const cha
 void pc_exeautobonus(map_session_data &sd, std::vector<std::shared_ptr<s_autobonus>> *bonus, std::shared_ptr<s_autobonus> autobonus);
 TIMER_FUNC(pc_endautobonus);
 void pc_delautobonus(map_session_data &sd, std::vector<std::shared_ptr<s_autobonus>> &bonus, bool restore);
+void pc_deleteautobonus_at(map_session_data& sd, uint32 position); // [Stingor] item modifie en place
 
 void pc_bonus(map_session_data *sd, int32 type, int32 val);
 void pc_bonus2(map_session_data *sd, int32 type, int32 type2, int32 val);

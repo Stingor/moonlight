@@ -1317,8 +1317,11 @@ BUILDIN_FUNC(alteritem)
 
 		log_pick_pc(sd, LOG_TYPE_SCRIPT, 1, it);
 		clif_equiplist(sd);
-		if (ep)
+		if (ep) {
+			// Une carte ou une option remplacee laisserait son autobonus en place
+			pc_deleteautobonus_at(*sd, ep);
 			status_calc_pc(sd, SCO_FORCE);
+		}
 
 		script_pushint(st, 1);
 		return SCRIPT_CMD_SUCCESS;

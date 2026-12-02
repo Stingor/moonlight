@@ -13067,6 +13067,21 @@ static void pc_deleteautobonus( std::vector<std::shared_ptr<s_autobonus>>& bonus
 }
 
 /**
+ * [Stingor] Retire les autobonus qui dependent d'une des positions donnees.
+ * Un item modifie en place sans etre desequipe doit passer par ici avant
+ * status_calc_pc : celui-ci garde les entrees inactives, et la deduplication
+ * de pc_addautobonus ne reconnait pas une carte ou une option remplacee.
+ * status_calc_pc reinscrit ensuite celles qui valent toujours.
+ * @param sd: Player data
+ * @param position: Equip positions that are no longer valid
+ */
+void pc_deleteautobonus_at( map_session_data& sd, uint32 position ){
+	pc_deleteautobonus( sd.autobonus, position );
+	pc_deleteautobonus( sd.autobonus2, position );
+	pc_deleteautobonus( sd.autobonus3, position );
+}
+
+/**
  * Recalculate player status on unequip
  * @param sd: Player data
  * @param n: Item inventory index
@@ -13077,9 +13092,7 @@ static void pc_unequipitem_sub(map_session_data *sd, int32 n, int32 flag) {
 	int32 i, iflag;
 	bool status_calc = false;
 
-	pc_deleteautobonus( sd->autobonus, sd->inventory.u.items_inventory[n].equip );
-	pc_deleteautobonus( sd->autobonus2, sd->inventory.u.items_inventory[n].equip );
-	pc_deleteautobonus( sd->autobonus3, sd->inventory.u.items_inventory[n].equip );
+	pc_deleteautobonus_at( *sd, sd->inventory.u.items_inventory[n].equip );
 
 	sd->inventory.u.items_inventory[n].equip = 0;
 	if (!(flag & 4))
