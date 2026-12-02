@@ -6,3 +6,5 @@
 	MF_NOBBRANCH,
 	MF_NOMAIL,
 	MF_NODISGUISE,
+	// L'autodestruction d'un mob n'y touche que ses ennemis (bombes du Lake of Fire)
+	MF_MD_SELFDESTRUCTION,

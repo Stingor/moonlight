@@ -702,9 +702,9 @@ OnTouch:
 		end;
 	case 2:
 		cloakoffnpcself( "Sealing Spirit Stone#life2" );
-		// "Dimensional Prison#1" et "#2" n'existent pas ici : les portes des instances sont
-		// "Lake of Fire#pn_gate" (159,235) et "Hall of Life#pn_hol" (172,235), toujours
-		// visibles (moon/instances/LakeOfFire.npc, HallOfLife.npc) ; elles verifient 12597.
+		// Les portes des instances, "Dimensional Prison#1" (158,235) et "Hall of Life#pn_hol"
+		// (172,235), restent visibles : ce declencheur ne couvre pas leurs cases. Elles
+		// verifient 12597 (moon/instances/LakeOfFire.npc, HallOfLife.npc).
 		end;
 	}
 	end;

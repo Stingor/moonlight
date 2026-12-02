@@ -13,6 +13,7 @@
 	export_constant(MF_NOBBRANCH);
 	export_constant(MF_NOMAIL);
 	export_constant(MF_NODISGUISE);
+	export_constant(MF_MD_SELFDESTRUCTION);
 
 	export_constant(IG_AUTOLOOTRARE);
 	export_constant(IG_SELLITEM);

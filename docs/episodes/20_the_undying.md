@@ -343,6 +343,17 @@ les formules de stats et les portails mobiles du Hall, repris de crazyarashi
 
 Les cartes sont déjà dans le cache.
 
+**Portées le 2026‑11‑30** depuis patnawa (`moon/instances/LakeOfFire.npc`, `HallOfLife.npc`).
+**Lake of Fire refait le 2026‑12‑02** depuis le script de crazyarashi
+([hayakawakaki/rathena-script-collection](https://github.com/hayakawakaki/rathena-script-collection),
+`Garden of Time Instances/Lake_Of_Fire.c`), celui de patnawa ne fonctionnant pas en jeu :
+porte `Dimensional Prison#1` (158,235), 7 pièges `MD_MANASTORM` (22183, ajouté) que le boss
+doit franchir, bombes d'autodestruction pendant l'attirance (mapflag C++
+`MF_MD_SELFDESTRUCTION`), puis arène nord. Les compétences de saison restent aux boss
+(`mob_skill_db`) ; le cycle scripté de l'auteur n'est pas repris. `UMOB_DAMAGETAKEN`
+passe de son échelle 1/10000 à notre pourcentage : 0, 5 à 50 % selon les pièges, 100 %.
+Hall of Life reste la version patnawa.
+
 | Élément | Fichier | Détail |
 |---|---|---|
 | Mobs | `db/import/mobs/hall_of_life.yml` | les 48 `SPIRIT_*` (32 de terrain, 16 des vagues de contamination de `for_dun.npc`), `re_to_prere_mob.py` ; aucune compétence amont. `HEROS_IN_ORB_1` à `_4` et `HEROS_OUT_ORB` : sprites des distributeurs et de l'orbe |

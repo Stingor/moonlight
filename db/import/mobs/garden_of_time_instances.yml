@@ -227,6 +227,42 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+  # Lake of Fire : sprite des pieges (MD_MANASTORM), de hayakawakaki/rathena-script-collection
+  # (GPL-3.0). Jamais invoque ; Resistance, MagicResistance et DamageTaken retires, HP/DEF/MDEF
+  # convertis par tools/util/re_to_prere_mob.py.
+  - Id: 22183
+    AegisName: MD_MANASTORM
+    Name: Mana Storm
+    Level: 275
+    Hp: 520582
+    Attack: 1000
+    Attack2: 1000
+    Defense: 65
+    MagicDefense: 41
+    Str: 200
+    Agi: 200
+    Vit: 200
+    Int: 200
+    Dex: 200
+    Luk: 200
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1000
+    AttackMotion: 1000
+    ClientAttackMotion: 1000
+    DamageMotion: 1000
+    Ai: 06
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
   - Id: 21810
     AegisName: 20TH_GATE_GREEN_S
     Name: NPC

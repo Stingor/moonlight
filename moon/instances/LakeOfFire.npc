@@ -1,442 +1,238 @@
 //===== Moonlight ============================================
 //= Lake of Fire (1@f_lake) : instance du Jardin du Temps (t_garden),
-//= episode 20, instance 91 (60 min), porte a t_garden 159,235.
+//= episode 20, instance 91 (60 min), porte a t_garden 158,235.
 //=
-//= Reprise de patnawa/rathena_pn (npc/custom/instances/LakeOfFire.txt,
-//=   PN Development Team, GPL-3.0-or-later), ecrit en clean-room d'apres
-//=   les regles publiees par Gravity (iRO, update 415). Avis de source
-//=   d'origine conserve ci-dessous.
-//= Ecarts Moonlight [Stingor] (2026-11-30) :
-//= - reset quotidien a 4 h (quete 12611, TimeLimit 4h) au lieu de minuit ;
-//= - plus de reduction de 99 % des degats (UMOB_DAMAGETAKEN) : jamais porte
-//=   ici, les PV des boss sont convertis (db/import/mobs/garden_of_time_instances.yml) ;
-//= - recompense : checkweight2 seul (getinventoryslots n'existe pas ici,
-//=   et la pile Moonlight monte a 99 999) ;
-//= - plus de desactivation des "Dimension Prison#1" amont, absents ici ;
-//= - Warp Agent : INST_LAKE_OF_FIRE renvoie a cette porte.
+//= Auteur : crazyarashi / hayakawakaki, Lake_Of_Fire.c version 1.0,
+//=   https://github.com/hayakawakaki/rathena-script-collection
+//=   (Garden of Time Instances/, GPL-3.0). La porte vient de son
+//=   garden_of_time.txt (Dimensional Prison#1).
+//= Adapte pour Moonlight [Stingor] (2026-12-02) :
+//= - les competences de saison restent aux boss (db/import/mob_skill_db.txt) :
+//=   le cycle scripte d'origine (lf_season_skill) n'est pas repris ;
+//= - UMOB_DAMAGETAKEN est en pourcentage ici (1/10000 chez l'auteur), et les PV
+//=   des boss sont convertis : 0 pendant l'attirance, 5 a 50 % selon les pieges,
+//=   100 % dans l'arene ;
+//= - reset quotidien a 4 h, porte par la quete 12611 (TimeLimit 4h) ;
+//= - porte toujours visible : le declencheur du Jardin ne couvre pas sa case ;
+//= - noms des boss du mob_db Moonlight.
 //============================================================
 
-// ============================================================================
-//  PN  /  SERVER SCRIPTS
-//  LakeOfFire.txt
-// ----------------------------------------------------------------------------
-//  Project contributions: (C) 2026 PN Development Team
-//  License for project contributions: GPL-3.0-or-later; see LICENSE.
-//  Source: https://github.com/patnawa/rathena_pn/blob/main/npc/custom/instances/LakeOfFire.txt
-//  Existing upstream authors, notices and other rights are retained.
-// ============================================================================
-
-//===== rAthena Script =======================================
-//= Garden of Time: Lake of Fire
-//===== License: =============================================
-//= Copyright (C) rAthena contributors. GPL-3.0-or-later.
-//===== Description: =========================================
-//= Clean-room party-instance controller based on published
-//= reference server and official Gravity mechanics:
-//= - Base level 250+, Garden access quest, daily reset.
-//= - One random seasonal divine beast and a 60-minute limit.
-//= - Invulnerable lure phase with eight one-use traps.
-//= - Five-second groggy windows and a final combat arena.
-//= - Bosses reject five listed debuffs.
-//= - Per-character exit claim with account-scoped full reward.
-//= Public references (retrieved 2026-09-04):
-//= https://iro.ragnarokonline.com/news/updatedetail.aspx?id=415&p=1
-//= Seven coordinates are corroborated by public server guides.
-//= The eighth is read from the current reference server trap map; it was
-//= added after older seven-trap regional implementations.
-//= #PNLake_FullRewardToken uses the login-account scope.
-//============================================================
-
-// [Stingor] poids et cases libres : checkweight2 suffit.
-function	script	F_PNLake_CanGrant	{
-	.@n = getarg(2);
-	if (.@n < 1 || .@n > 3)
-		return 0;
-	copyarray .@grant_ids[0], getarg(0), .@n;
-	copyarray .@grant_amounts[0], getarg(1), .@n;
-	return checkweight2(.@grant_ids, .@grant_amounts);
-}
-
-// [Stingor] prochain 04:00, heure du serveur (reset quotidien Moonlight).
-function	script	F_PNLake_NextReset	{
-	.@elapsed = gettime(DT_HOUR) * 3600 + gettime(DT_MINUTE) * 60 + gettime(DT_SECOND) - 4 * 3600;
-	if (.@elapsed < 0)
-		.@elapsed += 86400;
-	return gettimetick(2) + 86400 - .@elapsed;
-}
-
-function	script	F_LakeOfFirePortal	{
-	.@instance$ = "Lake of Fire";
-	.@now = gettimetick(2);
-	.@party = getcharid(1);
-	.@iid = instance_id(IM_PARTY);
-
-	if (BaseLevel < 250) {
-		mes "[Dimension Prison]";
-		mes "Only adventurers of Base Level 250 or higher can stabilize this passage.";
-		close;
-	}
+t_garden,158,235,2	script	Dimensional Prison#1	GATE_SKYBLUE,{
 	if (isbegin_quest(12597) != 2) {
-		mes "[Dimension Prison]";
-		mes "Your name is not yet on the Garden of Time access list.";
+		mes "^0000ffYou have not completed all the steps required for entry. Please check the sealing spirit stone again.^000000";
 		close;
 	}
-	if (!.@party) {
-		mes "[Dimension Prison]";
-		mes "Form a party first. A one-person party is acceptable.";
+	if (checkweight(1201,1) == 0) {
+		mes "^ff0000It seems that there are too many types and weights of items. Please organize your inventory.^000000";
 		close;
 	}
-
-	if (PNLake_NextEntry && PNLake_NextEntry <= .@now) {
-		PNLake_NextEntry = 0;
-		if (isbegin_quest(12611) > 0)
+	if (getcharid(1) < 1) {
+		mes "^0000ffThe party leader must finish preparing for the MD entry before interacting with the gate.^000000";
+		close;
+	}
+	switch (checkquest(12611, PLAYTIME)) {
+		case -1:
+			break;
+		case 0:
+		case 1:
+			mes "^0000ffYou need more time before entering the dungeon.^000000";
+			close;
+		case 2:
 			erasequest 12611;
+			break;
 	}
-
-	if (.@iid && instance_live_info(ILI_NAME,.@iid) == .@instance$) {
-		.@token = getinstancevar('run_token,.@iid);
-		.@reserved = (PNLake_ReservedInstance == .@iid && PNLake_ReservedToken == .@token);
-		.@returning = (PNLake_ActiveInstance == .@iid && PNLake_ActiveToken == .@token);
-		if (!.@reserved && !.@returning) {
-			mes "[Dimension Prison]";
-			mes "This expedition was reserved before you joined the party.";
-			close;
-		}
-		if (!.@returning && PNLake_NextEntry > .@now) {
-			mes "[Dimension Prison]";
-			mes "The prison will recognize you again after the next 04:00 reset.";
-			close;
-		}
-		if (instance_enter(.@instance$,-1,-1,getcharid(0),.@iid) != IE_OK) {
-			mes "[Dimension Prison]";
-			mes "The passage did not respond. Please try again.";
-			close;
-		}
-		if (!.@returning) {
-			PNLake_ActiveInstance = .@iid;
-			PNLake_ActiveToken = .@token;
-			PNLake_NextEntry = callfunc("F_PNLake_NextReset");
-			if (isbegin_quest(12611) > 0)
-				erasequest 12611;
-			setquest 12611;
-			for (.@quest = 12613; .@quest <= 12616; ++.@quest) {
-				if (isbegin_quest(.@quest) > 0)
-					erasequest .@quest;
-			}
-			setquest getinstancevar('boss_quest,.@iid);
-		}
+	.@md_name$ = "Lake of Fire";
+	.@active = (instance_live_info(ILI_NAME, instance_id(IM_PARTY)) == .@md_name$);
+	if (!.@active && is_party_leader()) {
+		if (select("Cancel", "Get permission to the Lake of Fire") == 1)
+			end;
+		if (instance_create(.@md_name$) == -3)
+			instance_warning(2, .@md_name$);
 		end;
 	}
-
-	if (.@iid) {
-		mes "[Dimension Prison]";
-		mes "Your party already owns another memorial dungeon: ^0000FF" + instance_live_info(ILI_NAME,.@iid) + "^000000.";
+	if (!.@active) {
+		mes "^0000ffThe party leader must finish preparing for the MD entry before interacting with the gate.^000000";
 		close;
 	}
-	if (!is_party_leader()) {
-		mes "[Dimension Prison]";
-		mes "Only the party leader may reserve the Lake of Fire.";
+	if (select("Cancel", "Enter the Lake of Fire") == 1)
+		end;
+	if (instance_enter(.@md_name$) != IE_OK) {
+		mes "^0000ffThe party leader must finish preparing for the MD entry before interacting with the gate.^000000";
 		close;
 	}
-	if (PNLake_NextEntry > .@now) {
-		mes "[Dimension Prison]";
-		mes "You may enter again after the next 04:00 reset.";
-		close;
+	setquest 12611;
+	for (.@i = 12613; .@i <= 12616; ++.@i) {
+		if (isbegin_quest(.@i) > 0)
+			erasequest .@i;
 	}
-
-	mes "[Dimension Prison]";
-	mes "A random divine beast waits beyond the seal. Lure it through all eight traps before fighting it.";
-	mes "The reservation lasts 60 minutes and entry is limited to the current party roster.";
-	next;
-	.@choice = select("Validate the party and reserve.:Review the rules.:Cancel.");
-	if (.@choice == 2) {
-		mes "[Dimension Prison]";
-		mes "The beast is immune during the lure phase. Each unused trap activates automatically when the beast comes within four cells.";
-		mes "After all eight traps trigger, living party members and the beast move to the northern arena.";
-		mes "Use the exit after victory to receive the individual reward.";
-		close;
-	}
-	if (.@choice == 3)
-		close;
-
-	getpartymember .@party,1;
-	.@count = $@partymembercount;
-	copyarray .@cid[0],$@partymembercid[0],.@count;
-	getpartymember .@party,2;
-	copyarray .@aid[0],$@partymemberaid[0],.@count;
-	.@caller_aid = getcharid(3);
-	.@invalid$ = "";
-	for (.@i = 0; .@i < .@count; ++.@i) {
-		if (!isloggedin(.@aid[.@i],.@cid[.@i]) || !attachrid(.@aid[.@i])) {
-			.@invalid$ = "Every party member must be online for reservation.";
-			break;
-		}
-		if (getcharid(0) != .@cid[.@i] || getcharid(1) != .@party) {
-			.@invalid$ = "The online party roster changed during validation.";
-			break;
-		}
-		if (BaseLevel < 250) {
-			.@invalid$ = strcharinfo(0) + " is below Base Level 250.";
-			break;
-		}
-		if (isbegin_quest(12597) != 2) {
-			.@invalid$ = strcharinfo(0) + " has not completed Garden access registration.";
-			break;
-		}
-		if (PNLake_NextEntry && PNLake_NextEntry <= .@now) {
-			PNLake_NextEntry = 0;
-			if (isbegin_quest(12611) > 0)
-				erasequest 12611;
-		}
-		if (PNLake_NextEntry > .@now) {
-			.@invalid$ = strcharinfo(0) + " is still on the daily Lake of Fire cooldown.";
-			break;
-		}
-	}
-	attachrid .@caller_aid;
-	if (.@invalid$ != "") {
-		mes "[Dimension Prison]";
-		mes .@invalid$;
-		close;
-	}
-
-	.@created = instance_create(.@instance$,IM_PARTY,.@party);
-	if (.@created < 1) {
-		mes "[Dimension Prison]";
-		mes "The reservation failed (code " + .@created + ").";
-		close;
-	}
-	.@token = gettimetick(2);
-	setinstancevar 'run_token,.@token,.@created;
-	setinstancevar 'party_id,.@party,.@created;
-	for (.@i = 0; .@i < .@count; ++.@i) {
-		if (isloggedin(.@aid[.@i],.@cid[.@i]) && attachrid(.@aid[.@i])) {
-			PNLake_ReservedInstance = .@created;
-			PNLake_ReservedToken = .@token;
-		}
-	}
-	attachrid .@caller_aid;
-	mes "[Dimension Prison]";
-	mes "The Lake of Fire is reserved. Use the gate again to enter.";
-	close;
-}
-
-t_garden,159,235,2	script	Lake of Fire#pn_gate	GATE_SKYBLUE,{
-	callfunc "F_LakeOfFirePortal";
+	mapannounce "t_garden", "The adventurer " + strcharinfo(0) + " is entering the " + .@md_name$ + ".", BC_MAP, 0xFFAA00;
 	end;
 }
 
-1@f_lake,16,192,4	script	Imprisoned Beast#pn_lake	4_ENERGY_RED,{
-	if ('stage) {
-		mes "[Seasonal Seal]";
-		mes "The divine beast has already awakened.";
-		close;
-	}
-	if (PNLake_ActiveInstance != instance_id() || PNLake_ActiveToken != 'run_token) {
-		mes "[Seasonal Seal]";
-		mes "The seal does not recognize you as a registered entrant.";
-		close;
-	}
-	mes "[Seasonal Seal]";
-	mes "The " + 'boss_name$ + " is imprisoned here. Once awakened, it cannot be harmed until all eight traps have reduced its protection.";
-	next;
-	if (select("Awaken the divine beast.:Wait.") == 2)
-		close;
-	close2;
-	disablenpc instance_npcname(strnpcinfo(0));
-	donpcevent instance_npcname("#PNLake_Control") + "::OnStart";
-	end;
-
-OnInstanceInit:
-	end;
-}
-
-1@f_lake,25,151,0	script	#PNLake_Trap1	4_ENERGY_RED,{ end; }
-1@f_lake,95,182,0	script	#PNLake_Trap2	4_ENERGY_RED,{ end; }
-1@f_lake,51,93,0	script	#PNLake_Trap3	4_ENERGY_RED,{ end; }
-1@f_lake,91,56,0	script	#PNLake_Trap4	4_ENERGY_RED,{ end; }
-1@f_lake,129,58,0	script	#PNLake_Trap5	4_ENERGY_RED,{ end; }
-1@f_lake,93,35,0	script	#PNLake_Trap6	4_ENERGY_RED,{ end; }
-1@f_lake,43,34,0	script	#PNLake_Trap7	4_ENERGY_RED,{ end; }
-1@f_lake,22,20,0	script	#PNLake_Trap8	4_ENERGY_RED,{ end; }
-
-1@f_lake,1,1,0	script	#PNLake_Control	-1,{
+1@f_lake,1,1,0	script	lake_of_fire	-1,{
 	end;
 
 OnInstanceInit:
 	'map$ = instance_mapname("1@f_lake");
-	'boss_index = rand(4);
-	setarray .@boss_id[0],22177,22178,22179,22180;
-	setarray .@boss_quest[0],12613,12614,12615,12616;
-	setarray .@energy[0],1001440,1001441,1001442,1001443;
-	setarray .@name$[0],"Floral Pegasus","Coral Marine","Maple Tree","Monarch Penguin";
-	'boss_id = .@boss_id['boss_index];
-	'boss_quest = .@boss_quest['boss_index];
-	'energy_item = .@energy['boss_index];
-	'boss_name$ = .@name$['boss_index];
-	if (!'run_token)
-		'run_token = gettimetick(2);
-	'stage = 0;
-	'trap_mask = 0;
-	'trap_count = 0;
-	disablenpc instance_npcname("Lake Exit#pn_lake");
-	for (.@i = 1; .@i <= 8; ++.@i)
-		disablenpc instance_npcname("#PNLake_Trap" + .@i);
-	initnpctimer;
+	setmapflag 'map$, MF_NOLOOT, true;
+	'control = 0;
+	'event = 0;
+	'gid = 0;
+	'traps = 0;
+	'boss_id = rand(22177, 22180);
+	switch ('boss_id) {
+		case 22177: 'boss_name$ = "Floral Pegasus"; 'qid = 12613; 'energy = 1001440; break;
+		case 22178: 'boss_name$ = "Coral Marine"; 'qid = 12614; 'energy = 1001441; break;
+		case 22179: 'boss_name$ = "Maple Tree"; 'qid = 12615; 'energy = 1001442; break;
+		case 22180: 'boss_name$ = "Monarch Penguin"; 'qid = 12616; 'energy = 1001443; break;
+	}
+	instance_event("lake_of_fire", "OnEvent", false);
 	end;
 
-OnStart:
-	if ('stage)
-		end;
-	'stage = 1;
-	monster 'map$,16,192,'boss_name$,'boss_id,1,instance_npcname(strnpcinfo(0)) + "::OnBossDead";
-	'boss_gid = $@mobid[0];
-	getunitdata 'boss_gid,.@data;
-	'boss_mode = .@data[UMOB_MODE];
-	// Seasonal combat begins only after the eight-trap lure is complete.
-	setunitdata 'boss_gid,UMOB_MODE,'boss_mode | MD_NOCAST;
-	setunitdata 'boss_gid,UMOB_DMGIMMUNE,true;
-	for (.@i = 1; .@i <= 8; ++.@i)
-		enablenpc instance_npcname("#PNLake_Trap" + .@i);
-	instance_announce instance_id(),"The " + 'boss_name$ + " has awakened. Lure it through all eight traps.",bc_map,0xFF7733;
-	donpcevent instance_npcname(strnpcinfo(0)) + "::OnMonitor";
-	end;
-
-OnMonitor:
-	setarray .@tx[0],25,95,51,91,129,93,43,22;
-	setarray .@ty[0],151,182,93,56,58,35,34,20;
-	while (('stage == 1 || 'stage == 2) && unitexists('boss_gid)) {
-		sleep 500;
-		if (('stage != 1 && 'stage != 2) || !unitexists('boss_gid))
-			end;
-		sc_end SC_RAID,'boss_gid;
-		sc_end SC_DARKCROW,'boss_gid;
-		sc_end SC_RUSH_QUAKE1,'boss_gid;
-		sc_end SC_SPORE_EXPLOSION,'boss_gid;
-		sc_end SC_HOLY_OIL,'boss_gid;
-		if ('stage == 2)
-			continue;
-		getunitdata 'boss_gid,.@data;
-		for (.@i = 0; .@i < 8; ++.@i) {
-			if ('trap_mask & (1 << .@i))
-				continue;
-			if (distance(.@data[UMOB_X],.@data[UMOB_Y],.@tx[.@i],.@ty[.@i]) > 4)
-				continue;
-			'trap_mask |= (1 << .@i);
-			++'trap_count;
-			disablenpc instance_npcname("#PNLake_Trap" + (.@i + 1));
-			unitskilluseid 'boss_gid,"NPC_GROGGY_ON",5,'boss_gid,-10000;
-			instance_announce instance_id(),"Trap " + 'trap_count + " of 8 has broken part of the divine protection.",bc_map,0x66FFCC;
-			if ('trap_count == 8) {
-				'stage = 2;
-				sc_end SC_GROGGY,'boss_gid;
-				setunitdata 'boss_gid,UMOB_DMGIMMUNE,false;
-				setunitdata 'boss_gid,UMOB_MODE,'boss_mode;
-				instance_warpall 'map$,176,155,instance_id(),IWA_NOTDEAD;
-				unitwarp 'boss_gid,'map$,176,163;
-				instance_announce instance_id(),"All eight traps are active. The beast is vulnerable in the northern arena.",bc_map,0x66FF66;
-				break;
-			}
+OnEvent:
+	.@event = ++'event;
+	switch (.@event) {
+		case 1:
+			++'control;
+			instance_enable("#boss_control_lake", true);
+			instance_enable("#q_control", true);
+			setnpcdisplay(instance_npcname("#boss_control_lake"), "", 'boss_id);
 			break;
-		}
+
+		case 2:
+			++'control;
+			instance_enable("#q_control", false);
+			sleep 2000;
+			instance_announce instance_id(IM_PARTY), 'boss_name$ + ": Mortals, are you here to harm her? To think that a mortal would dare challenge her authority!", BC_MAP, 0x33FFCC;
+			sleep 2000;
+			.@npc$ = instance_npcname("#boss_control_lake");
+			specialeffect EF_BEGINSPELL6, AREA, .@npc$;
+			sleep 2000;
+			specialeffect EF_SCREEN_QUAKE, AREA, .@npc$;
+			// Le PNJ repasse en CLEAR_NPC avant d'etre desactive.
+			setnpcdisplay(.@npc$, "", CLEAR_NPC);
+			instance_enable("#boss_control_lake", false);
+			monster 'map$, 16, 192, 'boss_name$, 'boss_id, 1, instance_npcname(strnpcinfo(0)) + "::OnBossKill";
+			'gid = $@mobid[0];
+			setunitdata 'gid, UMOB_DAMAGETAKEN, 0;
+			instance_event(strnpcinfo(0), "OnSummonBombs", false);
+			for (.@i = 1; .@i <= 7; ++.@i)
+				instance_enable("#lf_trap_" + .@i, true);
+			break;
+
+		case 3:
+			++'control;
+			sleep 2000;
+			instance_announce instance_id(IM_PARTY), 'boss_name$ + ": You are wishing to end this in bloodshed. Very well, I shall grant your wish!", BC_MAP, 0x33FFCC;
+			unitwarp 'gid, 'map$, 176, 163;
+			setunitdata 'gid, UMOB_DAMAGETAKEN, 100;
+			sleep 2000;
+			setmapflag 'map$, MF_NOLOOT, false;
+			instance_warpall 'map$, 176, 163, instance_id(), IWA_NOTDEAD;
+			sleep 2000;
+			instance_announce instance_id(IM_PARTY), "The endless power that once overflowed from the divine beast's body has disappeared.", BC_MAP, 0x33FFCC;
+			break;
 	}
 	end;
 
-OnBossDead:
-	if ('stage < 2)
+OnBossKill:
+	if ('control < 3)
+		++'control;
+	instance_warpall 'map$, 176, 163, instance_id(), IWA_NOTDEAD;
+	instance_enable("#lf_end_npc", true);
+	end;
+
+// Pendant l'attirance, des bombes invisibles eclatent autour du boss.
+OnSummonBombs:
+	sleep 1000;
+	.@event$ = instance_npcname(strnpcinfo(0)) + "::OnBombDead";
+	while ('control < 3) {
+		if (!unitexists('gid))
+			end;
+		for (.@i = 0; .@i < 5; ++.@i) {
+			sleep 350;
+			if (!unitexists('gid))
+				end;
+			getunitdata 'gid, .@data;
+			areamonster 'map$, .@data[UMOB_X] - 8, .@data[UMOB_Y] - 8, .@data[UMOB_X] + 8, .@data[UMOB_Y] + 8, "", 2337, 1, .@event$;
+			setunitdata $@mobid[0], UMOB_MAXHP, 5000;
+			setunitdata $@mobid[0], UMOB_HP, 5000;
+			setunitdata $@mobid[0], UMOB_MODE, MD_NOCAST;
+			setunitdata $@mobid[0], UMOB_DMGIMMUNE, true;
+			unitskilluseid $@mobid[0], "NPC_INVISIBLE", 1, $@mobid[0], -10000;
+			unitskilluseid $@mobid[0], "NPC_SELFDESTRUCTION", 1, $@mobid[0], -10000;
+		}
+		sleep 1000;
+	}
+	killmonster 'map$, .@event$;
+OnBombDead:
+	end;
+}
+
+1@f_lake,23,192,2	script(DISABLED)	#q_control	HIDDEN_WARP_NPC,2,2,{
+	end;
+
+OnTouch:
+	if (isbegin_quest('qid) > 0)
 		end;
-	'stage = 3;
-	'boss_gid = 0;
-	enablenpc instance_npcname("Lake Exit#pn_lake");
-	instance_announce instance_id(),"The " + 'boss_name$ + " has fallen. Use the exit in the northern arena to claim your reward.",bc_map,0xFFFF66;
-	end;
-
-OnTimer3300000:
-	instance_announce instance_id(),"Lake of Fire: 5 minutes remain.",bc_map,0xFFAA33;
-	end;
-
-OnTimer3540000:
-	instance_announce instance_id(),"Lake of Fire: 1 minute remains.",bc_map,0xFF3333;
-	end;
-
-OnTimer3600000:
-	instance_announce instance_id(),"The dimensional passage has collapsed.",bc_map,0xFF3333;
-	instance_warpall "t_garden",159,231,instance_id();
-	instance_destroy;
+	setquest 'qid;
 	end;
 }
 
-1@f_lake,176,166,4	script	Lake Exit#pn_lake	PORTAL,{
-	if ('stage != 3) {
-		mes "[Dimensional Exit]";
-		mes "The exit is still sealed.";
-		close;
-	}
-	if (PNLake_ActiveInstance != instance_id() || PNLake_ActiveToken != 'run_token) {
-		mes "[Dimensional Exit]";
-		mes "Only a registered entrant may use this reward passage.";
-		close;
-	}
-	if (PNLake_ClaimToken == 'run_token) {
-		mes "[Dimensional Exit]";
-		mes "You already claimed this expedition's reward.";
-		next;
-		if (select("Leave the instance.:Stay.") == 1) {
-			PNLake_ActiveInstance = 0;
-			PNLake_ActiveToken = 0;
-			PNLake_ReservedInstance = 0;
-			PNLake_ReservedToken = 0;
-			warp "t_garden",159,231;
-		}
-		close;
-	}
-	.@full = (#PNLake_FullRewardToken != 'run_token);
-	if (.@full) {
-		setarray .@item[0],1001415,1001414,'energy_item;
-		setarray .@amount[0],1,30,15;
-	} else {
-		setarray .@item[0],1001414,'energy_item;
-		setarray .@amount[0],10,5;
-	}
-	if (!callfunc("F_PNLake_CanGrant",.@item,.@amount,getarraysize(.@item))) {
-		mes "[Dimensional Exit]";
-		mes "Make enough inventory room and weight capacity for the reward, then try again.";
-		close;
-	}
-	mes "[Dimensional Exit]";
-	if (.@full)
-		mes "Leave the Lake of Fire and receive your full reward?";
-	else
-		mes "Leave the Lake of Fire and receive your additional-account-character reward?";
+1@f_lake,16,192,5	script(DISABLED)	#boss_control_lake	CLEAR_NPC,{
+	if (!is_party_leader())
+		end;
+	if ('control > 1)
+		end;
+	mes "^0000ff" + 'boss_name$ + " took a glance at you and closed its eyes again briefly. It seems to be not interested in you.^000000";
 	next;
-	if (select("Claim and leave.:Stay.") == 2)
-		close;
-	// The confirmation yields. Revalidate this run and the complete reward before granting.
-	if ('stage != 3 || PNLake_ActiveInstance != instance_id() || PNLake_ActiveToken != 'run_token
-		|| PNLake_ClaimToken == 'run_token || .@full != (#PNLake_FullRewardToken != 'run_token)) {
-		mes "Your reward eligibility changed. Reopen the passage to check your current reward.";
-		close;
-	}
-	if (!callfunc("F_PNLake_CanGrant",.@item,.@amount,getarraysize(.@item))) {
-		mes "Make room for every reward, then try again. Your claim is still available.";
-		close;
-	}
-	for (.@i = 0; .@i < getarraysize(.@item); ++.@i)
-		getitem .@item[.@i],.@amount[.@i];
-	if (.@full)
-		#PNLake_FullRewardToken = 'run_token;
-	PNLake_ClaimToken = 'run_token;
-	if (isbegin_quest('boss_quest) == 1)
-		completequest 'boss_quest;
-	PNLake_ActiveInstance = 0;
-	PNLake_ActiveToken = 0;
-	PNLake_ReservedInstance = 0;
-	PNLake_ReservedToken = 0;
+	if (select("End conversation", "Challenge the divine beast") == 1)
+		end;
 	close2;
-	warp "t_garden",159,231;
-	end;
-
-OnInstanceInit:
-	disablenpc instance_npcname(strnpcinfo(0));
+	instance_event("lake_of_fire", "OnEvent", false);
 	end;
 }
+
+// Chaque piege franchi par le boss l'etourdit et entame sa protection.
+1@f_lake,24,154,5	script(DISABLED)	#lf_trap_1	MD_MANASTORM,1,1,{
+	end;
+
+OnTouchNPC:
+	if (getattachedrid() != 'gid)
+		end;
+	.@current = ++'traps;
+	unitskilluseid 'gid, "NPC_GROGGY_ON", 3, 'gid, -10000;
+	specialeffect EF_GUARD2;
+	instance_enable(strnpcinfo(0), false);
+	instance_announce instance_id(IM_PARTY), 'boss_name$ + " has lost its defense due to the influence of the Lake of Fire barriers!", BC_MAP, 0x33FFCC;
+	setarray .@taken[1], 5, 10, 20, 30, 40, 50;
+	if (.@current < 7)
+		setunitdata 'gid, UMOB_DAMAGETAKEN, .@taken[.@current];
+	else
+		instance_event("lake_of_fire", "OnEvent", false);
+	end;
+}
+
+1@f_lake,95,182,5	duplicate(#lf_trap_1)	#lf_trap_2	MD_MANASTORM,1,1
+1@f_lake,51,93,5	duplicate(#lf_trap_1)	#lf_trap_3	MD_MANASTORM,1,1
+1@f_lake,93,58,5	duplicate(#lf_trap_1)	#lf_trap_4	MD_MANASTORM,1,1
+1@f_lake,129,58,5	duplicate(#lf_trap_1)	#lf_trap_5	MD_MANASTORM,1,1
+1@f_lake,94,35,5	duplicate(#lf_trap_1)	#lf_trap_6	MD_MANASTORM,1,1
+1@f_lake,43,35,5	duplicate(#lf_trap_1)	#lf_trap_7	MD_MANASTORM,1,1
+
+1@f_lake,176,166,6	script(DISABLED)	#lf_end_npc	PORTAL,{
+	if (checkquest('qid, HUNTING) == 2) {
+		erasequest 'qid;
+		getitem 'energy, 5;
+		getitem 1001414, 10;
+		getitem 1001415, 1;
+	}
+	mes "^0000cdDo you want to leave the prison?^000000";
+	next;
+	if (select("Cancel", "Leave") == 1)
+		end;
+	warp "t_garden", 166, 230;
+	end;
+}
+
+1@f_lake	mapflag	md_selfdestruction

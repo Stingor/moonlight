@@ -28,7 +28,9 @@ void SkillSuicideBombing::castendNoDamageId(block_list *src, block_list *target,
 
 	//Self Destruction hits everyone in range (allies+enemies)
 	//Except for Summoned Marine spheres on non-versus maps, where it's just enemies and your own slaves.
-	if ((md == nullptr || md->special_state.ai == AI_SPHERE) && !map_flag_vs(src->m)) {
+	// Sous MF_MD_SELFDESTRUCTION, un mob n'y touche que ses ennemis. [Stingor]
+	if (((md == nullptr || md->special_state.ai == AI_SPHERE) && !map_flag_vs(src->m))
+		|| (md != nullptr && map_getmapflag(src->m, MF_MD_SELFDESTRUCTION))) {
 		// Enable Marine Spheres to damage own Homunculus and summons outside PVP
 		if (battle_config.alchemist_summon_setting&8)
 			i = BCT_ENEMY|BCT_SLAVE;
