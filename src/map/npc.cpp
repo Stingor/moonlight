@@ -3370,10 +3370,9 @@ e_purchase_result npc_barter_purchase( map_session_data& sd, std::shared_ptr<s_n
 							continue;
 						}
 
-						// Server is configured to hide favorite items on selling
-						if( battle_config.hide_fav_sell && sd.inventory.u.items_inventory[j].favorite != 0 ){
-							continue;
-						}
+						// [Stingor] Une pile favorite compte : hide_fav_sell protège de la vente,
+						// pas du troc, où le joueur voit et confirme ce qu'il dépense. Un
+						// équipement favori, lui, reste écarté plus bas.
 
 						// Actually stackable items should never be refinable, but who knows...
 						if( requirement->refine >= 0 && sd.inventory.u.items_inventory[j].refine != requirement->refine ){
