@@ -68,22 +68,23 @@ ACMD_FUNC(jobchange)
 /*==========================================
  * @storeall by [MouseJstr]
  * Put everything into storage
- * [Stingor] num == 0/empty -> storage standard, num == 1~5 -> storage alternatif correspondant
+ * [Stingor] Lot 5 bis : @storeall [partition]. Sans argument, dans la partition
+ * affichée ; avec, dans la partition donnée (0 = non classé), qui devient celle
+ * affichée. Les storages alternatifs ont rejoint le storage (lot 8).
  *------------------------------------------*/
 ACMD_FUNC(storeall)
 {
-	int32 num = 0;
-	const char* text;
+	int32 partition = -1;
 	nullpo_retr(-1, sd);
 
-	if (message && *message)
-		sscanf(message, "%11d", &num);
+	if (message && *message) {
+		if (sscanf(message, "%11d", &partition) != 1 || partition < 0 || partition > MAX_STORAGE_PARTITION) {
+			char output[CHAT_SIZE_MAX];
 
-	if (num < 0 || num > 5 || (num > 0 && !storage_exists((uint8)num))) {
-		text = atcommand_help_string(command);
-		if (text)
-			clif_displaymessage(fd, text);
-		return -1;
+			safesnprintf(output, sizeof(output), msg_txt(sd,1885), MAX_STORAGE_PARTITION); // Partition du coffre : 0 (non classe) a %d.
+			clif_displaymessage(fd, output);
+			return -1;
+		}
 	}
 
 	if (pc_istrading2(sd)) {
@@ -101,33 +102,24 @@ ACMD_FUNC(storeall)
 		return -1;
 	}
 
-	if (num > 0) { // [Stingor] Storage alternatif
-		// [Stingor] Un drapeau arme sans chargement en vol est un reste (reponse jamais
-		// arrivee ou sans ouverture) : il ne bloque plus la commande, qui le rearme.
-		if (sd->state.pending_storeall && storage_premiumStorage_loading(sd)) {
-			clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
-			return -1;
-		}
+	if (partition > 0 && !sd->storage_partitions[partition].defined) {
+		char output[CHAT_SIZE_MAX];
 
-		// storage_premiumStorage_load() may only fire an async request to the char-server
-		// when switching to a storage number that isn't already cached: the transfer itself
-		// is deferred to storage_premiumStorage_open(), which runs once it's truly loaded,
-		// whether that happens synchronously (right here) or later (async response).
-		sd->state.pending_storeall = true;
-
-		if (storage_premiumStorage_load(sd, (uint8)num, STOR_MODE_PUT) == 0) {
-			sd->state.pending_storeall = false;
-			clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
-			return -1;
-		}
-
-		return 0;
+		safesnprintf(output, sizeof(output), msg_txt(sd,1887), partition); // La partition %d n'existe pas.
+		clif_displaymessage(fd, output);
+		return -1;
 	}
+	if (partition >= 0)
+		sd->storage_partition = static_cast<uint8>(partition);
 
 	if( storage_storageopen(sd) ) {
 		clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
 		return -1;
 	}
+
+	// [Stingor] R5 : le premier refus (coffre ou partition pleine, pile pleine)
+	// est dit une fois, à la place de « All items stored. ».
+	enum e_storage_add refused = STORAGE_ADD_OK;
 
 	for (int32 i = 0; i < MAX_INVENTORY; i++) {
 		if (sd->inventory.u.items_inventory[i].amount) { // [Stingor]
@@ -135,14 +127,22 @@ ACMD_FUNC(storeall)
 			// un refus ecrit par pile.
 			if (pc_item_is_quest(sd->inventory_data[i]))
 				continue;
-			if(sd->inventory.u.items_inventory[i].equip == 0 && !sd->inventory.u.items_inventory[i].favorite)
-			storage_storageadd(sd, &sd->storage, i, sd->inventory.u.items_inventory[i].amount);
+			if(sd->inventory.u.items_inventory[i].equip == 0 && !sd->inventory.u.items_inventory[i].favorite) {
+				const enum e_storage_add result = storage_storageadd(sd, &sd->storage, i, sd->inventory.u.items_inventory[i].amount);
+
+				if (refused == STORAGE_ADD_OK && result != STORAGE_ADD_OK && result != STORAGE_ADD_INVALID)
+					refused = result;
+			}
 		}
 	}
 
+	if (refused != STORAGE_ADD_OK)
+		storage_add_refused_message(*sd, sd->storage, refused);
+
 	storage_storageclose(sd);
 
-	clif_displaymessage(fd, msg_txt(sd,1162)); // All items stored.
+	if (refused == STORAGE_ADD_OK)
+		clif_displaymessage(fd, msg_txt(sd,1162)); // All items stored.
 
 	return 0;
 }
@@ -162,7 +162,9 @@ ACMD_FUNC(clearstorage)
 		return -1;
 	}
 
-	j = sd->storage.amount;
+	// [Stingor] Tout le tableau : un coffre fusionne (lot 8) a des trous, et
+	// storage_delitem ignore une case vide.
+	j = ARRAYLENGTH(sd->storage.items);
 	for (i = 0; i < j; ++i) {
 		storage_delitem(sd, &sd->storage, i, sd->storage.items[i].amount);
 	}
@@ -1114,35 +1116,21 @@ ACMD_FUNC(storagealt)
 {
 	nullpo_retr(-1, sd);
 
-	if (pc_istrading2(sd)) {
-		clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
-		return -1;
+	// [Stingor] Lot 5 bis : @storagealtN ouvre la partition N du storage. Le lot 8
+	// y a range le contenu de l'ancien storage alternatif N (partition_id = ancien
+	// stor_id) : les habitudes des joueurs restent justes. Le numero vient du nom
+	// de la commande, alias resolu (ex: "cardstorage" -> "storagealt5").
+	const char *resolved = atcommand_alias_db.checkAlias(command + 1);
+	int32 partition = -1; // sans chiffre : la partition deja affichee (R5)
+
+	for (const char *p = resolved; *p; ++p) {
+		if (*p >= '1' && *p <= '9') {
+			partition = *p - '0';
+			break;
+		}
 	}
 
-	if (sd->state.storage_flag == 2) {
-		clif_displaymessage(fd, msg_txt(sd,251)); // You have already opened your guild storage. Close it first.
-		return -1;
-	}
-
-	if (sd->state.storage_flag == 1) {
-		storage_storageclose(sd);
-		return 0;
-	}
-	if (sd->state.storage_flag == 3) {
-		storage_premiumStorage_close(sd);
-		return 0;
-	}
-
-	// [Stingor] Lot 8 : les storages alternatifs 1 a 5 ont rejoint le storage
-	// (docs/plan-storage-etendu.md). La commande, et ses alias que les joueurs
-	// ont dans les doigts, ouvrent donc le storage, et le disent.
-	if (storage_storageopen(sd) != 0) {
-		clif_displaymessage(fd, msg_txt(sd,1161)); // You currently cannot open your storage.
-		return -1;
-	}
-	clif_displaymessage(fd, msg_txt(sd,1850)); // Les storages alternatifs ont rejoint votre storage.
-
-	return 0;
+	return atcommand_storage_partition(fd, sd, partition);
 }
 
 /*==========================================

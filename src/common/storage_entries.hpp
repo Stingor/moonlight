@@ -14,7 +14,16 @@
 //   0x308c map → char, sauvegarde
 //
 //   <cmd>.W <len>.W <account_id>.L <char_id>.L <transfer_id>.L <result>.B
-//   <last>.B <total>.L <offset>.L <header>.?B <count>.W { <index>.W <item>.?B }*count
+//   <last>.B <total>.L <offset>.L <header>.?B <count>.W <format>.B
+//   { <index>.W <partition>.B <item>.?B }*count
+//
+// [Stingor] `format` (FORMAT) : la mise en page des entrées. Une trame d'un autre
+// format est refusée, VIDE COMPRISE : sans lui, un coffre vide passait entre un
+// char et un map de versions différentes (même longueur à count = 0), puis
+// chaque sauvegarde non vide était refusée et les dépôts se perdaient (R5).
+//
+// [Stingor] Lot 5 bis : `partition` est celle de la case (s_account_storage::
+// partition), 0 = non classé. Elle voyage avec la case, dans les deux sens.
 //
 // `total` : nombre d'entrées du transfert ; `offset` : nombre d'entrées déjà
 // envoyées avant cette trame ; `last` : dernière trame. Un transfert sans case
@@ -45,8 +54,13 @@ constexpr size_t OFS_TOTAL = 18;
 constexpr size_t OFS_OFFSET = 22;
 constexpr size_t OFS_HEADER = 26;
 constexpr size_t OFS_COUNT = OFS_HEADER + sizeof( s_storage_header );
-constexpr size_t HEAD_SIZE = OFS_COUNT + 2;
-constexpr size_t ENTRY_SIZE = 2 + sizeof( struct item );
+constexpr size_t OFS_FORMAT = OFS_COUNT + 2;
+constexpr size_t HEAD_SIZE = OFS_FORMAT + 1;
+/// 2 : lot 5 bis, la partition dans l'entrée. À changer avec la mise en page.
+constexpr uint8 FORMAT = 2;
+constexpr size_t OFS_ENTRY_PARTITION = 2;
+constexpr size_t OFS_ENTRY_ITEM = 3;
+constexpr size_t ENTRY_SIZE = OFS_ENTRY_ITEM + sizeof( struct item );
 constexpr size_t PER_PACKET = ( UINT16_MAX - HEAD_SIZE ) / ENTRY_SIZE;
 
 /// Nombre de cases que peut désigner un index reçu.
@@ -86,13 +100,15 @@ inline void send( int32 fd, uint16 cmd, uint32 account_id, uint32 char_id, uint3
 		WFIFOL( fd, OFS_OFFSET ) = offset;
 		memcpy( WFIFOP( fd, OFS_HEADER ), static_cast<const s_storage_header*>( &stor ), sizeof( s_storage_header ) );
 		WFIFOW( fd, OFS_COUNT ) = static_cast<uint16>( count );
+		WFIFOB( fd, OFS_FORMAT ) = FORMAT;
 
 		for( uint32 k = 0; k < count; ++k ){
 			const uint16 index = used[offset + k];
 			const size_t pos = HEAD_SIZE + k * ENTRY_SIZE;
 
 			WFIFOW( fd, pos ) = index;
-			memcpy( WFIFOP( fd, pos + 2 ), &stor.items[index], sizeof( struct item ) );
+			WFIFOB( fd, pos + OFS_ENTRY_PARTITION ) = stor.partition[index];
+			memcpy( WFIFOP( fd, pos + OFS_ENTRY_ITEM ), &stor.items[index], sizeof( struct item ) );
 		}
 
 		WFIFOSET( fd, len );
@@ -163,7 +179,7 @@ public:
 		const uint32 offset = RFIFOL( fd, OFS_OFFSET );
 		const uint32 count = RFIFOW( fd, OFS_COUNT );
 
-		if( len != HEAD_SIZE + count * ENTRY_SIZE || total > CAPACITY ){
+		if( len != HEAD_SIZE + count * ENTRY_SIZE || total > CAPACITY || RFIFOB( fd, OFS_FORMAT ) != FORMAT ){
 			ShowError( "%s: malformed storage entries packet (AID: %u, len %" PRIuPTR ", count %u, total %u). Rebuild map-server and char-server together.\n", name, account_id, len, count, total );
 			pending.erase( key_of( fd, account_id ) );
 			return FEED_ERROR;
@@ -218,7 +234,8 @@ public:
 				return FEED_ERROR;
 			}
 			a.seen[index] = true;
-			memcpy( &a.stor->items[index], RFIFOP( fd, pos + 2 ), sizeof( struct item ) );
+			a.stor->partition[index] = RFIFOB( fd, pos + OFS_ENTRY_PARTITION );
+			memcpy( &a.stor->items[index], RFIFOP( fd, pos + OFS_ENTRY_ITEM ), sizeof( struct item ) );
 		}
 		a.received += count;
 

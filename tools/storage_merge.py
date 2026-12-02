@@ -130,7 +130,9 @@ def missing_privileges(cur, database):
 
 def item_columns(cur):
     """Les colonnes d'un objet de coffre, communes aux six tables : tout sauf `id`."""
-    cols = [c for c in bench.columns_of(cur, MAIN_TABLE) if c not in ("id", PARTITION_COLUMN)]
+    # `favorite` (lot 5, F1) n'existe que dans `storage` : une ligne déplacée y
+    # prend 0, sa valeur par défaut.
+    cols = [c for c in bench.columns_of(cur, MAIN_TABLE) if c not in ("id", PARTITION_COLUMN, "favorite")]
     for table in ANNEX_TABLES.values():
         other = [c for c in bench.columns_of(cur, table) if c != "id"]
         if other != cols:
@@ -151,9 +153,14 @@ def photo(cur, cols, suffix=""):
     photo ne change donc pas quand une ligne passe d'une annexe à `storage`.
     """
     lines = []
-    select = ", ".join("`%s`" % c for c in cols)
     main = MAIN_TABLE + suffix
-    if PARTITION_COLUMN in bench.columns_of(cur, main):
+    # R5 : `favorite` est photographiée aussi. Une ligne d'annexe, qui n'a pas la
+    # colonne, se lit avec 0 : la valeur qu'elle prend en rejoignant `storage`.
+    main_cols = bench.columns_of(cur, main)
+    with_favorite = "favorite" in main_cols
+    select = ", ".join("`%s`" % c for c in cols + (["favorite"] if with_favorite else []))
+    annex_select = ", ".join("`%s`" % c for c in cols) + (", 0" if with_favorite else "")
+    if PARTITION_COLUMN in main_cols:
         cur.execute("SELECT `%s`, %s FROM `%s`" % (PARTITION_COLUMN, select, main))
         for row in cur.fetchall():
             table = MAIN_TABLE if not row[0] else ANNEX_TABLES.get(int(row[0]), "partition%d" % row[0])
@@ -162,7 +169,7 @@ def photo(cur, cols, suffix=""):
         cur.execute("SELECT %s FROM `%s`" % (select, main))
         lines.extend(MAIN_TABLE + "\t" + "\t".join(str(v) for v in row) for row in cur.fetchall())
     for table in ANNEX_TABLES.values():
-        cur.execute("SELECT %s FROM `%s`" % (select, table + suffix))
+        cur.execute("SELECT %s FROM `%s`" % (annex_select, table + suffix))
         lines.extend(table + "\t" + "\t".join(str(v) for v in row) for row in cur.fetchall())
     lines.sort()
     return lines
@@ -300,6 +307,13 @@ def main():
                             % (MAIN_TABLE, PARTITION_COLUMN))
                 conn.commit()
                 print("Colonne %s ajoutée à %s." % (PARTITION_COLUMN, MAIN_TABLE))
+            # La table des définitions (lot 5 ter) : le map-server ne démarre pas
+            # sans elle, et y fait naître à la connexion la définition de chaque
+            # ancien coffre (taille = son contenu).
+            defs_sql = (REPO / "sql-files" / "upgrade_storage_partition_defs.sql").read_text(encoding="utf-8")
+            create = defs_sql[defs_sql.index("CREATE TABLE"):].strip().rstrip(";")
+            cur.execute(create)
+            conn.commit()
 
             # ── Compte par compte ────────────────────────────────────────────
             select = ", ".join("`%s`" % c for c in cols)

@@ -3,6 +3,11 @@
 
 #include "storage.hpp"
 
+#include <algorithm>
+#include <numeric>
+#include <unordered_set>
+#include <vector>
+
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -11,6 +16,8 @@
 #include <common/cbasetypes.hpp>
 #include <common/nullpo.hpp>
 #include <common/showmsg.hpp>
+#include <common/sql.hpp>
+#include <common/strlib.hpp>
 #include <common/utilities.hpp>
 
 #include "battle.hpp"
@@ -24,6 +31,28 @@
 #include "packets.hpp"
 #include "pc.hpp"
 #include "pc_groups.hpp"
+
+static bool storage_partition_has_room( const map_session_data& sd, uint8 p ); // [Stingor] lot 5 ter
+
+/// [Stingor] Lot 5 bis, F1, R5 : le client réécrit une case du coffre principal
+/// à chaque ajout (0x0A0A, 0x0B44), qui ne porte ni la partition ni le favori :
+/// les deux se redisent. Rien pour les autres coffres.
+/// [Stingor] Favoris : quand un dépôt complète une pile du coffre principal, le
+/// favori l'emporte. Une pile favorite déposée sur une pile ordinaire la rend
+/// favorite ; storage_cell_redit() le dit au client. Les autres coffres ne
+/// gardent pas de favori.
+static void storage_stack_favorite( map_session_data* sd, struct s_account_storage* stor, int32 i, const struct item& arriving ){
+	if( stor == &sd->storage && arriving.favorite )
+		stor->items[i].favorite = 1;
+}
+
+static void storage_cell_redit( map_session_data* sd, const struct s_account_storage* stor, int32 i ){
+	if( stor != &sd->storage )
+		return;
+	clif_moonclient_storage_partition_cell(sd, i);
+	if( stor->items[i].favorite )
+		clif_moonclient_storage_favorite(sd, i);
+}
 
 using namespace rathena;
 
@@ -92,6 +121,34 @@ void storage_sortitem(struct item* items, uint32 size)
 }
 
 /**
+ * [Stingor] Lot 5 bis : trie le coffre de compte par nameid, ses PARTITIONS
+ * avec : la marque d'une case suit la case (s_account_storage::partition).
+ * Même ordre que storage_sortitem, mais stable (deux piles du même objet
+ * gardent leur ordre relatif).
+ */
+void storage_sortitem(struct s_account_storage& stor)
+{
+	if( !battle_config.client_sort_storage )
+		return;
+
+	const size_t size = ARRAYLENGTH( stor.items );
+	std::vector<uint16> order( size );
+
+	std::iota( order.begin(), order.end(), static_cast<uint16>( 0 ) );
+	std::stable_sort( order.begin(), order.end(), [&stor]( uint16 a, uint16 b ){
+		return storage_comp_item( &stor.items[a], &stor.items[b] ) < 0;
+	} );
+
+	std::vector<struct item> items( stor.items, stor.items + size );
+	std::vector<uint8> partitions( stor.partition, stor.partition + size );
+
+	for( size_t i = 0; i < size; ++i ){
+		stor.items[i] = items[order[i]];
+		stor.partition[i] = partitions[order[i]];
+	}
+}
+
+/**
  * Sort inventory items by nameid while keeping:
  *   - equipped items anchored (sd->equip_index[] must stay valid)
  *   - sd->inventory_data[] in sync (parallel pointer array)
@@ -144,6 +201,15 @@ void inventory_sortitem(struct item* items, struct item_data** item_data, uint32
  */
 void do_init_storage(void)
 {
+	// [Stingor] Lot 5 ter : les définitions des partitions se lisent à chaque
+	// connexion et s'écrivent à chaque opération. Sans la table, chaque coffre
+	// serait mal réconcilié : on ne démarre pas.
+	if( SQL_ERROR == Sql_Query( mmysql_handle, "SELECT `account_id` FROM `storage_partition` LIMIT 1" ) ){
+		Sql_ShowDebug( mmysql_handle );
+		ShowFatalError( "Table `storage_partition` missing (docs/plan-storage-etendu.md, lot 5 ter): run sql-files/upgrade_storage_partition_defs.sql.\n" );
+		exit( EXIT_FAILURE );
+	}
+	Sql_FreeResult( mmysql_handle );
 }
 
 /**
@@ -205,10 +271,12 @@ int32 storage_storageopen(map_session_data *sd)
 	}
 
 	sd->state.storage_flag = 1;
-	storage_sortitem(sd->storage.items, ARRAYLENGTH(sd->storage.items));
+	storage_sortitem(sd->storage);
+	clif_moonclient_storage_partition_defs(sd, STORAGE_PARTITION_OK); // [Stingor] lot 5 ter : avant la liste
 	clif_storagelist(sd, sd->storage.items, ARRAYLENGTH(sd->storage.items), storage_getName(0));
 	clif_updatestorageamount(*sd, sd->storage.amount, sd->storage.max_amount);
 	clif_moonclient_storage_prices(sd, sd->storage.items, ARRAYLENGTH(sd->storage.items), true);
+	clif_moonclient_storage_partitions(sd, true); // [Stingor] lot 5 bis : après la liste
 	// [Stingor] Onglets du viewer : quel storage est ouvert, et lesquels
 	// sont accessibles. Envoyé à CHAQUE ouverture, quelle qu'en soit l'origine
 	// (commande @storage, script NPC, onglet) — no-op si le client n'est pas vérifié.
@@ -303,9 +371,11 @@ static enum e_storage_add storage_canGetItem(struct s_account_storage *stor, int
  * @param stor : Storage data
  * @param item_data : item to add
  * @param amount : quantity of items
- * @return 0:success, 1:failed, 2:storage full, 3:stack limit reached
+ * @param partition : [Stingor] lot 5 bis, the partition the item goes to: it only
+ *  stacks with a pile of the SAME partition, and a new slot gets it
+ * @return 0:success, 1:failed, 2:storage full, 3:stack limit reached, 4:partition full (lot 5 ter)
  */
-static int32 storage_additem(map_session_data* sd, struct s_account_storage *stor, struct item *it, int32 amount)
+static int32 storage_additem(map_session_data* sd, struct s_account_storage *stor, struct item *it, int32 amount, uint8 partition)
 {
 	struct item_data *data;
 	int32 i;
@@ -332,14 +402,19 @@ static int32 storage_additem(map_session_data* sd, struct s_account_storage *sto
 		if( data->stack.storage ) {
 			// Pile limitée par l'item_db : comportement d'origine, une seule pile,
 			// refus si elle est pleine.
+			// [Stingor] Lot 5 bis : la limite vaut pour le COFFRE, pas pour une
+			// partition. La pile existante sert, où qu'elle soit rangée (R5) :
+			// sinon chaque partition en ouvrirait une, jusqu'à 11 fois la limite.
 			for( i = 0; i < stor->max_amount; i++ ) {
 				if( compare_item(&stor->items[i], it) ) {
 					if( amount > MAX_STORAGE_AMOUNT - stor->items[i].amount || amount > data->stack.amount - stor->items[i].amount )
 						return 3;
 
 					stor->items[i].amount += amount;
+					storage_stack_favorite(sd, stor, i, *it);
 					stor->dirty = true;
 					clif_storageitemadded(sd,&stor->items[i],i,amount);
+					storage_cell_redit(sd, stor, i);
 
 					return 0;
 				}
@@ -349,10 +424,13 @@ static int32 storage_additem(map_session_data* sd, struct s_account_storage *sto
 			// le tableau (Max a pu baisser sous le remplissage) : un coffre peut en
 			// porter plusieurs (fusion du lot 8, pile pleine). À défaut, une case libre.
 			for( i = 0; i < ARRAYLENGTH(stor->items); i++ ) {
-				if( compare_item(&stor->items[i], it) && amount <= MAX_STORAGE_AMOUNT - stor->items[i].amount ) {
+				if( compare_item(&stor->items[i], it) && stor->partition[i] == partition
+					&& amount <= MAX_STORAGE_AMOUNT - stor->items[i].amount ) {
 					stor->items[i].amount += amount;
+					storage_stack_favorite(sd, stor, i, *it);
 					stor->dirty = true;
 					clif_storageitemadded(sd,&stor->items[i],i,amount);
+					storage_cell_redit(sd, stor, i);
 
 					return 0;
 				}
@@ -366,6 +444,10 @@ static int32 storage_additem(map_session_data* sd, struct s_account_storage *sto
 	if( stor->amount >= stor->max_amount )
 		return 2;
 
+	// [Stingor] Lot 5 ter : une case neuve n'entre que si sa partition a la place.
+	if( stor == &sd->storage && !storage_partition_has_room( *sd, partition ) )
+		return 4;
+
 	// find free slot
 	ARR_FIND( 0, stor->max_amount, i, stor->items[i].nameid == 0 );
 	if( i >= stor->max_amount )
@@ -373,13 +455,453 @@ static int32 storage_additem(map_session_data* sd, struct s_account_storage *sto
 
 	// add item to slot
 	memcpy(&stor->items[i],it,sizeof(stor->items[0]));
+	stor->partition[i] = partition;
 	stor->amount++;
 	stor->items[i].amount = amount;
 	stor->dirty = true;
 	clif_storageitemadded(sd,&stor->items[i],i,amount);
 	clif_updatestorageamount(*sd, stor->amount, stor->max_amount);
+	storage_cell_redit(sd, stor, i);
 
 	return 0;
+}
+
+// ═══ [Stingor] Lot 5 ter : le gestionnaire de partitions ═══════════════════
+//
+// Le coffre de compte est un disque : le raw (partition 0) et jusqu'à
+// MAX_STORAGE_PARTITION partitions, chacune avec un quota de cases. Voir
+// docs/plan-storage-etendu.md, lot 5 ter.
+
+/// Cases occupées dans la partition `p` du coffre principal.
+int32 storage_partition_used( const map_session_data& sd, uint8 p ){
+	int32 used = 0;
+
+	for( size_t i = 0; i < ARRAYLENGTH( sd.storage.items ); ++i ){
+		if( sd.storage.items[i].nameid != 0 && sd.storage.partition[i] == p )
+			++used;
+	}
+	return used;
+}
+
+/// Quota de la partition `p` ; pour le raw, `Max` moins la somme des tailles.
+/// Une partition non définie n'a aucune place.
+int32 storage_partition_capacity( const map_session_data& sd, uint8 p ){
+	if( p > MAX_STORAGE_PARTITION )
+		return 0;
+	if( p != 0 )
+		return sd.storage_partitions[p].defined ? sd.storage_partitions[p].size : 0;
+
+	int32 allotted = 0;
+
+	for( uint8 i = 1; i <= MAX_STORAGE_PARTITION; ++i ){
+		if( sd.storage_partitions[i].defined )
+			allotted += sd.storage_partitions[i].size;
+	}
+	return std::max( 0, static_cast<int32>( sd.storage.max_amount ) - allotted );
+}
+
+static bool storage_partition_has_room( const map_session_data& sd, uint8 p ){
+	return storage_partition_used( sd, p ) < storage_partition_capacity( sd, p );
+}
+
+/// @return faux si l'écriture a échoué (R5 : l'opération est alors refusée).
+static bool storage_partition_sql_save( const map_session_data& sd, uint8 p ){
+	const auto& def = sd.storage_partitions[p];
+	char esc_name[NAME_LENGTH * 2 + 1];
+
+	Sql_EscapeStringLen( mmysql_handle, esc_name, def.name, strnlen( def.name, NAME_LENGTH ) );
+	if( SQL_ERROR == Sql_Query( mmysql_handle,
+			"REPLACE INTO `storage_partition` (`account_id`, `partition_id`, `name`, `icon_item_id`, `size`, `sort_order`) "
+			"VALUES ('%u', '%u', '%s', '%u', '%u', '%u')",
+			sd.status.account_id, p, esc_name, def.icon_item_id, def.size, def.order ) ){
+		Sql_ShowDebug( mmysql_handle );
+		return false;
+	}
+	return true;
+}
+
+static bool storage_partition_sql_delete( const map_session_data& sd, uint8 p ){
+	if( SQL_ERROR == Sql_Query( mmysql_handle,
+			"DELETE FROM `storage_partition` WHERE `account_id` = '%u' AND `partition_id` = '%u'",
+			sd.status.account_id, p ) ){
+		Sql_ShowDebug( mmysql_handle );
+		return false;
+	}
+	return true;
+}
+
+/// [Stingor] R5 : un nom de partition sans caractère de contrôle ni code
+/// couleur (^RRGGBB) : il s'affiche tel quel au client.
+static void storage_partition_clean_name( char* name ){
+	for( char* c = name; *c != '\0'; ++c ){
+		if( static_cast<unsigned char>( *c ) < 0x20 || *c == '^' )
+			*c = ' ';
+	}
+}
+
+/// [Stingor] R5 : une icône qui n'existe pas dans l'item_db devient « aucune ».
+static uint32 storage_partition_clean_icon( uint32 icon ){
+	return ( icon != 0 && item_db.exists( icon ) ) ? icon : 0;
+}
+
+/// Les définitions du compte, à la connexion.
+void storage_partition_load( map_session_data* sd ){
+	nullpo_retv( sd );
+
+	for( auto& def : sd->storage_partitions )
+		def = {};
+	sd->storage_partitions_loaded = false;
+
+	if( SQL_ERROR == Sql_Query( mmysql_handle,
+			"SELECT `partition_id`, `name`, `icon_item_id`, `size`, `sort_order` FROM `storage_partition` WHERE `account_id` = '%u'",
+			sd->status.account_id ) ){
+		Sql_ShowDebug( mmysql_handle );
+		ShowWarning( "storage_partition_load: definitions of account %u not read, the partition manager stays closed for this session.\n", sd->status.account_id );
+		return;
+	}
+
+	while( SQL_SUCCESS == Sql_NextRow( mmysql_handle ) ){
+		char* data[5] = {};
+
+		for( int32 c = 0; c < 5; ++c )
+			Sql_GetData( mmysql_handle, c, &data[c], nullptr );
+		if( data[0] == nullptr )
+			continue;
+
+		const uint32 p = static_cast<uint32>( strtoul( data[0], nullptr, 10 ) );
+
+		if( p == 0 || p > MAX_STORAGE_PARTITION )
+			continue;
+
+		auto& def = sd->storage_partitions[p];
+
+		def.defined = true;
+		safestrncpy( def.name, data[1] != nullptr ? data[1] : "", sizeof( def.name ) );
+		def.icon_item_id = data[2] != nullptr ? static_cast<uint32>( strtoul( data[2], nullptr, 10 ) ) : 0;
+		def.size = data[3] != nullptr ? static_cast<uint16>( strtoul( data[3], nullptr, 10 ) ) : 0;
+		def.order = data[4] != nullptr ? static_cast<uint8>( strtoul( data[4], nullptr, 10 ) ) : 0;
+	}
+	Sql_FreeResult( mmysql_handle );
+	sd->storage_partitions_loaded = true;
+}
+
+/// Le prochain rang d'affichage : après la dernière partition définie.
+static uint8 storage_partition_next_order( const map_session_data& sd ){
+	uint8 last = 0;
+
+	for( uint8 i = 1; i <= MAX_STORAGE_PARTITION; ++i ){
+		if( sd.storage_partitions[i].defined )
+			last = std::max( last, static_cast<uint8>( sd.storage_partitions[i].order + 1 ) );
+	}
+	return last;
+}
+
+/// Le coffre principal vient d'arriver : ses marques doivent désigner des
+/// partitions définies. Une marque hors plage retombe au raw ; une partition qui
+/// porte des cases sans définition (la fusion du lot 8, ou une coupure entre une
+/// suppression et la sauvegarde du coffre) reçoit la sienne, taille = son
+/// contenu, et rien ne déborde.
+void storage_partition_reconcile( map_session_data* sd ){
+	nullpo_retv( sd );
+
+	int32 used[MAX_STORAGE_PARTITION + 1] = {};
+
+	for( size_t i = 0; i < ARRAYLENGTH( sd->storage.items ); ++i ){
+		if( sd->storage.items[i].nameid == 0 ){
+			sd->storage.partition[i] = 0;
+			continue;
+		}
+		if( sd->storage.partition[i] > MAX_STORAGE_PARTITION ){
+			sd->storage.partition[i] = 0;
+			sd->storage.dirty = true;
+		}
+		++used[sd->storage.partition[i]];
+	}
+
+	// [Stingor] R5 : définitions non lues, on ne sait pas ce qui est en base. Les
+	// marques restent (une partition sans définition n'accepte rien de neuf), et
+	// rien n'est écrit : la session suivante relira les vraies définitions.
+	if( !sd->storage_partitions_loaded ){
+		sd->storage_partition = 0;
+		return;
+	}
+
+	for( uint8 p = 1; p <= MAX_STORAGE_PARTITION; ++p ){
+		auto& def = sd->storage_partitions[p];
+
+		if( def.defined ){
+			// Une taille sous le contenu (base touchée à la main) remonte au contenu.
+			if( def.size < used[p] ){
+				def.size = static_cast<uint16>( used[p] );
+				storage_partition_sql_save( *sd, p );
+			}
+			continue;
+		}
+		if( used[p] == 0 )
+			continue;
+		def.defined = true;
+		def.size = static_cast<uint16>( used[p] );
+		def.order = storage_partition_next_order( *sd );
+		def.icon_item_id = 0;
+		// Sans nom : le client l'appelle « Partition N », et le joueur la nomme.
+		def.name[0] = '\0';
+		storage_partition_sql_save( *sd, p );
+	}
+
+	if( sd->storage_partition > MAX_STORAGE_PARTITION || ( sd->storage_partition != 0 && !sd->storage_partitions[sd->storage_partition].defined ) )
+		sd->storage_partition = 0;
+}
+
+/**
+ * Une opération du gestionnaire, coffre principal OUVERT. Persistée aussitôt
+ * (les définitions) ; les marques changées partent avec la sauvegarde du coffre.
+ * @return e_storage_partition_result
+ */
+uint8 storage_partition_edit( map_session_data* sd, uint8 op, uint8 id, uint16 size, uint8 order, uint32 icon, const char* name ){
+	nullpo_retr( STORAGE_PARTITION_INVALID, sd );
+
+	if( sd->state.storage_flag != 1 )
+		return STORAGE_PARTITION_CLOSED;
+	if( !sd->storage_partitions_loaded )
+		return STORAGE_PARTITION_UNAVAILABLE;
+
+	char clean_name[NAME_LENGTH];
+
+	safestrncpy( clean_name, name != nullptr ? name : "", sizeof( clean_name ) );
+	storage_partition_clean_name( clean_name );
+	icon = storage_partition_clean_icon( icon );
+
+	if( op == STORAGE_PARTITION_OP_CREATE ){
+		uint8 p = 0;
+
+		for( uint8 i = 1; i <= MAX_STORAGE_PARTITION; ++i ){
+			if( !sd->storage_partitions[i].defined ){
+				p = i;
+				break;
+			}
+		}
+		if( p == 0 )
+			return STORAGE_PARTITION_NO_SLOT;
+		// Une partition de 0 case serait toujours pleine : au moins une.
+		if( size == 0 )
+			return STORAGE_PARTITION_INVALID;
+		// La place que le raw peut céder : sa capacité moins ce qu'il porte.
+		if( size > storage_partition_capacity( *sd, 0 ) - storage_partition_used( *sd, 0 ) )
+			return STORAGE_PARTITION_NO_SPACE;
+
+		auto& def = sd->storage_partitions[p];
+
+		def = {};
+		def.defined = true;
+		def.size = size;
+		def.order = storage_partition_next_order( *sd );
+		def.icon_item_id = icon;
+		safestrncpy( def.name, clean_name, sizeof( def.name ) );
+		if( !storage_partition_sql_save( *sd, p ) ){
+			def = {};
+			return STORAGE_PARTITION_UNAVAILABLE;
+		}
+		return STORAGE_PARTITION_OK;
+	}
+
+	if( id == 0 || id > MAX_STORAGE_PARTITION || !sd->storage_partitions[id].defined )
+		return STORAGE_PARTITION_UNKNOWN;
+
+	auto& def = sd->storage_partitions[id];
+	// [Stingor] R5 : de quoi tout remettre si une écriture SQL échoue.
+	decltype( sd->storage_partitions ) before;
+
+	std::copy( std::begin( sd->storage_partitions ), std::end( sd->storage_partitions ), std::begin( before ) );
+
+	switch( op ){
+		case STORAGE_PARTITION_OP_DELETE: {
+			// La définition part d'abord : si la base refuse, rien ne bouge.
+			if( !storage_partition_sql_delete( *sd, id ) )
+				return STORAGE_PARTITION_UNAVAILABLE;
+
+			// Ses objets retournent au raw, qui gagne sa taille : ils y tiennent.
+			bool marks_changed = false;
+			const bool was_shown = sd->storage_partition == id;
+
+			for( size_t i = 0; i < ARRAYLENGTH( sd->storage.items ); ++i ){
+				if( sd->storage.items[i].nameid != 0 && sd->storage.partition[i] == id ){
+					sd->storage.partition[i] = 0;
+					marks_changed = true;
+				}
+			}
+			def = {};
+			if( was_shown )
+				sd->storage_partition = 0;
+			if( marks_changed ){
+				// [Stingor] R5 : sauvé tout de suite. Sinon un numéro recréé avant la
+				// sauvegarde reprenait, après une coupure, les cases encore marquées.
+				sd->storage.dirty = true;
+				storage_storagesave( sd );
+			}
+			// La partition affichée a pu changer : le client l'apprend même quand
+			// aucune marque n'a bougé (partition vide).
+			if( marks_changed || was_shown )
+				clif_moonclient_storage_partitions( sd, marks_changed );
+			return STORAGE_PARTITION_OK;
+		}
+		case STORAGE_PARTITION_OP_RESIZE: {
+			if( size < storage_partition_used( *sd, id ) )
+				return STORAGE_PARTITION_BELOW_CONTENT;
+			if( size > def.size && size - def.size > storage_partition_capacity( *sd, 0 ) - storage_partition_used( *sd, 0 ) )
+				return STORAGE_PARTITION_NO_SPACE;
+			def.size = size;
+			break;
+		}
+		case STORAGE_PARTITION_OP_RENAME:
+			safestrncpy( def.name, clean_name, sizeof( def.name ) );
+			break;
+		case STORAGE_PARTITION_OP_ICON:
+			def.icon_item_id = icon;
+			break;
+		case STORAGE_PARTITION_OP_ORDER: {
+			// Glisser au rang `order` : les autres se décalent, les rangs restent
+			// 0..n-1 sans trou.
+			uint8 ids[MAX_STORAGE_PARTITION];
+			uint8 n = 0;
+
+			for( uint8 i = 1; i <= MAX_STORAGE_PARTITION; ++i ){
+				if( sd->storage_partitions[i].defined && i != id )
+					ids[n++] = i;
+			}
+			std::stable_sort( ids, ids + n, [sd]( uint8 a, uint8 b ){
+				return sd->storage_partitions[a].order < sd->storage_partitions[b].order;
+			} );
+
+			const uint8 at = std::min( order, n );
+			uint8 rank = 0;
+
+			for( uint8 k = 0; k <= n; ++k ){
+				const uint8 who = ( k == at ) ? id : ids[k < at ? k : k - 1];
+
+				if( sd->storage_partitions[who].order != rank ){
+					sd->storage_partitions[who].order = rank;
+					if( who != id && !storage_partition_sql_save( *sd, who ) ){
+						std::copy( std::begin( before ), std::end( before ), std::begin( sd->storage_partitions ) );
+						return STORAGE_PARTITION_UNAVAILABLE;
+					}
+				}
+				++rank;
+			}
+			break;
+		}
+		default:
+			return STORAGE_PARTITION_INVALID;
+	}
+
+	if( !storage_partition_sql_save( *sd, id ) ){
+		std::copy( std::begin( before ), std::end( before ), std::begin( sd->storage_partitions ) );
+		return STORAGE_PARTITION_UNAVAILABLE;
+	}
+	return STORAGE_PARTITION_OK;
+}
+
+/**
+ * [Stingor] Lot 5 bis : range la case `index` du coffre principal OUVERT dans
+ * la partition `partition`. Rien ne bouge dans le coffre : seule la marque
+ * change, et la case est à sauver. La marque fait foi au prochain dépôt : un
+ * objet déposé dans une partition ne s'empile qu'avec une pile de la même.
+ * @return true si la marque a été posée
+ */
+bool storage_partition_move(map_session_data* sd, int32 index, uint8 partition)
+{
+	nullpo_retr(false, sd);
+
+	if( sd->state.storage_flag != 1 || partition > MAX_STORAGE_PARTITION )
+		return false;
+	if( index < 0 || index >= ARRAYLENGTH(sd->storage.items) || sd->storage.items[index].nameid == 0 )
+		return false;
+
+	if( sd->storage.partition[index] != partition ){
+		// [Stingor] Lot 5 ter : la partition visée doit avoir une case libre.
+		if( !storage_partition_has_room( *sd, partition ) ){
+			char output[CHAT_SIZE_MAX];
+
+			clif_moonclient_storage_partition_cell(sd, index);
+			// [Stingor] R5 : le refus se dit (la case revenait sans explication).
+			if( partition == 0 || sd->storage_partitions[partition].defined ){
+				safesnprintf(output, sizeof(output), msg_txt(sd, 1886), storage_partition_used(*sd, partition), storage_partition_capacity(*sd, partition)); // Cette partition est pleine (%d/%d).
+			}else{
+				safesnprintf(output, sizeof(output), msg_txt(sd, 1887), partition); // La partition %d n'existe pas.
+			}
+			clif_displaymessage(sd->fd, output);
+			return false;
+		}
+		sd->storage.partition[index] = partition;
+		sd->storage.dirty = true;
+	}
+	clif_moonclient_storage_partition_cell(sd, index);
+	return true;
+}
+
+/**
+ * [Stingor] Lot 5 (favoris F1) : la case `index` du coffre principal OUVERT
+ * devient favorite, ou ne l'est plus. Un drapeau par pile, gardé en base.
+ */
+bool storage_favorite_set(map_session_data* sd, int32 index, bool favorite)
+{
+	nullpo_retr(false, sd);
+
+	if( sd->state.storage_flag != 1 )
+		return false;
+	if( index < 0 || index >= ARRAYLENGTH(sd->storage.items) || sd->storage.items[index].nameid == 0 )
+		return false;
+
+	if( ( sd->storage.items[index].favorite != 0 ) != favorite ){
+		sd->storage.items[index].favorite = favorite ? 1 : 0;
+		sd->storage.dirty = true;
+	}
+	clif_moonclient_storage_favorite(sd, index);
+	return true;
+}
+
+/**
+ * [Stingor] Lot 5 (F1) : la reprise des favoris que moonclient gardait par
+ * identifiant d'objet. Chaque pile du coffre principal de ces objets devient
+ * favorite. Le coffre est en mémoire depuis la connexion : pas besoin qu'il soit
+ * ouvert. Rejouable sans effet.
+ */
+void storage_favorite_import(map_session_data* sd, const t_itemid* ids, size_t count)
+{
+	nullpo_retv(sd);
+
+	// [Stingor] R5 : un ensemble, pour un coût en O(cases) et non O(cases × ids).
+	const std::unordered_set<t_itemid> wanted( ids, ids + count );
+
+	for( size_t i = 0; i < ARRAYLENGTH(sd->storage.items); ++i ){
+		struct item& it = sd->storage.items[i];
+
+		if( it.nameid == 0 || it.favorite || wanted.count( it.nameid ) == 0 )
+			continue;
+		it.favorite = 1;
+		sd->storage.dirty = true;
+		// Seule la case changée se redit : le coffre entier pesait des centaines de Ko.
+		if( sd->state.storage_flag == 1 )
+			clif_moonclient_storage_favorite(sd, static_cast<int32>(i));
+	}
+}
+
+/**
+ * [Stingor] Lot 5 bis : la partition affichée, où iront les dépôts. Sans effet
+ * sur le contenu ; confirmée au client.
+ */
+void storage_partition_select(map_session_data* sd, uint8 partition)
+{
+	nullpo_retv(sd);
+
+	if( partition > MAX_STORAGE_PARTITION || ( partition != 0 && !sd->storage_partitions[partition].defined ) ){
+		// [Stingor] R5 : refusée, mais dite : le client revient sur la vraie.
+		if( sd->state.storage_flag == 1 )
+			clif_moonclient_storage_partitions(sd, false);
+		return;
+	}
+	sd->storage_partition = partition;
+	if( sd->state.storage_flag == 1 )
+		clif_moonclient_storage_partitions(sd, false);
 }
 
 /**
@@ -399,6 +921,7 @@ int32 storage_delitem(map_session_data* sd, struct s_account_storage *stor, int3
 
 	if( stor->items[index].amount == 0 ) {
 		memset(&stor->items[index],0,sizeof(stor->items[0]));
+		stor->partition[index] = 0; // [Stingor] lot 5 bis : l'objet suivant n'en hérite pas
 		stor->amount--;
 		if( sd->state.storage_flag == 1 || sd->state.storage_flag == 3 )
 			clif_updatestorageamount(*sd, stor->amount, stor->max_amount);
@@ -419,12 +942,19 @@ int32 storage_delitem(map_session_data* sd, struct s_account_storage *stor, int3
  * @return STORAGE_ADD_OK on success, else why it failed (nothing is said to the player:
  *  storage_add_refused_message() is for the callers that want it)
  */
+/// [Stingor] Lot 5 bis : la partition où va un dépôt. Celle ouverte à l'écran
+/// pour le coffre principal ; 0 pour un coffre alternatif, qui n'en a pas.
+static uint8 storage_deposit_partition( const map_session_data& sd, const struct s_account_storage& stor ){
+	return &stor == &sd.storage ? sd.storage_partition : 0;
+}
+
 /// [Stingor] Ce que storage_additem() renvoie, en e_storage_add.
 static enum e_storage_add storage_additem_result( int32 code ){
 	switch( code ){
 		case 0: return STORAGE_ADD_OK;
 		case 2: return STORAGE_ADD_NOROOM;
 		case 3: return STORAGE_ADD_STACKFULL;
+		case 4: return STORAGE_ADD_PARTITIONFULL;
 		default: return STORAGE_ADD_INVALID; // 1 : refus déjà expliqué au joueur
 	}
 }
@@ -439,7 +969,7 @@ enum e_storage_add storage_storageadd(map_session_data* sd, struct s_account_sto
 	if (result == STORAGE_ADD_INVALID)
 		return result;
 	else if (result == STORAGE_ADD_OK) {
-		result = storage_additem_result( storage_additem(sd, stor, &sd->inventory.u.items_inventory[index], amount) );
+		result = storage_additem_result( storage_additem(sd, stor, &sd->inventory.u.items_inventory[index], amount, storage_deposit_partition(*sd, *stor)) );
 		if( result == STORAGE_ADD_OK ){
 			pc_delitem(sd,index,amount,0,4,LOG_TYPE_STORAGE);
 			return result;
@@ -466,6 +996,12 @@ void storage_add_refused_message(map_session_data& sd, const struct s_account_st
 		case STORAGE_ADD_STACKFULL:
 			safestrncpy(output, msg_txt(&sd, 1884), sizeof(output)); // Le coffre n'accepte pas davantage de cet objet.
 			break;
+		case STORAGE_ADD_PARTITIONFULL: {
+			const uint8 p = sd.storage_partition;
+
+			safesnprintf(output, sizeof(output), msg_txt(&sd, 1886), storage_partition_used(sd, p), storage_partition_capacity(sd, p)); // Cette partition est pleine (%d/%d).
+			break;
+		}
 		default:
 			return;
 	}
@@ -531,7 +1067,9 @@ void storage_storageget(map_session_data *sd, struct s_account_storage *stor, in
 			amount = room;
 	}
 
-	if ((flag = pc_additem(sd,&stor->items[index],amount,LOG_TYPE_STORAGE, favorite)) == ADDITEM_SUCCESS)
+	// [Stingor] Lot 5 (F1) : le favori suit l'objet, du coffre au sac comme du
+	// sac au coffre (memcpy de storage_additem).
+	if ((flag = pc_additem(sd,&stor->items[index],amount,LOG_TYPE_STORAGE, favorite || stor->items[index].favorite)) == ADDITEM_SUCCESS)
 		storage_delitem(sd,stor,index,amount);
 	else {
 		clif_storageitemremoved( *sd, index, 0 );
@@ -560,7 +1098,7 @@ enum e_storage_add storage_storageaddfromcart(map_session_data *sd, struct s_acc
 	if (result == STORAGE_ADD_INVALID)
 		return result;
 	else if (result == STORAGE_ADD_OK) {
-		result = storage_additem_result( storage_additem(sd, stor, &sd->cart.u.items_cart[index], amount) );
+		result = storage_additem_result( storage_additem(sd, stor, &sd->cart.u.items_cart[index], amount, storage_deposit_partition(*sd, *stor)) );
 		if( result == STORAGE_ADD_OK ){
 			pc_cart_delitem(sd,index,amount,0,LOG_TYPE_STORAGE);
 			return result;
@@ -1289,7 +1827,7 @@ void storage_premiumStorage_open(map_session_data *sd) {
 	nullpo_retv(sd);
 
 	sd->state.storage_flag = 3;
-	storage_sortitem(sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items));
+	storage_sortitem(sd->premiumStorage);
 	clif_storagelist(sd, sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items), storage_getName(sd->premiumStorage.stor_id));
 	clif_updatestorageamount(*sd, sd->premiumStorage.amount, sd->premiumStorage.max_amount);
 	clif_moonclient_storage_prices(sd, sd->premiumStorage.items, ARRAYLENGTH(sd->premiumStorage.items), true);

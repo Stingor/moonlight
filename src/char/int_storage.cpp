@@ -44,7 +44,8 @@ int32 inventory_tosql(uint32 char_id, struct s_storage* p)
  */
 int32 storage_tosql(uint32 account_id, struct s_account_storage* p)
 {
-	return char_memitemdata_to_sql(p->items, ARRAYLENGTH(p->items), account_id, TABLE_STORAGE, p->stor_id);
+	// [Stingor] Lot 5 bis : seul le coffre principal porte `partition_id`.
+	return char_memitemdata_to_sql(p->items, ARRAYLENGTH(p->items), account_id, TABLE_STORAGE, p->stor_id, p->stor_id == 0 ? p->partition : nullptr);
 }
 
 /**
@@ -127,6 +128,21 @@ void inter_storage_checkDB(void) {
 		}else{
 			Sql_FreeResult(sql_handle);
 		}
+	}
+
+	// [Stingor] Lot 5 bis : le coffre principal lit et écrit `partition_id`.
+	// Sans la colonne, chaque chargement de coffre échouerait : on ne démarre
+	// pas. Elle s'ajoute avec la fusion du lot 8 (tools/storage_merge.py) ou
+	// sql-files/upgrade_storage_partition.sql.
+	std::shared_ptr<s_storage_table> main_storage = interServerDb.find( 0 );
+
+	if( main_storage != nullptr ){
+		if( SQL_ERROR == Sql_Query( sql_handle, "SELECT `partition_id`, `favorite` FROM `%s` LIMIT 1;", main_storage->table ) ){
+			Sql_ShowDebug( sql_handle );
+			ShowFatalError( "The account storage table `%s` lacks `partition_id` or `favorite` (docs/plan-storage-etendu.md, lots 5 and 5 bis): run sql-files/upgrade_storage_partition.sql and sql-files/upgrade_storage_favorite.sql.\n", main_storage->table );
+			exit( EXIT_FAILURE );
+		}
+		Sql_FreeResult( sql_handle );
 	}
 }
 

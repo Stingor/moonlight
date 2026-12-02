@@ -568,6 +568,81 @@ Voir le tableau E. Côté moonclient : retirer `coffre_favoris.yml` **après** l
 reprise (un fichier lu une dernière fois, envoyé, puis renommé en `.migre` et
 non supprimé), et ajouter les chaînes dans `lang/*.txt`.
 
+### Fait (2026-12-02, F1, branche `storage-lot5bis`, non commité)
+
+- **SQL** : `storage`.`favorite` (`sql-files/upgrade_storage_favorite.sql`) ;
+  le char-server refuse de démarrer sans elle. Lu, comparé, écrit (UPDATE et
+  INSERT) avec `partition_id`, pour le coffre principal seulement.
+  `storage_merge.py` l'exclut de la comparaison des tables (les annexes ne
+  l'ont pas).
+- **Le favori suit l'objet** : un dépôt copie celui du sac (memcpy), un retrait
+  le rend au sac (`pc_additem(..., favorite || item.favorite)`). Un dépôt sur
+  une case neuve redit le drapeau (`0x0B44` ne le porte pas). L'empilage ne le
+  touche pas (`compare_item` l'ignore).
+- **Trames** : CZ 0x0F77 (bascule d'une pile, coffre ouvert), ZC 0x0F78 (le
+  drapeau d'une case), CZ 0x0F79 (reprise : chaque pile des identifiants reçus
+  devient favorite ; coffre en mémoire, pas besoin qu'il soit ouvert). Règle 37.
+  La liste du coffre portait déjà le drapeau (`PlaceETCTab`).
+- **moonclient** : la règle 37 fait suivre le drapeau du serveur ; la liste
+  locale part une fois en reprise puis devient `coffre_favoris.migre` ; elle se
+  refait en mémoire de ce que le serveur montre (la vente au PNJ s'en sert).
+  **Pastille rouge** sur l'onglet des favoris quand une pile devient favorite
+  coffre ouvert (pas à l'ouverture), éteinte en ouvrant l'onglet.
+- **Banc** : encart repliable « Comment ça marche ? ».
+- Vocabulaire des textes visibles : storage / inventory / item (pas coffre, sac,
+  objet), partition 0 = « Vrac ».
+
+### R5 bis (2026-12-02) : gestionnaire (lot 5 ter) et favoris (F1)
+
+Quatre relectures indépendantes : persistance, sécurité du map-server, client,
+contrat serveur ↔ client. Aucun bloquant ; trames conformes octet par octet.
+Corrigé (non commité) :
+
+- **Définitions non lues** : `storage_partitions_loaded`. Si le SELECT échoue,
+  la réconciliation n'écrit rien (elle recréait des définitions anonymes par
+  REPLACE, sur les vraies) et le gestionnaire répond `UNAVAILABLE` (7).
+- **Appariement des lignes** : la partition SORT de la clé de `c_matcher`.
+  L'UPDATE réécrit `partition_id` : un rangement est une mise à jour en place,
+  plus un DELETE puis un INSERT sans transaction.
+- **Favori non initialisé** : `struct item item{}` dans `from_sql_sub` et
+  `to_sql` (le chariot ne lie pas `favorite`), et le coffre n'écrit que 0 ou 1.
+- **Empilage** : le favori se redit aussi quand un dépôt complète une pile
+  (`storage_cell_redit`) ; moonclient garde favori et partition sur la pile
+  complétée (`AddToHolder`). L'étoile, et la protection à la vente, tombaient.
+- **Coffre de guilde** : liste locale des favoris (pas de miroir, pas de 0x0F77) ;
+  0x0F74 et 0x0F78 ignorées quand il est ouvert.
+- **Reprise des favoris** : envoyée à la première ouverture du coffre de compte
+  rempli, pas au premier affichage. Côté serveur, une par session, `count`
+  borné à MAX_STORAGE, ensemble au lieu d'une double boucle, et seules les cases
+  changées repartent (plus `clif_refresh_storagewindow`).
+- **Gestionnaire** : cadence `MOONLIGHT_THROTTLE_STORAGE_PARTITION` (250 ms,
+  rafale 4), refus `BUSY` (8). Écriture SQL échouée = refus `UNAVAILABLE` et
+  définitions remises. Supprimer écrit d'abord en base, sauve le coffre aussitôt
+  si des marques ont changé (un numéro recréé ne reprend plus d'anciens objets),
+  et redit la partition affichée même vide. Création de 0 case refusée ; icône
+  inexistante → 0 ; nom sans caractère de contrôle ni `^`.
+- **Refus dits** : déplacement vers une partition pleine (1886) ; sélection
+  refusée (le client se recale) ; `@storage N` inexistante coffre ouvert ne le
+  referme plus ; `@storeall` dit le premier refus au lieu de « All items stored ».
+- **moonclient** : la place de dépôt respecte le quota ; une partition affichée
+  supprimée ramène au Vrac ; définitions 0 / hors plage / en double ignorées ;
+  onglets-partitions seulement définitions connues ; l'onglet Favoris montre
+  tout le coffre ; le menu d'onglet d'une partition n'envoie qu'en fin de
+  saisie et part du nom du serveur ; tampons de nom UTF-8 de 72 octets ; barre
+  du banc bornée ; création ≥ 1 case, nom vidé après envoi ; textes traduits
+  (en, es ; « Vrac » = « Unsorted » / « Sin clasificar »).
+- **Le favori l'emporte** quand deux piles se rejoignent (choix du 2026-12-02) :
+  dépôt sur une pile du coffre principal (storage_stack_favorite), retrait sur
+  une pile du sac (pc_additem, l'accusé porte le drapeau). Le chariot ne garde
+  aucun favori.
+- **SQL / outils** : scripts d'ajout de colonne rejouables (`IF NOT EXISTS`) ;
+  la preuve de `storage_merge.py` photographie `favorite`.
+
+Restent ouverts, mineurs : le fichier local des favoris est commun à
+l'installation, il ne part qu'au premier compte ; un objet à pile limitée
+(`stack.storage`) n'est pas prévu par la place côté client ; `@storage N` avec
+un coffre alternatif ouvert le referme sans rien dire (comportement d'origine).
+
 ## Lot 5 bis — Partitions V3 (D7), avant la fusion
 
 - **Serveur, map.** `uint8 partition[MAX_STORAGE]` dans `s_account_storage`, à
@@ -606,6 +681,134 @@ non supprimé), et ajouter les chaînes dans `lang/*.txt`.
   `stor_id`) : `@storagealtN` et ses alias deviennent `@storage N`, et les
   habitudes des joueurs restent justes. Le rangement différé vers un coffre
   premium (`pending_storeall*`) se nettoie dans le même mouvement.
+
+### Fait (2026-12-01, branche `storage-lot5bis`, dérivée de `storage-lot8`)
+
+- **Plafond : 10 partitions** (demande du joueur), `MAX_STORAGE_PARTITION`
+  (`mmo.hpp`) : 1 à 10, 0 = non classé. Les anciens coffres 1 à 5 y tiennent.
+- **Map** : `uint8 partition[MAX_STORAGE]` dans `s_account_storage`. Invariant
+  tenu dans `storage.cpp` : dépôt (`storage_additem` reçoit la partition ; un
+  objet ne s'empile qu'avec une pile de la **même** partition ; une case neuve
+  la reçoit), retrait (une case vidée retombe à 0), tri à l'ouverture
+  (`storage_sortitem(s_account_storage&)`, stable, partitions permutées avec
+  les cases). `sd->storage_partition` : la partition affichée, où vont les
+  dépôts du coffre principal (0 pour un coffre alternatif).
+- **Char** : `partition_id` lu et écrit pour le coffre principal (stor_id 0)
+  seulement ; la partition entre dans la clé d'appariement de la sauvegarde
+  (`char_itemmatch.hpp`, constat de R4) et dans la comparaison / l'`UPDATE` /
+  l'`INSERT`. Banc `storage_match_test` toujours identique (20 000 cas).
+  Démarrage refusé si la colonne manque (`inter_storage_checkDB`) ;
+  `sql-files/upgrade_storage_partition.sql` pour une base sans fusion.
+- **Échange (lot 2)** : l'entrée devient `(index, partition, item)`, 82 octets.
+- **Trames** (sessions vérifiées) : CZ 0x0F72 (partition affichée), CZ 0x0F73
+  (ranger une case), ZC 0x0F74 (partition affichée + marques ; `FIRST` après la
+  liste remet tout à 0 et donne les cases classées, découpé sous INT16_MAX ;
+  sinon, les seules cases citées). Règle 36 `MOONCLIENT_RULE_STORAGE_PARTITION_MAX`.
+  La marque d'une case se redit après chaque dépôt, empilage compris (le client
+  réécrit la case et la remettrait à 0).
+- **Commandes** : `@storage [p]` (coffre ouvert et `p` donné : bascule sans
+  fermer), `@storeall [p]` (sans argument : la partition affichée),
+  `@storagealtN` = `@storage N`. Message 1885 pour un numéro hors plage.
+- **moonclient** : trames régénérées (`tools/packetgen`), `InventoryItem::partition`,
+  `Inventory::SetPartition / ClearPartitions / SetActivePartition`,
+  `ro/net/storage_partitions.h`. Quand le serveur sert les partitions et
+  n'annonce plus qu'un coffre (pas celui de la guilde), les onglets du coffre
+  sont les partitions 0 à 10, nommées et décorées par le joueur **par numéro**
+  (les noms donnés aux anciens coffres 1 à 5 restent sur les partitions 1 à 5) ;
+  un clic choisit la partition affichée, la table ne montre que ses cases, et un
+  objet du coffre lâché sur un onglet s'y range.
+- Tests : `net/storage_partitions_test.cpp`, `sim/inventory_partition_test.cpp`.
+
+### R5 (2026-12-01)
+
+Rien de grave ; invariant vérifié sur tous les chemins de `src/` qui touchent
+une case (dépôt, retrait, tri, `pc_checkitem`, `delitem` de script,
+`@clearstorage`, chargement), indices SQL, clé d'appariement, échange, trames
+et vue client. Corrigé :
+
+- **Versions désassorties** (moyen) : un coffre VIDE passait entre un char et un
+  map de mises en page différentes (même longueur à `count = 0`), puis chaque
+  sauvegarde était refusée et les dépôts se perdaient. Les trames d'entrées
+  portent maintenant un octet `format` (`storage_entries::FORMAT` = 2), vérifié
+  à chaque trame, vide comprise.
+- **`Stack:` Storage contournable par les partitions** : un objet limité garde
+  une seule pile pour tout le coffre, quelle que soit sa partition.
+- **Place proposée côté client** : quand le coffre est plein, seules les piles
+  de la partition affichée comptent (`StorageRoomIn`).
+- **`@storagealt` sans chiffre** : la partition affichée, plus la 1.
+- **`@clearstorage`** (préexistant) : parcourt tout le tableau, pas les
+  `amount` premières cases.
+
+## Lot 5 ter — Gestionnaire de partitions (le « banc »)
+
+Décidé avec le joueur (2026-12-01) : les partitions ne paraissent plus toutes
+d'emblée. Le joueur les CRÉE, SUPPRIME, DÉPLACE et REDIMENSIONNE, comme le
+gestionnaire de disques de Windows. Le coffre est le disque.
+
+- **Le raw (partition 0)** : l'espace non alloué. Il reçoit ce que rien ne
+  classe, et sa capacité est `Max` moins la somme des tailles des partitions.
+- **Une partition** : un numéro (1 à `MAX_STORAGE_PARTITION`, 10), un nom
+  (24 octets), une icône (un identifiant d'objet), une **taille** (un quota de
+  cases) et un rang d'affichage. Numéro réutilisable après suppression : les
+  définitions vivent sur le serveur, rien ne garde un ancien numéro ailleurs.
+- **Quotas appliqués par le serveur** : une case neuve n'entre dans une
+  partition (raw compris) que si elle y a une place. S'empiler sur une pile de
+  la même partition ne prend pas de case et reste permis.
+- **Opérations** (coffre ouvert) :
+  - créer : taille au plus la place libre du raw ;
+  - supprimer : ses objets retournent au raw (qui gagne sa taille, donc ils y
+    tiennent toujours) ;
+  - redimensionner : pas sous ce qu'elle contient, pas au-delà de ce que le
+    raw peut céder ;
+  - renommer, changer l'icône, déplacer (rang d'affichage).
+- **Stockage** : table `storage_partition` (`account_id`, `partition_id`,
+  `name`, `icon_item_id`, `size`, `sort_order`), lue et écrite par le
+  map-server (`mmysql_handle`, comme l'album de cartes), à la connexion et à
+  chaque opération.
+- **Réconciliation** : une case marquée d'une partition sans définition (la
+  fusion du lot 8, une coupure entre une suppression et la sauvegarde du
+  coffre) fait naître sa définition, taille = ce qu'elle contient, nom par
+  défaut. Une marque hors plage retombe au raw.
+- **Trames** : ZC 0x0F75 (les définitions et le résultat de la dernière
+  opération), CZ 0x0F76 (une opération). Envoyées avant la liste du coffre et
+  après chaque opération.
+- **moonclient** : les onglets sont le raw puis les partitions définies, dans
+  leur ordre ; une fenêtre « gestionnaire » (le banc) montre le coffre en
+  barre, chaque partition à sa taille et à son remplissage, et porte les
+  opérations.
+
+Favoris par case (lot 5, F1) : juste après.
+
+### Fait (2026-12-01, même branche `storage-lot5bis`, non commité)
+
+- **Map** : `map_session_data::storage_partitions[]` (définitions), chargées à
+  la connexion (`storage_partition_load`, après l'album), réconciliées à
+  l'arrivée du coffre principal (`storage_partition_reconcile`, dans
+  `intif_storage_received_apply`). Quotas : `storage_partition_used` /
+  `storage_partition_capacity` (raw = `max_amount` − Σ tailles) ; un dépôt
+  qui ouvrirait une case dans une partition pleine rend
+  `STORAGE_ADD_PARTITIONFULL` (msg 1886) ; un rangement vers une partition
+  pleine est refusé et la marque redite. `storage_partition_edit` : créer,
+  supprimer (objets → raw), redimensionner, renommer, icône, rang ; SQL
+  immédiat (`REPLACE` / `DELETE` dans `storage_partition`). Démarrage refusé
+  sans la table (`do_init_storage`). `@storage N` / `@storeall N` sur une
+  partition non définie : msg 1887.
+- **SQL** : `sql-files/upgrade_storage_partition_defs.sql` ; `storage_merge.py`
+  crée la table.
+- **Trames** : ZC 0x0F75 (définitions + verdict), CZ 0x0F76 (opération),
+  envoyées avant la liste et après chaque opération.
+- **moonclient** : `StoragePartitionDef`, `Inventory::SetPartitionDefs`,
+  `PartitionUsed`, `PartitionCapacity` ; onglets = raw puis partitions
+  définies dans leur ordre (noms et icônes du serveur ; le raw garde les siens
+  en local) ; renommer / décorer un onglet-partition passe par le serveur.
+  **Le banc** (`libs/ui/src/storage_bench.cpp`), ouvert par le bouton
+  « Partitions » du pied de la fenêtre : la barre-disque (un segment par
+  partition à sa taille, rempli à son contenu, le raw en gris), la liste, le
+  panneau de la partition choisie (nom, taille bornée à [contenu, contenu + ce
+  que le raw cède], icône, monter / descendre, supprimer avec confirmation),
+  la création, et le dernier refus du serveur.
+- Tests : `net/storage_partitions_test.cpp` (définitions, verdict, encodage
+  d'une opération), `sim/inventory_partition_test.cpp` (remplissage, raw).
 
 ## Lot 6 — moonclient
 

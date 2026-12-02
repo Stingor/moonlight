@@ -3614,6 +3614,10 @@ static bool intif_storage_received_apply( map_session_data* sd, char type, bool 
 			break;
 
 		case TABLE_STORAGE:
+			// [Stingor] Lot 5 ter : les marques du coffre principal doivent désigner
+			// des partitions définies (voir storage_partition_reconcile).
+			if (stor == &sd->storage)
+				storage_partition_reconcile(sd);
 			 if (stor->stor_id && (stor->state.get == 1 || stor->state.put == 1))
 				 if (sd->state.pc_loaded) {
 					 // [Stingor] Un autre storage déjà affiché garde la main : celui-ci

@@ -2086,6 +2086,11 @@ parseable_packet(HEADER_CZ_MOONLIGHT_STYLE, sizeof(PACKET_CZ_MOONLIGHT_STYLE), c
 
 // [Stingor] onglets de storage — ouvrir/basculer vers un storage (fixed)
 parseable_packet(HEADER_CZ_MOONLIGHT_OPEN_STORAGE, sizeof(PACKET_CZ_MOONLIGHT_OPEN_STORAGE), clif_parse_moonlight_open_storage, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_STORAGE_PARTITION_SELECT, sizeof(PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_SELECT), clif_parse_moonlight_storage_partition_select, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_STORAGE_PARTITION_MOVE, sizeof(PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_MOVE), clif_parse_moonlight_storage_partition_move, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_STORAGE_PARTITION_EDIT, sizeof(PACKET_CZ_MOONLIGHT_STORAGE_PARTITION_EDIT), clif_parse_moonlight_storage_partition_edit, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_STORAGE_FAVORITE, sizeof(PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE), clif_parse_moonlight_storage_favorite, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, -1, clif_parse_moonlight_storage_favorite_import, 0);
 
 // [Stingor] fiche détaillée d'un monstre (remplace la fenêtre native
 // Monster Info du skill Sense) — fixed

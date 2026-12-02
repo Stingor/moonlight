@@ -2649,6 +2649,7 @@ void pc_reg_received(map_session_data *sd)
 	moonclient_setting_load( sd );
 	pc_ignorechat_load(sd); // @ignore : liste des personnages dont le chat est masqué
 	card_album_load(sd); // Album de cartes : les emplacements débloqués du compte
+	storage_partition_load(sd); // [Stingor] lot 5 ter : les partitions du coffre
 	// MVP tracker : index de diffusion. Un même compte Moonlight peut avoir
 	// plusieurs comptes de jeu connectés, d'où un vecteur et non un pointeur.
 	mvp_tracker_on_login(*sd);
@@ -6521,6 +6522,11 @@ enum e_additem_result pc_additem(map_session_data *sd,struct item *item,int32 am
 					return ADDITEM_OVERAMOUNT;
 				}
 				sd->inventory.u.items_inventory[i].amount += amount;
+				// [Stingor] Favoris : quand deux piles se rejoignent, le favori
+				// l'emporte. Un retrait d'une pile favorite du coffre rend favorite
+				// la pile du sac qu'il complète (l'accusé porte le drapeau).
+				if( favorite )
+					sd->inventory.u.items_inventory[i].favorite = 1;
 				clif_additem(sd,i,amount,0);
 				break;
 			}

@@ -542,12 +542,16 @@ int32 char_mmo_char_tosql(uint32 char_id, struct mmo_charstatus* p){
 }
 
 /// Saves an array of 'item' entries into the specified table.
-int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, enum storage_type tableswitch, uint8 stor_id) {
+int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, enum storage_type tableswitch, uint8 stor_id, const uint8* partitions) {
 	StringBuf buf;
 	SqlStmt stmt{ *sql_handle };
 	int32 i, j, offset = 0, errors = 0;
 	const char *tablename, *selectoption, *printname;
-	struct item item; // temp storage variable
+	struct item item{}; // temp storage variable
+	// [Stingor] Lot 5 bis : la partition de chaque case du coffre de compte
+	// (`partition_id`). nullptr pour tout autre contenant : la colonne n'est
+	// alors ni lue ni écrite.
+	uint8 row_partition = 0;
 	bool* flag; // bit array for inventory matching
 	bool found;
 
@@ -603,6 +607,10 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 		StringBuf_Printf(&buf, ", `option_val%d`", i);
 		StringBuf_Printf(&buf, ", `option_parm%d`", i);
 	}
+	// [Stingor] Lot 5 (favoris F1) : `favorite` suit `partition_id`, pour le seul
+	// coffre principal. Le sac garde sa propre colonne, plus haut.
+	if( partitions != nullptr )
+		StringBuf_AppendStr(&buf, ", `partition_id`, `favorite`");
 	StringBuf_Printf(&buf, " FROM `%s` WHERE `%s`='%d'", tablename, selectoption, id);
 
 	if( SQL_ERROR == stmt.PrepareStr( StringBuf_Value(&buf))
@@ -633,6 +641,10 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 		stmt.BindColumn(11+offset+MAX_SLOTS+i*3, SQLDT_INT16, &item.option[i].id);
 		stmt.BindColumn(12+offset+MAX_SLOTS+i*3, SQLDT_INT16, &item.option[i].value);
 		stmt.BindColumn(13+offset+MAX_SLOTS+i*3, SQLDT_CHAR, &item.option[i].param);
+	}
+	if( partitions != nullptr ){
+		stmt.BindColumn(11+offset+MAX_SLOTS+MAX_ITEM_RDM_OPT*3, SQLDT_UINT8, &row_partition);
+		stmt.BindColumn(12+offset+MAX_SLOTS+MAX_ITEM_RDM_OPT*3, SQLDT_CHAR, &item.favorite);
 	}
 	// bit array indicating which inventory items have already been matched
 	flag = (bool*) aCalloc(max, sizeof(bool));
@@ -665,7 +677,8 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 					items[i].expire_time == item.expire_time &&
 					items[i].bound == item.bound &&
 					items[i].enchantgrade == item.enchantgrade &&
-					(tableswitch != TABLE_INVENTORY || (items[i].favorite == item.favorite && items[i].equipSwitch == item.equipSwitch)) )
+					(tableswitch != TABLE_INVENTORY || (items[i].favorite == item.favorite && items[i].equipSwitch == item.equipSwitch)) &&
+					(partitions == nullptr || (partitions[i] == row_partition && (items[i].favorite != 0) == (item.favorite != 0))) )
 				;	//Do nothing.
 				else
 				{
@@ -675,6 +688,8 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 						tablename, items[i].amount, items[i].equip, items[i].identify, items[i].refine, items[i].attribute, items[i].expire_time, items[i].bound, items[i].unique_id, items[i].enchantgrade);
 					if (tableswitch == TABLE_INVENTORY)
 						StringBuf_Printf(&buf, ", `favorite`='%d', `equip_switch`='%u'", items[i].favorite, items[i].equipSwitch);
+					if( partitions != nullptr )
+						StringBuf_Printf(&buf, ", `partition_id`='%u', `favorite`='%d'", partitions[i], items[i].favorite ? 1 : 0);
 					for( j = 0; j < MAX_SLOTS; ++j )
 						StringBuf_Printf(&buf, ", `card%d`=%u", j, items[i].card[j]);
 					for( j = 0; j < MAX_ITEM_RDM_OPT; ++j ) {
@@ -715,6 +730,8 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 		StringBuf_Printf(&buf, ", `option_val%d`", j);
 		StringBuf_Printf(&buf, ", `option_parm%d`", j);
 	}
+	if( partitions != nullptr )
+		StringBuf_AppendStr(&buf, ", `partition_id`, `favorite`");
 	StringBuf_AppendStr(&buf, ") VALUES ");
 
 	found = false;
@@ -741,6 +758,8 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 			StringBuf_Printf(&buf, ", '%d'", items[i].option[j].value);
 			StringBuf_Printf(&buf, ", '%d'", items[i].option[j].param);
 		}
+		if( partitions != nullptr )
+			StringBuf_Printf(&buf, ", '%u', '%d'", partitions[i], items[i].favorite ? 1 : 0);
 		StringBuf_AppendStr(&buf, ")");
 	}
 
@@ -758,11 +777,15 @@ int32 char_memitemdata_to_sql(const struct item items[], int32 max, int32 id, en
 
 // [Stingor] Le cœur commun aux deux structures : il reçoit l'en-tête et les
 // cases séparément, avec la capacité réelle du tableau.
-static bool char_memitemdata_from_sql_sub(struct s_storage_header* p, struct item* items, size_t capacity, int32 max, int32 id, enum storage_type tableswitch, uint8 stor_id) {
+static bool char_memitemdata_from_sql_sub(struct s_storage_header* p, struct item* items, size_t capacity, int32 max, int32 id, enum storage_type tableswitch, uint8 stor_id, uint8* partitions = nullptr) {
 	StringBuf buf;
 	SqlStmt stmt{ *sql_handle };
 	int32 i,j, offset = 0, max2;
-	struct item item;
+	// [Stingor] R5 : à zéro. Le chariot et les coffres alternatifs ne lient pas
+	// `favorite` : sans cela, chaque case héritait d'un octet de pile, qui partait
+	// en base avec la case déposée au coffre.
+	struct item item{};
+	uint8 row_partition = 0; // [Stingor] lot 5 bis, voir char_memitemdata_to_sql
 	const char *tablename, *selectoption, *printname;
 
 	switch (tableswitch) {
@@ -823,6 +846,8 @@ static bool char_memitemdata_from_sql_sub(struct s_storage_header* p, struct ite
 		StringBuf_Printf(&buf, ", `option_val%d`", j);
 		StringBuf_Printf(&buf, ", `option_parm%d`", j);
 	}
+	if( partitions != nullptr )
+		StringBuf_AppendStr(&buf, ", `partition_id`, `favorite`");
 	StringBuf_Printf(&buf, " FROM `%s` WHERE `%s`=? ORDER BY `id`", tablename, selectoption );
 
 	if( SQL_ERROR == stmt.PrepareStr(StringBuf_Value(&buf))
@@ -855,12 +880,19 @@ static bool char_memitemdata_from_sql_sub(struct s_storage_header* p, struct ite
 		stmt.BindColumn(12+offset+MAX_SLOTS+i*3, SQLDT_INT16, &item.option[i].value);
 		stmt.BindColumn(13+offset+MAX_SLOTS+i*3, SQLDT_CHAR, &item.option[i].param);
  	}
+	if( partitions != nullptr ){
+		stmt.BindColumn(11+offset+MAX_SLOTS+MAX_ITEM_RDM_OPT*3, SQLDT_UINT8, &row_partition);
+		stmt.BindColumn(12+offset+MAX_SLOTS+MAX_ITEM_RDM_OPT*3, SQLDT_CHAR, &item.favorite);
+	}
 
 	if( max > (int32)capacity )
 		max = (int32)capacity;
 
-	for( i = 0; i < max && SQL_SUCCESS == stmt.NextRow(); ++i )
+	for( i = 0; i < max && SQL_SUCCESS == stmt.NextRow(); ++i ){
 		memcpy(&items[i], &item, sizeof(item));
+		if( partitions != nullptr )
+			partitions[i] = row_partition;
+	}
 
 	p->amount = i;
 	ShowInfo("Loaded %s data from table %s for %s: %d (total: %d)\n", printname, tablename, selectoption, id, p->amount);
@@ -891,7 +923,11 @@ bool char_memitemdata_from_sql(struct s_storage* p, int32 max, int32 id, enum st
 bool char_memitemdata_from_sql(struct s_account_storage* p, int32 max, int32 id, uint8 stor_id) {
 	memset( p, 0, sizeof( *p ) );
 
-	return char_memitemdata_from_sql_sub( p, p->items, ARRAYLENGTH( p->items ), max, id, TABLE_STORAGE, stor_id );
+	// [Stingor] Lot 5 bis : seul le coffre principal (stor_id 0, table `storage`)
+	// porte `partition_id` ; un coffre alternatif encore déclaré lit ses cases
+	// à 0. Le tableau a été mis à zéro ci-dessus.
+	return char_memitemdata_from_sql_sub( p, p->items, ARRAYLENGTH( p->items ), max, id, TABLE_STORAGE, stor_id,
+		stor_id == 0 ? p->partition : nullptr );
 }
 
 /**

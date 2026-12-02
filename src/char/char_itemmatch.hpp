@@ -14,6 +14,11 @@
 // ⚠ Ne pas apparier par item.id : un objet venu d'un autre contenant porte
 // l'id d'une ligne d'une AUTRE table.
 //
+// [Stingor] Lot 5 bis, R5 : la PARTITION de la case n'entre PAS dans la clé.
+// L'UPDATE réécrit `partition_id` sur la ligne appariée : un rangement est une
+// mise à jour en place. Dans la clé, il devenait un DELETE puis un INSERT, sans
+// transaction : un arrêt entre les deux perdait ou doublait la pile.
+//
 // En-tête sans dépendance au reste du serveur : tools/storage_match_test.cpp
 // l'inclut pour comparer les deux algorithmes sur un corpus aléatoire.
 

@@ -1043,7 +1043,14 @@ ACMD_FUNC(speed)
 /*==========================================
  *
  *------------------------------------------*/
-ACMD_FUNC(storage)
+/**
+ * [Stingor] Lot 5 bis : ouvre le coffre, sur la partition `partition` si elle
+ * vaut 0..MAX_STORAGE_PARTITION (-1 : celle déjà affichée). Coffre déjà ouvert
+ * et partition donnée : il bascule sur elle au lieu de se fermer. Partagée par
+ * @storage [p] et @storagealtN (custom/atcommand.inc), qui ouvre la partition N
+ * reprise de l'ancien coffre N (lot 8).
+ */
+static int32 atcommand_storage_partition( const int32 fd, map_session_data* sd, int32 partition )
 {
 	nullpo_retr(-1, sd);
 
@@ -1057,6 +1064,26 @@ ACMD_FUNC(storage)
 		return -1;
 	}
 
+	// [Stingor] Lot 5 ter : une partition que le joueur n'a pas créée ne s'ouvre
+	// pas ; le coffre s'ouvre sur celle déjà affichée, et le dit.
+	if (partition > 0 && !sd->storage_partitions[partition].defined) {
+		char output[CHAT_SIZE_MAX];
+
+		safesnprintf(output, sizeof(output), msg_txt(sd,1887), partition); // La partition %d n'existe pas.
+		clif_displaymessage(fd, output);
+		// [Stingor] R5 : coffre déjà ouvert, il le reste (il se refermait).
+		if (sd->state.storage_flag == 1)
+			return 0;
+		partition = -1;
+	}
+
+	if (partition >= 0 && sd->state.storage_flag == 1) {
+		storage_partition_select(sd, static_cast<uint8>(partition));
+		return 0;
+	}
+	if (partition >= 0)
+		sd->storage_partition = static_cast<uint8>(partition);
+
 	switch (storage_storageopen(sd)) {
 		case 0:
 			clif_displaymessage(fd, msg_txt(sd,919)); // Storage opened.
@@ -1069,6 +1096,28 @@ ACMD_FUNC(storage)
 	}
 
 	return 0;
+}
+
+/*==========================================
+ * @storage [partition] [Stingor] lot 5 bis
+ *------------------------------------------*/
+ACMD_FUNC(storage)
+{
+	int32 partition = -1;
+
+	nullpo_retr(-1, sd);
+
+	if (message && *message) {
+		if (sscanf(message, "%11d", &partition) != 1 || partition < 0 || partition > MAX_STORAGE_PARTITION) {
+			char output[CHAT_SIZE_MAX];
+
+			safesnprintf(output, sizeof(output), msg_txt(sd,1885), MAX_STORAGE_PARTITION); // Partition du coffre : 0 (non classé) à %d.
+			clif_displaymessage(fd, output);
+			return -1;
+		}
+	}
+
+	return atcommand_storage_partition(fd, sd, partition);
 }
 
 
@@ -6719,7 +6768,9 @@ ACMD_FUNC(clearstorage)
 		return -1;
 	}
 
-	j = sd->storage.amount;
+	// [Stingor] Tout le tableau : un coffre fusionne (lot 8) a des trous, et
+	// storage_delitem ignore une case vide.
+	j = ARRAYLENGTH(sd->storage.items);
 	for (i = 0; i < j; ++i) {
 		storage_delitem(sd, &sd->storage, i, sd->storage.items[i].amount);
 	}

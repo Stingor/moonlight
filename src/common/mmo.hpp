@@ -115,6 +115,10 @@ typedef uint32 t_itemid;
 // et coffre de guilde restent à MAX_AMOUNT ; un retrait se ramène à ce que la
 // destination accepte, le reste demeure au coffre.
 #define MAX_STORAGE_AMOUNT 9999999
+// [Stingor] Les partitions du coffre de compte (lot 5 bis) : 1 à
+// MAX_STORAGE_PARTITION, 0 = non classé. Les anciens coffres alternatifs 1 à 5
+// (lot 8) y gardent leur numéro. Annoncé à moonclient (règle 36).
+#define MAX_STORAGE_PARTITION 10
 static_assert( MAX_STORAGE_AMOUNT >= MAX_AMOUNT, "Une pile du coffre tient au moins une pile du sac." );
 static_assert( MAX_STORAGE_AMOUNT <= INT32_MAX, "item::amount est un int32." );
 // [Stingor] Le plafond du SOLDE d'un personnage : 999 999 999 999 zeny, douze
@@ -612,6 +616,12 @@ struct s_storage : s_storage_header {
 // ne doit la contourner.
 struct s_account_storage : s_storage_header {
 	struct item items[MAX_STORAGE];
+	// [Stingor] Lot 5 bis : la partition de chaque case (0 = non classé), À CÔTÉ
+	// des cases pour que `struct item` ne change pas (sac, chariot, guilde).
+	// 🔴 Elle suit la case : chaque écriture ou effacement de items[i] écrit ou
+	// remet à 0 partition[i] dans la même fonction (storage.cpp). Gardée en base
+	// dans `storage`.`partition_id` (coffre principal seulement).
+	uint8 partition[MAX_STORAGE]; // 0 à MAX_STORAGE_PARTITION
 	// [Stingor] Map-server : le numéro du dernier envoi de sauvegarde (0x308c).
 	// Seul l'accusé de CE transfert (0x388b) blanchit `dirty` : celui d'un envoi
 	// plus ancien laisserait croire sauvé un contenu qui ne l'est pas. Hors de
