@@ -831,10 +831,13 @@ t_garden,166,235,3	script(CLOAKED)	Sealing Spirit Stone#life2	HEROS_OUT_ORB,{
 				next;
 				if (select( "Cancel", "Reissue" ) == 1)
 					continue;
+				// [Stingor] le niveau est celui du compte (#PNHoL_Level, tenu par
+				// HallOfLife.npc) : la Protection n'en est que la copie visible.
+				.@level = cap_value(#PNHoL_Level, 1, 20);
 				mes "[Sealing Spirit Stone]";
 				mes "Based on the records engraved in the adventurer's soul";
-				mes "We have reissued a protection engraved with a barrier ^0000fflevel 1^000000.";
-				getitem2 420231,1,1,0,0,0,0,0,312453;	// MD_Hol_Protection
+				mes "We have reissued a protection engraved with a barrier ^0000fflevel " + .@level + "^000000.";
+				getitem2 420231,1,1,0,0,0,0,0,312452 + .@level;	// MD_Hol_Protection, MD_Hol_Barrier_<niveau>
 				close;
 			}
 			mes "[Sealing Spirit Stone]";
