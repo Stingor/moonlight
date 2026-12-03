@@ -124,7 +124,11 @@ OnEvent:
 			++'control;
 			sleep 2000;
 			instance_announce instance_id(IM_PARTY), 'boss_name$ + ": You are wishing to end this in bloodshed. Very well, I shall grant your wish!", BC_MAP, 0x33FFCC;
-			unitwarp 'gid, 'map$, 176, 163;
+			// monster_noteleport (moon/mapflag/noteleport.npc) refuse unitwarp a un mob :
+		// le drapeau se leve le temps d'amener le boss dans l'arene.
+		setmapflag 'map$, MF_MONSTER_NOTELEPORT, false;
+		unitwarp 'gid, 'map$, 176, 163;
+		setmapflag 'map$, MF_MONSTER_NOTELEPORT, true;
 			setunitdata 'gid, UMOB_DAMAGETAKEN, 100;
 			sleep 2000;
 			setmapflag 'map$, MF_NOLOOT, false;
