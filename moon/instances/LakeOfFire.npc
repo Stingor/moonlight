@@ -74,7 +74,7 @@ t_garden,158,235,2	script	Dimensional Prison#1	GATE_SKYBLUE,{
 
 OnInstanceInit:
 	'map$ = instance_mapname("1@f_lake");
-	setmapflag 'map$, MF_NOLOOT, true;
+	setmapflag 'map$, MF_NOLOOT;
 	'control = 0;
 	'event = 0;
 	'gid = 0;
@@ -125,13 +125,15 @@ OnEvent:
 			sleep 2000;
 			instance_announce instance_id(IM_PARTY), 'boss_name$ + ": You are wishing to end this in bloodshed. Very well, I shall grant your wish!", BC_MAP, 0x33FFCC;
 			// monster_noteleport (moon/mapflag/noteleport.npc) refuse unitwarp a un mob :
-		// le drapeau se leve le temps d'amener le boss dans l'arene.
-		setmapflag 'map$, MF_MONSTER_NOTELEPORT, false;
-		unitwarp 'gid, 'map$, 176, 163;
-		setmapflag 'map$, MF_MONSTER_NOTELEPORT, true;
+			// le drapeau se leve le temps d'amener le boss dans l'arene.
+			// setmapflag pose toujours le drapeau, quel que soit son 3e argument :
+			// seul removemapflag le leve.
+			removemapflag 'map$, MF_MONSTER_NOTELEPORT;
+			unitwarp 'gid, 'map$, 176, 163;
+			setmapflag 'map$, MF_MONSTER_NOTELEPORT;
 			setunitdata 'gid, UMOB_DAMAGETAKEN, 100;
 			sleep 2000;
-			setmapflag 'map$, MF_NOLOOT, false;
+			removemapflag 'map$, MF_NOLOOT;
 			instance_warpall 'map$, 176, 163, instance_id(), IWA_NOTDEAD;
 			sleep 2000;
 			instance_announce instance_id(IM_PARTY), "The endless power that once overflowed from the divine beast's body has disappeared.", BC_MAP, 0x33FFCC;
