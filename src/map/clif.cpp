@@ -32779,10 +32779,23 @@ void clif_parse_laphine_upgrade( int32 fd, map_session_data* sd ){
 		return;
 	}
 
-	// If no cards are allowed
+	// Sans CardsAllowed, une vraie carte ou la marque d'un créateur refuse la
+	// pièce. Un enchantement (CARD_ENCHANT) ne la refuse pas : l'amélioration le
+	// remplace, et le client le dit au joueur avant d'envoyer.
 	if( !upgrade->cardsAllowed ){
+		if( itemdb_isspecial( item->card[0] ) ){
+			clif_laphine_upgrade_result( sd, true );
+			return;
+		}
+
 		for( int32 i = 0; i < MAX_SLOTS; i++ ){
-			if( item->card[i] != 0 ){
+			if( item->card[i] == 0 ){
+				continue;
+			}
+
+			std::shared_ptr<item_data> card = item_db.find( item->card[i] );
+
+			if( card == nullptr || card->type != IT_CARD || card->subtype != CARD_ENCHANT ){
 				clif_laphine_upgrade_result( sd, true );
 				return;
 			}
@@ -32823,6 +32836,13 @@ void clif_parse_laphine_upgrade( int32 fd, map_session_data* sd ){
 
 	// Visually remove it from the client
 	clif_delitem( *sd, index, 1, 0 );
+
+	// Les enchantements admis plus haut sont remplacés par l'amélioration.
+	if( !upgrade->cardsAllowed ){
+		for( int32 i = 0; i < MAX_SLOTS; i++ ){
+			item->card[i] = 0;
+		}
+	}
 
 	// Apply the random options
 	if( upgrade->randomOptionGroup != nullptr ){
