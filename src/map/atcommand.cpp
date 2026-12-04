@@ -1106,9 +1106,14 @@ static int32 atcommand_storage_partition( const int32 fd, map_session_data* sd, 
  *------------------------------------------*/
 ACMD_FUNC(storage)
 {
-	int32 partition = -1;
+	// [Stingor] Sans argument : la partition 0 (non classé), jamais la dernière
+	// consultée. Coffre déjà ouvert : il se referme, quelle que soit la partition.
+	int32 partition = 0;
 
 	nullpo_retr(-1, sd);
+
+	if (!(message && *message) && sd->state.storage_flag == 1)
+		partition = -1;
 
 	if (message && *message) {
 		if (sscanf(message, "%11d", &partition) != 1 || partition < 0 || partition > MAX_STORAGE_PARTITION) {

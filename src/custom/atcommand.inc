@@ -69,12 +69,13 @@ ACMD_FUNC(jobchange)
  * @storeall by [MouseJstr]
  * Put everything into storage
  * [Stingor] Lot 5 bis : @storeall [partition]. Sans argument, dans la partition
- * affichée ; avec, dans la partition donnée (0 = non classé), qui devient celle
- * affichée. Les storages alternatifs ont rejoint le storage (lot 8).
+ * 0 (non classé), jamais la dernière consultée ; avec, dans la partition donnée.
+ * Celle-ci devient la partition affichée. Les storages alternatifs ont rejoint
+ * le storage (lot 8).
  *------------------------------------------*/
 ACMD_FUNC(storeall)
 {
-	int32 partition = -1;
+	int32 partition = 0;
 	nullpo_retr(-1, sd);
 
 	if (message && *message) {
