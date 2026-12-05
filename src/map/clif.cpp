@@ -355,31 +355,48 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{ 1000, 3 },  // MOONLIGHT_THROTTLE_QUEST_PROGRESS : le journal redemande quand une quête bouge, pas plus d'une fois par seconde
 	{ 2000, 2 },  // MOONLIGHT_THROTTLE_ATTENDANCE_COLLECT : « Récupérer » est un clic, et chaque demande lit et écrit SQL
 	{  250, 4 },  // MOONLIGHT_THROTTLE_STORAGE_PARTITION : les boutons du gestionnaire, jusqu'à dix écritures SQL chacun
-	{  300, 6 },  // MOONLIGHT_THROTTLE_ARMORY : un geste est un clic ou un glisser, cinq requêtes SQL au plus et une sauvegarde du sac
+	{  300, 6 },  // MOONLIGHT_THROTTLE_ARMORY : un geste est un clic ou un glisser, neuf requêtes SQL au plus et une sauvegarde du sac
 	{ 5000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_OPEN : la fenêtre s'ouvre à la main ; la liste pèse jusqu'à 75 octets par pièce
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_BULK : un lot de MOONLIGHT_ARMORY_UNWORN_BATCH dépôts, que le client enchaîne tant qu'il en reste
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_SET : un clic sur un set — le créer, le supprimer, le prendre, le porter, le ranger —, jusqu'à vingt pièces inscrites, déplacées ou enfilées
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_REFUSAL : 18 octets rendus à qui émet trop vite, pas davantage
+	{   25, 60 }, // MOONLIGHT_THROTTLE_ARMORY_BUDGET : une unité par requête SQL, 40 par seconde en régime établi et 60 d'un coup, toutes commandes de l'armurerie confondues
 };
 
-// [Stingor] Vrai si la demande de la famille `family` est dans la cadence, et
-// la compte ; faux si elle arrive trop tôt, et alors rien n'est compté. Une
-// seule échéance par famille et par session (algorithme du seau percé à
-// échéance) : chaque demande acceptée repousse l'échéance d'un intervalle, et
-// une demande est refusée tant que l'échéance dépasse l'instant présent de
-// plus que la rafale permise. L'appelant ignore la demande refusée, sans
-// journal : journaliser le refus serait le flot qu'on veut couper.
-bool clif_moonlight_throttle_pass( map_session_data& sd, e_moonlight_throttle family ){
+// [Stingor] Vrai si la famille `family` peut encore recevoir une demande qui
+// pèse `cost` unités, sans rien compter. Une seule échéance par famille et par
+// session (algorithme du seau percé à échéance) : une demande est refusée tant
+// que l'échéance dépasse l'instant présent de plus que la rafale permise.
+static bool clif_moonlight_throttle_room( const map_session_data& sd, e_moonlight_throttle family, int32 cost ){
+	const s_moonlight_throttle_rule& rule = MOONLIGHT_THROTTLE_RULES[family];
+	const t_tick now = gettick();
+	const t_tick due = sd.moonlight_throttle_due[family];
+	const t_tick start = ( due == 0 || DIFF_TICK( due, now ) < 0 ) ? now : due;
+
+	return DIFF_TICK( start, now ) <= rule.interval * ( rule.burst - cost );
+}
+
+// [Stingor] Compte une demande de `cost` unités : l'échéance de la famille
+// recule d'un intervalle par unité.
+static void clif_moonlight_throttle_spend( map_session_data& sd, e_moonlight_throttle family, int32 cost ){
 	const s_moonlight_throttle_rule& rule = MOONLIGHT_THROTTLE_RULES[family];
 	const t_tick now = gettick();
 	t_tick& due = sd.moonlight_throttle_due[family];
 	const t_tick start = ( due == 0 || DIFF_TICK( due, now ) < 0 ) ? now : due;
 
-	if( DIFF_TICK( start, now ) > rule.interval * ( rule.burst - 1 ) ){
+	due = start + rule.interval * cost;
+}
+
+// [Stingor] Vrai si la demande de la famille `family` est dans la cadence, et
+// la compte ; faux si elle arrive trop tôt, et alors rien n'est compté.
+// L'appelant ignore la demande refusée, sans journal : journaliser le refus
+// serait le flot qu'on veut couper.
+bool clif_moonlight_throttle_pass( map_session_data& sd, e_moonlight_throttle family ){
+	if( !clif_moonlight_throttle_room( sd, family, 1 ) ){
 		return false;
 	}
 
-	due = start + rule.interval;
+	clif_moonlight_throttle_spend( sd, family, 1 );
 	return true;
 }
 
@@ -10573,6 +10590,38 @@ static void clif_moonclient_armory_changes( map_session_data& sd, const s_armory
 	}
 }
 
+// Ce qu'une commande de l'armurerie pèse dans le budget de la session
+// (MOONLIGHT_THROTTLE_ARMORY_BUDGET) : le nombre de requêtes SQL synchrones
+// qu'elle fait AU PIRE, journal compris. Un set tient quatorze pièces au plus :
+// dix places à l'étage Général, quatre à l'étage Costume.
+static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
+	switch( cmd ){
+		case MOONLIGHT_ARMORY_CMD_OPEN:           // les pièces, les sets et leurs places, le journal du filet
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT:        // lecture, numéro, ligne, journal
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
+		case MOONLIGHT_ARMORY_CMD_WITHDRAW:       // lecture, ligne sortie, ligne supprimée, journal
+		case MOONLIGHT_ARMORY_CMD_SET_RENAME:
+			return 4;
+		case MOONLIGHT_ARMORY_CMD_SET_DELETE:     // le set lu, supprimé, ses lignes sorties relues et supprimées, journal
+			return 6;
+		case MOONLIGHT_ARMORY_CMD_SET_CLEAR:
+			return 7;
+		case MOONLIGHT_ARMORY_CMD_SET_PLACE:      // le set lu deux fois, la pièce, deux écritures, une ligne supprimée, journal
+			return 9;
+		case MOONLIGHT_ARMORY_CMD_SET_CREATE:     // photographié : une lecture, un numéro et une écriture pour toutes les pièces portées
+			return ( arg & MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN ) != 0 ? 12 : 6;
+		case MOONLIGHT_ARMORY_CMD_SET_TAKE:       // une écriture par pièce, et cinq requêtes autour
+		case MOONLIGHT_ARMORY_CMD_SET_STORE:
+			return 20;
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN: // une écriture par pièce qui REVIENT, les pièces neuves d'une seule
+			return 28;
+		case MOONLIGHT_ARMORY_CMD_SET_WEAR:       // prendre, puis ranger d'un lot ce qui est remplacé
+			return ( arg & MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ) != 0 ? 36 : 20;
+	}
+
+	return 1;
+}
+
 // Handles CZ_MOONLIGHT_ARMORY_CMD (0x0F7A).
 void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 	nullpo_retv( sd );
@@ -10635,11 +10684,18 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 			return;
 	}
 
-	if( !clif_moonlight_throttle_pass( *sd, family ) ){
+	// Et toutes puisent dans un même budget, compté en requêtes SQL : les
+	// familles ne s'additionnent pas. Le budget se juge avant la famille et ne
+	// se dépense que si elle passe : un refus ne coûte rien, ni à l'un ni à l'autre.
+	const int32 cost = clif_moonclient_armory_cost( cmd, arg );
+
+	if( !clif_moonlight_throttle_room( *sd, MOONLIGHT_THROTTLE_ARMORY_BUDGET, cost ) || !clif_moonlight_throttle_pass( *sd, family ) ){
 		if( clif_moonlight_throttle_pass( *sd, MOONLIGHT_THROTTLE_ARMORY_REFUSAL ) )
 			clif_moonclient_armory_verdict( *sd, cmd, ARMORY_TOO_FAST, arg );
 		return;
 	}
+
+	clif_moonlight_throttle_spend( *sd, MOONLIGHT_THROTTLE_ARMORY_BUDGET, cost );
 
 	// Ce que `arg` désigne pour une commande de set. Le numéro et la place ne
 	// valent que dans le compte Moonlight de la session : le module les relit.

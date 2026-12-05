@@ -28,14 +28,21 @@ serveur, ses garde-fous (base dont le nom porte « test », serveur de jeu sur
 127.0.0.1). `--sans-journal` saute la vérification du journal : pour mesurer un
 serveur qui n'a pas encore la table.
 
+Un geste est fait d'écritures synchrones, et leur prix est celui de la base, qui
+varie du simple au sextuple d'un moment à l'autre : une passe seule ne compare
+rien. `--passes N` joue N passes sur des comptes neufs et rend la médiane et
+l'étendue de chaque geste, à côté du prix d'une écriture simple.
+
 Exemples :
   python tools/armory_bench.py run
   python tools/armory_bench.py run --pieces 2900 --singles 10
+  python tools/armory_bench.py run --passes 5    médiane et étendue de chaque geste
   python tools/armory_bench.py clean
 """
 
 import argparse
 import collections
+import statistics
 import struct
 import sys
 import time
@@ -111,7 +118,8 @@ def cmd_clean(_args=None):
     return 0
 
 
-def cmd_run(args):
+def run_pass(args):
+    """Une passe : rend ses contrôles, ses mesures (geste, pièces, millisecondes) et le temps d'une requête simple."""
     bot.cmd_prepare()
     password = bot.SECRET_FILE.read_text(encoding="ascii").strip()
     lengths = bot.load_lengths()
@@ -131,6 +139,19 @@ def cmd_run(args):
         cur.execute("SELECT 1")
         cur.fetchall()
     sql_ms = (time.monotonic() - started) * 1000 / 50
+
+    def write_ms():
+        """Le temps médian d'une écriture simple, sur la ligne d'un compte d'essai : un geste est fait d'écritures, et c'est la base qui en fixe le prix."""
+        cur.execute("REPLACE INTO `armory_account` (`user_id`, `last_piece_no`, `last_set_no`) VALUES (%s, 0, 0)", (bot.USER_OTHER,))
+        times = []
+        for _ in range(20):
+            t0 = time.monotonic()
+            cur.execute("UPDATE `armory_account` SET `last_set_no` = `last_set_no` + 1 WHERE `user_id` = %s", (bot.USER_OTHER,))
+            times.append((time.monotonic() - t0) * 1000)
+        cur.execute("DELETE FROM `armory_account` WHERE `user_id` = %s", (bot.USER_OTHER,))
+        return statistics.median(times)
+
+    writes = [write_ms()]
 
     p = bot.Player(PLAYER[0], PLAYER[2], password, lengths)
     p.send(0x0F24, struct.pack("<HI", 8, 0))
@@ -303,21 +324,48 @@ def cmd_run(args):
             print("     mesure : %d lignes au journal pour ce banc ; la table pèse %d octets par ligne, index compris (%d lignes)"
                   % (len(lines), (data_length + index_length) // table_rows, table_rows))
 
-    print("\n— Mesures (une requête simple depuis ce poste : %.2f ms) —" % sql_ms)
-    groups = collections.OrderedDict()
-    for label, pieces, ms in timings:
-        groups.setdefault(label, []).append((pieces, ms))
-    for label, samples in groups.items():
-        times = [ms for _pieces, ms in samples]
-        pieces = samples[0][0]
-        per = " (%.1f ms par pièce)" % (sum(times) / len(times) / pieces) if pieces > 1 else ""
-        if len(times) == 1:
-            print("  %-34s %7.0f ms%s" % (label, times[0], per))
-        else:
-            print("  %-34s %7.0f ms en moyenne sur %d, de %.0f à %.0f%s" % (label, sum(times) / len(times), len(times), min(times), max(times), per))
-
+    writes.append(write_ms())
+    print("\n     mesure : une écriture simple coûte %.1f ms avant la passe, %.1f ms après ; une lecture, %.2f ms" % (writes[0], writes[1], sql_ms))
     print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
-    return 1 if check.failed else 0
+    return check, timings, sql_ms, writes
+
+
+def cmd_run(args):
+    """Joue `--passes` passes, chacune sur des comptes neufs, et rend la médiane et l'étendue de chaque geste."""
+    groups = collections.OrderedDict()  # geste -> (pièces, [la moyenne du geste dans chaque passe])
+    sql, writes, count, failed = [], [], 0, 0
+    for rank in range(args.passes):
+        if args.passes > 1:
+            print("\n══ Passe %d sur %d ══" % (rank + 1, args.passes))
+        check, timings, sql_ms, write_times = run_pass(args)
+        count += check.count
+        failed += check.failed
+        sql.append(sql_ms)
+        writes += write_times
+        in_pass = collections.OrderedDict()
+        for label, pieces, ms in timings:
+            in_pass.setdefault(label, (pieces, []))[1].append(ms)
+        for label, (pieces, times) in in_pass.items():
+            groups.setdefault(label, (pieces, []))[1].append(sum(times) / len(times))
+        # La passe en une ligne : une passe lente l'est pour tous ses gestes,
+        # et sa lecture simple le dit.
+        print("     passe %d, en ms : %s" % (rank + 1, " · ".join("%s %.0f" % (label, sum(times) / len(times)) for label, (_pieces, times) in in_pass.items())))
+
+    # Un geste est fait d'écritures : leur prix, que la base fixe et qui varie
+    # d'un moment à l'autre, se lit à côté des mesures.
+    print("\n— Mesures : %d passe(s) ; depuis ce poste, une lecture simple %.2f ms en médiane, une écriture simple %.1f ms (de %.1f à %.1f) —"
+          % (args.passes, statistics.median(sql), statistics.median(writes), min(writes), max(writes)))
+    for label, (pieces, times) in groups.items():
+        median = statistics.median(times)
+        per = " (%.1f ms par pièce)" % (median / pieces) if pieces > 1 else ""
+        if len(times) == 1:
+            print("  %-34s %7.0f ms%s" % (label, median, per))
+        else:
+            print("  %-34s médiane %5.0f ms, de %.0f à %.0f (étendue %.0f)%s" % (label, median, min(times), max(times), max(times) - min(times), per))
+
+    if args.passes > 1:
+        print("\n%d contrôle(s) sur %d passes, %d échec(s)." % (count, args.passes, failed))
+    return 1 if failed else 0
 
 
 def main():
@@ -327,6 +375,7 @@ def main():
     run.add_argument("--pieces", type=int, default=2900, help="les pièces rangées avant de jouer")
     run.add_argument("--singles", type=int, default=10, help="les retraits et dépôts un à un")
     run.add_argument("--sans-journal", action="store_true", help="ne pas vérifier `armory_log` (serveur sans la table)")
+    run.add_argument("--passes", type=int, default=1, help="le nombre de passes : au-delà d'une, chaque geste rend sa médiane et son étendue")
     run.set_defaults(func=cmd_run)
     sub.add_parser("clean").set_defaults(func=cmd_clean)
     args = parser.parse_args()
