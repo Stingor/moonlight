@@ -199,3 +199,5 @@ TODO.txt
 
 # Cache des API externes (Divine Pride : ne pas republier leur base)
 /tools/util/cache/
+# Robot d'essai de l'armurerie : mot de passe des comptes d'essai
+tools/.armory_bot_secret

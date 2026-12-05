@@ -461,6 +461,7 @@ public:
 		uint32 rest : 1;
 		uint32 storage_flag : 3; //0: closed, 1: Normal Storage open, 2: guild storage open [Skotlex], 3: Premium Storage
 		uint32 card_album_open : 1; // [Stingor] cette session TIENT l'album de cartes (card_album_open/close)
+		uint32 armory_open : 1; // [Stingor] cette session TIENT l'armurerie de son compte Moonlight (armory_open/close)
 		uint32 snovice_dead_flag : 1; //Explosion spirits on death: 0 off, 1 used.
 		uint32 abra_flag : 2; // Abracadabra bugfix by Aru
 		uint32 autocast : 1; // Autospell flag [Inkfish]

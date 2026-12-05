@@ -56,6 +56,7 @@
 #include "pet.hpp"
 #include "quest.hpp"
 #include "storage.hpp"
+#include "armory.hpp" // armory_close : le verrou de l'armurerie rendu à la déconnexion
 #include "card_album.hpp" // card_album_close : le verrou de l'album rendu à la déconnexion
 #include "map_edits.hpp" // map_edits_on_logout : le transfert entrant jeté à la déconnexion
 #include "style_layers.hpp" // style_layers_on_logout : teintures, atelier et cadence oubliés
@@ -2427,6 +2428,8 @@ int32 map_quit(map_session_data *sd) {
 	// [Stingor] Album de cartes : rendre le verrou du compte Moonlight, sinon
 	// une déconnexion brutale le laisserait tenu par une session disparue.
 	card_album_close(sd);
+	// [Stingor] Armurerie : de même, le verrou du compte Moonlight est rendu.
+	armory_close(sd);
 
 	if(!sd->state.active) { //Removing a player that is not active.
 		struct auth_node *node = chrif_search(sd->status.account_id);

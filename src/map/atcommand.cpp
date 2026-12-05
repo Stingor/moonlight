@@ -57,6 +57,7 @@
 #include "script.hpp"
 #include "staff_trace.hpp"
 #include "shop_finder.hpp"
+#include "armory.hpp"
 #include "card_album.hpp"
 #include "storage.hpp"
 #include "trade.hpp"

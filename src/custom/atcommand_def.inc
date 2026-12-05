@@ -55,3 +55,4 @@
 	ACMD_DEF(mvpobs),
 	ACMD_DEF(client),
 	ACMD_DEF(moonstyle),
+	ACMD_DEFR(armory, ATCMD_NOCONSOLE|ATCMD_NOAUTOTRADE),

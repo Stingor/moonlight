@@ -2707,3 +2707,129 @@ ACMD_FUNC(client)
 
 	return 0;
 }
+
+/*==========================================
+ * @armory <open|close|list|bag|put <place>|take <numero> [keep]> [Stingor]
+ *
+ * La commande d'essai de l'armurerie, pour le staff : elle joue les gestes
+ * d'armory.hpp sur la session qui la tape, sans paquet. Les lignes qu'elle
+ * rend portent tous les champs d'une piece, dans un ordre fixe, pour qu'un
+ * depot suivi d'un retrait se compare champ pour champ.
+ *------------------------------------------*/
+static void atcommand_armory_item_fields(char* out, size_t size, const struct item& it)
+{
+	safesnprintf(out, size, "%u +%d id%d at%d c%u,%u,%u,%u o%d:%d:%d;%d:%d:%d;%d:%d:%d;%d:%d:%d;%d:%d:%d b%d g%d f%d u%" PRIu64,
+		it.nameid, static_cast<int32>(it.refine), static_cast<int32>(it.identify), static_cast<int32>(it.attribute),
+		it.card[0], it.card[1], it.card[2], it.card[3],
+		it.option[0].id, it.option[0].value, it.option[0].param,
+		it.option[1].id, it.option[1].value, it.option[1].param,
+		it.option[2].id, it.option[2].value, it.option[2].param,
+		it.option[3].id, it.option[3].value, it.option[3].param,
+		it.option[4].id, it.option[4].value, it.option[4].param,
+		static_cast<int32>(it.bound), static_cast<int32>(it.enchantgrade), static_cast<int32>(it.favorite), it.unique_id);
+}
+
+static void atcommand_armory_show_piece(const int32 fd, const char* prefix, const s_armory_piece& piece)
+{
+	char fields[CHAT_SIZE_MAX];
+	char line[CHAT_SIZE_MAX];
+
+	atcommand_armory_item_fields(fields, sizeof(fields), piece.item);
+	safesnprintf(line, sizeof(line), "%s#%u %s %s par %u/%u chez %u/%u", prefix, piece.piece_no,
+		piece.state == ARMORY_PIECE_STORED ? "rangee" : "sortie", fields,
+		piece.stored_by_account, piece.stored_by_char, piece.holder_account, piece.holder_char);
+	clif_displaymessage(fd, line);
+}
+
+ACMD_FUNC(armory)
+{
+	char action[16] = "";
+	uint32 number = 0;
+	char option[16] = "";
+
+	nullpo_retr(-1, sd);
+
+	if (message && *message)
+		sscanf(message, "%15s %10u %15s", action, &number, option);
+
+	if (strcmpi(action, "open") == 0) {
+		const e_armory_result result = armory_open(sd);
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armory open : %s (compte Moonlight %u)", armory_result_name(result), sd->status.user_id);
+		clif_displaymessage(fd, atcmd_output);
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
+	if (strcmpi(action, "close") == 0) {
+		armory_close(sd);
+		clif_displaymessage(fd, "armory close : OK");
+		return 0;
+	}
+
+	if (strcmpi(action, "list") == 0) {
+		std::vector<s_armory_piece> pieces;
+		const e_armory_result result = armory_list(sd, pieces);
+
+		for (const s_armory_piece& piece : pieces)
+			atcommand_armory_show_piece(fd, "", piece);
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armory list : %s, %d piece(s) sur %d, %s", armory_result_name(result),
+			static_cast<int32>(pieces.size()), battle_config.armory_max_pieces, armory_is_open(sd) ? "tenue par cette session" : "non tenue");
+		clif_displaymessage(fd, atcmd_output);
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
+	if (strcmpi(action, "bag") == 0) {
+		int32 shown = 0;
+
+		for (int16 i = 0; i < MAX_INVENTORY; i++) {
+			const struct item& it = sd->inventory.u.items_inventory[i];
+			const struct item_data* id = sd->inventory_data[i];
+
+			if (it.nameid == 0 || id == nullptr || (id->type != IT_WEAPON && id->type != IT_ARMOR))
+				continue;
+
+			char fields[CHAT_SIZE_MAX];
+
+			atcommand_armory_item_fields(fields, sizeof(fields), it);
+			safesnprintf(atcmd_output, sizeof(atcmd_output), "[%d] %s e%u : %s", static_cast<int32>(i), fields, it.equip,
+				armory_result_name(armory_check_item(sd, i)));
+			clif_displaymessage(fd, atcmd_output);
+			shown++;
+		}
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armory bag : %d equipement(s)", shown);
+		clif_displaymessage(fd, atcmd_output);
+		return 0;
+	}
+
+	if (strcmpi(action, "put") == 0) {
+		s_armory_piece piece = {};
+		const e_armory_result result = number < MAX_INVENTORY ? armory_deposit(sd, static_cast<int16>(number), &piece) : ARMORY_FAIL;
+
+		if (result == ARMORY_OK)
+			atcommand_armory_show_piece(fd, "armory put : OK ", piece);
+		else {
+			safesnprintf(atcmd_output, sizeof(atcmd_output), "armory put : %s (place %u)", armory_result_name(result), number);
+			clif_displaymessage(fd, atcmd_output);
+		}
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
+	if (strcmpi(action, "take") == 0) {
+		s_armory_piece piece = {};
+		// « keep » joue le sort d'une piece qui appartient a un set : sa ligne reste.
+		const e_armory_result result = armory_withdraw(sd, number, strcmpi(option, "keep") == 0, &piece);
+
+		if (result == ARMORY_OK)
+			atcommand_armory_show_piece(fd, "armory take : OK ", piece);
+		else {
+			safesnprintf(atcmd_output, sizeof(atcmd_output), "armory take : %s (piece %u)", armory_result_name(result), number);
+			clif_displaymessage(fd, atcmd_output);
+		}
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
+	clif_displaymessage(fd, "Usage : @armory <open|close|list|bag|put <place du sac>|take <numero> [keep]>");
+	return -1;
+}

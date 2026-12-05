@@ -1,0 +1,99 @@
+--
+-- Armurerie [Stingor]
+--
+-- Un conteneur reserve a l'equipement et aux costumes, commun a tous les
+-- personnages de tous les comptes de jeu d'un meme COMPTE MOONLIGHT
+-- (login.user_id). Comme l'album de cartes (card_album.sql), il vit hors du
+-- systeme de storage : le map-server l'ecrit lui-meme, une requete par geste,
+-- sans passer par le char-server.
+--
+-- ── UNE PIECE EST UN EXEMPLAIRE ─────────────────────────────────────────────
+--
+-- Une ligne de `armory_piece` porte tout ce qu'un objet d'equipement porte :
+-- raffinement, cartes, options, grade, lien au compte, `unique_id`. La
+-- quantite n'y est pas : elle vaut toujours 1. `expire_time` non plus : une
+-- location est refusee a la porte, comme une piece liee a une guilde, a un
+-- groupe ou a un personnage.
+--
+-- ── L'IDENTITE ──────────────────────────────────────────────────────────────
+--
+-- `piece_no` est le numero LOCAL de la piece dans l'armurerie de ce compte
+-- Moonlight : c'est lui que le fil designera. Il sort du compteur
+-- `armory_account.last_piece_no` et n'est JAMAIS reattribue : un numero garde
+-- en memoire par un client ne peut pas designer une autre piece plus tard.
+--
+-- `unique_id` est l'identite de l'exemplaire au serveur. La cle unique
+-- (`user_id`, `unique_id`) fait de l'armurerie un endroit ou le meme exemplaire
+-- n'existe qu'une fois : un second depot du meme identifiant est le signe d'une
+-- duplication, la requete le refuse et le map-server le journalise.
+--
+-- ── L'ETAT ──────────────────────────────────────────────────────────────────
+--
+-- `state` = 0 : la piece est RANGEE, la ligne est son seul exemplaire.
+-- `state` = 1 : la piece est SORTIE. Elle est dans un sac, et la ligne ne
+--               tient plus que sa place : son numero et, des le lot 3, ses
+--               sets. `holder_account` et `holder_char` disent qui l'a prise.
+--
+-- Une piece sortie qui n'appartient a aucun set n'a pas de ligne : sa ligne est
+-- supprimee au retrait. Une piece sortie qui revient retrouve la sienne par
+-- (`user_id`, `unique_id`), et la ligne reprend alors TOUS les champs de
+-- l'objet tel qu'il revient (il a pu etre raffine ou serti entre-temps).
+--
+-- 🔴 Une ligne a l'etat 1 ne prouve PAS que la piece existe encore : son
+-- porteur a pu la vendre, l'echanger ou la detruire. Seul l'etat 0 vaut objet.
+--
+-- `stored_by_account`, `stored_by_char` : qui l'a rangee la derniere fois.
+-- `holder_account`, `holder_char`       : qui la tient, 0 quand elle est rangee.
+-- `created_at`                          : la creation de la ligne.
+-- `moved_at`                            : le dernier changement d'etat.
+--
+-- Deploiement : creer les tables AVANT de lancer un map-server qui les lit.
+--
+
+CREATE TABLE IF NOT EXISTS `armory_account` (
+  `user_id`       int(11) unsigned NOT NULL,
+  `last_piece_no` int(11) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS `armory_piece` (
+  `user_id`           int(11) unsigned     NOT NULL,
+  `piece_no`          int(11) unsigned     NOT NULL,
+  `state`             tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `nameid`            int(10) unsigned     NOT NULL DEFAULT 0,
+  `identify`          smallint(6)          NOT NULL DEFAULT 0,
+  `refine`            tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `attribute`         tinyint(4) unsigned  NOT NULL DEFAULT 0,
+  `card0`             int(10) unsigned     NOT NULL DEFAULT 0,
+  `card1`             int(10) unsigned     NOT NULL DEFAULT 0,
+  `card2`             int(10) unsigned     NOT NULL DEFAULT 0,
+  `card3`             int(10) unsigned     NOT NULL DEFAULT 0,
+  `option_id0`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val0`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm0`      tinyint(3)           NOT NULL DEFAULT 0,
+  `option_id1`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val1`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm1`      tinyint(3)           NOT NULL DEFAULT 0,
+  `option_id2`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val2`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm2`      tinyint(3)           NOT NULL DEFAULT 0,
+  `option_id3`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val3`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm3`      tinyint(3)           NOT NULL DEFAULT 0,
+  `option_id4`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val4`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm4`      tinyint(3)           NOT NULL DEFAULT 0,
+  `favorite`          tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `bound`             tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `unique_id`         bigint(20) unsigned  NOT NULL,
+  `enchantgrade`      tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `stored_by_account` int(11) unsigned     NOT NULL DEFAULT 0,
+  `stored_by_char`    int(11) unsigned     NOT NULL DEFAULT 0,
+  `holder_account`    int(11) unsigned     NOT NULL DEFAULT 0,
+  `holder_char`       int(11) unsigned     NOT NULL DEFAULT 0,
+  `created_at`        datetime             NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `moved_at`          datetime             NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`user_id`,`piece_no`),
+  UNIQUE KEY `user_unique_id` (`user_id`,`unique_id`),
+  KEY `unique_id` (`unique_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
