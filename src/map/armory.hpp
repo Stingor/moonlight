@@ -32,6 +32,39 @@ class map_session_data;
  *   3. le sac ne bouge qu'APRÈS le oui de la base ;
  *   4. le sac est sauvegardé aussitôt.
  *
+ * ── LE TRANSIT ──────────────────────────────────────────────────────────────
+ *
+ * La table est écrite tout de suite ; le sac n'est sûr qu'une fois écrit par le
+ * char-server. Entre les deux, la ligne est EN TRANSIT : elle dit « cette pièce
+ * est au sac de tel personnage OU à l'armurerie, et c'est son sac SAUVEGARDÉ
+ * qui tranche ». Tant qu'elle l'est, la pièce n'est ni retirable ni posable par
+ * un autre, et les autres comptes de jeu la voient « ailleurs ».
+ *
+ *   - Le geste écrit la ligne en transit au lieu de l'écrire rangée ou sortie :
+ *     aucune écriture de plus.
+ *   - Le transit se LÈVE quand le char-server accuse la sauvegarde du sac qui
+ *     porte le mouvement (armory_on_inventory_save_acked) : UNE écriture pour
+ *     toutes les pièces du geste.
+ *   - Un transit que personne n'a levé (map-server arrêté avant l'accusé) se
+ *     RÉSOUT au chargement du personnage, avant que son sac lui soit donné
+ *     (armory_on_inventory_loading) : la pièce y est, la ligne devient sortie ;
+ *     elle n'y est pas, la ligne devient rangée. C'est le seul instant où la
+ *     question tranche : plus tard, la pièce a pu partir par un échange.
+ *   - Pour la même raison, une pièce en transit qui quitte le sac par une autre
+ *     voie que l'armurerie fait lever son transit AVANT de partir
+ *     (armory_on_item_leaving) : une ligne en transit dit toujours vrai de « au
+ *     sac ou à l'armurerie ».
+ *   - Un sac ne tranche que s'il n'a pas bougé depuis le mouvement. Une ligne
+ *     en transit dont le personnage est revenu en jeu sans qu'elle soit résolue
+ *     (identifiant porté par un autre objet), ou dont le personnage n'existe
+ *     plus, ne se rejuge JAMAIS seule : le staff la tranche
+ *     (armory_staff_settle).
+ *
+ * Le personnage qui porte le transit enchaîne ses propres gestes sans attendre :
+ * il range ce qu'il vient de reprendre, reprend ce qu'il vient de ranger. Cela
+ * ne vaut que pour un transit que la mémoire du map-server porte : une ligne
+ * en transit que rien ne porte n'est à personne, son personnage compris.
+ *
  * ── CE QU'UN APPELANT DÉSIGNE ───────────────────────────────────────────────
  *
  * Un dépôt désigne une PLACE DU SAC de la session ou le NUMÉRO LOCAL
@@ -44,9 +77,16 @@ class map_session_data;
 
 /// L'état d'une ligne de `armory_piece`. Écrit tel quel en base.
 enum e_armory_piece_state : uint8 {
-	ARMORY_PIECE_STORED = 0, ///< rangée : la ligne EST la pièce
-	ARMORY_PIECE_OUT = 1,    ///< sortie : la pièce est dans un sac, la ligne garde sa place
+	ARMORY_PIECE_STORED = 0,   ///< rangée : la ligne EST la pièce
+	ARMORY_PIECE_OUT = 1,      ///< sortie : la pièce est dans un sac, la ligne garde sa place
+	ARMORY_PIECE_LEAVING = 2,  ///< en transit, reprise : au sac de `holder_char` dès que sa sauvegarde est accusée
+	ARMORY_PIECE_ENTERING = 3, ///< en transit, rangée : hors du sac de `holder_char` dès que sa sauvegarde est accusée
 };
+
+/// La ligne est-elle en transit ?
+inline bool armory_in_transit( e_armory_piece_state state ){
+	return state == ARMORY_PIECE_LEAVING || state == ARMORY_PIECE_ENTERING;
+}
 
 /// Le verdict d'un geste. Les valeurs sont STABLES : elles iront sur le fil.
 enum e_armory_result : uint8 {
@@ -88,7 +128,7 @@ struct s_armory_piece {
 	struct item item;
 	uint32 stored_by_account;
 	uint32 stored_by_char;
-	uint32 holder_account; ///< 0 tant qu'elle est rangée
+	uint32 holder_account; ///< 0 tant qu'elle est rangée ; en transit, le compte du personnage dont le sac tranche
 	uint32 holder_char;
 	/// Le nom du personnage `holder_char`. Seule armory_list() le lit ; vide
 	/// quand la pièce est rangée ou que le personnage n'existe plus.
@@ -181,9 +221,45 @@ e_armory_result armory_list( map_session_data* sd, std::vector<s_armory_piece>& 
 /// armory_deposit(), sans rien écrire et sans exiger le verrou.
 e_armory_result armory_check_item( map_session_data* sd, int16 inv_index );
 
-/// Envoie le sac au char-server pour qu'il le range en base. Un appelant qui
+/// Envoie le sac au char-server pour qu'il le range en base, et lie à cette
+/// sauvegarde les transits que le geste vient de poser. Un appelant qui
 /// enchaîne plusieurs gestes passe `save = false` et l'appelle une fois.
-void armory_save_inventory( map_session_data* sd );
+/// @param last faux : une autre sauvegarde du même geste suivra, et c'est elle
+///   qui lèvera les transits posés jusque-là
+void armory_save_inventory( map_session_data* sd, bool last = true );
+
+/**
+ * ── LES CROCHETS DU TRANSIT ─────────────────────────────────────────────────
+ *
+ * Les accusés du char-server arrivent dans l'ordre des envois, sur une seule
+ * liaison, et ne nomment que le compte de jeu : tenir, par compte, la file des
+ * personnages dont une sauvegarde du sac est partie dit laquelle un accusé
+ * confirme. Un transit ne se lève qu'à l'accusé d'une sauvegarde de SON
+ * personnage : celle d'un autre personnage du compte ne porte pas son sac.
+ *
+ * Cet état vit dans la mémoire du map-server : l'armurerie suppose qu'il n'y
+ * en a qu'un.
+ */
+/// Lit en base les transits restés en plan : leurs personnages seront résolus à
+/// leur chargement. Une lecture de la table entière, au démarrage ; si elle
+/// échoue, aucun sac n'est donné tant qu'un chargement ne l'a pas réussie.
+void do_init_armory( void );
+/// Une sauvegarde du sac de ce personnage vient de partir au char-server.
+void armory_on_inventory_save_sent( uint32 account_id, uint32 char_id );
+/// Le char-server accuse la plus ancienne sauvegarde du sac de ce compte de jeu.
+void armory_on_inventory_save_acked( uint32 account_id, bool success );
+/// La liaison au char-server est perdue : aucun accusé en attente ne viendra.
+void armory_on_charserver_disconnect( void );
+/// La liaison est rétablie : les sacs dont un transit attend repartent.
+void armory_on_charserver_ready( void );
+/// Le sac sauvegardé du personnage arrive, avant d'être donné à la session :
+/// ses transits restés en plan se résolvent contre lui. Faux si la base n'a pas
+/// permis de les résoudre : le sac ne doit pas être donné, la question ne
+/// trancherait plus rien ensuite.
+bool armory_on_inventory_loading( map_session_data* sd, const struct s_storage& bag );
+/// Un objet va quitter le sac de la session. Si son retrait est en transit et
+/// qu'il part par une autre voie que l'armurerie, le transit est levé d'abord.
+void armory_on_item_leaving( map_session_data* sd, const struct item& it );
 
 /// Le nom d'un verdict, pour les messages du staff et le journal.
 const char* armory_result_name( e_armory_result result );
@@ -346,12 +422,18 @@ enum e_armory_log_action : uint8 {
 	ARMORY_LOG_STAFF_LOG = 21,      ///< le staff lit le journal d'un joueur ; `amount` lignes
 	ARMORY_LOG_STAFF_RESTORE = 22,  ///< en-tête : le staff rend au storage `amount` pièces, `amount_left` restent
 	ARMORY_LOG_STAFF_RESTORED = 23, ///< une pièce rendue au storage du compte de jeu `target_account_id`
+	ARMORY_LOG_STAFF_TRANSITS = 24, ///< le staff lit les transits d'un joueur ; `amount` lignes, `amount_left` personnages réarmés
+	ARMORY_LOG_STAFF_SETTLE = 25,   ///< le staff tranche un transit ; `amount` 1 vers le sac, 0 vers l'armurerie ; `detail` : l'état qu'elle avait ; `target_*` : le personnage dont le sac tranchait
 	ARMORY_LOG_DUPLICATE_DEPOSIT = 30, ///< dépôt refusé : cet `unique_id` est déjà rangé ici
 	ARMORY_LOG_STORED_AND_HELD = 31,   ///< rangée ET tenue par la session ; `detail` : e_armory_held
 	ARMORY_LOG_UNKNOWN_STATE = 32,     ///< l'écriture a échoué et la ligne n'a pas pu être relue
 	ARMORY_LOG_OUT_NOWHERE = 33,       ///< marquée sortie, et dans aucun sac
 	ARMORY_LOG_BOTH_PLACES = 34,       ///< rangée et restée au sac : la ligne n'a pas pu être défaite
 	ARMORY_LOG_CHANGED_UNDER = 35,     ///< la ligne a changé entre sa lecture et son écriture
+	ARMORY_LOG_TRANSIT_TO_BAG = 40,    ///< transit résolu au chargement : la pièce est au sac, la ligne est sortie ; `detail` : l'état qu'elle avait
+	ARMORY_LOG_TRANSIT_TO_ARMORY = 41, ///< transit résolu au chargement : la pièce n'est pas au sac, la ligne est rangée ; `detail` : l'état qu'elle avait
+	ARMORY_LOG_TRANSIT_EARLY = 42,     ///< transit levé avant l'accusé : la pièce reprise quittait le sac par une autre voie
+	ARMORY_LOG_TRANSIT_STUCK = 43,     ///< transit laissé tel quel au chargement : le sac porte cet identifiant sur un autre objet
 };
 
 /// Où la session tient déjà un exemplaire que l'armurerie dit rangé.
@@ -375,8 +457,8 @@ void armory_log_stored_and_held( map_session_data* sd, const s_armory_piece& pie
 /**
  * ── L'INSPECTION PAR LE STAFF ───────────────────────────────────────────────
  *
- * Trois gestes, sur l'armurerie d'un AUTRE : la lire, lire son journal, et
- * rendre au storage ce qu'elle range. Aucun ne passe par un paquet : ils ne se
+ * Quatre gestes, sur l'armurerie d'un AUTRE : la lire, lire son journal, lire
+ * ses transits, et rendre au storage ce qu'elle range. Aucun ne passe par un paquet : ils ne se
  * joignent que par une commande que le groupe du staff autorise. Chacun laisse
  * sa ligne au journal, sous le compte Moonlight du joueur visé, avec le membre
  * du staff pour auteur.
@@ -403,6 +485,35 @@ e_armory_result armory_staff_list( map_session_data* staff, const s_armory_staff
 e_armory_result armory_staff_log( map_session_data* staff, const s_armory_staff_target& target, uint16 limit, std::vector<std::string>& lines );
 
 /**
+ * Lit les lignes EN TRANSIT du joueur visé, chacune mise en une ligne de texte :
+ * son numéro, son sens, le personnage dont le sac tranche, et s'il existe
+ * encore. Un transit dont le personnage a été supprimé ne se résoudra jamais
+ * seul : c'est ici qu'il se voit.
+ *
+ * La lecture RÉARME la résolution d'un personnage hors ligne qui ne s'est pas
+ * connecté depuis le mouvement : son sac sauvegardé tranche encore. Un
+ * personnage revenu en jeu n'est pas réarmé — il a pu donner la pièce, et son
+ * sac sans elle ne dit plus qu'elle est rangée : la ligne est « à trancher à la
+ * main », par `armory_staff_settle`.
+ *
+ * @param rearmed reçoit le nombre de personnages réarmés
+ */
+e_armory_result armory_staff_transits( map_session_data* staff, const s_armory_staff_target& target, std::vector<std::string>& lines, uint32& rearmed );
+
+/**
+ * Tranche à la main une ligne en transit que rien ne résoudra : personnage
+ * supprimé, revenu en jeu depuis le mouvement, identifiant porté par un autre
+ * objet. Vers le sac, la ligne dit « sortie » chez le personnage qu'elle
+ * nommait, et se perd si aucun set ne la cite ; vers l'armurerie, « rangée ».
+ * Rien n'est donné ni repris : le staff dit où la pièce EST. Une ligne au
+ * journal, `ARMORY_LOG_STAFF_SETTLE`.
+ *
+ * @return ARMORY_BUSY si un transit en mémoire porte la pièce : il se lève seul ;
+ *         ARMORY_ALREADY_STORED ou ARMORY_PIECE_AWAY si la ligne n'est pas en transit
+ */
+e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_staff_target& target, uint32 piece_no, bool to_bag );
+
+/**
  * Rend au storage du compte de jeu visé les pièces RANGÉES de son armurerie :
  * le retour en arrière du chantier. Une pièce qu'un set cite garde sa ligne,
  * marquée sortie ; les autres la perdent.
@@ -413,7 +524,8 @@ e_armory_result armory_staff_log( map_session_data* staff, const s_armory_staff_
  * personne ne doit tenir l'armurerie (ARMORY_IN_USE).
  *
  * @param restored reçoit le nombre de pièces rendues
- * @param left reçoit le nombre de pièces restées rangées, faute de place au storage
+ * @param left reçoit le nombre de pièces restées à l'armurerie : rangées faute
+ *   de place au storage, ou en transit
  */
 e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_staff_target& target, uint32& restored, uint32& left );
 

@@ -5780,6 +5780,9 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_party();
 	do_init_guild();
 	do_init_storage();
+#ifndef MAP_GENERATOR
+	do_init_armory(); // [Stingor] les transits restés en plan : résolus au chargement de leur personnage
+#endif
 	do_init_pet();
 	do_init_homunculus();
 	do_init_mercenary();

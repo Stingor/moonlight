@@ -32,6 +32,7 @@
 #include <common/utils.hpp>
 
 #include "achievement.hpp"
+#include "armory.hpp" // armory_on_item_leaving : une pièce dont le retrait est en transit quitte le sac
 #include "atcommand.hpp" // get_atcommand_level()
 #include "battle.hpp" // battle_config
 #include "battleground.hpp"
@@ -6629,6 +6630,11 @@ char pc_delitem(map_session_data *sd,int32 n,int32 amount,int32 type, int16 reas
 
 	if(n < 0 || sd->inventory.u.items_inventory[n].nameid == 0 || amount <= 0 || sd->inventory.u.items_inventory[n].amount<amount || sd->inventory_data[n] == nullptr)
 		return 1;
+
+	// [Stingor] Armurerie : la ligne d'une pièce reprise dit « au sac de ce
+	// personnage ou à l'armurerie » tant que sa sauvegarde n'est pas accusée.
+	// Si elle part ailleurs, la ligne doit le savoir AVANT (armory.hpp).
+	armory_on_item_leaving(sd, sd->inventory.u.items_inventory[n]);
 
 	log_pick_pc(sd, log_type, -amount, &sd->inventory.u.items_inventory[n]);
 

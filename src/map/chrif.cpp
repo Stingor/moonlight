@@ -15,6 +15,7 @@
 #include <common/strlib.hpp>
 #include <common/timer.hpp>
 
+#include "armory.hpp" // les accusés que les transits de l'armurerie attendent
 #include "battle.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
@@ -608,6 +609,9 @@ void chrif_on_ready(void) {
 
 	//Re-save any storages that were modified in the disconnection time. [Skotlex]
 	do_reconnect_storage();
+
+	// [Stingor] Armurerie : les sacs dont un transit attend une sauvegarde repartent.
+	armory_on_charserver_ready();
 
 	//Re-save any guild castles that were modified in the disconnection time.
 	guild_castle_reconnect(-1, CD_NONE, 0);
@@ -1568,6 +1572,8 @@ void chrif_on_disconnect(void) {
 
 	// [Stingor] Les chargements de coffre inachevés ne seront jamais finis.
 	intif_storage_on_charserver_disconnect();
+	// Ni les accusés des sauvegardes de sac en vol.
+	armory_on_charserver_disconnect();
 
 	other_mapserver_count = 0; //Reset counter. We receive ALL maps from all map-servers on reconnect.
 	map_eraseallipport();

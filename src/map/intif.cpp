@@ -15,6 +15,7 @@
 #include <common/timer.hpp>
 
 #include "achievement.hpp"
+#include "armory.hpp" // les transits de l'armurerie suivent les sauvegardes du sac
 #include "battle.hpp"
 #include "chrif.hpp"
 #include "clan.hpp"
@@ -3541,6 +3542,20 @@ static bool intif_storage_received_apply( map_session_data* sd, char type, bool 
 		return false;
 	}
 
+	// [Stingor] Armurerie : les transits que ce personnage a laissés en plan se
+	// résolvent contre le sac SAUVEGARDÉ, ici et nulle part ailleurs — une fois
+	// le sac donné, la pièce peut partir par un échange et la question ne
+	// tranche plus rien. Si la base ne permet pas de les résoudre, le sac est
+	// refusé et le personnage n'entre pas : sa connexion est fermée, il revient
+	// à l'écran de connexion et peut réessayer. Un personnage qui n'est pas
+	// encore actif n'a rien chargé : sa sortie ne sauvegarde rien.
+	// Sans transit en plan : aucune requête.
+	if (type == TABLE_INVENTORY && !armory_on_inventory_loading(sd, *static_cast<const s_storage*>(data))) {
+		ShowError("intif_parse_StorageReceived: the armory transits of %d:%d could not be resolved, the inventory is refused and the player is disconnected.\n", account_id, sd->status.char_id);
+		clif_authfail_fd(sd->fd, 1); // « serveur fermé »
+		return false;
+	}
+
 	// [Stingor] Un AUTRE storage remplace celui en mémoire : rien de ce qui y a
 	// été modifié ne se perd. Il est sauvé tel quel avant d'être écrasé — la
 	// sauvegarde copie la structure dans le tampon d'envoi, et le char-server la
@@ -3737,6 +3752,11 @@ void intif_storage_on_charserver_disconnect()
  */
 static void intif_parse_StorageSaved(int32 fd)
 {
+	// [Stingor] Armurerie : réussi ou non, cet accusé répond à la plus ancienne
+	// sauvegarde du sac de ce compte encore en vol.
+	if (RFIFOB(fd, 7) == TABLE_INVENTORY)
+		armory_on_inventory_save_acked(RFIFOL(fd, 2), RFIFOB(fd, 6) != 0);
+
 	if (RFIFOB(fd, 6)) {
 		switch (RFIFOB(fd, 7)) {
 			case TABLE_INVENTORY: //inventory
@@ -3880,6 +3900,11 @@ static bool intif_storage_save_sub( const map_session_data* sd, const s_storage_
 	WFIFOL(inter_fd, 9) = sd->status.char_id;
 	memcpy(WFIFOP(inter_fd, 13), stor, stor_size);
 	WFIFOSET(inter_fd, stor_size+13);
+
+	// [Stingor] Armurerie : cette sauvegarde porte tout mouvement déjà fait.
+	if (stor->type == TABLE_INVENTORY)
+		armory_on_inventory_save_sent(sd->status.account_id, sd->status.char_id);
+
 	return true;
 }
 

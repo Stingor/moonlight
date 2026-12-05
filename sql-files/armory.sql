@@ -42,6 +42,24 @@
 -- 🔴 Une ligne a l'etat 1 ne prouve PAS que la piece existe encore : son
 -- porteur a pu la vendre, l'echanger ou la detruire. Seul l'etat 0 vaut objet.
 --
+-- ── LE TRANSIT ──────────────────────────────────────────────────────────────
+--
+-- La table est ecrite tout de suite ; le sac du personnage n'est sur qu'une
+-- fois ecrit par le char-server. Entre les deux, la ligne est EN TRANSIT :
+-- `state` = 2 : reprise. La piece est au sac de `holder_char` des que la
+--               sauvegarde de ce sac est accusee ; la ligne passe alors a 1,
+--               ou part si aucun set ne la cite.
+-- `state` = 3 : rangee. La piece a quitte le sac de `holder_char` des que la
+--               sauvegarde de ce sac est accusee ; la ligne passe alors a 0.
+-- Dans les deux cas `holder_account` et `holder_char` nomment le personnage
+-- dont le SAC SAUVEGARDE tranche : la piece y est, elle est sortie ; elle n'y
+-- est pas, elle est rangee. Le map-server leve le transit a l'accuse, ou le
+-- resout au chargement de ce personnage s'il s'est arrete avant.
+--
+-- Une ligne restee a 2 ou 3 alors que son personnage n'existe plus ne se
+-- resout pas seule : `@armoryadmin transit <personnage>` la montre, et le
+-- staff la tranche a la main, journal a l'appui.
+--
 -- `stored_by_account`, `stored_by_char` : qui l'a rangee la derniere fois.
 -- `holder_account`, `holder_char`       : qui la tient, 0 quand elle est rangee.
 -- `created_at`                          : la creation de la ligne.

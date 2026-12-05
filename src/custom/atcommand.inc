@@ -2738,9 +2738,20 @@ static void atcommand_armory_show_piece(const int32 fd, const char* prefix, cons
 	char fields[CHAT_SIZE_MAX];
 	char line[CHAT_SIZE_MAX];
 
+	// Une ligne en transit ne se montre telle quelle qu'au staff : la liste d'une
+	// session la rend deja rangee ou sortie.
+	const char* state = "sortie";
+
+	switch (piece.state) {
+		case ARMORY_PIECE_STORED:   state = "rangee"; break;
+		case ARMORY_PIECE_LEAVING:  state = "transit-retrait"; break;
+		case ARMORY_PIECE_ENTERING: state = "transit-depot"; break;
+		default: break;
+	}
+
 	atcommand_armory_item_fields(fields, sizeof(fields), piece.item);
 	safesnprintf(line, sizeof(line), "%s#%u %s %s par %u/%u chez %u/%u", prefix, piece.piece_no,
-		piece.state == ARMORY_PIECE_STORED ? "rangee" : "sortie", fields,
+		state, fields,
 		piece.stored_by_account, piece.stored_by_char, piece.holder_account, piece.holder_char);
 	clif_displaymessage(fd, line);
 }
@@ -2850,12 +2861,15 @@ ACMD_FUNC(armory)
 }
 
 /*==========================================
- * @armoryadmin <list|log|restore> <personnage> [Stingor]
+ * @armoryadmin <list|log|transit|restore> <personnage> [Stingor]
  *
  * L'inspection de l'armurerie d'un AUTRE joueur, designe par le nom d'un de
  * ses personnages, en ligne ou non :
  *   list     ses pieces et ses sets, et qui tient l'armurerie ;
  *   log      les dernieres lignes de son journal, la plus recente d'abord ;
+ *   transit  ses pieces en transit : le personnage dont le sac tranche, et si
+ *            le transit se resoudra seul. Les personnages hors ligne sont
+ *            rearmes : resolus a leur prochain chargement ;
  *   restore  rend au storage du compte de jeu de ce personnage tout ce que
  *            l'armurerie range. Ce compte de jeu doit etre hors ligne et
  *            personne ne doit tenir l'armurerie.
@@ -2878,8 +2892,20 @@ ACMD_FUNC(armoryadmin)
 		return -1;
 	}
 
-	if (!message || !*message || sscanf(message, "%15s %23[^\n]", action, name) < 2) {
-		clif_displaymessage(fd, "Usage : @armoryadmin <list|log|restore> <nom d'un personnage>");
+	uint32 settle_piece_no = 0;
+	bool settle = false;
+
+	// Trancher un transit nomme la piece avant le personnage.
+	if (message && *message && sscanf(message, "%15s", action) == 1 && (strcmpi(action, "tobag") == 0 || strcmpi(action, "toarmory") == 0)) {
+		settle = sscanf(message, "%15s %u %23[^\n]", action, &settle_piece_no, name) == 3 && settle_piece_no != 0;
+
+		if (!settle) {
+			clif_displaymessage(fd, "Usage : @armoryadmin <tobag|toarmory> <numero de piece> <nom d'un personnage>");
+			return -1;
+		}
+	} else if (!message || !*message || sscanf(message, "%15s %23[^\n]", action, name) < 2) {
+		clif_displaymessage(fd, "Usage : @armoryadmin <list|log|transit|restore> <nom d'un personnage>");
+		clif_displaymessage(fd, "        @armoryadmin <tobag|toarmory> <numero de piece> <nom d'un personnage>");
 		return -1;
 	}
 
@@ -2940,6 +2966,39 @@ ACMD_FUNC(armoryadmin)
 		return result == ARMORY_OK ? 0 : -1;
 	}
 
+	if (strcmpi(action, "transit") == 0) {
+		std::vector<std::string> lines;
+		uint32 rearmed = 0;
+
+		result = armory_staff_transits(sd, target, lines, rearmed);
+
+		size_t shown = 0;
+
+		for (const std::string& line : lines) {
+			if (shown++ >= ARMORYADMIN_LIST_LINES)
+				break;
+			clif_displaymessage(fd, line.c_str());
+		}
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin transit : %s, compte Moonlight %u (%s), %d piece(s) en transit, %u personnage(s) rearme(s)",
+			armory_result_name(result), target.user_id, target.name, static_cast<int32>(lines.size()), rearmed);
+		clif_displaymessage(fd, atcmd_output);
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
+	// Le staff dit ou EST une piece que rien ne resoudra : au sac du personnage
+	// que la ligne nomme, ou a l'armurerie. Rien n'est donne ni repris.
+	if (settle) {
+		const bool to_bag = strcmpi(action, "tobag") == 0;
+
+		result = armory_staff_settle(sd, target, settle_piece_no, to_bag);
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin %s : %s, compte Moonlight %u (%s), piece %u %s",
+			to_bag ? "tobag" : "toarmory", armory_result_name(result), target.user_id, target.name, settle_piece_no,
+			result != ARMORY_OK ? "inchangee" : to_bag ? "dite sortie" : "dite rangee");
+		clif_displaymessage(fd, atcmd_output);
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
 	if (strcmpi(action, "restore") == 0) {
 		uint32 restored = 0;
 		uint32 left = 0;
@@ -2951,6 +3010,6 @@ ACMD_FUNC(armoryadmin)
 		return result == ARMORY_OK ? 0 : -1;
 	}
 
-	clif_displaymessage(fd, "Usage : @armoryadmin <list|log|restore> <nom d'un personnage>");
+	clif_displaymessage(fd, "Usage : @armoryadmin <list|log|transit|restore> <nom d'un personnage>");
 	return -1;
 }
