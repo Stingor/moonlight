@@ -6331,7 +6331,7 @@ struct PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, 0x0f79);
 
-// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F80) ─────────────────────
+// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F83) ─────────────────────
 //
 // L'armurerie range l'équipement d'un COMPTE MOONLIGHT (src/map/armory.hpp).
 // 🔴 SESSIONS VÉRIFIÉES SEULEMENT, et le client n'envoie rien avant d'avoir lu
@@ -6343,8 +6343,13 @@ DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, 0x0f79);
 // l'armurerie, aucun autre compte de jeu ne la modifie : les différences
 // suffisent.
 //
+// Les SETS suivent la même règle : leur liste part à l'ouverture (0x0F81,
+// après la fin de la liste des pièces), puis seules des différences partent
+// (0x0F82 un set ajouté ou changé, 0x0F83 un set supprimé).
+//
 // 🔴 Un paquet ne désigne que ce que son émetteur porte : une place de son sac,
-// ou un numéro local (`piece_no`) de son compte Moonlight. Aucun `unique_id`,
+// un numéro local (`piece_no`, `set_no`) de son compte Moonlight, ou une place
+// de set. Aucun `unique_id`,
 // aucun identifiant de compte ou de personnage ne passe, ni dans un sens ni
 // dans l'autre : qui tient une pièce se dit par son NOM.
 
@@ -6356,8 +6361,24 @@ enum e_moonlight_armory_cmd : uint8 {
 	MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE,  ///< arg = piece_no d'une pièce SORTIE, que le serveur cherche dans le sac de l'émetteur
 	MOONLIGHT_ARMORY_CMD_WITHDRAW,       ///< arg = piece_no d'une pièce rangée
 	MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN, ///< ranger l'équipement non porté du sac, un LOT à la fois ; `arg` ignoré
+	MOONLIGHT_ARMORY_CMD_SET_CREATE,     ///< arg = genre | MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN ; suivi de name[24]
+	MOONLIGHT_ARMORY_CMD_SET_RENAME,     ///< arg = set_no ; suivi de name[24]
+	MOONLIGHT_ARMORY_CMD_SET_DELETE,     ///< arg = set_no ; aucune pièce ne disparaît
+	MOONLIGHT_ARMORY_CMD_SET_PLACE,      ///< arg = set_no | slot << 16 ; suivi de piece_no:4, la pièce qui tient désormais la place
+	MOONLIGHT_ARMORY_CMD_SET_CLEAR,      ///< arg = set_no | slot << 16 ; la place redevient libre
+	MOONLIGHT_ARMORY_CMD_SET_TAKE,       ///< arg = set_no ; les pièces rangées du set vont au sac
+	MOONLIGHT_ARMORY_CMD_SET_WEAR,       ///< arg = set_no | MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ; les mêmes, puis le personnage porte le set
+	MOONLIGHT_ARMORY_CMD_SET_STORE,      ///< arg = set_no ; ce que l'émetteur a du set, porté ou au sac, retourne à l'armurerie
 	MOONLIGHT_ARMORY_CMD_MAX,
 };
+
+// Les drapeaux de `arg`, au-dessus de ce qu'il désigne.
+//   SET_CREATE : l'octet bas est le genre (e_armory_set_kind) ; le drapeau
+//   demande de photographier ce que le personnage porte, sans rien déplacer.
+//   SET_WEAR : le drapeau envoie à l'armurerie les pièces que le set remplace
+//   (sinon elles restent au sac).
+#define MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN 0x100
+#define MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED 0x10000
 
 // Où est une pièce, pour QUI REÇOIT l'entrée.
 enum e_moonlight_armory_where : uint8 {
@@ -6376,6 +6397,22 @@ enum e_moonlight_armory_entry_flag : uint8 {
 //   DEPOSIT_UNWORN range au plus MOONLIGHT_ARMORY_UNWORN_BATCH pièces et dit
 //   dans son verdict combien restent : le client la renvoie tant qu'il en
 //   reste et que le lot précédent a rangé quelque chose.
+//   ⚠ Une commande hors cadence reçoit TOO_FAST, mais ce verdict a lui-même
+//   une cadence (deux par seconde) : un client qui inonde n'obtient plus rien,
+//   et lève de lui-même l'attente d'une commande restée sans verdict.
+//
+// Les commandes des sets :
+//   Un set a deux étages de dix places : `slot = étage * 10 + place`, étage 0
+//   Général, 1 Costume ; la place est le rang du bit d'emplacement (0 coiffe
+//   basse, 1 arme, 2 cape, 3 accessoire, 4 armure, 5 bouclier, 6 chaussures,
+//   7 accessoire, 8 coiffe haute, 9 coiffe du milieu). L'étage Costume n'a que
+//   les places 0, 2, 8 et 9.
+//   SET_CREATE et SET_RENAME portent le nom à la suite (33 octets en tout),
+//   SET_PLACE le numéro de la pièce (13 octets).
+//   SET_TAKE et SET_WEAR refusent D'UN BLOC si les cases libres ou le poids
+//   manquent (INVENTORY_FULL, OVERWEIGHT) : rien ne bouge. Une pièce absente,
+//   ou que le personnage ne peut pas porter, n'empêche pas le reste : elle se
+//   compte dans `remaining` du verdict.
 struct PACKET_CZ_MOONLIGHT_ARMORY_CMD {
 	int16 packetType;
 	int16 packetLength;
@@ -6383,6 +6420,27 @@ struct PACKET_CZ_MOONLIGHT_ARMORY_CMD {
 	uint32 arg;
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_ARMORY_CMD, 0x0f7a);
+
+// La même commande, suivie d'un nom de set. 33 octets.
+//   name : 24 octets d'UTF-8 au plus, complétés de zéros ; aucun terminateur
+//   n'est exigé à 24 octets. Le serveur ôte les blancs des bords et refuse
+//   (BAD_NAME) un nom vide, mal formé ou porteur d'un caractère de contrôle.
+struct PACKET_CZ_MOONLIGHT_ARMORY_CMD_name {
+	int16 packetType;
+	int16 packetLength;
+	uint8 cmd;
+	uint32 arg;
+	char name[24];
+} __attribute__((packed));
+
+// La même commande, suivie d'un numéro de pièce. 13 octets.
+struct PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece {
+	int16 packetType;
+	int16 packetLength;
+	uint8 cmd;
+	uint32 arg;
+	uint32 piece_no;
+} __attribute__((packed));
 
 // Le nombre de pièces qu'un DEPOSIT_UNWORN range au plus. Chaque dépôt coûte
 // jusqu'à cinq requêtes SQL synchrones : le lot borne le temps pendant lequel
@@ -6482,10 +6540,18 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //   cmd, arg  : la commande jugée et son argument, rendus tels quels.
 //   result    : e_armory_result (armory.hpp), 0 = fait.
 //   piece_no  : la pièce du geste, 0 s'il n'en a pas (ouverture, lot, refus
-//               d'un dépôt par place).
+//               d'un dépôt par place). Pour une commande de set, le NUMÉRO DU
+//               SET : celui que SET_CREATE vient de créer, celui visé sinon ;
+//               0 après un refus de SET_CREATE.
 //   count     : OPEN, les entrées de la liste ; DEPOSIT_UNWORN, les pièces
-//               rangées par ce lot ; 1 pour un dépôt ou un retrait fait ; 0 sinon.
-//   remaining : DEPOSIT_UNWORN, les pièces acceptables restées au sac ; 0 sinon.
+//               rangées par ce lot ; 1 pour un dépôt ou un retrait fait ;
+//               SET_CREATE, les places photographiées ; SET_TAKE, SET_WEAR et
+//               SET_STORE, les pièces que le geste a déplacées ou habillées ;
+//               0 sinon.
+//   remaining : DEPOSIT_UNWORN, les pièces acceptables restées au sac ;
+//               SET_CREATE, les pièces portées que l'armurerie refuse ;
+//               SET_TAKE, SET_WEAR et SET_STORE, les pièces du set que le
+//               geste a laissées (absentes, non portables, refusées) ; 0 sinon.
 // Il part APRÈS les trames d'objets et les différences du geste. Un refus ne
 // change rien : ni liste ni différence ne le suivent.
 struct PACKET_ZC_MOONLIGHT_ARMORY_VERDICT {
@@ -6499,6 +6565,60 @@ struct PACKET_ZC_MOONLIGHT_ARMORY_VERDICT {
 	uint16 remaining;
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_VERDICT, 0x0f80);
+
+// Un set, dans la liste comme dans une différence. 111 octets.
+//   set_no : le numéro local, celui que les commandes renvoient ; jamais réattribué.
+//   kind   : e_armory_set_kind, 0 Général, 1 Costume.
+//   order  : le rang dans la grille ; le numéro départage.
+//   job    : la classe du personnage qui l'a photographié à l'étage Général,
+//            0xFFFF si le set n'est fait pour aucun job.
+//   name   : 24 octets d'UTF-8 au plus, complétés de zéros, SANS terminateur
+//            quand le nom en fait 24.
+//   pieces : le piece_no de chaque place, 0 pour une place libre, à l'indice
+//            `slot = étage * 10 + place`. L'état d'une place est celui de sa
+//            pièce : il ne s'envoie pas à part. Un numéro que la liste des
+//            pièces ne connaît pas est une pièce disparue.
+struct PACKET_ZC_MOONLIGHT_ARMORY_set_entry {
+	uint16 set_no;
+	uint8 kind;
+	uint16 order;
+	uint16 job;
+	char name[24];
+	uint32 pieces[20];
+} __attribute__((packed));
+
+// ZC (server -> client): la liste des sets. VARIABLE.
+// Layout: [packetType:2][packetLength:2][max_sets:2][count:2] puis count * set (111)
+//   Part à l'ouverture, APRÈS le 0x0F7D qui clôt la liste des pièces et avant
+//   le verdict d'OPEN. Le client vide ses sets en le recevant.
+struct PACKET_ZC_MOONLIGHT_ARMORY_SET_LIST {
+	int16 packetType;
+	int16 packetLength;
+	uint16 max_sets;
+	uint16 count;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_set_entry sets[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_SET_LIST, 0x0f81);
+
+// ZC (server -> client): une différence, le set AJOUTÉ ou CHANGÉ. Fixe 115.
+// Layout: [packetType:2][packetLength:2] puis un set (111)
+//   Le client remplace le set de ce set_no, ou l'ajoute. Il part après les
+//   différences de pièces du même geste, avant le verdict.
+struct PACKET_ZC_MOONLIGHT_ARMORY_SET {
+	int16 packetType;
+	int16 packetLength;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_set_entry set;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_SET, 0x0f82);
+
+// ZC (server -> client): une différence, le set SUPPRIMÉ. Fixe 6.
+// Layout: [packetType:2][packetLength:2][set_no:2]
+struct PACKET_ZC_MOONLIGHT_ARMORY_SET_GONE {
+	int16 packetType;
+	int16 packetLength;
+	uint16 set_no;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_SET_GONE, 0x0f83);
 
 // CZ (client -> server): ouvrir un storage, ou BASCULER vers un autre depuis les
 // onglets du viewer. Fixe 5.
@@ -9466,7 +9586,7 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_HATEFFECT_MAP, 0x0f17);
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F81 au 2026-12-05).
+// dans ce fichier (0x0F84 au 2026-12-05).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

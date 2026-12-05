@@ -2079,7 +2079,7 @@ enum e_card_album_cmd : uint8 {
 void clif_moonclient_card_album(map_session_data& sd, e_card_album_result result);
 void clif_parse_moonlight_card_album_cmd(int32 fd, map_session_data* sd);
 
-// [Stingor] Armurerie (CZ 0x0F7A -> ZC 0x0F7B à 0x0F80, voir packets_struct.hpp).
+// [Stingor] Armurerie (CZ 0x0F7A -> ZC 0x0F7B à 0x0F83, voir packets_struct.hpp).
 // La liste ne part qu'à l'ouverture et les différences qu'en réponse à une
 // commande de ce paquet : `@armory`, la commande du staff, n'en émet aucune.
 void clif_parse_moonlight_armory_cmd(int32 fd, map_session_data* sd);

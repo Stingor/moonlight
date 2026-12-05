@@ -360,6 +360,8 @@ enum e_moonlight_throttle : uint8 {
 	MOONLIGHT_THROTTLE_ARMORY,       ///< un dépôt ou un retrait de l'armurerie (SQL synchrone et sauvegarde du sac)
 	MOONLIGHT_THROTTLE_ARMORY_OPEN,  ///< la liste de l'armurerie (une lecture SQL, jusqu'à 75 octets par pièce)
 	MOONLIGHT_THROTTLE_ARMORY_BULK,  ///< un lot de « ranger l'équipement non porté » (SQL synchrone, par pièce)
+	MOONLIGHT_THROTTLE_ARMORY_SET,   ///< prendre, porter ou ranger un set (SQL synchrone, jusqu'à vingt pièces)
+	MOONLIGHT_THROTTLE_ARMORY_REFUSAL, ///< verdict rendu à une commande de l'armurerie hors cadence, ou inconnue
 	MOONLIGHT_THROTTLE_MAX
 };
 

@@ -72,6 +72,11 @@ enum e_armory_result : uint8 {
 	ARMORY_TOO_FAST,       ///< la commande dépasse la cadence de sa famille
 	ARMORY_NOT_IN_BAG,     ///< la pièce sortie n'est pas dans le sac de la session
 	ARMORY_ALREADY_STORED, ///< la pièce désignée par son numéro est déjà rangée
+	ARMORY_EQUIP_LOCKED,   ///< le personnage ne peut pas changer d'équipement maintenant : mort, statut, blocage
+	ARMORY_NO_SET,         ///< aucun set de ce numéro dans cette armurerie
+	ARMORY_SETS_FULL,      ///< le plafond de sets est atteint
+	ARMORY_BAD_NAME,       ///< nom de set vide, mal formé ou porteur d'un caractère de contrôle
+	ARMORY_BAD_PLACE,      ///< la place n'existe pas, ou la pièce ne s'y porte pas
 };
 
 /// Une ligne de `armory_piece`.
@@ -103,7 +108,9 @@ struct s_armory_piece {
  * la table serait écrite et le sac ne serait pas sauvegardé.
  *
  * Elle s'ouvre partout où le storage s'ouvre, sous les mêmes gardes que
- * l'album : ni échange, ni boutique, ni PNJ, ni storage ouvert.
+ * l'album : ni échange, ni boutique de joueur ou de PNJ, ni troc, ni PNJ, ni
+ * storage ouvert, ni interface qui tient une case du sac (raffinage,
+ * enchantement, réforme).
  */
 e_armory_result armory_open( map_session_data* sd );
 void armory_close( map_session_data* sd );
@@ -112,8 +119,9 @@ bool armory_is_open( const map_session_data* sd );
 /**
  * Range la pièce de la place `inv_index` du sac de la session.
  *
- * Une pièce portée est retirée du personnage. Une pièce sans `unique_id` en
- * reçoit un. Une pièce déjà connue de cette armurerie à l'état « sortie »
+ * Une pièce portée est retirée du personnage, sous les refus qu'il
+ * rencontrerait en la retirant à la main (ARMORY_EQUIP_LOCKED). Une pièce sans
+ * `unique_id` en reçoit un. Une pièce déjà connue de cette armurerie à l'état « sortie »
  * retrouve sa ligne et son numéro ; sinon elle reçoit un numéro neuf.
  *
  * @param piece reçoit la ligne telle qu'elle est en base après le geste
@@ -123,12 +131,14 @@ e_armory_result armory_deposit( map_session_data* sd, int16 inv_index, s_armory_
 /**
  * Rend au sac de la session la pièce de numéro `piece_no`.
  *
- * @param keep_row la ligne reste, marquée « sortie », au lieu de disparaître :
- *   c'est le sort d'une pièce qui appartient à un set. Le serveur le décide ;
- *   aucun paquet ne porte ce choix.
- * @param piece reçoit la ligne telle qu'elle était rangée
+ * Le sort de la ligne se tire des SETS, et de rien d'autre : une pièce qu'un
+ * set cite garde sa ligne, marquée « sortie » ; une pièce hors set la perd.
+ * Aucun appelant, aucun paquet ne porte ce choix.
+ *
+ * @param piece reçoit la ligne telle qu'elle était rangée, marquée sortie
+ * @param row_kept reçoit vrai si la ligne est restée
  */
-e_armory_result armory_withdraw( map_session_data* sd, uint32 piece_no, bool keep_row, s_armory_piece* piece = nullptr, bool save = true );
+e_armory_result armory_withdraw( map_session_data* sd, uint32 piece_no, s_armory_piece* piece = nullptr, bool save = true, bool* row_kept = nullptr );
 
 /**
  * Range la pièce SORTIE de numéro `piece_no`, que la session a dans son sac.
@@ -171,5 +181,122 @@ void armory_save_inventory( map_session_data* sd );
 
 /// Le nom d'un verdict, pour les messages du staff et le journal.
 const char* armory_result_name( e_armory_result result );
+
+/**
+ * ── LES SETS ────────────────────────────────────────────────────────────────
+ *
+ * Un set est un nom et des places ; chaque place cite une pièce par son numéro
+ * local. Une pièce peut servir plusieurs sets, et un set ne possède rien :
+ * le supprimer ne supprime aucune pièce.
+ *
+ * Un set a deux étages de dix places, numérotées par le rang du bit
+ * d'emplacement du serveur : `slot = étage * 10 + place`.
+ *
+ *   place   0 coiffe basse · 1 arme · 2 cape · 3 accessoire · 4 armure
+ *           5 bouclier · 6 chaussures · 7 accessoire · 8 coiffe haute
+ *           9 coiffe du milieu
+ *   étage   0 Général : les dix places.
+ *           1 Costume : les places 0, 2, 8 et 9 seulement.
+ *
+ * LE SORT D'UNE LIGNE SE TIRE D'ICI. Une pièce sortie garde sa ligne tant
+ * qu'un set la cite ; dès qu'aucun ne la cite plus, sa ligne part. Les gestes
+ * qui défont une citation (ôter, remplacer, supprimer le set) le font donc
+ * eux-mêmes, par une requête conditionnelle.
+ *
+ * UNE LIGNE « SORTIE » NE PROUVE RIEN : la pièce a pu être vendue, échangée,
+ * détruite, ou recréée sous un autre `unique_id`. Un set qui en cite une reste
+ * entier : chaque geste traite ce qu'il trouve et compte le reste.
+ *
+ * Tous les gestes exigent le verrou, comme ceux des pièces.
+ */
+#define ARMORY_SET_NAME_LENGTH 24 ///< octets d'UTF-8, terminateur non compris
+#define ARMORY_SET_LAYERS 2
+#define ARMORY_SET_PLACES 10
+#define ARMORY_SET_SLOTS ( ARMORY_SET_LAYERS * ARMORY_SET_PLACES )
+#define ARMORY_SET_NO_JOB 0xFFFF ///< le set n'est fait pour aucun job
+
+/// Le genre d'un set, et le numéro d'un étage. Écrit tel quel en base.
+enum e_armory_set_kind : uint8 {
+	ARMORY_SET_GENERAL = 0,
+	ARMORY_SET_COSTUME = 1,
+};
+
+/// Une ligne de `armory_set` et ses places.
+struct s_armory_set {
+	uint16 set_no;
+	uint8 kind;   ///< e_armory_set_kind
+	uint16 order; ///< le rang dans la grille
+	uint16 job;   ///< la classe pour laquelle il a été photographié, ARMORY_SET_NO_JOB sinon
+	char name[ARMORY_SET_NAME_LENGTH + 1];
+	uint32 pieces[ARMORY_SET_SLOTS]; ///< le numéro de la pièce de chaque place, 0 : libre
+};
+
+/// Ce qu'un geste de set a changé dans la table des pièces, relu en base après
+/// le geste : l'appelant le dit au client.
+struct s_armory_set_changes {
+	std::vector<s_armory_piece> pieces; ///< les lignes ajoutées ou changées
+	std::vector<uint32> gone;           ///< les numéros dont la ligne est partie
+	uint16 moved = 0;                   ///< les pièces que le geste a déplacées ou habillées
+	uint16 left = 0;                    ///< les pièces du set que le geste a laissées : absentes, refusées
+};
+
+/// Lit tous les sets du compte Moonlight de la session, par rang puis numéro.
+/// Ne demande pas le verrou.
+e_armory_result armory_set_list( map_session_data* sd, std::vector<s_armory_set>& sets );
+
+/**
+ * Crée un set. `raw_name` porte ARMORY_SET_NAME_LENGTH octets au plus, sans
+ * terminateur obligatoire.
+ *
+ * @param from_worn photographie ce que le personnage porte, sans rien
+ *   déplacer : chaque pièce portée que l'armurerie accepterait reçoit une ligne
+ *   « sortie » si elle n'en a pas, et tient sa place dans le set. Un set
+ *   Costume ne photographie que l'étage Costume. Une pièce que l'armurerie
+ *   refuse (location, pièce liée) n'entre pas dans le set et se compte dans
+ *   `changes.left`.
+ * @param set reçoit le set tel qu'il est en base
+ */
+e_armory_result armory_set_create( map_session_data* sd, const char* raw_name, size_t raw_name_len, uint8 kind, bool from_worn, s_armory_set& set, s_armory_set_changes& changes );
+
+e_armory_result armory_set_rename( map_session_data* sd, uint16 set_no, const char* raw_name, size_t raw_name_len, s_armory_set& set );
+
+/// Supprime le set. Aucune pièce ne disparaît ; une pièce SORTIE qu'il était
+/// seul à citer perd sa ligne (`changes.gone`).
+e_armory_result armory_set_delete( map_session_data* sd, uint16 set_no, s_armory_set_changes& changes );
+
+/**
+ * Pose la pièce `piece_no` à la place `slot` du set, ou libère la place si
+ * `piece_no` vaut 0. La pièce doit se porter à cette place (fiche de l'objet) ;
+ * elle quitte toute autre place du même set.
+ */
+e_armory_result armory_set_place( map_session_data* sd, uint16 set_no, uint8 slot, uint32 piece_no, s_armory_set& set, s_armory_set_changes& changes );
+
+/**
+ * Prend le set : ses pièces RANGÉES vont au sac.
+ *
+ * D'UN BLOC : si les cases libres ou le poids manquent pour toutes, rien ne
+ * bouge (ARMORY_INVENTORY_FULL, ARMORY_OVERWEIGHT). Une pièce déjà sortie
+ * n'empêche rien : elle se compte dans `changes.left` si elle n'est pas dans
+ * le sac de la session.
+ */
+e_armory_result armory_set_take( map_session_data* sd, uint16 set_no, s_armory_set_changes& changes );
+
+/**
+ * Prend le set et le porte : les pièces rangées que le personnage peut porter
+ * vont au sac, puis toutes celles du sac sont enfilées, chacune à sa place.
+ *
+ * Même refus d'un bloc que armory_set_take(), et ARMORY_EQUIP_LOCKED si le
+ * personnage ne peut pas changer d'équipement. Une pièce absente, non portable
+ * ou refusée par le personnage n'empêche pas de porter le reste.
+ *
+ * @param store_replaced les pièces que le set a fait retirer vont à
+ *   l'armurerie si elle les accepte ; sinon elles restent au sac
+ */
+e_armory_result armory_set_wear( map_session_data* sd, uint16 set_no, bool store_replaced, s_armory_set_changes& changes );
+
+/// Range ce que la session a du set : les pièces portées et celles du sac.
+/// ARMORY_EQUIP_LOCKED, sans rien ranger, si l'une est portée et ne peut pas
+/// être retirée.
+e_armory_result armory_set_store( map_session_data* sd, uint16 set_no, s_armory_set_changes& changes );
 
 #endif /* ARMORY_HPP */

@@ -687,3 +687,8 @@ cheat_fair_play_interval: 300000
 // compte aussi. Baisser la valeur ne retire rien : les depots sont refuses
 // tant que l'armurerie depasse.
 armory_max_pieces: 3000
+
+// Armurerie : nombre de sets qu'un compte Moonlight peut composer (250 au
+// plus : la liste des sets part en une trame). Baisser la valeur ne supprime
+// rien : les creations sont refusees tant que le compte depasse.
+armory_max_sets: 60

@@ -31,11 +31,11 @@
 --
 -- `state` = 0 : la piece est RANGEE, la ligne est son seul exemplaire.
 -- `state` = 1 : la piece est SORTIE. Elle est dans un sac, et la ligne ne
---               tient plus que sa place : son numero et, des le lot 3, ses
---               sets. `holder_account` et `holder_char` disent qui l'a prise.
+--               tient plus que sa place : son numero et ses sets.
+--               `holder_account` et `holder_char` disent qui l'a prise.
 --
 -- Une piece sortie qui n'appartient a aucun set n'a pas de ligne : sa ligne est
--- supprimee au retrait. Une piece sortie qui revient retrouve la sienne par
+-- supprimee au retrait, ou des que le dernier set qui la citait la lache. Une piece sortie qui revient retrouve la sienne par
 -- (`user_id`, `unique_id`), et la ligne reprend alors TOUS les champs de
 -- l'objet tel qu'il revient (il a pu etre raffine ou serti entre-temps).
 --
@@ -47,12 +47,40 @@
 -- `created_at`                          : la creation de la ligne.
 -- `moved_at`                            : le dernier changement d'etat.
 --
+-- ── LES SETS ────────────────────────────────────────────────────────────────
+--
+-- Un set est un nom et des places ; chaque place cite une piece par son
+-- `piece_no`. Une piece peut servir plusieurs sets, et un set ne possede rien :
+-- le supprimer ne supprime aucune piece.
+--
+-- `set_no` sort du compteur `armory_account.last_set_no` et n'est jamais
+-- reattribue, comme `piece_no`.
+-- `name`       : 24 octets d'UTF-8 au plus, gardes tels quels (VARBINARY : la
+--                table est en latin1, le nom n'y est pas converti).
+-- `kind`       : 0 General, 1 Costume.
+-- `sort_order` : le rang dans la grille ; le numero departage.
+-- `job`        : la classe du personnage qui a photographie le set a l'etage
+--                General, 65535 si le set n'est fait pour aucun job.
+--
+-- `armory_set_slot.slot` = etage * 10 + place : etage 0 General, 1 Costume ;
+-- la place est le rang du bit d'emplacement (0 coiffe basse, 1 arme, 2 cape,
+-- 3 accessoire, 4 armure, 5 bouclier, 6 chaussures, 7 accessoire, 8 coiffe
+-- haute, 9 coiffe du milieu).
+--
+-- 🔴 Une place peut citer une ligne SORTIE dont la piece n'existe plus, ou un
+-- numero dont la ligne a ete supprimee a la main : le set reste entier, ses
+-- gestes traitent ce qu'ils trouvent.
+--
 -- Deploiement : creer les tables AVANT de lancer un map-server qui les lit.
+-- Une base qui porte deja `armory_account` du lot 1 recoit sa colonne par :
+--   ALTER TABLE `armory_account` ADD COLUMN IF NOT EXISTS
+--     `last_set_no` int(11) unsigned NOT NULL DEFAULT 0;
 --
 
 CREATE TABLE IF NOT EXISTS `armory_account` (
   `user_id`       int(11) unsigned NOT NULL,
   `last_piece_no` int(11) unsigned NOT NULL DEFAULT 0,
+  `last_set_no`   int(11) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -96,4 +124,24 @@ CREATE TABLE IF NOT EXISTS `armory_piece` (
   PRIMARY KEY (`user_id`,`piece_no`),
   UNIQUE KEY `user_unique_id` (`user_id`,`unique_id`),
   KEY `unique_id` (`unique_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS `armory_set` (
+  `user_id`    int(11) unsigned     NOT NULL,
+  `set_no`     smallint(5) unsigned NOT NULL,
+  `name`       varbinary(24)        NOT NULL,
+  `kind`       tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `job`        smallint(5) unsigned NOT NULL DEFAULT 65535,
+  `created_at` datetime             NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`user_id`,`set_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS `armory_set_slot` (
+  `user_id`  int(11) unsigned     NOT NULL,
+  `set_no`   smallint(5) unsigned NOT NULL,
+  `slot`     tinyint(3) unsigned  NOT NULL,
+  `piece_no` int(11) unsigned     NOT NULL,
+  PRIMARY KEY (`user_id`,`set_no`,`slot`),
+  KEY `piece` (`user_id`,`piece_no`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

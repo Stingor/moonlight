@@ -2709,7 +2709,7 @@ ACMD_FUNC(client)
 }
 
 /*==========================================
- * @armory <open|close|list|bag|put <place>|take <numero> [keep]> [Stingor]
+ * @armory <open|close|list|bag|put <place>|take <numero>> [Stingor]
  *
  * La commande d'essai de l'armurerie, pour le staff : elle joue les gestes
  * d'armory.hpp sur la session qui la tape, sans paquet. Les lignes qu'elle
@@ -2749,7 +2749,6 @@ ACMD_FUNC(armory)
 {
 	char action[16] = "";
 	uint32 number = 0;
-	char option[16] = "";
 
 	nullpo_retr(-1, sd);
 
@@ -2760,7 +2759,7 @@ ACMD_FUNC(armory)
 
 	// Le nombre de champs lus : un numero absent ne vaut pas 0, qui est une
 	// place du sac.
-	const int32 fields = (message && *message) ? sscanf(message, "%15s %10u %15s", action, &number, option) : 0;
+	const int32 fields = (message && *message) ? sscanf(message, "%15s %10u", action, &number) : 0;
 
 	if ((strcmpi(action, "put") == 0 || strcmpi(action, "take") == 0) && fields < 2) {
 		safesnprintf(atcmd_output, sizeof(atcmd_output), "armory %s : FAIL (numero attendu)", strcmpi(action, "put") == 0 ? "put" : "take");
@@ -2834,8 +2833,8 @@ ACMD_FUNC(armory)
 
 	if (strcmpi(action, "take") == 0) {
 		s_armory_piece piece = {};
-		// « keep » joue le sort d'une piece qui appartient a un set : sa ligne reste.
-		const e_armory_result result = armory_withdraw(sd, number, strcmpi(option, "keep") == 0, &piece);
+		// Le sort de la ligne se tire des sets : citee par l'un d'eux, elle reste.
+		const e_armory_result result = armory_withdraw(sd, number, &piece);
 
 		if (result == ARMORY_OK)
 			atcommand_armory_show_piece(fd, "armory take : OK ", piece);
@@ -2846,6 +2845,6 @@ ACMD_FUNC(armory)
 		return result == ARMORY_OK ? 0 : -1;
 	}
 
-	clif_displaymessage(fd, "Usage : @armory <open|close|list|bag|put <place du sac>|take <numero> [keep]>");
+	clif_displaymessage(fd, "Usage : @armory <open|close|list|bag|put <place du sac>|take <numero>>");
 	return -1;
 }
