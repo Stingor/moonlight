@@ -92,5 +92,6 @@ void do_final_chrif(void);
 void do_init_chrif(void);
 
 int32 chrif_flush_fifo(void);
+void chrif_push_fifo(void);
 
 #endif /* CHRIF_HPP */

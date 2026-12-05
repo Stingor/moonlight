@@ -155,7 +155,7 @@ def cmd_clean(_args=None, quiet=False):
         cur.execute("DELETE FROM `storage` WHERE `account_id` = %s", (account_id,))
         cur.execute("DELETE FROM `login` WHERE `account_id` = %s", (account_id,))
     for user_id in (USER_SHARED, USER_OTHER):
-        for table in ("armory_piece", "armory_account", "armory_set", "armory_set_slot"):
+        for table in ("armory_piece", "armory_account", "armory_set", "armory_set_slot", "armory_log"):
             cur.execute("DELETE FROM `%s` WHERE `user_id` = %%s" % table, (user_id,))
     if not quiet:
         print("Retiré : %d compte(s), %d personnage(s)." % (len(accounts), len(chars)))
@@ -221,6 +221,33 @@ RESULTS = ["OK", "FAIL", "NO_ACCOUNT", "IN_USE", "NOT_OPEN", "BUSY", "NO_PERMISS
            "EQUIP_SWITCH", "NOT_STORABLE", "FULL", "DUPLICATE", "NO_PIECE", "PIECE_AWAY", "INVENTORY_FULL", "OVERWEIGHT",
            "ITEM_GONE", "UNAVAILABLE", "TOO_FAST", "NOT_IN_BAG", "ALREADY_STORED",
            "EQUIP_LOCKED", "NO_SET", "SETS_FULL", "BAD_NAME", "BAD_PLACE"]
+
+# e_armory_log_action (src/map/armory.hpp) : ce qu'une ligne de `armory_log` dit.
+LOG = dict(DEPOSIT=1, WITHDRAW=2, RETURN_WAS=3, ROW_DROPPED=4, REGISTERED=5, DEPOSIT_UNWORN=6,
+           SET_CREATE=10, SET_RENAME=11, SET_DELETE=12, SET_PLACE=13, SET_CLEAR=14, SET_TAKE=15, SET_WEAR=16, SET_STORE=17,
+           STAFF_LIST=20, STAFF_LOG=21, STAFF_RESTORE=22, STAFF_RESTORED=23,
+           DUPLICATE_DEPOSIT=30, STORED_AND_HELD=31, UNKNOWN_STATE=32, OUT_NOWHERE=33, BOTH_PLACES=34, CHANGED_UNDER=35)
+LOG_NAMES = {value: name for name, value in LOG.items()}
+
+
+def log_last_id(cur):
+    cur.execute("SELECT COALESCE(MAX(`id`), 0) FROM `armory_log`")
+    return cur.fetchone()[0]
+
+
+def log_rows(cur, after_id, user_id=None):
+    """Les lignes du journal écrites après `after_id`, dans l'ordre, en dictionnaires."""
+    cur.execute("SHOW COLUMNS FROM `armory_log`")
+    names = [r[0] for r in cur.fetchall()]
+    cur.execute("SELECT * FROM `armory_log` WHERE `id` > %%s%s ORDER BY `id`" % (" AND `user_id` = %s" if user_id else ""),
+                (after_id, user_id) if user_id else (after_id,))
+    found = []
+    for row in cur.fetchall():
+        line = dict(zip(names, row))
+        line["name"] = LOG_NAMES.get(line["action"], "?%d" % line["action"])
+        found.append(line)
+    return found
+
 
 # L'entrée d'une pièce : piece_no, where, holder, flags, puis l'objet à la forme
 # des listes d'équipement (EQUIPITEM_INFO, 68 octets à ce PACKETVER).
@@ -1207,6 +1234,8 @@ EQP_GARMENT, EQP_ARMOR, EQP_HAND_L = 4, 16, 32
 SLOT_WEAPON, SLOT_GARMENT, SLOT_ACC_R, SLOT_ARMOR, SLOT_ACC_L, SLOT_HEAD_MID = 1, 2, 3, 4, 7, 9
 COSTUME = 10
 SET_PACE_S = 1.1  # au-dessus de l'intervalle de la cadence des gestes de set (1 s)
+NOBODY = "Zq#Aucun~Nom#qZ"  # un nom qu'aucun personnage ne peut porter
+SET_PACED = (CMD_SET_CREATE, CMD_SET_DELETE, CMD_SET_TAKE, CMD_SET_WEAR, CMD_SET_STORE)
 SP_WEIGHT, SP_MAXWEIGHT = 24, 25
 ANVIL = 986  # un objet lourd qui s'empile
 SANDALS, RING, COSTUME_GLASSES = 2402, 2601, 19504
@@ -1257,7 +1286,8 @@ def cmd_lot3(_args=None):
     check = Check()
 
     def sc(player, cmd, arg=0, tail=b"", pace=PACE_S):
-        time.sleep(pace)
+        # Créer et supprimer un set sont à la cadence des gestes de set.
+        time.sleep(SET_PACE_S if pace == PACE_S and cmd in SET_PACED else pace)
         return player.set_cmd(cmd, arg, tail)
 
     def place(player, set_no, slot, piece_no):
@@ -1664,6 +1694,219 @@ def cmd_lot3(_args=None):
     return 1 if check.failed else 0
 
 
+def cmd_lot4(_args=None):
+    """Le journal, les noms, le filet d'ouverture, l'inspection par le staff."""
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    accounts, chars = test_ids(cur)
+    check = Check()
+    account_a = accounts[ACCOUNTS[0][0]]
+    char_a = chars[account_a]
+    char_c = chars[accounts[ACCOUNTS[2][0]]]
+    hood_uid, shirt_uid = UID_BASE + 8, UID_BASE + 2
+    forged_hood, forged_shirt, forged_set = 9000, 9001, 901
+
+    def sc(player, cmd, arg=0, tail=b"", pace=PACE_S):
+        # Créer et supprimer un set sont à la cadence des gestes de set.
+        time.sleep(SET_PACE_S if pace == PACE_S and cmd in SET_PACED else pace)
+        return player.set_cmd(cmd, arg, tail)
+
+    def deposit(player, prefix):
+        where, _ = bag_place(player, prefix)
+        time.sleep(PACE_S)
+        return player.armory_cmd(CMD_DEPOSIT, (where if where is not None else 9000) + 2)[0]
+
+    def journal(after, user_id=USER_SHARED):
+        time.sleep(0.3)
+        return log_rows(cur, after, user_id)
+
+    def names(lines):
+        return [line["name"] for line in lines]
+
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+
+    print("\n— Chaque mouvement a sa ligne —")
+    v = a.open_armory()[0]
+    check(v["result"] == "OK", "ouvrir : OK", v["result"])
+    mark = log_last_id(cur)
+    v = deposit(a, "2501 +1 ")
+    hood_no = v["piece_no"]
+    lines = journal(mark)
+    check(v["result"] == "OK" and names(lines) == ["DEPOSIT"], "déposer la capuche : OK, une ligne DEPOSIT", (v["result"], names(lines)))
+    line = lines[0] if lines else {}
+    check(line and (line["user_id"], line["char_id"], line["char_name"], line["piece_no"], line["unique_id"], line["nameid"], line["refine"], line["cause"])
+          == (USER_SHARED, char_a, ACCOUNTS[0][2], hood_no, hood_uid, 2501, 1, 0),
+          "la ligne dit qui, quelle pièce, quel exemplaire, quel objet", line)
+    mark = log_last_id(cur)
+    time.sleep(PACE_S)
+    v = a.armory_cmd(CMD_WITHDRAW, hood_no)[0]
+    lines = journal(mark)
+    check(v["result"] == "OK" and names(lines) == ["WITHDRAW"] and lines[0]["unique_id"] == hood_uid and lines[0]["detail"] == 0,
+          "la reprendre : OK, une ligne WITHDRAW, la ligne de la pièce n'est pas restée", (v["result"], lines))
+
+    print("\n— Les noms de set —")
+    mark = log_last_id(cur)
+    for raw, label in ((b"\xc2\xa0\xe3\x80\x80", "que des blancs d'Unicode"), (b"a\xe2\x80\x8bb", "espace sans chasse"),
+                       (b"a\xe2\x80\xaeb", "renversement de sens"), (b"\xef\xbb\xbfa", "marque d'ordre")):
+        v = sc(a, CMD_SET_CREATE, KIND_GENERAL, set_name(raw))
+        check(v["result"] == "BAD_NAME" and v["sets"] == [], "nom refusé (%s) : BAD_NAME" % label, v)
+    check(journal(mark) == [], "un refus ne laisse aucune ligne", names(journal(mark)))
+    v = sc(a, CMD_SET_CREATE, KIND_GENERAL, set_name(b"a\xc2\xa0b"), pace=1.2)
+    set_no = v["piece_no"]
+    lines = journal(mark)
+    check(v["result"] == "OK" and names(lines) == ["SET_CREATE"] and lines[0]["set_no"] == set_no and bytes(lines[0]["set_name"]) == b"a\xc2\xa0b",
+          "un blanc insécable au milieu : OK, une ligne SET_CREATE qui porte le nom", (v["result"], lines))
+    mark = log_last_id(cur)
+    v = sc(a, CMD_SET_DELETE, set_no, pace=1.2)
+    lines = journal(mark)
+    check(v["result"] == "OK" and names(lines) == ["SET_DELETE"] and lines[0]["set_no"] == set_no, "le supprimer : une ligne SET_DELETE", (v["result"], names(lines)))
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+
+    print("\n— Le filet de l'ouverture —")
+    # Ce que laisse un arrêt entre l'écriture d'un dépôt et la sauvegarde du sac :
+    # la ligne dit « rangée », le sac tient encore la pièce.
+    cur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `identify`, `refine`, `unique_id`) VALUES (%s, %s, 0, 2501, 1, 1, %s)",
+                (USER_SHARED, forged_hood, hood_uid))
+    cur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `refine`, `attribute`, `bound`, `unique_id`) VALUES (%s, %s, 0, 2301, 4, 1, %s, %s)",
+                (USER_SHARED, forged_shirt, BOUND_ACCOUNT, shirt_uid))
+    cur.execute("INSERT INTO `armory_set` (`user_id`, `set_no`, `name`) VALUES (%s, %s, 'lot4')", (USER_SHARED, forged_set))
+    cur.execute("INSERT INTO `armory_set_slot` (`user_id`, `set_no`, `slot`, `piece_no`) VALUES (%s, %s, 2, %s)", (USER_SHARED, forged_set, forged_shirt))
+    mark = log_last_id(cur)
+    time.sleep(5.2)
+    v, _start, entries, _end, _frames = a.open_armory()
+    listed = {e["piece_no"]: e for e in entries}
+    state = {r[0]: r for r in rows(cur, USER_SHARED)}
+    check(v["result"] == "OK" and forged_hood not in listed and forged_hood not in state,
+          "la capuche, rangée et au sac, que nul set ne cite : sa ligne est partie", (v["result"], sorted(listed), sorted(state)))
+    check(forged_shirt in listed and listed[forged_shirt]["where"] == WHERE_ON_ME and state.get(forged_shirt, (0, 0, 0, 0, 0))[1] == 1
+          and state[forged_shirt][4] == char_a,
+          "la chemise, rangée et au sac, citée par un set : sa ligne redevient sortie, tenue par qui ouvre", (listed.get(forged_shirt), state.get(forged_shirt)))
+    lines = journal(mark)
+    found = sorted((line["name"], line["piece_no"]) for line in lines)
+    check(found == sorted([("STORED_AND_HELD", forged_hood), ("ROW_DROPPED", forged_hood), ("STORED_AND_HELD", forged_shirt)]),
+          "le journal garde les deux anomalies et la ligne retirée", found)
+    check(all(line["unique_id"] in (hood_uid, shirt_uid) for line in lines if line["name"] == "STORED_AND_HELD"),
+          "chaque anomalie nomme son exemplaire", [(line["name"], line["unique_id"]) for line in lines])
+
+    print("\n— Un doublon n'entre pas, et le lot ne boucle pas sur lui —")
+    forged_twin, forged_other = 9003, 9002
+    cur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `identify`, `refine`, `unique_id`) VALUES (%s, %s, 0, 2501, 1, 1, %s)",
+                (USER_SHARED, forged_twin, hood_uid))
+    mark = log_last_id(cur)
+    time.sleep(1.1)
+    v = a.armory_cmd(CMD_DEPOSIT_UNWORN)[0]
+    batch = {e["nameid"]: e["piece_no"] for e in v["pieces"]}
+    check(v["result"] == "OK" and v["remaining"] == 0 and 2501 not in batch and bag_place(a, "2501 +1 ")[0] is not None,
+          "ranger le non porté : la capuche, dont un jumeau est rangé, reste au sac et ne compte pas dans ce qui reste", (v["result"], v["count"], v["remaining"], batch))
+    check(batch.get(2301) == forged_shirt and 1101 in batch, "les autres pièces sont rangées", batch)
+    time.sleep(1.1)
+    v = a.armory_cmd(CMD_DEPOSIT_UNWORN)[0]
+    check(v["result"] == "OK" and v["count"] == 0 and v["remaining"] == 0, "un second lot : rien à ranger, rien qui reste, donc rien à enchaîner", (v["result"], v["count"], v["remaining"]))
+    twins = [line for line in journal(mark) if line["name"] == "DUPLICATE_DEPOSIT"]
+    check(len(twins) == 1 and twins[0]["piece_no"] == forged_twin and twins[0]["unique_id"] == hood_uid,
+          "l'anomalie est au journal une fois, pas une fois par lot", [(line["piece_no"], line["unique_id"]) for line in twins])
+    cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, forged_twin))
+    for nameid in (2301, 1101):
+        time.sleep(PACE_S)
+        v = a.armory_cmd(CMD_WITHDRAW, batch.get(nameid, 0))[0]
+        check(v["result"] == "OK", "reprendre l'objet %d pour la suite" % nameid, v["result"])
+
+    print("\n— Le filet n'agit pas sur un autre objet du même identifiant —")
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+    # Un identifiant réemployé : la ligne rangée est une armure, le sac tient la dague.
+    cur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `identify`, `unique_id`) VALUES (%s, %s, 0, 2101, 1, %s)",
+                (USER_SHARED, forged_other, UID_BASE + 3))
+    mark = log_last_id(cur)
+    time.sleep(5.2)
+    v, _start, entries, _end, _frames = a.open_armory()
+    listed = {e["piece_no"]: e for e in entries}
+    state = {r[0]: r for r in rows(cur, USER_SHARED)}
+    check(v["result"] == "OK" and forged_other in listed and listed[forged_other]["where"] == WHERE_STORED and state.get(forged_other, (0, 9))[1] == 0,
+          "la ligne de l'autre objet reste rangée, telle quelle", (listed.get(forged_other), state.get(forged_other)))
+    lines = journal(mark)
+    found = [(line["name"], line["piece_no"]) for line in lines]
+    check(found == [("STORED_AND_HELD", forged_other)] and lines[0]["detail"] < 0,
+          "une anomalie seule, au détail négatif : rien n'a été écrit, aucune ligne retirée", [(line["name"], line["piece_no"], line["detail"]) for line in lines])
+    cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, forged_other))
+
+    print("\n— L'inspection par le staff —")
+    c = Player(ACCOUNTS[2][0], ACCOUNTS[2][2], password, lengths)
+    c.drain(1.0)
+    lines_c = c.command("@armoryadmin list %s" % NOBODY, until="armoryadmin")
+    check(verdict(lines_c[-1]) == "NO_PIECE", "un nom que personne ne porte : NO_PIECE", lines_c[-1])
+    mark = log_last_id(cur)
+    lines_c = c.command("@armoryadmin list %s" % ACCOUNTS[0][2], until="armoryadmin list :")
+    check(verdict(lines_c[-1]).rstrip(",") == "OK" and any(l.startswith("#%d sortie" % forged_shirt) for l in lines_c) and any("lot4" in l for l in lines_c)
+          and ("le compte %d" % account_a) in lines_c[-1],
+          "lire l'armurerie d'un autre : ses pièces, ses sets, et qui la tient", lines_c)
+    lines = journal(mark)
+    check(names(lines) == ["STAFF_LIST"] and (lines[0]["char_id"], lines[0]["target_account_id"], lines[0]["target_char_id"]) == (char_c, account_a, char_a),
+          "le geste est au journal du joueur visé, le staff pour auteur", lines)
+    mark = log_last_id(cur)
+    lines_c = c.command("@armoryadmin log %s" % ACCOUNTS[0][2], until="armoryadmin log :")
+    check(verdict(lines_c[-1]).rstrip(",") == "OK" and any("STORED_AND_HELD" in l for l in lines_c) and any("STAFF_LIST" in l for l in lines_c),
+          "lire son journal : les anomalies et la lecture du staff y sont", lines_c[-6:])
+    check(names(journal(mark)) == ["STAFF_LOG"], "la lecture du journal est au journal", names(journal(mark)))
+    lines_c = c.command("@armoryadmin restore %s" % ACCOUNTS[0][2], until="armoryadmin restore :")
+    check(verdict(lines_c[-1]).rstrip(",") == "IN_USE", "rendre pendant que le joueur tient l'armurerie : IN_USE", lines_c[-1])
+
+    v = deposit(a, "2501 +1 ")
+    hood_no = v["piece_no"]
+    check(v["result"] == "OK", "le joueur range la capuche", v["result"])
+    v = deposit(a, "2301 +4 ")
+    check(v["result"] == "OK" and v["piece_no"] == forged_shirt, "et la chemise, qui retrouve sa ligne", v)
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+    lines_c = c.command("@armoryadmin restore %s" % ACCOUNTS[0][2], until="armoryadmin restore :")
+    check(verdict(lines_c[-1]).rstrip(",") == "BUSY", "rendre pendant que le joueur est en ligne : BUSY", lines_c[-1])
+    state = {r[0]: r for r in rows(cur, USER_SHARED)}
+    check(state.get(hood_no, (0, 9))[1] == 0 and state.get(forged_shirt, (0, 9))[1] == 0, "rien n'a bougé", state)
+    a.cut()
+    for _ in range(40):
+        time.sleep(0.5)
+        cur.execute("SELECT COUNT(*) FROM `char` WHERE `account_id` = %s AND `online` <> 0", (account_a,))
+        if cur.fetchone()[0] == 0:
+            break
+    time.sleep(1.5)
+    mark = log_last_id(cur)
+    lines_c = c.command("@armoryadmin restore %s" % ACCOUNTS[0][2], until="armoryadmin restore :")
+    check(verdict(lines_c[-1]).rstrip(",") == "OK" and " 2 piece(s) rendue(s)" in lines_c[-1] and " 0 restee(s)" in lines_c[-1],
+          "le joueur parti, rendre : OK, deux pièces, aucune restée", lines_c[-1])
+    cur.execute("SELECT `unique_id`, `nameid`, `refine`, `amount`, `equip`, `bound`, `identify` FROM `storage` WHERE `account_id` = %s ORDER BY `nameid`", (account_a,))
+    stored = list(cur.fetchall())
+    check(stored == [(shirt_uid, 2301, 4, 1, 0, BOUND_ACCOUNT, 0), (hood_uid, 2501, 1, 1, 0, 0, 1)],
+          "le storage du compte de jeu tient les deux pièces, champ pour champ", stored)
+    state = {r[0]: r for r in rows(cur, USER_SHARED)}
+    check(hood_no not in state, "la capuche, hors set, a perdu sa ligne", sorted(state))
+    cur.execute("SELECT `state`, `holder_account`, `holder_char` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, forged_shirt))
+    check(cur.fetchone() == (1, account_a, 0), "la chemise garde la sienne, sortie, tenue par le compte de jeu", state.get(forged_shirt))
+    for label, unique_id in (("capuche", hood_uid), ("chemise", shirt_uid)):
+        cur.execute("SELECT (SELECT COUNT(*) FROM `inventory` WHERE `unique_id` = %s) + (SELECT COUNT(*) FROM `storage` WHERE `unique_id` = %s)"
+                    " + (SELECT COUNT(*) FROM `armory_piece` WHERE `unique_id` = %s AND `state` = 0)", (unique_id, unique_id, unique_id))
+        check(cur.fetchone()[0] == 1, "%s : un seul exemplaire, sacs, storage et armurerie comptés" % label)
+    lines = journal(mark)
+    found = sorted((line["name"], line["piece_no"], line["cause"]) for line in lines)
+    check(found == sorted([("STAFF_RESTORE", 0, 0), ("STAFF_RESTORED", hood_no, LOG["STAFF_RESTORE"]), ("STAFF_RESTORED", forged_shirt, LOG["STAFF_RESTORE"])]),
+          "le journal : l'en-tête de la restitution et une ligne par pièce rendue", found)
+    head = [line for line in lines if line["name"] == "STAFF_RESTORE"]
+    check(head and (head[0]["amount"], head[0]["amount_left"], head[0]["char_id"], head[0]["target_account_id"]) == (2, 0, char_c, account_a),
+          "l'en-tête compte les pièces et nomme le staff et le compte de jeu servi", head)
+    lines_c = c.command("@armoryadmin restore %s" % ACCOUNTS[0][2], until="armoryadmin restore :")
+    check(verdict(lines_c[-1]).rstrip(",") == "OK" and " 0 piece(s) rendue(s)" in lines_c[-1], "rendre une seconde fois : OK, rien à rendre", lines_c[-1])
+    c.cut()
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
 def cmd_capture(args):
     """Un scénario court, dont chaque paquet de la liaison de carte est écrit dans l'ordre."""
     if not SECRET_FILE.exists():
@@ -1756,6 +1999,7 @@ def main():
     sub.add_parser("lot1").set_defaults(func=cmd_lot1)
     sub.add_parser("lot2").set_defaults(func=cmd_lot2)
     sub.add_parser("lot3").set_defaults(func=cmd_lot3)
+    sub.add_parser("lot4").set_defaults(func=cmd_lot4)
     capture = sub.add_parser("capture")
     capture.add_argument("path", help="le fichier où écrire la capture, hors des dépôts")
     capture.set_defaults(func=cmd_capture)

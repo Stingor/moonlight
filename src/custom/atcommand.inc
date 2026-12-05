@@ -2848,3 +2848,109 @@ ACMD_FUNC(armory)
 	clif_displaymessage(fd, "Usage : @armory <open|close|list|bag|put <place du sac>|take <numero>>");
 	return -1;
 }
+
+/*==========================================
+ * @armoryadmin <list|log|restore> <personnage> [Stingor]
+ *
+ * L'inspection de l'armurerie d'un AUTRE joueur, designe par le nom d'un de
+ * ses personnages, en ligne ou non :
+ *   list     ses pieces et ses sets, et qui tient l'armurerie ;
+ *   log      les dernieres lignes de son journal, la plus recente d'abord ;
+ *   restore  rend au storage du compte de jeu de ce personnage tout ce que
+ *            l'armurerie range. Ce compte de jeu doit etre hors ligne et
+ *            personne ne doit tenir l'armurerie.
+ * Chaque geste laisse sa ligne au journal du joueur vise.
+ *------------------------------------------*/
+ACMD_FUNC(armoryadmin)
+{
+	// Le nombre de lignes du journal qu'un appel rend.
+	static const uint16 ARMORYADMIN_LOG_LINES = 40;
+	// Le nombre de pieces qu'un appel montre.
+	static const size_t ARMORYADMIN_LIST_LINES = 100;
+
+	char action[16] = "";
+	char name[NAME_LENGTH] = "";
+
+	nullpo_retr(-1, sd);
+
+	if (sd->fd != fd) {
+		clif_displaymessage(fd, "armoryadmin : REFUSED, la commande se tape soi-meme");
+		return -1;
+	}
+
+	if (!message || !*message || sscanf(message, "%15s %23[^\n]", action, name) < 2) {
+		clif_displaymessage(fd, "Usage : @armoryadmin <list|log|restore> <nom d'un personnage>");
+		return -1;
+	}
+
+	s_armory_staff_target target;
+	e_armory_result result = armory_staff_find(name, target);
+
+	if (result != ARMORY_OK) {
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin : %s (%s)", armory_result_name(result),
+			result == ARMORY_NO_PIECE ? "aucun personnage de ce nom" : "aucun compte Moonlight");
+		clif_displaymessage(fd, atcmd_output);
+		return -1;
+	}
+
+	if (strcmpi(action, "list") == 0) {
+		std::vector<s_armory_piece> pieces;
+		std::vector<s_armory_set> sets;
+		uint32 holder_account = 0;
+
+		result = armory_staff_list(sd, target, pieces, sets, holder_account);
+
+		// Une armurerie tient des milliers de pieces : le chat n'en recoit
+		// qu'une page, la ligne de fin dit le compte entier.
+		size_t shown = 0;
+
+		for (const s_armory_piece& piece : pieces) {
+			if (shown++ >= ARMORYADMIN_LIST_LINES)
+				break;
+			atcommand_armory_show_piece(fd, "", piece);
+		}
+
+		if (pieces.size() > ARMORYADMIN_LIST_LINES) {
+			safesnprintf(atcmd_output, sizeof(atcmd_output), "... et %d autre(s) piece(s), non montree(s)", static_cast<int32>(pieces.size() - ARMORYADMIN_LIST_LINES));
+			clif_displaymessage(fd, atcmd_output);
+		}
+
+		for (const s_armory_set& set : sets) {
+			safesnprintf(atcmd_output, sizeof(atcmd_output), "set %u \"%s\"", static_cast<uint32>(set.set_no), set.name);
+			clif_displaymessage(fd, atcmd_output);
+		}
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin list : %s, compte Moonlight %u (%s), %d piece(s), %d set(s), tenue par le compte %u",
+			armory_result_name(result), target.user_id, target.name, static_cast<int32>(pieces.size()), static_cast<int32>(sets.size()), holder_account);
+		clif_displaymessage(fd, atcmd_output);
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
+	if (strcmpi(action, "log") == 0) {
+		std::vector<std::string> lines;
+
+		result = armory_staff_log(sd, target, ARMORYADMIN_LOG_LINES, lines);
+
+		for (const std::string& line : lines)
+			clif_displaymessage(fd, line.c_str());
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin log : %s, compte Moonlight %u (%s), %d ligne(s)",
+			armory_result_name(result), target.user_id, target.name, static_cast<int32>(lines.size()));
+		clif_displaymessage(fd, atcmd_output);
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
+	if (strcmpi(action, "restore") == 0) {
+		uint32 restored = 0;
+		uint32 left = 0;
+
+		result = armory_staff_restore(sd, target, restored, left);
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin restore : %s, compte Moonlight %u, %u piece(s) rendue(s) au storage du compte %u (%s), %u restee(s)",
+			armory_result_name(result), target.user_id, restored, target.account_id, target.name, left);
+		clif_displaymessage(fd, atcmd_output);
+		return result == ARMORY_OK ? 0 : -1;
+	}
+
+	clif_displaymessage(fd, "Usage : @armoryadmin <list|log|restore> <nom d'un personnage>");
+	return -1;
+}

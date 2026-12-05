@@ -1511,6 +1511,15 @@ int32 chrif_char_offline_nsd(uint32 account_id, uint32 char_id) {
 /*=========================================
  * Tell char-server to reset all chars offline [Wizputer]
  *-----------------------------------------*/
+/// Pousse vers le char-server ce qui attend dans son tampon d'envoi, sans
+/// attendre le prochain tour de boucle et sans jamais bloquer : ce que le
+/// socket ne prend pas maintenant part au tour suivant, comme d'ordinaire.
+void chrif_push_fifo(void) {
+	if( session_isValid( char_fd ) ){
+		flush_fifo( char_fd );
+	}
+}
+
 int32 chrif_flush_fifo(void) {
 	chrif_check(-1);
 

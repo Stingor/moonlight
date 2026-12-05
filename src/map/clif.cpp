@@ -358,7 +358,7 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{  300, 6 },  // MOONLIGHT_THROTTLE_ARMORY : un geste est un clic ou un glisser, cinq requêtes SQL au plus et une sauvegarde du sac
 	{ 5000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_OPEN : la fenêtre s'ouvre à la main ; la liste pèse jusqu'à 75 octets par pièce
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_BULK : un lot de MOONLIGHT_ARMORY_UNWORN_BATCH dépôts, que le client enchaîne tant qu'il en reste
-	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_SET : un clic sur un set, jusqu'à vingt pièces déplacées et autant enfilées
+	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_SET : un clic sur un set — le créer, le supprimer, le prendre, le porter, le ranger —, jusqu'à vingt pièces inscrites, déplacées ou enfilées
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_REFUSAL : 18 octets rendus à qui émet trop vite, pas davantage
 };
 
@@ -10611,9 +10611,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 		case MOONLIGHT_ARMORY_CMD_WITHDRAW:
 			family = MOONLIGHT_THROTTLE_ARMORY;
 			break;
-		case MOONLIGHT_ARMORY_CMD_SET_CREATE:
 		case MOONLIGHT_ARMORY_CMD_SET_RENAME:
-		case MOONLIGHT_ARMORY_CMD_SET_DELETE:
 		case MOONLIGHT_ARMORY_CMD_SET_PLACE:
 		case MOONLIGHT_ARMORY_CMD_SET_CLEAR:
 			family = MOONLIGHT_THROTTLE_ARMORY;
@@ -10621,6 +10619,10 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN:
 			family = MOONLIGHT_THROTTLE_ARMORY_BULK;
 			break;
+		// Créer un set depuis ce qui est porté inscrit jusqu'à vingt pièces, en
+		// supprimer un retire autant de lignes : le coût d'un geste de set.
+		case MOONLIGHT_ARMORY_CMD_SET_CREATE:
+		case MOONLIGHT_ARMORY_CMD_SET_DELETE:
 		case MOONLIGHT_ARMORY_CMD_SET_TAKE:
 		case MOONLIGHT_ARMORY_CMD_SET_WEAR:
 		case MOONLIGHT_ARMORY_CMD_SET_STORE:

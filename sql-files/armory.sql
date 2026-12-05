@@ -53,8 +53,9 @@
 -- `piece_no`. Une piece peut servir plusieurs sets, et un set ne possede rien :
 -- le supprimer ne supprime aucune piece.
 --
--- `set_no` sort du compteur `armory_account.last_set_no` et n'est jamais
--- reattribue, comme `piece_no`.
+-- `set_no` sort du compteur `armory_account.last_set_no`. Il n'est pas
+-- reattribue tant que le compteur tient dans les 16 bits du fil ; au-dela, le
+-- plus petit numero libre resert.
 -- `name`       : 24 octets d'UTF-8 au plus, gardes tels quels (VARBINARY : la
 --                table est en latin1, le nom n'y est pas converti).
 -- `kind`       : 0 General, 1 Costume.
@@ -73,8 +74,10 @@
 --
 -- Deploiement : creer les tables AVANT de lancer un map-server qui les lit.
 -- Une base qui porte deja `armory_account` du lot 1 recoit sa colonne par :
---   ALTER TABLE `armory_account` ADD COLUMN IF NOT EXISTS
+--   ALTER TABLE `armory_account` ADD COLUMN
 --     `last_set_no` int(11) unsigned NOT NULL DEFAULT 0;
+-- La requete echoue sans rien changer (erreur 1060) si la colonne existe : la
+-- forme `ADD COLUMN IF NOT EXISTS` n'existe que sous MariaDB, pas sous MySQL.
 --
 
 CREATE TABLE IF NOT EXISTS `armory_account` (
@@ -144,4 +147,76 @@ CREATE TABLE IF NOT EXISTS `armory_set_slot` (
   `piece_no` int(11) unsigned     NOT NULL,
   PRIMARY KEY (`user_id`,`set_no`,`slot`),
   KEY `piece` (`user_id`,`piece_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- ── LE JOURNAL ──────────────────────────────────────────────────────────────
+--
+-- `armory_log` garde une ligne par mouvement : une piece rangee, reprise,
+-- inscrite, une ligne retiree, un set cree, renomme, supprime, une place posee
+-- ou otee, chaque geste du staff et chaque anomalie. Un geste d'ensemble
+-- (prendre un set, ranger tout ce qui n'est pas porte) y laisse une ligne
+-- d'en-tete, et une ligne par piece deplacee qui porte ce geste dans `cause`.
+--
+-- La table vit dans la base PRINCIPALE, avec ce qu'elle decrit : elle est
+-- ecrite sur la connexion du mouvement, sauvegardee avec lui, et lue par la
+-- commande du staff. Le map-server envoie toutes les lignes d'un geste en UNE
+-- requete, apres le geste ; un echec du journal ne defait rien et ne se voit
+-- qu'a la console.
+--
+-- `action` et `cause` valent un e_armory_log_action (src/map/armory.hpp).
+-- `account_id`, `char_id` et `char_name` disent QUI a fait le geste ; pour un
+-- geste du staff, `user_id` et `target_*` disent CHEZ QUI. La piece est decrite
+-- en entier : le journal reste lisible quand sa ligne a quitte `armory_piece`.
+-- `slot` vaut 255 quand la ligne ne concerne pas une place. `detail` depend de
+-- l'action : 1 si la ligne d'une piece reprise est restee, l'endroit ou une
+-- anomalie a trouve l'exemplaire, le code d'un refus du sac.
+-- `amount` est le nombre de pieces d'un geste d'ensemble, `amount_left` ce
+-- qu'il a laisse.
+
+CREATE TABLE IF NOT EXISTS `armory_log` (
+  `id`                bigint(20) unsigned  NOT NULL AUTO_INCREMENT,
+  `time`              datetime             NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `action`            tinyint(3) unsigned  NOT NULL,
+  `cause`             tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `user_id`           int(11) unsigned     NOT NULL,
+  `account_id`        int(11) unsigned     NOT NULL DEFAULT 0,
+  `char_id`           int(11) unsigned     NOT NULL DEFAULT 0,
+  `char_name`         varchar(30)          NOT NULL DEFAULT '',
+  `target_account_id` int(11) unsigned     NOT NULL DEFAULT 0,
+  `target_char_id`    int(11) unsigned     NOT NULL DEFAULT 0,
+  `piece_no`          int(11) unsigned     NOT NULL DEFAULT 0,
+  `unique_id`         bigint(20) unsigned  NOT NULL DEFAULT 0,
+  `nameid`            int(10) unsigned     NOT NULL DEFAULT 0,
+  `refine`            tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `enchantgrade`      tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `card0`             int(10) unsigned     NOT NULL DEFAULT 0,
+  `card1`             int(10) unsigned     NOT NULL DEFAULT 0,
+  `card2`             int(10) unsigned     NOT NULL DEFAULT 0,
+  `card3`             int(10) unsigned     NOT NULL DEFAULT 0,
+  `option_id0`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val0`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm0`      tinyint(3)           NOT NULL DEFAULT 0,
+  `option_id1`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val1`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm1`      tinyint(3)           NOT NULL DEFAULT 0,
+  `option_id2`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val2`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm2`      tinyint(3)           NOT NULL DEFAULT 0,
+  `option_id3`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val3`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm3`      tinyint(3)           NOT NULL DEFAULT 0,
+  `option_id4`        smallint(5)          NOT NULL DEFAULT 0,
+  `option_val4`       smallint(5)          NOT NULL DEFAULT 0,
+  `option_parm4`      tinyint(3)           NOT NULL DEFAULT 0,
+  `set_no`            smallint(5) unsigned NOT NULL DEFAULT 0,
+  `set_name`          varbinary(24)        NOT NULL DEFAULT '',
+  `set_name_was`      varbinary(24)        NOT NULL DEFAULT '',
+  `slot`              tinyint(3) unsigned  NOT NULL DEFAULT 255,
+  `detail`            int(11)              NOT NULL DEFAULT 0,
+  `amount`            int(11) unsigned     NOT NULL DEFAULT 0,
+  `amount_left`       int(11) unsigned     NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `user` (`user_id`,`id`),
+  KEY `actor` (`char_id`,`id`),
+  KEY `unique_id` (`unique_id`,`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

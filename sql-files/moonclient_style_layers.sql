@@ -39,7 +39,10 @@ CREATE TABLE IF NOT EXISTS `moonclient_style_layers` (
 --     AND NOT EXISTS (SELECT 1 FROM `cart_inventory` WHERE `unique_id` = d.`unique_id`)
 --     AND NOT EXISTS (SELECT 1 FROM `storage` WHERE `unique_id` = d.`unique_id`)
 --     AND NOT EXISTS (SELECT 1 FROM `guild_storage` WHERE `unique_id` = d.`unique_id`)
---     AND NOT EXISTS (SELECT 1 FROM `mail_attachments` WHERE `unique_id` = d.`unique_id`);
+--     AND NOT EXISTS (SELECT 1 FROM `mail_attachments` WHERE `unique_id` = d.`unique_id`)
+--     AND NOT EXISTS (SELECT 1 FROM `armory_piece` WHERE `unique_id` = d.`unique_id`);
+-- La derniere ligne compte : une piece rangee a l'armurerie n'est dans aucune
+-- autre table, et sa teinture l'attend. Sans elle, le nettoyage la detruirait.
 -- serveur de carte ARRETE : il garde les teintures en memoire.
 --
 CREATE TABLE IF NOT EXISTS `moonclient_item_dyes` (

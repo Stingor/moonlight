@@ -4,6 +4,7 @@
 #ifndef ARMORY_HPP
 #define ARMORY_HPP
 
+#include <string>
 #include <vector>
 
 #include <common/cbasetypes.hpp>
@@ -170,7 +171,6 @@ int16 armory_find_in_bag( const map_session_data* sd, uint64 unique_id );
 /// verrou : elle n'écrit rien. Une ligne illisible fait échouer la lecture
 /// entière : une liste partielle passerait pour l'armurerie.
 e_armory_result armory_list( map_session_data* sd, std::vector<s_armory_piece>& pieces );
-
 /// La pièce de cette place du sac entrerait-elle ? Les mêmes refus que
 /// armory_deposit(), sans rien écrire et sans exiger le verrou.
 e_armory_result armory_check_item( map_session_data* sd, int16 inv_index );
@@ -298,5 +298,111 @@ e_armory_result armory_set_wear( map_session_data* sd, uint16 set_no, bool store
 /// ARMORY_EQUIP_LOCKED, sans rien ranger, si l'une est portée et ne peut pas
 /// être retirée.
 e_armory_result armory_set_store( map_session_data* sd, uint16 set_no, s_armory_set_changes& changes );
+
+/**
+ * ── LE JOURNAL ──────────────────────────────────────────────────────────────
+ *
+ * Chaque mouvement laisse une ligne dans `armory_log` (sql-files/armory.sql) :
+ * qui (compte Moonlight, compte de jeu, personnage et son nom), quel geste, sur
+ * quelle pièce ou quel set.
+ *
+ *   - La ligne s'écrit APRÈS le mouvement réussi.
+ *   - Un geste écrit toutes ses lignes d'UNE requête, à sa fin : un set pris
+ *     donne une ligne par pièce et une ligne d'en-tête, d'un seul envoi.
+ *   - Un échec du journal ne défait ni ne bloque rien : il se dit à la console.
+ *   - Un refus ordinaire (sac plein, cadence, plafond) n'y entre pas. Une
+ *     anomalie, si : elle demande qu'on la lise.
+ *
+ * Les valeurs sont STABLES : elles sont écrites en base.
+ */
+enum e_armory_log_action : uint8 {
+	ARMORY_LOG_DEPOSIT = 1,         ///< une pièce est rangée ; `detail` 1 : elle revient à sa ligne
+	ARMORY_LOG_WITHDRAW = 2,        ///< une pièce est reprise ; `detail` 1 : sa ligne reste, un set la cite
+	ARMORY_LOG_RETURN_WAS = 3,      ///< ce qu'était une pièce qui revient MODIFIÉE ; la ligne DEPOSIT qui suit dit ce qu'elle est
+	ARMORY_LOG_ROW_DROPPED = 4,     ///< la ligne d'une pièce sortie part : plus aucun set ne la cite
+	ARMORY_LOG_REGISTERED = 5,      ///< une pièce portée reçoit une ligne « sortie », sans bouger (photographie)
+	ARMORY_LOG_DEPOSIT_UNWORN = 6,  ///< un lot de « ranger l'équipement non porté » : `amount` rangées, `amount_left` restées
+	ARMORY_LOG_SET_CREATE = 10,     ///< `detail` : le genre, + 256 si photographié ; `amount` places tenues
+	ARMORY_LOG_SET_RENAME = 11,     ///< `set_name` le nouveau nom, `set_name_was` l'ancien
+	ARMORY_LOG_SET_DELETE = 12,
+	ARMORY_LOG_SET_PLACE = 13,      ///< `slot`, la pièce posée ; `detail` : le numéro de la pièce qu'elle remplace
+	ARMORY_LOG_SET_CLEAR = 14,      ///< `slot`, la pièce ôtée
+	ARMORY_LOG_SET_TAKE = 15,       ///< en-tête : `amount` pièces déplacées, `amount_left` laissées
+	ARMORY_LOG_SET_WEAR = 16,       ///< en-tête ; `detail` 1 : « ranger ce que je retire »
+	ARMORY_LOG_SET_STORE = 17,      ///< en-tête
+	ARMORY_LOG_STAFF_LIST = 20,     ///< le staff lit l'armurerie d'un joueur ; `amount` pièces, `amount_left` sets
+	ARMORY_LOG_STAFF_LOG = 21,      ///< le staff lit le journal d'un joueur ; `amount` lignes
+	ARMORY_LOG_STAFF_RESTORE = 22,  ///< en-tête : le staff rend au storage `amount` pièces, `amount_left` restent
+	ARMORY_LOG_STAFF_RESTORED = 23, ///< une pièce rendue au storage du compte de jeu `target_account_id`
+	ARMORY_LOG_DUPLICATE_DEPOSIT = 30, ///< dépôt refusé : cet `unique_id` est déjà rangé ici
+	ARMORY_LOG_STORED_AND_HELD = 31,   ///< rangée ET tenue par la session ; `detail` : e_armory_held
+	ARMORY_LOG_UNKNOWN_STATE = 32,     ///< l'écriture a échoué et la ligne n'a pas pu être relue
+	ARMORY_LOG_OUT_NOWHERE = 33,       ///< marquée sortie, et dans aucun sac
+	ARMORY_LOG_BOTH_PLACES = 34,       ///< rangée et restée au sac : la ligne n'a pas pu être défaite
+	ARMORY_LOG_CHANGED_UNDER = 35,     ///< la ligne a changé entre sa lecture et son écriture
+};
+
+/// Où la session tient déjà un exemplaire que l'armurerie dit rangé.
+enum e_armory_held : uint8 {
+	ARMORY_HELD_NOWHERE = 0,
+	ARMORY_HELD_BAG = 1,
+	ARMORY_HELD_CART = 2,
+	ARMORY_HELD_STORAGE = 3,
+};
+
+/// Ce que la session tient en mémoire porte-t-il cet exemplaire ? Le sac, le
+/// chariot, le coffre de compte et le coffre alternatif : ce qui se lit sans
+/// requête. Les autres personnages, le coffre de guilde et le courrier ne se
+/// lisent qu'en base, sans index sur `unique_id` : c'est le banc qui les compte.
+e_armory_held armory_find_held( const map_session_data* sd, uint64 unique_id );
+
+/// Consigne qu'une pièce RANGÉE est aussi tenue par la session : le signe d'une
+/// duplication, vu en dressant la liste.
+void armory_log_stored_and_held( map_session_data* sd, const s_armory_piece& piece, e_armory_held held );
+
+/**
+ * ── L'INSPECTION PAR LE STAFF ───────────────────────────────────────────────
+ *
+ * Trois gestes, sur l'armurerie d'un AUTRE : la lire, lire son journal, et
+ * rendre au storage ce qu'elle range. Aucun ne passe par un paquet : ils ne se
+ * joignent que par une commande que le groupe du staff autorise. Chacun laisse
+ * sa ligne au journal, sous le compte Moonlight du joueur visé, avec le membre
+ * du staff pour auteur.
+ */
+struct s_armory_staff_target {
+	uint32 user_id;    ///< le compte Moonlight dont l'armurerie est visée
+	uint32 account_id; ///< le compte de jeu du personnage nommé
+	uint32 char_id;
+	char name[NAME_LENGTH];
+};
+
+/// Retrouve un joueur par le nom d'un de ses personnages, en ligne ou non.
+/// ARMORY_NO_PIECE si aucun personnage ne porte ce nom, ARMORY_NO_ACCOUNT si
+/// son compte de jeu n'est lié à aucun compte Moonlight.
+e_armory_result armory_staff_find( const char* char_name, s_armory_staff_target& target );
+
+/// Lit les pièces et les sets du joueur visé.
+/// @param holder_account reçoit le compte de jeu qui tient l'armurerie, 0 si personne
+e_armory_result armory_staff_list( map_session_data* staff, const s_armory_staff_target& target,
+	std::vector<s_armory_piece>& pieces, std::vector<s_armory_set>& sets, uint32& holder_account );
+
+/// Lit les `limit` dernières lignes du journal du joueur visé, la plus récente
+/// d'abord, chacune mise en une ligne de texte.
+e_armory_result armory_staff_log( map_session_data* staff, const s_armory_staff_target& target, uint16 limit, std::vector<std::string>& lines );
+
+/**
+ * Rend au storage du compte de jeu visé les pièces RANGÉES de son armurerie :
+ * le retour en arrière du chantier. Une pièce qu'un set cite garde sa ligne,
+ * marquée sortie ; les autres la perdent.
+ *
+ * Le storage s'écrit en base, d'UNE transaction avec l'armurerie : tout passe
+ * ou rien ne bouge. Le compte de jeu visé doit donc être HORS LIGNE
+ * (ARMORY_BUSY sinon : son storage en mémoire écraserait l'écriture), et
+ * personne ne doit tenir l'armurerie (ARMORY_IN_USE).
+ *
+ * @param restored reçoit le nombre de pièces rendues
+ * @param left reçoit le nombre de pièces restées rangées, faute de place au storage
+ */
+e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_staff_target& target, uint32& restored, uint32& left );
 
 #endif /* ARMORY_HPP */
