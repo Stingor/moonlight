@@ -662,7 +662,7 @@ niflheim,153,215,3	script	Feylin	794,{
 					mes "sacrifice. Needless to say, there";
 					mes "is a chance that this spell may";
 					mes "fail. I must also have";
-					mes "10 Yggdrasil Leaf to cast this";
+					mes "10 " + mesitemcell(Leaf_Of_Yggdrasil) + " to cast this";
 					mes "spell. Do you wish to continue?";
 					next;
 					if (select("Yes:No") == 1) {
@@ -753,7 +753,7 @@ niflheim,153,215,3	script	Feylin	794,{
 							mes "[Feylin]";
 							mes "If you don't have the";
 							mes "items, we cannot proceed.";
-							mes "Remember, I need 10 Yggdrasil";
+							mes "Remember, I need 10 " + mesitemcell(Leaf_Of_Yggdrasil);
 							mes "Leaves to perform this spell.";
 							mes "Please bring them as soon";
 							mes "as possible.";
