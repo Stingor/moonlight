@@ -692,3 +692,10 @@ armory_max_pieces: 3000
 // plus : la liste des sets part en une trame). Baisser la valeur ne supprime
 // rien : les creations sont refusees tant que le compte depasse.
 armory_max_sets: 60
+
+// Une piece d'equipement qu'un script detruit (delequip, delitem) puis rend
+// (getitem, getitem2 du MEME objet, dans la meme execution, au meme personnage)
+// garde son unique_id : l'armurerie retrouve sa ligne et ses sets, sa teinture
+// par exemplaire reste. 0 = la piece rendue recoit un identifiant neuf, comme
+// avant. Se change a chaud par @setbattleflag.
+script_reissue_unique_id: 1

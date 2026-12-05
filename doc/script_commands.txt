@@ -6043,6 +6043,15 @@ slots see 'getequipid'.
 
 This command will return 1 if an item was deleted and 0 otherwise.
 
+[Moonlight] When a script destroys a weapon or an armor ('delequip', or
+'delitem'/'delitem2' taking a whole piece out of the inventory) and then gives
+the SAME item id to the SAME character in the SAME script execution ('getitem',
+'getitem2' and their variants), the item given keeps the unique id of the one
+destroyed: for the armory and the per-piece dyes it is the same piece,
+modified. This happens once per destroyed piece. Giving another item id, or
+giving from another script execution, creates a new unique id as usual. See
+'script_reissue_unique_id' in the battle configuration.
+
 ---------------------------------------
 
 *breakequip <equipment slot>{,<char_id>};

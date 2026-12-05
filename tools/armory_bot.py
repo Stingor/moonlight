@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Robot d'essai de l'armurerie (lots 1 à 4 ter de docs/armurerie/plan.md, dépôt moonclient).
+"""Robot d'essai de l'armurerie (lots 1 à 4 quater de docs/armurerie/plan.md, dépôt moonclient).
 
 Il se connecte au serveur d'ESSAI local comme un client (connexion, choix du
 personnage, entrée en carte, poignée de main), tape la commande du staff
@@ -33,6 +33,12 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             refusé déconnecte, la pièce partie par une autre voie se voit, et
             le staff tranche à la main. Tient des verrous de ligne dans la base
             d'essai pour faire échouer des écritures : quatre minutes.
+  lot4q     le lot 4 quater : une pièce citée par un set sort, passe par les
+            gestes des PNJ qui détruisent une pièce puis la rendent (le script
+            d'essai moon/tests/armory_bot.npc, chargé par @reloadnpcfile, les rejoue
+            mot pour mot), et revient sous le même identifiant, à sa ligne et
+            dans son set ; la même chose mécanisme éteint ; l'objet qui change ;
+            le script interrompu, le « next », la déconnexion, le don refusé.
   lot4t-boot  la même résolution après un vrai démarrage : `pose` serveurs
             arrêtés, `check` une fois le map-server relancé.
   capture   joue un scénario court (ouvrir, ranger, retirer, jouer un set) et
@@ -2959,6 +2965,280 @@ def cmd_lot4t2(_args=None):
     return 1 if check.failed else 0
 
 
+REISSUE_NPC = "tests/armory_bot"  # moon/tests/armory_bot.npc, chargé par @reloadnpcfile
+REISSUE_FLAG = "script_reissue_unique_id"
+KNIFE, OTHER_KNIFE = 1201, 1204
+CARD_FIRST, CARD_SECOND = 4702, 4703
+CZ_NPC_NEXT, CZ_NPC_CLOSE, ZC_NPC_NEXT = 0x00B9, 0x0146, 0x00B5
+
+
+def bag_by_uid(player):
+    """Le sac d'équipement par identifiant : {unique_id: [(place, champs, emplacement porté)]}."""
+    found = {}
+    for place, (fields, equip, _entry) in bag_state(player).items():
+        found.setdefault(int(fields.rsplit(" u", 1)[1]), []).append((place, fields, equip))
+    return found
+
+
+def uids_of(player, nameid):
+    """Les identifiants des exemplaires de cet objet au sac."""
+    return sorted(uid for uid, items in bag_by_uid(player).items() for _p, fields, _e in items if fields.startswith("%d +" % nameid))
+
+
+def cmd_lot4q(_args=None):
+    """Le lot 4 quater : une pièce qu'un script de PNJ détruit puis rend garde son identifiant, donc sa ligne et ses sets."""
+    global SETTLE
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    accounts, chars = test_ids(cur)
+    char_ids = list(chars.values())
+    check = Check()
+    account_a = accounts[ACCOUNTS[0][0]]
+    char_a = chars[account_a]
+    knife_uid, hood_uid, shirt_uid = UID_BASE + 3, UID_BASE + 8, UID_BASE + 2
+
+    def enter(rank):
+        player = Player(ACCOUNTS[rank][0], ACCOUNTS[rank][2], password, lengths)
+        player.send(0x0F24, struct.pack("<HI", 8, 0))
+        player.drain(1.0)
+        return player
+
+    def armq(player, what, arg="", until="DONE"):
+        lines = player.command("@armq %s %s" % (what, arg), until="armq %s : " % what)
+        return lines[-1].endswith(until)
+
+    def deposit_uid(player, unique_id):
+        items = bag_by_uid(player).get(unique_id, [])
+        time.sleep(PACE_S)
+        return player.armory_cmd(CMD_DEPOSIT, (items[0][0] if len(items) == 1 else 9000) + 2)[0]
+
+    def withdraw(player, piece_no):
+        time.sleep(PACE_S)
+        return player.armory_cmd(CMD_WITHDRAW, piece_no)[0]
+
+    def wear_uid(player, unique_id, position):
+        items = bag_by_uid(player).get(unique_id, [])
+        if len(items) == 1:
+            player.wear(items[0][0], position)
+        now = bag_by_uid(player).get(unique_id, [])
+        return len(now) == 1 and now[0][2] == position
+
+    def row(piece_no):
+        settle(cur)
+        cur.execute("SELECT `state`, `nameid`, `refine`, `card3`, `unique_id` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s",
+                    (USER_SHARED, piece_no))
+        return cur.fetchone()
+
+    def slots(set_no):
+        return set_rows(cur).get(set_no, {}).get("slots")
+
+    def saved_uids(char_id):
+        cur.execute("SELECT `unique_id` FROM `inventory` WHERE `char_id` = %s AND `unique_id` <> 0", (char_id,))
+        return [r[0] for r in cur.fetchall()]
+
+    a = enter(0)
+    a.command("@reloadnpcfile " + REISSUE_NPC)
+    if not check(armq(a, "ping"), "le script d'essai est chargé : @armq répond"):
+        sys.exit("Sans le script d'essai, la suite ne prouve rien.")
+    a.command("@setbattleflag %s 1" % REISSUE_FLAG)
+
+    print("\n— Une pièce citée par un set sort de l'armurerie —")
+    v = a.open_armory()[0]
+    check(v["result"] == "OK", "ouvrir : OK", v["result"])
+    v = deposit_uid(a, knife_uid)
+    knife_no = v["piece_no"]
+    check(v["result"] == "OK" and knife_no != 0, "ranger la dague portée : OK", v["result"])
+    v = deposit_uid(a, hood_uid)
+    hood_no = v["piece_no"]
+    check(v["result"] == "OK" and hood_no != 0, "ranger la capuche : OK", v["result"])
+    time.sleep(SET_PACE_S)
+    v = a.set_cmd(CMD_SET_CREATE, KIND_GENERAL, set_name("Quater"))
+    set_no = v["piece_no"]
+    check(v["result"] == "OK" and set_no != 0, "créer un set : OK", v["result"])
+    for slot, piece_no in ((SLOT_WEAPON, knife_no), (SLOT_GARMENT, hood_no)):
+        time.sleep(PACE_S)
+        v = a.set_cmd(CMD_SET_PLACE, set_no | slot << 16, struct.pack("<I", piece_no))
+        check(v["result"] == "OK", "poser la pièce %d à la place %d : OK" % (piece_no, slot), v["result"])
+    wanted = {SLOT_WEAPON: knife_no, SLOT_GARMENT: hood_no}
+    check(slots(set_no) == wanted, "le set cite la dague et la capuche", slots(set_no))
+    for piece_no in (knife_no, hood_no):
+        v = withdraw(a, piece_no)
+        check(v["result"] == "OK", "retirer la pièce %d : OK" % piece_no, v["result"])
+    states = piece_states(cur)
+    check(states.get(knife_no) == (1, char_a) and states.get(hood_no) == (1, char_a),
+          "les deux lignes restent, marquées sorties chez ce personnage", states)
+
+    print("\n— Elle passe par un enchanteur (delequip puis getitem2 du même objet) et revient —")
+    check(wear_uid(a, knife_uid, EQP_HAND_R), "le personnage porte sa dague")
+    check(armq(a, "enchant", "hand"), "@armq enchant : le script va au bout")
+    bag = bag_by_uid(a)
+    mine = bag.get(knife_uid, [])
+    check(len(mine) == 1 and mine[0][1].startswith("%d +3 " % KNIFE) and " c0,0,0,%d " % CARD_FIRST in mine[0][1] and mine[0][2] == 0,
+          "la dague rendue garde son identifiant, son raffinement, et porte l'enchantement", bag)
+    check(uids_of(a, KNIFE) == [knife_uid], "le sac ne porte qu'UNE dague, sous cet identifiant", uids_of(a, KNIFE))
+    check(row(knife_no) == (1, KNIFE, 3, 0, knife_uid), "sa ligne n'a pas bougé : sortie, sous le même identifiant", row(knife_no))
+    v = deposit_uid(a, knife_uid)
+    check(v["result"] == "OK" and v["piece_no"] == knife_no, "la ranger : OK, elle retrouve SON numéro", (v["result"], v["piece_no"], knife_no))
+    check(row(knife_no) == (0, KNIFE, 3, CARD_FIRST, knife_uid), "sa ligne est rangée et porte l'enchantement", row(knife_no))
+    check(slots(set_no) == wanted, "le set la cite toujours", slots(set_no))
+    check(count_rows(cur) == 2, "l'armurerie tient deux lignes, pas trois", count_rows(cur))
+    check(places_of(cur, knife_uid, char_ids) == ["armurerie %d #%d" % (USER_SHARED, knife_no)],
+          "l'exemplaire n'existe qu'à un endroit", places_of(cur, knife_uid, char_ids))
+
+    print("\n— Une remise à neuf (delequip puis getitem du même objet) —")
+    check(wear_uid(a, hood_uid, EQP_GARMENT), "le personnage porte sa capuche")
+    check(armq(a, "reset", "garment"), "@armq reset : le script va au bout")
+    mine = bag_by_uid(a).get(hood_uid, [])
+    check(len(mine) == 1 and mine[0][1].startswith("2501 +0 "), "la capuche rendue garde son identifiant, raffinement remis à zéro", bag_by_uid(a))
+    v = deposit_uid(a, hood_uid)
+    check(v["result"] == "OK" and v["piece_no"] == hood_no and row(hood_no)[:3] == (0, 2501, 0) and slots(set_no) == wanted,
+          "la ranger : elle retrouve son numéro, sa ligne prend le raffinement, le set la cite toujours", (v["result"], v["piece_no"], row(hood_no)))
+
+    print("\n— Une pièce désignée par son objet (delitem puis getitem2), jamais passée par l'armurerie —")
+    before = count_rows(cur)
+    check(uids_of(a, 2301) == [shirt_uid], "la chemise est au sac sous son identifiant", uids_of(a, 2301))
+    check(armq(a, "bag", "2301") and uids_of(a, 2301) == [shirt_uid], "@armq bag : la chemise rendue garde son identifiant", uids_of(a, 2301))
+    check(armq(a, "func", "2301") and uids_of(a, 2301) == [shirt_uid], "@armq func : de même quand le retrait et le don sont dans une fonction appelée",
+          uids_of(a, 2301))
+    mine = bag_by_uid(a).get(shirt_uid, [])
+    check(len(mine) == 1 and " c0,0,0,%d " % CARD_SECOND in mine[0][1], "elle porte l'enchantement de la fonction", mine)
+    check(count_rows(cur) == before, "rien ne s'écrit dans l'armurerie pour une pièce qu'elle ne connaît pas", count_rows(cur))
+
+    print("\n— Un compte qui n'a jamais ouvert l'armurerie —")
+    c = enter(2)
+    c.command("@item %d 1" % KNIFE)
+    first = uids_of(c, KNIFE)
+    check(len(first) == 1 and first[0] != 0, "ArmTestC reçoit une dague, qui a un identifiant", first)
+    check(armq(c, "bag", str(KNIFE)) and uids_of(c, KNIFE) == first, "enchantée, elle le garde", uids_of(c, KNIFE))
+    cur.execute("SELECT (SELECT COUNT(*) FROM `armory_piece` WHERE `user_id` = %s) + (SELECT COUNT(*) FROM `armory_log` WHERE `user_id` = %s)"
+                " + (SELECT COUNT(*) FROM `armory_account` WHERE `user_id` = %s)", (USER_OTHER, USER_OTHER, USER_OTHER))
+    check(cur.fetchone()[0] == 0, "aucune ligne d'armurerie, de journal ni de verrou pour son compte Moonlight")
+    c.cut()
+
+    print("\n— Le transit : la pièce reprise passe par le PNJ avant l'accusé de sa sauvegarde —")
+    pid = char_server_pid()
+    if not check(pid is not None, "le char-server d'essai est trouvé par son port", pid):
+        sys.exit("Sans char-server à suspendre, la suite ne prouve rien.")
+    mark = log_last_id(cur)
+    SETTLE = False
+    with Frozen(pid):
+        v = withdraw(a, knife_no)
+        raw = raw_states(cur)
+        check(v["result"] == "OK" and raw.get(knife_no) == (2, char_a), "retirer la dague, char-server suspendu : sa ligne est en transit", (v["result"], raw))
+        check(armq(a, "bag", str(KNIFE)) and uids_of(a, KNIFE) == [knife_uid], "@armq bag : la dague rendue garde son identifiant", uids_of(a, KNIFE))
+        raw = raw_states(cur)
+        check(raw.get(knife_no) == (1, char_a), "sa ligne est dite sortie AVANT qu'elle quitte le sac : le transit est levé tôt", raw)
+    SETTLE = True
+    time.sleep(1.0)
+    early = [l for l in log_rows(cur, mark, USER_SHARED) if l["name"] == "TRANSIT_EARLY"]
+    check(len(early) == 1, "le journal porte UNE levée anticipée", [l["name"] for l in log_rows(cur, mark, USER_SHARED)])
+    check(row(knife_no) == (1, KNIFE, 3, CARD_FIRST, knife_uid) and slots(set_no) == wanted,
+          "les accusés venus, la ligne est sortie, toujours citée par le set", row(knife_no))
+    v = deposit_uid(a, knife_uid)
+    check(v["result"] == "OK" and v["piece_no"] == knife_no and row(knife_no)[:2] == (0, KNIFE) and row(knife_no)[2] == 0,
+          "la ranger : elle retrouve son numéro, la ligne prend l'objet tel qu'il revient", (v["result"], v["piece_no"], row(knife_no)))
+
+    print("\n— La différence : le même enchanteur, le mécanisme éteint —")
+    a.command("@setbattleflag %s 0" % REISSUE_FLAG)
+    v = withdraw(a, knife_no)
+    check(v["result"] == "OK" and wear_uid(a, knife_uid, EQP_HAND_R), "retirer la dague et la porter", v["result"])
+    check(armq(a, "enchant", "hand"), "@armq enchant : le script va au bout")
+    a.command("@setbattleflag %s 1" % REISSUE_FLAG)
+    fresh = uids_of(a, KNIFE)
+    check(len(fresh) == 1 and fresh[0] != knife_uid, "la dague rendue porte un identifiant NEUF", (fresh, knife_uid))
+    v = deposit_uid(a, fresh[0]) if len(fresh) == 1 else dict(result="?", piece_no=0)
+    fresh_no = v["piece_no"]
+    check(v["result"] == "OK" and fresh_no not in (0, knife_no), "rangée, elle prend un AUTRE numéro : l'armurerie ne la reconnaît pas", (v["result"], fresh_no))
+    check(row(knife_no)[0] == 1 and slots(set_no) == wanted and count_rows(cur) == 3,
+          "l'ancienne ligne reste sortie et le set la cite toujours : la place désigne une pièce qui n'existe plus", (row(knife_no), slots(set_no)))
+    check(places_of(cur, knife_uid, char_ids) == [], "l'ancien identifiant n'est plus nulle part", places_of(cur, knife_uid, char_ids))
+    fresh_uid = fresh[0] if len(fresh) == 1 else 0
+    v = withdraw(a, fresh_no)
+    check(v["result"] == "OK" and uids_of(a, KNIFE) == [fresh_uid], "reprendre cette dague pour la suite", v["result"])
+
+    print("\n— L'objet change (delequip puis getitem d'un AUTRE objet) : l'identifiant ne suit pas —")
+    check(wear_uid(a, fresh_uid, EQP_HAND_R) and armq(a, "other", "hand"), "@armq other : le script va au bout")
+    other = uids_of(a, OTHER_KNIFE)
+    check(len(other) == 1 and other[0] not in (0, fresh_uid) and uids_of(a, KNIFE) == [],
+          "l'objet rendu porte un identifiant neuf, l'ancien n'est plus au sac", (other, fresh_uid))
+
+    print("\n— Deux dons après un retrait : un seul reprend l'identifiant —")
+    a.command("@item %d 1" % KNIFE)
+    twice_uid = uids_of(a, KNIFE)[0]
+    check(wear_uid(a, twice_uid, EQP_HAND_R) and armq(a, "twice", "hand"), "@armq twice : le script va au bout")
+    both = uids_of(a, KNIFE)
+    check(len(both) == 2 and len(set(both)) == 2 and twice_uid in both, "deux dagues, deux identifiants, dont celui de la pièce détruite", (both, twice_uid))
+    for unique_id in both:
+        if unique_id != twice_uid:
+            deposit_uid(a, unique_id)
+    check(uids_of(a, KNIFE) == [twice_uid], "la seconde dague est rangée : il en reste une au sac", uids_of(a, KNIFE))
+
+    print("\n— Le script s'arrête entre le retrait et le don —")
+    check(wear_uid(a, twice_uid, EQP_HAND_R) and armq(a, "drop", "hand") and uids_of(a, KNIFE) == [],
+          "@armq drop : la dague est détruite, le script finit là", uids_of(a, KNIFE))
+    check(armq(a, "give", str(KNIFE)), "@armq give, une AUTRE exécution : le script va au bout")
+    given = uids_of(a, KNIFE)
+    check(len(given) == 1 and given[0] not in (0, twice_uid), "la dague donnée porte un identifiant neuf : l'ancien est mort avec son script", (given, twice_uid))
+
+    print("\n— Un « next » entre le retrait et le don —")
+    wait_uid = given[0] if given else 0
+    check(wear_uid(a, wait_uid, EQP_HAND_R), "le personnage porte sa dague")
+    a.trace = []
+    a.command("@armq wait hand", until="armq wait : NEXT")
+    a.drain(0.5)
+    asked = [struct.unpack_from("<I", d, 2)[0] for o, d in a.trace if o == ZC_NPC_NEXT]
+    a.trace = None
+    check(len(asked) == 1 and uids_of(a, KNIFE) == [], "le dialogue attend, la dague est détruite", (asked, uids_of(a, KNIFE)))
+    a.lines = []
+    a.send(CZ_NPC_NEXT, struct.pack("<I", asked[0] if asked else 0))
+    a.drain(0.7)
+    a.send(CZ_NPC_CLOSE, struct.pack("<I", asked[0] if asked else 0))
+    a.drain(0.5)
+    check(any(line.startswith("armq wait : DONE") for line in a.lines) and uids_of(a, KNIFE) == [wait_uid],
+          "le joueur continue : la dague rendue garde son identifiant", (a.lines, uids_of(a, KNIFE), wait_uid))
+
+    print("\n— Le joueur se déconnecte pendant ce « next » —")
+    check(wear_uid(a, wait_uid, EQP_HAND_R), "le personnage porte sa dague")
+    a.command("@armq wait hand", until="armq wait : NEXT")
+    a.cut()
+    check(wait_char_offline(cur, char_a, 30), "le personnage est dit hors ligne")
+    check(wait_uid not in saved_uids(char_a), "son sac sauvegardé ne porte plus cet identifiant : la pièce est détruite, pas dupliquée", saved_uids(char_a))
+    a = enter(0)
+    check(uids_of(a, KNIFE) == [], "revenu en jeu, il n'a pas de dague")
+    check(armq(a, "give", str(KNIFE)), "@armq give : le script va au bout")
+    given = uids_of(a, KNIFE)
+    check(len(given) == 1 and given[0] not in (0, wait_uid), "la dague donnée porte un identifiant neuf", (given, wait_uid))
+
+    print("\n— Le don est refusé : le sac est plein —")
+    full_uid = given[0] if given else 0
+    check(wear_uid(a, full_uid, EQP_HAND_R) and armq(a, "full", "hand"), "@armq full : le script va au bout")
+    check(uids_of(a, KNIFE) == [], "le don a été refusé : pas de dague au sac", uids_of(a, KNIFE))
+    check(armq(a, "clear") and armq(a, "give", str(KNIFE)), "le sac vidé de ses Cutter, @armq give : le script va au bout")
+    given = uids_of(a, KNIFE)
+    check(len(given) == 1 and given[0] not in (0, full_uid), "la dague donnée porte un identifiant neuf : le refus a consommé l'ancien", (given, full_uid))
+
+    print("\n— Aucun identifiant à deux endroits —")
+    seen = [uid for uid, items in bag_by_uid(a).items() if uid != 0 and len(items) > 1]
+    check(seen == [], "au sac d'ArmTestA, chaque identifiant ne désigne qu'un objet", seen)
+    a.cut()
+    check(wait_char_offline(cur, char_a, 30), "le personnage est dit hors ligne")
+    settle(cur)
+    cur.execute("SELECT `unique_id`, COUNT(*) FROM `inventory` WHERE `char_id` IN %s AND `unique_id` <> 0 GROUP BY `unique_id` HAVING COUNT(*) > 1", (char_ids,))
+    twins = cur.fetchall()
+    check(twins == (), "dans les sacs sauvegardés, aucun identifiant n'est porté deux fois", twins)
+    cur.execute("SELECT `armory_piece`.`unique_id` FROM `armory_piece` JOIN `inventory` ON `inventory`.`unique_id` = `armory_piece`.`unique_id`"
+                " WHERE `armory_piece`.`user_id` = %s AND `armory_piece`.`state` = 0 AND `inventory`.`char_id` IN %s", (USER_SHARED, char_ids))
+    both = cur.fetchall()
+    check(both == (), "aucune pièce n'est à la fois rangée et dans un sac", both)
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
 def cmd_lot4t_boot(args):
     """La résolution après un VRAI démarrage : `pose` serveurs arrêtés, puis `check` une fois le map-server relancé."""
     if not SECRET_FILE.exists():
@@ -3101,6 +3381,7 @@ def main():
     sub.add_parser("lot4b").set_defaults(func=cmd_lot4b)
     sub.add_parser("lot4t").set_defaults(func=cmd_lot4t)
     sub.add_parser("lot4t2").set_defaults(func=cmd_lot4t2)
+    sub.add_parser("lot4q").set_defaults(func=cmd_lot4q)
     boot = sub.add_parser("lot4t-boot")
     boot.add_argument("stage", choices=("pose", "check"))
     boot.set_defaults(func=cmd_lot4t_boot)

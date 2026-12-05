@@ -323,6 +323,10 @@ struct script_stack {
 //
 enum e_script_state { RUN,STOP,END,RERUNLINE,GOTO,RETFUNC,CLOSE };
 
+/// [Stingor] Combien d'identités une exécution de script garde à rendre. Un
+/// PNJ retire une pièce et la rend ; au-delà, la plus ancienne est oubliée.
+#define SCRIPT_REISSUE_MAX 4
+
 struct script_state {
 	struct script_stack* stack;
 	int32 start,end;
@@ -343,6 +347,15 @@ struct script_state {
 	unsigned clear_cutin : 1;
 	char* funcname; // Stores the current running function name
 	uint32 id;
+	// [Stingor] Les identités à rendre (script_reissue_note, script_reissue_take) :
+	// celles des pièces d'équipement que CETTE exécution a détruites et qu'elle
+	// n'a pas encore rendues. Elles meurent avec l'exécution.
+	struct s_script_reissue {
+		uint32 char_id;
+		t_itemid nameid;
+		uint64 unique_id;
+	} reissue[SCRIPT_REISSUE_MAX];
+	uint8 reissue_count;
 };
 
 struct script_reg {

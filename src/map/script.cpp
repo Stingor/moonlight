@@ -33,6 +33,7 @@
 #include <common/utils.hpp>
 
 #include "achievement.hpp"
+#include "armory.hpp" // [Stingor] armory_find_held : un identifiant rendu n'est porté par rien
 #include "atcommand.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
@@ -7706,6 +7707,76 @@ BUILDIN_FUNC(checkweight2)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+// [Stingor] ── Une pièce qu'un script détruit puis rend garde son identifiant ──
+//
+// Bien des PNJ ne modifient pas une pièce d'équipement sur place : ils la
+// détruisent (delequip, delitem) puis en donnent une du même objet, enchantée
+// ou remise à neuf (getitem, getitem2). Rendue sous un `unique_id` neuf, elle
+// ne retrouverait ni sa ligne de l'armurerie, donc ses sets, ni sa teinture.
+//
+// La règle : un retrait par script qui DÉTRUIT un exemplaire d'arme ou d'armure
+// note son identifiant dans l'exécution en cours ; le premier don du MÊME objet
+// au MÊME personnage par la MÊME exécution le reprend, une seule fois.
+// L'identifiant ne passe donc que d'une pièce détruite à une pièce neuve :
+// jamais deux objets ne le portent. Une exécution qui s'arrête entre les deux
+// (dialogue fermé, déconnexion) l'emporte avec elle, et un don refusé (sac
+// plein, poids) le consomme sans le poser. Un don d'un AUTRE objet n'en reprend
+// aucun : la pièce est alors une autre pièce.
+
+/// Note l'identité de `gone`, exemplaire que ce script vient de détruire dans le
+/// sac de `sd`. `gone` est la copie prise AVANT le retrait.
+static void script_reissue_note( struct script_state* st, const map_session_data* sd, const struct item& gone ){
+	if( !battle_config.script_reissue_unique_id || st == nullptr || gone.unique_id == 0 || gone.amount != 1 || gone.expire_time != 0 ){
+		return;
+	}
+
+	const int32 type = itemdb_type( gone.nameid );
+
+	if( type != IT_WEAPON && type != IT_ARMOR && type != IT_SHADOWGEAR ){
+		return;
+	}
+
+	if( st->reissue_count == SCRIPT_REISSUE_MAX ){
+		memmove( &st->reissue[0], &st->reissue[1], sizeof( st->reissue[0] ) * ( SCRIPT_REISSUE_MAX - 1 ) );
+		st->reissue_count--;
+	}
+
+	st->reissue[st->reissue_count].char_id = sd->status.char_id;
+	st->reissue[st->reissue_count].nameid = gone.nameid;
+	st->reissue[st->reissue_count].unique_id = gone.unique_id;
+	st->reissue_count++;
+}
+
+/// L'identifiant à poser sur l'exemplaire de `nameid` que ce script va donner à
+/// `sd`, ou 0 s'il n'en a détruit aucun. L'identité rendue est oubliée.
+static uint64 script_reissue_take( struct script_state* st, const map_session_data* sd, t_itemid nameid ){
+	if( st == nullptr ){
+		return 0;
+	}
+
+	for( uint8 i = 0; i < st->reissue_count; i++ ){
+		if( st->reissue[i].char_id != sd->status.char_id || st->reissue[i].nameid != nameid ){
+			continue;
+		}
+
+		const uint64 unique_id = st->reissue[i].unique_id;
+
+		st->reissue_count--;
+		memmove( &st->reissue[i], &st->reissue[i + 1], sizeof( st->reissue[0] ) * ( st->reissue_count - i ) );
+
+		// Rien n'a pu le reprendre depuis le retrait ; s'il est porté malgré
+		// tout, la pièce rendue en reçoit un neuf plutôt qu'un doublon.
+		if( armory_find_held( sd, unique_id ) != ARMORY_HELD_NOWHERE ){
+			ShowWarning( "script_reissue_take: unique_id %" PRIu64 " (item %u) is already held by char %u - the item given gets a new one.\n", unique_id, nameid, sd->status.char_id );
+			return 0;
+		}
+
+		return unique_id;
+	}
+
+	return 0;
+}
+
 /*==========================================
  * getitem <item id>,<amount>{,<account ID>};
  * getitem "<item name>",<amount>{,<account ID>};
@@ -7786,7 +7857,18 @@ BUILDIN_FUNC(getitem)
 		// if not pet egg
 		if (!pet_create_egg(sd, nameid))
 		{
+			// [Stingor] la pièce que ce script a détruite revient sous son identifiant
+			const bool single = !itemdb_isstackable2( id.get() );
+
+			if( single ){
+				it.unique_id = script_reissue_take( st, sd, nameid );
+			}
+
 			e_additem_result flag = pc_additem( sd, &it, get_count, LOG_TYPE_SCRIPT );
+
+			if( single ){
+				it.unique_id = 0;
+			}
 
 			if( flag != ADDITEM_SUCCESS ){
 				clif_additem(sd, 0, 0, flag);
@@ -7954,7 +8036,18 @@ BUILDIN_FUNC(getitem2)
 			// if not pet egg
 			if (!pet_create_egg(sd, nameid))
 			{
+				// [Stingor] la pièce que ce script a détruite revient sous son identifiant
+				const bool single = !itemdb_isstackable2( item_data.get() );
+
+				if( single ){
+					item_tmp.unique_id = script_reissue_take( st, sd, nameid );
+				}
+
 				e_additem_result flag = pc_additem( sd, &item_tmp, get_count, LOG_TYPE_SCRIPT );
+
+				if( single ){
+					item_tmp.unique_id = 0;
+				}
 
 				if( flag != ADDITEM_SUCCESS ){
 					clif_additem(sd, 0, 0, flag);
@@ -8401,7 +8494,7 @@ BUILDIN_FUNC(makeitem2) {
 /// Counts / deletes the current item given by idx.
 /// Used by buildin_delitem_search
 /// Relies on all input data being already fully valid.
-static void buildin_delitem_delete(map_session_data* sd, int32 idx, int32* amount, uint8 loc, bool delete_items)
+static void buildin_delitem_delete(struct script_state* st, map_session_data* sd, int32 idx, int32* amount, uint8 loc, bool delete_items)
 {
 	int32 delamount;
 	struct item *itm = nullptr;
@@ -8450,7 +8543,14 @@ static void buildin_delitem_delete(map_session_data* sd, int32 idx, int32* amoun
 				gstor->lock = false;
 				break;
 			default: // TABLE_INVENTORY
-				pc_delitem(sd, idx, delamount, 0, 0, LOG_TYPE_SCRIPT);
+			{
+				// [Stingor] un don du même objet par ce script reprendra cet identifiant
+				const struct item gone = *itm;
+
+				if( pc_delitem(sd, idx, delamount, 0, 0, LOG_TYPE_SCRIPT) == 0 && delamount == gone.amount ){
+					script_reissue_note( st, sd, gone );
+				}
+			}
 				break;
 		}
 	}
@@ -8467,7 +8567,7 @@ static void buildin_delitem_delete(map_session_data* sd, int32 idx, int32* amoun
 ///   0x1: identify, attributes, cards
 ///   0x2: random option
 /// @return true when all items could be deleted, false when there were not enough items to delete
-static bool buildin_delitem_search(map_session_data* sd, struct item* it, uint8 exact_match, uint8 loc)
+static bool buildin_delitem_search(struct script_state* st, map_session_data* sd, struct item* it, uint8 exact_match, uint8 loc)
 {
 	bool delete_items = false;
 	int32 i, amount, size;
@@ -8562,7 +8662,7 @@ static bool buildin_delitem_search(map_session_data* sd, struct item* it, uint8 
 			}
 
 			// count / delete item
-			buildin_delitem_delete(sd, i, &amount, loc, delete_items);
+			buildin_delitem_delete(st, sd, i, &amount, loc, delete_items);
 		}
 
 		// 2nd pass -- any matching item
@@ -8602,7 +8702,7 @@ static bool buildin_delitem_search(map_session_data* sd, struct item* it, uint8 
 			}
 
 			// count / delete item
-			buildin_delitem_delete(sd, i, &amount, loc, delete_items);
+			buildin_delitem_delete(st, sd, i, &amount, loc, delete_items);
 		}
 
 		if( amount )
@@ -8694,7 +8794,7 @@ BUILDIN_FUNC(delitem)
 	if( it.amount <= 0 )
 		return SCRIPT_CMD_SUCCESS;// nothing to do
 
-	if( buildin_delitem_search(sd, &it, 0, loc) )
+	if( buildin_delitem_search(st, sd, &it, 0, loc) )
 	{// success
 		return SCRIPT_CMD_SUCCESS;
 	}
@@ -8819,7 +8919,7 @@ BUILDIN_FUNC(delitem2)
 	if( it.amount <= 0 )
 		return SCRIPT_CMD_SUCCESS;// nothing to do
 
-	if( buildin_delitem_search(sd, &it, flag, loc) )
+	if( buildin_delitem_search(st, sd, &it, flag, loc) )
 	{// success
 		return SCRIPT_CMD_SUCCESS;
 	}
@@ -9959,7 +10059,15 @@ BUILDIN_FUNC(delequip) {
 		i = pc_checkequip(sd,equip_bitmask[pos]);
 	if (i >= 0) {
 		pc_unequipitem(sd,i,3); //recalculate bonus
+
+		// [Stingor] un don du même objet par ce script reprendra cet identifiant
+		const struct item gone = sd->inventory.u.items_inventory[i];
+
 		ret = !(pc_delitem(sd,i,1,0,2,LOG_TYPE_SCRIPT));
+
+		if( ret ){
+			script_reissue_note( st, sd, gone );
+		}
 	}
 	else {
 		ShowError("buildin_delequip: No item equipped at pos %d (CID=%d/AID=%d).\n", pos, sd->status.char_id, sd->status.account_id);

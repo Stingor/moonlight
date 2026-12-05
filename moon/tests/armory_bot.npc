@@ -1,0 +1,129 @@
+//===== Moonlight Script =====================================
+//= Banc de l'armurerie : les gestes des PNJ qui recreent une piece
+//===== Description: =========================================
+//= N'est charge par AUCUNE conf : tools/armory_bot.py (scenario lot4q)
+//= le charge sur le serveur d'essai par @reloadnpcfile tests/armory_bot.
+//=
+//= @armq <geste> <argument> rejoue, mot pour mot, ce que font les PNJ
+//= de moon/ qui detruisent une piece d'equipement puis la rendent :
+//=   enchant <hand|garment>  delequip puis getitem2 du meme objet
+//=                           (enchanteurs : Thanatos, Mora, Illusion...)
+//=   reset <hand|garment>    delequip puis getitem du meme objet
+//=                           (remises a neuf : Sarah, Poring Village)
+//=   bag <objet>             delitem puis getitem2 du meme objet
+//=                           (piece designee par son objet : Eden, Dicastes)
+//=   func <objet>            la meme chose dans une fonction appelee
+//=                           (F_Mora_Enchant)
+//=   other <hand|garment>    delequip puis getitem d'un AUTRE objet
+//=                           (ameliorations : Mora, Old Glast Heim)
+//=   twice <hand|garment>    delequip puis DEUX getitem2 du meme objet
+//=   drop <hand|garment>     delequip, et le script s'arrete la
+//=   wait <hand|garment>     delequip, un "next", puis getitem2
+//=   full <hand|garment>     delequip, le sac rempli jusqu'a refuser la
+//=                           piece, puis getitem2 (refuse)
+//=   give <objet>            getitem2 seul
+//=   clear                   retire les Cutter de "full"
+//=   ping                    repond
+//============================================================
+
+function	script	F_ArmoryBotReissue	{
+	delitem getarg(0),1;
+	getitem2 getarg(0),1,1,0,0,0,0,0,4703;
+	return;
+}
+
+-	script	ArmoryBotReissue	-1,{
+	end;
+
+OnInit:
+	bindatcmd "armq", strnpcinfo(3) + "::OnCommand", 99, 99;
+	end;
+
+OnCommand:
+	.@what$ = .@atcmd_parameters$[0];
+	.@arg$ = .@atcmd_parameters$[1];
+	.@done$ = "armq " + .@what$ + " : ";
+
+	if (.@what$ == "ping") {
+		message strcharinfo(0), .@done$ + "DONE";
+		end;
+	}
+	if (.@what$ == "bag") {
+		.@id = atoi(.@arg$);
+		delitem .@id,1;
+		getitem2 .@id,1,1,0,0,0,0,0,4702;
+		message strcharinfo(0), .@done$ + "DONE";
+		end;
+	}
+	if (.@what$ == "func") {
+		callfunc "F_ArmoryBotReissue", atoi(.@arg$);
+		message strcharinfo(0), .@done$ + "DONE";
+		end;
+	}
+	if (.@what$ == "give") {
+		getitem2 atoi(.@arg$),1,1,0,0,0,0,0,0;
+		message strcharinfo(0), .@done$ + "DONE";
+		end;
+	}
+	if (.@what$ == "clear") {
+		if (countitem(1202) > 0)
+			delitem 1202,countitem(1202);
+		message strcharinfo(0), .@done$ + "DONE";
+		end;
+	}
+
+	// Les gestes qui partent d'une piece PORTEE.
+	.@part = EQI_HAND_R;
+	if (.@arg$ == "garment")
+		.@part = EQI_GARMENT;
+	.@id = getequipid(.@part);
+	if (.@id < 0) {
+		message strcharinfo(0), .@done$ + "NOTHING";
+		end;
+	}
+	.@refine = getequiprefinerycnt(.@part);
+	setarray .@card[0], getequipcardid(.@part,0), getequipcardid(.@part,1), getequipcardid(.@part,2), getequipcardid(.@part,3);
+
+	if (.@what$ == "enchant") {
+		delequip .@part;
+		getitem2 .@id,1,1,.@refine,0,.@card[0],.@card[1],.@card[2],4702;
+	}
+	else if (.@what$ == "reset") {
+		delequip .@part;
+		getitem .@id,1;
+	}
+	else if (.@what$ == "other") {
+		delequip .@part;
+		getitem 1204,1;
+	}
+	else if (.@what$ == "twice") {
+		delequip .@part;
+		getitem2 .@id,1,1,.@refine,0,.@card[0],.@card[1],.@card[2],4702;
+		getitem2 .@id,1,1,.@refine,0,.@card[0],.@card[1],.@card[2],4703;
+	}
+	else if (.@what$ == "drop") {
+		delequip .@part;
+	}
+	else if (.@what$ == "wait") {
+		delequip .@part;
+		message strcharinfo(0), .@done$ + "NEXT";
+		mes "armq";
+		next;
+		getitem2 .@id,1,1,.@refine,0,.@card[0],.@card[1],.@card[2],4702;
+		message strcharinfo(0), .@done$ + "DONE";
+		close;
+	}
+	else if (.@what$ == "full") {
+		delequip .@part;
+		// Un Cutter par case, jusqu'a ce que le sac refuse la piece.
+		for (.@n = 0; .@n < 400 && checkweight(.@id,1); .@n++)
+			getitem 1202,1;
+		getitem2 .@id,1,1,.@refine,0,.@card[0],.@card[1],.@card[2],4702;
+	}
+	else {
+		message strcharinfo(0), .@done$ + "UNKNOWN";
+		end;
+	}
+	message strcharinfo(0), .@done$ + "DONE";
+	end;
+}
