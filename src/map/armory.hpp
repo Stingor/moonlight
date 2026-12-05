@@ -33,8 +33,9 @@ class map_session_data;
  *
  * ── CE QU'UN APPELANT DÉSIGNE ───────────────────────────────────────────────
  *
- * Un dépôt désigne une PLACE DU SAC de la session, un retrait un NUMÉRO LOCAL
- * (`piece_no`) du compte Moonlight de la session. Aucune fonction d'ici ne
+ * Un dépôt désigne une PLACE DU SAC de la session ou le NUMÉRO LOCAL
+ * (`piece_no`) d'une pièce sortie, un retrait un NUMÉRO LOCAL du compte
+ * Moonlight de la session. Aucune fonction d'ici ne
  * reçoit un `unique_id`, un compte ou un personnage : ils se lisent dans la
  * session, et la pièce se relit en base au moment d'écrire. Un paquet bâti sur
  * ces fonctions ne peut donc viser que ce que son émetteur porte.
@@ -67,6 +68,10 @@ enum e_armory_result : uint8 {
 	ARMORY_INVENTORY_FULL, ///< aucune case libre dans le sac
 	ARMORY_OVERWEIGHT,     ///< le sac ne porte pas ce poids
 	ARMORY_ITEM_GONE,      ///< l'objet n'existe plus dans la base d'objets
+	ARMORY_UNAVAILABLE,    ///< le char-server est absent : le sac ne serait pas sauvegardé
+	ARMORY_TOO_FAST,       ///< la commande dépasse la cadence de sa famille
+	ARMORY_NOT_IN_BAG,     ///< la pièce sortie n'est pas dans le sac de la session
+	ARMORY_ALREADY_STORED, ///< la pièce désignée par son numéro est déjà rangée
 };
 
 /// Une ligne de `armory_piece`.
@@ -79,6 +84,9 @@ struct s_armory_piece {
 	uint32 stored_by_char;
 	uint32 holder_account; ///< 0 tant qu'elle est rangée
 	uint32 holder_char;
+	/// Le nom du personnage `holder_char`. Seule armory_list() le lit ; vide
+	/// quand la pièce est rangée ou que le personnage n'existe plus.
+	char holder_name[NAME_LENGTH];
 };
 
 /**
@@ -87,7 +95,12 @@ struct s_armory_piece {
  * Un seul compte de jeu du compte Moonlight tient l'armurerie à la fois.
  * armory_open() le prend ou répond ARMORY_IN_USE, chaque geste l'exige,
  * armory_close() le rend, et map_quit() aussi : une déconnexion, même brutale,
- * ne le laisse pas pris. Un porteur qui n'est plus en ligne est remplacé.
+ * ne le laisse pas pris. Un porteur qui n'est plus en ligne est remplacé. Un
+ * vendeur en autotrade n'est pas un porteur : il n'a plus de client pour la
+ * fermer, et l'armurerie se ferme à son passage en autotrade.
+ *
+ * Aucun geste n'écrit quand le char-server est absent (ARMORY_UNAVAILABLE) :
+ * la table serait écrite et le sac ne serait pas sauvegardé.
  *
  * Elle s'ouvre partout où le storage s'ouvre, sous les mêmes gardes que
  * l'album : ni échange, ni boutique, ni PNJ, ni storage ouvert.
@@ -117,8 +130,35 @@ e_armory_result armory_deposit( map_session_data* sd, int16 inv_index, s_armory_
  */
 e_armory_result armory_withdraw( map_session_data* sd, uint32 piece_no, bool keep_row, s_armory_piece* piece = nullptr, bool save = true );
 
+/**
+ * Range la pièce SORTIE de numéro `piece_no`, que la session a dans son sac.
+ *
+ * Le numéro désigne la ligne ; le serveur retrouve lui-même la pièce dans le
+ * sac de la session, par l'`unique_id` de la ligne. ARMORY_NOT_IN_BAG si elle
+ * n'y est pas, ARMORY_ALREADY_STORED si la ligne est rangée.
+ */
+e_armory_result armory_deposit_piece( map_session_data* sd, uint32 piece_no, s_armory_piece* piece = nullptr, bool save = true );
+
+/**
+ * Range l'équipement du sac que le personnage ne porte pas et que l'armurerie
+ * accepte, `max_pieces` pièces au plus, puis sauvegarde le sac une fois.
+ *
+ * Une pièce refusée pour elle-même (un doublon) reste au sac et le balayage
+ * continue ; le plafond ou une panne l'arrêtent.
+ *
+ * @param stored reçoit les lignes des pièces rangées
+ * @param remaining reçoit le nombre de pièces acceptables restées au sac
+ * @return ARMORY_OK, ou ce qui a arrêté le balayage
+ */
+e_armory_result armory_deposit_unworn( map_session_data* sd, uint16 max_pieces, std::vector<s_armory_piece>& stored, uint16& remaining );
+
+/// La place du sac de la session qui porte cet exemplaire, ou -1.
+int16 armory_find_in_bag( const map_session_data* sd, uint64 unique_id );
+
 /// Lit toutes les lignes du compte Moonlight de la session, par numéro
-/// croissant. Ne demande pas le verrou : elle n'écrit rien.
+/// croissant, avec le nom de qui tient chaque pièce sortie. Ne demande pas le
+/// verrou : elle n'écrit rien. Une ligne illisible fait échouer la lecture
+/// entière : une liste partielle passerait pour l'armurerie.
 e_armory_result armory_list( map_session_data* sd, std::vector<s_armory_piece>& pieces );
 
 /// La pièce de cette place du sac entrerait-elle ? Les mêmes refus que

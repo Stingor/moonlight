@@ -2715,6 +2715,10 @@ ACMD_FUNC(client)
  * d'armory.hpp sur la session qui la tape, sans paquet. Les lignes qu'elle
  * rend portent tous les champs d'une piece, dans un ordre fixe, pour qu'un
  * depot suivi d'un retrait se compare champ pour champ.
+ *
+ * Elle n'agit que sur qui la tape : `#armory <joueur>` ouvrirait l'armurerie
+ * dans la session d'un autre, qui en garderait le verrou sans le savoir, et un
+ * script ferait de meme. Les deux sont refuses.
  *------------------------------------------*/
 static void atcommand_armory_item_fields(char* out, size_t size, const struct item& it)
 {
@@ -2749,8 +2753,20 @@ ACMD_FUNC(armory)
 
 	nullpo_retr(-1, sd);
 
-	if (message && *message)
-		sscanf(message, "%15s %10u %15s", action, &number, option);
+	if (sd->fd != fd) {
+		clif_displaymessage(fd, "armory : REFUSED, la commande n'agit que sur qui la tape");
+		return -1;
+	}
+
+	// Le nombre de champs lus : un numero absent ne vaut pas 0, qui est une
+	// place du sac.
+	const int32 fields = (message && *message) ? sscanf(message, "%15s %10u %15s", action, &number, option) : 0;
+
+	if ((strcmpi(action, "put") == 0 || strcmpi(action, "take") == 0) && fields < 2) {
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armory %s : FAIL (numero attendu)", strcmpi(action, "put") == 0 ? "put" : "take");
+		clif_displaymessage(fd, atcmd_output);
+		return -1;
+	}
 
 	if (strcmpi(action, "open") == 0) {
 		const e_armory_result result = armory_open(sd);

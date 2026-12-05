@@ -2204,4 +2204,9 @@ parseable_packet(HEADER_CZ_MOONLIGHT_MVP_CMD, -1, clif_parse_moonlight_mvp_cmd, 
 // puisse s'ajouter sans déployer les deux côtés dans la même seconde.
 parseable_packet(HEADER_CZ_MOONLIGHT_CARD_ALBUM_CMD, -1, clif_parse_moonlight_card_album_cmd, 0);
 
+// [Stingor] armurerie. Un seul CZ pour ouvrir, fermer, déposer et retirer.
+// Gate session vérifiée, longueur et cadence DANS le handler — VARIABLE (-1),
+// pour qu'un champ puisse s'ajouter en queue.
+parseable_packet(HEADER_CZ_MOONLIGHT_ARMORY_CMD, -1, clif_parse_moonlight_armory_cmd, 0);
+
 #endif /* CLIF_PACKETDB_HPP */

@@ -32,6 +32,7 @@
 #include "atcommand.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
+#include "armory.hpp"
 #include "card_album.hpp"
 #include "cashshop.hpp"
 #include "channel.hpp"
@@ -354,6 +355,9 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{ 1000, 3 },  // MOONLIGHT_THROTTLE_QUEST_PROGRESS : le journal redemande quand une quête bouge, pas plus d'une fois par seconde
 	{ 2000, 2 },  // MOONLIGHT_THROTTLE_ATTENDANCE_COLLECT : « Récupérer » est un clic, et chaque demande lit et écrit SQL
 	{  250, 4 },  // MOONLIGHT_THROTTLE_STORAGE_PARTITION : les boutons du gestionnaire, jusqu'à dix écritures SQL chacun
+	{  300, 6 },  // MOONLIGHT_THROTTLE_ARMORY : un geste est un clic ou un glisser, cinq requêtes SQL au plus et une sauvegarde du sac
+	{ 5000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_OPEN : la fenêtre s'ouvre à la main ; la liste pèse jusqu'à 75 octets par pièce
+	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_BULK : un lot de MOONLIGHT_ARMORY_UNWORN_BATCH dépôts, que le client enchaîne tant qu'il en reste
 };
 
 // [Stingor] Vrai si la demande de la famille `family` est dans la cadence, et
@@ -9602,6 +9606,8 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		{ MOONCLIENT_RULE_STORAGE_PARTITION_MAX, MAX_STORAGE_PARTITION },
 		// Les favoris du coffre, par pile, sont au serveur (lot 5, F1).
 		{ MOONCLIENT_RULE_STORAGE_FAVORITES, 1 },
+		// L'armurerie est servie, à cette version de son protocole.
+		{ MOONCLIENT_RULE_ARMORY, MOONLIGHT_ARMORY_PROTOCOL },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
@@ -10286,6 +10292,337 @@ void clif_parse_moonlight_card_album_cmd(int32 fd, map_session_data* sd) {
 	// déjà vidé le buffer de réception du client et fabriqué un item fantôme au
 	// dépôt du storage — ne pas rejouer ce bug en « confirmant » plus tôt.
 	clif_moonclient_card_album(*sd, result);
+}
+
+// ── [Stingor] Armurerie (CZ 0x0F7A -> ZC 0x0F7B à 0x0F80) ───────────────────
+//
+// La ligne SQL est la vérité (src/map/armory.hpp) : rien n'est gardé en mémoire
+// entre deux commandes. La liste part à l'ouverture, puis chaque geste dit ce
+// qu'il a changé et rend un verdict.
+
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_entry ) == 75, "l'entree de l'armurerie a change de taille : le client la decoupe a 75 octets" );
+
+/// Les entrées qu'une trame de liste porte au plus, sous les 32 767 octets
+/// d'un packetLength signé.
+static constexpr size_t ARMORY_LIST_ENTRIES_PER_FRAME =
+	( INT16_MAX - sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST ) ) / sizeof( PACKET_ZC_MOONLIGHT_ARMORY_entry );
+
+/// Écrit l'entrée d'une pièce pour la session `sd`.
+/// @param bag_index la place du sac de `sd` qui porte la pièce, -1 si aucune
+/// @param holder le rang du nom de qui la tient, 0 si personne n'est nommé
+static void clif_moonclient_armory_entry( map_session_data& sd, PACKET_ZC_MOONLIGHT_ARMORY_entry& entry, const s_armory_piece& piece, int16 bag_index, uint8 holder ){
+	entry = {};
+	entry.piece_no = piece.piece_no;
+
+	// Une pièce sortie n'a plus que sa place en base : dans le sac de la
+	// session, c'est l'objet du sac qui dit ce qu'elle est devenue.
+	const struct item* it = &piece.item;
+	int16 index = 0;
+
+	if( piece.state == ARMORY_PIECE_STORED ){
+		entry.where = MOONLIGHT_ARMORY_WHERE_STORED;
+	}else if( bag_index >= 0 ){
+		entry.where = MOONLIGHT_ARMORY_WHERE_ON_ME;
+		it = &sd.inventory.u.items_inventory[bag_index];
+		index = client_index( bag_index );
+	}else{
+		entry.where = MOONLIGHT_ARMORY_WHERE_AWAY;
+		entry.holder = holder;
+	}
+
+	const std::shared_ptr<item_data> id = item_db.find( it->nameid );
+
+	if( id == nullptr ){
+		// L'objet a quitté la base d'objets : la pièce reste listée, sous son
+		// seul identifiant, pour que son numéro ne disparaisse pas de la vue.
+		entry.item.index = index;
+		entry.item.ITID = it->nameid;
+		return;
+	}
+
+	clif_item_equip( index, &entry.item, it, id.get(), pc_equippoint_sub( &sd, id.get() ) );
+
+	if( pc_can_wear( &sd, id.get() ) ){
+		entry.flags |= MOONLIGHT_ARMORY_ENTRY_WEARABLE;
+	}
+}
+
+static void clif_moonclient_armory_verdict( map_session_data& sd, uint8 cmd, e_armory_result result, uint32 arg, uint32 piece_no = 0, uint16 count = 0, uint16 remaining = 0 ){
+	PACKET_ZC_MOONLIGHT_ARMORY_VERDICT p{};
+
+	p.packetType = HEADER_ZC_MOONLIGHT_ARMORY_VERDICT;
+	p.packetLength = sizeof( p );
+	p.cmd = cmd;
+	p.result = static_cast<uint8>( result );
+	p.arg = arg;
+	p.piece_no = piece_no;
+	p.count = count;
+	p.remaining = remaining;
+	clif_send( &p, sizeof( p ), &sd, SELF );
+}
+
+/// Une différence : la pièce ajoutée ou changée, telle qu'elle est pour `sd`.
+static void clif_moonclient_armory_piece( map_session_data& sd, const s_armory_piece& piece ){
+	PACKET_ZC_MOONLIGHT_ARMORY_PIECE p{};
+
+	p.packetType = HEADER_ZC_MOONLIGHT_ARMORY_PIECE;
+	p.packetLength = sizeof( p );
+	clif_moonclient_armory_entry( sd, p.entry, piece,
+		piece.state == ARMORY_PIECE_OUT ? armory_find_in_bag( &sd, piece.item.unique_id ) : -1, 0 );
+	clif_send( &p, sizeof( p ), &sd, SELF );
+}
+
+/// Une différence : la pièce n'a plus de ligne.
+static void clif_moonclient_armory_piece_gone( map_session_data& sd, uint32 piece_no ){
+	PACKET_ZC_MOONLIGHT_ARMORY_PIECE_GONE p{};
+
+	p.packetType = HEADER_ZC_MOONLIGHT_ARMORY_PIECE_GONE;
+	p.packetLength = sizeof( p );
+	p.piece_no = piece_no;
+	clif_send( &p, sizeof( p ), &sd, SELF );
+}
+
+/// La liste entière, en morceaux : début, entrées, fin.
+static void clif_moonclient_armory_list( map_session_data& sd, const std::vector<s_armory_piece>& pieces ){
+	const int32 fd = sd.fd;
+
+	// Le compte tient sur 16 bits ; le plafond de la conf est bien en dessous.
+	const size_t total = std::min( pieces.size(), static_cast<size_t>( UINT16_MAX ) );
+
+	if( total < pieces.size() ){
+		ShowWarning( "clif_moonclient_armory_list: the armory of user %u is cut to %u of its %u pieces.\n",
+			sd.status.user_id, static_cast<uint32>( total ), static_cast<uint32>( pieces.size() ) );
+	}
+
+	// Où est chaque exemplaire du sac, lu une fois pour toute la liste.
+	std::unordered_map<uint64, int16> bag;
+
+	for( int16 i = 0; i < MAX_INVENTORY; i++ ){
+		const struct item& it = sd.inventory.u.items_inventory[i];
+
+		if( it.nameid != 0 && it.amount > 0 && it.unique_id != 0 ){
+			bag.emplace( it.unique_id, i );
+		}
+	}
+
+	// Le rang du nom de chaque personnage qui tient une pièce sortie.
+	std::vector<const char*> holder_names;
+	std::unordered_map<uint32, uint8> holder_ranks;
+	std::vector<int16> bag_indexes( total, -1 );
+	std::vector<uint8> holders( total, 0 );
+
+	for( size_t i = 0; i < total; i++ ){
+		const s_armory_piece& piece = pieces[i];
+		const auto found = bag.find( piece.item.unique_id );
+
+		if( piece.state == ARMORY_PIECE_STORED ){
+			if( found != bag.end() ){
+				ShowWarning( "clif_moonclient_armory_list: DUPLICATE unique_id %" PRIu64 " (item %u): piece %u of user %u is stored AND in the inventory of char %u.\n",
+					piece.item.unique_id, piece.item.nameid, piece.piece_no, sd.status.user_id, sd.status.char_id );
+			}
+			continue;
+		}
+
+		if( found != bag.end() ){
+			bag_indexes[i] = found->second;
+			continue;
+		}
+
+		if( piece.holder_char == 0 || piece.holder_name[0] == '\0' ){
+			continue;
+		}
+
+		const auto rank = holder_ranks.find( piece.holder_char );
+
+		if( rank != holder_ranks.end() ){
+			holders[i] = rank->second;
+		}else if( holder_names.size() < UINT8_MAX ){
+			holder_names.push_back( piece.holder_name );
+			holders[i] = static_cast<uint8>( holder_names.size() );
+			holder_ranks.emplace( piece.holder_char, holders[i] );
+		}
+	}
+
+	{
+		const size_t len = sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST_START ) + holder_names.size() * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST_START_holder );
+
+		WFIFOHEAD( fd, len );
+		memset( WFIFOP( fd, 0 ), 0, len );
+
+		PACKET_ZC_MOONLIGHT_ARMORY_LIST_START* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_ARMORY_LIST_START*>( WFIFOP( fd, 0 ) );
+
+		p->packetType = HEADER_ZC_MOONLIGHT_ARMORY_LIST_START;
+		p->packetLength = static_cast<int16>( len );
+		p->total = static_cast<uint16>( total );
+		p->max_pieces = static_cast<uint16>( std::min( battle_config.armory_max_pieces, static_cast<int32>( UINT16_MAX ) ) );
+		p->holder_count = static_cast<uint8>( holder_names.size() );
+
+		for( size_t i = 0; i < holder_names.size(); i++ ){
+			safestrncpy( p->holders[i].name, holder_names[i], sizeof( p->holders[i].name ) );
+		}
+
+		WFIFOSET( fd, len );
+	}
+
+	for( size_t first = 0; first < total; first += ARMORY_LIST_ENTRIES_PER_FRAME ){
+		const size_t count = std::min( ARMORY_LIST_ENTRIES_PER_FRAME, total - first );
+		const size_t len = sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST ) + count * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_entry );
+
+		WFIFOHEAD( fd, len );
+
+		PACKET_ZC_MOONLIGHT_ARMORY_LIST* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_ARMORY_LIST*>( WFIFOP( fd, 0 ) );
+
+		p->packetType = HEADER_ZC_MOONLIGHT_ARMORY_LIST;
+		p->packetLength = static_cast<int16>( len );
+		p->count = static_cast<uint16>( count );
+
+		for( size_t i = 0; i < count; i++ ){
+			clif_moonclient_armory_entry( sd, p->entries[i], pieces[first + i], bag_indexes[first + i], holders[first + i] );
+		}
+
+		WFIFOSET( fd, len );
+	}
+
+	PACKET_ZC_MOONLIGHT_ARMORY_LIST_END end{};
+
+	end.packetType = HEADER_ZC_MOONLIGHT_ARMORY_LIST_END;
+	end.packetLength = sizeof( end );
+	end.total = static_cast<uint16>( total );
+	clif_send( &end, sizeof( end ), &sd, SELF );
+}
+
+// Handles CZ_MOONLIGHT_ARMORY_CMD (0x0F7A).
+void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified )
+		return;
+
+	// La longueur d'abord : rien ne se lit d'une trame trop courte.
+	if( RFIFOW( fd, 2 ) < sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD ) )
+		return;
+
+	const PACKET_CZ_MOONLIGHT_ARMORY_CMD* p =
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD*>( RFIFOP( fd, 0 ) );
+	const uint8 cmd = p->cmd;
+	const uint32 arg = p->arg;
+
+	// La fermeture rend le verrou : elle passe toujours, et sans réponse, la
+	// fenêtre n'est plus là pour la lire.
+	if( cmd == MOONLIGHT_ARMORY_CMD_CLOSE ){
+		armory_close( sd );
+		return;
+	}
+
+	// Chaque commande a sa famille de cadence, à la mesure de ce qu'elle coûte.
+	// Le refus se dit toujours : il pèse 18 octets, et la fenêtre l'attend
+	// pour rendre la main sur la pièce.
+	e_moonlight_throttle family;
+
+	switch( cmd ){
+		case MOONLIGHT_ARMORY_CMD_OPEN:
+			family = MOONLIGHT_THROTTLE_ARMORY_OPEN;
+			break;
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT:
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
+		case MOONLIGHT_ARMORY_CMD_WITHDRAW:
+			family = MOONLIGHT_THROTTLE_ARMORY;
+			break;
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN:
+			family = MOONLIGHT_THROTTLE_ARMORY_BULK;
+			break;
+		default:
+			// Une commande que ce serveur ne connaît pas : refusée sans rien lire.
+			if( clif_moonlight_throttle_pass( *sd, MOONLIGHT_THROTTLE_ARMORY ) )
+				clif_moonclient_armory_verdict( *sd, cmd, ARMORY_FAIL, arg );
+			return;
+	}
+
+	if( !clif_moonlight_throttle_pass( *sd, family ) ){
+		clif_moonclient_armory_verdict( *sd, cmd, ARMORY_TOO_FAST, arg );
+		return;
+	}
+
+	// 🔴 Tout ce qui suit part APRÈS les gestes, donc après les trames d'objets
+	// qu'ils émettent (pc_delitem, pc_additem) : le client applique son sac,
+	// puis la différence, puis le verdict.
+	switch( cmd ){
+		case MOONLIGHT_ARMORY_CMD_OPEN: {
+			const bool held_before = armory_is_open( sd );
+			e_armory_result result = armory_open( sd );
+			std::vector<s_armory_piece> pieces;
+
+			if( result == ARMORY_OK ){
+				result = armory_list( sd, pieces );
+
+				if( result == ARMORY_OK ){
+					clif_moonclient_armory_list( *sd, pieces );
+				}else if( !held_before ){
+					// Sans liste, la fenêtre ne s'ouvre pas : le verrou ne
+					// resterait à personne.
+					armory_close( sd );
+				}
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, 0,
+				static_cast<uint16>( std::min( pieces.size(), static_cast<size_t>( UINT16_MAX ) ) ) );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT:
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE: {
+			s_armory_piece piece = {};
+			e_armory_result result;
+
+			if( cmd == MOONLIGHT_ARMORY_CMD_DEPOSIT ){
+				// `arg` est une place du client : le sac décale de deux, et la
+				// conversion vit ici. Hors du sac, la place devient -1, refusée.
+				const bool in_bag = arg >= client_index( 0 ) && arg < static_cast<uint32>( client_index( MAX_INVENTORY ) );
+
+				result = armory_deposit( sd, in_bag ? static_cast<int16>( server_index( static_cast<uint16>( arg ) ) ) : -1, &piece );
+			}else{
+				result = armory_deposit_piece( sd, arg, &piece );
+			}
+
+			if( result == ARMORY_OK ){
+				clif_moonclient_armory_piece( *sd, piece );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, result == ARMORY_OK ? piece.piece_no : 0, result == ARMORY_OK ? 1 : 0 );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_WITHDRAW: {
+			// Aucun paquet ne dit si la ligne reste : c'est l'appartenance à un
+			// set qui la garde, et aucun set n'existe.
+			const bool keep_row = false;
+			s_armory_piece piece = {};
+			const e_armory_result result = armory_withdraw( sd, arg, keep_row, &piece );
+
+			if( result == ARMORY_OK ){
+				if( keep_row ){
+					clif_moonclient_armory_piece( *sd, piece );
+				}else{
+					clif_moonclient_armory_piece_gone( *sd, piece.piece_no );
+				}
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, result == ARMORY_OK ? piece.piece_no : 0, result == ARMORY_OK ? 1 : 0 );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN: {
+			std::vector<s_armory_piece> stored;
+			uint16 remaining = 0;
+			const e_armory_result result = armory_deposit_unworn( sd, MOONLIGHT_ARMORY_UNWORN_BATCH, stored, remaining );
+
+			for( const s_armory_piece& piece : stored ){
+				clif_moonclient_armory_piece( *sd, piece );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, 0, static_cast<uint16>( stored.size() ), remaining );
+			break;
+		}
+	}
 }
 
 // [Stingor] Outillage NPC du menu contextuel (CZ 0x0F25).

@@ -7238,6 +7238,10 @@ ACMD_FUNC(autotrade) {
 		return -1;
 	}
 
+	// [Stingor] Armurerie : le vendeur n'aura plus de client pour la fermer,
+	// et son verrou tiendrait tant que la boutique tourne.
+	armory_close(sd);
+
 	sd->state.autotrade = 1;
 	if (battle_config.autotrade_monsterignore)
 		sd->state.block_action |= PCBLOCK_IMMUNE;

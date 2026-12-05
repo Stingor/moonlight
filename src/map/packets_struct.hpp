@@ -6331,6 +6331,175 @@ struct PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, 0x0f79);
 
+// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F80) ─────────────────────
+//
+// L'armurerie range l'équipement d'un COMPTE MOONLIGHT (src/map/armory.hpp).
+// 🔴 SESSIONS VÉRIFIÉES SEULEMENT, et le client n'envoie rien avant d'avoir lu
+// MOONCLIENT_RULE_ARMORY.
+//
+// La liste part UNE fois, à l'ouverture, en morceaux : 0x0F7B, autant de 0x0F7C
+// qu'il en faut, 0x0F7D. Ensuite seules des DIFFÉRENCES partent (0x0F7E,
+// 0x0F7F), et un VERDICT par commande (0x0F80). Tant que la session tient
+// l'armurerie, aucun autre compte de jeu ne la modifie : les différences
+// suffisent.
+//
+// 🔴 Un paquet ne désigne que ce que son émetteur porte : une place de son sac,
+// ou un numéro local (`piece_no`) de son compte Moonlight. Aucun `unique_id`,
+// aucun identifiant de compte ou de personnage ne passe, ni dans un sens ni
+// dans l'autre : qui tient une pièce se dit par son NOM.
+
+// Les commandes du CZ 0x0F7A. ⚠ Valeurs sur le fil : on AJOUTE en fin.
+enum e_moonlight_armory_cmd : uint8 {
+	MOONLIGHT_ARMORY_CMD_OPEN = 0,       ///< prendre l'armurerie et en recevoir la liste ; `arg` ignoré
+	MOONLIGHT_ARMORY_CMD_CLOSE,          ///< la rendre ; `arg` ignoré, AUCUNE réponse
+	MOONLIGHT_ARMORY_CMD_DEPOSIT,        ///< arg = place du sac, numérotée comme dans les trames d'objets
+	MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE,  ///< arg = piece_no d'une pièce SORTIE, que le serveur cherche dans le sac de l'émetteur
+	MOONLIGHT_ARMORY_CMD_WITHDRAW,       ///< arg = piece_no d'une pièce rangée
+	MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN, ///< ranger l'équipement non porté du sac, un LOT à la fois ; `arg` ignoré
+	MOONLIGHT_ARMORY_CMD_MAX,
+};
+
+// Où est une pièce, pour QUI REÇOIT l'entrée.
+enum e_moonlight_armory_where : uint8 {
+	MOONLIGHT_ARMORY_WHERE_STORED = 0, ///< rangée
+	MOONLIGHT_ARMORY_WHERE_ON_ME,      ///< sortie, et dans le sac du personnage connecté (portée ou non)
+	MOONLIGHT_ARMORY_WHERE_AWAY,       ///< sortie, et pas dans ce sac : `holder` nomme qui l'a prise
+};
+
+enum e_moonlight_armory_entry_flag : uint8 {
+	MOONLIGHT_ARMORY_ENTRY_WEARABLE = 0x01, ///< le personnage connecté peut la porter : job, niveau, sexe
+};
+
+// CZ (client -> server): une commande. VARIABLE, 9 octets au moins.
+// Layout: [packetType:2][packetLength:2][cmd:1][arg:4]
+//   Chaque commande sauf CLOSE reçoit UN verdict 0x0F80, après ses différences.
+//   DEPOSIT_UNWORN range au plus MOONLIGHT_ARMORY_UNWORN_BATCH pièces et dit
+//   dans son verdict combien restent : le client la renvoie tant qu'il en
+//   reste et que le lot précédent a rangé quelque chose.
+struct PACKET_CZ_MOONLIGHT_ARMORY_CMD {
+	int16 packetType;
+	int16 packetLength;
+	uint8 cmd;   ///< e_moonlight_armory_cmd
+	uint32 arg;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_ARMORY_CMD, 0x0f7a);
+
+// Le nombre de pièces qu'un DEPOSIT_UNWORN range au plus. Chaque dépôt coûte
+// jusqu'à cinq requêtes SQL synchrones : le lot borne le temps pendant lequel
+// le map-server ne sert personne d'autre.
+#define MOONLIGHT_ARMORY_UNWORN_BATCH 24
+
+// Une pièce, dans la liste comme dans une différence. 75 octets.
+//   piece_no : le numéro local, celui que les commandes renvoient.
+//   where    : e_moonlight_armory_where.
+//   holder   : pour WHERE_AWAY, le rang (1..n) du nom dans la table du 0x0F7B ;
+//              0 si personne n'est nommé (personnage supprimé). 0 ailleurs.
+//   flags    : e_moonlight_armory_entry_flag.
+//   item     : l'objet, à la forme des listes d'équipement.
+//     index     : pour WHERE_ON_ME, la place du sac qui la porte, numérotée
+//                 comme dans les trames d'objets ; 0 sinon.
+//     WearState : pour WHERE_ON_ME, où elle est portée ; 0 sinon.
+//     location  : les emplacements où CE personnage la porterait.
+//     Pour WHERE_ON_ME, l'objet est celui du SAC à l'instant de l'envoi, pas
+//     celui que la ligne gardait.
+//   ⚠ `index` et `WearState` sont une photo : le serveur ne les renvoie pas
+//   quand le sac bouge. Le client suit son sac par ses trames d'objets.
+struct PACKET_ZC_MOONLIGHT_ARMORY_entry {
+	uint32 piece_no;
+	uint8 where;
+	uint8 holder;
+	uint8 flags;
+	struct EQUIPITEM_INFO item;
+} __attribute__((packed));
+
+// ZC (server -> client): le DÉBUT de la liste. VARIABLE.
+// Layout: [packetType:2][packetLength:2][total:2][max_pieces:2][holder_count:1]
+//         puis holder_count * [name:24]
+//   total        : le nombre d'entrées que les 0x0F7C vont porter.
+//   max_pieces   : le plafond de pièces du compte Moonlight.
+//   holder_count : les noms de qui tient une pièce WHERE_AWAY ; le rang d'un
+//                  nom (1 pour le premier) est le `holder` des entrées.
+// Le client vide sa liste en le recevant.
+struct PACKET_ZC_MOONLIGHT_ARMORY_LIST_START_holder {
+	char name[NAME_LENGTH];
+} __attribute__((packed));
+
+struct PACKET_ZC_MOONLIGHT_ARMORY_LIST_START {
+	int16 packetType;
+	int16 packetLength;
+	uint16 total;
+	uint16 max_pieces;
+	uint8 holder_count;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_LIST_START_holder holders[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LIST_START, 0x0f7b);
+
+// ZC (server -> client): un MORCEAU de la liste. VARIABLE.
+// Layout: [packetType:2][packetLength:2][count:2] puis count * entrée (75)
+//   436 entrées au plus par trame de 32 767 octets, par piece_no croissant.
+struct PACKET_ZC_MOONLIGHT_ARMORY_LIST {
+	int16 packetType;
+	int16 packetLength;
+	uint16 count;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_entry entries[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LIST, 0x0f7c);
+
+// ZC (server -> client): la FIN de la liste. Fixe 6.
+// Layout: [packetType:2][packetLength:2][total:2]
+//   total : le nombre d'entrées envoyées. S'il diffère de ce que le client a
+//   reçu, sa liste est incomplète et il redemande l'ouverture.
+struct PACKET_ZC_MOONLIGHT_ARMORY_LIST_END {
+	int16 packetType;
+	int16 packetLength;
+	uint16 total;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LIST_END, 0x0f7d);
+
+// ZC (server -> client): une différence, la pièce AJOUTÉE ou CHANGÉE. Fixe 79.
+// Layout: [packetType:2][packetLength:2] puis une entrée (75)
+//   Le client remplace l'entrée de ce piece_no, ou l'ajoute. `holder` y vaut
+//   toujours 0 : une différence ne naît que d'un geste de la session.
+struct PACKET_ZC_MOONLIGHT_ARMORY_PIECE {
+	int16 packetType;
+	int16 packetLength;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_entry entry;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE, 0x0f7e);
+
+// ZC (server -> client): une différence, la pièce RETIRÉE de la liste. Fixe 8.
+// Layout: [packetType:2][packetLength:2][piece_no:4]
+//   Une pièce hors set qui sort perd sa ligne : son numéro ne reviendra pas.
+struct PACKET_ZC_MOONLIGHT_ARMORY_PIECE_GONE {
+	int16 packetType;
+	int16 packetLength;
+	uint32 piece_no;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
+
+// ZC (server -> client): le verdict d'une commande. Fixe 18.
+// Layout: [packetType:2][packetLength:2][cmd:1][result:1][arg:4][piece_no:4][count:2][remaining:2]
+//   cmd, arg  : la commande jugée et son argument, rendus tels quels.
+//   result    : e_armory_result (armory.hpp), 0 = fait.
+//   piece_no  : la pièce du geste, 0 s'il n'en a pas (ouverture, lot, refus
+//               d'un dépôt par place).
+//   count     : OPEN, les entrées de la liste ; DEPOSIT_UNWORN, les pièces
+//               rangées par ce lot ; 1 pour un dépôt ou un retrait fait ; 0 sinon.
+//   remaining : DEPOSIT_UNWORN, les pièces acceptables restées au sac ; 0 sinon.
+// Il part APRÈS les trames d'objets et les différences du geste. Un refus ne
+// change rien : ni liste ni différence ne le suivent.
+struct PACKET_ZC_MOONLIGHT_ARMORY_VERDICT {
+	int16 packetType;
+	int16 packetLength;
+	uint8 cmd;
+	uint8 result;
+	uint32 arg;
+	uint32 piece_no;
+	uint16 count;
+	uint16 remaining;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_VERDICT, 0x0f80);
+
 // CZ (client -> server): ouvrir un storage, ou BASCULER vers un autre depuis les
 // onglets du viewer. Fixe 5.
 // Layout: [packetType:2][packetLength:2][stor_id:1]
@@ -7166,7 +7335,13 @@ enum e_moonclient_server_rule : uint16 {
 	// moonclient n'envoie ni 0x0F77 ni 0x0F79 avant de l'avoir lue, et suit alors
 	// le drapeau de la liste au lieu de sa liste locale.
 	MOONCLIENT_RULE_STORAGE_FAVORITES          = 37, ///< 1
+	// 🔴 PREUVE que le serveur sert l'armurerie, et la version de son protocole :
+	// moonclient n'envoie pas de 0x0F7A avant de l'avoir lue.
+	MOONCLIENT_RULE_ARMORY                     = 38, ///< MOONLIGHT_ARMORY_PROTOCOL
 };
+
+/// La version du protocole de l'armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F80).
+#define MOONLIGHT_ARMORY_PROTOCOL 1
 
 struct PACKET_ZC_MOONLIGHT_SERVER_RULES_entry {
 	uint16 key;
@@ -9291,7 +9466,7 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_HATEFFECT_MAP, 0x0f17);
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F71 à ce jour).
+// dans ce fichier (0x0F81 au 2026-12-05).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

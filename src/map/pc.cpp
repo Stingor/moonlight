@@ -1814,6 +1814,33 @@ uint8 pc_isequip( const map_session_data* sd, int32 n )
 	return ITEM_EQUIP_ACK_OK;
 }
 
+// [Stingor] Les refus de pc_isequip qui tiennent au personnage lui-même.
+bool pc_can_wear( const map_session_data* sd, const item_data* item ){
+	nullpo_retr( false, sd );
+
+	if( item == nullptr ){
+		return false;
+	}
+
+	if( pc_has_permission( sd, PC_PERM_USE_ALL_EQUIPMENT ) ){
+		return true;
+	}
+
+	if( item->elv && sd->status.base_level < static_cast<uint32>( item->elv ) ){
+		return false;
+	}
+
+	if( item->elvmax && sd->status.base_level > static_cast<uint32>( item->elvmax ) ){
+		return false;
+	}
+
+	if( item->sex != SEX_BOTH && sd->status.sex != item->sex ){
+		return false;
+	}
+
+	return pc_job_can_use_item( sd, item ) && pc_isItemClass( sd, item );
+}
+
 /**
  * Performs some special modifications to a player's last point location,
  * if the map has a nosave mapflag or if the map was an instance.

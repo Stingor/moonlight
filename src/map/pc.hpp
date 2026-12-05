@@ -357,6 +357,9 @@ enum e_moonlight_throttle : uint8 {
 	MOONLIGHT_THROTTLE_QUEST_PROGRESS, ///< avancée des parcours du journal (quêtes achevées, variables)
 	MOONLIGHT_THROTTLE_ATTENDANCE_COLLECT, ///< récupération des récompenses de présence du site (SQL synchrone)
 	MOONLIGHT_THROTTLE_STORAGE_PARTITION, ///< gestionnaire de partitions du coffre (SQL synchrone)
+	MOONLIGHT_THROTTLE_ARMORY,       ///< un dépôt ou un retrait de l'armurerie (SQL synchrone et sauvegarde du sac)
+	MOONLIGHT_THROTTLE_ARMORY_OPEN,  ///< la liste de l'armurerie (une lecture SQL, jusqu'à 75 octets par pièce)
+	MOONLIGHT_THROTTLE_ARMORY_BULK,  ///< un lot de « ranger l'équipement non porté » (SQL synchrone, par pièce)
 	MOONLIGHT_THROTTLE_MAX
 };
 
@@ -1677,6 +1680,9 @@ TIMER_FUNC(pc_close_npc_timer);
 
 void pc_setequipindex( map_session_data *sd );
 uint8 pc_isequip( const map_session_data* sd, int32 n );
+// [Stingor] Vrai si ce personnage peut porter cet objet par ce qu'il EST : job,
+// classe, niveau, sexe. Ni l'état de la pièce ni celui du personnage ne comptent.
+bool pc_can_wear( const map_session_data* sd, const item_data* item );
 int32 pc_equippoint( const map_session_data* sd, int32 n );
 int32 pc_equippoint_sub( const map_session_data* sd, const item_data* id );
 void pc_setinventorydata( map_session_data& sd );
