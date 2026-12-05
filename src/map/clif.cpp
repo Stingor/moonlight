@@ -11583,6 +11583,104 @@ static void clif_moonlight_log_safe(char* text) {
 	}
 }
 
+// [Stingor] Ce que le contexte venu du client garde, et ce que le serveur peut y
+// ajouter. Les ajouts ne se coupent pas avec le reste : un JSON tronqué ne se
+// relit plus.
+static const size_t BUG_REPORT_CLIENT_CONTEXT_MAX = 1024;
+static const size_t BUG_REPORT_SERVER_EXTRA_MAX = 640;
+static const size_t BUG_REPORT_QUEST_NAME_MAX = 48;
+
+/// Un texte prêt à entrer entre guillemets dans le JSON, borné à `most` octets.
+static std::string clif_bug_report_json_text(const std::string& text, size_t most) {
+	std::string out;
+	for (size_t i = 0; i < text.size() && i < most; i++) {
+		const char c = text[i];
+		if (c == '"' || c == '\\') {
+			out += '\\';
+			out += c;
+		} else if (static_cast<unsigned char>(c) < 0x20) {
+			out += ' ';
+		} else {
+			out += c;
+		}
+	}
+	return out;
+}
+
+/// La valeur entière qui suit la clé JSON `key` (guillemets compris) ; 0 sans elle.
+static int32 clif_bug_report_json_int(const std::string& ctx, const char* key) {
+	const size_t at = ctx.find(key);
+	if (at == std::string::npos)
+		return 0;
+	const char* p = ctx.c_str() + at + strlen(key);
+	while (*p == ' ' || *p == ':')
+		p++;
+	return atoi(p);
+}
+
+/// LA QUÊTE SIGNALÉE, VUE DU SERVEUR : ce que la base en dit et où en est le
+/// personnage. Le client montre ce qu'il a reçu ; l'écart entre les deux est
+/// souvent le bug. Rien si le contexte ne nomme aucune quête.
+static std::string clif_bug_report_quest_extra(const map_session_data* sd, const std::string& ctx) {
+	// La première clé "quest_id" EXACTE : la quête choisie au journal, ou la
+	// première de l'étape de parcours dépliée. "first_quest_id" et
+	// "next_quest_id" ne s'y confondent pas, grâce au guillemet ouvrant.
+	const int32 quest_id = clif_bug_report_json_int(ctx, "\"quest_id\"");
+	if (quest_id <= 0)
+		return std::string();
+
+	std::string extra = ",\"srv_quest\":{\"quest_id\":" + std::to_string(quest_id);
+	const std::shared_ptr<s_quest_db> qi = quest_search(quest_id);
+	extra += ",\"in_db\":";
+	extra += qi != nullptr ? "true" : "false";
+	if (qi != nullptr)
+		extra += ",\"name\":\"" + clif_bug_report_json_text(qi->name, BUG_REPORT_QUEST_NAME_MAX) + "\"";
+
+	const struct quest* entry = nullptr;
+	for (int32 i = 0; i < sd->num_quests; i++) {
+		if (sd->quest_log[i].quest_id == quest_id) {
+			entry = &sd->quest_log[i];
+			break;
+		}
+	}
+	static const char* const kStateNames[] = { "inactive", "active", "complete" };
+	if (entry == nullptr) {
+		extra += ",\"state\":\"absent\"";
+	} else {
+		extra += ",\"state\":\"";
+		extra += entry->state <= Q_COMPLETE ? kStateNames[entry->state] : "?";
+		extra += "\",\"expires\":" + std::to_string(entry->time);
+	}
+	extra += ",\"now\":" + std::to_string(static_cast<int64>(time(nullptr)));
+
+	if (qi != nullptr) {
+		extra += ",\"objectives\":[";
+		const size_t shown = std::min<size_t>(qi->objectives.size(), MAX_QUEST_OBJECTIVES);
+		for (size_t i = 0; i < shown; i++) {
+			const s_quest_objective& objective = *qi->objectives[i];
+			char piece[192];
+			snprintf(piece, sizeof(piece),
+				"%s{\"mob_id\":%u,\"count\":%u,\"have\":%d,\"levels\":[%u,%u],\"race\":%d,\"size\":%d,\"element\":%d,\"map\":\"%s\"}",
+				i == 0 ? "" : ",", objective.mob_id, objective.count,
+				entry != nullptr ? entry->count[i] : 0, objective.min_level, objective.max_level,
+				static_cast<int>(objective.race), static_cast<int>(objective.size),
+				static_cast<int>(objective.element),
+				clif_bug_report_json_text(objective.map_name, NAME_LENGTH).c_str());
+			extra += piece;
+		}
+		extra += "]";
+	}
+	extra += "}";
+	// Trop long, l'ajout se réduit à son état : jamais coupé au milieu.
+	if (extra.size() > BUG_REPORT_SERVER_EXTRA_MAX) {
+		extra = ",\"srv_quest\":{\"quest_id\":" + std::to_string(quest_id) + ",\"state\":\"" +
+		        (entry == nullptr ? std::string("absent")
+		                          : std::string(entry->state <= Q_COMPLETE ? kStateNames[entry->state] : "?")) +
+		        "\",\"truncated\":true}";
+	}
+	return extra;
+}
+
 // [Stingor] Rapport de bug in-game contextuel (CZ 0x0F13 -> ACK ZC 0x0F14).
 // Le paquet ne porte que {catégorie, JSON de contexte, message}. L'identité, la
 // map et la position sont ajoutées ICI depuis la session (jamais approuvées depuis
@@ -11625,7 +11723,7 @@ void clif_parse_moonlight_bug_report(int32 fd, map_session_data* sd) {
 	const char* msg_ptr = reinterpret_cast<const char*>(RFIFOP(fd, msg_off));
 
 	// Bornes de stockage (schéma : `context` TEXT, `message` VARCHAR(512)).
-	const uint16 store_ctx = ctx_len > 1024 ? 1024 : ctx_len;
+	const uint16 store_ctx = static_cast<uint16>(std::min<size_t>(ctx_len, BUG_REPORT_CLIENT_CONTEXT_MAX));
 	const int    store_msg = msg_len > 500 ? 500 : msg_len;
 
 	const uint8 category = p->category;
@@ -11668,10 +11766,17 @@ void clif_parse_moonlight_bug_report(int32 fd, map_session_data* sd) {
 			}
 		}
 	}
-	if (ctx_final.size() > 1024) ctx_final.resize(1024);  // borne colonne TEXT
+	if (category == 4) {  // quest
+		const std::string extra = clif_bug_report_quest_extra(sd, ctx_final);
+		const size_t brace = ctx_final.rfind('}');
+		if (brace != std::string::npos) ctx_final.insert(brace, extra);
+	}
+	// Garde-fou : les ajouts du serveur sont déjà bornés chacun.
+	if (ctx_final.size() > BUG_REPORT_CLIENT_CONTEXT_MAX + BUG_REPORT_SERVER_EXTRA_MAX)
+		ctx_final.resize(BUG_REPORT_CLIENT_CONTEXT_MAX + BUG_REPORT_SERVER_EXTRA_MAX);
 
 	char esc_name[NAME_LENGTH * 2 + 1];
-	char esc_ctx[1024 * 2 + 1];
+	char esc_ctx[(BUG_REPORT_CLIENT_CONTEXT_MAX + BUG_REPORT_SERVER_EXTRA_MAX) * 2 + 1];
 	char esc_msg[500 * 2 + 1];
 	char esc_map[64 * 2 + 1];
 	Sql_EscapeStringLen(mmysql_handle, esc_name, sd->status.name,
