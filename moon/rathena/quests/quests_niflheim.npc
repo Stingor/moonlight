@@ -728,7 +728,7 @@ niflheim,153,215,3	script	Feylin	794,{
 								mes "with someone else. Oh, also let";
 								mes "him know that I forgive him.";
 								set nif_revive,6;
-								changequest 11040,11043;
+								changequest 11041,11043;
 								getitem 934,1; //Mementos
 								next;
 								mes "[Elly]";
@@ -795,4 +795,18 @@ niflheim,153,215,3	script	Feylin	794,{
 	mes "a dangerous town? Please leave";
 	mes "this place as soon as you can.";
 	close;
+}
+
+// [Stingor] Meet the Dead : la fin heureuse remplace 11041 par 11043. Un
+// personnage qui l'a atteinte quand Feylin remplacait 11040 garde 11041 au
+// journal, sans 11043 ; sa connexion remet le journal d'aplomb. Sans carte, ce
+// script ne pose aucune etape aux yeux de l'atlas du client.
+-	script	nif_revive_repair	-1,{
+OnPCLoginEvent:
+	if (checkquest(11041) == 1 && (nif_revive == 6 || (MISC_QUEST & 16384))) {
+		changequest 11041,11043;
+		if (MISC_QUEST & 16384)
+			completequest 11043;
+	}
+	end;
 }
