@@ -64,8 +64,9 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             pièces, COSTUMES_FULL pour les costumes), un « ranger l'équipement
             non porté » range une famille quand l'autre est pleine, la
             photographie d'un set reste d'un bloc, une pièce qui revient entre
-            son étagère pleine, porter un set dit les pièces remplacées que
-            l'étagère pleine laisse au sac, la base rejuge le plafond d'une ligne née entre
+            son étagère pleine, porter un set dit les pièces remplacées restées
+            au sac et pourquoi (étagère pleine, FULL avant COSTUMES_FULL, ou
+            pièce liée), la base rejuge le plafond d'une ligne née entre
             la lecture et l'écriture (le robot en pose une sans la valider), la
             liste dit les deux plafonds et la famille de chaque entrée, et une
             armurerie pleine des deux (10 000 lignes, posées par le banc) part
@@ -79,8 +80,11 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             et de `item_cash.yml` ; un costume vendu ouvre son look, un costume
             hors boutique au sprite vendu ouvre celui de son représentant
             vendu, un costume au sprite non vendu se range sans rien ouvrir, et
-            une ligne de `armory_look` sortie du catalogue ne compte pas. Avec
-            `--log`, la ligne de démarrage du map-server et ses comptes.
+            une ligne de `armory_look` sortie du catalogue ne compte pas ;
+            `@reloadcashdb` laisse le catalogue tel quel, et le rattrapage du
+            staff n'ouvre rien d'un costume fermé. Avec `--log`, la ligne de
+            démarrage du map-server, ses comptes, et qu'elle reste unique. Se
+            rejoue sans `prepare`.
   lot4c-boot  `break` rend la table illisible, `restore` la rétablit : entre
             les deux, le map-server doit REFUSER de démarrer.
   lot4t-boot  la même résolution après un vrai démarrage : `pose` serveurs
@@ -3777,12 +3781,10 @@ LOOK_NO_SPRITE = 19602  # une coiffe sans sprite : un look à elle seule
 LOOK_BATCH = [5909, 5911, 5913, 5915, 5977, 5980, 5981, 15840]  # huit coiffes vendues, huit sprites
 LOOK_UID = UID_BASE + 0x1200
 # Deux autres coiffes d'un même sprite, pour le cache périmé : ArmTestB range la première, ArmTestA la seconde.
-LOOK_STALE_B, LOOK_STALE_A = 19572, 15825
-LOOK_STALE = min(LOOK_STALE_B, LOOK_STALE_A)  # le représentant de leur look
+LOOK_STALE_B, LOOK_STALE_A = 19572, 15825  # leur représentant : look_representative()
 LOOK_NO_STORAGE = 31537  # un costume que sa fiche interdit de déposer : hors du catalogue
 # La relecture en échec : une coiffe au sac d'ArmTestB, sa jumelle au sac d'ArmTestA.
 LOOK_BLIND_B, LOOK_BLIND_A = 18740, 31900
-LOOK_BLIND = min(LOOK_BLIND_B, LOOK_BLIND_A)
 LOOK_ELSEWHERE = 18742  # une coiffe qu'ArmTestA range sous les yeux d'ArmTestB
 BLIND_COLUMN = "char_id_lot12"  # le nom que prend `armory_look`.`char_id` le temps de faire échouer les lectures
 # L'écriture dont la réponse se perd : deux coiffes du même sprite, au sac d'ArmTestA.
@@ -3856,6 +3858,47 @@ def yaml_bodies(path):
 
 
 _CATALOG = None
+CASH_TABS = ("NEW", "HOT", "LIMITED", "RENTAL", "PERMANENT", "SCROLLS", "CONSUMABLES", "OTHER", "SALE")  # CASHSHOP_TAB_*
+CASH_DEFAULT_PRICE = 20  # CashShopDatabase::defaultPrice
+CASH_MAX_PRICE = 2 ** 31 - 1  # MAX_CASHPOINT : INT_MAX
+
+
+def cash_shop_items(by_aegis):
+    """Les objets que la boutique de votes vend, lus comme CashShopDatabase::parseBodyNode les lit : un onglet
+    inconnu (CASHSHOP_TAB_<Tab>, sans casse) est sauté ; un nom inconnu ou un prix manquant (sans prix par défaut) saute l'objet ; un prix nul, trop
+    grand ou illisible arrête la lecture de l'entrée, qui ne garde ce qu'elle avait pris que si son onglet existait
+    déjà."""
+    tabs = {}
+    for entry in yaml_bodies("db/item_cash.yml"):
+        tab = str(entry.get("Tab", "")).upper()  # une constante de script se résout sans casse
+        if tab not in CASH_TABS:
+            continue
+        existed = tab in tabs
+        taken = set(tabs.get(tab, set()))
+        if not existed and "Items" not in entry:
+            continue
+        aborted = False
+        for it in entry.get("Items") or []:
+            nameid = by_aegis.get(str(it.get("Item", "")).lower())
+            if nameid is None:
+                continue
+            price = it.get("Price", CASH_DEFAULT_PRICE)
+            if not isinstance(price, int) or price <= 0 or price > CASH_MAX_PRICE:
+                aborted = True
+                break
+            taken.add(nameid)
+        if existed:
+            tabs[tab] = taken
+        elif not aborted:
+            tabs[tab] = taken
+    return set().union(*tabs.values()) if tabs else set()
+
+
+def look_representative(nameid):
+    """Le représentant du look de ce costume selon le catalogue relu, ou None s'il n'est pas de la collection."""
+    catalog = expected_catalog()
+    rank = catalog["rank_of"].get(nameid)
+    return None if rank is None else catalog["looks"][rank][0]
 
 
 def expected_catalog():
@@ -3867,10 +3910,16 @@ def expected_catalog():
         return _CATALOG
     items = {}
     for item in yaml_bodies("db/item_db.yml"):
-        items[item["Id"]] = {**items.get(item["Id"], {}), **item}  # une fiche plus tardive complète la précédente
-    by_aegis = {item.get("AegisName"): nameid for nameid, item in items.items()}
-    sold = {by_aegis[entry["Item"]] for tab in yaml_bodies("db/item_cash.yml") for entry in tab.get("Items") or []
-            if entry["Item"] in by_aegis}
+        # Une fiche plus tardive complète la précédente ; ses emplacements et ses interdits d'échange se posent un
+        # à un, comme le serveur les lit (itemdb.cpp : `equip |=` ou `&= ~` par emplacement).
+        merged = {**items.get(item["Id"], {}), **item}
+        for field in ("Locations", "Trade"):
+            if field in item and field in items.get(item["Id"], {}):
+                merged[field] = {**(items[item["Id"]][field] or {}), **(item[field] or {})}
+        items[item["Id"]] = merged
+    # Le serveur résout un nom Aegis sans casse (ItemDatabase::search_aegisname).
+    by_aegis = {str(item.get("AegisName", "")).lower(): nameid for nameid, item in items.items()}
+    sold = cash_shop_items(by_aegis)
     groups, costumes, unstorable = {}, 0, 0
     for nameid, item in items.items():
         locations = item.get("Locations") or {}
@@ -4014,6 +4063,8 @@ def cmd_lot12(_args=None):
     foreign_before = set(cur.fetchall())
     log_start = log_last_id(cur)
     catalog = expected_looks()
+    # Le représentant de chaque paire de jumelles, tiré du catalogue relu : le plus petit costume VENDU du sprite.
+    stale_look, blind_look = look_representative(LOOK_STALE_B), look_representative(LOOK_BLIND_B)
     last_looks = {}
 
     def journal(after, user_id=USER_SHARED):
@@ -4169,13 +4220,13 @@ def cmd_lot12(_args=None):
     print("\n— Le cache périmé : un look ouvert par l'autre compte de jeu n'est pas neuf —")
     mark = log_last_id(cur)
     v, trace = deposit(b, LOOK_STALE_B)
-    check(v["result"] == "OK" and parse_look_news(trace) == [(12, [LOOK_STALE])] and names(journal(mark)) == ["DEPOSIT", "LOOK"],
+    check(v["result"] == "OK" and parse_look_news(trace) == [(12, [stale_look])] and names(journal(mark)) == ["DEPOSIT", "LOOK"],
           "ArmTestB range une coiffe : 0x0F85 (12 acquis), ligne LOOK", (v["result"], parse_look_news(trace), names(journal(mark))))
     b.send_armory(CMD_CLOSE)
     b.drain(0.5)
     # ArmTestA est en jeu depuis le début : ce qu'elle sait date d'avant ce dépôt.
     v, trace = looks_exchange(a, CMD_OPEN)
-    check(v["result"] == "OK" and parse_look_news(trace) == [(12, [LOOK_STALE])],
+    check(v["result"] == "OK" and parse_look_news(trace) == [(12, [stale_look])],
           "ArmTestA ouvre : elle relit sous le verrou, et apprend le look ouvert par ArmTestB", (v["result"], parse_look_news(trace)))
     mark = log_last_id(cur)
     v, trace = deposit(a, LOOK_STALE_A)
@@ -4211,9 +4262,9 @@ def cmd_lot12(_args=None):
     told = parse_look_news(a.trace)
     a.trace = None
     check(v["result"] == "OK" and len(told) == 1 and told[0][0] == 12
-          and sorted(told[0][1] or []) == sorted([LOOK_TWIN, LOOK_CAPE, LOOK_NO_SPRITE, LOOK_STALE] + LOOK_BATCH),
+          and sorted(told[0][1] or []) == sorted([LOOK_TWIN, LOOK_CAPE, LOOK_NO_SPRITE, stale_look] + LOOK_BATCH),
           "ArmTestA, en jeu et qui connaît la collection, reçoit les 12 looks rouverts sans rien demander", told)
-    m = re.match(r"^armoryadmin looks : (\w+), (\d+) costume\(s\) ouvert\(s\) a (\d+) compte\(s\) Moonlight, (\d+) ligne\(s\) ajoutee\(s\)$", line)
+    m = re.match(r"^armoryadmin looks : (\w+), (\d+) entree\(s\) de l'album ouverte\(s\) a (\d+) compte\(s\) Moonlight, (\d+) ligne\(s\) ajoutee\(s\)$", line)
     back = look_rows(cur, USER_SHARED)
     check(m is not None and m.group(1) == "OK" and int(m.group(2)) >= 12 and int(m.group(3)) >= 1 and int(m.group(4)) >= len(stored_items),
           "@armoryadmin looks : OK, au moins 12 looks et 14 lignes", line)
@@ -4224,7 +4275,7 @@ def cmd_lot12(_args=None):
           "une ligne STAFF_LOOKS au journal du compte servi : 12 looks, 14 lignes, par ArmTestC", staff)
     mark = log_last_id(cur)
     line = c.command("@armoryadmin looks", until="armoryadmin looks :", timeout=60)[-1]
-    check(line.startswith("armoryadmin looks : OK, 0 costume(s) ouvert(s) a 0 compte(s) Moonlight, 0 ligne(s)") and journal(mark) == []
+    check(line.startswith("armoryadmin looks : OK, 0 entree(s) de l'album ouverte(s) a 0 compte(s) Moonlight, 0 ligne(s)") and journal(mark) == []
           and look_rows(cur, USER_SHARED) == back, "le rejouer : OK, rien d'ajouté, aucune ligne au journal", line)
     v, _ = looks_exchange(a, CMD_OPEN)
     v2, trace, total, acquired, entries, sound = looks(a)
@@ -4249,7 +4300,7 @@ def cmd_lot12(_args=None):
     print("\n— La relecture de l'ouverture échoue —")
     v, _ = looks_exchange(b, CMD_OPEN)
     v2, trace = deposit(b, LOOK_BLIND_B)
-    check(v["result"] == "OK" and v2["result"] == "OK" and parse_look_news(trace) == [(14, [LOOK_BLIND])],
+    check(v["result"] == "OK" and v2["result"] == "OK" and parse_look_news(trace) == [(14, [blind_look])],
           "ArmTestB range une coiffe : 0x0F85 (14 acquis)", (v["result"], v2["result"], parse_look_news(trace)))
     b.send_armory(CMD_CLOSE)
     b.drain(0.5)
@@ -4273,7 +4324,7 @@ def cmd_lot12(_args=None):
     a.drain(0.5)
     v, _ = looks_exchange(a, CMD_OPEN)
     v2, trace, total, acquired, entries, sound = looks(a)
-    check(v2["result"] == "OK" and acquired == 14 and sound and flags_of(entries, LOOK_BLIND) == LOOK_ACQUIRED,
+    check(v2["result"] == "OK" and acquired == 14 and sound and flags_of(entries, blind_look) == LOOK_ACQUIRED,
           "LOOKS : 14 acquis, le look d'ArmTestB compris", (v2, acquired))
 
     print("\n— L'écriture d'un look échoue, mais sa ligne est en base —")
@@ -4589,6 +4640,60 @@ def cmd_lot14(_args=None):
               "tout ce que le set remplace entre : le verdict porte le seul numéro du set, comme avant", (v, set_wear_kept(v), glasses_worn()))
         check(family_rows(cur) == (LOT14_PIECES + 3, LOT14_COSTUME_CAP + 5), "la table : le costume remplacé a sa ligne", family_rows(cur))
 
+        def fresh(command):
+            """La place du sac de l'objet que cette commande vient d'y mettre, None si ce n'est pas exactement un."""
+            before = set(bag_state(a))
+            a.command(command)
+            a.drain(0.5)
+            new = [place for place in bag_state(a) if place not in before]
+            return new[0] if len(new) == 1 else None
+
+        print("\n— Les deux étagères pleines : la pièce et le costume remplacés restent, FULL d'abord —")
+        dagger, glasses = fresh("@item 1201 1"), fresh("@item %d 1" % COSTUME_GLASSES)
+        a.wear(dagger, EQP_HAND_R)
+        a.wear(glasses, COSTUME_GLASSES_PLACE)
+        state = bag_state(a)
+        check(dagger in state and glasses in state and (state[dagger][1], state[glasses][1]) == (EQP_HAND_R, COSTUME_GLASSES_PLACE),
+              "une dague neuve et des lunettes neuves portées aux places du set, les deux étagères pleines", (dagger, glasses))
+        time.sleep(SET_PACE_S)
+        v = a.set_cmd(CMD_SET_WEAR, photo_set | SET_WEAR_STORE_REPLACED)
+        state = bag_state(a)
+        check(v["result"] == "OK" and set_wear_kept(v) == (photo_set, 2, "FULL"),
+              "porter le set : OK, 2 pièces remplacées restées, et FULL avant COSTUMES_FULL", (v, set_wear_kept(v)))
+        check(state.get(dagger, (None, -1))[1] == 0 and state.get(glasses, (None, -1))[1] == 0
+              and family_rows(cur) == (LOT14_PIECES + 3, LOT14_COSTUME_CAP + 5),
+              "les deux sont au sac, ôtées, et la table n'a pas bougé", family_rows(cur))
+
+        print("\n— Une pièce remplacée liée reste au sac : le verdict la compte et dit pourquoi —")
+        caps(LOT14_PIECES + 10, LOT14_COSTUME_CAP + 10)
+        bound = fresh("@itembound 1201 1 4")
+        check(bound is not None and bag_state(a)[bound][2] == "BOUND", "une dague liée au personnage : l'armurerie la refuse, BOUND",
+              bound is not None and bag_state(a)[bound])
+        a.wear(bound, EQP_HAND_R)
+        time.sleep(SET_PACE_S)
+        v = a.set_cmd(CMD_SET_WEAR, photo_set | SET_WEAR_STORE_REPLACED)
+        state = bag_state(a)
+        check(v["result"] == "OK" and set_wear_kept(v) == (photo_set, 1, "BOUND") and state.get(bound, (None, -1))[1] == 0,
+              "porter le set, place libre : OK, 1 pièce remplacée restée, BOUND — et non « tout rangé »", (v, set_wear_kept(v)))
+        check(family_rows(cur) == (LOT14_PIECES + 3, LOT14_COSTUME_CAP + 5), "la table n'a pas bougé : la dague liée n'y est pas", family_rows(cur))
+
+        print("\n— Une pièce favorite remplacée n'est pas proposée au rangement, et ne compte pas —")
+        favorite = fresh("@item 1201 1")
+        # CZ_INVENTORY_TAB (0x0907) : [type:2][place:2][vers l'onglet ordinaire:1] ; 0 la range dans l'onglet favori.
+        a.send(0x0907, struct.pack("<HB", (favorite if favorite is not None else 9000) + 2, 0))
+        a.drain(0.5)
+        check(favorite is not None and " f1 " in bag_state(a)[favorite][0] + " ", "une dague neuve, marquée favorite",
+              favorite is not None and bag_state(a)[favorite])
+        a.wear(favorite, EQP_HAND_R)
+        time.sleep(SET_PACE_S)
+        v = a.set_cmd(CMD_SET_WEAR, photo_set | SET_WEAR_STORE_REPLACED)
+        state = bag_state(a)
+        check(v["result"] == "OK" and v["piece_no"] == photo_set and set_wear_kept(v) == (photo_set, 0, "OK"),
+              "porter le set, place aux deux étagères : le verdict porte le seul numéro du set, (set, 0, 0)", (v, set_wear_kept(v)))
+        check(state.get(favorite, (None, -1))[1] == 0 and " f1 " in state.get(favorite, ("",))[0] + " "
+              and family_rows(cur) == (LOT14_PIECES + 3, LOT14_COSTUME_CAP + 5),
+              "la dague favorite est au sac, ôtée, toujours favorite ; la table n'a pas bougé", (state.get(favorite), family_rows(cur)))
+
         print("\n— Une armurerie pleine des deux familles part entière —")
         import armory_bench  # noqa: PLC0415 — le banc importe ce module : l'importer en tête ferait une boucle
         accounts, chars = test_ids(cur)
@@ -4721,9 +4826,14 @@ def cmd_lot15(args=None):
         check(found == wanted, "la ligne de démarrage du map-server dit les comptes que le robot calcule", (found, wanted))
 
     # Le scénario part d'une collection vide, des quatre costumes au sac d'ArmTestA, et d'une ligne qui traîne : un
-    # costume que le catalogue ne connaît pas, rangé du temps où il en était.
+    # costume que le catalogue ne connaît pas, rangé du temps où il en était. Il se rejoue sans `prepare` : les
+    # pièces qu'un passage précédent a rangées sous ses identifiants sont retirées, et le sac n'est écrit que
+    # personnage hors ligne.
+    check(wait_char_offline(cur, char_a, 30), "ArmTestA est hors ligne : son sac peut s'écrire")
     clean_looks(cur, [char_a])
     costumes = [LOT15_SOLD_ALONE, LOT15_KIN, LOT15_SOLD, LOT15_CLOSED]
+    cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `unique_id` IN %s",
+                (USER_SHARED, [LOT15_UID + offset for offset in range(len(costumes))]))
     cur.execute("DELETE FROM `inventory` WHERE `char_id` = %s AND `nameid` IN %s", (char_a, costumes))
     for offset, nameid in enumerate(costumes):
         cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, %s, 1, 1, %s)",
@@ -4804,8 +4914,42 @@ def cmd_lot15(args=None):
           and [e[0] for e in entries if e[2] & LOOK_ACQUIRED] == sorted([LOT15_SOLD_ALONE, LOT15_SOLD]),
           "LOOKS : 2 acquis, la coiffe vendue et le look de la jumelle ; ni la cape ni la ligne qui traîne",
           (acquired, [e[0] for e in entries if e[2] & LOOK_ACQUIRED]))
+
+    print("\n— Le catalogue reste celui du démarrage après @reloadcashdb —")
+    line = a.command("@reloadcashdb", until="Cash shop database has been reloaded", timeout=30)[-1]
+    v2, total2, acquired2, entries2, sound2 = looks(a)
+    check(line.startswith("Cash shop database has been reloaded") and v2["result"] == "OK" and sound2 and entries2 == entries
+          and total2 == total and acquired2 == 2,
+          "après le rechargement de la boutique : la même liste, entrée pour entrée, et les mêmes 2 acquis", (line, total2, acquired2))
+    if args is not None and getattr(args, "log", None):
+        time.sleep(1.0)
+        built = [l for l in Path(args.log).read_text(encoding="utf-8", errors="replace").splitlines() if STARTUP_LINE.search(l)]
+        check(len(built) == 1, "la console n'annonce qu'un catalogue : le rechargement ne l'a pas rebâti", len(built))
     a.send_armory(CMD_CLOSE)
     a.drain(0.5)
+
+    print("\n— Le rattrapage du staff n'ouvre rien d'un costume fermé —")
+    # Le journal porte un DEPOSIT de la cape au sprite non vendu. Le rattrapage sert tous les comptes de la base
+    # d'essai : ce qu'il pose hors des comptes d'essai est retiré en partant, comme au lot 12.
+    c = Player(ACCOUNTS[2][0], ACCOUNTS[2][2], password, lengths)
+    cur.execute("SELECT `user_id`, `nameid` FROM `armory_look` WHERE `user_id` NOT IN %s", ((USER_SHARED, USER_OTHER),))
+    foreign_before = set(cur.fetchall())
+    log_start = log_last_id(cur)
+    cur.execute("SELECT COUNT(*) FROM `armory_log` WHERE `user_id` = %s AND `action` = %s AND `nameid` = %s",
+                (USER_SHARED, LOG["DEPOSIT"], LOT15_CLOSED))
+    deposited = cur.fetchone()[0]
+    cur.execute("DELETE FROM `armory_look` WHERE `user_id` = %s", (USER_SHARED,))
+    line = c.command("@armoryadmin looks", until="armoryadmin looks :", timeout=60)[-1]
+    back = [r[0] for r in look_rows(cur, USER_SHARED)]
+    check(deposited >= 1 and line.startswith("armoryadmin looks : OK") and {LOT15_SOLD_ALONE, LOT15_KIN} <= set(back)
+          and LOT15_CLOSED not in back,
+          "@armoryadmin looks rouvre la coiffe vendue et la jumelle, et pas la cape dont le journal porte pourtant le dépôt",
+          (deposited, line, back))
+    cur.execute("SELECT `user_id`, `nameid` FROM `armory_look` WHERE `user_id` NOT IN %s", ((USER_SHARED, USER_OTHER),))
+    for user_id, nameid in set(cur.fetchall()) - foreign_before:
+        cur.execute("DELETE FROM `armory_look` WHERE `user_id` = %s AND `nameid` = %s AND `account_id` = 0 AND `char_id` = 0", (user_id, nameid))
+    cur.execute("DELETE FROM `armory_log` WHERE `id` > %s AND `action` = %s AND `user_id` NOT IN %s",
+                (log_start, LOG["STAFF_LOOKS"], (USER_SHARED, USER_OTHER)))
 
     print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
     return 1 if check.failed else 0

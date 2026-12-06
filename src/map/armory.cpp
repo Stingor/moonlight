@@ -1765,8 +1765,9 @@ static bool armory_family_resync( void ){
 
 	// Les objets dont des lignes portent l'autre famille, par famille à écrire.
 	std::vector<t_itemid> to_write[ARMORY_FAMILY_COUNT];
-	// Les objets que la base d'objets ne connaît pas : leurs lignes ne bougent pas.
-	uint32 unknown = 0;
+	// Les objets que la base d'objets ne connaît pas : leurs lignes ne bougent
+	// pas. La lecture rend un objet par famille écrite : on compte les objets.
+	std::set<t_itemid> unknown;
 
 	while( Sql_NextRow( mmysql_handle ) == SQL_SUCCESS ){
 		char* nameid_data = nullptr;
@@ -1782,7 +1783,7 @@ static bool armory_family_resync( void ){
 		const std::shared_ptr<item_data> idata = item_db.find( nameid );
 
 		if( idata == nullptr ){
-			unknown++;
+			unknown.insert( nameid );
 			continue;
 		}
 
@@ -1795,8 +1796,9 @@ static bool armory_family_resync( void ){
 
 	Sql_FreeResult( mmysql_handle );
 
-	if( unknown != 0 ){
-		ShowWarning( "armory: %u item(s) of the armories are missing from the item database: their pieces keep the family they were written with.\n", unknown );
+	if( !unknown.empty() ){
+		ShowWarning( "armory: %u item(s) of the armories are missing from the item database: their pieces keep the family they were written with.\n",
+			static_cast<uint32>( unknown.size() ) );
 	}
 
 	for( const e_armory_family family : { ARMORY_FAMILY_PIECE, ARMORY_FAMILY_COSTUME } ){
@@ -1892,7 +1894,7 @@ void do_init_armory( void ){
 	// Sans la colonne des familles, aucune ligne ne se lit ni ne s'écrit, pas
 	// même pour résoudre un transit au chargement d'un personnage.
 	if( !armory_family_resync() ){
-		ShowFatalError( "armory: the table `armory_piece` has no column `costume`: it predates the ceiling of costumes. Apply sql-files/upgrade_armory_costume.sql, then start again.\n" );
+		ShowFatalError( "armory: the table `armory_piece` has no column `costume`: it predates the ceiling of costumes. Apply sql-files/upgrade_armory_costume.sql (MariaDB only), then start again.\n" );
 		exit( EXIT_FAILURE );
 	}
 }
@@ -2483,12 +2485,21 @@ static bool armory_insert_batch( map_session_data* sd, e_armory_piece_state stat
  *   restées au sac, celles que leur plafond retient comprises
  * @param uid_posed reçoit vrai si une pièce a reçu son identifiant : le sac
  *   doit être sauvegardé, lot rangé ou non
+ * @param refusal s'il est donné, reçoit le premier refus propre à une pièce non
+ *   portée, tel que son dépôt seul le rendrait (armory_check_item, ou
+ *   ARMORY_DUPLICATE) ; il n'est pas touché si aucune ne l'est
  * @return ARMORY_OK, ou ce qui a retenu une pièce : un échec d'abord, puis
  *   ARMORY_FULL, puis ARMORY_COSTUMES_FULL
  */
 static e_armory_result armory_deposit_places( map_session_data* sd, const std::vector<int16>& places, uint16 max_pieces,
-	std::vector<s_armory_piece>& stored, uint16& remaining, bool& uid_posed ){
+	std::vector<s_armory_piece>& stored, uint16& remaining, bool& uid_posed, e_armory_result* refusal = nullptr ){
 	e_armory_result result = ARMORY_OK;
+
+	auto refuse = [&]( e_armory_result why ){
+		if( refusal != nullptr && *refusal == ARMORY_OK ){
+			*refusal = why;
+		}
+	};
 	// Les familles dont le plafond a retenu une pièce neuve.
 	bool ceiling_hit[ARMORY_FAMILY_COUNT] = {};
 
@@ -2514,7 +2525,14 @@ static e_armory_result armory_deposit_places( map_session_data* sd, const std::v
 	std::vector<uint64> candidate_ids;
 
 	for( const int16 i : places ){
-		if( i < 0 || i >= MAX_INVENTORY || sd->inventory.u.items_inventory[i].equip != 0 || armory_check_item( sd, i ) != ARMORY_OK ){
+		if( i < 0 || i >= MAX_INVENTORY || sd->inventory.u.items_inventory[i].equip != 0 ){
+			continue;
+		}
+
+		const e_armory_result checked = armory_check_item( sd, i );
+
+		if( checked != ARMORY_OK ){
+			refuse( checked );
 			continue;
 		}
 
@@ -2573,6 +2591,7 @@ static e_armory_result armory_deposit_places( map_session_data* sd, const std::v
 			// Deux pièces du sac portent le même identifiant : la seconde est
 			// un doublon de la première, qui entre seule.
 			note_duplicate_once( sd->inventory.u.items_inventory[place], 0 );
+			refuse( ARMORY_DUPLICATE );
 			continue;
 		}
 
@@ -2581,6 +2600,7 @@ static e_armory_result armory_deposit_places( map_session_data* sd, const std::v
 				note_duplicate_once( sd->inventory.u.items_inventory[place], found->second.piece_no );
 			}
 
+			refuse( ARMORY_DUPLICATE );
 			continue;
 		}
 
@@ -2623,6 +2643,11 @@ static e_armory_result armory_deposit_places( map_session_data* sd, const std::v
 		}else{
 			result = deposited;
 			remaining++;
+
+			// Un échec de la base n'est pas un refus de la pièce.
+			if( deposited != ARMORY_FAIL ){
+				refuse( deposited );
+			}
 		}
 	}
 
@@ -4677,13 +4702,45 @@ e_armory_result armory_set_wear( map_session_data* sd, uint16 set_no, bool store
 
 		// D'un lot : une lecture, un numéro et une écriture pour elles toutes.
 		std::vector<s_armory_piece> replaced;
-		uint16 kept = 0;
+		// Le lot ne compte que les pièces qui pourraient entrer ; le verdict
+		// compte tout ce qui reste au sac, relu plus bas.
+		uint16 acceptable_left = 0;
 		bool uid_posed = false;
+		e_armory_result refusal = ARMORY_OK;
+
+		const e_armory_result lot_result = armory_deposit_places( sd, replaced_places, static_cast<uint16>( replaced_places.size() ), replaced, acceptable_left, uid_posed, &refusal );
 
 		// Ce qui en reste au sac, et pourquoi, part avec le verdict : le set est
-		// porté quand même, une étagère pleine n'annule pas le geste.
-		changes.replaced_result = armory_deposit_places( sd, replaced_places, static_cast<uint16>( replaced_places.size() ), replaced, kept, uid_posed );
-		changes.replaced_kept = kept;
+		// porté quand même, une étagère pleine n'annule pas le geste. Une pièce
+		// rangée a quitté sa place ; un exemplaire présent deux fois compte une
+		// fois.
+		std::unordered_set<uint64> left_ids;
+		uint32 left = 0;
+
+		for( const int16 inv_index : replaced_places ){
+			const struct item& it = sd->inventory.u.items_inventory[inv_index];
+
+			if( it.nameid == 0 || it.equip != 0 || ( it.unique_id != 0 && !left_ids.insert( it.unique_id ).second ) ){
+				continue;
+			}
+
+			left++;
+		}
+
+		changes.replaced_kept = static_cast<uint16>( std::min<uint32>( left, UINT16_MAX ) );
+
+		if( left == 0 ){
+			changes.replaced_result = ARMORY_OK;
+		}else if( lot_result == ARMORY_FAIL ){
+			changes.replaced_result = ARMORY_FAIL;
+		}else if( refusal != ARMORY_OK ){
+			changes.replaced_result = refusal;
+		}else if( lot_result != ARMORY_OK ){
+			changes.replaced_result = lot_result;
+		}else{
+			// Une pièce restée sans raison dite : le verdict ne dit pas « rangé ».
+			changes.replaced_result = ARMORY_FAIL;
+		}
 
 		for( const s_armory_piece& piece : replaced ){
 			armory_touch( touched, piece.piece_no );
@@ -5825,6 +5882,13 @@ const std::vector<s_armory_look>& armory_look_catalog( void ){
 		}
 	}
 
+	// Un album vide se dit : une boutique pas encore chargée, ou qui ne vend
+	// plus aucun costume, le viderait sans bruit.
+	if( sold_costumes == 0 ){
+		ShowWarning( "armory_look_catalog: the vote shop (%lu item(s) on sale) sells no costume that the storage accepts: the look collection is EMPTY for this run.\n",
+			static_cast<unsigned long>( sold.size() ) );
+	}
+
 	groups.erase( std::remove_if( groups.begin(), groups.end(), []( const s_group& group ){ return group.representative == 0; } ), groups.end() );
 
 	// Le catalogue se range par représentant : item_db est une table de
@@ -6549,7 +6613,7 @@ static TIMER_FUNC( armory_look_catchup_timer ){
 
 	char message[CHAT_SIZE_MAX];
 
-	safesnprintf( message, sizeof( message ), "armoryadmin looks : %s, %u costume(s) ouvert(s) a %u compte(s) Moonlight, %u ligne(s) ajoutee(s)",
+	safesnprintf( message, sizeof( message ), "armoryadmin looks : %s, %u entree(s) de l'album ouverte(s) a %u compte(s) Moonlight, %u ligne(s) ajoutee(s)",
 		armory_result_name( run.failed ? ARMORY_FAIL : ARMORY_OK ), run.looks, run.served, run.rows );
 	clif_displaymessage( staff->fd, message );
 	ShowInfo( "armory_staff_looks: %u look(s) opened to %u user(s) of %u, %u row(s) added, by account %u, char %u%s.\n",

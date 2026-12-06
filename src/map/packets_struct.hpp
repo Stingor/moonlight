@@ -6381,9 +6381,14 @@ enum e_moonlight_armory_cmd : uint8 {
 #define MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN 0x100
 #define MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED 0x10000
 // Le `piece_no` du verdict de SET_WEAR : le numéro du set sur ses 16 bits bas,
-// puis, des pièces que le set a remplacées et que l'armurerie n'a pas prises,
-// leur nombre (octet 2) et ce qui les a retenues (octet 3, e_armory_result :
-// FULL, COSTUMES_FULL ou FAIL ; FULL d'abord si les deux étagères sont pleines).
+// puis, des pièces que le set a remplacées et qui sont restées au sac, leur
+// nombre (octet 2, borné à 255 ; un exemplaire présent deux fois compte une
+// fois) et ce qui les a retenues (octet 3). L'octet 3 est un e_armory_result,
+// n'importe lequel sauf OK, choisi dans cet ordre : FAIL (la base), puis le
+// refus propre à une pièce, le premier rencontré, tel qu'un dépôt de cette
+// pièce le rendrait (BOUND, RENTAL, NOT_STORABLE, EQUIP_SWITCH, DUPLICATE…),
+// puis FULL, puis COSTUMES_FULL. Une pièce favorite n'est pas proposée au
+// rangement et ne compte pas : ni dans le nombre, ni dans la raison.
 // Les deux octets valent 0 si tout est rangé ou si le drapeau manque.
 #define MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT 16
 #define MOONLIGHT_ARMORY_SET_WEAR_KEPT_RESULT_SHIFT 24
@@ -6565,8 +6570,11 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //               d'un dépôt par place). Pour une commande de set, le NUMÉRO DU
 //               SET : celui que SET_CREATE vient de créer, celui visé sinon ;
 //               0 après un refus de SET_CREATE. SET_WEAR y ajoute, au-dessus
-//               de ses 16 bits, les pièces remplacées restées au sac
-//               (MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT et _KEPT_RESULT_SHIFT).
+//               de ses 16 bits, les pièces remplacées restées au sac et ce
+//               qui les a retenues (MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT et
+//               _KEPT_RESULT_SHIFT, qui disent l'ordre des raisons). Une
+//               pièce favorite n'est pas proposée au rangement et ne compte
+//               pas.
 //   count     : OPEN, les entrées de la liste ; DEPOSIT_UNWORN, les pièces
 //               rangées par ce lot ; 1 pour un dépôt ou un retrait fait ;
 //               SET_CREATE, les places photographiées ; SET_TAKE, SET_WEAR et
@@ -6666,8 +6674,8 @@ enum e_moonlight_armory_look_flag : uint8 {
 };
 
 // Un look de la collection. 7 octets.
-//   nameid : l'objet qui REPRÉSENTE le look, le plus petit identifiant de ceux
-//            qui partagent son sprite : il donne le nom et l'icône, et c'est
+//   nameid : l'objet qui REPRÉSENTE le look, le plus petit costume VENDU qui
+//            porte son sprite : il donne le nom et l'icône, et c'est
 //            lui que le 0x0F85 renvoie.
 //   look   : le numéro de sprite de la coiffe ou de la cape ; 0 pour un
 //            costume sans sprite, que le client montre par son icône.

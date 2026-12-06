@@ -386,7 +386,7 @@ struct s_armory_set_changes {
 	std::vector<uint32> gone;           ///< les numéros dont la ligne est partie
 	uint16 moved = 0;                   ///< les pièces que le geste a déplacées ou habillées
 	uint16 left = 0;                    ///< les pièces du set que le geste a laissées : absentes, refusées
-	uint16 replaced_kept = 0;           ///< SET_WEAR : les pièces remplacées que l'armurerie n'a pas prises, restées au sac
+	uint16 replaced_kept = 0;           ///< SET_WEAR : toutes les pièces remplacées restées au sac
 	e_armory_result replaced_result = ARMORY_OK; ///< SET_WEAR : ce qui les a retenues, ARMORY_OK si aucune ne l'est
 };
 
@@ -446,9 +446,15 @@ e_armory_result armory_set_take( map_session_data* sd, uint16 set_no, s_armory_s
  * elle est déplacée, pas laissée.
  *
  * @param store_replaced les pièces que le set a fait retirer vont à
- *   l'armurerie, d'un lot, si elle les accepte ; sinon elles restent au sac,
- *   comptées dans `changes.replaced_kept`, et `changes.replaced_result` dit ce
- *   qui les a retenues (ARMORY_FULL, ARMORY_COSTUMES_FULL, ARMORY_FAIL). Le set
+ *   l'armurerie, d'un lot, si elle les accepte ; sinon elles restent au sac.
+ *   `changes.replaced_kept` compte TOUTE pièce remplacée restée au sac, un
+ *   exemplaire présent deux fois une seule fois. Une pièce favorite n'est pas
+ *   proposée au rangement et ne compte pas : ni dans `replaced_kept`, ni dans
+ *   `replaced_result`. `changes.replaced_result` dit ce
+ *   qui les a retenues, n'importe quel e_armory_result sauf OK, dans cet
+ *   ordre : ARMORY_FAIL (la base), puis le premier refus propre à une pièce,
+ *   tel qu'un dépôt de cette pièce le rendrait (ARMORY_BOUND, ARMORY_RENTAL,
+ *   ARMORY_DUPLICATE…), puis ARMORY_FULL, puis ARMORY_COSTUMES_FULL. Le set
  *   est porté quand même : le geste rend ARMORY_OK.
  */
 e_armory_result armory_set_wear( map_session_data* sd, uint16 set_no, bool store_replaced, s_armory_set_changes& changes );

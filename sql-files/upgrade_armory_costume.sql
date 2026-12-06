@@ -1,6 +1,9 @@
 --
 -- Le plafond des costumes de l'armurerie [Stingor] -- base du JEU (map_server_db)
 --
+-- MARIADB SEULEMENT : `ADD COLUMN IF NOT EXISTS` et `ADD KEY IF NOT EXISTS`
+-- n'existent pas sous MySQL. La production tourne sous MariaDB.
+--
 -- docs/armurerie/plan.md (depot moonclient), lot 14 a, decision D32 : une ligne
 -- de `armory_piece` compte sous `armory_max_costumes` si son objet se porte a
 -- un emplacement de costume, sous `armory_max_pieces` sinon. La colonne
