@@ -882,11 +882,11 @@ end;
 	.@RES = get_instance_var("RES");
 	.@TRAP = get_instance_var("TRAP");
 	.@star0$ = "Sealed";
-	.@star1$ = "★";
-	.@star2$ = "★★";
-	.@star3$ = "★★★";
-	.@star4$ = "★★★★";
-	.@star5$ = "★★★★★";
+	.@star1$ = "&#9733;";
+	.@star2$ = "&#9733;&#9733;";
+	.@star3$ = "&#9733;&#9733;&#9733;";
+	.@star4$ = "&#9733;&#9733;&#9733;&#9733;";
+	.@star5$ = "&#9733;&#9733;&#9733;&#9733;&#9733;";
 	switch(.@HP){
 		case 1: .@TOTAL += 15; break;
 		case 2: .@TOTAL += 30; break;
