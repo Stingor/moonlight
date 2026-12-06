@@ -682,11 +682,20 @@ cheat_report_interval: 300000
 // par guerre. 0 = aucun rappel.
 cheat_fair_play_interval: 300000
 
-// Armurerie : nombre de pieces que l'armurerie d'un compte Moonlight peut
-// tenir (5000 au plus). Une piece sortie qui garde sa ligne (elle appartient a un set)
-// compte aussi. Baisser la valeur ne retire rien : les depots sont refuses
-// tant que l'armurerie depasse.
+// Armurerie : nombre de pieces qui ne sont pas des costumes que l'armurerie
+// d'un compte Moonlight peut tenir (5000 au plus). Une piece sortie qui garde
+// sa ligne (elle appartient a un set) compte aussi. Baisser la valeur ne
+// retire rien : les depots sont refuses tant que l'armurerie depasse.
 armory_max_pieces: 3000
+
+// Armurerie : nombre de costumes (objets d'un emplacement de costume) que
+// l'armurerie d'un compte Moonlight peut tenir, a part des pieces : un
+// collectionneur ne prend pas la place de son equipement (5000 au plus ; la
+// liste d'une armurerie pleine des deux part entiere a l'ouverture). 3500
+// laisse un collectionneur garder chaque costume que l'armurerie accepte
+// (environ 3200 ; le demarrage du map-server dit le compte). Memes regles que
+// armory_max_pieces.
+armory_max_costumes: 3500
 
 // Armurerie : nombre de sets qu'un compte Moonlight peut composer (250 au
 // plus : la liste des sets part en une trame). Baisser la valeur ne supprime

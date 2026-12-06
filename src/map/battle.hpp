@@ -438,7 +438,8 @@ struct Battle_Config
 	int32 area_size; // added by [MouseJstr]
 	int32 moonclient_area_size; // [Stingor] portée de vue d'un joueur de moonclient (cases), jamais sous area_size
 	int32 moonclient_style_atelier; // [Stingor] une teinture d'objet de moonclient ne se valide qu'auprès du styliste
-	int32 armory_max_pieces; // [Stingor] plafond de lignes de l'armurerie d'un compte Moonlight, pièces sorties comprises
+	int32 armory_max_pieces; // [Stingor] plafond de lignes de l'armurerie d'un compte Moonlight hors costumes, pièces sorties comprises
+	int32 armory_max_costumes; // [Stingor] plafond de lignes de costumes de l'armurerie d'un compte Moonlight, pièces sorties comprises
 	int32 armory_max_sets; // [Stingor] plafond de sets de l'armurerie d'un compte Moonlight
 	int32 script_reissue_unique_id; // [Stingor] une pièce qu'un script détruit puis rend garde son identifiant
 

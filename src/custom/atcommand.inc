@@ -2798,11 +2798,16 @@ ACMD_FUNC(armory)
 		std::vector<s_armory_piece> pieces;
 		const e_armory_result result = armory_list(sd, pieces);
 
-		for (const s_armory_piece& piece : pieces)
-			atcommand_armory_show_piece(fd, "", piece);
+		int32 costumes = 0;
 
-		safesnprintf(atcmd_output, sizeof(atcmd_output), "armory list : %s, %d piece(s) sur %d, %s", armory_result_name(result),
-			static_cast<int32>(pieces.size()), battle_config.armory_max_pieces, armory_is_open(sd) ? "tenue par cette session" : "non tenue");
+		for (const s_armory_piece& piece : pieces) {
+			atcommand_armory_show_piece(fd, "", piece);
+			costumes += piece.family == ARMORY_FAMILY_COSTUME ? 1 : 0;
+		}
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armory list : %s, %d piece(s) sur %u et %d costume(s) sur %u, %s", armory_result_name(result),
+			static_cast<int32>(pieces.size()) - costumes, armory_family_max(ARMORY_FAMILY_PIECE),
+			costumes, armory_family_max(ARMORY_FAMILY_COSTUME), armory_is_open(sd) ? "tenue par cette session" : "non tenue");
 		clif_displaymessage(fd, atcmd_output);
 		return result == ARMORY_OK ? 0 : -1;
 	}
@@ -2986,8 +2991,11 @@ ACMD_FUNC(armoryadmin)
 			clif_displaymessage(fd, atcmd_output);
 		}
 
-		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin list : %s, compte Moonlight %u (%s), %d piece(s), %d set(s), tenue par le compte %u",
-			armory_result_name(result), target.user_id, target.name, static_cast<int32>(pieces.size()), static_cast<int32>(sets.size()), holder_account);
+		const int32 costumes = static_cast<int32>(std::count_if(pieces.begin(), pieces.end(),
+			[](const s_armory_piece& piece) { return piece.family == ARMORY_FAMILY_COSTUME; }));
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin list : %s, compte Moonlight %u (%s), %d piece(s) dont %d costume(s), %d set(s), tenue par le compte %u",
+			armory_result_name(result), target.user_id, target.name, static_cast<int32>(pieces.size()), costumes, static_cast<int32>(sets.size()), holder_account);
 		clif_displaymessage(fd, atcmd_output);
 		return result == ARMORY_OK ? 0 : -1;
 	}

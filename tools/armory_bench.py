@@ -73,20 +73,23 @@ PLACES = [("inventory", ""), ("cart_inventory", ""), ("storage", ""), ("storagea
 FORGED_NO = 4000000000  # le numéro d'une ligne remise à la main, hors de tout compteur
 
 
-def seed(cur, count, account_id, char_id):
-    """`count` pièces rangées, et le sac du personnage : le set plein et de quoi faire trois lots."""
+def seed(cur, count, account_id, char_id, costumes=0):
+    """`count` pièces rangées, puis `costumes` costumes rangés (famille costume), et le sac du personnage : le set
+    plein et de quoi faire trois lots."""
     cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s", (USER,))
     rows = []
-    for n in range(1, count + 1):
-        rows.append((USER, n, STORED_ITEMS[n % len(STORED_ITEMS)], n % 11, 4001 if n % 7 == 0 else 0, 1 + n % 3, n % 50, n % 2, n % 5,
+    for n in range(1, count + costumes + 1):
+        costume = n > count
+        nameid = bot.LOOK_BATCH[n % len(bot.LOOK_BATCH)] if costume else STORED_ITEMS[n % len(STORED_ITEMS)]
+        rows.append((USER, n, nameid, int(costume), n % 11, 4001 if n % 7 == 0 else 0, 1 + n % 3, n % 50, n % 2, n % 5,
                      BENCH_UID + n, account_id, char_id))
     cur.executemany(
-        "INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `refine`, `card0`, `option_id0`, `option_val0`, `option_parm0`,"
-        " `enchantgrade`, `unique_id`, `stored_by_account`, `stored_by_char`, `identify`)"
-        " VALUES (%s, %s, 0, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 1)", rows)
-    cur.execute("REPLACE INTO `armory_account` (`user_id`, `last_piece_no`) VALUES (%s, %s)", (USER, count))
+        "INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `costume`, `refine`, `card0`, `option_id0`, `option_val0`,"
+        " `option_parm0`, `enchantgrade`, `unique_id`, `stored_by_account`, `stored_by_char`, `identify`)"
+        " VALUES (%s, %s, 0, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 1)", rows)
+    cur.execute("REPLACE INTO `armory_account` (`user_id`, `last_piece_no`) VALUES (%s, %s)", (USER, count + costumes))
     bag = {}
-    uid = BENCH_UID + count
+    uid = BENCH_UID + count + costumes
     for rank, nameid in enumerate([item for _slot, item in SET_PIECES] + [FILLER_ID] * FILLER_COUNT):
         uid += 1
         refine = rank % 8

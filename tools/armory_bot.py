@@ -59,6 +59,21 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             d'un identifiant qui existe encore, l'autre objet d'une ligne à
             trancher n'est pas une alerte, un sac refusé n'efface ni délais de
             compétence ni bonus de script. Deux minutes.
+  lot14     les deux plafonds (lot 14 a) : sous des plafonds bas, chaque
+            étagère se remplit et refuse sous son verdict (FULL pour les
+            pièces, COSTUMES_FULL pour les costumes), un « ranger l'équipement
+            non porté » range une famille quand l'autre est pleine, la
+            photographie d'un set reste d'un bloc, une pièce qui revient entre
+            son étagère pleine, porter un set dit les pièces remplacées que
+            l'étagère pleine laisse au sac, la base rejuge le plafond d'une ligne née entre
+            la lecture et l'écriture (le robot en pose une sans la valider), la
+            liste dit les deux plafonds et la famille de chaque entrée, et une
+            armurerie pleine des deux (10 000 lignes, posées par le banc) part
+            entière. Remet les plafonds de la conf.
+  lot14-boot  `break` retire la colonne `costume` : le map-server doit
+            REFUSER de démarrer ; `restore` la rend par le fichier de mise à
+            jour et pose des lignes à la famille fausse ; `check`, le
+            map-server démarré, vérifie qu'il les a reclassées.
   lot4c-boot  `break` rend la table illisible, `restore` la rétablit : entre
             les deux, le map-server doit REFUSER de démarrer.
   lot4t-boot  la même résolution après un vrai démarrage : `pose` serveurs
@@ -266,14 +281,16 @@ NO_JOB = 0xFFFF
 SET_NAME_BYTES, SET_SLOTS = 24, 20
 WHERE_STORED, WHERE_ON_ME, WHERE_AWAY = range(3)
 ENTRY_WEARABLE = 0x01
+ENTRY_COSTUME = 0x02
 UNWORN_BATCH = 24
+LIST_START_HEAD = 11  # [type:2][len:2][total:2][max_pieces:2][max_costumes:2][holder_count:1], puis les noms
 MAX_FRAME = 32767
 
 # e_armory_result, dans l'ordre du fil.
 RESULTS = ["OK", "FAIL", "NO_ACCOUNT", "IN_USE", "NOT_OPEN", "BUSY", "NO_PERMISSION", "NOT_EQUIPMENT", "RENTAL", "BOUND",
            "EQUIP_SWITCH", "NOT_STORABLE", "FULL", "DUPLICATE", "NO_PIECE", "PIECE_AWAY", "INVENTORY_FULL", "OVERWEIGHT",
            "ITEM_GONE", "UNAVAILABLE", "TOO_FAST", "NOT_IN_BAG", "ALREADY_STORED",
-           "EQUIP_LOCKED", "NO_SET", "SETS_FULL", "BAD_NAME", "BAD_PLACE"]
+           "EQUIP_LOCKED", "NO_SET", "SETS_FULL", "BAD_NAME", "BAD_PLACE", "COSTUMES_FULL"]
 
 # e_armory_log_action (src/map/armory.hpp) : ce qu'une ligne de `armory_log` dit.
 LOG = dict(DEPOSIT=1, WITHDRAW=2, RETURN_WAS=3, ROW_DROPPED=4, REGISTERED=5, DEPOSIT_UNWORN=6,
@@ -597,9 +614,10 @@ class Player:
         start, entries, end, frames = None, [], None, []
         for opcode, data in packets:
             if opcode == ZC_ARMORY_LIST_START:
-                total, max_pieces, holder_count = struct.unpack_from("<HHB", data, 4)
-                names = [data[9 + 24 * i:33 + 24 * i].split(b"\0")[0].decode("latin-1") for i in range(holder_count)]
-                start = dict(total=total, max_pieces=max_pieces, holders=names, size=len(data))
+                total, max_pieces, max_costumes, holder_count = struct.unpack_from("<HHHB", data, 4)
+                names = [data[LIST_START_HEAD + 24 * i:LIST_START_HEAD + 24 * (i + 1)].split(b"\0")[0].decode("latin-1")
+                         for i in range(holder_count)]
+                start = dict(total=total, max_pieces=max_pieces, max_costumes=max_costumes, holders=names, size=len(data))
             elif opcode == ZC_ARMORY_LIST:
                 count = struct.unpack_from("<H", data, 4)[0]
                 frames.append(data)
@@ -1074,7 +1092,9 @@ def cmd_lot2(_args=None):
     v, start, entries, end, frames = a.open_armory()
     elapsed = time.monotonic() - started
     check(v["result"] == "OK" and v["count"] == SEED_COUNT, "ouvrir : OK, %d pièces annoncées par le verdict" % SEED_COUNT, v)
-    check(start is not None and start["total"] == SEED_COUNT and start["max_pieces"] == 3000, "le début annonce le compte et le plafond", start)
+    check(start is not None and start["total"] == SEED_COUNT and start["max_pieces"] == DEFAULT_MAX_PIECES and start["max_costumes"] == DEFAULT_MAX_COSTUMES and
+          start["size"] == LIST_START_HEAD + 24 * len(start["holders"]),
+          "le début annonce le compte et les deux plafonds, sur 11 octets avant les noms", start)
     check(end == SEED_COUNT and len(entries) == SEED_COUNT, "la fin confirme le compte, et toutes les entrées sont là", (end, len(entries)))
     check([e["piece_no"] for e in entries] == list(range(1, SEED_COUNT + 1)), "par numéro croissant, sans trou ni doublon", "")
     per_frame = (MAX_FRAME - 6) // ENTRY_SIZE
@@ -1110,6 +1130,8 @@ def cmd_lot2(_args=None):
     shirts = [e for e in entries if e["nameid"] == 2301 and e["where"] == WHERE_STORED]
     check(javelin and not any(e["flags"] & ENTRY_WEARABLE for e in javelin) and all(e["flags"] & ENTRY_WEARABLE for e in shirts),
           "le drapeau « portable » suit le métier : la chemise oui, le javelot non", "")
+    check(not any(e["flags"] & ENTRY_COSTUME for e in entries), "aucune pièce de l'amorçage ne porte le drapeau « costume »",
+          [e for e in entries if e["flags"] & ENTRY_COSTUME][:3])
     blob = b"".join(frames)
     uids = [SEED_UID + n for n in range(1, SEED_COUNT + 1)] + [UID_BASE + k for k in (2, 3, 8, 900, 901)]
     check(not any(struct.pack("<Q", uid) in blob for uid in uids), "aucun unique_id dans les trames", "")
@@ -4255,6 +4277,343 @@ def cmd_lot12(_args=None):
     return 1 if check.failed else 0
 
 
+# ── Lot 14 a : les deux plafonds ────────────────────────────────────────────
+
+DEFAULT_MAX_PIECES, DEFAULT_MAX_COSTUMES = 3000, 3500  # conf/import/battle_conf.txt
+MAX_CEILING = 5000  # ARMORY_MAX_PIECES_CEILING et ARMORY_MAX_COSTUMES_CEILING (armory.hpp)
+LOT14_COSTUMES = LOOK_BATCH[:5]  # cinq coiffes de costume, des objets distincts
+LOT14_PIECES, LOT14_COSTUME_CAP = 5, 3  # les plafonds bas du scénario
+LOT14_RACED = LOOK_BATCH[5]  # le costume que la garde de la requête retient
+LOT14_FORGED = (9500, LOOK_BATCH[6], UID_BASE + 0x1500)  # la ligne de costume posée sans être validée
+FORGE_HOLD_S = 1.0  # ce que la ligne posée reste sans validation : l'écriture du serveur l'attend
+COSTUME_GLASSES_PLACE = 0x800  # la coiffe basse de costume, où se portent les lunettes COSTUME_GLASSES
+# Le `piece_no` du verdict de SET_WEAR (packets_struct.hpp) : le set, puis les pièces remplacées restées au sac.
+SET_NO_MASK, SET_WEAR_KEPT_SHIFT, SET_WEAR_KEPT_RESULT_SHIFT, BYTE_MASK = 0xFFFF, 16, 24, 0xFF
+
+
+def set_wear_kept(v):
+    """Le verdict de SET_WEAR : (numéro du set, pièces remplacées restées au sac, ce qui les a retenues)."""
+    no = v["piece_no"]
+    kept_result = no >> SET_WEAR_KEPT_RESULT_SHIFT
+    return (no & SET_NO_MASK, (no >> SET_WEAR_KEPT_SHIFT) & BYTE_MASK,
+            RESULTS[kept_result] if kept_result < len(RESULTS) else "?%d" % kept_result)
+SHIRT = 2301
+HELD_SHIRTS = 30  # plus qu'un lot n'en range : ce que le plafond retient ne doit pas prendre sa place
+
+
+def family_rows(cur, user_id=USER_SHARED):
+    """Les lignes de l'armurerie, par famille : (pièces, costumes)."""
+    settle(cur)
+    cur.execute("SELECT `costume`, COUNT(*) FROM `armory_piece` WHERE `user_id` = %s GROUP BY `costume`", (user_id,))
+    got = {int(costume): n for costume, n in cur.fetchall()}
+    return got.get(0, 0), got.get(1, 0)
+
+
+def cmd_lot14(_args=None):
+    """Les deux plafonds (lot 14 a, D32) : chaque famille se remplit et se refuse sous le sien, un geste mixte range
+    l'une quand l'autre est pleine, la photographie d'un set reste d'un bloc, et la liste dit les deux plafonds et la
+    famille de chaque entrée."""
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    check = Check()
+
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+
+    def places(prefix):
+        return sorted(place for place, s in bag_state(a).items() if s[0].startswith(prefix) and s[1] == 0)
+
+    def deposit_place(place):
+        time.sleep(PACE_S)
+        return a.armory_cmd(CMD_DEPOSIT, place + 2)[0]
+
+    def deposit(prefix):
+        where, _ = bag_place(a, prefix)
+        return deposit_place(where if where is not None else 9000)
+
+    def unworn():
+        time.sleep(1.1)
+        return a.armory_cmd(CMD_DEPOSIT_UNWORN)[0]
+
+    def costume_flags(v):
+        return [bool(e["flags"] & ENTRY_COSTUME) for e in v["pieces"]]
+
+    def caps(pieces, costumes):
+        a.command("@setbattleflag armory_max_pieces %d" % pieces)
+        a.command("@setbattleflag armory_max_costumes %d" % costumes)
+
+    try:
+        caps(LOT14_PIECES, LOT14_COSTUME_CAP)
+        for nameid in LOT14_COSTUMES[:4]:
+            a.command("@item %d 1" % nameid)
+        a.command("@item %d 4" % SHIRT)
+        a.drain(0.5)
+
+        print("\n— L'ouverture annonce les deux plafonds —")
+        v, start, entries, end, _frames = a.open_armory()
+        check(v["result"] == "OK" and start is not None and (start["total"], start["max_pieces"], start["max_costumes"]) == (0, LOT14_PIECES, LOT14_COSTUME_CAP)
+              and start["size"] == LIST_START_HEAD and end == 0,
+              "ouvrir : OK, le début dit %d pièces et %d costumes au plus, sur 11 octets" % (LOT14_PIECES, LOT14_COSTUME_CAP), start)
+
+        print("\n— L'étagère des costumes se remplit, puis refuse : COSTUMES_FULL —")
+        for nameid in LOT14_COSTUMES[:3]:
+            v = deposit("%d " % nameid)
+            check(v["result"] == "OK" and v["count"] == 1 and costume_flags(v) == [True],
+                  "ranger le costume %d : OK, sa différence porte le drapeau « costume »" % nameid, v)
+        check(family_rows(cur) == (0, 3), "la table : 0 pièce, 3 costumes", family_rows(cur))
+        fourth = LOT14_COSTUMES[3]
+        v = deposit("%d " % fourth)
+        check(v["result"] == "COSTUMES_FULL" and v["count"] == 0 and v["pieces"] == [] and bag_place(a, "%d " % fourth)[0] is not None,
+              "le quatrième costume : COSTUMES_FULL, sans différence, il reste au sac", v)
+        line, _ = a.armory("put %d" % (bag_place(a, "%d " % fourth)[0] or 9000))
+        check(verdict(line) == "COSTUMES_FULL", "@armory put le refuse de même", line)
+        check(family_rows(cur) == (0, 3), "la table n'a pas bougé", family_rows(cur))
+
+        print("\n— L'étagère des pièces : les costumes n'y comptent pas —")
+        stored = []
+        for place in [bag_place(a, "2501 +1")[0], bag_place(a, "2301 +4")[0]] + places("%d +0 " % SHIRT)[:3]:
+            v = deposit_place(place if place is not None else 9000)
+            stored.append(v["result"])
+            check(v["result"] == "OK" and costume_flags(v) == [False], "ranger une pièce (place %s) : OK, sans le drapeau « costume »" % place, v)
+        check(stored == ["OK"] * LOT14_PIECES and family_rows(cur) == (LOT14_PIECES, 3),
+              "trois costumes rangés n'ont rien pris aux %d pièces" % LOT14_PIECES, family_rows(cur))
+        left_shirt = places("%d +0 " % SHIRT)
+        v = deposit_place(left_shirt[0] if left_shirt else 9000)
+        check(len(left_shirt) == 1 and v["result"] == "FULL" and v["pieces"] == [], "la sixième pièce : FULL, pas COSTUMES_FULL", v)
+        check(family_rows(cur) == (LOT14_PIECES, 3), "la table n'a pas bougé", family_rows(cur))
+
+        print("\n— Un geste mixte : l'étagère des costumes pleine n'arrête pas les pièces —")
+        caps(LOT14_PIECES + 1, LOT14_COSTUME_CAP)
+        v = unworn()
+        check(v["result"] == "COSTUMES_FULL" and v["count"] == 1 and v["remaining"] == 1 and costume_flags(v) == [False],
+              "ranger l'équipement non porté : la chemise rangée, le costume retenu et compté dans ce qui reste, COSTUMES_FULL", v)
+        check(family_rows(cur) == (LOT14_PIECES + 1, 3) and bag_place(a, "%d " % fourth)[0] is not None and places("%d +0 " % SHIRT) == [],
+              "la table : une pièce de plus, aucun costume ; le costume est au sac", family_rows(cur))
+
+        print("\n— L'inverse : l'étagère des pièces pleine n'arrête pas les costumes, ni ne prend la place du lot —")
+        a.command("@item %d %d" % (SHIRT, HELD_SHIRTS), timeout=20)
+        a.command("@item %d 1" % LOT14_COSTUMES[4])
+        a.drain(0.5)
+        caps(LOT14_PIECES + 1, LOT14_COSTUME_CAP + 2)
+        held = places("%d +0 " % SHIRT)
+        fifth_place = bag_place(a, "%d " % LOT14_COSTUMES[4])[0]
+        check(len(held) == HELD_SHIRTS and fifth_place is not None and sum(1 for p in held if p < fifth_place) >= UNWORN_BATCH,
+              "%d chemises, dont au moins %d avant le cinquième costume dans l'ordre du sac" % (HELD_SHIRTS, UNWORN_BATCH), (len(held), fifth_place))
+        v = unworn()
+        check(v["result"] == "FULL" and v["count"] == 2 and v["remaining"] == HELD_SHIRTS and costume_flags(v) == [True, True],
+              "un seul lot range les deux costumes, le dernier derrière %d chemises retenues : FULL, %d restent" % (HELD_SHIRTS, HELD_SHIRTS), v)
+        check(family_rows(cur) == (LOT14_PIECES + 1, LOT14_COSTUME_CAP + 2) and len(places("%d +0 " % SHIRT)) == HELD_SHIRTS,
+              "la table : les pièces n'ont pas bougé, deux costumes de plus", family_rows(cur))
+        v = unworn()
+        check(v["result"] == "FULL" and v["count"] == 0 and v["remaining"] == HELD_SHIRTS and v["pieces"] == [],
+              "le lot suivant ne range rien et le dit : le client s'arrête là", v)
+
+        print("\n— La photographie d'un set reste d'un bloc —")
+        a.command("@item %d 1" % COSTUME_GLASSES)
+        a.drain(0.5)
+        a.wear(bag_place(a, "%d " % COSTUME_GLASSES)[0], 0x800)
+        worn = (bag_place(a, "1201 +3")[1], bag_place(a, "%d " % COSTUME_GLASSES)[1])
+        check(worn == (EQP_HAND_R, 0x800), "le personnage porte sa dague et un costume, que l'armurerie ne connaît pas", worn)
+        rows_before, sets_before = family_rows(cur), set_rows(cur)
+        general, look = KIND_GENERAL | SET_CREATE_FROM_WORN, KIND_COSTUME | SET_CREATE_FROM_WORN
+
+        def photo(kind, name):
+            time.sleep(SET_PACE_S)
+            return a.set_cmd(CMD_SET_CREATE, kind, set_name(name))
+
+        # Une photographie générale prend les deux étages : la dague ET le costume.
+        v = photo(general, "Deux pleins")
+        check(v["result"] == "FULL" and v["sets"] == [] and v["pieces"] == [], "les deux étagères pleines : FULL, les pièces d'abord, ni set ni ligne", v)
+        v = photo(look, "Costumes pleins")
+        check(v["result"] == "COSTUMES_FULL" and v["sets"] == [] and v["pieces"] == [], "photographier l'étage Costume, costumes pleins : COSTUMES_FULL", v)
+        caps(LOT14_PIECES + 2, LOT14_COSTUME_CAP + 2)
+        v = photo(look, "Toujours plein")
+        check(v["result"] == "COSTUMES_FULL" and v["sets"] == [], "une place de pièce de plus ne fait pas entrer un costume", v)
+        v = photo(general, "A moitie")
+        check(v["result"] == "COSTUMES_FULL" and v["sets"] == [] and v["pieces"] == [],
+              "place pour la dague, pas pour le costume : COSTUMES_FULL, et la dague n'entre pas non plus", v)
+        check(family_rows(cur) == rows_before and set_rows(cur) == sets_before, "ni ligne ni set ne sont nés", (family_rows(cur), set_rows(cur)))
+        caps(LOT14_PIECES + 2, LOT14_COSTUME_CAP + 3)
+        v = photo(general, "Photo")
+        check(v["result"] == "OK" and v["count"] == 2 and len(v["sets"]) == 1 and sorted(costume_flags(v)) == [False, True],
+              "les deux ont leur place : la photographie entre, une ligne de chaque famille", v)
+        check(family_rows(cur) == (LOT14_PIECES + 2, LOT14_COSTUME_CAP + 3), "la table compte chaque ligne sous sa famille", family_rows(cur))
+        photo_set = v["piece_no"]
+        v = photo(look, "Look")
+        check(v["result"] == "OK" and len(v["sets"]) == 1 and family_rows(cur) == (LOT14_PIECES + 2, LOT14_COSTUME_CAP + 3),
+              "les étagères pleines, la photographie Costume entre : le costume a déjà sa ligne", (v, family_rows(cur)))
+        look_set = v["piece_no"]
+
+        print("\n— La réouverture : chaque entrée dit sa famille —")
+        a.send_armory(CMD_CLOSE)
+        a.drain(0.5)
+        time.sleep(LOOKS_PACE_S)
+        v, start, entries, end, _frames = a.open_armory()
+        costumes = sorted(e["nameid"] for e in entries if e["flags"] & ENTRY_COSTUME)
+        others = [e["nameid"] for e in entries if not e["flags"] & ENTRY_COSTUME]
+        check(v["result"] == "OK" and (start["max_pieces"], start["max_costumes"]) == (LOT14_PIECES + 2, LOT14_COSTUME_CAP + 3),
+              "le début dit les plafonds du moment", start)
+        check(costumes == sorted(LOT14_COSTUMES + [COSTUME_GLASSES]) and len(others) == LOT14_PIECES + 2 and end == len(entries),
+              "six costumes et sept pièces, chacun sous son drapeau", (costumes, others))
+        cur.execute("SELECT `nameid`, `costume` FROM `armory_piece` WHERE `user_id` = %s", (USER_SHARED,))
+        by_flag = {e["nameid"]: bool(e["flags"] & ENTRY_COSTUME) for e in entries}
+        check(all(by_flag.get(nameid) == bool(costume) for nameid, costume in cur.fetchall()),
+              "le drapeau de chaque entrée est la colonne `costume` de sa ligne", by_flag)
+
+        print("\n— Une pièce qui revient entre, son étagère pleine —")
+        out = {e["nameid"]: e["piece_no"] for e in entries if e["where"] != WHERE_STORED}
+        check(sorted(out) == sorted([1201, COSTUME_GLASSES]), "la dague et le costume photographiés sont sortis, portés", out)
+        for nameid in (1201, COSTUME_GLASSES):
+            time.sleep(PACE_S)
+            v = a.armory_cmd(CMD_DEPOSIT_PIECE, out.get(nameid, 0))[0]
+            check(v["result"] == "OK" and v["piece_no"] == out.get(nameid), "ranger la pièce sortie %d, sa famille pleine : OK, sa ligne l'attend" % nameid, v)
+        check(family_rows(cur) == (LOT14_PIECES + 2, LOT14_COSTUME_CAP + 3), "la table compte autant de lignes : aucune n'est née", family_rows(cur))
+
+        print("\n— La garde de la requête : une ligne née entre la lecture et l'écriture —")
+        caps(LOT14_PIECES + 2, LOT14_COSTUME_CAP + 4)
+        a.command("@item %d 1" % LOT14_RACED)
+        a.drain(0.5)
+        raced_place = bag_place(a, "%d " % LOT14_RACED)[0]
+        check(raced_place is not None and family_rows(cur) == (LOT14_PIECES + 2, LOT14_COSTUME_CAP + 3),
+              "une place de costume reste : la lecture d'avant le dépôt la verra", family_rows(cur))
+        forge = pymysql.connect(charset="latin1", autocommit=False, **db_settings())
+        try:
+            fcur = forge.cursor()
+            fcur.execute("SELECT DATABASE()")
+            if fcur.fetchone()[0] != "rathena-test":
+                raise RuntimeError("la ligne posée ne se pose que dans la base d'essai")
+            piece_no, nameid, unique_id = LOT14_FORGED
+            fcur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `costume`, `identify`, `unique_id`)"
+                         " VALUES (%s, %s, 0, %s, 1, 1, %s)", (USER_SHARED, piece_no, nameid, unique_id))
+            time.sleep(PACE_S)
+            a.send_armory(CMD_DEPOSIT, (raced_place if raced_place is not None else 9000) + 2)
+            # Tant que la ligne posée n'est pas validée, l'écriture du serveur, qui la compte sous verrou, l'attend :
+            # aucun verdict ne doit arriver.
+            try:
+                early = a.read_armory(CMD_DEPOSIT, timeout=FORGE_HOLD_S)[0]
+            except TimeoutError:
+                early = None
+            forge.commit()
+            v = early if early is not None else a.read_armory(CMD_DEPOSIT)[0]
+        finally:
+            forge.rollback()
+            forge.close()
+        check(early is None, "avant que la ligne posée soit validée, aucun verdict : l'écriture du serveur l'attend", early)
+        check(v["result"] == "COSTUMES_FULL" and v["pieces"] == [] and bag_place(a, "%d " % LOT14_RACED)[0] is not None,
+              "la base juge de nouveau : COSTUMES_FULL, et le costume reste au sac", v)
+        check(family_rows(cur) == (LOT14_PIECES + 2, LOT14_COSTUME_CAP + 4), "la table : la seule ligne posée, aucune du dépôt", family_rows(cur))
+
+        print("\n— Porter un set : les pièces remplacées que l'étagère pleine retient le disent —")
+        def glasses_worn():
+            """Où chaque exemplaire du costume des lunettes est porté, 0 s'il est au sac sans l'être."""
+            return sorted(s[1] for s in bag_state(a).values() if s[0].startswith("%d " % COSTUME_GLASSES))
+
+        a.command("@item 1201 1")
+        a.command("@item %d 1" % COSTUME_GLASSES)
+        a.drain(0.5)
+        a.wear(bag_place(a, "1201 +0")[0], EQP_HAND_R)
+        a.wear(bag_place(a, "%d " % COSTUME_GLASSES)[0], COSTUME_GLASSES_PLACE)
+        worn = (bag_place(a, "1201 +0")[1], glasses_worn())
+        check(worn == (EQP_HAND_R, [COSTUME_GLASSES_PLACE]), "le personnage porte une dague neuve et des lunettes neuves, aux places du set", worn)
+        caps(LOT14_PIECES + 3, LOT14_COSTUME_CAP + 4)
+        time.sleep(SET_PACE_S)
+        v = a.set_cmd(CMD_SET_WEAR, photo_set | SET_WEAR_STORE_REPLACED)
+        check(v["result"] == "OK" and v["count"] == 2 and v["remaining"] == 0 and set_wear_kept(v) == (photo_set, 1, "COSTUMES_FULL"),
+              "porter le set, place pour une pièce, pas pour un costume : OK, et le verdict dit 1 pièce remplacée restée, COSTUMES_FULL", (v, set_wear_kept(v)))
+        check(bag_place(a, "1201 +0")[0] is None and glasses_worn() == [0, COSTUME_GLASSES_PLACE] and family_rows(cur) == (LOT14_PIECES + 3, LOT14_COSTUME_CAP + 4),
+              "la dague remplacée est rangée ; les lunettes remplacées sont au sac, ôtées", (glasses_worn(), family_rows(cur)))
+        caps(LOT14_PIECES + 3, LOT14_COSTUME_CAP + 5)
+        a.wear(next(p for p, s in bag_state(a).items() if s[0].startswith("%d " % COSTUME_GLASSES) and s[1] == 0), COSTUME_GLASSES_PLACE)
+        time.sleep(SET_PACE_S)
+        v = a.set_cmd(CMD_SET_WEAR, look_set | SET_WEAR_STORE_REPLACED)
+        check(v["result"] == "OK" and v["piece_no"] == look_set and glasses_worn() == [COSTUME_GLASSES_PLACE],
+              "tout ce que le set remplace entre : le verdict porte le seul numéro du set, comme avant", (v, set_wear_kept(v), glasses_worn()))
+        check(family_rows(cur) == (LOT14_PIECES + 3, LOT14_COSTUME_CAP + 5), "la table : le costume remplacé a sa ligne", family_rows(cur))
+
+        print("\n— Une armurerie pleine des deux familles part entière —")
+        import armory_bench  # noqa: PLC0415 — le banc importe ce module : l'importer en tête ferait une boucle
+        accounts, chars = test_ids(cur)
+        account_b = accounts[ACCOUNTS[1][0]]
+        armory_bench.seed(cur, MAX_CEILING, account_b, chars[account_b], costumes=MAX_CEILING)
+        caps(MAX_CEILING, MAX_CEILING)
+        a.send_armory(CMD_CLOSE)
+        a.drain(0.5)
+        time.sleep(LOOKS_PACE_S)
+        v, start, entries, end, frames = a.open_armory()
+        full = 2 * MAX_CEILING
+        check(v["result"] == "OK" and start is not None and start["total"] == full and end == full and len(entries) == full,
+              "ouvrir : %d entrées annoncées, reçues et confirmées" % full, (v["result"], start and start["total"], end, len(entries)))
+        check(sum(1 for e in entries if e["flags"] & ENTRY_COSTUME) == MAX_CEILING and [e["piece_no"] for e in entries] == list(range(1, full + 1)),
+              "%d sous le drapeau « costume », toutes dans l'ordre des numéros" % MAX_CEILING, "")
+        check(frames and max(len(f) for f in frames) <= MAX_FRAME and sum(len(f) for f in frames) == len(frames) * 6 + full * ENTRY_SIZE,
+              "%d trames de %d octets au plus, %d octets de liste" % (len(frames), MAX_FRAME, sum(len(f) for f in frames)), [len(f) for f in frames])
+    finally:
+        caps(DEFAULT_MAX_PIECES, DEFAULT_MAX_COSTUMES)
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
+UPGRADE_COSTUME = REPO / "sql-files/upgrade_armory_costume.sql"
+# Les lignes que le démarrage doit reclasser : (piece_no, objet, famille écrite, famille attendue, ce qu'elle éprouve).
+BOOT_PROBES = [
+    (9601, LOOK_BATCH[0], 0, 1, "un costume écrit pièce devient costume"),
+    (9602, SHIRT, 1, 0, "une chemise écrite costume devient pièce"),
+    (9603, GONE_ITEM, 1, 1, "un objet absent de la base d'objets garde sa famille, costume"),
+    (9604, GONE_ITEM, 0, 0, "un objet absent de la base d'objets garde sa famille, pièce"),
+    (9605, GONE_ITEM, 7, 1, "une famille hors de 0 et 1 devient costume, même d'un objet inconnu"),
+    (9606, SHIRT, 2, 0, "une famille hors de 0 et 1 se juge ensuite contre la base d'objets"),
+]
+
+
+def cmd_lot14_boot(args):
+    """Le démarrage et la colonne des familles. `break` la retire : le map-server doit REFUSER de démarrer, ce que
+    constate le script qui le lance. `restore` la rend par sql-files/upgrade_armory_costume.sql et pose des lignes à
+    la famille fausse ; `check`, une fois le map-server démarré, vérifie qu'il les a reclassées, puis les retire."""
+    conn = db_connect()
+    cur = conn.cursor()
+    cur.execute("SELECT DATABASE()")
+    if cur.fetchone()[0] != "rathena-test":
+        sys.exit("lot14-boot ne touche que la base d'essai")
+    cur.execute("SHOW COLUMNS FROM `armory_piece`")
+    has_column = "costume" in [r[0] for r in cur.fetchall()]
+    if args.stage == "break":
+        if not has_column:
+            sys.exit("la colonne `costume` manque déjà : lancer `lot14-boot restore`")
+        cur.execute("ALTER TABLE `armory_piece` DROP KEY `family`, DROP COLUMN `costume`")
+        print("`armory_piece`.`costume` est retirée : le map-server doit refuser de démarrer. Puis : lot14-boot restore")
+        return 0
+    if args.stage == "restore":
+        text = UPGRADE_COSTUME.read_text(encoding="latin-1")
+        cur.execute("\n".join(line for line in text.splitlines() if not line.startswith("--")).strip().rstrip(";"))
+        cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` IN %s", (USER_OTHER, [p[0] for p in BOOT_PROBES]))
+        for piece_no, nameid, written, _wanted, _label in BOOT_PROBES:
+            cur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `costume`, `identify`, `unique_id`)"
+                        " VALUES (%s, %s, 0, %s, %s, 1, %s)", (USER_OTHER, piece_no, nameid, written, UID_BASE + 0x1600 + piece_no))
+        print("colonne `costume` %s, %d lignes à la famille fausse posées. Lancer le map-server, puis : lot14-boot check"
+              % ("déjà là" if has_column else "rendue", len(BOOT_PROBES)))
+        return 0
+    check = Check()
+    cur.execute("SHOW CREATE TABLE `armory_piece`")
+    schema = cur.fetchone()[1]
+    check("`costume` tinyint(3) unsigned NOT NULL DEFAULT 0" in schema and "KEY `family` (`user_id`,`costume`)" in schema,
+          "le schéma porte la colonne et son index, tels que le fichier de mise à jour les écrit", schema)
+    for piece_no, nameid, written, wanted, label in BOOT_PROBES:
+        cur.execute("SELECT `costume` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_OTHER, piece_no))
+        got = cur.fetchone()
+        check(got is not None and got[0] == wanted, "%s (objet %d, écrite %d)" % (label, nameid, written), got)
+    cur.execute("SELECT COUNT(*) FROM `armory_piece` WHERE `costume` NOT IN (0, 1)")
+    check(cur.fetchone()[0] == 0, "plus aucune ligne de la table hors de 0 et 1", "")
+    cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` IN %s", (USER_OTHER, [p[0] for p in BOOT_PROBES]))
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -4270,6 +4629,10 @@ def main():
     sub.add_parser("lot4c").set_defaults(func=cmd_lot4c)
     sub.add_parser("lot12").set_defaults(func=cmd_lot12)
     sub.add_parser("lot4s").set_defaults(func=cmd_lot4s)
+    sub.add_parser("lot14").set_defaults(func=cmd_lot14)
+    family_boot = sub.add_parser("lot14-boot")
+    family_boot.add_argument("stage", choices=("break", "restore", "check"))
+    family_boot.set_defaults(func=cmd_lot14_boot)
     broken =sub.add_parser("lot4c-boot")
     broken.add_argument("stage", choices=("break", "restore"))
     broken.set_defaults(func=cmd_lot4c_boot)

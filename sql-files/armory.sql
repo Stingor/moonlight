@@ -69,6 +69,14 @@
 -- `created_at`                          : la creation de la ligne.
 -- `moved_at`                            : le dernier changement d'etat.
 --
+-- ── LES DEUX PLAFONDS ───────────────────────────────────────────────────────
+--
+-- `costume` = 1 : l'objet se porte a un emplacement de costume. La ligne compte
+-- sous `armory_max_costumes`, les autres sous `armory_max_pieces` (sorties
+-- comprises dans les deux cas). Le map-server l'ecrit avec l'objet, la reecrit
+-- quand une piece revient sous un autre objet, et la relit au demarrage contre
+-- sa base d'objets. L'index `family` sert les deux comptes.
+--
 -- ── LES SETS ────────────────────────────────────────────────────────────────
 --
 -- Un set est un nom et des places ; chaque place cite une piece par son
@@ -100,6 +108,13 @@
 --     `last_set_no` int(11) unsigned NOT NULL DEFAULT 0;
 -- La requete echoue sans rien changer (erreur 1060) si la colonne existe : la
 -- forme `ADD COLUMN IF NOT EXISTS` n'existe que sous MariaDB, pas sous MySQL.
+-- Une base qui porte deja `armory_piece` sans les deux plafonds recoit sa
+-- colonne par sql-files/upgrade_armory_costume.sql, rejouable, ou par la
+-- requete qui suit ; le map-server classe les lignes en place a son demarrage
+-- suivant, et REFUSE de demarrer sans elle :
+--   ALTER TABLE `armory_piece`
+--     ADD COLUMN `costume` tinyint(3) unsigned NOT NULL DEFAULT 0 AFTER `nameid`,
+--     ADD KEY `family` (`user_id`,`costume`);
 --
 
 CREATE TABLE IF NOT EXISTS `armory_account` (
@@ -114,6 +129,7 @@ CREATE TABLE IF NOT EXISTS `armory_piece` (
   `piece_no`          int(11) unsigned     NOT NULL,
   `state`             tinyint(3) unsigned  NOT NULL DEFAULT 0,
   `nameid`            int(10) unsigned     NOT NULL DEFAULT 0,
+  `costume`           tinyint(3) unsigned  NOT NULL DEFAULT 0,
   `identify`          smallint(6)          NOT NULL DEFAULT 0,
   `refine`            tinyint(3) unsigned  NOT NULL DEFAULT 0,
   `attribute`         tinyint(4) unsigned  NOT NULL DEFAULT 0,
@@ -148,7 +164,8 @@ CREATE TABLE IF NOT EXISTS `armory_piece` (
   `moved_at`          datetime             NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`user_id`,`piece_no`),
   UNIQUE KEY `user_unique_id` (`user_id`,`unique_id`),
-  KEY `unique_id` (`unique_id`)
+  KEY `unique_id` (`unique_id`),
+  KEY `family` (`user_id`,`costume`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 CREATE TABLE IF NOT EXISTS `armory_set` (

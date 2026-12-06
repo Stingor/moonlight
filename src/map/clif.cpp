@@ -10334,12 +10334,51 @@ static_assert( sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_name::name ) == ARMORY_SET
 static constexpr size_t ARMORY_LIST_ENTRIES_PER_FRAME =
 	( INT16_MAX - sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST ) ) / sizeof( PACKET_ZC_MOONLIGHT_ARMORY_entry );
 
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST_START ) == 11, "le debut de la liste a change de taille : le client le decoupe a 11 octets avant les noms" );
+
+/// Les lignes qu'une armurerie tient d'ordinaire au plus : les deux plafonds à
+/// leur maximum en conf. Une ligne NEUVE passe sous le plafond de sa famille ;
+/// mais le reclassement du démarrage et la réforme d'une pièce qui revient
+/// changent la famille de lignes sans les juger, et baisser un plafond ne
+/// retire rien. Une armurerie dépasse donc cette somme quand la base d'objets
+/// change sous elle : la marge du budget ci-dessous, environ 220 Ko ou 3 000
+/// entrées, l'absorbe, et le tampon de 4 Mio au-delà.
+static constexpr size_t ARMORY_LIST_MAX_ENTRIES = ARMORY_MAX_PIECES_CEILING + ARMORY_MAX_COSTUMES_CEILING;
+
+static_assert( ARMORY_LIST_MAX_ENTRIES <= UINT16_MAX, "le compte des entrees de la liste tient sur 16 bits" );
+
+/// Ce qu'une ouverture écrit au pire dans le tampon d'envoi de la session, d'un
+/// seul tenant : rien ne part avant la fin de la commande. Le début et ses noms,
+/// les trames d'une armurerie pleine des deux familles, la fin, les sets en une
+/// trame, les looks neufs que l'ouverture annonce en une trame, le verdict.
+static constexpr size_t ARMORY_OPEN_MAX_BYTES =
+	sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST_START ) + UINT8_MAX * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST_START_holder ) +
+	( ARMORY_LIST_MAX_ENTRIES + ARMORY_LIST_ENTRIES_PER_FRAME - 1 ) / ARMORY_LIST_ENTRIES_PER_FRAME * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST ) +
+	ARMORY_LIST_MAX_ENTRIES * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_entry ) +
+	sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LIST_END ) + INT16_MAX + INT16_MAX + sizeof( PACKET_ZC_MOONLIGHT_ARMORY_VERDICT );
+
+/// Ce que l'ouverture peut occuper du tampon d'envoi. Au-delà de WFIFO_MAX
+/// (socket.cpp, 4 Mio), la connexion du client est fermée : l'ouverture en
+/// prend au plus le quart, la valeur de WFIFO_MAX chez rAthena, et laisse le
+/// reste à ce qui attendait déjà (une ouverture de coffre pèse ~300 Ko). La
+/// cadence laisse deux ouvertures se suivre avant que la première soit partie :
+/// ensemble, environ 1,6 Mio, encore sous les 4 Mio.
+static constexpr size_t ARMORY_OPEN_SEND_BUDGET = 1024 * 1024;
+
+static_assert( ARMORY_OPEN_MAX_BYTES <= ARMORY_OPEN_SEND_BUDGET,
+	"une armurerie pleine des deux familles ne tient plus dans le quart du tampon d'envoi : baisser ARMORY_MAX_PIECES_CEILING ou ARMORY_MAX_COSTUMES_CEILING" );
+
 /// Écrit l'entrée d'une pièce pour la session `sd`.
 /// @param bag_index la place du sac de `sd` qui porte la pièce, -1 si aucune
 /// @param holder le rang du nom de qui la tient, 0 si personne n'est nommé
 static void clif_moonclient_armory_entry( map_session_data& sd, PACKET_ZC_MOONLIGHT_ARMORY_entry& entry, const s_armory_piece& piece, int16 bag_index, uint8 holder ){
 	entry = {};
 	entry.piece_no = piece.piece_no;
+
+	// La famille est celle de la LIGNE : c'est elle que son plafond compte.
+	if( piece.family == ARMORY_FAMILY_COSTUME ){
+		entry.flags |= MOONLIGHT_ARMORY_ENTRY_COSTUME;
+	}
 
 	// Une pièce sortie n'a plus que sa place en base : dans le sac de la
 	// session, c'est l'objet du sac qui dit ce qu'elle est devenue.
@@ -10573,7 +10612,8 @@ static void clif_moonclient_armory_list( map_session_data& sd, const std::vector
 		p->packetType = HEADER_ZC_MOONLIGHT_ARMORY_LIST_START;
 		p->packetLength = static_cast<int16>( len );
 		p->total = static_cast<uint16>( total );
-		p->max_pieces = static_cast<uint16>( std::min( battle_config.armory_max_pieces, static_cast<int32>( UINT16_MAX ) ) );
+		p->max_pieces = static_cast<uint16>( std::min( armory_family_max( ARMORY_FAMILY_PIECE ), static_cast<uint32>( UINT16_MAX ) ) );
+		p->max_costumes = static_cast<uint16>( std::min( armory_family_max( ARMORY_FAMILY_COSTUME ), static_cast<uint32>( UINT16_MAX ) ) );
 		p->holder_count = static_cast<uint8>( holder_names.size() );
 
 		for( size_t i = 0; i < holder_names.size(); i++ ){
@@ -10713,13 +10753,13 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
 			return 7;
 		case MOONLIGHT_ARMORY_CMD_SET_PLACE:      // le set lu deux fois, la pièce, deux écritures, une ligne supprimée, journal
 			return 9;
-		case MOONLIGHT_ARMORY_CMD_SET_CREATE:     // photographié : une lecture, un numéro et une écriture pour toutes les pièces portées
+		case MOONLIGHT_ARMORY_CMD_SET_CREATE:     // photographié : une lecture, un numéro et une écriture pour toutes les pièces portées, une relecture si un plafond la refuse
 			return ( arg & MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN ) != 0 ? 12 : 6;
 		case MOONLIGHT_ARMORY_CMD_SET_TAKE:       // une écriture par pièce, et cinq requêtes autour
 			return 20;
 		case MOONLIGHT_ARMORY_CMD_SET_STORE:
 			return 20 + LOOKS;
-		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN: // une écriture par pièce qui REVIENT, les pièces neuves d'une seule
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN: // une écriture par pièce qui REVIENT, les pièces neuves d'une par famille
 			return 28 + LOOKS;
 		case MOONLIGHT_ARMORY_CMD_SET_WEAR:       // prendre, puis ranger d'un lot ce qui est remplacé
 			return ( arg & MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ) != 0 ? 36 + LOOKS : 20;
@@ -10988,7 +11028,17 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 			}
 
 			clif_moonclient_armory_changes( *sd, changes );
-			clif_moonclient_armory_verdict( *sd, cmd, result, arg, set_no, changes.moved, changes.left );
+
+			// SET_WEAR dit, au-dessus du numéro du set, les pièces remplacées
+			// que l'armurerie n'a pas prises : le set est porté, OK garde son sens.
+			uint32 verdict_no = set_no;
+
+			if( cmd == MOONLIGHT_ARMORY_CMD_SET_WEAR && result == ARMORY_OK && changes.replaced_kept != 0 ){
+				verdict_no |= std::min<uint32>( changes.replaced_kept, UINT8_MAX ) << MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT;
+				verdict_no |= static_cast<uint32>( changes.replaced_result ) << MOONLIGHT_ARMORY_SET_WEAR_KEPT_RESULT_SHIFT;
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, verdict_no, changes.moved, changes.left );
 			break;
 		}
 

@@ -133,7 +133,49 @@ enum e_armory_result : uint8 {
 	ARMORY_SETS_FULL,      ///< le plafond de sets est atteint
 	ARMORY_BAD_NAME,       ///< nom de set vide, mal formé ou porteur d'un caractère de contrôle
 	ARMORY_BAD_PLACE,      ///< la place n'existe pas, ou la pièce ne s'y porte pas
+	ARMORY_COSTUMES_FULL,  ///< le plafond de costumes est atteint
 };
+
+/**
+ * ── LES DEUX FAMILLES ───────────────────────────────────────────────────────
+ *
+ * Les costumes ont leur propre plafond (armory_max_costumes), pour qu'un
+ * collectionneur ne prenne pas la place de son équipement : armory_max_pieces
+ * ne compte que ce qui n'est pas un costume. Chaque ligne porte sa famille
+ * (colonne `costume`), écrite avec l'objet et relue au démarrage contre la base
+ * d'objets : c'est elle que comptent les plafonds, dans la requête même qui
+ * fait entrer une ligne.
+ *
+ * Un geste qui fait entrer les deux familles juge chacune sous son plafond :
+ * l'une pleine n'arrête pas l'autre. Son verdict dit ARMORY_FULL si une pièce
+ * a buté sur le plafond des pièces, sinon ARMORY_COSTUMES_FULL si un costume a
+ * buté sur le sien. Seule la photographie d'un set reste d'un bloc : une
+ * famille pleine la refuse entière.
+ */
+enum e_armory_family : uint8 {
+	ARMORY_FAMILY_PIECE = 0,   ///< tout ce qui n'est pas un costume
+	ARMORY_FAMILY_COSTUME = 1, ///< écrit tel quel dans la colonne `costume`
+	ARMORY_FAMILY_COUNT
+};
+
+/// Les plus hautes valeurs que la conf admet pour armory_max_pieces et
+/// armory_max_costumes. Leur somme borne la liste qu'une ouverture envoie d'un
+/// coup : clif.cpp vérifie qu'elle tient dans le tampon d'envoi.
+#define ARMORY_MAX_PIECES_CEILING 5000
+#define ARMORY_MAX_COSTUMES_CEILING 5000
+
+struct item_data;
+
+/// Un costume est une armure qui se porte à un emplacement de costume. C'est
+/// la définition du plafond des costumes ET celle du catalogue des looks.
+bool armory_is_costume( const struct item_data* id );
+/// La famille d'un objet, lue dans la base d'objets ; un objet inconnu n'est
+/// pas un costume.
+e_armory_family armory_family_of( t_itemid nameid );
+/// Le plafond de cette famille, tel que la conf le règle à l'instant.
+uint32 armory_family_max( e_armory_family family );
+/// Le verdict d'un geste que le plafond de cette famille arrête.
+e_armory_result armory_family_full( e_armory_family family );
 
 /// Une ligne de `armory_piece`.
 struct s_armory_piece {
@@ -145,6 +187,8 @@ struct s_armory_piece {
 	uint32 stored_by_char;
 	uint32 holder_account; ///< 0 tant qu'elle est rangée ; en transit, le compte du personnage dont le sac tranche
 	uint32 holder_char;
+	/// La famille que la ligne porte, celle que son plafond compte.
+	e_armory_family family;
 	/// Le nom du personnage `holder_char`. Seule armory_list() le lit ; vide
 	/// quand la pièce est rangée ou que le personnage n'existe plus.
 	char holder_name[NAME_LENGTH];
@@ -210,16 +254,20 @@ e_armory_result armory_deposit_piece( map_session_data* sd, uint32 piece_no, s_a
  * Range l'équipement du sac que le personnage ne porte pas et que l'armurerie
  * accepte, `max_pieces` pièces au plus, puis sauvegarde le sac une fois.
  *
- * D'un lot : une lecture pour tout le sac, un numéro et une écriture pour
- * toutes les pièces neuves, une écriture par pièce qui revient à sa ligne.
+ * D'un lot : une lecture pour tout le sac, un numéro pour toutes les pièces
+ * neuves et une écriture par famille qui en a, une écriture par pièce qui
+ * revient à sa ligne.
  *
  * Une pièce refusée pour elle-même (un doublon) reste au sac sans arrêter le
- * lot ni compter dans `remaining`. Une pièce que le plafond retient rend
- * ARMORY_FULL ; une ligne que la base écarte sans que ce soit un doublon ni le
+ * lot ni compter dans `remaining`. Une pièce que le plafond de sa famille
+ * retient reste au sac, compte dans `remaining` sans prendre de place dans le
+ * lot, et rend ARMORY_FULL ou ARMORY_COSTUMES_FULL : l'autre famille se range
+ * quand même. Une ligne que la base écarte sans que ce soit un doublon ni le
  * plafond rend ARMORY_FAIL et laisse une anomalie au journal.
  *
  * @param stored reçoit les lignes des pièces rangées
- * @param remaining reçoit le nombre de pièces acceptables restées au sac
+ * @param remaining reçoit le nombre de pièces acceptables restées au sac,
+ *   celles que leur plafond retient comprises
  * @return ARMORY_OK, ou ce qui a arrêté le balayage
  */
 e_armory_result armory_deposit_unworn( map_session_data* sd, uint16 max_pieces, std::vector<s_armory_piece>& stored, uint16& remaining );
@@ -338,6 +386,8 @@ struct s_armory_set_changes {
 	std::vector<uint32> gone;           ///< les numéros dont la ligne est partie
 	uint16 moved = 0;                   ///< les pièces que le geste a déplacées ou habillées
 	uint16 left = 0;                    ///< les pièces du set que le geste a laissées : absentes, refusées
+	uint16 replaced_kept = 0;           ///< SET_WEAR : les pièces remplacées que l'armurerie n'a pas prises, restées au sac
+	e_armory_result replaced_result = ARMORY_OK; ///< SET_WEAR : ce qui les a retenues, ARMORY_OK si aucune ne l'est
 };
 
 /// Lit tous les sets du compte Moonlight de la session, par rang puis numéro.
@@ -396,7 +446,10 @@ e_armory_result armory_set_take( map_session_data* sd, uint16 set_no, s_armory_s
  * elle est déplacée, pas laissée.
  *
  * @param store_replaced les pièces que le set a fait retirer vont à
- *   l'armurerie, d'un lot, si elle les accepte ; sinon elles restent au sac
+ *   l'armurerie, d'un lot, si elle les accepte ; sinon elles restent au sac,
+ *   comptées dans `changes.replaced_kept`, et `changes.replaced_result` dit ce
+ *   qui les a retenues (ARMORY_FULL, ARMORY_COSTUMES_FULL, ARMORY_FAIL). Le set
+ *   est porté quand même : le geste rend ARMORY_OK.
  */
 e_armory_result armory_set_wear( map_session_data* sd, uint16 set_no, bool store_replaced, s_armory_set_changes& changes );
 
@@ -565,8 +618,8 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
  *
  * Un LOOK est une apparence de costume : une coiffe ou une cape, et son sprite.
  * Les costumes du même sprite ne font qu'UN look ; un costume sans sprite est
- * un look à lui seul. Le catalogue se tire de la base d'objets : toute armure
- * qui se porte à un emplacement de costume.
+ * un look à lui seul. Le catalogue se tire de la base d'objets : tout costume
+ * (armory_is_costume) que le storage accepte.
  *
  * Un look S'OUVRE la première fois qu'un de ses costumes est RANGÉ dans
  * l'armurerie, et reste acquis au compte Moonlight : la pièce peut repartir.

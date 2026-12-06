@@ -6355,7 +6355,7 @@ DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, 0x0f79);
 
 // Les commandes du CZ 0x0F7A. ⚠ Valeurs sur le fil : on AJOUTE en fin.
 enum e_moonlight_armory_cmd : uint8 {
-	MOONLIGHT_ARMORY_CMD_OPEN = 0,       ///< prendre l'armurerie et en recevoir la liste ; `arg` ignoré
+	MOONLIGHT_ARMORY_CMD_OPEN = 0,       ///< prendre l'armurerie et en recevoir la liste ; `arg` = numéro de l'ouverture, choisi par le client, jamais nul, que le serveur ne lit pas et rend tel quel dans tous les verdicts de cette ouverture (refus et TOO_FAST compris) : le client y rattache chaque réponse
 	MOONLIGHT_ARMORY_CMD_CLOSE,          ///< la rendre ; `arg` ignoré, AUCUNE réponse
 	MOONLIGHT_ARMORY_CMD_DEPOSIT,        ///< arg = place du sac, numérotée comme dans les trames d'objets
 	MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE,  ///< arg = piece_no d'une pièce SORTIE, que le serveur cherche dans le sac de l'émetteur
@@ -6380,6 +6380,13 @@ enum e_moonlight_armory_cmd : uint8 {
 //   (sinon elles restent au sac).
 #define MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN 0x100
 #define MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED 0x10000
+// Le `piece_no` du verdict de SET_WEAR : le numéro du set sur ses 16 bits bas,
+// puis, des pièces que le set a remplacées et que l'armurerie n'a pas prises,
+// leur nombre (octet 2) et ce qui les a retenues (octet 3, e_armory_result :
+// FULL, COSTUMES_FULL ou FAIL ; FULL d'abord si les deux étagères sont pleines).
+// Les deux octets valent 0 si tout est rangé ou si le drapeau manque.
+#define MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT 16
+#define MOONLIGHT_ARMORY_SET_WEAR_KEPT_RESULT_SHIFT 24
 
 // Où est une pièce, pour QUI REÇOIT l'entrée.
 enum e_moonlight_armory_where : uint8 {
@@ -6390,6 +6397,7 @@ enum e_moonlight_armory_where : uint8 {
 
 enum e_moonlight_armory_entry_flag : uint8 {
 	MOONLIGHT_ARMORY_ENTRY_WEARABLE = 0x01, ///< le personnage connecté peut la porter : job, niveau, sexe
+	MOONLIGHT_ARMORY_ENTRY_COSTUME = 0x02,  ///< la ligne compte sous le plafond des costumes (`max_costumes`), sinon sous celui des pièces
 };
 
 // CZ (client -> server): une commande. VARIABLE, 9 octets au moins.
@@ -6398,6 +6406,13 @@ enum e_moonlight_armory_entry_flag : uint8 {
 //   DEPOSIT_UNWORN range au plus MOONLIGHT_ARMORY_UNWORN_BATCH pièces et dit
 //   dans son verdict combien restent : le client la renvoie tant qu'il en
 //   reste et que le lot précédent a rangé quelque chose.
+//   Les costumes ont leur plafond, à part de celui des pièces : un dépôt
+//   refusé par celui des costumes rend COSTUMES_FULL (28), par celui des
+//   pièces FULL (12). DEPOSIT_UNWORN juge chaque pièce sous le plafond de sa
+//   famille : l'une pleine n'empêche pas l'autre de se ranger ; ce qu'un
+//   plafond retient reste au sac et compte dans `remaining`, et le verdict
+//   dit FULL si une pièce a buté, sinon COSTUMES_FULL si un costume a buté.
+//   SET_CREATE photographié reste d'un bloc : une famille pleine le refuse.
 //   ⚠ Une commande hors cadence reçoit TOO_FAST, mais ce verdict a lui-même
 //   une cadence (deux par seconde) : un client qui inonde n'obtient plus rien,
 //   et lève de lui-même l'attente d'une commande restée sans verdict.
@@ -6471,11 +6486,16 @@ struct PACKET_ZC_MOONLIGHT_ARMORY_entry {
 	struct EQUIPITEM_INFO item;
 } __attribute__((packed));
 
-// ZC (server -> client): le DÉBUT de la liste. VARIABLE.
-// Layout: [packetType:2][packetLength:2][total:2][max_pieces:2][holder_count:1]
+// ZC (server -> client): le DÉBUT de la liste. VARIABLE, 11 octets au moins.
+// Layout: [packetType:2][packetLength:2][total:2][max_pieces:2][max_costumes:2][holder_count:1]
 //         puis holder_count * [name:24]
-//   total        : le nombre d'entrées que les 0x0F7C vont porter.
-//   max_pieces   : le plafond de pièces du compte Moonlight.
+//   total        : le nombre d'entrées que les 0x0F7C vont porter, les deux
+//                  familles ensemble.
+//   max_pieces   : le plafond des pièces qui ne sont pas des costumes.
+//   max_costumes : le plafond des costumes. Chaque plafond compte les lignes
+//                  de sa famille, sorties comprises ; une entrée dit la sienne
+//                  par MOONLIGHT_ARMORY_ENTRY_COSTUME, et le client compte
+//                  chaque famille par ses entrées et ses différences.
 //   holder_count : les noms de qui tient une pièce WHERE_AWAY ; le rang d'un
 //                  nom (1 pour le premier) est le `holder` des entrées.
 // Le client vide sa liste en le recevant.
@@ -6488,6 +6508,7 @@ struct PACKET_ZC_MOONLIGHT_ARMORY_LIST_START {
 	int16 packetLength;
 	uint16 total;
 	uint16 max_pieces;
+	uint16 max_costumes;
 	uint8 holder_count;
 	struct PACKET_ZC_MOONLIGHT_ARMORY_LIST_START_holder holders[];
 } __attribute__((packed));
@@ -6543,7 +6564,9 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //   piece_no  : la pièce du geste, 0 s'il n'en a pas (ouverture, lot, refus
 //               d'un dépôt par place). Pour une commande de set, le NUMÉRO DU
 //               SET : celui que SET_CREATE vient de créer, celui visé sinon ;
-//               0 après un refus de SET_CREATE.
+//               0 après un refus de SET_CREATE. SET_WEAR y ajoute, au-dessus
+//               de ses 16 bits, les pièces remplacées restées au sac
+//               (MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT et _KEPT_RESULT_SHIFT).
 //   count     : OPEN, les entrées de la liste ; DEPOSIT_UNWORN, les pièces
 //               rangées par ce lot ; 1 pour un dépôt ou un retrait fait ;
 //               SET_CREATE, les places photographiées ; SET_TAKE, SET_WEAR et

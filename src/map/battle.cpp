@@ -17,6 +17,7 @@
 #include <common/timer.hpp>
 #include <common/utils.hpp>
 
+#include "armory.hpp" // [Stingor] ARMORY_MAX_PIECES_CEILING, ARMORY_MAX_COSTUMES_CEILING
 #include "atcommand.hpp"
 #include "battleground.hpp"
 #include "chrif.hpp"
@@ -8759,7 +8760,8 @@ static const struct _battle_data {
 	{ "area_size",                          &battle_config.area_size,                       14,     0,      INT_MAX,        },
 	{ "moonclient_area_size",               &battle_config.moonclient_area_size,            40,     0,      128,            },
 	{ "moonclient_style_atelier",           &battle_config.moonclient_style_atelier,        0,      0,      1,              },
-	{ "armory_max_pieces",                  &battle_config.armory_max_pieces,               3000,   0,      5000,           },
+	{ "armory_max_pieces",                  &battle_config.armory_max_pieces,               3000,   0,      ARMORY_MAX_PIECES_CEILING,      }, // [Stingor]
+	{ "armory_max_costumes",                &battle_config.armory_max_costumes,             3500,   0,      ARMORY_MAX_COSTUMES_CEILING,    }, // [Stingor]
 	{ "armory_max_sets",                    &battle_config.armory_max_sets,                 60,     0,      250,            },
 	{ "script_reissue_unique_id",           &battle_config.script_reissue_unique_id,        1,      0,      1,              },
 	{ "zeny_from_mobs",                     &battle_config.zeny_from_mobs,                  0,      0,      1,              },
