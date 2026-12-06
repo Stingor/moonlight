@@ -2925,7 +2925,7 @@ Body:
 #
 # Un look s'ouvre la premiere fois qu'un costume est RANGE dans l'armurerie
 # (voir src/map/armory.hpp), et reste acquis au compte Moonlight. Plusieurs
-# costumes du meme sprite ne font qu'un look : 2 826 looks au 2026-12-05.
+# costumes du meme sprite ne font qu'un look : 2 820 looks au 2026-12-06.
 #
 # Le groupe Armory_Look lit sd->armory_look_count LUI-MEME, comme Card_Album
 # lit l'album : le compteur est absolu, le rattrapage de la connexion le donne

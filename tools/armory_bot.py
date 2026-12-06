@@ -48,7 +48,13 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             dépôt d'un costume et pas au second, par sprite, reste acquis après
             le retrait, se voit de tout le compte Moonlight et de lui seul ; un
             client qui ne demande pas la collection ne reçoit rien de neuf ; le
-            rattrapage du staff, les paliers de succès. Une minute et demie.
+            rattrapage du staff ; l'autre session du compte qui apprend un
+            look aussitôt ; une collection illisible à la connexion et à
+            l'ouverture, qui ne fait pas annoncer un look déjà acquis ; une
+            écriture de look en échec dont la ligne existe quand même ; les
+            paliers de succès. Trois minutes. Rend `armory_look` illisible un
+            instant, en renommant une colonne qu'il rétablit, et y tient une
+            ligne LOCK_WAIT_S secondes : le map-server est gelé pendant ce temps.
   lot4s     la relecture du chemin de connexion : le staff ne dit pas « rangée »
             d'un identifiant qui existe encore, l'autre objet d'une ligne à
             trancher n'est pas une alerte, un sac refusé n'efface ni délais de
@@ -3745,13 +3751,60 @@ LOOK_UID = UID_BASE + 0x1200
 LOOK_STALE_B, LOOK_STALE_A = 19572, 15825
 LOOK_STALE = min(LOOK_STALE_B, LOOK_STALE_A)  # le représentant de leur look
 LOOK_NO_STORAGE = 31537  # un costume que sa fiche interdit de déposer : hors du catalogue
+# La relecture en échec : une coiffe au sac d'ArmTestB, sa jumelle au sac d'ArmTestA.
+LOOK_BLIND_B, LOOK_BLIND_A = 18740, 31900
+LOOK_BLIND = min(LOOK_BLIND_B, LOOK_BLIND_A)
+LOOK_ELSEWHERE = 18742  # une coiffe qu'ArmTestA range sous les yeux d'ArmTestB
+BLIND_COLUMN = "char_id_lot12"  # le nom que prend `armory_look`.`char_id` le temps de faire échouer les lectures
+# L'écriture dont la réponse se perd : deux coiffes du même sprite, au sac d'ArmTestA.
+LOOK_LOST, LOOK_LOST_TWIN = 18741, 31583
+
+
+class LookHold:
+    """Écrit, dans une transaction tenue ouverte, la ligne de `armory_look` qu'un dépôt va écrire : l'écriture du serveur
+    attend LOCK_WAIT_S secondes puis ÉCHOUE. En sortant, la transaction est VALIDÉE : la ligne existe, et le serveur la
+    croit non écrite — une réponse perdue après une écriture réussie."""
+
+    def __init__(self, user_id, nameid, account_id, char_id):
+        self.row = (user_id, nameid, account_id, char_id)
+        self.conn = None
+
+    def __enter__(self):
+        self.conn = pymysql.connect(charset="latin1", autocommit=False, **db_settings())
+        cur = self.conn.cursor()
+        cur.execute("SELECT DATABASE()")
+        if cur.fetchone()[0] != "rathena-test":
+            raise RuntimeError("la ligne ne se tient que dans la base d'essai")
+        cur.execute("INSERT INTO `armory_look` (`user_id`, `nameid`, `account_id`, `char_id`) VALUES (%s, %s, %s, %s)", self.row)
+        return self
+
+    def __exit__(self, *_exc):
+        self.conn.commit()
+        self.conn.close()
+        return False
 ACHIEVEMENT_FIRST_LOOK, ACHIEVEMENT_TEN_LOOKS, ACHIEVEMENT_25_LOOKS = 900020, 900021, 900022
+
+
+def blind_restore(cur):
+    """Rend à `armory_look` la colonne `char_id` que la relecture en échec lui ôte, si un scénario interrompu l'a laissée ainsi."""
+    cur.execute("SHOW COLUMNS FROM `armory_look` LIKE %s", (BLIND_COLUMN,))
+    if cur.fetchone():
+        cur.execute("ALTER TABLE `armory_look` RENAME COLUMN `%s` TO `char_id`" % BLIND_COLUMN)
+
+
+def blind_break(cur):
+    """Ôte à `armory_look` sa colonne `char_id` : toute lecture de la collection échoue jusqu'à blind_restore."""
+    cur.execute("SELECT DATABASE()")
+    if "test" not in cur.fetchone()[0]:
+        sys.exit("la relecture en échec ne touche que la base d'essai")
+    cur.execute("ALTER TABLE `armory_look` RENAME COLUMN `char_id` TO `%s`" % BLIND_COLUMN)
 
 
 def clean_looks(cur, char_ids):
     """Retire ce que le lot 12 a laisse en base : les looks des comptes d'essai et les succès de leurs personnages."""
     cur.execute("SHOW TABLES LIKE 'armory_look'")
     if cur.fetchone():
+        blind_restore(cur)
         cur.execute("DELETE FROM `armory_look` WHERE `user_id` IN (%s, %s)", (USER_SHARED, USER_OTHER))
     if char_ids:
         cur.execute("DELETE FROM `achievement` WHERE `char_id` IN %s", (list(char_ids),))
@@ -3784,11 +3837,11 @@ def expected_looks():
     return sorted(looks)
 
 
-def looks_exchange(player, cmd, arg=0):
+def looks_exchange(player, cmd, arg=0, timeout=20):
     """Émet une commande et lit jusqu'à son verdict. Rend (verdict, [(opcode, octets)] reçus avant lui)."""
     player.send_armory(cmd, arg)
     player.trace = []
-    deadline = time.monotonic() + 20
+    deadline = time.monotonic() + timeout
     try:
         while time.monotonic() < deadline:
             got = player.wire.packet(0.5)
@@ -3872,6 +3925,14 @@ def cmd_lot12(_args=None):
                 (char_b, LOOK_STALE_B, LOOK_UID + 0x40))
     cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`, `favorite`) VALUES (%s, %s, 1, 1, %s, 1)",
                 (char_a, LOOK_STALE_A, LOOK_UID + 0x41))
+    # La relecture en échec et la session voisine : de même, en favori chez ArmTestA.
+    cur.execute("DELETE FROM `inventory` WHERE `char_id` IN %s AND `nameid` IN %s",
+                ([char_a, char_b], [LOOK_BLIND_A, LOOK_BLIND_B, LOOK_ELSEWHERE, LOOK_LOST, LOOK_LOST_TWIN]))
+    cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, %s, 1, 1, %s)",
+                (char_b, LOOK_BLIND_B, LOOK_UID + 0x42))
+    for offset, nameid in ((0x43, LOOK_BLIND_A), (0x44, LOOK_ELSEWHERE), (0x45, LOOK_LOST), (0x46, LOOK_LOST_TWIN)):
+        cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`, `favorite`) VALUES (%s, %s, 1, 1, %s, 1)",
+                    (char_a, nameid, LOOK_UID + offset))
     # Ce que le rattrapage du staff touchera hors des comptes d'essai : à défaire en partant.
     cur.execute("SELECT `user_id`, `nameid` FROM `armory_look` WHERE `user_id` NOT IN %s", (test_users,))
     foreign_before = set(cur.fetchall())
@@ -4092,6 +4153,76 @@ def cmd_lot12(_args=None):
     v, _ = looks_exchange(a, CMD_OPEN)
     v2, trace, total, acquired, entries, sound = looks(a)
     check(v["result"] == "OK" and v2["result"] == "OK" and acquired == 12 and sound, "ArmTestA rouvre et redemande : 12 acquis", (v2, acquired))
+
+    print("\n— L'autre session du compte apprend le look aussitôt —")
+    # ArmTestB est en jeu et a demandé la collection : son compteur de succès ne doit pas rester en arrière.
+    b.trace = []
+    b.drain(0.5)
+    b.trace = None
+    v, trace = deposit(a, LOOK_ELSEWHERE)
+    check(v["result"] == "OK" and parse_look_news(trace) == [(13, [LOOK_ELSEWHERE])], "ArmTestA range une coiffe : 0x0F85 (13 acquis)",
+          (v["result"], parse_look_news(trace)))
+    b.trace = []
+    b.drain(1.0)
+    told = parse_look_news(b.trace)
+    b.trace = None
+    check(told == [(13, [LOOK_ELSEWHERE])], "ArmTestB, en jeu sans tenir l'armurerie, relit et reçoit 0x0F85 (13 acquis) sans rien demander", told)
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+
+    print("\n— La relecture de l'ouverture échoue —")
+    v, _ = looks_exchange(b, CMD_OPEN)
+    v2, trace = deposit(b, LOOK_BLIND_B)
+    check(v["result"] == "OK" and v2["result"] == "OK" and parse_look_news(trace) == [(14, [LOOK_BLIND])],
+          "ArmTestB range une coiffe : 0x0F85 (14 acquis)", (v["result"], v2["result"], parse_look_news(trace)))
+    b.send_armory(CMD_CLOSE)
+    b.drain(0.5)
+    # ArmTestA revient pendant que la collection est illisible : ni sa connexion ni son ouverture ne la lisent.
+    a.cut()
+    gone = wait_char_offline(cur, char_a, 30)
+    blind_break(cur)
+    try:
+        a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+        v, _ = looks_exchange(a, CMD_OPEN)
+    finally:
+        blind_restore(cur)
+    check(gone and v["result"] == "OK", "collection illisible : ArmTestA se connecte et ouvre quand même l'armurerie, OK", (gone, v["result"]))
+    mark = log_last_id(cur)
+    v, trace = deposit(a, LOOK_BLIND_A)
+    lines = journal(mark)
+    check(v["result"] == "OK" and names(lines) == ["DEPOSIT"],
+          "la collection relisible, elle range la jumelle : pas de ligne LOOK — elle relit avant de se fier à ce qu'elle sait",
+          (v["result"], names(lines)))
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+    v, _ = looks_exchange(a, CMD_OPEN)
+    v2, trace, total, acquired, entries, sound = looks(a)
+    check(v2["result"] == "OK" and acquired == 14 and sound and flags_of(entries, LOOK_BLIND) == LOOK_ACQUIRED,
+          "LOOKS : 14 acquis, le look d'ArmTestB compris", (v2, acquired))
+
+    print("\n— L'écriture d'un look échoue, mais sa ligne est en base —")
+    mark = log_last_id(cur)
+    started = time.monotonic()
+    with LookHold(USER_SHARED, LOOK_LOST, account_a, char_a):
+        where, _ = bag_place(a, "%d " % LOOK_LOST)
+        time.sleep(PACE_S)
+        v, _ = looks_exchange(a, CMD_DEPOSIT, (where if where is not None else 9000) + 2, timeout=LOCK_WAIT_S + 40)
+    waited = time.monotonic() - started
+    lines = journal(mark)
+    check(v["result"] == "OK" and names(lines) == ["DEPOSIT"] and waited >= LOCK_WAIT_S - 5,
+          "ranger une coiffe pendant que sa ligne est tenue : OK, l'écriture du look échoue (verrou tenu %d s), pas de ligne LOOK" % LOCK_WAIT_S,
+          (v["result"], names(lines), round(waited)))
+    check((LOOK_LOST, account_a, char_a) in look_rows(cur, USER_SHARED), "la ligne est pourtant en base : la réponse s'est perdue",
+          look_rows(cur, USER_SHARED))
+    mark = log_last_id(cur)
+    v, _ = deposit(a, LOOK_LOST_TWIN)
+    lines = journal(mark)
+    check(v["result"] == "OK" and names(lines) == ["DEPOSIT"],
+          "elle range la jumelle : pas de ligne LOOK — l'échec l'a dite périmée, elle relit avant de se fier à ce qu'elle sait",
+          (v["result"], names(lines)))
+    v2, trace, total, acquired, entries, sound = looks(a)
+    check(v2["result"] == "OK" and acquired == 15 and sound and flags_of(entries, LOOK_LOST) == LOOK_ACQUIRED,
+          "LOOKS : 15 acquis, le look de la ligne perdue compris", (v2, acquired))
     a.send_armory(CMD_CLOSE)
     a.drain(0.5)
 
@@ -4109,7 +4240,7 @@ def cmd_lot12(_args=None):
     shared = done.get(USER_SHARED, {})
     check(offline and shared.get(ACHIEVEMENT_FIRST_LOOK) == (1, True) and shared.get(ACHIEVEMENT_TEN_LOOKS) == (10, True),
           "le compte Moonlight d'ArmTestA et d'ArmTestB a franchi les paliers 1 et 10", shared or "aucune ligne")
-    check(shared.get(ACHIEVEMENT_25_LOOKS) == (12, False), "le palier 25 compte 12 looks, pas 14 objets, et n'est pas franchi",
+    check(shared.get(ACHIEVEMENT_25_LOOKS) == (15, False), "le palier 25 compte 15 looks, pas 19 objets, et n'est pas franchi",
           shared.get(ACHIEVEMENT_25_LOOKS) or "aucune ligne")
     check(done.get(USER_OTHER, {}) == {}, "le compte Moonlight d'ArmTestC n'a aucun palier", done.get(USER_OTHER))
 

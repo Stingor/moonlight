@@ -15647,6 +15647,7 @@ void pc_scdata_received(map_session_data *sd) {
 	clif_weight_limit( sd );
 
 	sd->state.pc_loaded = true;
+	armory_look_loaded(sd); // [Stingor] les looks ouverts pendant le chargement comptent pour ses succès
 
 	if (sd->state.connect_new == 0 && sd->fd) { // Character already loaded map! Gotta trigger LoadEndAck manually.
 		sd->state.connect_new = 1;

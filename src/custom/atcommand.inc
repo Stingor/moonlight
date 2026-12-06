@@ -2886,7 +2886,9 @@ ACMD_FUNC(armory)
  * armurerie range ou que son journal dit avoir ete ranges. Rejouable. Il
  * tourne par tranches : le bilan arrive en une ligne, rester en jeu jusque-la.
  * ATTENTION : le catalogue des looks se batit au demarrage du map-server ;
- * @reloaditemdb ne le refait pas, un costume ajoute attend le redemarrage.
+ * @reloaditemdb ne le refait pas. Un costume ajoute n'est de la collection
+ * qu'apres le redemarrage, et ses depots d'ici la n'ouvrent rien : apres le
+ * redemarrage, relancer @armoryadmin looks.
  *------------------------------------------*/
 ACMD_FUNC(armoryadmin)
 {

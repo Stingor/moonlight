@@ -598,8 +598,16 @@ bool armory_look_enabled( void );
 const std::vector<s_armory_look>& armory_look_catalog( void );
 
 /// Relit en base les lignes du compte Moonlight de la session, et recompte ses
-/// looks. Faux si la base n'a pas répondu : la session garde ce qu'elle savait.
+/// looks. Faux si la base n'a pas répondu : la session garde ce qu'elle savait,
+/// marqué périmé, et son prochain dépôt relit avant de se fier au cache.
 bool armory_look_load( map_session_data* sd );
+
+/**
+ * Le personnage est chargé. Ses succès sont arrivés avant ses statuts, et le
+ * rattrapage de la connexion a lu le compteur des looks à leur arrivée : une
+ * relecture qui l'a fait grandir depuis ne peut compter qu'ici.
+ */
+void armory_look_loaded( map_session_data* sd );
 
 /// Pour chaque look du catalogue, à son rang : la session le sait-elle acquis ?
 void armory_look_acquired( const map_session_data* sd, std::vector<bool>& acquired );
@@ -620,15 +628,17 @@ e_armory_result armory_look_request( map_session_data* sd );
  *
  * Il ne fait que DÉMARRER : les comptes sont servis par tranches, d'un pas de
  * minuterie à l'autre, pour que le map-server serve tout le monde entre deux.
- * Chaque lecture est bornée par l'index de `user_id`. Le bilan arrive en une
- * ligne de chat au membre du staff, qui doit rester en jeu : s'il part, le
- * rattrapage s'arrête et se relance. Un seul à la fois (ARMORY_BUSY). Les
- * sessions en ligne des comptes servis relisent leur collection, et celles
- * qui l'ont demandée reçoivent les looks ouverts.
+ * Un pas sert peu de comptes ET lit peu de lignes du journal : un gros journal
+ * s'étale sur plusieurs pas. Chaque lecture suit l'index de `user_id`. Le
+ * bilan arrive en une ligne de chat au membre du staff, qui doit rester en
+ * jeu : s'il part, le rattrapage s'arrête et se relance. Un seul à la fois
+ * (ARMORY_BUSY). Les sessions en ligne des comptes servis relisent leur
+ * collection, et celles qui l'ont demandée reçoivent les looks ouverts.
  *
  * ⚠ Le catalogue se bâtit une fois, au démarrage : un `@reloaditemdb` ne le
  * refait pas. Un costume ajouté à la base d'objets n'entre dans la collection
- * qu'au prochain démarrage du map-server.
+ * qu'au prochain démarrage du map-server, et ses dépôts d'ici là n'écrivent
+ * aucune ligne : après ce démarrage, ce rattrapage les ouvre.
  *
  * @param users reçoit le nombre de comptes Moonlight que le rattrapage va lire
  */

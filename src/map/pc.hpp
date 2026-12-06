@@ -470,6 +470,8 @@ public:
 		uint32 card_album_open : 1; // [Stingor] cette session TIENT l'album de cartes (card_album_open/close)
 		uint32 armory_open : 1; // [Stingor] cette session TIENT l'armurerie de son compte Moonlight (armory_open/close)
 		uint32 armory_looks_known : 1; // [Stingor] cette session a demandé la collection de looks : elle en reçoit les trames
+		uint32 armory_looks_stale : 1; // [Stingor] la dernière lecture de la collection a échoué : armory_looks peut retarder sur la base
+		uint32 armory_look_achievement_due : 1; // [Stingor] la collection a grandi avant le chargement : ses succès se comptent à pc_loaded
 		uint32 snovice_dead_flag : 1; //Explosion spirits on death: 0 off, 1 used.
 		uint32 abra_flag : 2; // Abracadabra bugfix by Aru
 		uint32 autocast : 1; // Autospell flag [Inkfish]
@@ -683,8 +685,13 @@ public:
 	// [Stingor] Collection de looks de l'armurerie (src/map/armory.hpp) : les
 	// costumes dont ce COMPTE MOONLIGHT a une ligne dans `armory_look`, triés par
 	// nameid. Un filtre et un compteur, pas la vérité : il peut retarder sur la
-	// base (un autre compte de jeu a rangé depuis), jamais la devancer. Lu par
-	// armory_look_load() à la connexion et à chaque demande de la collection.
+	// base (un autre compte de jeu a rangé depuis), jamais la devancer. Relu
+	// par armory_look_load() à la connexion, à l'ouverture de l'armurerie, à
+	// chaque demande de la collection, quand une autre session du compte
+	// Moonlight ouvre ou apprend un look, quand le staff en ouvre un, et au
+	// dépôt d'une session périmée.
+	// state.armory_looks_stale dit qu'une lecture ou une écriture a échoué
+	// depuis : le cache peut ignorer des lignes.
 	std::vector<t_itemid> armory_looks;
 	// Les LOOKS que ces lignes ouvrent : plusieurs costumes du même sprite n'en
 	// font qu'un. C'est ce que comptent les succès du groupe AG_ARMORY_LOOK.
