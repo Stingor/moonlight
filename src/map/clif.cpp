@@ -361,6 +361,7 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_SET : un clic sur un set — le créer, le supprimer, le prendre, le porter, le ranger —, jusqu'à vingt pièces inscrites, déplacées ou enfilées
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_REFUSAL : 18 octets rendus à qui émet trop vite, pas davantage
 	{   25, 60 }, // MOONLIGHT_THROTTLE_ARMORY_BUDGET : une unité par requête SQL, 40 par seconde en régime établi et 60 d'un coup, toutes commandes de l'armurerie confondues
+	{ 5000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_LOOKS : l'onglet s'ouvre à la main ; la collection pèse 7 octets par look du catalogue
 };
 
 // [Stingor] Vrai si la famille `family` peut encore recevoir une demande qui
@@ -9627,6 +9628,9 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		{ MOONCLIENT_RULE_STORAGE_FAVORITES, 1 },
 		// L'armurerie est servie, à cette version de son protocole.
 		{ MOONCLIENT_RULE_ARMORY, MOONLIGHT_ARMORY_PROTOCOL },
+		// La collection de looks, à cette version de son protocole ; 0 quand sa
+		// table manque : le client ne la demande pas.
+		{ MOONCLIENT_RULE_ARMORY_LOOKS, armory_look_enabled() ? MOONLIGHT_ARMORY_LOOKS_PROTOCOL : 0 },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
@@ -10370,7 +10374,99 @@ static void clif_moonclient_armory_entry( map_session_data& sd, PACKET_ZC_MOONLI
 	}
 }
 
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_look_entry ) == 7, "le look de la collection a change de taille : le client le decoupe a 7 octets" );
+
+/// Les looks qu'une trame de la collection porte au plus.
+static constexpr size_t ARMORY_LOOKS_PER_FRAME =
+	( INT16_MAX - sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LOOK_LIST ) ) / sizeof( PACKET_ZC_MOONLIGHT_ARMORY_look_entry );
+/// Les looks neufs qu'une différence porte au plus.
+static constexpr size_t ARMORY_LOOK_NEWS_PER_FRAME =
+	( INT16_MAX - sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LOOK ) ) / sizeof( uint32 );
+
+/// La collection entière, en morceaux. Rend le nombre de looks acquis.
+static uint16 clif_moonclient_armory_look_list( map_session_data& sd ){
+	const int32 fd = sd.fd;
+	const std::vector<s_armory_look>& catalog = armory_look_catalog();
+	std::vector<bool> acquired;
+
+	armory_look_acquired( &sd, acquired );
+
+	const uint16 total = static_cast<uint16>( catalog.size() );
+	const uint16 acquired_count = static_cast<uint16>( std::count( acquired.begin(), acquired.end(), true ) );
+	size_t first = 0;
+
+	// Une collection vide part quand même : sa trame dit `total` 0.
+	do{
+		const size_t count = std::min( catalog.size() - first, ARMORY_LOOKS_PER_FRAME );
+		const size_t len = sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LOOK_LIST ) + count * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_look_entry );
+
+		WFIFOHEAD( fd, len );
+
+		PACKET_ZC_MOONLIGHT_ARMORY_LOOK_LIST* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_ARMORY_LOOK_LIST*>( WFIFOP( fd, 0 ) );
+
+		p->packetType = HEADER_ZC_MOONLIGHT_ARMORY_LOOK_LIST;
+		p->packetLength = static_cast<int16>( len );
+		p->total = total;
+		p->acquired = acquired_count;
+		p->first = static_cast<uint16>( first );
+		p->count = static_cast<uint16>( count );
+
+		for( size_t i = 0; i < count; i++ ){
+			const s_armory_look& look = catalog[first + i];
+
+			p->looks[i].nameid = look.nameid;
+			p->looks[i].look = look.look;
+			p->looks[i].flags = ( acquired[first + i] ? MOONLIGHT_ARMORY_LOOK_ACQUIRED : 0 ) | ( look.garment ? MOONLIGHT_ARMORY_LOOK_GARMENT : 0 );
+		}
+
+		WFIFOSET( fd, len );
+		first += count;
+	}while( first < catalog.size() );
+
+	return acquired_count;
+}
+
+/// Une différence : les looks que la session a ouverts depuis sa dernière
+/// trame. Elle ne part qu'à une session qui a demandé la collection ; les
+/// autres ne reçoivent rien, et leurs looks s'ouvrent quand même.
+static void clif_moonclient_armory_look_news( map_session_data& sd ){
+	if( sd.armory_look_news.empty() ){
+		return;
+	}
+
+	std::vector<t_itemid> news;
+
+	news.swap( sd.armory_look_news );
+
+	if( !sd.state.armory_looks_known ){
+		return;
+	}
+
+	const int32 fd = sd.fd;
+	const size_t count = std::min( news.size(), ARMORY_LOOK_NEWS_PER_FRAME );
+	const size_t len = sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LOOK ) + count * sizeof( uint32 );
+
+	WFIFOHEAD( fd, len );
+
+	PACKET_ZC_MOONLIGHT_ARMORY_LOOK* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_ARMORY_LOOK*>( WFIFOP( fd, 0 ) );
+
+	p->packetType = HEADER_ZC_MOONLIGHT_ARMORY_LOOK;
+	p->packetLength = static_cast<int16>( len );
+	p->acquired = sd.armory_look_count;
+	p->count = static_cast<uint16>( count );
+
+	for( size_t i = 0; i < count; i++ ){
+		p->nameids[i] = news[i];
+	}
+
+	WFIFOSET( fd, len );
+}
+
+/// Le verdict d'une commande. Les looks que son geste a ouverts partent juste
+/// avant lui, après les différences de pièces.
 static void clif_moonclient_armory_verdict( map_session_data& sd, uint8 cmd, e_armory_result result, uint32 arg, uint32 piece_no = 0, uint16 count = 0, uint16 remaining = 0 ){
+	clif_moonclient_armory_look_news( sd );
+
 	PACKET_ZC_MOONLIGHT_ARMORY_VERDICT p{};
 
 	p.packetType = HEADER_ZC_MOONLIGHT_ARMORY_VERDICT;
@@ -10593,15 +10689,22 @@ static void clif_moonclient_armory_changes( map_session_data& sd, const s_armory
 // Ce qu'une commande de l'armurerie pèse dans le budget de la session
 // (MOONLIGHT_THROTTLE_ARMORY_BUDGET) : le nombre de requêtes SQL synchrones
 // qu'elle fait AU PIRE, journal compris. Un set tient quatorze pièces au plus :
-// dix places à l'étage Général, quatre à l'étage Costume.
+// dix places à l'étage Général, quatre à l'étage Costume. Un geste qui range
+// compte deux requêtes pour la collection de looks : l'écriture des looks de
+// ses costumes, et leur relecture quand la session retardait sur la base.
 static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
+	static constexpr int32 LOOKS = 2;
+
 	switch( cmd ){
+		case MOONLIGHT_ARMORY_CMD_LOOKS:          // une lecture
+			return 1;
 		case MOONLIGHT_ARMORY_CMD_OPEN:           // les pièces, les sets et leurs places, le journal du filet
-		case MOONLIGHT_ARMORY_CMD_DEPOSIT:        // lecture, numéro, ligne, journal
-		case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
 		case MOONLIGHT_ARMORY_CMD_WITHDRAW:       // lecture, ligne sortie, ligne supprimée, journal
 		case MOONLIGHT_ARMORY_CMD_SET_RENAME:
 			return 4;
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT:        // lecture, numéro, ligne, journal
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
+			return 4 + LOOKS;
 		case MOONLIGHT_ARMORY_CMD_SET_DELETE:     // le set lu, supprimé, ses lignes sorties relues et supprimées, journal
 			return 6;
 		case MOONLIGHT_ARMORY_CMD_SET_CLEAR:
@@ -10611,12 +10714,13 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
 		case MOONLIGHT_ARMORY_CMD_SET_CREATE:     // photographié : une lecture, un numéro et une écriture pour toutes les pièces portées
 			return ( arg & MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN ) != 0 ? 12 : 6;
 		case MOONLIGHT_ARMORY_CMD_SET_TAKE:       // une écriture par pièce, et cinq requêtes autour
-		case MOONLIGHT_ARMORY_CMD_SET_STORE:
 			return 20;
+		case MOONLIGHT_ARMORY_CMD_SET_STORE:
+			return 20 + LOOKS;
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN: // une écriture par pièce qui REVIENT, les pièces neuves d'une seule
-			return 28;
+			return 28 + LOOKS;
 		case MOONLIGHT_ARMORY_CMD_SET_WEAR:       // prendre, puis ranger d'un lot ce qui est remplacé
-			return ( arg & MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ) != 0 ? 36 : 20;
+			return ( arg & MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ) != 0 ? 36 + LOOKS : 20;
 	}
 
 	return 1;
@@ -10676,6 +10780,9 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 		case MOONLIGHT_ARMORY_CMD_SET_WEAR:
 		case MOONLIGHT_ARMORY_CMD_SET_STORE:
 			family = MOONLIGHT_THROTTLE_ARMORY_SET;
+			break;
+		case MOONLIGHT_ARMORY_CMD_LOOKS:
+			family = MOONLIGHT_THROTTLE_ARMORY_LOOKS;
 			break;
 		default:
 			// Une commande que ce serveur ne connaît pas : refusée sans rien lire.
@@ -10880,6 +10987,20 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 
 			clif_moonclient_armory_changes( *sd, changes );
 			clif_moonclient_armory_verdict( *sd, cmd, result, arg, set_no, changes.moved, changes.left );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_LOOKS: {
+			// La commande est l'annonce : c'est en la recevant que le serveur
+			// sait que ce client connaît la collection.
+			const e_armory_result result = armory_look_request( sd );
+			uint16 acquired = 0;
+
+			if( result == ARMORY_OK ){
+				acquired = clif_moonclient_armory_look_list( *sd );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, 0, acquired );
 			break;
 		}
 	}

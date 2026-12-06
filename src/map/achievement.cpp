@@ -1090,6 +1090,36 @@ static bool achievement_update_objectives(map_session_data *sd, std::shared_ptr<
 			break;
 		}
 		/*
+		 * [Stingor] Looks acquis dans la collection de l'armurerie.
+		 *
+		 * Meme regle que AG_CARD_ALBUM : le compteur est ABSOLU et lu a la
+		 * source (sd->armory_look_count), il ne descend jamais, et le
+		 * rattrapage de la connexion le retrouve sans argument.
+		 */
+		case AG_ARMORY_LOOK: {
+			if (ad->targets.empty())
+				return false;
+
+			const int32 acquired = static_cast<int32>(sd->armory_look_count);
+
+			if (acquired <= 0)
+				return false;
+
+			for (const auto &it : ad->targets) {
+				if (current_count[it.first] < acquired) {
+					current_count[it.first] = acquired;
+					changed = true;
+				}
+			}
+
+			if (!changed)
+				return false;
+
+			if (achievement_target_complete(ad, current_count))
+				complete = true;
+			break;
+		}
+		/*
 		case AG_CHATTING:
 			if (ad->targets.empty())
 				return false;

@@ -7,6 +7,8 @@
 #include <cstdlib> // strtoul, strtoull
 #include <cstring> // memcpy, strnlen
 #include <deque>
+#include <map>
+#include <set>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -15,6 +17,7 @@
 #include <common/sql.hpp>
 #include <common/strlib.hpp> // StringBuf
 
+#include "achievement.hpp" // achievement_update_objective : les paliers de la collection de looks
 #include "battle.hpp" // battle_config.armory_max_pieces
 #include "chrif.hpp" // chrif_save : le sac suit l'armurerie en base
 #include "itemdb.hpp"
@@ -257,11 +260,13 @@ static void armory_log_flush(){
 }
 
 static void armory_transit_commit();
+static void armory_look_commit();
 
 /// Tient un geste ouvert : ses lignes partent quand le dernier geste ouvert se
 /// ferme. Un geste de set qui range ou reprend ses pièces une à une les écrit
 /// ainsi toutes d'une requête. Les transits qu'il a posés sans les lier à une
-/// sauvegarde attendent alors la prochaine.
+/// sauvegarde attendent alors la prochaine. Les looks que ses dépôts ouvrent
+/// s'écrivent juste avant, pour que leurs lignes partent avec les siennes.
 class c_armory_log_scope {
 public:
 	c_armory_log_scope(){
@@ -269,6 +274,10 @@ public:
 	}
 
 	~c_armory_log_scope(){
+		if( armory_journal.depth == 1 ){
+			armory_look_commit();
+		}
+
 		if( --armory_journal.depth == 0 ){
 			armory_log_flush();
 			armory_transit_commit();
@@ -349,6 +358,10 @@ static void armory_log_piece( map_session_data* sd, e_armory_log_action action, 
 	armory_log_push( sd, line );
 }
 
+/// Une pièce vient d'être rangée par un geste de `sd` : si c'est un costume, le
+/// geste ouvrira son look en se fermant (armory_look_commit).
+static void armory_look_note( map_session_data* sd, uint32 piece_no, const struct item& it );
+
 void armory_log_stored_and_held( map_session_data* sd, const s_armory_piece& piece, e_armory_held held ){
 	nullpo_retv( sd );
 	armory_log_piece( sd, ARMORY_LOG_STORED_AND_HELD, piece.piece_no, piece.item, static_cast<int32>( held ) );
@@ -362,6 +375,8 @@ static const char* armory_log_action_name( uint32 action ){
 		case ARMORY_LOG_ROW_DROPPED:       return "ROW_DROPPED";
 		case ARMORY_LOG_REGISTERED:        return "REGISTERED";
 		case ARMORY_LOG_DEPOSIT_UNWORN:    return "DEPOSIT_UNWORN";
+		case ARMORY_LOG_LOOK:              return "LOOK";
+		case ARMORY_LOG_STAFF_LOOKS:       return "STAFF_LOOKS";
 		case ARMORY_LOG_SET_CREATE:        return "SET_CREATE";
 		case ARMORY_LOG_SET_RENAME:        return "SET_RENAME";
 		case ARMORY_LOG_SET_DELETE:        return "SET_DELETE";
@@ -1616,9 +1631,12 @@ bool armory_on_inventory_loading( map_session_data* sd, const struct s_storage& 
 /// MySQL : la table nommée n'existe pas.
 static const uint32 ARMORY_SQL_NO_SUCH_TABLE = 1146;
 
+static void armory_look_init();
+
 void do_init_armory( void ){
 	armory_stranded.clear();
 	armory_disabled = false;
+	armory_look_init();
 
 	// Toute ligne en transit, sans tri : son personnage la résoudra en se
 	// chargeant, ligne par ligne. Personne n'est encore en jeu.
@@ -2063,6 +2081,7 @@ static e_armory_result armory_deposit_one( map_session_data* sd, int16 inv_index
 	}
 
 	armory_log_piece( sd, ARMORY_LOG_DEPOSIT, piece_no, it, returned ? 1 : 0 );
+	armory_look_note( sd, piece_no, it );
 
 	if( piece != nullptr ){
 		armory_fill_stored( *piece, sd, piece_no, it );
@@ -2428,6 +2447,7 @@ static e_armory_result armory_deposit_places( map_session_data* sd, const std::v
 		}
 
 		armory_log_piece( sd, ARMORY_LOG_DEPOSIT, piece_no, fresh_items[i] );
+		armory_look_note( sd, piece_no, fresh_items[i] );
 
 		s_armory_piece piece;
 
@@ -5191,4 +5211,569 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
 		restored, target.user_id, target.account_id, staff->status.account_id, staff->status.char_id, left );
 
 	return ARMORY_OK;
+}
+
+/* ------------------------------------------------------------------------- *
+ * La collection de looks
+ * ------------------------------------------------------------------------- */
+
+/// La table `armory_look` n'existe pas : la collection est fermée pour la séance.
+static bool armory_look_disabled = false;
+
+/// Le costume -> le rang de son look dans le catalogue. Rempli avec lui.
+static std::unordered_map<t_itemid, uint32> armory_look_rank_of;
+
+bool armory_look_enabled( void ){
+	return !armory_disabled && !armory_look_disabled;
+}
+
+static void armory_look_init(){
+	armory_look_disabled = false;
+
+	if( Sql_QueryStr( mmysql_handle, "SELECT 1 FROM `armory_look` LIMIT 0" ) != SQL_SUCCESS ){
+		const uint32 code = Sql_GetError( mmysql_handle );
+
+		Sql_ShowDebug( mmysql_handle );
+		armory_look_disabled = true;
+
+		if( code == ARMORY_SQL_NO_SUCH_TABLE ){
+			ShowWarning( "armory: the table `armory_look` does not exist (sql-files/armory_look.sql): the look collection is CLOSED for this run.\n" );
+		}else{
+			ShowError( "armory: the table `armory_look` could not be read (error %u): the look collection is CLOSED for this run.\n", code );
+		}
+
+		return;
+	}
+
+	Sql_FreeResult( mmysql_handle );
+	armory_look_catalog();
+}
+
+const std::vector<s_armory_look>& armory_look_catalog( void ){
+	static std::vector<s_armory_look> catalog;
+	static bool built = false;
+
+	if( built ){
+		return catalog;
+	}
+
+	built = true;
+
+	// Les costumes qui partagent un sprite, coiffes et capes à part. Un costume
+	// sans sprite ne partage rien : il fait son groupe.
+	struct s_group {
+		bool garment;
+		uint16 look;
+		std::vector<t_itemid> items;
+	};
+
+	std::vector<s_group> groups;
+	std::map<std::pair<bool, uint16>, size_t> group_of;
+
+	for( const auto& entry : item_db ){
+		const std::shared_ptr<item_data>& idata = entry.second;
+
+		if( idata == nullptr || idata->type != IT_ARMOR || ( idata->equip & EQP_COSTUME ) == 0 ){
+			continue;
+		}
+
+		// Une coiffe de costume se porte à l'étage qu'on veut : le catalogue ne
+		// sait que « coiffe » ou « cape ».
+		const bool garment = ( idata->equip & EQP_COSTUME_HELM ) == 0;
+		uint16 look = 0;
+
+		if( idata->look <= UINT16_MAX ){
+			look = static_cast<uint16>( idata->look );
+		}else{
+			ShowWarning( "armory_look_catalog: the sprite %u of item %u does not fit the collection; the item is listed without a sprite.\n", idata->look, idata->nameid );
+		}
+
+		if( look == 0 ){
+			groups.push_back( { garment, 0, { idata->nameid } } );
+			continue;
+		}
+
+		const auto found = group_of.find( { garment, look } );
+
+		if( found != group_of.end() ){
+			groups[found->second].items.push_back( idata->nameid );
+		}else{
+			group_of[{ garment, look }] = groups.size();
+			groups.push_back( { garment, look, { idata->nameid } } );
+		}
+	}
+
+	// Le représentant est le plus petit identifiant du groupe, et le catalogue
+	// se range par représentant : item_db est une table de hachage, son ordre
+	// changerait d'un démarrage à l'autre.
+	for( s_group& group : groups ){
+		std::sort( group.items.begin(), group.items.end() );
+	}
+
+	std::sort( groups.begin(), groups.end(),
+		[]( const s_group& a, const s_group& b ){ return a.items.front() < b.items.front(); } );
+
+	// Le rang d'un look et les comptes du fil tiennent sur 16 bits.
+	if( groups.size() > UINT16_MAX ){
+		ShowWarning( "armory_look_catalog: %lu looks, only the first %u are collected.\n", static_cast<unsigned long>( groups.size() ), static_cast<uint32>( UINT16_MAX ) );
+		groups.resize( UINT16_MAX );
+	}
+
+	size_t items = 0;
+
+	for( const s_group& group : groups ){
+		const uint32 rank = static_cast<uint32>( catalog.size() );
+
+		catalog.push_back( { group.items.front(), group.look, group.garment } );
+		items += group.items.size();
+
+		for( const t_itemid nameid : group.items ){
+			armory_look_rank_of[nameid] = rank;
+		}
+	}
+
+	ShowStatus( "Armory: %lu looks to collect, from %lu costumes.\n", static_cast<unsigned long>( catalog.size() ), static_cast<unsigned long>( items ) );
+
+	return catalog;
+}
+
+/// Le rang du look de ce costume, ou faux s'il n'est pas de la collection.
+static bool armory_look_rank( t_itemid nameid, uint32& rank ){
+	armory_look_catalog();
+
+	const auto found = armory_look_rank_of.find( nameid );
+
+	if( found == armory_look_rank_of.end() ){
+		return false;
+	}
+
+	rank = found->second;
+	return true;
+}
+
+/// Le nombre de looks que ces costumes ouvrent.
+static uint16 armory_look_count_of( const std::vector<t_itemid>& items ){
+	std::unordered_set<uint32> ranks;
+	uint32 rank;
+
+	for( const t_itemid nameid : items ){
+		if( armory_look_rank( nameid, rank ) ){
+			ranks.insert( rank );
+		}
+	}
+
+	return static_cast<uint16>( ranks.size() );
+}
+
+/// Une ligne de `armory_look` : le costume, et si c'est ce personnage qui l'a ouverte.
+struct s_armory_look_row {
+	t_itemid nameid;
+	bool by_me;
+};
+
+/// Lit les lignes du compte Moonlight, par nameid croissant. Un costume sorti
+/// de la base d'objets garde sa ligne en base ; il n'est ni lu ni compté.
+static bool armory_look_read( uint32 user_id, uint32 account_id, uint32 char_id, std::vector<s_armory_look_row>& rows ){
+	rows.clear();
+
+	if( Sql_Query( mmysql_handle, "SELECT `nameid`,(`account_id`='%u' AND `char_id`='%u') FROM `armory_look` WHERE `user_id`='%u' ORDER BY `nameid` ASC",
+			account_id, char_id, user_id ) != SQL_SUCCESS ){
+		Sql_ShowDebug( mmysql_handle );
+		return false;
+	}
+
+	bool complete = true;
+	int32 fetched;
+
+	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
+		char* nameid_data = nullptr;
+		char* mine_data = nullptr;
+
+		if( Sql_GetData( mmysql_handle, 0, &nameid_data, nullptr ) != SQL_SUCCESS || nameid_data == nullptr ||
+			Sql_GetData( mmysql_handle, 1, &mine_data, nullptr ) != SQL_SUCCESS || mine_data == nullptr ){
+			complete = false;
+			break;
+		}
+
+		const t_itemid nameid = static_cast<t_itemid>( strtoul( nameid_data, nullptr, 10 ) );
+		uint32 rank;
+
+		if( armory_look_rank( nameid, rank ) ){
+			rows.push_back( { nameid, mine_data[0] == '1' } );
+		}
+	}
+
+	if( fetched == SQL_ERROR ){
+		Sql_ShowDebug( mmysql_handle );
+		complete = false;
+	}
+
+	Sql_FreeResult( mmysql_handle );
+
+	return complete;
+}
+
+bool armory_look_load( map_session_data* sd ){
+	nullpo_retr( false, sd );
+
+	if( !armory_look_enabled() || sd->status.user_id == 0 ){
+		return true;
+	}
+
+	std::vector<s_armory_look_row> rows;
+
+	if( !armory_look_read( sd->status.user_id, sd->status.account_id, sd->status.char_id, rows ) ){
+		return false;
+	}
+
+	sd->armory_looks.clear();
+
+	for( const s_armory_look_row& row : rows ){
+		sd->armory_looks.push_back( row.nameid );
+	}
+
+	sd->armory_look_count = armory_look_count_of( sd->armory_looks );
+
+	return true;
+}
+
+void armory_look_acquired( const map_session_data* sd, std::vector<bool>& acquired ){
+	acquired.assign( armory_look_catalog().size(), false );
+
+	if( sd == nullptr ){
+		return;
+	}
+
+	uint32 rank;
+
+	for( const t_itemid nameid : sd->armory_looks ){
+		if( armory_look_rank( nameid, rank ) ){
+			acquired[rank] = true;
+		}
+	}
+}
+
+e_armory_result armory_look_request( map_session_data* sd ){
+	nullpo_retr( ARMORY_FAIL, sd );
+
+	if( !armory_look_enabled() ){
+		return ARMORY_UNAVAILABLE;
+	}
+
+	if( sd->status.user_id == 0 ){
+		return ARMORY_NO_ACCOUNT;
+	}
+
+	if( !armory_is_open( sd ) ){
+		return ARMORY_NOT_OPEN;
+	}
+
+	if( !armory_look_load( sd ) ){
+		return ARMORY_FAIL;
+	}
+
+	// La liste qui part dit tout : ce que la session avait à annoncer y est.
+	sd->state.armory_looks_known = 1;
+	sd->armory_look_news.clear();
+	achievement_update_objective( sd, AG_ARMORY_LOOK, 0 );
+
+	return ARMORY_OK;
+}
+
+/// Un costume que le geste en cours a rangé.
+struct s_armory_look_stored {
+	uint32 piece_no;
+	struct item item;
+};
+
+/// Les costumes que le geste en cours a rangés, et qui l'a fait.
+static struct {
+	map_session_data* sd = nullptr;
+	std::vector<s_armory_look_stored> stored;
+} armory_look_pending;
+
+static void armory_look_note( map_session_data* sd, uint32 piece_no, const struct item& it ){
+	uint32 rank;
+
+	if( !armory_look_enabled() || !armory_look_rank( it.nameid, rank ) ){
+		return;
+	}
+
+	if( armory_look_pending.sd != sd ){
+		armory_look_pending.stored.clear();
+		armory_look_pending.sd = sd;
+	}
+
+	armory_look_pending.stored.push_back( { piece_no, it } );
+}
+
+/**
+ * Ouvre les looks des costumes que le geste vient de ranger : UN `INSERT
+ * IGNORE` pour ceux que la session ne sait pas acquis, et aucune requête s'il
+ * n'y en a pas.
+ *
+ * Les lignes touchées disent combien sont entrées. Si le compte diffère de
+ * l'attendu, la session retardait sur la base (un autre compte de jeu du compte
+ * Moonlight a rangé depuis sa dernière lecture) : une relecture dit lesquelles
+ * sont de ce geste. Seul un look dont AUCUN costume n'avait de ligne avant le
+ * geste est neuf : il laisse une ligne au journal et s'annonce au client.
+ */
+static void armory_look_commit(){
+	if( armory_look_pending.stored.empty() ){
+		return;
+	}
+
+	map_session_data* sd = armory_look_pending.sd;
+	std::vector<s_armory_look_stored> stored;
+
+	stored.swap( armory_look_pending.stored );
+	armory_look_pending.sd = nullptr;
+
+	if( sd == nullptr || sd->status.user_id == 0 ){
+		return;
+	}
+
+	std::vector<t_itemid> fresh;
+
+	for( const s_armory_look_stored& piece : stored ){
+		if( !std::binary_search( sd->armory_looks.begin(), sd->armory_looks.end(), piece.item.nameid ) &&
+			std::find( fresh.begin(), fresh.end(), piece.item.nameid ) == fresh.end() ){
+			fresh.push_back( piece.item.nameid );
+		}
+	}
+
+	if( fresh.empty() ){
+		return;
+	}
+
+	std::string query = "INSERT IGNORE INTO `armory_look` (`user_id`,`nameid`,`account_id`,`char_id`) VALUES ";
+
+	for( size_t i = 0; i < fresh.size(); i++ ){
+		if( i != 0 ){
+			query += ',';
+		}
+
+		query += "('" + std::to_string( sd->status.user_id ) + "','" + std::to_string( fresh[i] ) + "','" +
+			std::to_string( sd->status.account_id ) + "','" + std::to_string( sd->status.char_id ) + "')";
+	}
+
+	const int64 written = armory_exec( query );
+
+	if( written < 0 ){
+		ShowError( "armory_look: the looks of %d costume(s) stored by user %u (account %u, char %u) could not be written. `@armoryadmin looks` opens them from the journal.\n",
+			static_cast<int32>( fresh.size() ), sd->status.user_id, sd->status.account_id, sd->status.char_id );
+		return;
+	}
+
+	// `before` : ce qui avait une ligne avant le geste ; `mine` : ce qu'il a écrit.
+	std::vector<t_itemid> before = sd->armory_looks;
+	std::vector<t_itemid> mine = fresh;
+
+	if( static_cast<size_t>( written ) != fresh.size() ){
+		std::vector<s_armory_look_row> rows;
+
+		if( !armory_look_read( sd->status.user_id, sd->status.account_id, sd->status.char_id, rows ) ){
+			ShowError( "armory_look: the looks of user %u could not be read back after a deposit (account %u, char %u); nothing is announced.\n",
+				sd->status.user_id, sd->status.account_id, sd->status.char_id );
+			return;
+		}
+
+		before.clear();
+		mine.clear();
+
+		for( const s_armory_look_row& row : rows ){
+			const bool known = std::binary_search( sd->armory_looks.begin(), sd->armory_looks.end(), row.nameid );
+
+			if( row.by_me && !known && std::find( fresh.begin(), fresh.end(), row.nameid ) != fresh.end() ){
+				mine.push_back( row.nameid );
+			}else{
+				before.push_back( row.nameid );
+			}
+		}
+	}
+
+	std::unordered_set<uint32> held;
+	uint32 rank;
+
+	for( const t_itemid nameid : before ){
+		if( armory_look_rank( nameid, rank ) ){
+			held.insert( rank );
+		}
+	}
+
+	const std::vector<s_armory_look>& catalog = armory_look_catalog();
+	bool opened = false;
+
+	for( const s_armory_look_stored& piece : stored ){
+		if( std::find( mine.begin(), mine.end(), piece.item.nameid ) == mine.end() || !armory_look_rank( piece.item.nameid, rank ) ){
+			continue;
+		}
+
+		if( !held.insert( rank ).second ){
+			continue;
+		}
+
+		s_armory_log_line line( ARMORY_LOG_LOOK );
+
+		line.piece_no = piece.piece_no;
+		line.item = &piece.item;
+		line.detail = static_cast<int32>( catalog[rank].nameid );
+		armory_log_push( sd, line );
+
+		sd->armory_look_news.push_back( catalog[rank].nameid );
+		opened = true;
+	}
+
+	before.insert( before.end(), mine.begin(), mine.end() );
+	std::sort( before.begin(), before.end() );
+	sd->armory_looks.swap( before );
+	sd->armory_look_count = static_cast<uint16>( held.size() );
+
+	if( opened ){
+		achievement_update_objective( sd, AG_ARMORY_LOOK, 0 );
+	}
+}
+
+/// Lit des couples (compte Moonlight, costume) ; ne garde que les costumes de
+/// la collection.
+static bool armory_look_read_pairs( const char* query, std::map<uint32, std::set<t_itemid>>& pairs ){
+	if( Sql_QueryStr( mmysql_handle, query ) != SQL_SUCCESS ){
+		Sql_ShowDebug( mmysql_handle );
+		return false;
+	}
+
+	bool complete = true;
+	int32 fetched;
+
+	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
+		char* user_data = nullptr;
+		char* nameid_data = nullptr;
+
+		if( Sql_GetData( mmysql_handle, 0, &user_data, nullptr ) != SQL_SUCCESS || user_data == nullptr ||
+			Sql_GetData( mmysql_handle, 1, &nameid_data, nullptr ) != SQL_SUCCESS || nameid_data == nullptr ){
+			complete = false;
+			break;
+		}
+
+		const uint32 user_id = static_cast<uint32>( strtoul( user_data, nullptr, 10 ) );
+		const t_itemid nameid = static_cast<t_itemid>( strtoul( nameid_data, nullptr, 10 ) );
+		uint32 rank;
+
+		if( user_id != 0 && armory_look_rank( nameid, rank ) ){
+			pairs[user_id].insert( nameid );
+		}
+	}
+
+	if( fetched == SQL_ERROR ){
+		Sql_ShowDebug( mmysql_handle );
+		complete = false;
+	}
+
+	Sql_FreeResult( mmysql_handle );
+
+	return complete;
+}
+
+e_armory_result armory_staff_looks( map_session_data* staff, uint32& users, uint32& looks, uint32& rows ){
+	nullpo_retr( ARMORY_FAIL, staff );
+
+	users = 0;
+	looks = 0;
+	rows = 0;
+
+	if( !armory_look_enabled() ){
+		return ARMORY_UNAVAILABLE;
+	}
+
+	// Ce que chaque compte a rangé un jour : ce que son armurerie range, et les
+	// dépôts de son journal pour ce qui en est reparti.
+	std::map<uint32, std::set<t_itemid>> stored;
+	std::map<uint32, std::set<t_itemid>> have;
+	const std::string stored_query =
+		"SELECT DISTINCT `user_id`,`nameid` FROM `armory_piece` WHERE `state` IN ('" + std::to_string( ARMORY_PIECE_STORED ) + "','" +
+		std::to_string( ARMORY_PIECE_ENTERING ) + "','" + std::to_string( ARMORY_PIECE_HELD_ENTERING ) + "') "
+		"UNION SELECT DISTINCT `user_id`,`nameid` FROM `armory_log` WHERE `action`='" + std::to_string( ARMORY_LOG_DEPOSIT ) + "'";
+
+	if( !armory_look_read_pairs( stored_query.c_str(), stored ) ||
+		!armory_look_read_pairs( "SELECT `user_id`,`nameid` FROM `armory_look`", have ) ){
+		return ARMORY_FAIL;
+	}
+
+	c_armory_log_scope scope;
+	e_armory_result result = ARMORY_OK;
+	std::unordered_set<uint32> served;
+
+	for( const auto& entry : stored ){
+		const uint32 user_id = entry.first;
+		const std::set<t_itemid>& had = have[user_id];
+		std::unordered_set<uint32> held;
+		std::unordered_set<uint32> opened;
+		std::string values;
+		uint32 rank;
+
+		for( const t_itemid nameid : had ){
+			if( armory_look_rank( nameid, rank ) ){
+				held.insert( rank );
+			}
+		}
+
+		for( const t_itemid nameid : entry.second ){
+			if( had.count( nameid ) != 0 ){
+				continue;
+			}
+
+			if( !values.empty() ){
+				values += ',';
+			}
+
+			values += "('" + std::to_string( user_id ) + "','" + std::to_string( nameid ) + "','0','0')";
+
+			if( armory_look_rank( nameid, rank ) && held.count( rank ) == 0 ){
+				opened.insert( rank );
+			}
+		}
+
+		if( values.empty() ){
+			continue;
+		}
+
+		const int64 written = armory_exec( "INSERT IGNORE INTO `armory_look` (`user_id`,`nameid`,`account_id`,`char_id`) VALUES " + values );
+
+		if( written < 0 ){
+			result = ARMORY_FAIL;
+			continue;
+		}
+
+		if( written == 0 ){
+			continue;
+		}
+
+		s_armory_staff_target target = {};
+
+		target.user_id = user_id;
+		armory_log_staff( staff, ARMORY_LOG_STAFF_LOOKS, target, static_cast<uint32>( opened.size() ), static_cast<uint32>( written ) );
+
+		served.insert( user_id );
+		users++;
+		looks += static_cast<uint32>( opened.size() );
+		rows += static_cast<uint32>( written );
+	}
+
+	// Les sessions en ligne des comptes servis relisent : leurs succès suivent.
+	if( !served.empty() ){
+		struct s_mapiterator* iter = mapit_getallusers();
+
+		for( map_session_data* pl_sd = static_cast<map_session_data*>( mapit_first( iter ) ); mapit_exists( iter ); pl_sd = static_cast<map_session_data*>( mapit_next( iter ) ) ){
+			if( served.count( pl_sd->status.user_id ) != 0 && armory_look_load( pl_sd ) ){
+				achievement_update_objective( pl_sd, AG_ARMORY_LOOK, 0 );
+			}
+		}
+
+		mapit_free( iter );
+	}
+
+	ShowInfo( "armory_staff_looks: %u look(s) opened to %u user(s), %u row(s) added, by account %u, char %u.\n",
+		looks, users, rows, staff->status.account_id, staff->status.char_id );
+
+	return result;
 }

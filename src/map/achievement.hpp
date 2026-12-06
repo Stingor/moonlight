@@ -53,6 +53,14 @@ enum e_achievement_group {
 	 * paliers deja payes sans qu'on lui refasse sacrifier quoi que ce soit.
 	 */
 	AG_CARD_ALBUM,
+	/**
+	 * [Stingor] Looks acquis dans la COLLECTION de l'armurerie (armory.hpp).
+	 *
+	 * Comme AG_CARD_ALBUM, ce groupe ne lit pas son argument : il compte
+	 * sd->armory_look_count, que la collection tient au COMPTE MOONLIGHT. Le
+	 * rattrapage de la connexion le donne donc a tout personnage du compte.
+	 */
+	AG_ARMORY_LOOK,
 	AG_MAX
 };
 
@@ -86,12 +94,13 @@ enum e_achievement_info {
 //
 //   1000..1046  titres kRO (ROenglishRE)
 //   1100..1105  titres du client -- album de cartes
+//   1106..1110  titres du client -- collection de looks de l'armurerie
 //
 // Ajouter un titre maison = l'ecrire dans titletable.lub ET remonter TITLE_MAX.
 enum e_title_table : uint16 {
 	TITLE_NONE = 0,
 	TITLE_BASE = 1000,
-	TITLE_MAX = 1105,
+	TITLE_MAX = 1110,
 };
 
 struct achievement_target {

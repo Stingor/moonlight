@@ -2683,6 +2683,7 @@ void pc_reg_received(map_session_data *sd)
 	moonclient_setting_load( sd );
 	pc_ignorechat_load(sd); // @ignore : liste des personnages dont le chat est masqué
 	card_album_load(sd); // Album de cartes : les emplacements débloqués du compte
+	armory_look_load(sd); // [Stingor] Collection de looks : les costumes rangés une fois par le compte Moonlight
 	storage_partition_load(sd); // [Stingor] lot 5 ter : les partitions du coffre
 	// MVP tracker : index de diffusion. Un même compte Moonlight peut avoir
 	// plusieurs comptes de jeu connectés, d'où un vecteur et non un pointeur.

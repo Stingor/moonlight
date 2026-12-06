@@ -7488,6 +7488,7 @@
 	export_constant(AG_SPEND_ZENY);
 	export_constant(AG_TAMING);
 	export_constant(AG_CARD_ALBUM);
+	export_constant(AG_ARMORY_LOOK);
 
 	/* achievement info */
 	export_constant(ACHIEVEINFO_COUNT1);

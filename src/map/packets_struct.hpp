@@ -6331,7 +6331,7 @@ struct PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, 0x0f79);
 
-// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F83) ─────────────────────
+// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F85) ─────────────────────
 //
 // L'armurerie range l'équipement d'un COMPTE MOONLIGHT (src/map/armory.hpp).
 // 🔴 SESSIONS VÉRIFIÉES SEULEMENT, et le client n'envoie rien avant d'avoir lu
@@ -6369,6 +6369,7 @@ enum e_moonlight_armory_cmd : uint8 {
 	MOONLIGHT_ARMORY_CMD_SET_TAKE,       ///< arg = set_no ; les pièces rangées du set vont au sac
 	MOONLIGHT_ARMORY_CMD_SET_WEAR,       ///< arg = set_no | MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ; les mêmes, puis le personnage porte le set
 	MOONLIGHT_ARMORY_CMD_SET_STORE,      ///< arg = set_no ; ce que l'émetteur a du set, porté ou au sac, retourne à l'armurerie
+	MOONLIGHT_ARMORY_CMD_LOOKS,          ///< recevoir la collection de looks ; `arg` ignoré, à 0
 	MOONLIGHT_ARMORY_CMD_MAX,
 };
 
@@ -6619,6 +6620,78 @@ struct PACKET_ZC_MOONLIGHT_ARMORY_SET_GONE {
 	uint16 set_no;
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_SET_GONE, 0x0f83);
+
+// ── La collection de looks (commande LOOKS, ZC 0x0F84 et 0x0F85) ────────────
+//
+// Un LOOK est une apparence de costume : une coiffe ou une cape, et son
+// sprite. Plusieurs objets du même sprite sont UN look ; un costume sans
+// sprite est un look à lui seul. Un look s'ouvre la première fois qu'un de ses
+// objets est rangé dans l'armurerie, et reste acquis au compte Moonlight.
+//
+// 🔴 Le client n'envoie pas la commande LOOKS avant d'avoir lu
+// MOONCLIENT_RULE_ARMORY_LOOKS, et le serveur n'envoie NI 0x0F84 NI 0x0F85 à
+// une session qui ne l'a jamais envoyée : c'est la commande qui annonce que le
+// client connaît la collection, jusqu'à sa déconnexion.
+//
+// La commande exige que la session tienne l'armurerie (NOT_OPEN sinon). Elle
+// reçoit les 0x0F84, puis son verdict 0x0F80 dont `count` est le nombre de
+// looks acquis. Refusée, elle ne reçoit que le verdict.
+
+enum e_moonlight_armory_look_flag : uint8 {
+	MOONLIGHT_ARMORY_LOOK_ACQUIRED = 0x01, ///< le compte Moonlight l'a ouvert
+	MOONLIGHT_ARMORY_LOOK_GARMENT  = 0x02, ///< une cape ; sinon une coiffe
+};
+
+// Un look de la collection. 7 octets.
+//   nameid : l'objet qui REPRÉSENTE le look, le plus petit identifiant de ceux
+//            qui partagent son sprite : il donne le nom et l'icône, et c'est
+//            lui que le 0x0F85 renvoie.
+//   look   : le numéro de sprite de la coiffe ou de la cape ; 0 pour un
+//            costume sans sprite, que le client montre par son icône.
+//   flags  : e_moonlight_armory_look_flag.
+struct PACKET_ZC_MOONLIGHT_ARMORY_look_entry {
+	uint32 nameid;
+	uint16 look;
+	uint8 flags;
+} __attribute__((packed));
+
+// ZC (server -> client): un MORCEAU de la collection. VARIABLE.
+// Layout: [packetType:2][packetLength:2][total:2][acquired:2][first:2][count:2]
+//         puis count * look (7)
+//   total    : le nombre de looks de la collection.
+//   acquired : ceux que le compte Moonlight a ouverts.
+//   first    : le rang, dans la collection, de la première entrée de la trame.
+//   count    : les entrées de cette trame, par `nameid` croissant.
+// Le client vide sa collection en recevant la trame dont `first` vaut 0 ; elle
+// est complète quand `first + count == total`. 4 679 entrées au plus par
+// trame de 32 767 octets.
+struct PACKET_ZC_MOONLIGHT_ARMORY_LOOK_LIST {
+	int16 packetType;
+	int16 packetLength;
+	uint16 total;
+	uint16 acquired;
+	uint16 first;
+	uint16 count;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_look_entry looks[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOOK_LIST, 0x0f84);
+
+// ZC (server -> client): une différence, les looks qu'un geste vient d'OUVRIR.
+// VARIABLE.
+// Layout: [packetType:2][packetLength:2][acquired:2][count:2] puis count * [nameid:4]
+//   acquired : le nouveau nombre de looks acquis.
+//   nameids  : le représentant de chaque look ouvert, tel que la liste le porte.
+// Il part après les différences de pièces du geste et AVANT son verdict, une
+// fois par geste au plus. Rien ne part si le geste n'ouvre aucun look : ranger
+// un autre objet d'un look déjà acquis n'annonce rien.
+struct PACKET_ZC_MOONLIGHT_ARMORY_LOOK {
+	int16 packetType;
+	int16 packetLength;
+	uint16 acquired;
+	uint16 count;
+	uint32 nameids[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOOK, 0x0f85);
 
 // CZ (client -> server): ouvrir un storage, ou BASCULER vers un autre depuis les
 // onglets du viewer. Fixe 5.
@@ -7458,10 +7531,18 @@ enum e_moonclient_server_rule : uint16 {
 	// 🔴 PREUVE que le serveur sert l'armurerie, et la version de son protocole :
 	// moonclient n'envoie pas de 0x0F7A avant de l'avoir lue.
 	MOONCLIENT_RULE_ARMORY                     = 38, ///< MOONLIGHT_ARMORY_PROTOCOL
+	// 🔴 PREUVE que le serveur tient la collection de looks, et la version de
+	// son protocole : moonclient n'envoie pas la commande
+	// MOONLIGHT_ARMORY_CMD_LOOKS avant de l'avoir lue.
+	MOONCLIENT_RULE_ARMORY_LOOKS               = 39, ///< MOONLIGHT_ARMORY_LOOKS_PROTOCOL
 };
 
-/// La version du protocole de l'armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F80).
+/// La version du protocole de l'armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F83).
 #define MOONLIGHT_ARMORY_PROTOCOL 1
+
+/// La version du protocole de la collection de looks (commande LOOKS, ZC
+/// 0x0F84 et 0x0F85).
+#define MOONLIGHT_ARMORY_LOOKS_PROTOCOL 1
 
 struct PACKET_ZC_MOONLIGHT_SERVER_RULES_entry {
 	uint16 key;
@@ -9586,7 +9667,7 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_HATEFFECT_MAP, 0x0f17);
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F84 au 2026-12-05).
+// dans ce fichier (0x0F86 au 2026-12-05).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

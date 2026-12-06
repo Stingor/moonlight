@@ -2921,6 +2921,99 @@ Body:
       TitleId: 1105
     Score: 500
 
+# ── [Stingor] ARMURERIE : la collection de looks ─────────────────────────────
+#
+# Un look s'ouvre la premiere fois qu'un costume est RANGE dans l'armurerie
+# (voir src/map/armory.hpp), et reste acquis au compte Moonlight. Plusieurs
+# costumes du meme sprite ne font qu'un look : 2 826 looks au 2026-12-05.
+#
+# Le groupe Armory_Look lit sd->armory_look_count LUI-MEME, comme Card_Album
+# lit l'album : le compteur est absolu, le rattrapage de la connexion le donne
+# a tout personnage du compte. AUCUN `Dependents`, pour la raison dite plus haut.
+#
+# NI OBJET : des points, et un titre aux paliers 25, 100, 500, 1 000 et 2 500.
+# Titres 1106..1110 : ids libres, leurs libelles sont poses cote client.
+  - Id: 900020
+    Group: Armory_Look
+    Name: Premiere tenue
+    Targets:
+      - Id: 0
+        Count: 1
+    Score: 10
+  - Id: 900021
+    Group: Armory_Look
+    Name: Garde-robe naissante
+    Targets:
+      - Id: 0
+        Count: 10
+    Score: 20
+  - Id: 900022
+    Group: Armory_Look
+    Name: Coquet
+    Targets:
+      - Id: 0
+        Count: 25
+    Rewards:
+      TitleId: 1106
+    Score: 30
+  - Id: 900023
+    Group: Armory_Look
+    Name: Elegant
+    Targets:
+      - Id: 0
+        Count: 50
+    Score: 40
+  - Id: 900024
+    Group: Armory_Look
+    Name: Dandy
+    Targets:
+      - Id: 0
+        Count: 100
+    Rewards:
+      TitleId: 1107
+    Score: 60
+  - Id: 900025
+    Group: Armory_Look
+    Name: Collectionneur de looks
+    Targets:
+      - Id: 0
+        Count: 250
+    Score: 80
+  - Id: 900026
+    Group: Armory_Look
+    Name: Icone de mode
+    Targets:
+      - Id: 0
+        Count: 500
+    Rewards:
+      TitleId: 1108
+    Score: 120
+  - Id: 900027
+    Group: Armory_Look
+    Name: Mille visages
+    Targets:
+      - Id: 0
+        Count: 1000
+    Rewards:
+      TitleId: 1109
+    Score: 200
+  - Id: 900028
+    Group: Armory_Look
+    Name: Garde-robe legendaire
+    Targets:
+      - Id: 0
+        Count: 2000
+    Score: 300
+  - Id: 900029
+    Group: Armory_Look
+    Name: Le Grand Couturier
+    Targets:
+      - Id: 0
+        Count: 2500
+    Rewards:
+      TitleId: 1110
+    Score: 500
+
 # [Stingor] Mini-jeux de moonclient : Rojeweled, Roggle et le mode survivors se jouent dans le
 # client seul, qui annonce chaque trophee gagne (CZ 0x0F4B,
 # clif_parse_moonlight_minigame_trophy). L'ordre des Id suit celui du catalogue

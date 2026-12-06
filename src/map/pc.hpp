@@ -363,6 +363,7 @@ enum e_moonlight_throttle : uint8 {
 	MOONLIGHT_THROTTLE_ARMORY_SET,   ///< prendre, porter ou ranger un set (SQL synchrone, jusqu'à vingt pièces)
 	MOONLIGHT_THROTTLE_ARMORY_REFUSAL, ///< verdict rendu à une commande de l'armurerie hors cadence, ou inconnue
 	MOONLIGHT_THROTTLE_ARMORY_BUDGET, ///< le budget commun à toutes les commandes de l'armurerie, compté en requêtes SQL
+	MOONLIGHT_THROTTLE_ARMORY_LOOKS, ///< la collection de looks (une lecture SQL, 7 octets par look du catalogue)
 	MOONLIGHT_THROTTLE_MAX
 };
 
@@ -468,6 +469,7 @@ public:
 		uint32 storage_flag : 3; //0: closed, 1: Normal Storage open, 2: guild storage open [Skotlex], 3: Premium Storage
 		uint32 card_album_open : 1; // [Stingor] cette session TIENT l'album de cartes (card_album_open/close)
 		uint32 armory_open : 1; // [Stingor] cette session TIENT l'armurerie de son compte Moonlight (armory_open/close)
+		uint32 armory_looks_known : 1; // [Stingor] cette session a demandé la collection de looks : elle en reçoit les trames
 		uint32 snovice_dead_flag : 1; //Explosion spirits on death: 0 off, 1 used.
 		uint32 abra_flag : 2; // Abracadabra bugfix by Aru
 		uint32 autocast : 1; // Autospell flag [Inkfish]
@@ -677,6 +679,19 @@ public:
 	// de 600/850 slots des storages. Clé = COMPTE MOONLIGHT (status.user_id),
 	// comme ignoreChats ci-dessus. Cf. src/map/card_album.hpp.
 	std::vector<s_card_album_entry> card_album;
+
+	// [Stingor] Collection de looks de l'armurerie (src/map/armory.hpp) : les
+	// costumes dont ce COMPTE MOONLIGHT a une ligne dans `armory_look`, triés par
+	// nameid. Un filtre et un compteur, pas la vérité : il peut retarder sur la
+	// base (un autre compte de jeu a rangé depuis), jamais la devancer. Lu par
+	// armory_look_load() à la connexion et à chaque demande de la collection.
+	std::vector<t_itemid> armory_looks;
+	// Les LOOKS que ces lignes ouvrent : plusieurs costumes du même sprite n'en
+	// font qu'un. C'est ce que comptent les succès du groupe AG_ARMORY_LOOK.
+	uint16 armory_look_count = 0;
+	// Le représentant de chaque look que la session a ouvert et que son client
+	// n'a pas encore appris. Vidé à chaque verdict de l'armurerie.
+	std::vector<t_itemid> armory_look_news;
 
 	int32 followtimer; // [MouseJstr]
 	int32 followtarget;

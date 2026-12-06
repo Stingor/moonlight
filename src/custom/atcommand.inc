@@ -2876,6 +2876,10 @@ ACMD_FUNC(armory)
  *            l'armurerie range. Ce compte de jeu doit etre hors ligne et
  *            personne ne doit tenir l'armurerie.
  * Chaque geste laisse sa ligne au journal du joueur vise.
+ *
+ * @armoryadmin looks, sans personnage : le rattrapage de la collection de
+ * looks. Ouvre a chaque compte Moonlight les looks des costumes que son
+ * armurerie range ou que son journal dit avoir ete ranges. Rejouable.
  *------------------------------------------*/
 ACMD_FUNC(armoryadmin)
 {
@@ -2894,6 +2898,18 @@ ACMD_FUNC(armoryadmin)
 		return -1;
 	}
 
+	// Le rattrapage de la collection de looks ne vise personne : il sert tous
+	// les comptes Moonlight d'un coup.
+	if (message && *message && sscanf(message, "%15s", action) == 1 && strcmpi(action, "looks") == 0) {
+		uint32 users = 0, looks = 0, rows = 0;
+		const e_armory_result looks_result = armory_staff_looks(sd, users, looks, rows);
+
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin looks : %s, %u look(s) ouvert(s) a %u compte(s) Moonlight, %u ligne(s) ajoutee(s)",
+			armory_result_name(looks_result), looks, users, rows);
+		clif_displaymessage(fd, atcmd_output);
+		return looks_result == ARMORY_OK ? 0 : -1;
+	}
+
 	uint32 settle_piece_no = 0;
 	bool settle = false;
 
@@ -2908,6 +2924,7 @@ ACMD_FUNC(armoryadmin)
 	} else if (!message || !*message || sscanf(message, "%15s %23[^\n]", action, name) < 2) {
 		clif_displaymessage(fd, "Usage : @armoryadmin <list|log|transit|restore> <nom d'un personnage>");
 		clif_displaymessage(fd, "        @armoryadmin <tobag|toarmory> <numero de piece> <nom d'un personnage>");
+		clif_displaymessage(fd, "        @armoryadmin looks");
 		return -1;
 	}
 
