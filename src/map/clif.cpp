@@ -10429,7 +10429,7 @@ static uint16 clif_moonclient_armory_look_list( map_session_data& sd ){
 /// Une différence : les looks que la session a ouverts depuis sa dernière
 /// trame. Elle ne part qu'à une session qui a demandé la collection ; les
 /// autres ne reçoivent rien, et leurs looks s'ouvrent quand même.
-static void clif_moonclient_armory_look_news( map_session_data& sd ){
+void clif_moonclient_armory_look_news( map_session_data& sd ){
 	if( sd.armory_look_news.empty() ){
 		return;
 	}
@@ -10693,13 +10693,15 @@ static void clif_moonclient_armory_changes( map_session_data& sd, const s_armory
 // compte deux requêtes pour la collection de looks : l'écriture des looks de
 // ses costumes, et leur relecture quand la session retardait sur la base.
 static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
-	static constexpr int32 LOOKS = 2;
+	// Collection fermée (sa table manque), aucun geste ne lit ni n'écrit de look.
+	const int32 LOOKS = armory_look_enabled() ? 2 : 0;
 
 	switch( cmd ){
 		case MOONLIGHT_ARMORY_CMD_LOOKS:          // une lecture
 			return 1;
-		case MOONLIGHT_ARMORY_CMD_OPEN:           // les pièces, les sets et leurs places, le journal du filet
-		case MOONLIGHT_ARMORY_CMD_WITHDRAW:       // lecture, ligne sortie, ligne supprimée, journal
+		case MOONLIGHT_ARMORY_CMD_OPEN:           // les pièces, les sets et leurs places, le journal du filet ; les looks relus sous le verrou
+			return 4 + ( armory_look_enabled() ? 1 : 0 );
+		case MOONLIGHT_ARMORY_CMD_WITHDRAW:      // lecture, ligne sortie, ligne supprimée, journal
 		case MOONLIGHT_ARMORY_CMD_SET_RENAME:
 			return 4;
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT:        // lecture, numéro, ligne, journal
@@ -10993,7 +10995,8 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 		case MOONLIGHT_ARMORY_CMD_LOOKS: {
 			// La commande est l'annonce : c'est en la recevant que le serveur
 			// sait que ce client connaît la collection.
-			const e_armory_result result = armory_look_request( sd );
+			// `arg` ne désigne rien : autre chose que 0 est une trame mal formée.
+			const e_armory_result result = arg != 0 ? ARMORY_FAIL : armory_look_request( sd );
 			uint16 acquired = 0;
 
 			if( result == ARMORY_OK ){

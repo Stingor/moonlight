@@ -618,10 +618,20 @@ e_armory_result armory_look_request( map_session_data* sd );
  * Rejouable : ce qui est déjà ouvert ne bouge pas. Une ligne au journal par
  * compte servi, `ARMORY_LOG_STAFF_LOOKS`.
  *
- * @param users reçoit le nombre de comptes Moonlight à qui un look s'est ouvert
- * @param looks reçoit le nombre de looks ouverts
- * @param rows reçoit le nombre de lignes ajoutées
+ * Il ne fait que DÉMARRER : les comptes sont servis par tranches, d'un pas de
+ * minuterie à l'autre, pour que le map-server serve tout le monde entre deux.
+ * Chaque lecture est bornée par l'index de `user_id`. Le bilan arrive en une
+ * ligne de chat au membre du staff, qui doit rester en jeu : s'il part, le
+ * rattrapage s'arrête et se relance. Un seul à la fois (ARMORY_BUSY). Les
+ * sessions en ligne des comptes servis relisent leur collection, et celles
+ * qui l'ont demandée reçoivent les looks ouverts.
+ *
+ * ⚠ Le catalogue se bâtit une fois, au démarrage : un `@reloaditemdb` ne le
+ * refait pas. Un costume ajouté à la base d'objets n'entre dans la collection
+ * qu'au prochain démarrage du map-server.
+ *
+ * @param users reçoit le nombre de comptes Moonlight que le rattrapage va lire
  */
-e_armory_result armory_staff_looks( map_session_data* staff, uint32& users, uint32& looks, uint32& rows );
+e_armory_result armory_staff_looks( map_session_data* staff, uint32& users );
 
 #endif /* ARMORY_HPP */

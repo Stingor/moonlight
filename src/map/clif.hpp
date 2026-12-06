@@ -2077,6 +2077,10 @@ enum e_card_album_cmd : uint8 {
 // Pousse l'état COMPLET de l'album (catalogue + réserve), avec l'issue de la
 // dernière commande. Gate : client_verified.
 void clif_moonclient_card_album(map_session_data& sd, e_card_album_result result);
+// [Stingor] Collection de looks de l'armurerie : envoie (ZC 0x0F85) les looks
+// qui attendent dans sd.armory_look_news, à une session qui a demandé la
+// collection ; les oublie pour les autres.
+void clif_moonclient_armory_look_news( map_session_data& sd );
 void clif_parse_moonlight_card_album_cmd(int32 fd, map_session_data* sd);
 
 // [Stingor] Armurerie (CZ 0x0F7A -> ZC 0x0F7B à 0x0F83, voir packets_struct.hpp).

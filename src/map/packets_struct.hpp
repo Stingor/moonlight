@@ -6684,6 +6684,9 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOOK_LIST, 0x0f84);
 // Il part après les différences de pièces du geste et AVANT son verdict, une
 // fois par geste au plus. Rien ne part si le geste n'ouvre aucun look : ranger
 // un autre objet d'un look déjà acquis n'annonce rien.
+// Il part aussi HORS de tout geste de la session, avant le verdict d'OPEN ou
+// seul : quand un autre compte de jeu du compte Moonlight, ou le staff, a
+// ouvert un look que la session ne savait pas. Le client l'applique tel quel.
 struct PACKET_ZC_MOONLIGHT_ARMORY_LOOK {
 	int16 packetType;
 	int16 packetLength;

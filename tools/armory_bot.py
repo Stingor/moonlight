@@ -3741,6 +3741,10 @@ LOOK_CAPE, LOOK_CAPE_SPRITE = 20533, 38
 LOOK_NO_SPRITE = 19602  # une coiffe sans sprite : un look à elle seule
 LOOK_BATCH = [5909, 5911, 5913, 5915, 5977, 5980, 5981, 15836]  # huit coiffes, huit sprites
 LOOK_UID = UID_BASE + 0x1200
+# Deux autres coiffes d'un même sprite, pour le cache périmé : ArmTestB range la première, ArmTestA la seconde.
+LOOK_STALE_B, LOOK_STALE_A = 19572, 15825
+LOOK_STALE = min(LOOK_STALE_B, LOOK_STALE_A)  # le représentant de leur look
+LOOK_NO_STORAGE = 31537  # un costume que sa fiche interdit de déposer : hors du catalogue
 ACHIEVEMENT_FIRST_LOOK, ACHIEVEMENT_TEN_LOOKS, ACHIEVEMENT_25_LOOKS = 900020, 900021, 900022
 
 
@@ -3766,6 +3770,9 @@ def expected_looks():
         head = any(locations.get(k) for k in ("Costume_Head", "Costume_Head_Top", "Costume_Head_Mid", "Costume_Head_Low"))
         cape = bool(locations.get("Costume_Garment"))
         if item.get("Type") != "Armor" or not (head or cape):
+            continue
+        # Un costume que sa fiche interdit de déposer n'entre jamais à l'armurerie : il n'est pas de la collection.
+        if (item.get("Trade") or {}).get("NoStorage"):
             continue
         garment = LOOK_GARMENT if not head else 0
         view = item.get("View", 0)
@@ -3859,6 +3866,12 @@ def cmd_lot12(_args=None):
     for rank, nameid in enumerate(costumes):
         cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, %s, 1, 1, %s)",
                     (char_a, nameid, LOOK_UID + rank))
+    # Le cache périmé : une coiffe au sac d'ArmTestB, sa jumelle au sac d'ArmTestA — en favori, pour que le lot la laisse.
+    cur.execute("DELETE FROM `inventory` WHERE `char_id` IN %s AND `nameid` IN %s", ([char_a, char_b], [LOOK_STALE_A, LOOK_STALE_B]))
+    cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, %s, 1, 1, %s)",
+                (char_b, LOOK_STALE_B, LOOK_UID + 0x40))
+    cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`, `favorite`) VALUES (%s, %s, 1, 1, %s, 1)",
+                (char_a, LOOK_STALE_A, LOOK_UID + 0x41))
     # Ce que le rattrapage du staff touchera hors des comptes d'essai : à défaire en partant.
     cur.execute("SELECT `user_id`, `nameid` FROM `armory_look` WHERE `user_id` NOT IN %s", (test_users,))
     foreign_before = set(cur.fetchall())
@@ -3935,6 +3948,10 @@ def cmd_lot12(_args=None):
     check(acquired == 1 and [e[0] for e in entries if e[2] & LOOK_ACQUIRED] == [LOOK_TWIN], "un seul look acquis : celui du costume rangé",
           (acquired, [e[0] for e in entries if e[2] & LOOK_ACQUIRED]))
     check(flags_of(entries, LOOK_TWIN_OTHER) is None, "le second objet du sprite n'a pas d'entrée : il partage le look du premier")
+    check(flags_of(entries, LOOK_NO_STORAGE) is None, "un costume que sa fiche interdit de déposer n'est pas de la collection")
+    v, trace = looks_exchange(a, CMD_LOOKS, 1)
+    check(v["result"] == "FAIL" and look_opcodes(trace) == [], "LOOKS avec un argument : FAIL, aucune trame", (v["result"], look_opcodes(trace)))
+    last_looks[a.name] = time.monotonic() + LOOKS_PACE_S
     cape = [e for e in entries if e[0] == LOOK_CAPE]
     plain = [e for e in entries if e[0] == LOOK_NO_SPRITE]
     check(cape == [(LOOK_CAPE, LOOK_CAPE_SPRITE, LOOK_GARMENT)] and plain == [(LOOK_NO_SPRITE, 0, 0)],
@@ -4011,8 +4028,25 @@ def cmd_lot12(_args=None):
     acquired_b = [e[0] for e in entries_b if e[2] & LOOK_ACQUIRED]
     check(v["result"] == "OK" and acquired == 11 and sound and acquired_b == sorted([LOOK_TWIN, LOOK_CAPE, LOOK_NO_SPRITE] + LOOK_BATCH),
           "ArmTestB voit les 11 looks qu'ArmTestA a ouverts", (v, acquired, acquired_b))
+
+    print("\n— Le cache périmé : un look ouvert par l'autre compte de jeu n'est pas neuf —")
+    mark = log_last_id(cur)
+    v, trace = deposit(b, LOOK_STALE_B)
+    check(v["result"] == "OK" and parse_look_news(trace) == [(12, [LOOK_STALE])] and names(journal(mark)) == ["DEPOSIT", "LOOK"],
+          "ArmTestB range une coiffe : 0x0F85 (12 acquis), ligne LOOK", (v["result"], parse_look_news(trace), names(journal(mark))))
     b.send_armory(CMD_CLOSE)
     b.drain(0.5)
+    # ArmTestA est en jeu depuis le début : ce qu'elle sait date d'avant ce dépôt.
+    v, trace = looks_exchange(a, CMD_OPEN)
+    check(v["result"] == "OK" and parse_look_news(trace) == [(12, [LOOK_STALE])],
+          "ArmTestA ouvre : elle relit sous le verrou, et apprend le look ouvert par ArmTestB", (v["result"], parse_look_news(trace)))
+    mark = log_last_id(cur)
+    v, trace = deposit(a, LOOK_STALE_A)
+    lines = journal(mark)
+    check(v["result"] == "OK" and look_opcodes(trace) == [] and names(lines) == ["DEPOSIT"],
+          "elle range la jumelle : rien d'annoncé, pas de ligne LOOK — le look n'est pas neuf", (v["result"], parse_look_news(trace), names(lines)))
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
 
     print("\n— Pas depuis un autre compte Moonlight —")
     c = Player(ACCOUNTS[2][0], ACCOUNTS[2][2], password, lengths)
@@ -4025,26 +4059,39 @@ def cmd_lot12(_args=None):
     c.drain(0.5)
 
     print("\n— Le rattrapage du staff —")
-    stored_items = sorted([LOOK_TWIN, LOOK_TWIN_OTHER, LOOK_CAPE, LOOK_NO_SPRITE] + LOOK_BATCH)
+    stored_items = sorted([LOOK_TWIN, LOOK_TWIN_OTHER, LOOK_CAPE, LOOK_NO_SPRITE, LOOK_STALE_A, LOOK_STALE_B] + LOOK_BATCH)
+    line = c.command("@armoryadmin looks %s" % ACCOUNTS[0][2], until="Usage : @armoryadmin looks")[-1]
+    check(line.startswith("Usage : @armoryadmin looks"), "@armoryadmin looks suivi d'un nom : refusé, l'usage", line)
     cur.execute("DELETE FROM `armory_look` WHERE `user_id` = %s", (USER_SHARED,))
+    # ArmTestA rouvre : elle relit une collection vide, et le rattrapage la lui rendra.
+    v, _ = looks_exchange(a, CMD_OPEN)
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
     mark = log_last_id(cur)
     line = c.command("@armoryadmin looks", until="armoryadmin looks :", timeout=60)[-1]
+    a.trace = []
+    a.drain(1.0)
+    told = parse_look_news(a.trace)
+    a.trace = None
+    check(v["result"] == "OK" and len(told) == 1 and told[0][0] == 12
+          and sorted(told[0][1] or []) == sorted([LOOK_TWIN, LOOK_CAPE, LOOK_NO_SPRITE, LOOK_STALE] + LOOK_BATCH),
+          "ArmTestA, en jeu et qui connaît la collection, reçoit les 12 looks rouverts sans rien demander", told)
     m = re.match(r"^armoryadmin looks : (\w+), (\d+) look\(s\) ouvert\(s\) a (\d+) compte\(s\) Moonlight, (\d+) ligne\(s\) ajoutee\(s\)$", line)
     back = look_rows(cur, USER_SHARED)
-    check(m is not None and m.group(1) == "OK" and int(m.group(2)) >= 11 and int(m.group(3)) >= 1 and int(m.group(4)) >= len(stored_items),
-          "@armoryadmin looks : OK, au moins 11 looks et 12 lignes", line)
+    check(m is not None and m.group(1) == "OK" and int(m.group(2)) >= 12 and int(m.group(3)) >= 1 and int(m.group(4)) >= len(stored_items),
+          "@armoryadmin looks : OK, au moins 12 looks et 14 lignes", line)
     check(back == [(nameid, 0, 0) for nameid in stored_items],
-          "les douze lignes sont revenues, sans auteur", back)
+          "les quatorze lignes sont revenues, sans auteur", back)
     staff = [l for l in journal(mark) if l["name"] == "STAFF_LOOKS"]
-    check(len(staff) == 1 and staff[0]["amount"] == 11 and staff[0]["amount_left"] == len(stored_items) and staff[0]["char_id"] == char_c,
-          "une ligne STAFF_LOOKS au journal du compte servi : 11 looks, 12 lignes, par ArmTestC", staff)
+    check(len(staff) == 1 and staff[0]["amount"] == 12 and staff[0]["amount_left"] == len(stored_items) and staff[0]["char_id"] == char_c,
+          "une ligne STAFF_LOOKS au journal du compte servi : 12 looks, 14 lignes, par ArmTestC", staff)
     mark = log_last_id(cur)
     line = c.command("@armoryadmin looks", until="armoryadmin looks :", timeout=60)[-1]
     check(line.startswith("armoryadmin looks : OK, 0 look(s) ouvert(s) a 0 compte(s) Moonlight, 0 ligne(s)") and journal(mark) == []
           and look_rows(cur, USER_SHARED) == back, "le rejouer : OK, rien d'ajouté, aucune ligne au journal", line)
     v, _ = looks_exchange(a, CMD_OPEN)
     v2, trace, total, acquired, entries, sound = looks(a)
-    check(v["result"] == "OK" and v2["result"] == "OK" and acquired == 11 and sound, "ArmTestA rouvre et redemande : 11 acquis", (v2, acquired))
+    check(v["result"] == "OK" and v2["result"] == "OK" and acquired == 12 and sound, "ArmTestA rouvre et redemande : 12 acquis", (v2, acquired))
     a.send_armory(CMD_CLOSE)
     a.drain(0.5)
 
@@ -4062,7 +4109,7 @@ def cmd_lot12(_args=None):
     shared = done.get(USER_SHARED, {})
     check(offline and shared.get(ACHIEVEMENT_FIRST_LOOK) == (1, True) and shared.get(ACHIEVEMENT_TEN_LOOKS) == (10, True),
           "le compte Moonlight d'ArmTestA et d'ArmTestB a franchi les paliers 1 et 10", shared or "aucune ligne")
-    check(shared.get(ACHIEVEMENT_25_LOOKS) == (11, False), "le palier 25 compte 11 looks, pas 12 objets, et n'est pas franchi",
+    check(shared.get(ACHIEVEMENT_25_LOOKS) == (12, False), "le palier 25 compte 12 looks, pas 14 objets, et n'est pas franchi",
           shared.get(ACHIEVEMENT_25_LOOKS) or "aucune ligne")
     check(done.get(USER_OTHER, {}) == {}, "le compte Moonlight d'ArmTestC n'a aucun palier", done.get(USER_OTHER))
 
