@@ -618,8 +618,24 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
  *
  * Un LOOK est une apparence de costume : une coiffe ou une cape, et son sprite.
  * Les costumes du même sprite ne font qu'UN look ; un costume sans sprite est
- * un look à lui seul. Le catalogue se tire de la base d'objets : tout costume
- * (armory_is_costume) que le storage accepte.
+ * un look à lui seul. Le catalogue ne tient que ce que la boutique de votes
+ * (`cash_shop_db`, tous onglets) permet d'obtenir :
+ *
+ *   - un look est un sprite qu'au moins un costume VENDU porte, et que le
+ *     storage accepte (armory_is_costume) ;
+ *   - un costume hors boutique au même sprite l'ouvre aussi ;
+ *   - un costume au sprite non vendu n'ouvre rien, mais se range comme tout
+ *     costume, sous le plafond des costumes ;
+ *   - le représentant est le plus petit identifiant des costumes VENDUS du
+ *     groupe : l'album montre un objet que la boutique propose.
+ *
+ * Le catalogue se bâtit UNE fois, après la base d'objets et la boutique, et
+ * ne change plus de la séance : le rang d'un look part sur le fil et indexe
+ * les acquis de chaque session. `@reloadcashdb` et `@reloaditemdb` ne le
+ * refont pas ; un costume mis en boutique entre dans l'album au prochain
+ * démarrage du map-server. Une ligne de `armory_look` dont le costume n'est
+ * plus du catalogue reste en base, ni lue ni comptée, et revaut si son look
+ * y revient.
  *
  * Un look S'OUVRE la première fois qu'un de ses costumes est RANGÉ dans
  * l'armurerie, et reste acquis au compte Moonlight : la pièce peut repartir.
@@ -638,7 +654,7 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
  * Les succès du groupe AG_ARMORY_LOOK comptent les looks acquis.
  */
 struct s_armory_look {
-	t_itemid nameid; ///< l'objet qui représente le look : le plus petit identifiant de ceux qui le partagent
+	t_itemid nameid; ///< l'objet qui représente le look : le plus petit identifiant des costumes vendus qui le partagent
 	uint16 look;     ///< le numéro de sprite ; 0 : aucun
 	bool garment;    ///< une cape ; sinon une coiffe
 };
@@ -647,7 +663,7 @@ struct s_armory_look {
 bool armory_look_enabled( void );
 
 /// Tous les looks, par représentant croissant. Bâti une fois de la base
-/// d'objets et gardé.
+/// d'objets et de la boutique de votes, et gardé.
 const std::vector<s_armory_look>& armory_look_catalog( void );
 
 /// Relit en base les lignes du compte Moonlight de la session, et recompte ses
@@ -688,10 +704,11 @@ e_armory_result armory_look_request( map_session_data* sd );
  * (ARMORY_BUSY). Les sessions en ligne des comptes servis relisent leur
  * collection, et celles qui l'ont demandée reçoivent les looks ouverts.
  *
- * ⚠ Le catalogue se bâtit une fois, au démarrage : un `@reloaditemdb` ne le
- * refait pas. Un costume ajouté à la base d'objets n'entre dans la collection
- * qu'au prochain démarrage du map-server, et ses dépôts d'ici là n'écrivent
- * aucune ligne : après ce démarrage, ce rattrapage les ouvre.
+ * ⚠ Le catalogue se bâtit une fois, au démarrage : ni `@reloaditemdb` ni
+ * `@reloadcashdb` ne le refont. Un costume ajouté à la base d'objets ou mis en
+ * boutique n'entre dans la collection qu'au prochain démarrage du map-server,
+ * et ses dépôts d'ici là n'écrivent aucune ligne : après ce démarrage, ce
+ * rattrapage les ouvre.
  *
  * @param users reçoit le nombre de comptes Moonlight que le rattrapage va lire
  */

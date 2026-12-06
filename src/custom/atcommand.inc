@@ -2929,7 +2929,7 @@ ACMD_FUNC(armoryadmin)
 
 		// Le bilan (« armoryadmin looks : ... ») vient du rattrapage, a sa fin.
 		if (looks_result == ARMORY_OK)
-			safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin : rattrapage des looks lance sur %u compte(s) Moonlight, restez en jeu jusqu'au bilan", users);
+			safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin : rattrapage des costumes lance sur %u compte(s) Moonlight, restez en jeu jusqu'au bilan", users);
 		else
 			safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin looks : %s", armory_result_name(looks_result));
 		clif_displaymessage(fd, atcmd_output);

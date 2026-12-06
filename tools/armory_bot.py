@@ -74,6 +74,13 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             REFUSER de démarrer ; `restore` la rend par le fichier de mise à
             jour et pose des lignes à la famille fausse ; `check`, le
             map-server démarré, vérifie qu'il les a reclassées.
+  lot15     l'album de la boutique de votes (lot 15 a, D33) : le catalogue que
+            le serveur envoie est celui que le robot relit de la base d'objets
+            et de `item_cash.yml` ; un costume vendu ouvre son look, un costume
+            hors boutique au sprite vendu ouvre celui de son représentant
+            vendu, un costume au sprite non vendu se range sans rien ouvrir, et
+            une ligne de `armory_look` sortie du catalogue ne compte pas. Avec
+            `--log`, la ligne de démarrage du map-server et ses comptes.
   lot4c-boot  `break` rend la table illisible, `restore` la rétablit : entre
             les deux, le map-server doit REFUSER de démarrer.
   lot4t-boot  la même résolution après un vrai démarrage : `pose` serveurs
@@ -3765,9 +3772,9 @@ LOOKS_PACE_S = 5.2  # au-dessus de l'intervalle de la cadence de la collection (
 
 # Les costumes du scénario (db/import/items/item_db_costumes.yml).
 LOOK_TWIN, LOOK_TWIN_OTHER = 5912, 31525  # deux coiffes du même sprite : un seul look, représenté par la première
-LOOK_CAPE, LOOK_CAPE_SPRITE = 20533, 38
+LOOK_CAPE, LOOK_CAPE_SPRITE = 20502, 12  # une cape vendue
 LOOK_NO_SPRITE = 19602  # une coiffe sans sprite : un look à elle seule
-LOOK_BATCH = [5909, 5911, 5913, 5915, 5977, 5980, 5981, 15836]  # huit coiffes, huit sprites
+LOOK_BATCH = [5909, 5911, 5913, 5915, 5977, 5980, 5981, 15840]  # huit coiffes vendues, huit sprites
 LOOK_UID = UID_BASE + 0x1200
 # Deux autres coiffes d'un même sprite, pour le cache périmé : ArmTestB range la première, ArmTestA la seconde.
 LOOK_STALE_B, LOOK_STALE_A = 19572, 15825
@@ -3834,29 +3841,76 @@ def clean_looks(cur, char_ids):
     cur.execute("DELETE FROM `achievement` WHERE `user_id` IN (%s, %s)", (USER_SHARED, USER_OTHER))
 
 
-def expected_looks():
-    """Le catalogue, relu de la base d'objets sans passer par le serveur : [(représentant, sprite, drapeau de cape)]."""
+def yaml_bodies(path):
+    """Les entrées `Body` d'une table YAML du serveur et de ses imports, dans l'ordre où le serveur les lit. Un import
+    réservé à l'autre mode (pré-renouveau) est sauté."""
     import yaml
-    text = (REPO / "db/import/items/item_db_costumes.yml").read_text(encoding="latin-1")
+    text = (REPO / path).read_text(encoding="latin-1")
     text = "".join(c if (c in "\t\n\r" or " " <= c <= "~") else "?" for c in text)
-    shared, looks = {}, []
-    for item in yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))["Body"]:
+    doc = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+    body = list(doc.get("Body") or [])
+    for imported in (doc.get("Footer") or {}).get("Imports") or []:
+        if imported.get("Mode", "Renewal") == "Renewal":
+            body += yaml_bodies(imported["Path"])
+    return body
+
+
+_CATALOG = None
+
+
+def expected_catalog():
+    """Le catalogue des looks (D33), relu de la base d'objets et de la boutique de votes sans passer par le serveur.
+    Rend un dict : `looks` [(représentant, sprite, drapeau de cape)] par représentant croissant, `rank_of` {costume:
+    rang}, et les comptes que le map-server annonce au démarrage."""
+    global _CATALOG
+    if _CATALOG is not None:
+        return _CATALOG
+    items = {}
+    for item in yaml_bodies("db/item_db.yml"):
+        items[item["Id"]] = {**items.get(item["Id"], {}), **item}  # une fiche plus tardive complète la précédente
+    by_aegis = {item.get("AegisName"): nameid for nameid, item in items.items()}
+    sold = {by_aegis[entry["Item"]] for tab in yaml_bodies("db/item_cash.yml") for entry in tab.get("Items") or []
+            if entry["Item"] in by_aegis}
+    groups, costumes, unstorable = {}, 0, 0
+    for nameid, item in items.items():
         locations = item.get("Locations") or {}
         head = any(locations.get(k) for k in ("Costume_Head", "Costume_Head_Top", "Costume_Head_Mid", "Costume_Head_Low"))
         cape = bool(locations.get("Costume_Garment"))
         if item.get("Type") != "Armor" or not (head or cape):
             continue
+        costumes += 1
         # Un costume que sa fiche interdit de déposer n'entre jamais à l'armurerie : il n'est pas de la collection.
         if (item.get("Trade") or {}).get("NoStorage"):
+            unstorable += 1
             continue
         garment = LOOK_GARMENT if not head else 0
-        view = item.get("View", 0)
-        if view:
-            shared.setdefault((garment, view), []).append(item["Id"])
-        else:
-            looks.append((item["Id"], 0, garment))
-    looks += [(min(ids), view, garment) for (garment, view), ids in shared.items()]
-    return sorted(looks)
+        view = item.get("View", 0) or 0
+        # Un costume sans sprite fait son groupe à lui seul.
+        groups.setdefault((garment, view) if view else ("seul", nameid), (garment, view, []))[2].append(nameid)
+    looks, members = [], []
+    counts = dict(looks=0, sold=0, others=0, closed=0, costumes=costumes, unstorable=unstorable)
+    for garment, view, ids in groups.values():
+        on_sale = [nameid for nameid in ids if nameid in sold]
+        if not on_sale:
+            counts["closed"] += len(ids)
+            continue
+        counts["sold"] += len(on_sale)
+        counts["others"] += len(ids) - len(on_sale)
+        looks.append((min(on_sale), view, garment))
+        members.append((min(on_sale), ids))
+    looks.sort()
+    rank_of = {}
+    for rank, (_representative, ids) in enumerate(sorted(members)):
+        for nameid in ids:
+            rank_of[nameid] = rank
+    counts["looks"] = len(looks)
+    _CATALOG = dict(looks=looks, rank_of=rank_of, sold=sold, counts=counts)
+    return _CATALOG
+
+
+def expected_looks():
+    """Le catalogue, relu sans passer par le serveur : [(représentant, sprite, drapeau de cape)]."""
+    return expected_catalog()["looks"]
 
 
 def looks_exchange(player, cmd, arg=0, timeout=20):
@@ -4159,7 +4213,7 @@ def cmd_lot12(_args=None):
     check(v["result"] == "OK" and len(told) == 1 and told[0][0] == 12
           and sorted(told[0][1] or []) == sorted([LOOK_TWIN, LOOK_CAPE, LOOK_NO_SPRITE, LOOK_STALE] + LOOK_BATCH),
           "ArmTestA, en jeu et qui connaît la collection, reçoit les 12 looks rouverts sans rien demander", told)
-    m = re.match(r"^armoryadmin looks : (\w+), (\d+) look\(s\) ouvert\(s\) a (\d+) compte\(s\) Moonlight, (\d+) ligne\(s\) ajoutee\(s\)$", line)
+    m = re.match(r"^armoryadmin looks : (\w+), (\d+) costume\(s\) ouvert\(s\) a (\d+) compte\(s\) Moonlight, (\d+) ligne\(s\) ajoutee\(s\)$", line)
     back = look_rows(cur, USER_SHARED)
     check(m is not None and m.group(1) == "OK" and int(m.group(2)) >= 12 and int(m.group(3)) >= 1 and int(m.group(4)) >= len(stored_items),
           "@armoryadmin looks : OK, au moins 12 looks et 14 lignes", line)
@@ -4170,7 +4224,7 @@ def cmd_lot12(_args=None):
           "une ligne STAFF_LOOKS au journal du compte servi : 12 looks, 14 lignes, par ArmTestC", staff)
     mark = log_last_id(cur)
     line = c.command("@armoryadmin looks", until="armoryadmin looks :", timeout=60)[-1]
-    check(line.startswith("armoryadmin looks : OK, 0 look(s) ouvert(s) a 0 compte(s) Moonlight, 0 ligne(s)") and journal(mark) == []
+    check(line.startswith("armoryadmin looks : OK, 0 costume(s) ouvert(s) a 0 compte(s) Moonlight, 0 ligne(s)") and journal(mark) == []
           and look_rows(cur, USER_SHARED) == back, "le rejouer : OK, rien d'ajouté, aucune ligne au journal", line)
     v, _ = looks_exchange(a, CMD_OPEN)
     v2, trace, total, acquired, entries, sound = looks(a)
@@ -4614,6 +4668,149 @@ def cmd_lot14_boot(args):
     return 1 if check.failed else 0
 
 
+# ── Lot 15 a : l'album de la boutique de votes ──────────────────────────────
+
+LOT15_SOLD_ALONE = 15841  # une coiffe vendue, seule à son sprite
+LOT15_SOLD, LOT15_KIN = 20025, 15844  # une coiffe vendue, et sa jumelle hors boutique d'identifiant plus petit
+LOT15_CLOSED, LOT15_CLOSED_SPRITE = 20533, 38  # une cape hors boutique dont aucun costume vendu ne porte le sprite
+LOT15_STRAY = 15836  # une coiffe hors catalogue, dont une ligne de `armory_look` traîne en base
+LOT15_UID = LOOK_UID + 0x80
+STARTUP_LINE = re.compile(r"Armory: (\d+) looks to collect from the vote shop: (\d+) costumes it sells, (\d+) other costumes "
+                          r"of their sprites, (\d+) costumes that open none \((\d+) in the item database, (\d+) that the storage refuses\)")
+
+
+def cmd_lot15(args=None):
+    """L'album de la boutique de votes (lot 15 a, D33) : le catalogue reçu est celui que la base d'objets et
+    `item_cash.yml` donnent, et seul un costume dont le sprite est vendu ouvre un look."""
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    cur.execute("SHOW TABLES LIKE 'armory_look'")
+    if not cur.fetchone():
+        sys.exit("La table `armory_look` manque à la base d'essai : sql-files/armory_look.sql")
+    accounts, chars = test_ids(cur)
+    check = Check()
+    account_a = accounts[ACCOUNTS[0][0]]
+    char_a = chars[account_a]
+    catalog = expected_catalog()
+    looks_expected, rank_of, sold, counts = catalog["looks"], catalog["rank_of"], catalog["sold"], catalog["counts"]
+    last_looks = {}
+
+    print("\n— Le catalogue, relu de la base d'objets et de la boutique —")
+    print("    %(looks)d looks : %(sold)d costumes vendus, %(others)d hors boutique qui en ouvrent un, %(closed)d qui n'en ouvrent "
+          "aucun (%(costumes)d costumes, %(unstorable)d que le storage refuse)" % counts)
+    check(LOT15_SOLD_ALONE in sold and LOT15_SOLD in sold and LOT15_KIN not in sold and LOT15_CLOSED not in sold,
+          "les costumes du scénario : deux vendus, deux hors boutique")
+    check(rank_of.get(LOT15_KIN) is not None and rank_of.get(LOT15_KIN) == rank_of.get(LOT15_SOLD) and LOT15_KIN < LOT15_SOLD,
+          "la jumelle hors boutique partage le look de la coiffe vendue, avec un identifiant plus petit",
+          (rank_of.get(LOT15_KIN), rank_of.get(LOT15_SOLD)))
+    check(LOT15_CLOSED not in rank_of and LOT15_STRAY not in rank_of, "la cape et la coiffe au sprite non vendu n'ont pas de look")
+    check(all(look[0] in sold for look in looks_expected) and counts["sold"] + counts["others"] == len(rank_of),
+          "chaque représentant est vendu, et chaque costume du catalogue est compté une fois")
+
+    if args is not None and getattr(args, "log", None):
+        found = None
+        for line in Path(args.log).read_text(encoding="utf-8", errors="replace").splitlines():
+            m = STARTUP_LINE.search(line)
+            if m:
+                found = tuple(int(g) for g in m.groups())
+        wanted = tuple(counts[k] for k in ("looks", "sold", "others", "closed", "costumes", "unstorable"))
+        check(found == wanted, "la ligne de démarrage du map-server dit les comptes que le robot calcule", (found, wanted))
+
+    # Le scénario part d'une collection vide, des quatre costumes au sac d'ArmTestA, et d'une ligne qui traîne : un
+    # costume que le catalogue ne connaît pas, rangé du temps où il en était.
+    clean_looks(cur, [char_a])
+    costumes = [LOT15_SOLD_ALONE, LOT15_KIN, LOT15_SOLD, LOT15_CLOSED]
+    cur.execute("DELETE FROM `inventory` WHERE `char_id` = %s AND `nameid` IN %s", (char_a, costumes))
+    for offset, nameid in enumerate(costumes):
+        cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, %s, 1, 1, %s)",
+                    (char_a, nameid, LOT15_UID + offset))
+    cur.execute("INSERT INTO `armory_look` (`user_id`, `nameid`, `account_id`, `char_id`) VALUES (%s, %s, %s, %s)",
+                (USER_SHARED, LOT15_STRAY, account_a, char_a))
+
+    def journal(after):
+        time.sleep(0.3)
+        return [line["name"] for line in log_rows(cur, after, USER_SHARED)], log_rows(cur, after, USER_SHARED)
+
+    def deposit(player, nameid):
+        where, _ = bag_place(player, "%d " % nameid)
+        time.sleep(PACE_S)
+        return looks_exchange(player, CMD_DEPOSIT, (where if where is not None else 9000) + 2)
+
+    def looks(player):
+        wait = LOOKS_PACE_S - (time.monotonic() - last_looks.get(player.name, 0))
+        if wait > 0:
+            time.sleep(wait)
+        last_looks[player.name] = time.monotonic()
+        v, trace = looks_exchange(player, CMD_LOOKS)
+        total, acquired, entries, sound = parse_look_list(trace)
+        return v, total, acquired, entries, sound
+
+    def flags_of(entries, nameid):
+        found = [flags for entry, _look, flags in entries if entry == nameid]
+        return found[0] if len(found) == 1 else None
+
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+
+    print("\n— Le catalogue reçu —")
+    v, _ = looks_exchange(a, CMD_OPEN)
+    v2, total, acquired, entries, sound = looks(a)
+    check(v["result"] == "OK" and v2["result"] == "OK" and sound, "ouvrir puis demander la collection : OK, une liste bien formée", (v, v2, sound))
+    check(total == len(looks_expected) and [(e[0], e[1], e[2] & LOOK_GARMENT) for e in entries] == looks_expected,
+          "le catalogue reçu est celui que le robot calcule depuis item_cash.yml : %d looks" % len(looks_expected),
+          (total, len(entries), len(looks_expected)))
+    check(acquired == 0 and v2["count"] == 0, "la ligne du costume sorti du catalogue est ignorée : 0 look acquis", (acquired, v2["count"]))
+    check(flags_of(entries, LOT15_SOLD) == 0 and flags_of(entries, LOT15_KIN) is None,
+          "le look de la jumelle est représenté par la coiffe vendue, pas par le plus petit identifiant")
+    check(not any(e[1] == LOT15_CLOSED_SPRITE and e[2] & LOOK_GARMENT for e in entries) and flags_of(entries, LOT15_CLOSED) is None,
+          "le sprite de cape qu'aucun costume vendu ne porte n'est pas de l'album")
+
+    print("\n— Un costume vendu ouvre son look —")
+    mark = log_last_id(cur)
+    v, trace = deposit(a, LOT15_SOLD_ALONE)
+    names, lines = journal(mark)
+    check(v["result"] == "OK" and parse_look_news(trace) == [(1, [LOT15_SOLD_ALONE])], "ranger la coiffe vendue : OK, 0x0F85 (1 acquis)",
+          (v["result"], parse_look_news(trace)))
+    check(names == ["DEPOSIT", "LOOK"] and lines[1]["detail"] == LOT15_SOLD_ALONE, "le journal : DEPOSIT puis LOOK", lines)
+
+    print("\n— Un costume hors boutique au sprite vendu l'ouvre aussi —")
+    mark = log_last_id(cur)
+    v, trace = deposit(a, LOT15_KIN)
+    names, lines = journal(mark)
+    check(v["result"] == "OK" and parse_look_news(trace) == [(2, [LOT15_SOLD])],
+          "ranger la jumelle hors boutique : OK, 0x0F85 (2 acquis) annonce le look sous la coiffe vendue", (v["result"], parse_look_news(trace)))
+    check(names == ["DEPOSIT", "LOOK"] and lines[1]["nameid"] == LOT15_KIN and lines[1]["detail"] == LOT15_SOLD,
+          "le journal : la ligne LOOK porte l'objet rangé et le représentant vendu", lines)
+    check(LOT15_KIN in [r[0] for r in look_rows(cur, USER_SHARED)], "sa ligne est écrite", look_rows(cur, USER_SHARED))
+
+    print("\n— Un costume au sprite non vendu se range sans rien ouvrir —")
+    mark = log_last_id(cur)
+    v, trace = deposit(a, LOT15_CLOSED)
+    names, _ = journal(mark)
+    check(v["result"] == "OK" and look_opcodes(trace) == [] and names == ["DEPOSIT"],
+          "ranger la cape : OK, aucune trame de look, pas de ligne LOOK", (v["result"], look_opcodes(trace), names))
+    cur.execute("SELECT `costume` FROM `armory_piece` WHERE `user_id` = %s AND `nameid` = %s", (USER_SHARED, LOT15_CLOSED))
+    check([r[0] for r in cur.fetchall()] == [1] and LOT15_CLOSED not in [r[0] for r in look_rows(cur, USER_SHARED)],
+          "elle est rangée sur l'étagère des costumes, et n'a aucune ligne de look")
+
+    print("\n— La collection redemandée —")
+    v2, total, acquired, entries, sound = looks(a)
+    check(v2["result"] == "OK" and sound and acquired == 2 and v2["count"] == 2
+          and [e[0] for e in entries if e[2] & LOOK_ACQUIRED] == sorted([LOT15_SOLD_ALONE, LOT15_SOLD]),
+          "LOOKS : 2 acquis, la coiffe vendue et le look de la jumelle ; ni la cape ni la ligne qui traîne",
+          (acquired, [e[0] for e in entries if e[2] & LOOK_ACQUIRED]))
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -4630,6 +4827,9 @@ def main():
     sub.add_parser("lot12").set_defaults(func=cmd_lot12)
     sub.add_parser("lot4s").set_defaults(func=cmd_lot4s)
     sub.add_parser("lot14").set_defaults(func=cmd_lot14)
+    album = sub.add_parser("lot15")
+    album.add_argument("--log", help="la sortie du map-server, pour lire sa ligne de démarrage")
+    album.set_defaults(func=cmd_lot15)
     family_boot = sub.add_parser("lot14-boot")
     family_boot.add_argument("stage", choices=("break", "restore", "check"))
     family_boot.set_defaults(func=cmd_lot14_boot)

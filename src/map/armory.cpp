@@ -21,6 +21,7 @@
 
 #include "achievement.hpp" // achievement_update_objective : les paliers de la collection de looks
 #include "battle.hpp" // battle_config.armory_max_pieces, armory_max_costumes
+#include "cashshop.hpp" // cash_shop_db : la boutique de votes, dont le catalogue des looks se tire
 #include "chrif.hpp" // chrif_save : le sac suit l'armurerie en base
 #include "clif.hpp" // clif_moonclient_armory_look_news : un look ouvert hors d'un geste de la session
 #include "itemdb.hpp"
@@ -5720,12 +5721,23 @@ const std::vector<s_armory_look>& armory_look_catalog( void ){
 
 	built = true;
 
+	// Ce que la boutique de votes vend, tous onglets confondus. Elle est chargée
+	// avant l'armurerie (do_init_cashshop, puis do_init_armory).
+	std::unordered_set<t_itemid> sold;
+
+	for( const auto& entry : cash_shop_db ){
+		for( const std::shared_ptr<s_cash_item>& cash_item : entry.second->items ){
+			sold.insert( cash_item->nameid );
+		}
+	}
+
 	// Les costumes qui partagent un sprite, coiffes et capes à part. Un costume
 	// sans sprite ne partage rien : il fait son groupe.
 	struct s_group {
 		bool garment;
 		uint16 look;
 		std::vector<t_itemid> items;
+		t_itemid representative; ///< le plus petit costume vendu du groupe ; 0 : aucun n'est vendu
 	};
 
 	std::vector<s_group> groups;
@@ -5766,30 +5778,59 @@ const std::vector<s_armory_look>& armory_look_catalog( void ){
 			ShowWarning( "armory_look_catalog: the sprite %u of item %u does not fit the collection; the item is listed without a sprite.\n", idata->look, idata->nameid );
 		}
 
+		size_t index;
+
 		if( look == 0 ){
-			groups.push_back( { garment, 0, { idata->nameid } } );
+			index = groups.size();
+			groups.push_back( { garment, 0, {}, 0 } );
+		}else{
+			const auto found = group_of.find( { garment, look } );
+
+			if( found != group_of.end() ){
+				index = found->second;
+			}else{
+				index = groups.size();
+				group_of[{ garment, look }] = index;
+				groups.push_back( { garment, look, {}, 0 } );
+			}
+		}
+
+		s_group& group = groups[index];
+
+		group.items.push_back( idata->nameid );
+
+		if( sold.count( idata->nameid ) != 0 && ( group.representative == 0 || idata->nameid < group.representative ) ){
+			group.representative = idata->nameid;
+		}
+	}
+
+	// Un groupe dont aucun costume n'est vendu n'est pas un look : ses costumes
+	// se rangent sans rien ouvrir.
+	size_t sold_costumes = 0;
+	size_t other_costumes = 0;
+	size_t closed_costumes = 0;
+
+	for( const s_group& group : groups ){
+		if( group.representative == 0 ){
+			closed_costumes += group.items.size();
 			continue;
 		}
 
-		const auto found = group_of.find( { garment, look } );
-
-		if( found != group_of.end() ){
-			groups[found->second].items.push_back( idata->nameid );
-		}else{
-			group_of[{ garment, look }] = groups.size();
-			groups.push_back( { garment, look, { idata->nameid } } );
+		for( const t_itemid nameid : group.items ){
+			if( sold.count( nameid ) != 0 ){
+				sold_costumes++;
+			}else{
+				other_costumes++;
+			}
 		}
 	}
 
-	// Le représentant est le plus petit identifiant du groupe, et le catalogue
-	// se range par représentant : item_db est une table de hachage, son ordre
-	// changerait d'un démarrage à l'autre.
-	for( s_group& group : groups ){
-		std::sort( group.items.begin(), group.items.end() );
-	}
+	groups.erase( std::remove_if( groups.begin(), groups.end(), []( const s_group& group ){ return group.representative == 0; } ), groups.end() );
 
+	// Le catalogue se range par représentant : item_db est une table de
+	// hachage, son ordre changerait d'un démarrage à l'autre.
 	std::sort( groups.begin(), groups.end(),
-		[]( const s_group& a, const s_group& b ){ return a.items.front() < b.items.front(); } );
+		[]( const s_group& a, const s_group& b ){ return a.representative < b.representative; } );
 
 	// Le rang d'un look et les comptes du fil tiennent sur 16 bits.
 	if( groups.size() > UINT16_MAX ){
@@ -5797,21 +5838,20 @@ const std::vector<s_armory_look>& armory_look_catalog( void ){
 		groups.resize( UINT16_MAX );
 	}
 
-	size_t items = 0;
-
 	for( const s_group& group : groups ){
 		const uint32 rank = static_cast<uint32>( catalog.size() );
 
-		catalog.push_back( { group.items.front(), group.look, group.garment } );
-		items += group.items.size();
+		catalog.push_back( { group.representative, group.look, group.garment } );
 
 		for( const t_itemid nameid : group.items ){
 			armory_look_rank_of[nameid] = rank;
 		}
 	}
 
-	ShowStatus( "Armory: %lu looks to collect, from %lu costumes (%lu in the item database, %lu that the storage refuses).\n",
-		static_cast<unsigned long>( catalog.size() ), static_cast<unsigned long>( items ), static_cast<unsigned long>( costumes ), static_cast<unsigned long>( unstorable ) );
+	ShowStatus( "Armory: %lu looks to collect from the vote shop: %lu costumes it sells, %lu other costumes of their sprites, %lu costumes that open none "
+		"(%lu in the item database, %lu that the storage refuses).\n",
+		static_cast<unsigned long>( catalog.size() ), static_cast<unsigned long>( sold_costumes ), static_cast<unsigned long>( other_costumes ),
+		static_cast<unsigned long>( closed_costumes ), static_cast<unsigned long>( costumes ), static_cast<unsigned long>( unstorable ) );
 
 	return catalog;
 }
@@ -6509,7 +6549,7 @@ static TIMER_FUNC( armory_look_catchup_timer ){
 
 	char message[CHAT_SIZE_MAX];
 
-	safesnprintf( message, sizeof( message ), "armoryadmin looks : %s, %u look(s) ouvert(s) a %u compte(s) Moonlight, %u ligne(s) ajoutee(s)",
+	safesnprintf( message, sizeof( message ), "armoryadmin looks : %s, %u costume(s) ouvert(s) a %u compte(s) Moonlight, %u ligne(s) ajoutee(s)",
 		armory_result_name( run.failed ? ARMORY_FAIL : ARMORY_OK ), run.looks, run.served, run.rows );
 	clif_displaymessage( staff->fd, message );
 	ShowInfo( "armory_staff_looks: %u look(s) opened to %u user(s) of %u, %u row(s) added, by account %u, char %u%s.\n",
