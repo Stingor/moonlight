@@ -3547,12 +3547,17 @@ static bool intif_storage_received_apply( map_session_data* sd, char type, bool 
 	// le sac donné, la pièce peut partir par un échange et la question ne
 	// tranche plus rien. Si la base ne permet pas de les résoudre, le sac est
 	// refusé et le personnage n'entre pas : sa connexion est fermée, il revient
-	// à l'écran de connexion et peut réessayer. Un personnage qui n'est pas
-	// encore actif n'a rien chargé : sa sortie ne sauvegarde rien.
+	// à l'écran de connexion et peut réessayer. Ce personnage est déjà ACTIF,
+	// mais ni son sac, ni ses statuts, ni ses points ne sont chargés : sa
+	// sortie est marquée pour ne rien sauvegarder et ne jouer aucun script.
 	// Sans transit en plan : aucune requête.
 	if (type == TABLE_INVENTORY && !armory_on_inventory_loading(sd, *static_cast<const s_storage*>(data))) {
 		ShowError("intif_parse_StorageReceived: the armory transits of %d:%d could not be resolved, the inventory is refused and the player is disconnected.\n", account_id, sd->status.char_id);
-		clif_authfail_fd(sd->fd, 1); // « serveur fermé »
+		sd->state.load_refused = true;
+		if (sd->state.autotrade || !session_isValid(sd->fd))
+			map_quit(sd); // un vendeur en autotrade n'a pas de client à couper
+		else
+			clif_authfail_fd(sd->fd, 1); // « serveur fermé »
 		return false;
 	}
 

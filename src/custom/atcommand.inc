@@ -2746,6 +2746,8 @@ static void atcommand_armory_show_piece(const int32 fd, const char* prefix, cons
 		case ARMORY_PIECE_STORED:   state = "rangee"; break;
 		case ARMORY_PIECE_LEAVING:  state = "transit-retrait"; break;
 		case ARMORY_PIECE_ENTERING: state = "transit-depot"; break;
+		case ARMORY_PIECE_HELD_LEAVING:  state = "retrait-a-trancher"; break;
+		case ARMORY_PIECE_HELD_ENTERING: state = "depot-a-trancher"; break;
 		default: break;
 	}
 
@@ -2991,10 +2993,12 @@ ACMD_FUNC(armoryadmin)
 	if (settle) {
 		const bool to_bag = strcmpi(action, "tobag") == 0;
 
-		result = armory_staff_settle(sd, target, settle_piece_no, to_bag);
-		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin %s : %s, compte Moonlight %u (%s), piece %u %s",
+		std::string why;
+
+		result = armory_staff_settle(sd, target, settle_piece_no, to_bag, why);
+		safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin %s : %s, compte Moonlight %u (%s), piece %u %s%s%s",
 			to_bag ? "tobag" : "toarmory", armory_result_name(result), target.user_id, target.name, settle_piece_no,
-			result != ARMORY_OK ? "inchangee" : to_bag ? "dite sortie" : "dite rangee");
+			result != ARMORY_OK ? "inchangee" : to_bag ? "dite sortie" : "dite rangee", why.empty() ? "" : " : ", why.c_str());
 		clif_displaymessage(fd, atcmd_output);
 		return result == ARMORY_OK ? 0 : -1;
 	}

@@ -2466,7 +2466,10 @@ int32 map_quit(map_session_data *sd) {
 
 	clif_moonclient_unregister_guid(sd->status.account_id);
 
-	npc_script_event( *sd, NPCE_LOGOUT );
+	// [Stingor] Un personnage dont le sac a été refusé n'a rien chargé : un
+	// script de sortie tournerait sur un sac vide.
+	if( !sd->state.load_refused )
+		npc_script_event( *sd, NPCE_LOGOUT );
 
 	//Unit_free handles clearing the player related data,
 	//map_quit handles extra specific data which is related to quitting normally

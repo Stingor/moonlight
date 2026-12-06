@@ -1202,6 +1202,12 @@ bool pc_can_trade_item( const map_session_data* sd, int32 index ) {
 void pc_makesavestatus(map_session_data *sd) {
 	nullpo_retv(sd);
 
+	// [Stingor] Sac refusé au chargement : les points de combat n'ont jamais été
+	// calculés. Les recopier écrirait un personnage mort, renvoyé à son point
+	// de sauvegarde. Le statut repart tel que le char-server l'a donné.
+	if (sd->state.load_refused)
+		return;
+
 	if(!battle_config.save_clothcolor)
 		sd->status.clothes_color = 0;
 

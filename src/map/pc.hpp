@@ -514,6 +514,10 @@ public:
 		bool ignoretimeout; // Prevent the SECURE_NPCTIMEOUT function from closing current script.
 		uint32 workinprogress : 2; // See clif.hpp::e_workinprogress
 		bool pc_loaded; // Ensure inventory data and status data is loaded before we calculate player stats
+		// [Stingor] Le sac a été refusé au chargement : ni le sac, ni les statuts,
+		// ni les points de ce personnage n'ont été chargés. Sa sortie ne
+		// sauvegarde RIEN et ne joue aucun script — elle écrirait du vide.
+		bool load_refused;
 		bool keepshop; // Whether shop data should be removed when the player disconnects
 		bool mail_writing; // Whether the player is currently writing a mail in RODEX or not
 		bool cashshop_open;

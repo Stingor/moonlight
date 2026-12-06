@@ -83,8 +83,15 @@ static bool armory_wear_locked( map_session_data* sd ){
 		( !sd->sc.empty() && ( sd->sc.cant.equip || sd->sc.cant.unequip ) );
 }
 
+/// La table de l'armurerie n'existe pas : l'armurerie est fermée pour la séance.
+static bool armory_disabled = false;
+
 e_armory_result armory_open( map_session_data* sd ){
 	nullpo_retr( ARMORY_FAIL, sd );
+
+	if( armory_disabled ){
+		return ARMORY_UNAVAILABLE;
+	}
 
 	if( sd->status.user_id == 0 ){
 		return ARMORY_NO_ACCOUNT;
@@ -144,6 +151,10 @@ void armory_close( map_session_data* sd ){
 
 /// Les conditions de tout geste qui écrit.
 static e_armory_result armory_gate( map_session_data* sd ){
+	if( armory_disabled ){
+		return ARMORY_UNAVAILABLE;
+	}
+
 	if( sd->status.user_id == 0 ){
 		return ARMORY_NO_ACCOUNT;
 	}
@@ -422,6 +433,8 @@ static bool armory_read_row( s_armory_piece& piece, bool with_holder_name = fals
 		case ARMORY_PIECE_STORED:   piece.state = ARMORY_PIECE_STORED; break;
 		case ARMORY_PIECE_LEAVING:  piece.state = ARMORY_PIECE_LEAVING; break;
 		case ARMORY_PIECE_ENTERING: piece.state = ARMORY_PIECE_ENTERING; break;
+		case ARMORY_PIECE_HELD_LEAVING:  piece.state = ARMORY_PIECE_HELD_LEAVING; break;
+		case ARMORY_PIECE_HELD_ENTERING: piece.state = ARMORY_PIECE_HELD_ENTERING; break;
 		// Tout autre état vaut « sortie » : le seul qui ne vaut jamais objet.
 		default:                    piece.state = ARMORY_PIECE_OUT; break;
 	}
@@ -957,9 +970,6 @@ static s_armory_transit armory_moving;
 static std::unordered_map<uint32, std::deque<uint32>> armory_saves_in_flight;
 /// unique_id -> la pièce partie par une autre voie, ligne non écrite.
 static std::unordered_map<uint64, s_armory_gone_piece> armory_gone_ids;
-/// Les transits laissés par un arrêt ont été lus. Tant que non, aucun sac n'est
-/// donné : chaque chargement retente la lecture.
-static bool armory_transits_known = false;
 /// unique_id -> char_id : les pièces reprises dont le transit n'est pas levé.
 /// C'est ce que regarde chaque objet qui quitte un sac ; vide hors de l'instant
 /// qui sépare un retrait de son accusé.
@@ -1001,6 +1011,9 @@ static bool armory_is_returnable( const map_session_data* sd, const s_armory_pie
 static void armory_view( const map_session_data* sd, s_armory_piece& piece ){
 	switch( piece.state ){
 		case ARMORY_PIECE_LEAVING:
+		// À trancher : ni rangée ni rendue, « ailleurs » pour tous.
+		case ARMORY_PIECE_HELD_LEAVING:
+		case ARMORY_PIECE_HELD_ENTERING:
 			piece.state = ARMORY_PIECE_OUT;
 			break;
 		case ARMORY_PIECE_ENTERING:
@@ -1398,88 +1411,13 @@ void armory_on_item_leaving( map_session_data* sd, const struct item& it ){
 	armory_transit_forget( sd->status.char_id, user_id, piece_no );
 }
 
-/**
- * Lit les personnages dont une ligne est restée en transit, et les ajoute aux
- * transits en plan. La lecture est entière ou elle échoue : une moitié de liste
- * laisserait donner un sac qui avait un transit à résoudre.
- *
- * Un sac ne tranche que s'il n'a pas bougé depuis le mouvement. Au démarrage,
- * personne n'est encore entré : un personnage qui s'est connecté APRÈS le
- * mouvement d'une de ses lignes a déjà été chargé avec elle — laissée telle
- * quelle, ou son sac refusé — et a pu jouer depuis ; aucune de ses lignes ne
- * se rejuge, le staff les tranche. Hors du démarrage, la lecture se fait au
- * chargement d'un personnage, dont la connexion vient d'être datée : la date
- * ne dit plus rien, et tout se lit.
- *
- * @param at_boot la lecture du démarrage, avant toute connexion
- */
-static bool armory_read_stranded( bool at_boot ){
-	if( Sql_Query( mmysql_handle,
-			"SELECT `p`.`holder_char`,`p`.`user_id` FROM `armory_piece` AS `p` LEFT JOIN `char` AS `c` ON `c`.`char_id` = `p`.`holder_char` "
-			"WHERE `p`.`state` IN ('%u','%u') GROUP BY `p`.`holder_char`,`p`.`user_id` "
-			"HAVING '%u' = 0 OR MIN(COALESCE(`c`.`last_login` IS NULL OR `c`.`last_login` <= `p`.`moved_at`,0)) = 1",
-			static_cast<uint32>( ARMORY_PIECE_LEAVING ), static_cast<uint32>( ARMORY_PIECE_ENTERING ), at_boot ? 1u : 0u ) != SQL_SUCCESS ){
-		Sql_ShowDebug( mmysql_handle );
-		return false;
-	}
-
-	std::vector<std::pair<uint32, uint32>> read;
-	bool complete = true;
-	int32 fetched;
-
-	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
-		char* char_data = nullptr;
-		char* user_data = nullptr;
-
-		if( Sql_GetData( mmysql_handle, 0, &char_data, nullptr ) != SQL_SUCCESS || char_data == nullptr ||
-			Sql_GetData( mmysql_handle, 1, &user_data, nullptr ) != SQL_SUCCESS || user_data == nullptr ){
-			complete = false;
-			break;
-		}
-
-		read.emplace_back( static_cast<uint32>( strtoul( char_data, nullptr, 10 ) ), static_cast<uint32>( strtoul( user_data, nullptr, 10 ) ) );
-	}
-
-	if( fetched == SQL_ERROR ){
-		Sql_ShowDebug( mmysql_handle );
-		complete = false;
-	}
-
-	Sql_FreeResult( mmysql_handle );
-
-	if( !complete ){
-		return false;
-	}
-
-	std::unordered_set<uint32> chars;
-
-	for( const std::pair<uint32, uint32>& one : read ){
-		armory_stranded[one.first].insert( one.second );
-		chars.insert( one.first );
-	}
-
-	if( !chars.empty() ){
-		ShowWarning( "armory: %u character(s) left pieces in transit; each is resolved when it loads. `@armoryadmin transit` shows the transits that never will.\n",
-			static_cast<uint32>( chars.size() ) );
-	}
-
-	return true;
-}
-
 bool armory_on_inventory_loading( map_session_data* sd, const struct s_storage& bag ){
 	nullpo_retr( true, sd );
 
 	const uint32 char_id = sd->status.char_id;
 
-	// Les transits laissés par un arrêt n'ont pas pu être lus au démarrage :
-	// sans eux, rien ne dit que ce sac n'a rien à résoudre.
-	if( !armory_transits_known ){
-		armory_transits_known = armory_read_stranded( false );
-
-		if( !armory_transits_known ){
-			ShowError( "armory: the transits left behind are still unreadable: the inventory of char %u is not given.\n", char_id );
-			return false;
-		}
+	if( armory_disabled ){
+		return true;
 	}
 
 	// Le cas de tous, ou presque : aucun transit en plan, aucune requête.
@@ -1601,11 +1539,25 @@ bool armory_on_inventory_loading( map_session_data* sd, const struct s_storage& 
 		line.detail = static_cast<int32>( row.state );
 
 		// Le même identifiant sur un AUTRE objet n'est pas cette pièce, et ne
-		// prouve pas non plus qu'elle manque : la ligne reste, le staff la lit.
+		// prouve pas non plus qu'elle manque. Le personnage va jouer : son sac
+		// ne tranchera plus jamais. La ligne est écrite À TRANCHER, et la base
+		// le dit à quiconque la relira.
 		if( is_in_bag && held->second != row.item.nameid ){
-			ShowWarning( "armory: piece %u of user %u (unique_id %" PRIu64 ", item %u) is in transit and the inventory of char %u holds that unique_id on item %u: the transit is left as it is.\n",
-				row.piece_no, one.user_id, row.item.unique_id, row.item.nameid, char_id, held->second );
-			armory_log_push( sd, line );
+			if( Sql_Query( mmysql_handle,
+					"UPDATE `armory_piece` SET `state`='%u' WHERE `user_id`='%u' AND `piece_no`='%u' AND `unique_id`='%" PRIu64 "' AND `state`='%u' AND `holder_char`='%u'",
+					static_cast<uint32>( row.state == ARMORY_PIECE_LEAVING ? ARMORY_PIECE_HELD_LEAVING : ARMORY_PIECE_HELD_ENTERING ),
+					one.user_id, row.piece_no, row.item.unique_id, static_cast<uint32>( row.state ), char_id ) != SQL_SUCCESS ){
+				Sql_ShowDebug( mmysql_handle );
+				resolved = false;
+				continue;
+			}
+
+			if( Sql_NumRowsAffected( mmysql_handle ) != 0 ){
+				ShowWarning( "armory: piece %u of user %u (unique_id %" PRIu64 ", item %u) is in transit and the inventory of char %u holds that unique_id on item %u: the row is held for the staff to settle.\n",
+					row.piece_no, one.user_id, row.item.unique_id, row.item.nameid, char_id, held->second );
+				armory_log_push( sd, line );
+			}
+
 			continue;
 		}
 
@@ -1661,12 +1613,65 @@ bool armory_on_inventory_loading( map_session_data* sd, const struct s_storage& 
 	return true;
 }
 
+/// MySQL : la table nommée n'existe pas.
+static const uint32 ARMORY_SQL_NO_SUCH_TABLE = 1146;
+
 void do_init_armory( void ){
 	armory_stranded.clear();
-	armory_transits_known = armory_read_stranded( true );
+	armory_disabled = false;
 
-	if( !armory_transits_known ){
-		ShowError( "armory: the transits left behind could not be read. No inventory is given until they are: each character that loads tries again.\n" );
+	// Toute ligne en transit, sans tri : son personnage la résoudra en se
+	// chargeant, ligne par ligne. Personne n'est encore en jeu.
+	if( Sql_Query( mmysql_handle, "SELECT DISTINCT `holder_char`,`user_id` FROM `armory_piece` WHERE `state` IN ('%u','%u')",
+			static_cast<uint32>( ARMORY_PIECE_LEAVING ), static_cast<uint32>( ARMORY_PIECE_ENTERING ) ) != SQL_SUCCESS ){
+		const uint32 code = Sql_GetError( mmysql_handle );
+
+		Sql_ShowDebug( mmysql_handle );
+
+		// Sans table, il n'y a ni pièce ni transit : l'armurerie est fermée, et
+		// le reste du jeu ne paie rien.
+		if( code == ARMORY_SQL_NO_SUCH_TABLE ){
+			armory_disabled = true;
+			ShowWarning( "armory: the table `armory_piece` does not exist (sql-files/armory.sql): the armory is CLOSED for this run.\n" );
+			return;
+		}
+
+		ShowFatalError( "armory: the transits left behind could not be read (error %u). Starting without them would hand out inventories that had a transit to resolve: the map-server stops. Fix the table `armory_piece`, then start again.\n", code );
+		exit( EXIT_FAILURE );
+	}
+
+	bool complete = true;
+	int32 fetched;
+
+	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
+		char* char_data = nullptr;
+		char* user_data = nullptr;
+
+		if( Sql_GetData( mmysql_handle, 0, &char_data, nullptr ) != SQL_SUCCESS || char_data == nullptr ||
+			Sql_GetData( mmysql_handle, 1, &user_data, nullptr ) != SQL_SUCCESS || user_data == nullptr ){
+			complete = false;
+			break;
+		}
+
+		armory_stranded[static_cast<uint32>( strtoul( char_data, nullptr, 10 ) )].insert( static_cast<uint32>( strtoul( user_data, nullptr, 10 ) ) );
+	}
+
+	if( fetched == SQL_ERROR ){
+		Sql_ShowDebug( mmysql_handle );
+		complete = false;
+	}
+
+	Sql_FreeResult( mmysql_handle );
+
+	// Une moitié de liste laisserait donner un sac qui avait un transit.
+	if( !complete ){
+		ShowFatalError( "armory: the transits left behind could not be read whole: the map-server stops.\n" );
+		exit( EXIT_FAILURE );
+	}
+
+	if( !armory_stranded.empty() ){
+		ShowWarning( "armory: %u character(s) left pieces in transit; each is resolved when it loads. `@armoryadmin transit` shows the transits that never will.\n",
+			static_cast<uint32>( armory_stranded.size() ) );
 	}
 }
 
@@ -2684,9 +2689,9 @@ static e_armory_result armory_list_user( uint32 user_id, std::vector<s_armory_pi
 	// Le nom de qui tient une pièce sortie se lit dans la même requête.
 	if( Sql_Query( mmysql_handle,
 			"SELECT %s, COALESCE((SELECT `c`.`name` FROM `char` AS `c` WHERE `c`.`char_id` = `armory_piece`.`holder_char`), ''), "
-			"(`state` = '%u' AND NOT EXISTS (SELECT 1 FROM `armory_set_slot` AS `s` WHERE `s`.`user_id` = `armory_piece`.`user_id` AND `s`.`piece_no` = `armory_piece`.`piece_no`)) "
+			"(`state` IN ('%u','%u') AND NOT EXISTS (SELECT 1 FROM `armory_set_slot` AS `s` WHERE `s`.`user_id` = `armory_piece`.`user_id` AND `s`.`piece_no` = `armory_piece`.`piece_no`)) "
 			"FROM `armory_piece` WHERE `user_id` = '%u' ORDER BY `piece_no` ASC",
-			ARMORY_ROW_COLUMNS, static_cast<uint32>( ARMORY_PIECE_LEAVING ), user_id ) != SQL_SUCCESS ){
+			ARMORY_ROW_COLUMNS, static_cast<uint32>( ARMORY_PIECE_LEAVING ), static_cast<uint32>( ARMORY_PIECE_HELD_LEAVING ), user_id ) != SQL_SUCCESS ){
 		Sql_ShowDebug( mmysql_handle );
 		return ARMORY_FAIL;
 	}
@@ -3963,7 +3968,7 @@ e_armory_result armory_set_place( map_session_data* sd, uint16 set_no, uint8 slo
 
 		// Reprise hors de tout set : sa ligne part dès que son transit se lève,
 		// et le retrait l'a déjà dite partie. Ce numéro ne désigne plus rien.
-		if( row.state == ARMORY_PIECE_LEAVING && !cited ){
+		if( ( row.state == ARMORY_PIECE_LEAVING || row.state == ARMORY_PIECE_HELD_LEAVING ) && !cited ){
 			return ARMORY_NO_PIECE;
 		}
 
@@ -4340,7 +4345,8 @@ e_armory_result armory_set_wear( map_session_data* sd, uint16 set_no, bool store
 		for( const int16 inv_index : worn_before ){
 			const struct item& it = sd->inventory.u.items_inventory[inv_index];
 
-			if( it.nameid != 0 && it.equip == 0 && ( it.unique_id == 0 || set_unique_ids.count( it.unique_id ) == 0 ) ){
+			// Un favori reste au sac, comme pour « ranger le non porté ».
+			if( it.nameid != 0 && it.equip == 0 && it.favorite == 0 && ( it.unique_id == 0 || set_unique_ids.count( it.unique_id ) == 0 ) ){
 				replaced_places.push_back( inv_index );
 			}
 		}
@@ -4728,73 +4734,57 @@ e_armory_result armory_staff_transits( map_session_data* staff, const s_armory_s
 	// Moonlight auquel son compte de jeu est lié aujourd'hui.
 	if( Sql_Query( mmysql_handle,
 			"SELECT `p`.`piece_no`,`p`.`state`,`p`.`nameid`,`p`.`refine`,`p`.`unique_id`,`p`.`holder_account`,`p`.`holder_char`,`p`.`moved_at`,"
-			"COALESCE(`c`.`name`,''),(`c`.`char_id` IS NOT NULL),COALESCE(`l`.`user_id`,0),"
-			"COALESCE(`c`.`last_login` IS NULL OR `c`.`last_login` <= `p`.`moved_at`,0) "
+			"COALESCE(`c`.`name`,''),(`c`.`char_id` IS NOT NULL),COALESCE(`l`.`user_id`,0) "
 			"FROM `armory_piece` AS `p` LEFT JOIN `char` AS `c` ON `c`.`char_id` = `p`.`holder_char` "
 			"LEFT JOIN `login` AS `l` ON `l`.`account_id` = `c`.`account_id` "
-			"WHERE `p`.`user_id` = '%u' AND `p`.`state` IN ('%u','%u') ORDER BY `p`.`piece_no` ASC",
-			target.user_id, static_cast<uint32>( ARMORY_PIECE_LEAVING ), static_cast<uint32>( ARMORY_PIECE_ENTERING ) ) != SQL_SUCCESS ){
+			"WHERE `p`.`user_id` = '%u' AND `p`.`state` IN ('%u','%u','%u','%u') ORDER BY `p`.`piece_no` ASC",
+			target.user_id, static_cast<uint32>( ARMORY_PIECE_LEAVING ), static_cast<uint32>( ARMORY_PIECE_ENTERING ),
+			static_cast<uint32>( ARMORY_PIECE_HELD_LEAVING ), static_cast<uint32>( ARMORY_PIECE_HELD_ENTERING ) ) != SQL_SUCCESS ){
 		Sql_ShowDebug( mmysql_handle );
 		return ARMORY_FAIL;
 	}
 
-	static const size_t TRANSIT_LINE_COLUMNS = 12;
+	static const size_t TRANSIT_LINE_COLUMNS = 11;
 	std::unordered_set<uint32> rearmed_chars;
 	const char* const by_hand = "a trancher (@armoryadmin tobag|toarmory <no> <perso>)";
-	std::vector<std::vector<std::string>> read;
-	// La résolution juge TOUTES les lignes d'un personnage : il ne se réarme
-	// que si aucune n'est antérieure à sa dernière connexion.
-	std::unordered_set<uint32> played_since;
 
 	while( Sql_NextRow( mmysql_handle ) == SQL_SUCCESS ){
-		std::vector<std::string> fields;
+		const char* data[TRANSIT_LINE_COLUMNS];
 
 		for( size_t i = 0; i < TRANSIT_LINE_COLUMNS; i++ ){
 			char* field = nullptr;
 
-			fields.emplace_back( Sql_GetData( mmysql_handle, i, &field, nullptr ) == SQL_SUCCESS && field != nullptr ? field : "0" );
+			data[i] = Sql_GetData( mmysql_handle, i, &field, nullptr ) == SQL_SUCCESS && field != nullptr ? field : "0";
 		}
 
-		if( fields[11][0] != '1' ){
-			played_since.insert( static_cast<uint32>( strtoul( fields[6].c_str(), nullptr, 10 ) ) );
-		}
-
-		read.push_back( std::move( fields ) );
-	}
-
-	Sql_FreeResult( mmysql_handle );
-
-	for( const std::vector<std::string>& fields : read ){
-		const char* data[TRANSIT_LINE_COLUMNS];
-
-		for( size_t i = 0; i < TRANSIT_LINE_COLUMNS; i++ ){
-			data[i] = fields[i].c_str();
-		}
-
-		const uint32 holder_char = static_cast<uint32>( strtoul( data[6], nullptr, 10 ) );
 		const uint32 piece_no = static_cast<uint32>( strtoul( data[0], nullptr, 10 ) );
+		const uint32 state = static_cast<uint32>( strtoul( data[1], nullptr, 10 ) );
+		const uint32 holder_account = static_cast<uint32>( strtoul( data[5], nullptr, 10 ) );
+		const uint32 holder_char = static_cast<uint32>( strtoul( data[6], nullptr, 10 ) );
 		const bool exists = data[9][0] == '1';
-		const bool idle_since = played_since.count( holder_char ) == 0;
+		const bool is_held = state == ARMORY_PIECE_HELD_LEAVING || state == ARMORY_PIECE_HELD_ENTERING;
+		const bool is_leaving = state == ARMORY_PIECE_LEAVING || state == ARMORY_PIECE_HELD_LEAVING;
 		const auto stranded = armory_stranded.find( holder_char );
 		const auto gone = armory_gone_ids.find( strtoull( data[4], nullptr, 10 ) );
 		const bool is_online = map_charid2sd( holder_char ) != nullptr;
+		const bool in_memory = armory_transit_holds( holder_char, target.user_id, piece_no );
 		std::string fate;
 
-		// Seul un sac qui n'a pas bougé depuis le mouvement tranche encore : un
-		// personnage revenu en jeu a pu donner la pièce, et son sac sans elle
-		// ne dit plus qu'elle est rangée.
-		if( armory_transit_holds( holder_char, target.user_id, piece_no ) ){
-			fate = "se leve a l'accuse de sa sauvegarde";
-		}else if( !exists ){
+		if( !exists ){
 			fate = std::string( "personnage supprime : " ) + by_hand;
-		}else if( stranded != armory_stranded.end() && stranded->second.count( target.user_id ) != 0 ){
+		}else if( is_held ){
+			fate = std::string( "laissee a trancher : " ) + by_hand;
+		}else if( in_memory && ( is_online || armory_saves_in_flight.count( holder_account ) != 0 ) ){
+			fate = "se leve a l'accuse de sa sauvegarde";
+		}else if( in_memory || ( stranded != armory_stranded.end() && stranded->second.count( target.user_id ) != 0 ) ){
 			fate = "resolu a son prochain chargement";
-		}else if( !is_online && idle_since ){
-			fate = "absent depuis le mouvement : rearme, resolu a son prochain chargement";
+		}else if( !is_online ){
+			// Écrite hors du map-server : ce qu'un démarrage en ferait.
+			fate = "rearme, resolu a son prochain chargement";
 			armory_stranded[holder_char].insert( target.user_id );
 			rearmed_chars.insert( holder_char );
 		}else{
-			fate = std::string( is_online ? "en ligne sans transit en memoire : " : "revenu en jeu depuis un mouvement : " ) + by_hand;
+			fate = std::string( "en ligne sans transit en memoire : " ) + by_hand;
 		}
 
 		if( gone != armory_gone_ids.end() && gone->second.user_id == target.user_id && gone->second.piece_no == piece_no ){
@@ -4803,11 +4793,13 @@ e_armory_result armory_staff_transits( map_session_data* staff, const s_armory_s
 
 		char line[CHAT_SIZE_MAX];
 
-		safesnprintf( line, sizeof( line ), "#%s transit-%s objet %s +%s uid %s, sac de %s (%s/%s, compte Moonlight %s), depuis %s : %s",
-			data[0], strtoul( data[1], nullptr, 10 ) == ARMORY_PIECE_LEAVING ? "retrait" : "depot",
+		safesnprintf( line, sizeof( line ), "#%s %s-%s objet %s +%s uid %s, sac de %s (%s/%s, compte Moonlight %s), depuis %s : %s",
+			data[0], is_held ? "bloque" : "transit", is_leaving ? "retrait" : "depot",
 			data[2], data[3], data[4], data[8], data[5], data[6], data[10], data[7], fate.c_str() );
 		lines.emplace_back( line );
 	}
+
+	Sql_FreeResult( mmysql_handle );
 
 	rearmed = static_cast<uint32>( rearmed_chars.size() );
 
@@ -4818,8 +4810,45 @@ e_armory_result armory_staff_transits( map_session_data* staff, const s_armory_s
 	return ARMORY_OK;
 }
 
-e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_staff_target& target, uint32 piece_no, bool to_bag ){
+/// Cet exemplaire est-il dans le sac ou le chariot de ce personnage ? En ligne,
+/// ceux de sa session ; sinon ceux que le char-server a sauvegardés.
+/// @return faux si la base échoue
+static bool armory_holder_has( uint32 holder_char, const struct item& it, bool& has ){
+	has = false;
+
+	const map_session_data* holder = map_charid2sd( holder_char );
+
+	if( holder != nullptr ){
+		for( const struct item& held : holder->inventory.u.items_inventory ){
+			has = has || ( held.nameid == it.nameid && held.amount > 0 && held.unique_id == it.unique_id );
+		}
+
+		for( const struct item& held : holder->cart.u.items_cart ){
+			has = has || ( held.nameid == it.nameid && held.amount > 0 && held.unique_id == it.unique_id );
+		}
+
+		return true;
+	}
+
+	const std::string where = " WHERE `char_id` = '" + std::to_string( holder_char ) + "' AND `unique_id` = '" + std::to_string( it.unique_id ) +
+		"' AND `nameid` = '" + std::to_string( it.nameid ) + "'";
+	uint32 in_bag = 0;
+	uint32 in_cart = 0;
+
+	if( !armory_query_uint( ( "SELECT COUNT(*) FROM `inventory`" + where ).c_str(), in_bag ) ||
+		!armory_query_uint( ( "SELECT COUNT(*) FROM `cart_inventory`" + where ).c_str(), in_cart ) ){
+		return false;
+	}
+
+	has = in_bag + in_cart != 0;
+
+	return true;
+}
+
+e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_staff_target& target, uint32 piece_no, bool to_bag, std::string& why ){
 	nullpo_retr( ARMORY_FAIL, staff );
+
+	why.clear();
 
 	if( target.user_id == 0 ){
 		return ARMORY_NO_ACCOUNT;
@@ -4836,14 +4865,51 @@ e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_sta
 			return ARMORY_FAIL;
 	}
 
-	if( !armory_in_transit( row.state ) ){
+	if( !armory_is_unsettled( row.state ) ){
 		return row.state == ARMORY_PIECE_STORED ? ARMORY_ALREADY_STORED : ARMORY_PIECE_AWAY;
 	}
 
-	// Un transit que la mémoire porte se lève seul, à son accusé : le trancher
-	// ici dirait deux fois où est la pièce.
-	if( armory_transit_holds( row.holder_char, target.user_id, piece_no ) ){
-		return ARMORY_BUSY;
+	uint32 exists = 0;
+
+	if( !armory_query_uint( ( "SELECT COUNT(*) FROM `char` WHERE `char_id` = '" + std::to_string( row.holder_char ) + "'" ).c_str(), exists ) ){
+		return ARMORY_FAIL;
+	}
+
+	const bool in_memory = armory_transit_holds( row.holder_char, target.user_id, piece_no );
+
+	if( exists != 0 ){
+		// Ce qui se lèvera ou se résoudra seul ne se tranche pas : le trancher
+		// dirait deux fois où est la pièce.
+		if( in_memory ){
+			why = "un transit en memoire la porte, il se leve ou se resout seul";
+			return ARMORY_BUSY;
+		}
+
+		if( armory_saves_in_flight.count( row.holder_account ) != 0 ){
+			why = "une sauvegarde du sac de son compte de jeu est en vol";
+			return ARMORY_BUSY;
+		}
+
+		if( armory_in_transit( row.state ) && map_charid2sd( row.holder_char ) == nullptr ){
+			armory_stranded[row.holder_char].insert( target.user_id );
+			why = "elle se resout seule au prochain chargement de son personnage";
+			return ARMORY_BUSY;
+		}
+
+		// « Rangée » ne se dit pas d'une pièce que son personnage tient.
+		bool has = false;
+
+		if( !armory_holder_has( row.holder_char, row.item, has ) ){
+			return ARMORY_FAIL;
+		}
+
+		if( has && !to_bag ){
+			why = "elle est dans le sac ou le chariot de son personnage";
+			return ARMORY_PIECE_AWAY;
+		}
+	}else if( in_memory ){
+		// Le personnage n'existe plus : son transit en mémoire ne se lèvera pas.
+		armory_transit_forget( row.holder_char, target.user_id, piece_no );
 	}
 
 	c_armory_log_scope scope;
@@ -4885,7 +4951,7 @@ e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_sta
 		armory_log_push( staff, dropped );
 	}
 
-	ShowInfo( "armory_staff_settle: transit of piece %u of user %u (unique_id %" PRIu64 ", item %u, state %u, char %u) settled %s by account %u, char %u.\n",
+	ShowInfo( "armory_staff_settle: piece %u of user %u (unique_id %" PRIu64 ", item %u, state %u, char %u) settled %s by account %u, char %u.\n",
 		piece_no, target.user_id, row.item.unique_id, row.item.nameid, static_cast<uint32>( row.state ), row.holder_char,
 		to_bag ? "as OUT" : "as STORED", staff->status.account_id, staff->status.char_id );
 
@@ -4922,6 +4988,17 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
 	}
 
 	if( map_id2sd( target.account_id ) != nullptr ){
+		return ARMORY_BUSY;
+	}
+
+	// Sans char-server, la sauvegarde de sortie du compte attend d'être
+	// renvoyée ; et tant que sa déconnexion n'est pas close, elle peut encore
+	// arriver : l'une comme l'autre écraserait les pièces rendues ici.
+	if( !chrif_isconnected() ){
+		return ARMORY_UNAVAILABLE;
+	}
+
+	if( chrif_search( target.account_id ) != nullptr ){
 		return ARMORY_BUSY;
 	}
 
@@ -4991,7 +5068,7 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
 		if( piece.state != ARMORY_PIECE_STORED ){
 			// Une pièce en transit n'est rendue à personne : son sort n'est
 			// pas tranché. Elle reste, et se compte.
-			if( armory_in_transit( piece.state ) ){
+			if( armory_is_unsettled( piece.state ) ){
 				left++;
 			}
 

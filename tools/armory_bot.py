@@ -39,6 +39,13 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             mot pour mot), et revient sous le même identifiant, à sa ligne et
             dans son set ; la même chose mécanisme éteint ; l'objet qui change ;
             le script interrompu, le « next », la déconnexion, le don refusé.
+  lot4c     les corrections de la relecture finale : une ligne que le
+            chargement ne peut pas résoudre est écrite « à trancher » et n'est
+            plus jamais rejugée, chaque ligne se juge pour elle-même, le staff
+            ne tranche pas contre le sac, et un sac refusé rend le personnage
+            tel qu'il était (points, position, statuts, sac). Trois minutes.
+  lot4c-boot  `break` rend la table illisible, `restore` la rétablit : entre
+            les deux, le map-server doit REFUSER de démarrer.
   lot4t-boot  la même résolution après un vrai démarrage : `pose` serveurs
             arrêtés, `check` une fois le map-server relancé.
   capture   joue un scénario court (ouvrir, ranger, retirer, jouer un set) et
@@ -2329,6 +2336,7 @@ def cmd_lot4b(_args=None):
 
 
 TRANSIT_LEAVING, TRANSIT_ENTERING = 2, 3  # e_armory_piece_state : les deux états de transit
+HELD_LEAVING, HELD_ENTERING = 4, 5  # les deux états « à trancher » : rien ne les rejuge, seul le staff
 IT_WEAPON = 5  # enum item_types (src/common/mmo.hpp)
 PROCESS_SUSPEND_RESUME = 0x0800
 
@@ -2613,8 +2621,8 @@ def cmd_lot4t(_args=None):
     check(raw.get(9302) == (0, 0), "reprise, absente du sac : la ligne est rangée, la pièce n'est pas perdue", raw.get(9302))
     check(9303 not in raw, "rangée, encore au sac, hors set : la ligne part, la pièce n'est pas dupliquée", raw.get(9303))
     check(raw.get(9304) == (0, 0), "rangée, absente du sac : la ligne est rangée", raw.get(9304))
-    check(raw.get(9305) == (TRANSIT_LEAVING, char_c) and raw.get(stuck_ghost) == (TRANSIT_ENTERING, GHOST_CHAR) and raw.get(9307) == (TRANSIT_LEAVING, char_a),
-          "le transit d'un autre personnage, celui du personnage supprimé et celui dont l'identifiant est sur un autre objet restent tels quels",
+    check(raw.get(9305) == (TRANSIT_LEAVING, char_c) and raw.get(stuck_ghost) == (TRANSIT_ENTERING, GHOST_CHAR) and raw.get(9307) == (HELD_LEAVING, char_a),
+          "le transit d'un autre personnage et celui du personnage supprimé restent tels quels ; celui dont l'identifiant est sur un autre objet est écrit « à trancher »",
           (raw.get(9305), raw.get(stuck_ghost), raw.get(9307)))
     lines = journal(mark)
     got = sorted((l["name"], l["piece_no"], l["detail"]) for l in lines)
@@ -2643,8 +2651,8 @@ def cmd_lot4t(_args=None):
     wait_offline(cur, account_a)
     mark = log_last_id(cur)
     a = enter(0)
-    check(journal(mark) == [] and raw_states(cur).get(9307) == (TRANSIT_LEAVING, char_a),
-          "ArmTestA se recharge : rien ne se rejoue, le transit laissé tel quel n'est pas rejugé contre un sac qui a pu bouger", names(journal(mark)))
+    check(journal(mark) == [] and raw_states(cur).get(9307) == (HELD_LEAVING, char_a),
+          "ArmTestA se recharge : rien ne se rejoue, la ligne à trancher n'est pas rejugée contre un sac qui a pu bouger", names(journal(mark)))
 
     mark = log_last_id(cur)
     c = enter(2)
@@ -2660,7 +2668,7 @@ def cmd_lot4t(_args=None):
           and any(l.startswith("#9306") and "personnage supprime" in l for l in shown),
           "le staff ne lit plus que les deux transits que rien ne résoudra seul ; un personnage revenu en jeu n'est pas réarmé", lines_b)
     lines_b = b.command("@armoryadmin list %s" % name_a, until="armoryadmin list :")
-    check(any(l.startswith("#9306 transit-depot ") for l in lines_b) and any(l.startswith("#9307 transit-retrait ") for l in lines_b),
+    check(any(l.startswith("#9306 transit-depot ") for l in lines_b) and any(l.startswith("#9307 retrait-a-trancher ") for l in lines_b),
           "et @armoryadmin list les montre en transit, sans les maquiller", [l for l in lines_b if l.startswith("#93")])
 
     print("\n— Un exemplaire, un seul endroit —")
@@ -2794,39 +2802,33 @@ def cmd_lot4t2(_args=None):
     a.cut()
     wait_offline(cur, account_a)
 
-    print("\n— Le staff ne réarme qu'un sac qui tranche encore ; sinon il tranche à la main (T6) —")
-    # Reprise, absente du sac, et ArmTestA s'est connecté DEPUIS : il a pu la donner, son sac ne dit plus rien.
-    pose_transit(cur, 9601, TRANSIT_LEAVING, account_a, char_a, 2301, UID_BASE + 720)
-    old(9601)
-    # Rangée, absente du sac, posée après sa dernière connexion : son sac sauvegardé tranche.
-    pose_transit(cur, 9602, TRANSIT_ENTERING, account_a, char_a, 2101, UID_BASE + 721)
+    print("\n— Une ligne à trancher n'est à personne, et seul le staff la tranche (T6) —")
+    # Reprise à trancher, absente du sac.
+    pose_transit(cur, 9601, HELD_LEAVING, account_a, char_a, 2301, UID_BASE + 720)
     # Un personnage supprimé.
     pose_transit(cur, 9603, TRANSIT_ENTERING, account_a, GHOST_CHAR, 2501, UID_BASE + 722)
-    # Reprise ancienne, citée par un set.
-    pose_transit(cur, 9604, TRANSIT_LEAVING, account_a, char_a, 2501, UID_BASE + 723)
-    old(9604)
+    # Reprise à trancher, citée par un set.
+    pose_transit(cur, 9604, HELD_LEAVING, account_a, char_a, 2501, UID_BASE + 723)
+    # Rangée à trancher.
+    pose_transit(cur, 9602, HELD_ENTERING, account_a, char_a, 2101, UID_BASE + 721)
     cur.execute("INSERT INTO `armory_set` (`user_id`, `set_no`, `name`, `kind`, `sort_order`, `job`) VALUES (%s, 78, 'Tranche', 0, 78, 65535)", (USER_SHARED,))
     cur.execute("INSERT INTO `armory_set_slot` (`user_id`, `set_no`, `slot`, `piece_no`) VALUES (%s, 78, %s, 9604)", (USER_SHARED, SLOT_GARMENT))
 
     shown, last = transits(b)
-    check(sorted(shown) == [9601, 9602, 9603, 9604] and "0 personnage(s) rearme(s)" in last,
-          "le staff lit quatre transits et ne réarme personne : la résolution jugerait TOUTES les lignes d'ArmTestA, et deux datent d'avant sa dernière connexion", last)
-    check(all("revenu en jeu depuis un mouvement" in shown.get(n, "") and "a trancher" in shown.get(n, "") for n in (9601, 9602, 9604)),
-          "ses trois lignes : revenu en jeu depuis un mouvement, à trancher", [shown.get(n) for n in (9601, 9602, 9604)])
+    check(sorted(shown) == [9601, 9602, 9603, 9604] and "0 personnage(s) rearme(s)" in last, "le staff lit quatre lignes et ne réarme personne", last)
+    check(all(shown.get(n, "").startswith("#%d bloque-" % n) and "laissee a trancher" in shown.get(n, "") for n in (9601, 9602, 9604)),
+          "les trois lignes d'ArmTestA : laissées à trancher", [shown.get(n) for n in (9601, 9602, 9604)])
     check("personnage supprime" in shown.get(9603, "") and "a trancher" in shown.get(9603, ""), "le personnage supprimé : à trancher", shown.get(9603))
     posed = raw_states(cur)
 
     mark = log_last_id(cur)
     a = enter(0)
     check(raw_states(cur) == posed and journal(mark) == [],
-          "ArmTestA se charge : rien n'est jugé contre un sac qui a pu bouger, les lignes restent en transit, rien au journal", raw_states(cur))
-    shown, last = transits(b)
-    check("en ligne sans transit en memoire" in shown.get(9601, "") and "0 personnage(s) rearme(s)" in last,
-          "en ligne, sans transit en mémoire : le staff ne lit pas « se lève à l'accusé », mais « à trancher »", shown.get(9601))
+          "ArmTestA se charge : une ligne à trancher n'est pas jugée contre son sac, rien au journal", raw_states(cur))
     v, start, entries, _end, _frames = a.open_armory()
     by_no = {e["piece_no"]: e for e in entries}
-    check(v["result"] == "OK" and by_no.get(9602, {}).get("where") == WHERE_AWAY and by_no.get(9604, {}).get("where") == WHERE_AWAY,
-          "ArmTestA ouvre : un transit que la mémoire ne porte pas n'est à personne, il le voit « ailleurs »", (by_no.get(9602), by_no.get(9604)))
+    check(v["result"] == "OK" and by_no.get(9602, {}).get("where") == WHERE_AWAY and by_no.get(9604, {}).get("where") == WHERE_AWAY and 9601 not in by_no,
+          "ArmTestA ouvre : une ligne à trancher n'est à personne, il la voit « ailleurs » ; la reprise hors set ne se liste pas", (by_no.get(9602), by_no.get(9604)))
     time.sleep(PACE_S)
     v = a.armory_cmd(CMD_WITHDRAW, 9602)[0]
     check(v["result"] == "PIECE_AWAY" and raw_states(cur) == posed, "et ne peut pas retirer la pièce « en dépôt » à son nom : PIECE_AWAY", v["result"])
@@ -2837,7 +2839,7 @@ def cmd_lot4t2(_args=None):
     last = settle_by_hand(b, "toarmory", 9601)
     lines = journal(mark)
     check("OK" in last and "dite rangee" in last and raw_states(cur).get(9601) == (0, 0), "@armoryadmin toarmory : la ligne est rangée", (last, raw_states(cur).get(9601)))
-    check([(l["name"], l["piece_no"], l["detail"], l["amount"], l["account_id"]) for l in lines] == [("STAFF_SETTLE", 9601, TRANSIT_LEAVING, 0, account_b)],
+    check([(l["name"], l["piece_no"], l["detail"], l["amount"], l["account_id"]) for l in lines] == [("STAFF_SETTLE", 9601, HELD_LEAVING, 0, account_b)],
           "une ligne au journal, au nom du staff : STAFF_SETTLE, vers l'armurerie, l'état qu'elle avait", [(l["name"], l["piece_no"], l["detail"], l["amount"]) for l in lines])
     mark = log_last_id(cur)
     last = settle_by_hand(b, "tobag", 9603)
@@ -3239,6 +3241,190 @@ def cmd_lot4q(_args=None):
     return 1 if check.failed else 0
 
 
+def cmd_lot4c(_args=None):
+    """Les corrections de la relecture finale : la ligne à trancher (Q3), le staff contre le sac (Q4), le sac refusé (Q2)."""
+    global SETTLE
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    accounts, chars = test_ids(cur)
+    check = Check()
+    account_a, account_b = accounts[ACCOUNTS[0][0]], accounts[ACCOUNTS[1][0]]
+    char_a = chars[account_a]
+    name_a = ACCOUNTS[0][2]
+    rental_uid, bound_uid = UID_BASE + 4, UID_BASE + 7
+    SETTLE = False
+
+    def journal(after, user_id=USER_SHARED):
+        time.sleep(0.3)
+        return log_rows(cur, after, user_id)
+
+    def enter(rank, **more):
+        player = Player(ACCOUNTS[rank][0], ACCOUNTS[rank][2], password, lengths, **more)
+        player.send(0x0F24, struct.pack("<HI", 8, 0))
+        player.drain(1.0)
+        return player
+
+    def transits(player):
+        lines = player.command("@armoryadmin transit %s" % name_a, until="armoryadmin transit :")
+        return {int(l.split()[0][1:]): l for l in lines if l.startswith("#")}, lines[-1]
+
+    def settle_by_hand(player, action, piece_no):
+        return player.command("@armoryadmin %s %d %s" % (action, piece_no, name_a), until="armoryadmin %s :" % action)[-1]
+
+    def leave(player):
+        player.cut()
+        wait_offline(cur, account_a)
+
+    def saved_char():
+        cur.execute("SELECT `hp`, `sp`, `last_map`, `last_x`, `last_y` FROM `char` WHERE `char_id` = %s", (char_a,))
+        return cur.fetchone()
+
+    def saved_bag():
+        cur.execute("SELECT `nameid`, `amount`, `unique_id` FROM `inventory` WHERE `char_id` = %s ORDER BY `nameid`, `unique_id`", (char_a,))
+        return list(cur.fetchall())
+
+    b = enter(1)
+    # ArmTestA entre et sort : sa connexion est datée, comme celle de qui a choisi son personnage pendant une panne.
+    leave(enter(0))
+
+    print("\n— Chaque ligne se juge pour elle-même, et celle qui ne se résout pas est écrite « à trancher » (Q3) —")
+    # Reprise ANCIENNE, absente du sac : sa date ne compte pas.
+    pose_transit(cur, 9801, TRANSIT_LEAVING, account_a, char_a, 2301, UID_BASE + 740)
+    cur.execute("UPDATE `armory_piece` SET `moved_at` = NOW() - INTERVAL 1 DAY WHERE `user_id` = %s AND `piece_no` = 9801", (USER_SHARED,))
+    # Rangée, l'identifiant au sac sur un AUTRE objet : ne se résout pas.
+    pose_transit(cur, 9802, TRANSIT_ENTERING, account_a, char_a, 2301, rental_uid)
+    # Reprise récente, absente du sac.
+    pose_transit(cur, 9803, TRANSIT_LEAVING, account_a, char_a, 2501, UID_BASE + 741)
+    shown, last = transits(b)
+    check(sorted(shown) == [9801, 9802, 9803] and "1 personnage(s) rearme(s)" in last and all("resolu a son prochain chargement" in l for l in shown.values()),
+          "trois lignes écrites hors du map-server : le staff les réarme, comme un démarrage les aurait lues", last)
+    mark = log_last_id(cur)
+    a = enter(0)
+    raw = raw_states(cur)
+    check(raw.get(9801) == (0, 0) and raw.get(9803) == (0, 0),
+          "ArmTestA se charge : la ligne ancienne et la récente se résolvent toutes deux — une ligne bloquée n'écarte pas les autres, une date n'écarte personne", raw)
+    check(raw.get(9802) == (HELD_ENTERING, char_a), "celle dont l'identifiant est sur un autre objet est écrite À TRANCHER, en base", raw.get(9802))
+    got = sorted((l["name"], l["piece_no"], l["detail"]) for l in journal(mark))
+    check(got == sorted([("TRANSIT_TO_ARMORY", 9801, TRANSIT_LEAVING), ("TRANSIT_TO_ARMORY", 9803, TRANSIT_LEAVING), ("TRANSIT_STUCK", 9802, TRANSIT_ENTERING)]),
+          "le journal : deux résolutions, une ligne laissée au staff", got)
+    leave(a)
+    # L'objet qui portait l'identifiant quitte le sac sauvegardé, comme s'il avait été échangé.
+    cur.execute("DELETE FROM `inventory` WHERE `char_id` = %s AND `unique_id` = %s", (char_a, rental_uid))
+    shown, last = transits(b)
+    check(list(shown) == [9802] and shown[9802].startswith("#9802 bloque-depot") and "laissee a trancher" in shown[9802] and "0 personnage(s) rearme(s)" in last,
+          "le staff la lit « laissée à trancher » et ne la réarme pas", shown.get(9802))
+    mark = log_last_id(cur)
+    a = enter(0)
+    check(raw_states(cur).get(9802) == (HELD_ENTERING, char_a) and journal(mark) == [],
+          "ArmTestA se recharge, l'objet parti : la ligne n'est PAS rejugée « rangée » — c'était la duplication", raw_states(cur).get(9802))
+    leave(a)
+
+    print("\n— Le staff ne tranche pas contre le sac, ni ce qui se résoudra seul (Q4) —")
+    saved = {r[2]: r[0] for r in saved_bag()}
+    check(saved.get(bound_uid) == 2501, "le sac sauvegardé d'ArmTestA tient la capuche liée", saved.get(bound_uid))
+    # À trancher, et la pièce EST dans le sac sauvegardé de son personnage.
+    pose_transit(cur, 9811, HELD_ENTERING, account_a, char_a, 2501, bound_uid)
+    # En transit, hors ligne : elle se résoudra seule.
+    pose_transit(cur, 9812, TRANSIT_ENTERING, account_a, char_a, 2101, UID_BASE + 742)
+    posed = raw_states(cur)
+    last = settle_by_hand(b, "toarmory", 9811)
+    check("PIECE_AWAY" in last and "sac ou le chariot" in last and raw_states(cur) == posed,
+          "porteur hors ligne, la pièce dans son sac sauvegardé : « rangée » est refusé, PIECE_AWAY", last)
+    for action in ("toarmory", "tobag"):
+        last = settle_by_hand(b, action, 9812)
+        check("BUSY" in last and "se resout seule" in last and raw_states(cur) == posed,
+              "une ligne qui attend le chargement de son personnage ne se tranche pas (%s) : BUSY" % action, last)
+    a = enter(0)
+    check(raw_states(cur).get(9812) == (0, 0) and raw_states(cur).get(9811) == (HELD_ENTERING, char_a),
+          "ArmTestA se charge : la ligne en transit s'est résolue seule, celle à trancher n'a pas bougé", raw_states(cur))
+    last = settle_by_hand(b, "toarmory", 9811)
+    check("PIECE_AWAY" in last and raw_states(cur).get(9811) == (HELD_ENTERING, char_a), "porteur en ligne avec la pièce : « rangée » est refusé de même", last)
+    last = settle_by_hand(b, "tobag", 9811)
+    check("OK" in last and 9811 not in raw_states(cur), "« sortie » dit vrai : accepté, et la ligne, hors set, part", (last, raw_states(cur).get(9811)))
+    last = settle_by_hand(b, "toarmory", 9802)
+    check("OK" in last and raw_states(cur).get(9802) == (0, 0), "une ligne à trancher que rien ne contredit se tranche : rangée", last)
+    cur.execute("SELECT COUNT(*) FROM `inventory` WHERE `unique_id` = %s", (bound_uid,))
+    in_bags = cur.fetchone()[0]
+    cur.execute("SELECT COUNT(*) FROM `armory_piece` WHERE `unique_id` = %s AND `state` <> 1", (bound_uid,))
+    check(in_bags + cur.fetchone()[0] == 1, "la capuche liée : un seul exemplaire, sacs et armurerie comptés", in_bags)
+    leave(a)
+
+    print("\n— Un sac refusé rend le personnage tel qu'il était (Q2) —")
+    cur.execute("UPDATE `char` SET `hp` = 321, `sp` = 21 WHERE `char_id` = %s", (char_a,))
+    cur.execute("INSERT INTO `sc_data` (`account_id`, `char_id`, `type`, `tick`, `val1`, `val2`, `val3`, `val4`) VALUES (%s, %s, 9999, 600000, 1, 0, 0, 0)", (account_a, char_a))
+    before_char, before_bag = saved_char(), saved_bag()
+    check(before_char[:2] == (321, 21) and len(before_bag) > 0, "ArmTestA, hors ligne : 321 PV, 21 PM, un statut sauvegardé, un sac", (before_char, len(before_bag)))
+    pose_transit(cur, 9821, TRANSIT_ENTERING, account_a, char_a, 2101, UID_BASE + 743)
+    shown, last = transits(b)
+    check("rearme" in shown.get(9821, ""), "un transit l'attend", shown.get(9821))
+    b.cut()
+    mark = log_last_id(cur)
+    with RowLock("SELECT `piece_no` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, 9821)):
+        started = time.monotonic()
+        refused = Player(ACCOUNTS[0][0], name_a, password, lengths, handshake=False)
+        refusal = "pendu"
+        while time.monotonic() - started < LOCK_WAIT_S + 40:
+            try:
+                got = refused.wire.packet(1.0)
+            except OSError as error:
+                refusal = "coupé sans message : %s" % error
+                break
+            if got is not None and got[0] == 0x0081:
+                refusal = "refusé (%d)" % got[1][2]
+                break
+        refused.cut()
+    check(refusal == "refusé (1)", "la résolution échoue (verrou tenu %d s) : le sac est refusé, « serveur fermé »" % LOCK_WAIT_S, refusal)
+    wait_offline(cur, account_a)
+    after_char, after_bag = saved_char(), saved_bag()
+    check(after_char == before_char, "le personnage n'est PAS sauvegardé mort : mêmes PV, mêmes PM, même carte, même position", (before_char, after_char))
+    check(after_bag == before_bag, "son sac sauvegardé est le même, ligne pour ligne", (len(before_bag), len(after_bag)))
+    cur.execute("SELECT COUNT(*) FROM `sc_data` WHERE `char_id` = %s AND `type` = 9999", (char_a,))
+    check(cur.fetchone()[0] == 1, "ses statuts sauvegardés n'ont pas été effacés", "")
+    cur.execute("DELETE FROM `sc_data` WHERE `char_id` = %s AND `type` = 9999", (char_a,))
+    check(raw_states(cur).get(9821) == (TRANSIT_ENTERING, char_a) and journal(mark) == [], "rien n'est résolu, rien au journal", raw_states(cur).get(9821))
+    a = enter(0)
+    check(raw_states(cur).get(9821) == (0, 0), "il revient : le transit est résolu", raw_states(cur).get(9821))
+    bag_now = sorted(u for u in (int(l.rsplit(" u", 1)[1]) for l, _e, _v in bag_state(a).values()) if u)
+    check(bag_now == sorted(r[2] for r in before_bag if r[2]), "en jeu, il a son sac", bag_now)
+    leave(a)
+    back = saved_char()
+    check(back[0] == 321 and back[2:] == before_char[2:], "et ressort vivant, avec ses 321 PV, là où il était", back)
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
+BROKEN_COLUMN = "state_illisible"
+
+
+def cmd_lot4c_boot(args):
+    """Rend `armory_piece` illisible pour la lecture du démarrage (`break`), puis la rétablit (`restore`). Entre les deux,
+    le map-server doit refuser de démarrer : c'est le script qui le lance qui le constate."""
+    conn = db_connect()
+    cur = conn.cursor()
+    cur.execute("SELECT DATABASE()")
+    if cur.fetchone()[0] != "rathena-test":
+        sys.exit("lot4c-boot ne touche que la base d'essai")
+    cur.execute("SHOW COLUMNS FROM `armory_piece`")
+    columns = [r[0] for r in cur.fetchall()]
+    if args.stage == "break":
+        if "state" not in columns:
+            sys.exit("la colonne `state` manque déjà : lancer `lot4c-boot restore`")
+        cur.execute("ALTER TABLE `armory_piece` RENAME COLUMN `state` TO `%s`" % BROKEN_COLUMN)
+        print("`armory_piece`.`state` est renommée : la lecture du démarrage échouera. Lancer le map-server, puis : lot4c-boot restore")
+        return 0
+    if BROKEN_COLUMN in columns:
+        cur.execute("ALTER TABLE `armory_piece` RENAME COLUMN `%s` TO `state`" % BROKEN_COLUMN)
+    cur.execute("SHOW COLUMNS FROM `armory_piece`")
+    ok = "state" in [r[0] for r in cur.fetchall()]
+    print("`armory_piece`.`state` : %s" % ("rétablie" if ok else "MANQUANTE"))
+    return 0 if ok else 1
+
+
 def cmd_lot4t_boot(args):
     """La résolution après un VRAI démarrage : `pose` serveurs arrêtés, puis `check` une fois le map-server relancé."""
     if not SECRET_FILE.exists():
@@ -3252,12 +3438,15 @@ def cmd_lot4t_boot(args):
     if args.stage == "pose":
         pose_transit(cur, 9401, TRANSIT_LEAVING, account_a, char_a, 2301, UID_BASE + 710)
         pose_transit(cur, 9402, TRANSIT_ENTERING, account_a, char_a, 2501, hood_uid, refine=1)
-        # ArmTestB s'est connecté APRÈS le mouvement de sa ligne : son sac a pu bouger, le démarrage ne la rejuge pas.
+        # ArmTestB a choisi son personnage PENDANT la panne : le char-server a daté sa connexion après le mouvement.
+        # Son sac sauvegardé n'a pas bougé pour autant : sa ligne se résout comme les autres.
         pose_transit(cur, 9403, TRANSIT_LEAVING, account_b, char_b, 2301, UID_BASE + 711)
         cur.execute("UPDATE `armory_piece` SET `moved_at` = NOW() - INTERVAL 1 DAY WHERE `user_id` = %s AND `piece_no` = 9403", (USER_SHARED,))
-        cur.execute("UPDATE `char` SET `last_login` = NOW() - INTERVAL 1 HOUR WHERE `char_id` = %s", (char_b,))
-        print("Posé : #9401 reprise, absente du sac ; #9402 rangée, encore au sac ; #9403 reprise d'un personnage revenu en jeu depuis."
-              " Lancer le map-server, puis : lot4t-boot check")
+        cur.execute("UPDATE `char` SET `last_login` = NOW() WHERE `char_id` IN (%s, %s)", (char_a, char_b))
+        # Une ligne à trancher : aucun démarrage ne la rejuge.
+        pose_transit(cur, 9404, HELD_LEAVING, account_a, char_a, 2301, UID_BASE + 712)
+        print("Posé : #9401 reprise, absente du sac ; #9402 rangée, encore au sac ; #9403 reprise d'un personnage qui a retenté pendant la panne ;"
+              " #9404 à trancher. Lancer le map-server, puis : lot4t-boot check")
         return 0
     check = Check()
     mark = log_last_id(cur)
@@ -3273,8 +3462,10 @@ def cmd_lot4t_boot(args):
     mark = log_last_id(cur)
     b = Player(ACCOUNTS[1][0], ACCOUNTS[1][2], SECRET_FILE.read_text(encoding="ascii").strip(), load_lengths())
     time.sleep(0.5)
-    check(raw_states(cur).get(9403) == (TRANSIT_LEAVING, char_b) and log_rows(cur, mark, USER_SHARED) == [],
-          "le personnage revenu en jeu depuis le mouvement se charge : sa ligne n'est pas rejugée, elle attend le staff", raw_states(cur).get(9403))
+    lines = log_rows(cur, mark, USER_SHARED)
+    check(raw_states(cur).get(9403) == (0, 0) and [(l["name"], l["piece_no"]) for l in lines] == [("TRANSIT_TO_ARMORY", 9403)],
+          "qui a choisi son personnage pendant la panne n'est pas écarté : sa ligne se résout à son chargement", raw_states(cur).get(9403))
+    check(raw_states(cur).get(9404) == (HELD_LEAVING, char_a), "la ligne à trancher n'a pas été rejugée", raw_states(cur).get(9404))
     b.cut()
     print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
     return 1 if check.failed else 0
@@ -3382,6 +3573,10 @@ def main():
     sub.add_parser("lot4t").set_defaults(func=cmd_lot4t)
     sub.add_parser("lot4t2").set_defaults(func=cmd_lot4t2)
     sub.add_parser("lot4q").set_defaults(func=cmd_lot4q)
+    sub.add_parser("lot4c").set_defaults(func=cmd_lot4c)
+    broken = sub.add_parser("lot4c-boot")
+    broken.add_argument("stage", choices=("break", "restore"))
+    broken.set_defaults(func=cmd_lot4c_boot)
     boot = sub.add_parser("lot4t-boot")
     boot.add_argument("stage", choices=("pose", "check"))
     boot.set_defaults(func=cmd_lot4t_boot)

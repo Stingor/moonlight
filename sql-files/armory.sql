@@ -56,9 +56,13 @@
 -- est pas, elle est rangee. Le map-server leve le transit a l'accuse, ou le
 -- resout au chargement de ce personnage s'il s'est arrete avant.
 --
--- Une ligne restee a 2 ou 3 alors que son personnage n'existe plus ne se
--- resout pas seule : `@armoryadmin transit <personnage>` la montre, et le
--- staff la tranche a la main, journal a l'appui.
+-- `state` = 4, 5 : reprise ou rangee A TRANCHER. Son transit n'a pas pu se
+-- resoudre au chargement (l'identifiant est au sac sur un autre objet), son
+-- personnage a joue depuis : aucun sac ne tranche plus, rien ne la rejuge.
+--
+-- Une ligne a 4 ou 5, ou restee a 2 ou 3 alors que son personnage n'existe
+-- plus, ne se resout pas seule : `@armoryadmin transit <personnage>` la montre,
+-- et le staff la tranche (`@armoryadmin tobag|toarmory`), journal a l'appui.
 --
 -- `stored_by_account`, `stored_by_char` : qui l'a rangee la derniere fois.
 -- `holder_account`, `holder_char`       : qui la tient, 0 quand elle est rangee.

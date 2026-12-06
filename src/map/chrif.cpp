@@ -337,10 +337,16 @@ int32 chrif_save(map_session_data *sd, int32 flag) {
 		return 0;
 	}
 
+	// [Stingor] Sac refusé au chargement : rien n'a été chargé, rien ne se
+	// sauvegarde. Le statut repart tel que le char-server l'a donné
+	// (pc_makesavestatus() ne le touche pas) et la sortie se clôt comme une
+	// autre.
+	const bool unloaded = sd->state.load_refused;
+
 	pc_makesavestatus(sd);
 
 	if ( (flag&CSAVE_QUITTING) && sd->state.active) { //Store player data which is quitting
-		if (chrif_isconnected()) {
+		if (chrif_isconnected() && !unloaded) {
 			chrif_save_scdata(sd);
 			chrif_skillcooldown_save(*sd);
 		}
@@ -350,6 +356,7 @@ int32 chrif_save(map_session_data *sd, int32 flag) {
 
 	chrif_check(-1); //Character is saved on reconnect.
 
+	if (!unloaded) {
 	chrif_bsdata_save(sd, ((flag&CSAVE_QUITTING) && !(flag&CSAVE_AUTOTRADE)));
 
 	if (sd->storage.dirty)
@@ -364,6 +371,7 @@ int32 chrif_save(map_session_data *sd, int32 flag) {
 		storage_guild_storagesave(sd->status.account_id, sd->status.guild_id, flag);
 	if (sd->premiumStorage.dirty)
 		storage_premiumStorage_save(sd);
+	}
 
 	if (flag&CSAVE_QUITTING)
 		sd->state.storage_flag = 0; //Force close it.
