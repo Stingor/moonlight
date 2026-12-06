@@ -26,6 +26,7 @@
 #include "pc.hpp"
 #include "script.hpp" // PCBLOCK_EQUIP
 #include "status.hpp" // SC_PYROCLASTIC
+#include "storage.hpp" // storage_db : les tables des coffres de compte
 
 // Le schéma nomme ses colonnes de cartes et d'options une à une.
 static_assert( MAX_SLOTS == 4, "armory_piece porte card0 a card3" );
@@ -362,6 +363,20 @@ static void armory_log_piece( map_session_data* sd, e_armory_log_action action, 
 /// geste ouvrira son look en se fermant (armory_look_commit).
 static void armory_look_note( map_session_data* sd, uint32 piece_no, const struct item& it );
 
+/// Cet objet porte l'identifiant d'une ligne À TRANCHER qui est un autre objet :
+/// ce n'est pas un second exemplaire, c'est celui qui l'a fait laisser au
+/// staff. Il n'entre pas — l'identifiant est pris —, mais ce n'est pas une
+/// alerte de duplication : une ligne au journal, sans avertissement.
+static bool armory_note_held_twin( map_session_data* sd, const s_armory_piece& row, const struct item& it ){
+	if( !armory_is_held( row.state ) || row.item.nameid == it.nameid ){
+		return false;
+	}
+
+	armory_log_piece( sd, ARMORY_LOG_HELD_TWIN, row.piece_no, it, static_cast<int32>( row.state ) );
+
+	return true;
+}
+
 void armory_log_stored_and_held( map_session_data* sd, const s_armory_piece& piece, e_armory_held held ){
 	nullpo_retv( sd );
 	armory_log_piece( sd, ARMORY_LOG_STORED_AND_HELD, piece.piece_no, piece.item, static_cast<int32>( held ) );
@@ -393,6 +408,7 @@ static const char* armory_log_action_name( uint32 action ){
 		case ARMORY_LOG_STAFF_SETTLE:      return "STAFF_SETTLE";
 		case ARMORY_LOG_DUPLICATE_DEPOSIT: return "DUPLICATE_DEPOSIT";
 		case ARMORY_LOG_STORED_AND_HELD:   return "STORED_AND_HELD";
+		case ARMORY_LOG_HELD_TWIN:         return "HELD_TWIN";
 		case ARMORY_LOG_UNKNOWN_STATE:     return "UNKNOWN_STATE";
 		case ARMORY_LOG_OUT_NOWHERE:       return "OUT_NOWHERE";
 		case ARMORY_LOG_BOTH_PLACES:       return "BOTH_PLACES";
@@ -1957,7 +1973,10 @@ static e_armory_result armory_deposit_one( map_session_data* sd, int16 inv_index
 			// Rangée, ou en transit chez un autre : cet exemplaire a déjà sa
 			// place, et ce n'est pas le sac de cette session.
 			if( !armory_is_returnable( sd, found->second ) ){
-				armory_note_duplicate_deposit( sd, seen, found->second.piece_no );
+				if( !armory_note_held_twin( sd, found->second, seen ) ){
+					armory_note_duplicate_deposit( sd, seen, found->second.piece_no );
+				}
+
 				return ARMORY_DUPLICATE;
 			}
 
@@ -2061,7 +2080,10 @@ static e_armory_result armory_deposit_one( map_session_data* sd, int16 inv_index
 			const auto found = rows.find( it.unique_id );
 
 			if( found != rows.end() ){
-				armory_note_duplicate_deposit( sd, it, found->second.piece_no );
+				if( !armory_note_held_twin( sd, found->second, it ) ){
+					armory_note_duplicate_deposit( sd, it, found->second.piece_no );
+				}
+
 				return ARMORY_DUPLICATE;
 			}
 
@@ -2144,7 +2166,10 @@ e_armory_result armory_deposit_piece( map_session_data* sd, uint32 piece_no, s_a
 
 	// En transit chez un autre ET au sac de la session : deux exemplaires.
 	if( !armory_is_returnable( sd, row ) ){
-		armory_note_duplicate_deposit( sd, sd->inventory.u.items_inventory[inv_index], row.piece_no );
+		if( !armory_note_held_twin( sd, row, sd->inventory.u.items_inventory[inv_index] ) ){
+			armory_note_duplicate_deposit( sd, sd->inventory.u.items_inventory[inv_index], row.piece_no );
+		}
+
 		return ARMORY_DUPLICATE;
 	}
 
@@ -2326,7 +2351,10 @@ static e_armory_result armory_deposit_places( map_session_data* sd, const std::v
 		}
 
 		if( found != rows.end() && !armory_is_returnable( sd, found->second ) ){
-			note_duplicate_once( sd->inventory.u.items_inventory[place], found->second.piece_no );
+			if( !armory_note_held_twin( sd, found->second, sd->inventory.u.items_inventory[place] ) ){
+				note_duplicate_once( sd->inventory.u.items_inventory[place], found->second.piece_no );
+			}
+
 			continue;
 		}
 
@@ -2417,7 +2445,10 @@ static e_armory_result armory_deposit_places( map_session_data* sd, const std::v
 			if( twin != rows_now.end() && !armory_is_returnable( sd, twin->second ) ){
 				// L'exemplaire est entré entre la lecture et l'écriture : un
 				// doublon, noté comme tel et qui ne compte pas dans ce qui reste.
-				note_duplicate_once( fresh_items[i], twin->second.piece_no );
+				if( !armory_note_held_twin( sd, twin->second, fresh_items[i] ) ){
+					note_duplicate_once( fresh_items[i], twin->second.piece_no );
+				}
+
 				continue;
 			}
 
@@ -3511,6 +3542,12 @@ static e_armory_result armory_register_out( map_session_data* sd, const std::vec
 		const s_armory_piece& row = found->second;
 
 		if( !armory_is_returnable( sd, row ) ){
+			// L'identifiant d'une ligne à trancher, sur un autre objet : il
+			// reste hors du set, sans alerte.
+			if( armory_note_held_twin( sd, row, it ) ){
+				continue;
+			}
+
 			// Rangée, ou en transit chez un autre, ET dans ce sac : le même
 			// exemplaire à deux endroits.
 			ShowWarning( "armory_register_out: DUPLICATE unique_id %" PRIu64 " (item %u): piece %u of user %u is stored AND worn by char %u - left out of the set.\n",
@@ -4830,37 +4867,58 @@ e_armory_result armory_staff_transits( map_session_data* staff, const s_armory_s
 	return ARMORY_OK;
 }
 
-/// Cet exemplaire est-il dans le sac ou le chariot de ce personnage ? En ligne,
-/// ceux de sa session ; sinon ceux que le char-server a sauvegardés.
-/// @return faux si la base échoue
-static bool armory_holder_has( uint32 holder_char, const struct item& it, bool& has ){
-	has = false;
+/**
+ * Cet identifiant existe-t-il hors de l'armurerie, sur QUELQUE OBJET que ce
+ * soit ? Chez un joueur en jeu (sac, chariot, coffres ouverts), ou dans ce que
+ * les serveurs ont sauvegardé. Les tables n'ont pas d'index sur l'identifiant :
+ * chacune est balayée, ce qui ne se paie que pour un geste du staff.
+ *
+ * @param where reçoit où il a été trouvé ; vide s'il n'existe nulle part
+ * @return faux si la base échoue
+ */
+static bool armory_unique_id_exists( uint64 unique_id, std::string& where ){
+	where.clear();
 
-	const map_session_data* holder = map_charid2sd( holder_char );
-
-	if( holder != nullptr ){
-		for( const struct item& held : holder->inventory.u.items_inventory ){
-			has = has || ( held.nameid == it.nameid && held.amount > 0 && held.unique_id == it.unique_id );
-		}
-
-		for( const struct item& held : holder->cart.u.items_cart ){
-			has = has || ( held.nameid == it.nameid && held.amount > 0 && held.unique_id == it.unique_id );
-		}
-
+	if( unique_id == 0 ){
 		return true;
 	}
 
-	const std::string where = " WHERE `char_id` = '" + std::to_string( holder_char ) + "' AND `unique_id` = '" + std::to_string( it.unique_id ) +
-		"' AND `nameid` = '" + std::to_string( it.nameid ) + "'";
-	uint32 in_bag = 0;
-	uint32 in_cart = 0;
+	struct s_mapiterator* iter = mapit_getallusers();
 
-	if( !armory_query_uint( ( "SELECT COUNT(*) FROM `inventory`" + where ).c_str(), in_bag ) ||
-		!armory_query_uint( ( "SELECT COUNT(*) FROM `cart_inventory`" + where ).c_str(), in_cart ) ){
-		return false;
+	for( map_session_data* sd = static_cast<map_session_data*>( mapit_first( iter ) ); mapit_exists( iter ); sd = static_cast<map_session_data*>( mapit_next( iter ) ) ){
+		if( armory_find_held( sd, unique_id ) != ARMORY_HELD_NOWHERE ){
+			where = std::string( "en jeu, chez " ) + sd->status.name;
+			break;
+		}
 	}
 
-	has = in_bag + in_cart != 0;
+	mapit_free( iter );
+
+	if( !where.empty() ){
+		return true;
+	}
+
+	// Les coffres de compte vivent dans les tables que nomme inter_server.yml.
+	std::vector<std::string> tables = { "inventory", "cart_inventory", "guild_storage", "mail_attachments", "auction" };
+
+	for( const auto& entry : storage_db ){
+		if( std::find( tables.begin(), tables.end(), entry.second->table ) == tables.end() ){
+			tables.emplace_back( entry.second->table );
+		}
+	}
+
+	for( const std::string& table : tables ){
+		uint32 count = 0;
+
+		if( !armory_query_uint( ( std::string( "SELECT COUNT(*) FROM `" ) + table + "` WHERE `unique_id` = '" + std::to_string( unique_id ) + "'" ).c_str(), count ) ){
+			return false;
+		}
+
+		if( count != 0 ){
+			where = std::string( "table " ) + table;
+			return true;
+		}
+	}
 
 	return true;
 }
@@ -4887,6 +4945,18 @@ e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_sta
 
 	if( !armory_is_unsettled( row.state ) ){
 		return row.state == ARMORY_PIECE_STORED ? ARMORY_ALREADY_STORED : ARMORY_PIECE_AWAY;
+	}
+
+	// Comme la restitution : sans char-server, ou pendant qu'un compte entre ou
+	// sort, ce que les tables disent d'un sac n'est pas ce qui va s'y écrire.
+	if( !chrif_isconnected() ){
+		why = "le char-server est absent";
+		return ARMORY_UNAVAILABLE;
+	}
+
+	if( row.holder_account != 0 && chrif_search( row.holder_account ) != nullptr ){
+		why = "une connexion ou une deconnexion de son compte de jeu est en cours";
+		return ARMORY_BUSY;
 	}
 
 	uint32 exists = 0;
@@ -4916,18 +4986,25 @@ e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_sta
 			return ARMORY_BUSY;
 		}
 
-		// « Rangée » ne se dit pas d'une pièce que son personnage tient.
-		bool has = false;
+	}
 
-		if( !armory_holder_has( row.holder_char, row.item, has ) ){
+	// « Rangée » ne se dit pas tant que l'identifiant existe hors de
+	// l'armurerie, même sur un autre objet : la ligne redeviendrait une pièce
+	// à reprendre, à côté de celui qui le porte.
+	if( !to_bag ){
+		std::string where;
+
+		if( !armory_unique_id_exists( row.item.unique_id, where ) ){
 			return ARMORY_FAIL;
 		}
 
-		if( has && !to_bag ){
-			why = "elle est dans le sac ou le chariot de son personnage";
+		if( !where.empty() ){
+			why = "son identifiant existe encore hors de l'armurerie (" + where + ")";
 			return ARMORY_PIECE_AWAY;
 		}
-	}else if( in_memory ){
+	}
+
+	if( exists == 0 && in_memory ){
 		// Le personnage n'existe plus : son transit en mémoire ne se lèvera pas.
 		armory_transit_forget( row.holder_char, target.user_id, piece_no );
 	}

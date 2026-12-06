@@ -3986,7 +3986,10 @@ int32 unit_free(block_list *bl, clr_type clrtype)
 			map_session_data *sd = (map_session_data*)bl;
 			int32 i;
 
-			if( status_isdead(*bl) )
+			// [Stingor] Sac refusé au chargement : les points de combat n'ont jamais
+			// été calculés, ce « mort » n'en est pas un. Écrire ici des points
+			// de réveil les ferait partir si la sauvegarde de sortie est renvoyée.
+			if( status_isdead(*bl) && !sd->state.load_refused )
 				pc_setrestartvalue(sd,2);
 
 			pc_delinvincibletimer(sd);

@@ -2737,8 +2737,9 @@ void pc_reg_received(map_session_data *sd)
 	if (!chrif_auth_finished(sd))
 		ShowError("pc_reg_received: Failed to properly remove player %d:%d from logging db!\n", sd->status.account_id, sd->status.char_id);
 
-	chrif_skillcooldown_request(sd->status.account_id, sd->status.char_id);
-	chrif_bsdata_request(sd->status.char_id);
+	// [Stingor] Les délais de compétence et les bonus de script se demandent
+	// une fois le sac ACCEPTÉ (intif_storage_received_apply) : le char-server
+	// les supprime en les lisant, et un sac refusé ne les réécrit pas.
 #ifdef VIP_ENABLE
 	sd->vip.time = 0;
 	sd->vip.enabled = 0;

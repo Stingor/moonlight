@@ -2405,7 +2405,9 @@ int32 map_quit(map_session_data *sd) {
 	map_edits_on_logout(*sd);
 	// [Stingor] Coffre de compte : un chargement inachevé est jeté.
 	intif_storage_on_logout(*sd);
-	style_shown_save(*sd); // [Stingor] avant que ses teintures ne soient oubliées
+	// [Stingor] Sac refusé : rien n'est chargé, l'aperçu réécrit perdrait les teintures.
+	if( !sd->state.load_refused )
+		style_shown_save(*sd); // [Stingor] avant que ses teintures ne soient oubliées
 	style_layers_on_logout(*sd); // [Stingor]
 	style_outfits_on_logout(*sd); // [Stingor]
 	style_absent_on_logout(*sd); // [Stingor]

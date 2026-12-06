@@ -1799,8 +1799,30 @@ int32 chrif_bsdata_received(int32 fd) {
 			linkdb_insert(&sd->bonus_script.head, (void *)((intptr_t)entry), entry);
 		}
 
-		if (sd->bonus_script.head)
+		if (sd->bonus_script.head) {
+			// [Stingor] Tant que le personnage se charge, ses points sont ceux
+			// de sa sauvegarde : le premier calcul les a ramenés au maximum
+			// SANS ces bonus, celui-ci les compte. Sans cela, qui sort plein
+			// avec un bonus de PV maximum reviendrait entamé.
+			// Les PA ne se rechargent que s'ils se gardent à la sortie, comme
+			// au premier calcul. Le recalcul part de ces points : il n'y voit
+			// aucun changement et n'en dit rien au client, qui tient encore
+			// ceux du premier calcul — ils lui sont envoyés ici.
+			const bool loading = !sd->state.pc_loaded;
+
+			if (loading) {
+				sd->battle_status.hp = sd->status.hp;
+				sd->battle_status.sp = sd->status.sp;
+				if (battle_config.keep_ap_on_logout == 1)
+					sd->battle_status.ap = sd->status.ap;
+			}
 			status_calc_pc(sd,SCO_NONE);
+			if (loading) {
+				clif_updatestatus(*sd, SP_HP);
+				clif_updatestatus(*sd, SP_SP);
+				clif_updatestatus(*sd, SP_AP);
+			}
+		}
 	}
 	return 0;
 }

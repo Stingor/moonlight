@@ -449,6 +449,7 @@ enum e_armory_log_action : uint8 {
 	ARMORY_LOG_UNKNOWN_STATE = 32,     ///< l'écriture a échoué et la ligne n'a pas pu être relue
 	ARMORY_LOG_OUT_NOWHERE = 33,       ///< marquée sortie, et dans aucun sac
 	ARMORY_LOG_BOTH_PLACES = 34,       ///< rangée et restée au sac : la ligne n'a pas pu être défaite
+	ARMORY_LOG_HELD_TWIN = 36,         ///< refus sans alerte : l'objet porte l'identifiant d'une ligne à trancher, qui est un AUTRE objet — c'est lui qui l'a fait laisser au staff
 	ARMORY_LOG_CHANGED_UNDER = 35,     ///< la ligne a changé entre sa lecture et son écriture
 	ARMORY_LOG_TRANSIT_TO_BAG = 40,    ///< transit résolu au chargement : la pièce est au sac, la ligne est sortie ; `detail` : l'état qu'elle avait
 	ARMORY_LOG_TRANSIT_TO_ARMORY = 41, ///< transit résolu au chargement : la pièce n'est pas au sac, la ligne est rangée ; `detail` : l'état qu'elle avait
@@ -530,8 +531,12 @@ e_armory_result armory_staff_transits( map_session_data* staff, const s_armory_s
  *   - ARMORY_BUSY : la ligne se lèvera ou se résoudra seule (un transit en
  *     mémoire la porte, ou elle attend le chargement de son personnage), ou
  *     une sauvegarde du sac de son compte de jeu est en vol ;
- *   - ARMORY_PIECE_AWAY : « rangée » est contredit — la pièce est dans le sac
- *     ou le chariot de son personnage, en ligne ou sauvegardé.
+ *   - ARMORY_PIECE_AWAY : « rangée » est contredit — son identifiant existe
+ *     encore hors de l'armurerie, sur QUELQUE OBJET que ce soit (une ligne à
+ *     trancher naît justement quand il est passé sur un autre) : chez un
+ *     joueur en jeu, ou dans un sac, un chariot, un coffre, un coffre de
+ *     guilde, un courrier ou une enchère sauvegardés ;
+ *   - ARMORY_UNAVAILABLE : le char-server est absent.
  * « Sortie » ne se contredit pas : cela dit seulement « pas à l'armurerie ».
  *
  * @return ARMORY_ALREADY_STORED ou ARMORY_PIECE_AWAY, `why` vide, si la ligne

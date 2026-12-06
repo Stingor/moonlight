@@ -49,6 +49,10 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             le retrait, se voit de tout le compte Moonlight et de lui seul ; un
             client qui ne demande pas la collection ne reçoit rien de neuf ; le
             rattrapage du staff, les paliers de succès. Une minute et demie.
+  lot4s     la relecture du chemin de connexion : le staff ne dit pas « rangée »
+            d'un identifiant qui existe encore, l'autre objet d'une ligne à
+            trancher n'est pas une alerte, un sac refusé n'efface ni délais de
+            compétence ni bonus de script. Deux minutes.
   lot4c-boot  `break` rend la table illisible, `restore` la rétablit : entre
             les deux, le map-server doit REFUSER de démarrer.
   lot4t-boot  la même résolution après un vrai démarrage : `pose` serveurs
@@ -269,7 +273,7 @@ RESULTS = ["OK", "FAIL", "NO_ACCOUNT", "IN_USE", "NOT_OPEN", "BUSY", "NO_PERMISS
 LOG = dict(DEPOSIT=1, WITHDRAW=2, RETURN_WAS=3, ROW_DROPPED=4, REGISTERED=5, DEPOSIT_UNWORN=6,
            SET_CREATE=10, SET_RENAME=11, SET_DELETE=12, SET_PLACE=13, SET_CLEAR=14, SET_TAKE=15, SET_WEAR=16, SET_STORE=17,
            STAFF_LIST=20, STAFF_LOG=21, STAFF_RESTORE=22, STAFF_RESTORED=23, STAFF_TRANSITS=24, STAFF_SETTLE=25,
-           DUPLICATE_DEPOSIT=30, STORED_AND_HELD=31, UNKNOWN_STATE=32, OUT_NOWHERE=33, BOTH_PLACES=34, CHANGED_UNDER=35,
+           DUPLICATE_DEPOSIT=30, STORED_AND_HELD=31, UNKNOWN_STATE=32, OUT_NOWHERE=33, BOTH_PLACES=34, CHANGED_UNDER=35, HELD_TWIN=36,
            TRANSIT_TO_BAG=40, TRANSIT_TO_ARMORY=41, TRANSIT_EARLY=42, TRANSIT_STUCK=43)
 LOG_NAMES = {value: name for name, value in LOG.items()}
 
@@ -3338,7 +3342,7 @@ def cmd_lot4c(_args=None):
     pose_transit(cur, 9812, TRANSIT_ENTERING, account_a, char_a, 2101, UID_BASE + 742)
     posed = raw_states(cur)
     last = settle_by_hand(b, "toarmory", 9811)
-    check("PIECE_AWAY" in last and "sac ou le chariot" in last and raw_states(cur) == posed,
+    check("PIECE_AWAY" in last and "identifiant existe" in last and raw_states(cur) == posed,
           "porteur hors ligne, la pièce dans son sac sauvegardé : « rangée » est refusé, PIECE_AWAY", last)
     for action in ("toarmory", "tobag"):
         last = settle_by_hand(b, action, 9812)
@@ -3399,6 +3403,158 @@ def cmd_lot4c(_args=None):
     leave(a)
     back = saved_char()
     check(back[0] == 321 and back[2:] == before_char[2:], "et ressort vivant, avec ses 321 PV, là où il était", back)
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
+SP_HP, SP_MAXHP = 5, 6  # enum _sp : les types de la trame de statut (0x00B0)
+
+
+def cmd_lot4s(_args=None):
+    """La relecture du chemin de connexion : le staff ne dit pas « rangée » d'un identifiant qui existe encore, quel que soit
+    l'objet (S2) ; l'autre objet d'une ligne à trancher n'est pas une alerte de duplication (s6) ; un sac refusé n'efface ni
+    les délais de compétence ni les bonus de script (S3)."""
+    global SETTLE
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    accounts, chars = test_ids(cur)
+    check = Check()
+    account_a = accounts[ACCOUNTS[0][0]]
+    char_a = chars[account_a]
+    name_a = ACCOUNTS[0][2]
+    knife_uid, rental_uid, chest_uid = UID_BASE + 3, UID_BASE + 4, UID_BASE + 750
+    SETTLE = False
+
+    def journal(after, user_id=USER_SHARED):
+        time.sleep(0.3)
+        return log_rows(cur, after, user_id)
+
+    def enter(rank, **more):
+        player = Player(ACCOUNTS[rank][0], ACCOUNTS[rank][2], password, lengths, **more)
+        player.send(0x0F24, struct.pack("<HI", 8, 0))
+        player.drain(1.0)
+        return player
+
+    def transits(player):
+        lines = player.command("@armoryadmin transit %s" % name_a, until="armoryadmin transit :")
+        return {int(l.split()[0][1:]): l for l in lines if l.startswith("#")}, lines[-1]
+
+    def settle_by_hand(player, action, piece_no):
+        return player.command("@armoryadmin %s %d %s" % (action, piece_no, name_a), until="armoryadmin %s :" % action)[-1]
+
+    def leave(player):
+        player.cut()
+        wait_offline(cur, account_a)
+
+    b = enter(1)
+    leave(enter(0))
+
+    print("\n— Le staff ne dit pas « rangée » d'un identifiant qui existe encore, sur quelque objet que ce soit (S2) —")
+    # À trancher : la pièce était une chemise, et son identifiant est au sac sur le bouclier loué.
+    pose_transit(cur, 9901, HELD_LEAVING, account_a, char_a, 2301, rental_uid)
+    # À trancher : son identifiant est dans le COFFRE du compte, sur un autre objet.
+    cur.execute("INSERT INTO `storage` (`account_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, 2101, 1, 1, %s)", (account_a, chest_uid))
+    pose_transit(cur, 9902, HELD_ENTERING, account_a, char_a, 2301, chest_uid)
+    posed = raw_states(cur)
+    last = settle_by_hand(b, "toarmory", 9901)
+    check("PIECE_AWAY" in last and "identifiant existe" in last and "inventory" in last and raw_states(cur) == posed,
+          "porteur hors ligne, l'identifiant dans son sac sauvegardé sur un AUTRE objet : « rangée » est refusé", last)
+    last = settle_by_hand(b, "toarmory", 9902)
+    check("PIECE_AWAY" in last and "storage" in last and raw_states(cur) == posed, "l'identifiant dans le coffre du compte : refusé de même", last)
+    a = enter(0)
+    last = settle_by_hand(b, "toarmory", 9901)
+    check("PIECE_AWAY" in last and "en jeu, chez %s" % name_a in last and raw_states(cur) == posed, "porteur en ligne, l'identifiant dans son sac : refusé, et dit chez qui", last)
+
+    print("\n— L'autre objet d'une ligne à trancher n'est pas une alerte de duplication (s6) —")
+    pose_transit(cur, 9903, HELD_ENTERING, account_a, char_a, 2301, knife_uid)
+    v = a.open_armory()[0]
+    mark = log_last_id(cur)
+    time.sleep(PACE_S)
+    v = a.armory_cmd(CMD_DEPOSIT, bag_place(a, "1201 +3")[0] + 2)[0]
+    lines = journal(mark)
+    check(v["result"] == "DUPLICATE" and bag_place(a, "1201 +3")[0] is not None, "déposer la dague, qui porte l'identifiant de la ligne à trancher : refusé, elle reste au sac", v["result"])
+    check([(l["name"], l["piece_no"], l["nameid"]) for l in lines] == [("HELD_TWIN", 9903, 1201)],
+          "le journal : HELD_TWIN, pas DUPLICATE_DEPOSIT", [(l["name"], l["piece_no"]) for l in lines])
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+    last = settle_by_hand(b, "tobag", 9901)
+    check("OK" in last and 9901 not in raw_states(cur), "« sortie » reste permis : la ligne part", last)
+    leave(a)
+
+    print("\n— Qui sort plein avec un bonus de PV maximum revient plein, et son délai de compétence le suit (S3) —")
+
+    def saved_extras():
+        cur.execute("SELECT `hp` FROM `char` WHERE `char_id` = %s", (char_a,))
+        hp = cur.fetchone()[0]
+        cur.execute("SELECT COUNT(*) FROM `skillcooldown` WHERE `char_id` = %s AND `skill` = 28", (char_a,))
+        cooldowns = cur.fetchone()[0]
+        cur.execute("SELECT COUNT(*) FROM `bonus_script` WHERE `char_id` = %s", (char_a,))
+        return hp, cooldowns, cur.fetchone()[0]
+
+    a = enter(0)
+    a.command("@heal")
+    time.sleep(0.5)
+    leave(a)
+    plain_hp = saved_extras()[0]
+    cur.execute("INSERT INTO `skillcooldown` (`account_id`, `char_id`, `skill`, `tick`) VALUES (%s, %s, 28, 3600000)", (account_a, char_a))
+    cur.execute("INSERT INTO `bonus_script` (`char_id`, `script`, `tick`, `flag`, `type`, `icon`) VALUES (%s, '{ bonus bMaxHP,2000; }', 3600000, 0, 0, -1)", (char_a,))
+    a = enter(0)
+    a.command("@heal")
+    time.sleep(0.5)
+    leave(a)
+    full = saved_extras()
+    check(full[0] >= plain_hp + 2000 and full[1:] == (1, 1),
+          "ArmTestA sort plein, son bonus de PV maximum compté (au-dessus de %d + 2000), son délai et son bonus resauvegardés" % plain_hp, full)
+    a = enter(0)
+    time.sleep(1.0)
+    seen_hp, seen_max = a.status.get(SP_HP), a.status.get(SP_MAXHP)
+    check(seen_hp == full[0] and seen_max == full[0], "il revient : son CLIENT reçoit les PV pleins, pas ceux du premier calcul", (seen_hp, seen_max, full[0]))
+    leave(a)
+    back = saved_extras()
+    check(back[0] == full[0], "il revient et ressort sans rien faire : toujours plein, aucun PV perdu à la connexion", (full[0], back[0]))
+    check(back[1:] == (1, 1), "son délai de compétence et son bonus sont toujours là", back[1:])
+    cur.execute("DELETE FROM `skillcooldown` WHERE `char_id` = %s", (char_a,))
+    cur.execute("DELETE FROM `bonus_script` WHERE `char_id` = %s", (char_a,))
+
+    print("\n— Un sac refusé n'efface ni les délais de compétence ni les bonus de script (S3) —")
+    cur.execute("INSERT INTO `skillcooldown` (`account_id`, `char_id`, `skill`, `tick`) VALUES (%s, %s, 28, 3600000)", (account_a, char_a))
+    cur.execute("INSERT INTO `bonus_script` (`char_id`, `script`, `tick`, `flag`, `type`, `icon`) VALUES (%s, '{ bonus bStr,1; }', 3600000, 0, 0, -1)", (char_a,))
+    pose_transit(cur, 9911, TRANSIT_ENTERING, account_a, char_a, 2101, UID_BASE + 751)
+    shown, _last = transits(b)
+    check("prochain chargement" in shown.get(9911, ""), "un transit attend ArmTestA", shown.get(9911))
+    b.cut()
+    with RowLock("SELECT `piece_no` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, 9911)):
+        started = time.monotonic()
+        refused = Player(ACCOUNTS[0][0], name_a, password, lengths, handshake=False)
+        refusal = "pendu"
+        while time.monotonic() - started < LOCK_WAIT_S + 40:
+            try:
+                got = refused.wire.packet(1.0)
+            except OSError as error:
+                refusal = "coupé sans message : %s" % error
+                break
+            if got is not None and got[0] == 0x0081:
+                refusal = "refusé (%d)" % got[1][2]
+                break
+        refused.cut()
+    check(refusal == "refusé (1)", "la résolution échoue (verrou tenu %d s) : le sac est refusé" % LOCK_WAIT_S, refusal)
+    wait_offline(cur, account_a)
+    cur.execute("SELECT COUNT(*) FROM `skillcooldown` WHERE `char_id` = %s AND `skill` = 28", (char_a,))
+    cooldowns = cur.fetchone()[0]
+    cur.execute("SELECT COUNT(*) FROM `bonus_script` WHERE `char_id` = %s", (char_a,))
+    bonuses = cur.fetchone()[0]
+    check(cooldowns == 1, "son délai de compétence sauvegardé est toujours là", cooldowns)
+    check(bonuses == 1, "son bonus de script sauvegardé est toujours là", bonuses)
+    cur.execute("DELETE FROM `skillcooldown` WHERE `char_id` = %s", (char_a,))
+    cur.execute("DELETE FROM `bonus_script` WHERE `char_id` = %s", (char_a,))
+    a = enter(0)
+    check(raw_states(cur).get(9911) == (0, 0), "il revient : le transit est résolu", raw_states(cur).get(9911))
+    a.cut()
 
     print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
     return 1 if check.failed else 0
@@ -3935,6 +4091,7 @@ def main():
     sub.add_parser("lot4q").set_defaults(func=cmd_lot4q)
     sub.add_parser("lot4c").set_defaults(func=cmd_lot4c)
     sub.add_parser("lot12").set_defaults(func=cmd_lot12)
+    sub.add_parser("lot4s").set_defaults(func=cmd_lot4s)
     broken =sub.add_parser("lot4c-boot")
     broken.add_argument("stage", choices=("break", "restore"))
     broken.set_defaults(func=cmd_lot4c_boot)

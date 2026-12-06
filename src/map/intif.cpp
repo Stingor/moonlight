@@ -3457,6 +3457,25 @@ void intif_parse_itembound_store2gstorage(int32 fd) {
 #endif
 
 /**
+ * [Stingor] Le sac d'un personnage qui entre est refusé. Ce personnage est déjà
+ * ACTIF, mais ni son sac, ni ses statuts, ni ses points ne sont chargés : sa
+ * sortie est marquée pour ne rien sauvegarder et ne jouer aucun script, puis sa
+ * connexion est coupée (« serveur fermé ») — il revient à l'écran de connexion
+ * et peut réessayer. Un vendeur en autotrade n'a pas de client à couper.
+ * ATTENTION : `sd` peut ne plus exister au retour.
+ */
+static void intif_inventory_refused( map_session_data* sd )
+{
+	if (sd->inventory.type != 0)
+		return; // son sac est déjà accepté : celui-ci n'était pas celui de son entrée
+	sd->state.load_refused = true;
+	if (sd->state.autotrade || !session_isValid(sd->fd))
+		map_quit(sd);
+	else
+		clif_authfail_fd(sd->fd, 1);
+}
+
+/**
  * [Stingor] Applique un sac, un chariot ou un coffre de compte reçu du
  * char-server, qu'il soit venu entier (0x388a) ou par entrées (0x388d).
  * @param sd: joueur
@@ -3492,6 +3511,8 @@ static bool intif_storage_received_apply( map_session_data* sd, char type, bool 
 			sd->state.pending_storeall = false;
 			sd->state.pending_storeall_cards_only = false;
 		}
+		if (type == TABLE_INVENTORY)
+			intif_inventory_refused(sd);
 		return false;
 	}
 
@@ -3520,16 +3541,22 @@ static bool intif_storage_received_apply( map_session_data* sd, char type, bool 
 	if (stor->stor_id == p->stor_id) {
 		if (stor->status) { // Already open.. lets ignore this update
 			ShowWarning("intif_parse_StorageReceived: storage received for a client already open (User %d:%d)\n", sd->status.account_id, sd->status.char_id);
+			if (type == TABLE_INVENTORY)
+				intif_inventory_refused(sd);
 			return false;
 		}
 		if (stor->dirty) { // Already have storage, and it has been modified and not saved yet! Exploit!
 			ShowWarning("intif_parse_StorageReceived: received storage for an already modified non-saved storage! (User %d:%d)\n", sd->status.account_id, sd->status.char_id);
+			if (type == TABLE_INVENTORY)
+				intif_inventory_refused(sd);
 			return false;
 		}
 	}
 	if (!size_ok) {
 		ShowError("intif_parse_StorageReceived: data size error, expected %" PRIuPTR " (AID: %d, type: %d). Rebuild map-server and char-server together.\n", sz_stor, account_id, type);
 		stor->status = false;
+		if (type == TABLE_INVENTORY)
+			intif_inventory_refused(sd);
 		return false;
 	}
 
@@ -3539,6 +3566,7 @@ static bool intif_storage_received_apply( map_session_data* sd, char type, bool 
 	// sac est refusé, et le personnage n'entre pas.
 	if (type == TABLE_INVENTORY && p->max_amount != MAX_INVENTORY) {
 		ShowError("intif_parse_StorageReceived: the char-server was built with MAX_INVENTORY %d, this map-server with %d. Rebuild both servers together. (AID: %d)\n", p->max_amount, MAX_INVENTORY, account_id);
+		intif_inventory_refused(sd);
 		return false;
 	}
 
@@ -3553,11 +3581,7 @@ static bool intif_storage_received_apply( map_session_data* sd, char type, bool 
 	// Sans transit en plan : aucune requête.
 	if (type == TABLE_INVENTORY && !armory_on_inventory_loading(sd, *static_cast<const s_storage*>(data))) {
 		ShowError("intif_parse_StorageReceived: the armory transits of %d:%d could not be resolved, the inventory is refused and the player is disconnected.\n", account_id, sd->status.char_id);
-		sd->state.load_refused = true;
-		if (sd->state.autotrade || !session_isValid(sd->fd))
-			map_quit(sd); // un vendeur en autotrade n'a pas de client à couper
-		else
-			clif_authfail_fd(sd->fd, 1); // « serveur fermé »
+		intif_inventory_refused(sd);
 		return false;
 	}
 
@@ -3613,6 +3637,13 @@ static bool intif_storage_received_apply( map_session_data* sd, char type, bool 
 			pc_load_combo(sd);
 			status_calc_pc(sd, (enum e_status_calc_opt)(SCO_FIRST|SCO_FORCE));
 			status_calc_weight(sd, (e_status_calc_weight_opt)(CALCWT_ITEM|CALCWT_MAXBONUS)); // Refresh weight data
+			// [Stingor] Le sac est accepté : ce que le char-server supprime en
+			// le lisant peut être demandé, la sortie le réécrira. Les délais
+			// de compétence et les bonus de script AVANT les statuts : les
+			// réponses reviennent dans cet ordre, et c'est celle des statuts
+			// qui déclare le personnage chargé.
+			chrif_skillcooldown_request(sd->status.account_id, sd->status.char_id);
+			chrif_bsdata_request(sd->status.char_id);
 			chrif_scdata_request(sd->status.account_id, sd->status.char_id);
 			break;
 		}
