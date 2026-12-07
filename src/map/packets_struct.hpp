@@ -6596,9 +6596,10 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //   cmd, arg  : la commande jugée et son argument, rendus tels quels.
 //   result    : e_armory_result (armory.hpp), 0 = fait.
 //   piece_no  : la pièce du geste, 0 s'il n'en a pas (ouverture, lot, refus
-//               d'un dépôt par place) ; pour FAVORITE, la pièce visée, refus
-//               compris, mais 0 si `arg` > 1 ou si la trame est trop courte
-//               pour porter `piece_no` (la pièce n'est alors pas lue). Pour une commande de set, le NUMÉRO DU SET : celui
+//               d'un dépôt par place) ; pour FAVORITE, la pièce visée, tout
+//               refus compris (TOO_FAST et `arg` > 1 aussi) : le client y
+//               rattache le verdict. 0 seulement si la trame est trop courte
+//               pour porter `piece_no`. Pour une commande de set, le NUMÉRO DU SET : celui
 //               que SET_CREATE ou SET_COPY vient de créer, celui visé sinon ;
 //               0 après un refus de SET_CREATE ou de SET_COPY. SET_WEAR y ajoute, au-dessus
 //               de ses 16 bits, les pièces remplacées restées au sac et ce

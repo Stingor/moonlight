@@ -3619,9 +3619,13 @@ static uint32 armory_next_set_no( uint32 user_id ){
  * COMMITTED, ce compte se lirait sans verrou : deux map-servers pourraient
  * dépasser le plafond d'un set chacun.
  *
- * La connexion se rétablit seule (MYSQL_OPT_RECONNECT), et une reconnexion
- * oublie la transaction ouverte. Chaque écriture exige donc un témoin de
- * session, qu'une connexion neuve n'a pas : sans lui, rien n'entre.
+ * La connexion se rétablit seule (MYSQL_OPT_RECONNECT), mais le client SQL
+ * ne se reconnecte pas en silence pendant une transaction ouverte : la
+ * requête interrompue échoue, et c'est ce qui garde le set, ses places et la
+ * validation sur une même connexion. Le témoin de session couvre ce qui
+ * précède l'ouverture : une reconnexion à START TRANSACTION perd le témoin
+ * posé juste avant, et une écriture qui l'exige n'entre pas. Il est levé en
+ * sortie, quelle que soit l'issue.
  *
  * @param places la place et le numéro de pièce de chaque place tenue
  * @return ARMORY_OK, ARMORY_SETS_FULL ou ARMORY_FAIL ; un refus ne laisse ni
@@ -3636,6 +3640,15 @@ static e_armory_result armory_set_write( uint32 user_id, uint32 set_no, const ch
 	char token[64];
 
 	safesnprintf( token, sizeof( token ), "%u.%u.%u", user_id, set_no, static_cast<uint32>( gettick() ) );
+
+	// Le témoin se lève après tout le reste, ROLLBACK et relecture comprises.
+	struct s_witness_reset {
+		~s_witness_reset(){
+			if( Sql_QueryStr( mmysql_handle, "SET @armory_set_write = NULL" ) != SQL_SUCCESS ){
+				Sql_ShowDebug( mmysql_handle );
+			}
+		}
+	} witness_reset;
 
 	if( Sql_Query( mmysql_handle, "SET @armory_set_write = '%s'", token ) != SQL_SUCCESS ||
 		Sql_QueryStr( mmysql_handle, "START TRANSACTION" ) != SQL_SUCCESS ){

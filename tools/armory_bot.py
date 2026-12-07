@@ -91,7 +91,8 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             la ligne d'une pièce rangée et l'objet du sac d'une pièce sortie
             (0x0908 puis 0x0F7E, et `inventory` à la déconnexion), refuse une
             pièce sortie ailleurs et une ligne changée sous la commande
-            (CHANGED_UNDER) ; « ranger le non porté » laisse le favori, porter
+            (CHANGED_UNDER), et rend la pièce dans tout verdict, TOO_FAST
+            compris ; « ranger le non porté » laisse le favori, porter
             un set le sort étoilé ; SET_COPY recopie places, genre et job sans
             créer de ligne, une place sortie ailleurs comprise, et refuse
             NO_SET, BAD_NAME, SETS_FULL, y compris pour un set né sous la
@@ -5013,6 +5014,8 @@ LOT19_UNKNOWN_PIECE, LOT19_UNKNOWN_SET = 999999, 4242
 LOT19_SWAPPED_UID = UID_BASE + 0x1900  # l'exemplaire qu'une ligne prend sous FAVORITE
 LOT19_FORGED_SET = 65000  # le set posé sous SET_COPY, loin des numéros que le compteur donne
 SAVE_WAIT_S = 10.0  # ce que le char-server a pour écrire le sac après une déconnexion
+LOT19_STAR_BURST = 7  # la famille ARMORY admet six gestes d'un coup, puis un toutes les 300 ms
+BURST_REST_S, BURST_LISTEN_S = 2.0, 3.0  # le temps de remplir la famille et le budget ; celui d'entendre la rafale
 
 
 def starred(state, place):
@@ -5267,7 +5270,25 @@ def cmd_lot19(_args=None):
         v = star(LOT19_UNKNOWN_PIECE, 1)
         check(v["result"] == "NO_PIECE" and v["piece_no"] == LOT19_UNKNOWN_PIECE, "un numéro inconnu : NO_PIECE, et le verdict le rend", v)
         v = star(hood, 2)
-        check(v["result"] == "FAIL" and v["pieces"] == [] and inventory_tabs(v) == [], "`arg` 2 : FAIL, rien ne change", v)
+        check(v["result"] == "FAIL" and v["piece_no"] == hood and v["pieces"] == [] and inventory_tabs(v) == [],
+              "`arg` 2 : FAIL, le verdict rend la pièce, rien ne change", v)
+        # Le client rattache le verdict d'une étoile à sa pièce : refusée pour la cadence, elle doit la porter aussi.
+        time.sleep(BURST_REST_S)
+        burst = [LOT19_UNKNOWN_PIECE - i for i in range(LOT19_STAR_BURST)]
+        for piece_no in burst:
+            body = struct.pack("<BII", CMD_FAVORITE, 1, piece_no)
+            a.send(CZ_ARMORY_CMD, struct.pack("<H", 4 + len(body)) + body)
+        got = []
+        deadline = time.monotonic() + BURST_LISTEN_S
+        while time.monotonic() < deadline:
+            packet = a.wire.packet(0.3)
+            if packet is None:
+                continue
+            a.note(packet)
+            if packet[0] == ZC_ARMORY_VERDICT and packet[1][4] == CMD_FAVORITE:
+                got.append((RESULTS[packet[1][5]], struct.unpack_from("<I", packet[1], 10)[0]))
+        check(got == [("NO_PIECE", no) for no in burst[:-1]] + [("TOO_FAST", burst[-1])],
+              "%d étoiles d'affilée : six jugées, la septième TOO_FAST, et chaque verdict rend sa pièce" % LOT19_STAR_BURST, got)
         time.sleep(PACE_S)
         a.send_armory(CMD_FAVORITE, 1)
         v = a.read_armory(CMD_FAVORITE)[0]
