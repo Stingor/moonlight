@@ -6331,7 +6331,7 @@ struct PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, 0x0f79);
 
-// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F85) ─────────────────────
+// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F87) ─────────────────────
 //
 // L'armurerie range l'équipement d'un COMPTE MOONLIGHT (src/map/armory.hpp).
 // 🔴 SESSIONS VÉRIFIÉES SEULEMENT, et le client n'envoie rien avant d'avoir lu
@@ -6372,6 +6372,12 @@ enum e_moonlight_armory_cmd : uint8 {
 	MOONLIGHT_ARMORY_CMD_LOOKS,          ///< recevoir la collection de looks ; `arg` ignoré, à 0
 	MOONLIGHT_ARMORY_CMD_FAVORITE,       ///< arg = 1 poser l'étoile, 0 la retirer ; suivi de piece_no:4, la pièce
 	MOONLIGHT_ARMORY_CMD_SET_COPY,       ///< arg = set_no du set copié ; suivi de name[24], le nom de la copie
+	// Les commandes qui suivent ne partent qu'après MOONCLIENT_RULE_ARMORY_ORGANIZE.
+	MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY,  ///< arg = numéro de la requête, rendu tel quel ; suivi de n × piece_no:4, des pièces rangées
+	MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY,   ///< arg = numéro de la requête, rendu tel quel ; suivi de n × place:4, des places du sac numérotées comme dans les trames d'objets
+	MOONLIGHT_ARMORY_CMD_SET_STYLE,      ///< arg = set_no | color << 16 | flags << 24 (MOONLIGHT_ARMORY_SET_STYLE_LOCKED) ; la marque et le verrou du set
+	MOONLIGHT_ARMORY_CMD_SET_MOVE,       ///< arg = set_no | before_no << 16 ; le set va juste avant `before_no`, en fin de grille si 0
+	MOONLIGHT_ARMORY_CMD_LOG,            ///< arg = lignes voulues (1..MOONLIGHT_ARMORY_LOG_PAGE) ; suivi de before:8, le curseur
 	MOONLIGHT_ARMORY_CMD_MAX,
 };
 
@@ -6394,6 +6400,23 @@ enum e_moonlight_armory_cmd : uint8 {
 // Les deux octets valent 0 si tout est rangé ou si le drapeau manque.
 #define MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT 16
 #define MOONLIGHT_ARMORY_SET_WEAR_KEPT_RESULT_SHIFT 24
+
+// Ce que le client sait lire, dans l'OPEN de 13 octets (`features`). Un bit que
+// le serveur ne connaît pas est ignoré ; un OPEN de 9 octets n'en pose aucun.
+#define MOONLIGHT_ARMORY_FEATURE_SET_STYLE 0x01 ///< le client lit le 0x0F86
+// Le drapeau de SET_STYLE, dans l'octet 3 de `arg` : le set est verrouillé.
+#define MOONLIGHT_ARMORY_SET_STYLE_LOCKED 0x01
+#define MOONLIGHT_ARMORY_SET_STYLE_COLOR_SHIFT 16
+#define MOONLIGHT_ARMORY_SET_STYLE_FLAGS_SHIFT 24
+// SET_MOVE : le set devant lequel le set va, au-dessus des 16 bits du numéro.
+#define MOONLIGHT_ARMORY_SET_MOVE_BEFORE_SHIFT 16
+// Les entrées d'un WITHDRAW_MANY ou d'un DEPOSIT_MANY, au plus. Chacune coûte
+// deux (retrait) ou trois (dépôt) requêtes SQL synchrones, et un dépôt une de
+// plus pour juger ses pièces portées : la borne tient le geste sous le budget
+// de cadence de l'armurerie.
+#define MOONLIGHT_ARMORY_MANY_MAX 16
+// Les lignes qu'une commande LOG rend au plus.
+#define MOONLIGHT_ARMORY_LOG_PAGE 50
 
 // Où est une pièce, pour QUI REÇOIT l'entrée.
 enum e_moonlight_armory_where : uint8 {
@@ -6457,6 +6480,63 @@ enum e_moonlight_armory_entry_flag : uint8 {
 //   trancher), FAIL (`arg` > 1, trame courte, la base, ou la ligne changée
 //   sous la commande).
 //   Ni un échange en cours ni l'absence du char-server ne la refusent.
+//
+// L'ouverture (OPEN) :
+//   9 octets, ou 13 : [cmd][arg][features:4], les MOONLIGHT_ARMORY_FEATURE_*
+//   que le client sait lire. Le serveur ne lit `features` que dans la trame
+//   d'ouverture, et s'en souvient jusqu'à la fermeture.
+//
+// Les gestes groupés (WITHDRAW_MANY, DEPOSIT_MANY) :
+//   Longueur 9 + 4n, 1 ≤ n ≤ MOONLIGHT_ARMORY_MANY_MAX ; autre chose rend FAIL
+//   sans rien faire. Chaque entrée suit le geste unitaire (WITHDRAW, DEPOSIT),
+//   ses refus compris, dans l'ordre de la liste : le poids et les cases du sac
+//   se jugent avant chaque pièce. Une pièce faite reste faite.
+//   Un refus propre à l'entrée passe à la suivante : NO_PIECE, PIECE_AWAY,
+//   ALREADY_STORED, NOT_IN_BAG, NOT_EQUIPMENT, RENTAL, BOUND, EQUIP_SWITCH,
+//   NOT_STORABLE, DUPLICATE, ITEM_GONE, EQUIP_LOCKED, FULL, COSTUMES_FULL ;
+//   ITEM_GONE dit aussi une place vide, hors du sac, ou que le script de
+//   retrait d'une pièce a vidée ; EQUIP_LOCKED, une pièce qu'un tel script a
+//   mise sur le personnage. Tout autre refus arrête le lot (FAIL de la base,
+//   UNAVAILABLE, NOT_OPEN, BUSY, INVENTORY_FULL, OVERWEIGHT…).
+//   Dans un DEPOSIT_MANY, les pièces portées quittent le personnage AVANT le
+//   premier dépôt, chacune jugée d'abord comme à son rang : un refus ne
+//   déshabille personne. Un refus qui arrête le lot ensuite les laisse au sac,
+//   dévêtues.
+//   Chaque pièce faite reçoit sa différence (0x0F7E, ou 0x0F7F pour une pièce
+//   reprise hors de tout set), puis UN verdict : voir 0x0F80.
+//   Un dépôt range un favori avec son étoile, comme DEPOSIT.
+//
+// Les attributs d'un set (SET_STYLE, SET_MOVE) :
+//   SET_STYLE pose la marque (`color`, un octet que le serveur garde sans
+//   l'interpréter : la palette est celle du client) et le verrou. Un autre bit
+//   de `flags` rend FAIL. Un set VERROUILLÉ refuse SET_PLACE, SET_CLEAR,
+//   SET_RENAME et SET_DELETE : SET_LOCKED vient après les refus qui ne lisent
+//   pas le set (UNAVAILABLE, NO_ACCOUNT, NOT_OPEN, BUSY, BAD_NAME, BAD_PLACE
+//   d'une place hors grille, NO_PIECE d'un SET_PLACE à piece_no 0) et après
+//   NO_SET ; ceux qui jugent la pièce (BAD_PLACE d'un étage, NO_PIECE d'une
+//   pièce inconnue) viennent après lui ;
+//   SET_TAKE, SET_WEAR, SET_STORE, SET_COPY, SET_STYLE et SET_MOVE restent
+//   permis. Une copie garde la marque et naît déverrouillée.
+//   Un set changé reçoit un 0x0F82 (puis un 0x0F86 si le client le lit),
+//   puis son verdict ; un set déjà dans l'état demandé, le verdict seul.
+//   SET_MOVE met le set juste avant `before_no`, ou en fin de grille, puis
+//   renumérote les rangs (`order`) de tous les sets de 1 à n, d'une écriture :
+//   chaque set dont le rang change reçoit un 0x0F82 (et un 0x0F86). Un set
+//   neuf prend son numéro pour rang : il va en fin de grille.
+//   Refus : NOT_OPEN, NO_SET (l'un des deux sets n'existe pas), FAIL.
+//   `before_no` égal au set : OK, rien ne bouge.
+//
+// Le journal (LOG) :
+//   17 octets : [cmd][arg][before:8]. `before` vaut 0 pour les lignes les plus
+//   récentes, sinon le `cursor` de la plus ancienne ligne déjà reçue. `arg`
+//   hors de 1..MOONLIGHT_ARMORY_LOG_PAGE, ou une trame courte, rend FAIL.
+//   Il faut tenir l'armurerie (NOT_OPEN). La réponse : un 0x0F87, puis le
+//   verdict. Seul le compte Moonlight de la session se lit.
+//   Les lignes vont de la plus récente à la plus ancienne. L'en-tête d'un geste
+//   d'ensemble (SET_TAKE, DEPOSIT_MANY…) porte le plus petit `cursor` de ses
+//   lignes : il arrive APRÈS ses pièces, et une page peut couper un geste. Le
+//   client rattache une ligne à son geste par `cause`, sur plusieurs pages.
+//
 //   SET_TAKE et SET_WEAR refusent D'UN BLOC si les cases libres ou le poids
 //   manquent (INVENTORY_FULL, OVERWEIGHT) : rien ne bouge. Une pièce absente,
 //   ou que le personnage ne peut pas porter, n'empêche pas le reste : elle se
@@ -6488,6 +6568,33 @@ struct PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece {
 	uint8 cmd;
 	uint32 arg;
 	uint32 piece_no;
+} __attribute__((packed));
+
+// L'ouverture, suivie de ce que le client sait lire. 13 octets.
+struct PACKET_CZ_MOONLIGHT_ARMORY_CMD_open {
+	int16 packetType;
+	int16 packetLength;
+	uint8 cmd;
+	uint32 arg;
+	uint32 features; ///< MOONLIGHT_ARMORY_FEATURE_*
+} __attribute__((packed));
+
+// Un geste groupé, suivi de sa liste. 9 + 4n octets.
+struct PACKET_CZ_MOONLIGHT_ARMORY_CMD_many {
+	int16 packetType;
+	int16 packetLength;
+	uint8 cmd;
+	uint32 arg;
+	uint32 entries[]; ///< des piece_no (WITHDRAW_MANY) ou des places du sac (DEPOSIT_MANY)
+} __attribute__((packed));
+
+// La lecture du journal, suivie du curseur. 17 octets.
+struct PACKET_CZ_MOONLIGHT_ARMORY_CMD_log {
+	int16 packetType;
+	int16 packetLength;
+	uint8 cmd;
+	uint32 arg;
+	uint64 before;
 } __attribute__((packed));
 
 // Le nombre de pièces qu'un DEPOSIT_UNWORN range au plus. Chaque dépôt coûte
@@ -6601,7 +6708,10 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //               rattache le verdict. 0 seulement si la trame est trop courte
 //               pour porter `piece_no`. Pour une commande de set, le NUMÉRO DU SET : celui
 //               que SET_CREATE ou SET_COPY vient de créer, celui visé sinon ;
-//               0 après un refus de SET_CREATE ou de SET_COPY. SET_WEAR y ajoute, au-dessus
+//               0 après un refus de SET_CREATE ou de SET_COPY ; pour SET_STYLE
+//               et SET_MOVE, le set visé. Pour WITHDRAW_MANY et DEPOSIT_MANY,
+//               le rang (1..n) de la première entrée refusée, 0 si toutes sont
+//               faites. SET_WEAR y ajoute, au-dessus
 //               de ses 16 bits, les pièces remplacées restées au sac et ce
 //               qui les a retenues (MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT et
 //               _KEPT_RESULT_SHIFT, qui disent l'ordre des raisons). Une
@@ -6612,8 +6722,15 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //               SET_CREATE, les places photographiées ; SET_COPY, les places
 //               recopiées ; SET_TAKE, SET_WEAR et SET_STORE, les pièces que le
 //               geste a déplacées ou habillées ; FAVORITE, 1 si l'étoile a
-//               changé ; 0 sinon.
-//   remaining : DEPOSIT_UNWORN, les pièces acceptables restées au sac ;
+//               changé ; WITHDRAW_MANY et DEPOSIT_MANY, les pièces faites ;
+//               SET_STYLE, 1 si le set a changé ; SET_MOVE, les sets dont le
+//               rang a changé ; LOG, les lignes du 0x0F87 ; 0 sinon.
+//   result    : pour WITHDRAW_MANY et DEPOSIT_MANY, le PREMIER refus, OK si
+//               toutes les entrées sont faites.
+//   remaining : WITHDRAW_MANY et DEPOSIT_MANY, les entrées non faites
+//               (refusées, ou laissées après un refus qui arrête le lot) ;
+//               LOG, 1 s'il reste des lignes plus anciennes ;
+//               DEPOSIT_UNWORN, les pièces acceptables restées au sac ;
 //               SET_CREATE, les pièces portées que l'armurerie refuse ;
 //               SET_TAKE, SET_WEAR et SET_STORE, les pièces du set que le
 //               geste a laissées (absentes, non portables, refusées) ; 0 sinon.
@@ -6684,6 +6801,77 @@ struct PACKET_ZC_MOONLIGHT_ARMORY_SET_GONE {
 	uint16 set_no;
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_SET_GONE, 0x0f83);
+
+// La marque et le verrou d'un set. 4 octets.
+//   flags : MOONLIGHT_ARMORY_SET_STYLE_LOCKED.
+struct PACKET_ZC_MOONLIGHT_ARMORY_set_style {
+	uint16 set_no;
+	uint8 color;
+	uint8 flags;
+} __attribute__((packed));
+
+// ZC (server -> client): la marque et le verrou des sets. VARIABLE.
+// Layout: [packetType:2][packetLength:2][count:2] puis count * style (4)
+//   🔴 Ne part qu'à une session dont l'OPEN a posé
+//   MOONLIGHT_ARMORY_FEATURE_SET_STYLE : un client du lot 20 n'en reçoit aucun.
+//   Il COMPLÈTE les trames de sets, qui ne changent pas : il suit le 0x0F81
+//   d'une ouverture (tous les sets, dans le même ordre) et chaque 0x0F82 (ce
+//   set seul), avant le verdict. Un set que le client ne connaît pas s'ignore.
+struct PACKET_ZC_MOONLIGHT_ARMORY_SET_STYLE {
+	int16 packetType;
+	int16 packetLength;
+	uint16 count;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_set_style styles[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_SET_STYLE, 0x0f86);
+
+// Une ligne du journal. 148 octets.
+//   cursor      : le numéro de la ligne, opaque : la page suivante le renvoie
+//                 dans `before`.
+//   time        : l'horodatage, en secondes Unix.
+//   action      : e_armory_log_action (src/map/armory.hpp) ; `cause` le geste
+//                 d'ensemble qui l'a portée (SET_TAKE, DEPOSIT_MANY…), 0 sinon.
+//   piece_no, set_no, slot (255 : aucune place), detail, amount, amount_left :
+//                 leur sens dépend de l'action, comme dans e_armory_log_action.
+//   nameid … options : l'objet, de quoi le nommer ; 0 quand la ligne n'en a pas.
+//   char_name   : le personnage qui a fait le geste, un du même compte
+//                 Moonlight ; vide pour un geste du staff et les lignes qu'il
+//                 cause.
+//   set_name, set_name_was : 24 octets d'UTF-8 au plus, sans terminateur à 24.
+// Le journal ne garde que des mouvements faits : un refus n'y entre pas.
+struct PACKET_ZC_MOONLIGHT_ARMORY_log_entry {
+	uint64 cursor;
+	uint32 time;
+	uint8 action;
+	uint8 cause;
+	uint32 piece_no;
+	uint16 set_no;
+	uint8 slot;
+	int32 detail;
+	uint16 amount;      ///< borné à 65 535
+	uint16 amount_left; ///< borné à 65 535
+	uint32 nameid;
+	uint8 refine;
+	uint8 enchantgrade;
+	uint32 cards[4];
+	struct ItemOptions options[5];
+	char char_name[24];
+	char set_name[24];
+	char set_name_was[24];
+} __attribute__((packed));
+
+// ZC (server -> client): une page du journal, réponse à LOG. VARIABLE.
+// Layout: [packetType:2][packetLength:2][count:2] puis count * ligne (148)
+//   De la plus récente à la plus ancienne. Le verdict qui suit dit s'il en
+//   reste (`remaining`). Rien d'un autre compte Moonlight ; ni identifiant
+//   d'objet, ni compte, ni personnage autre que son nom.
+struct PACKET_ZC_MOONLIGHT_ARMORY_LOG {
+	int16 packetType;
+	int16 packetLength;
+	uint16 count;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_log_entry lines[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOG, 0x0f87);
 
 // ── La collection de looks (commande LOOKS, ZC 0x0F84 et 0x0F85) ────────────
 //
@@ -7602,6 +7790,11 @@ enum e_moonclient_server_rule : uint16 {
 	// son protocole : moonclient n'envoie pas la commande
 	// MOONLIGHT_ARMORY_CMD_LOOKS avant de l'avoir lue.
 	MOONCLIENT_RULE_ARMORY_LOOKS               = 39, ///< MOONLIGHT_ARMORY_LOOKS_PROTOCOL
+	// 🔴 PREUVE que le serveur sert l'organisation de l'armurerie : les gestes
+	// groupés, la marque, le verrou et l'ordre des sets, le journal (commandes
+	// WITHDRAW_MANY à LOG, ZC 0x0F86 et 0x0F87). moonclient n'envoie ni ces
+	// commandes ni l'OPEN de 13 octets avant de l'avoir lue.
+	MOONCLIENT_RULE_ARMORY_ORGANIZE            = 40, ///< MOONLIGHT_ARMORY_ORGANIZE_PROTOCOL
 };
 
 /// La version du protocole de l'armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F83).
@@ -7610,6 +7803,10 @@ enum e_moonclient_server_rule : uint16 {
 /// La version du protocole de la collection de looks (commande LOOKS, ZC
 /// 0x0F84 et 0x0F85).
 #define MOONLIGHT_ARMORY_LOOKS_PROTOCOL 1
+
+/// La version de l'organisation de l'armurerie (commandes WITHDRAW_MANY à LOG,
+/// ZC 0x0F86 et 0x0F87).
+#define MOONLIGHT_ARMORY_ORGANIZE_PROTOCOL 1
 
 struct PACKET_ZC_MOONLIGHT_SERVER_RULES_entry {
 	uint16 key;
@@ -9734,7 +9931,7 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_HATEFFECT_MAP, 0x0f17);
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F86 au 2026-12-05).
+// dans ce fichier (0x0F88 au 2026-12-07).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

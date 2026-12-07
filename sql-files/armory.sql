@@ -92,6 +92,13 @@
 -- `sort_order` : le rang dans la grille ; le numero departage.
 -- `job`        : la classe du personnage qui a photographie le set a l'etage
 --                General, 65535 si le set n'est fait pour aucun job.
+-- `color`      : la marque du set dans la palette du client, 0 : aucune. Le
+--                serveur la garde sans l'interpreter.
+-- `locked`     : 1, le set est verrouille : ni ses places, ni son nom, ni sa
+--                suppression ne changent. Une copie nait deverrouillee.
+--
+-- Un set neuf prend son numero pour rang ; deplacer un set renumerote les
+-- rangs du compte de 1 a n, d'une requete.
 --
 -- `armory_set_slot.slot` = etage * 10 + place : etage 0 General, 1 Costume ;
 -- la place est le rang du bit d'emplacement (0 coiffe basse, 1 arme, 2 cape,
@@ -108,6 +115,9 @@
 --     `last_set_no` int(11) unsigned NOT NULL DEFAULT 0;
 -- La requete echoue sans rien changer (erreur 1060) si la colonne existe : la
 -- forme `ADD COLUMN IF NOT EXISTS` n'existe que sous MariaDB, pas sous MySQL.
+-- Une base qui porte deja `armory_set` sans `color` ni `locked` les recoit par
+-- sql-files/upgrade_armory_set_style.sql, rejouable (MariaDB) ; le map-server
+-- REFUSE de demarrer sans elles.
 -- Une base qui porte deja `armory_piece` sans les deux plafonds recoit sa
 -- colonne par sql-files/upgrade_armory_costume.sql, rejouable, ou par la
 -- requete qui suit ; le map-server classe les lignes en place a son demarrage
@@ -175,6 +185,8 @@ CREATE TABLE IF NOT EXISTS `armory_set` (
   `kind`       tinyint(3) unsigned  NOT NULL DEFAULT 0,
   `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,
   `job`        smallint(5) unsigned NOT NULL DEFAULT 65535,
+  `color`      tinyint(3) unsigned  NOT NULL DEFAULT 0,
+  `locked`     tinyint(3) unsigned  NOT NULL DEFAULT 0,
   `created_at` datetime             NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`user_id`,`set_no`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

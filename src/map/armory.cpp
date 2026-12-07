@@ -420,6 +420,10 @@ static const char* armory_log_action_name( uint32 action ){
 		case ARMORY_LOG_SET_WEAR:          return "SET_WEAR";
 		case ARMORY_LOG_SET_STORE:         return "SET_STORE";
 		case ARMORY_LOG_SET_COPY:          return "SET_COPY";
+		case ARMORY_LOG_DEPOSIT_MANY:      return "DEPOSIT_MANY";
+		case ARMORY_LOG_WITHDRAW_MANY:     return "WITHDRAW_MANY";
+		case ARMORY_LOG_SET_STYLE:         return "SET_STYLE";
+		case ARMORY_LOG_SET_MOVE:          return "SET_MOVE";
 		case ARMORY_LOG_STAFF_LIST:        return "STAFF_LIST";
 		case ARMORY_LOG_STAFF_LOG:         return "STAFF_LOG";
 		case ARMORY_LOG_STAFF_RESTORE:     return "STAFF_RESTORE";
@@ -1899,6 +1903,23 @@ void do_init_armory( void ){
 		ShowFatalError( "armory: the table `armory_piece` has no column `costume`: it predates the ceiling of costumes. Apply sql-files/upgrade_armory_costume.sql (MariaDB only), then start again.\n" );
 		exit( EXIT_FAILURE );
 	}
+
+	// Sans la marque et le verrou, aucun set ne se lit : ni la liste d'une
+	// ouverture, ni un geste de set.
+	if( Sql_QueryStr( mmysql_handle, "SELECT `color`,`locked` FROM `armory_set` LIMIT 0" ) != SQL_SUCCESS ){
+		const uint32 code = Sql_GetError( mmysql_handle );
+
+		Sql_ShowDebug( mmysql_handle );
+
+		if( code == ARMORY_SQL_NO_SUCH_COLUMN ){
+			ShowFatalError( "armory: the table `armory_set` has no column `color` or `locked`: it predates the style of sets. Apply sql-files/upgrade_armory_set_style.sql (MariaDB only), then start again.\n" );
+			exit( EXIT_FAILURE );
+		}
+
+		ShowWarning( "armory: the columns of `armory_set` could not be checked (error %u).\n", code );
+	}else{
+		Sql_FreeResult( mmysql_handle );
+	}
 }
 
 /* ------------------------------------------------------------------------- *
@@ -3221,6 +3242,7 @@ const char* armory_result_name( e_armory_result result ){
 		case ARMORY_BAD_NAME:       return "BAD_NAME";
 		case ARMORY_BAD_PLACE:      return "BAD_PLACE";
 		case ARMORY_COSTUMES_FULL:  return "COSTUMES_FULL";
+		case ARMORY_SET_LOCKED:     return "SET_LOCKED";
 	}
 
 	return "?";
@@ -3393,11 +3415,11 @@ static e_armory_read armory_set_read( uint32 user_id, uint16 set_no, std::vector
 
 	if( set_no != 0 ){
 		queried = Sql_Query( mmysql_handle,
-			"SELECT `set_no`,`kind`,`sort_order`,`job`,`name` FROM `armory_set` WHERE `user_id` = '%u' AND `set_no` = '%u'",
+			"SELECT `set_no`,`kind`,`sort_order`,`job`,`name`,`color`,`locked` FROM `armory_set` WHERE `user_id` = '%u' AND `set_no` = '%u'",
 			user_id, static_cast<uint32>( set_no ) );
 	}else{
 		queried = Sql_Query( mmysql_handle,
-			"SELECT `set_no`,`kind`,`sort_order`,`job`,`name` FROM `armory_set` WHERE `user_id` = '%u' ORDER BY `sort_order` ASC, `set_no` ASC",
+			"SELECT `set_no`,`kind`,`sort_order`,`job`,`name`,`color`,`locked` FROM `armory_set` WHERE `user_id` = '%u' ORDER BY `sort_order` ASC, `set_no` ASC",
 			user_id );
 	}
 
@@ -3409,11 +3431,13 @@ static e_armory_read armory_set_read( uint32 user_id, uint16 set_no, std::vector
 	bool complete = true;
 	int32 fetched;
 
+	static const size_t SET_COLUMNS = 7;
+
 	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
-		char* data[5] = {};
+		char* data[SET_COLUMNS] = {};
 		size_t name_len = 0;
 
-		for( size_t column = 0; column < 5; column++ ){
+		for( size_t column = 0; column < SET_COLUMNS; column++ ){
 			if( Sql_GetData( mmysql_handle, column, &data[column], column == 4 ? &name_len : nullptr ) != SQL_SUCCESS || data[column] == nullptr ){
 				complete = false;
 			}
@@ -3430,6 +3454,8 @@ static e_armory_read armory_set_read( uint32 user_id, uint16 set_no, std::vector
 		set.order = static_cast<uint16>( strtoul( data[2], nullptr, 10 ) );
 		set.job = static_cast<uint16>( strtoul( data[3], nullptr, 10 ) );
 		memcpy( set.name, data[4], std::min( name_len, static_cast<size_t>( ARMORY_SET_NAME_LENGTH ) ) );
+		set.color = static_cast<uint8>( strtoul( data[5], nullptr, 10 ) );
+		set.locked = strtoul( data[6], nullptr, 10 ) != 0;
 		sets.push_back( set );
 	}
 
@@ -3631,7 +3657,7 @@ static uint32 armory_next_set_no( uint32 user_id ){
  * @return ARMORY_OK, ARMORY_SETS_FULL ou ARMORY_FAIL ; un refus ne laisse ni
  *   le set ni ses places en base
  */
-static e_armory_result armory_set_write( uint32 user_id, uint32 set_no, const char* name, uint8 kind, uint32 job, uint32 max_sets,
+static e_armory_result armory_set_write( uint32 user_id, uint32 set_no, const char* name, uint8 kind, uint32 job, uint8 color, uint32 max_sets,
 	const std::vector<std::pair<uint8, uint32>>& places ){
 	char escaped_name[ARMORY_SET_NAME_LENGTH * 2 + 1];
 
@@ -3665,10 +3691,10 @@ static e_armory_result armory_set_write( uint32 user_id, uint32 set_no, const ch
 	};
 
 	if( Sql_Query( mmysql_handle,
-			"INSERT INTO `armory_set` (`user_id`,`set_no`,`name`,`kind`,`sort_order`,`job`) "
-			"SELECT '%u','%u','%s','%u','%u','%u' FROM DUAL WHERE (SELECT COUNT(*) FROM `armory_set` WHERE `user_id`='%u') < '%u' "
+			"INSERT INTO `armory_set` (`user_id`,`set_no`,`name`,`kind`,`sort_order`,`job`,`color`,`locked`) "
+			"SELECT '%u','%u','%s','%u','%u','%u','%u','0' FROM DUAL WHERE (SELECT COUNT(*) FROM `armory_set` WHERE `user_id`='%u') < '%u' "
 			"AND @armory_set_write = '%s'",
-			user_id, set_no, escaped_name, static_cast<uint32>( kind ), set_no, job, user_id, max_sets, token ) != SQL_SUCCESS ){
+			user_id, set_no, escaped_name, static_cast<uint32>( kind ), set_no, job, static_cast<uint32>( color ), user_id, max_sets, token ) != SQL_SUCCESS ){
 		Sql_ShowDebug( mmysql_handle );
 		return rollback( ARMORY_FAIL );
 	}
@@ -4191,7 +4217,7 @@ e_armory_result armory_set_create( map_session_data* sd, const char* raw_name, s
 
 	// Le set et ses places d'une transaction : un set photographié sans ses
 	// places n'est pas ce qui a été demandé.
-	const e_armory_result written = armory_set_write( user_id, set_no, name, kind, job, max_sets, placed );
+	const e_armory_result written = armory_set_write( user_id, set_no, name, kind, job, 0, max_sets, placed );
 
 	if( written != ARMORY_OK ){
 		undo();
@@ -4263,6 +4289,10 @@ e_armory_result armory_set_rename( map_session_data* sd, uint16 set_no, const ch
 		return check;
 	}
 
+	if( set.locked ){
+		return ARMORY_SET_LOCKED;
+	}
+
 	char escaped_name[ARMORY_SET_NAME_LENGTH * 2 + 1];
 
 	Sql_EscapeStringLen( mmysql_handle, escaped_name, name, strlen( name ) );
@@ -4306,6 +4336,10 @@ e_armory_result armory_set_delete( map_session_data* sd, uint16 set_no, s_armory
 
 	if( check != ARMORY_OK ){
 		return check;
+	}
+
+	if( set.locked ){
+		return ARMORY_SET_LOCKED;
 	}
 
 	armory_log_context( ARMORY_LOG_SET_DELETE, set_no, set.name );
@@ -4388,6 +4422,10 @@ e_armory_result armory_set_place( map_session_data* sd, uint16 set_no, uint8 slo
 
 	if( check != ARMORY_OK ){
 		return check;
+	}
+
+	if( set.locked ){
+		return ARMORY_SET_LOCKED;
 	}
 
 	const uint32 old_piece_no = set.pieces[slot];
@@ -4982,9 +5020,16 @@ e_armory_result armory_set_store( map_session_data* sd, uint16 set_no, s_armory_
 			continue;
 		}
 
-		// La ligne sortie vient d'être lue : la pièce y revient sans autre lecture.
+		// La ligne sortie vient d'être lue : la pièce y revient sans autre
+		// lecture. Une pièce qu'un script de retrait a remise sur le personnage
+		// reste au sac : la déshabiller ferait courir son script après des
+		// écritures.
 		const int16 inv_index = armory_find_in_bag( sd, member.row.item.unique_id );
-		const e_armory_result deposited = inv_index >= 0 ? armory_deposit_one( sd, inv_index, nullptr, &member.row ) : ARMORY_NOT_IN_BAG;
+		e_armory_result deposited = ARMORY_NOT_IN_BAG;
+
+		if( inv_index >= 0 ){
+			deposited = sd->inventory.u.items_inventory[inv_index].equip != 0 ? ARMORY_EQUIP_LOCKED : armory_deposit_one( sd, inv_index, nullptr, &member.row );
+		}
 
 		if( deposited != ARMORY_OK ){
 			// Une pièce devenue inacceptable depuis sa sortie (liée en la
@@ -5063,7 +5108,7 @@ e_armory_result armory_set_copy( map_session_data* sd, uint16 source_no, const c
 	}
 
 	// La copie et ses places d'une transaction, sous le plafond.
-	check = armory_set_write( user_id, set_no, name, source.kind, source.job, max_sets, places );
+	check = armory_set_write( user_id, set_no, name, source.kind, source.job, source.color, max_sets, places );
 
 	if( check != ARMORY_OK ){
 		return check;
@@ -5073,6 +5118,7 @@ e_armory_result armory_set_copy( map_session_data* sd, uint16 source_no, const c
 	set = source;
 	set.set_no = static_cast<uint16>( set_no );
 	set.order = static_cast<uint16>( set_no );
+	set.locked = false;
 	safestrncpy( set.name, name, sizeof( set.name ) );
 
 	s_armory_log_line line( ARMORY_LOG_SET_COPY );
@@ -5209,6 +5255,658 @@ static const char ARMORY_RESTORE_PIECE_COLUMNS[] =
 	"`option_id2`,`option_val2`,`option_parm2`,`option_id3`,`option_val3`,`option_parm3`,"
 	"`option_id4`,`option_val4`,`option_parm4`,"
 	"'0',`bound`,`unique_id`,`enchantgrade`,'0',`favorite`";
+
+/* ------------------------------------------------------------------------- *
+ * Le verrou, la marque et le rang d'un set
+ * ------------------------------------------------------------------------- */
+
+e_armory_result armory_set_style( map_session_data* sd, uint16 set_no, uint8 color, bool locked, s_armory_set& set, bool& changed ){
+	nullpo_retr( ARMORY_FAIL, sd );
+
+	set = {};
+	changed = false;
+
+	c_armory_log_scope scope;
+	e_armory_result check = armory_gate( sd );
+
+	if( check != ARMORY_OK ){
+		return check;
+	}
+
+	const uint32 user_id = sd->status.user_id;
+
+	check = armory_set_read_one( user_id, set_no, set );
+
+	if( check != ARMORY_OK ){
+		return check;
+	}
+
+	if( set.color == color && set.locked == locked ){
+		return ARMORY_OK;
+	}
+
+	if( Sql_Query( mmysql_handle, "UPDATE `armory_set` SET `color`='%u',`locked`='%u' WHERE `user_id`='%u' AND `set_no`='%u'",
+			static_cast<uint32>( color ), locked ? 1u : 0u, user_id, static_cast<uint32>( set_no ) ) != SQL_SUCCESS ){
+		Sql_ShowDebug( mmysql_handle );
+
+		// La requête a pu passer sans que sa réponse revienne : le set se relit.
+		s_armory_set now;
+
+		if( armory_set_read_one( user_id, set_no, now ) != ARMORY_OK || now.color != color || now.locked != locked ){
+			return ARMORY_FAIL;
+		}
+	}else if( Sql_NumRowsAffected( mmysql_handle ) == 0 ){
+		// Lu à l'instant sous le verrou, il a disparu entre-temps.
+		return ARMORY_NO_SET;
+	}
+
+	s_armory_log_line line( ARMORY_LOG_SET_STYLE );
+
+	line.set_no = set_no;
+	line.set_name = set.name;
+	line.detail = static_cast<int32>( color );
+	line.amount = locked ? 1 : 0;
+	line.amount_left = static_cast<uint32>( set.color ) + ( set.locked ? 256 : 0 );
+	armory_log_push( sd, line );
+
+	set.color = color;
+	set.locked = locked;
+	changed = true;
+
+	return ARMORY_OK;
+}
+
+/// Le rang de chaque set dans `order` : son indice plus un.
+static StringBuf* armory_order_query( StringBuf& buf, uint32 user_id, const std::vector<s_armory_set>& moved ){
+	StringBuf_Init( &buf );
+	StringBuf_AppendStr( &buf, "UPDATE `armory_set` SET `sort_order` = CASE `set_no`" );
+
+	for( const s_armory_set& set : moved ){
+		StringBuf_Printf( &buf, " WHEN '%u' THEN '%u'", static_cast<uint32>( set.set_no ), static_cast<uint32>( set.order ) );
+	}
+
+	StringBuf_Printf( &buf, " ELSE `sort_order` END WHERE `user_id`='%u' AND `set_no` IN (", user_id );
+
+	for( size_t i = 0; i < moved.size(); i++ ){
+		StringBuf_Printf( &buf, "%s'%u'", i == 0 ? "" : ",", static_cast<uint32>( moved[i].set_no ) );
+	}
+
+	StringBuf_AppendStr( &buf, ")" );
+
+	return &buf;
+}
+
+e_armory_result armory_set_move( map_session_data* sd, uint16 set_no, uint16 before_no, std::vector<s_armory_set>& moved ){
+	nullpo_retr( ARMORY_FAIL, sd );
+
+	moved.clear();
+
+	c_armory_log_scope scope;
+	const e_armory_result check = armory_gate( sd );
+
+	if( check != ARMORY_OK ){
+		return check;
+	}
+
+	if( set_no == 0 ){
+		return ARMORY_NO_SET;
+	}
+
+	const uint32 user_id = sd->status.user_id;
+	std::vector<s_armory_set> sets;
+
+	switch( armory_set_read( user_id, 0, sets ) ){
+		case ARMORY_READ_FOUND:
+			break;
+		case ARMORY_READ_NONE:
+			return ARMORY_NO_SET;
+		default:
+			return ARMORY_FAIL;
+	}
+
+	auto rank_of = [&sets]( uint16 wanted ){
+		for( size_t i = 0; i < sets.size(); i++ ){
+			if( sets[i].set_no == wanted ){
+				return static_cast<int32>( i );
+			}
+		}
+
+		return -1;
+	};
+
+	const int32 from = rank_of( set_no );
+
+	if( from < 0 || ( before_no != 0 && rank_of( before_no ) < 0 ) ){
+		return ARMORY_NO_SET;
+	}
+
+	if( before_no == set_no ){
+		return ARMORY_OK;
+	}
+
+	// La grille telle qu'elle sera : le set ôté, puis remis devant l'autre.
+	std::vector<s_armory_set> order = sets;
+	const s_armory_set dragged = order[from];
+
+	order.erase( order.begin() + from );
+
+	auto at = order.end();
+
+	for( auto it = order.begin(); it != order.end(); ++it ){
+		if( it->set_no == before_no ){
+			at = it;
+			break;
+		}
+	}
+
+	order.insert( at, dragged );
+
+	for( size_t i = 0; i < order.size(); i++ ){
+		const uint16 rank = static_cast<uint16>( i + 1 );
+
+		if( order[i].order != rank ){
+			order[i].order = rank;
+			moved.push_back( order[i] );
+		}
+	}
+
+	if( moved.empty() ){
+		return ARMORY_OK;
+	}
+
+	StringBuf buf;
+
+	if( Sql_QueryStr( mmysql_handle, StringBuf_Value( armory_order_query( buf, user_id, moved ) ) ) != SQL_SUCCESS ){
+		Sql_ShowDebug( mmysql_handle );
+
+		// UNE requête : tout l'ordre a changé, ou rien. Sa réponse a pu se
+		// perdre : la base dit lequel.
+		std::vector<s_armory_set> now;
+
+		if( armory_set_read( user_id, 0, now ) != ARMORY_READ_FOUND ){
+			moved.clear();
+			return ARMORY_FAIL;
+		}
+
+		for( const s_armory_set& wanted : moved ){
+			bool found = false;
+
+			for( const s_armory_set& seen : now ){
+				if( seen.set_no == wanted.set_no ){
+					found = seen.order == wanted.order;
+					break;
+				}
+			}
+
+			if( !found ){
+				moved.clear();
+				return ARMORY_FAIL;
+			}
+		}
+
+		ShowWarning( "armory_set_move: the order of the sets of user %u reported an error but took place.\n", user_id );
+	}
+
+	s_armory_log_line line( ARMORY_LOG_SET_MOVE );
+
+	line.set_no = set_no;
+	line.set_name = dragged.name;
+	line.detail = static_cast<int32>( before_no );
+	line.amount = static_cast<uint32>( moved.size() );
+	armory_log_push( sd, line );
+
+	return ARMORY_OK;
+}
+
+/* ------------------------------------------------------------------------- *
+ * Les gestes groupés
+ * ------------------------------------------------------------------------- */
+
+/// La place tient-elle encore l'objet que le geste y a lu ? Un exemplaire
+/// sans identifiant n'en reçoit un qu'à son dépôt.
+static bool armory_place_holds( const struct item& now, const struct item& seen ){
+	return now.nameid == seen.nameid && ( seen.unique_id == 0 || now.unique_id == seen.unique_id );
+}
+
+bool armory_refusal_is_per_piece( e_armory_result result ){
+	switch( result ){
+		case ARMORY_NO_PIECE:
+		case ARMORY_PIECE_AWAY:
+		case ARMORY_ALREADY_STORED:
+		case ARMORY_NOT_IN_BAG:
+		case ARMORY_NOT_EQUIPMENT:
+		case ARMORY_RENTAL:
+		case ARMORY_BOUND:
+		case ARMORY_EQUIP_SWITCH:
+		case ARMORY_NOT_STORABLE:
+		case ARMORY_DUPLICATE:
+		case ARMORY_ITEM_GONE:
+		case ARMORY_EQUIP_LOCKED:
+		case ARMORY_FULL:
+		case ARMORY_COSTUMES_FULL:
+			return true;
+		default:
+			return false;
+	}
+}
+
+/// Note le refus d'une entrée. Vrai si le lot continue.
+static bool armory_many_refused( s_armory_many_result& out, e_armory_result& first, size_t rank, e_armory_result result ){
+	if( first == ARMORY_OK ){
+		first = result;
+		out.first_refused = static_cast<uint16>( rank + 1 );
+	}
+
+	return armory_refusal_is_per_piece( result );
+}
+
+/// L'en-tête d'un geste groupé, en tête de ses lignes.
+static void armory_many_header( map_session_data* sd, e_armory_log_action action, const s_armory_many_result& out, size_t asked ){
+	if( out.done == 0 ){
+		return;
+	}
+
+	s_armory_log_line line( action );
+
+	line.amount = out.done;
+	line.amount_left = static_cast<uint32>( asked - out.done );
+	line.first = true;
+	armory_log_push( sd, line );
+}
+
+e_armory_result armory_withdraw_many( map_session_data* sd, const std::vector<uint32>& piece_nos, s_armory_many_result& out ){
+	nullpo_retr( ARMORY_FAIL, sd );
+
+	out = {};
+
+	c_armory_log_scope scope;
+	e_armory_result first = armory_gate( sd );
+
+	if( first != ARMORY_OK ){
+		out.first_refused = 1;
+		return first;
+	}
+
+	armory_log_context( ARMORY_LOG_WITHDRAW_MANY );
+
+	for( size_t i = 0; i < piece_nos.size(); i++ ){
+		s_armory_piece piece = {};
+		bool kept = false;
+		const e_armory_result result = armory_withdraw_one( sd, piece_nos[i], nullptr, false, &piece, &kept );
+
+		if( result == ARMORY_OK ){
+			out.done++;
+
+			if( kept ){
+				out.changed.push_back( piece );
+			}else{
+				out.gone.push_back( piece.piece_no );
+			}
+
+			continue;
+		}
+
+		if( !armory_many_refused( out, first, i, result ) ){
+			break;
+		}
+	}
+
+	armory_many_header( sd, ARMORY_LOG_WITHDRAW_MANY, out, piece_nos.size() );
+
+	if( out.done != 0 ){
+		armory_save_inventory( sd );
+	}
+
+	return first;
+}
+
+e_armory_result armory_deposit_many( map_session_data* sd, const std::vector<int16>& inv_indexes, s_armory_many_result& out ){
+	nullpo_retr( ARMORY_FAIL, sd );
+
+	out = {};
+
+	c_armory_log_scope scope;
+	e_armory_result first = armory_gate( sd );
+
+	if( first != ARMORY_OK ){
+		out.first_refused = 1;
+		return first;
+	}
+
+	// Toute ligne du lot le nomme, doublons des pièces portées compris.
+	armory_log_context( ARMORY_LOG_DEPOSIT_MANY );
+
+	const size_t count = inv_indexes.size();
+	// Le refus de chaque entrée, ARMORY_OK tant qu'elle reste à ranger, et
+	// l'objet que sa place tenait quand le lot l'a lue.
+	std::vector<e_armory_result> fate( count, ARMORY_OK );
+	std::vector<struct item> seen( count );
+	std::vector<uint64> unique_ids;
+	bool any_worn = false;
+
+	// 1. Une place vide ou hors du sac ne refuse qu'elle-même : la pièce a pu
+	//    partir par un geste précédent.
+	for( size_t i = 0; i < count; i++ ){
+		const int16 inv_index = inv_indexes[i];
+
+		if( inv_index < 0 || inv_index >= MAX_INVENTORY || sd->inventory.u.items_inventory[inv_index].nameid == 0 ){
+			fate[i] = ARMORY_ITEM_GONE;
+			continue;
+		}
+
+		seen[i] = sd->inventory.u.items_inventory[inv_index];
+		any_worn = any_worn || seen[i].equip != 0;
+
+		if( seen[i].unique_id != 0 ){
+			unique_ids.push_back( seen[i].unique_id );
+		}
+	}
+
+	// 2. Les pièces portées quittent le personnage AVANT la première écriture,
+	//    toutes : leurs scripts de retrait courent avant, aucun entre une
+	//    écriture et la sauvegarde du sac qui la porte. Chacune se juge d'abord
+	//    comme le dépôt unitaire la jugerait à son rang — un refus ne déshabille
+	//    personne —, plafond compris : les pièces neuves qui la précèdent dans la
+	//    liste y entrent avant elle.
+	size_t stop = count; // le rang du premier refus qui arrêterait le lot
+
+	if( any_worn ){
+		s_armory_counts counts;
+		std::unordered_map<uint64, s_armory_piece> rows;
+
+		if( !armory_lookup( sd->status.user_id, unique_ids, counts, rows ) ){
+			out.first_refused = 1;
+			return ARMORY_FAIL;
+		}
+
+		uint32 pending[ARMORY_FAMILY_COUNT] = {};
+
+		for( size_t i = 0; i < count && stop == count; i++ ){
+			if( fate[i] != ARMORY_OK ){
+				continue;
+			}
+
+			const int16 inv_index = inv_indexes[i];
+			const struct item& it = seen[i];
+			const auto found = it.unique_id != 0 ? rows.find( it.unique_id ) : rows.end();
+			const bool fresh = found == rows.end();
+			const e_armory_family family = armory_family_of( it.nameid );
+			e_armory_result judged = armory_check_item( sd, inv_index );
+
+			if( judged == ARMORY_OK && it.equip != 0 && armory_unequip_locked( sd, inv_index ) ){
+				judged = ARMORY_EQUIP_LOCKED;
+			}
+
+			if( judged == ARMORY_OK && !fresh && !armory_is_returnable( sd, found->second ) ){
+				judged = ARMORY_DUPLICATE;
+			}
+
+			if( judged == ARMORY_OK && fresh && !counts.fits( family, pending[family] + 1 ) ){
+				judged = armory_family_full( family );
+			}
+
+			if( judged == ARMORY_OK && fresh ){
+				pending[family]++;
+			}
+
+			// Une pièce au sac se juge à son rang, par le dépôt lui-même.
+			if( it.equip == 0 || judged == ARMORY_OK ){
+				continue;
+			}
+
+			if( judged == ARMORY_DUPLICATE && !armory_note_held_twin( sd, found->second, it ) ){
+				armory_note_duplicate_deposit( sd, it, found->second.piece_no );
+			}
+
+			fate[i] = judged;
+
+			if( !armory_refusal_is_per_piece( judged ) ){
+				stop = i;
+			}
+		}
+
+		bool unequipped = false;
+
+		for( size_t i = 0; i < stop; i++ ){
+			if( fate[i] != ARMORY_OK || seen[i].equip == 0 ){
+				continue;
+			}
+
+			const struct item& now = sd->inventory.u.items_inventory[inv_indexes[i]];
+
+			// Partie par le script de retrait d'une autre pièce.
+			if( !armory_place_holds( now, seen[i] ) ){
+				fate[i] = ARMORY_ITEM_GONE;
+				continue;
+			}
+
+			// Déjà dévêtue : citée deux fois, ou retirée par un autre script.
+			if( now.equip == 0 ){
+				continue;
+			}
+
+			if( armory_unequip( sd, inv_indexes[i] ) ){
+				unequipped = true;
+			}else{
+				// Son propre script de retrait a pu la détruire.
+				fate[i] = armory_place_holds( sd->inventory.u.items_inventory[inv_indexes[i]], seen[i] ) ? ARMORY_EQUIP_LOCKED : ARMORY_ITEM_GONE;
+			}
+		}
+
+		// Un script de retrait a pu changer ce que le geste permet.
+		if( unequipped ){
+			first = armory_gate( sd );
+
+			if( first != ARMORY_OK ){
+				out.first_refused = 1;
+				return first;
+			}
+		}
+	}
+
+	// 3. Les dépôts, dans l'ordre de la liste. Une place qui ne tient plus
+	//    l'objet lu (un script de retrait l'a ôté) ne refuse qu'elle-même, comme
+	//    une pièce qu'un script a mise sur le personnage : la déshabiller ferait
+	//    courir son script après des écritures (EQUIP_LOCKED). Un refus qui
+	//    arrête le lot laisse au sac, dévêtues, les pièces suivantes.
+	for( size_t i = 0; i < count; i++ ){
+		if( fate[i] == ARMORY_OK ){
+			const struct item& now = sd->inventory.u.items_inventory[inv_indexes[i]];
+
+			if( !armory_place_holds( now, seen[i] ) ){
+				fate[i] = ARMORY_ITEM_GONE;
+			}else if( now.equip != 0 ){
+				fate[i] = ARMORY_EQUIP_LOCKED;
+			}
+		}
+
+		if( fate[i] == ARMORY_OK ){
+			s_armory_piece piece = {};
+
+			fate[i] = armory_deposit_one( sd, inv_indexes[i], &piece, nullptr );
+
+			if( fate[i] == ARMORY_OK ){
+				out.done++;
+				out.changed.push_back( piece );
+				continue;
+			}
+		}
+
+		if( !armory_many_refused( out, first, i, fate[i] ) ){
+			break;
+		}
+	}
+
+	armory_many_header( sd, ARMORY_LOG_DEPOSIT_MANY, out, count );
+
+	if( out.done != 0 ){
+		armory_save_inventory( sd );
+	}
+
+	return first;
+}
+
+/* ------------------------------------------------------------------------- *
+ * Le journal lu par le joueur
+ * ------------------------------------------------------------------------- */
+
+/// Les lignes que le joueur lit : ses gestes, les transits résolus, et les
+/// mouvements que le staff a faits dans son armurerie.
+static const e_armory_log_action ARMORY_LOG_PLAYER_ACTIONS[] = {
+	ARMORY_LOG_DEPOSIT, ARMORY_LOG_WITHDRAW, ARMORY_LOG_RETURN_WAS, ARMORY_LOG_ROW_DROPPED, ARMORY_LOG_REGISTERED,
+	ARMORY_LOG_DEPOSIT_UNWORN, ARMORY_LOG_LOOK, ARMORY_LOG_FAVORITE,
+	ARMORY_LOG_SET_CREATE, ARMORY_LOG_SET_RENAME, ARMORY_LOG_SET_DELETE, ARMORY_LOG_SET_PLACE, ARMORY_LOG_SET_CLEAR,
+	ARMORY_LOG_SET_TAKE, ARMORY_LOG_SET_WEAR, ARMORY_LOG_SET_STORE, ARMORY_LOG_SET_COPY,
+	ARMORY_LOG_DEPOSIT_MANY, ARMORY_LOG_WITHDRAW_MANY, ARMORY_LOG_SET_STYLE, ARMORY_LOG_SET_MOVE,
+	ARMORY_LOG_TRANSIT_TO_BAG, ARMORY_LOG_TRANSIT_TO_ARMORY, ARMORY_LOG_TRANSIT_EARLY,
+	ARMORY_LOG_STAFF_RESTORE, ARMORY_LOG_STAFF_RESTORED, ARMORY_LOG_STAFF_SETTLE,
+};
+
+/// Les gestes du staff que le joueur lit sans le nom de leur auteur, ni
+/// celui des lignes qu'ils causent.
+static const e_armory_log_action ARMORY_LOG_STAFF_MOVES[] = {
+	ARMORY_LOG_STAFF_RESTORE, ARMORY_LOG_STAFF_RESTORED, ARMORY_LOG_STAFF_SETTLE,
+};
+
+static std::string armory_log_action_list( const e_armory_log_action* actions, size_t count ){
+	std::string list;
+
+	for( size_t i = 0; i < count; i++ ){
+		if( i != 0 ){
+			list += ',';
+		}
+
+		list += std::to_string( static_cast<uint32>( actions[i] ) );
+	}
+
+	return list;
+}
+
+e_armory_result armory_log_read( map_session_data* sd, uint64 before, uint16 limit, std::vector<s_armory_log_entry>& entries, bool& more ){
+	nullpo_retr( ARMORY_FAIL, sd );
+
+	entries.clear();
+	more = false;
+
+	if( armory_disabled ){
+		return ARMORY_UNAVAILABLE;
+	}
+
+	if( sd->status.user_id == 0 ){
+		return ARMORY_NO_ACCOUNT;
+	}
+
+	if( !armory_is_open( sd ) ){
+		return ARMORY_NOT_OPEN;
+	}
+
+	if( limit == 0 ){
+		return ARMORY_OK;
+	}
+
+	static const std::string player_actions = armory_log_action_list( ARMORY_LOG_PLAYER_ACTIONS, ARRAYLENGTH( ARMORY_LOG_PLAYER_ACTIONS ) );
+	static const std::string staff_moves = armory_log_action_list( ARMORY_LOG_STAFF_MOVES, ARRAYLENGTH( ARMORY_LOG_STAFF_MOVES ) );
+
+	StringBuf buf;
+
+	StringBuf_Init( &buf );
+	StringBuf_AppendStr( &buf, "SELECT `id`,UNIX_TIMESTAMP(`time`),`action`,`cause`,`piece_no`,`set_no`,`slot`,`detail`,`amount`,`amount_left`,"
+		"`nameid`,`refine`,`enchantgrade`,`card0`,`card1`,`card2`,`card3`,"
+		"`option_id0`,`option_val0`,`option_parm0`,`option_id1`,`option_val1`,`option_parm1`,"
+		"`option_id2`,`option_val2`,`option_parm2`,`option_id3`,`option_val3`,`option_parm3`,"
+		"`option_id4`,`option_val4`,`option_parm4`," );
+	// Un geste du staff, ou une ligne qu'il a causée, ne dit pas qui l'a fait.
+	StringBuf_Printf( &buf, "IF(`action` IN (%s) OR `cause` IN (%s),'',`char_name`),`set_name`,`set_name_was` FROM `armory_log` WHERE `user_id`='%u'",
+		staff_moves.c_str(), staff_moves.c_str(), sd->status.user_id );
+
+	if( before != 0 ){
+		StringBuf_Printf( &buf, " AND `id`<'%" PRIu64 "'", before );
+	}
+
+	// Une ligne de plus que demandé dit s'il en reste.
+	StringBuf_Printf( &buf, " AND `action` IN (%s) ORDER BY `id` DESC LIMIT %u", player_actions.c_str(), static_cast<uint32>( limit ) + 1 );
+
+	if( Sql_QueryStr( mmysql_handle, StringBuf_Value( &buf ) ) != SQL_SUCCESS ){
+		Sql_ShowDebug( mmysql_handle );
+		return ARMORY_FAIL;
+	}
+
+	static const size_t COLUMNS = 35;
+	static const size_t FIRST_CARD = 13;
+	static const size_t FIRST_OPTION = FIRST_CARD + MAX_SLOTS;
+	static const size_t CHAR_NAME = FIRST_OPTION + MAX_ITEM_RDM_OPT * 3;
+	static_assert( CHAR_NAME + 3 == COLUMNS, "les colonnes lues par armory_log_read" );
+
+	bool complete = true;
+	int32 fetched;
+
+	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
+		char* data[COLUMNS] = {};
+		size_t lengths[COLUMNS] = {};
+
+		for( size_t column = 0; column < COLUMNS; column++ ){
+			if( Sql_GetData( mmysql_handle, column, &data[column], &lengths[column] ) != SQL_SUCCESS || data[column] == nullptr ){
+				complete = false;
+			}
+		}
+
+		if( !complete ){
+			break;
+		}
+
+		if( entries.size() == limit ){
+			more = true;
+			break;
+		}
+
+		s_armory_log_entry entry = {};
+
+		entry.cursor = strtoull( data[0], nullptr, 10 );
+		entry.time = static_cast<uint32>( strtoul( data[1], nullptr, 10 ) );
+		entry.action = static_cast<uint8>( strtoul( data[2], nullptr, 10 ) );
+		entry.cause = static_cast<uint8>( strtoul( data[3], nullptr, 10 ) );
+		entry.piece_no = static_cast<uint32>( strtoul( data[4], nullptr, 10 ) );
+		entry.set_no = static_cast<uint16>( strtoul( data[5], nullptr, 10 ) );
+		entry.slot = static_cast<uint8>( strtoul( data[6], nullptr, 10 ) );
+		entry.detail = static_cast<int32>( strtol( data[7], nullptr, 10 ) );
+		entry.amount = static_cast<uint32>( strtoul( data[8], nullptr, 10 ) );
+		entry.amount_left = static_cast<uint32>( strtoul( data[9], nullptr, 10 ) );
+		entry.item.nameid = static_cast<t_itemid>( strtoul( data[10], nullptr, 10 ) );
+		entry.item.refine = static_cast<char>( strtoul( data[11], nullptr, 10 ) );
+		entry.item.enchantgrade = static_cast<uint8>( strtoul( data[12], nullptr, 10 ) );
+
+		for( size_t i = 0; i < MAX_SLOTS; i++ ){
+			entry.item.card[i] = static_cast<t_itemid>( strtoul( data[FIRST_CARD + i], nullptr, 10 ) );
+		}
+
+		for( size_t i = 0; i < MAX_ITEM_RDM_OPT; i++ ){
+			entry.item.option[i].id = static_cast<int16>( strtol( data[FIRST_OPTION + i * 3], nullptr, 10 ) );
+			entry.item.option[i].value = static_cast<int16>( strtol( data[FIRST_OPTION + i * 3 + 1], nullptr, 10 ) );
+			entry.item.option[i].param = static_cast<char>( strtol( data[FIRST_OPTION + i * 3 + 2], nullptr, 10 ) );
+		}
+
+		safestrncpy( entry.char_name, data[CHAR_NAME], sizeof( entry.char_name ) );
+		memcpy( entry.set_name, data[CHAR_NAME + 1], std::min( lengths[CHAR_NAME + 1], static_cast<size_t>( ARMORY_SET_NAME_LENGTH ) ) );
+		memcpy( entry.set_name_was, data[CHAR_NAME + 2], std::min( lengths[CHAR_NAME + 2], static_cast<size_t>( ARMORY_SET_NAME_LENGTH ) ) );
+		entries.push_back( entry );
+	}
+
+	if( fetched == SQL_ERROR ){
+		Sql_ShowDebug( mmysql_handle );
+		complete = false;
+	}
+
+	Sql_FreeResult( mmysql_handle );
+
+	// Une page partielle passerait pour la fin du journal.
+	if( !complete ){
+		entries.clear();
+		more = false;
+		return ARMORY_FAIL;
+	}
+
+	return ARMORY_OK;
+}
 
 /// Lit le premier champ, entier, de la première ligne d'une requête.
 static bool armory_query_uint( const char* query, uint32& value ){
@@ -5639,6 +6337,8 @@ e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_sta
 	}
 
 	armory_gone_ids.erase( row.item.unique_id );
+	// Les lignes qui suivent sont du geste du staff : le joueur les lit sans son nom.
+	armory_log_context( ARMORY_LOG_STAFF_SETTLE );
 
 	s_armory_log_line line( ARMORY_LOG_STAFF_SETTLE );
 

@@ -123,7 +123,7 @@ enum e_armory_result : uint8 {
 	ARMORY_PIECE_AWAY,     ///< la pièce est sortie : elle n'est pas là
 	ARMORY_INVENTORY_FULL, ///< aucune case libre dans le sac
 	ARMORY_OVERWEIGHT,     ///< le sac ne porte pas ce poids
-	ARMORY_ITEM_GONE,      ///< l'objet n'existe plus dans la base d'objets
+	ARMORY_ITEM_GONE,      ///< l'objet n'existe plus dans la base d'objets, ou la place visée n'en tient plus : vide, hors du sac, vidée par un script
 	ARMORY_UNAVAILABLE,    ///< le char-server est absent : le sac ne serait pas sauvegardé
 	ARMORY_TOO_FAST,       ///< la commande dépasse la cadence de sa famille
 	ARMORY_NOT_IN_BAG,     ///< la pièce sortie n'est pas dans le sac de la session
@@ -134,6 +134,7 @@ enum e_armory_result : uint8 {
 	ARMORY_BAD_NAME,       ///< nom de set vide, mal formé ou porteur d'un caractère de contrôle
 	ARMORY_BAD_PLACE,      ///< la place n'existe pas, ou la pièce ne s'y porte pas
 	ARMORY_COSTUMES_FULL,  ///< le plafond de costumes est atteint
+	ARMORY_SET_LOCKED,     ///< le set est verrouillé : ni ses places, ni son nom, ni sa suppression ne changent
 };
 
 /**
@@ -375,6 +376,8 @@ struct s_armory_set {
 	uint8 kind;   ///< e_armory_set_kind
 	uint16 order; ///< le rang dans la grille
 	uint16 job;   ///< la classe pour laquelle il a été photographié, ARMORY_SET_NO_JOB sinon
+	uint8 color;  ///< la marque du set dans la palette du client, 0 : aucune ; le serveur ne l'interprète pas
+	bool locked;  ///< verrouillé : ni ses places, ni son nom, ni sa suppression ne changent
 	char name[ARMORY_SET_NAME_LENGTH + 1];
 	uint32 pieces[ARMORY_SET_SLOTS]; ///< le numéro de la pièce de chaque place, 0 : libre
 };
@@ -513,6 +516,101 @@ e_armory_result armory_set_copy( map_session_data* sd, uint16 source_no, const c
 e_armory_result armory_favorite( map_session_data* sd, uint32 piece_no, bool favorite, s_armory_piece& piece, bool& changed, int16& bag_index );
 
 /**
+ * ── LE VERROU D'UN SET, SA MARQUE ET SON RANG ───────────────────────────────
+ *
+ * Un set VERROUILLÉ garde ses places, son nom et son existence : SET_PLACE,
+ * SET_CLEAR, SET_RENAME et SET_DELETE le refusent (ARMORY_SET_LOCKED), après
+ * les refus du verrou de l'armurerie, du nom et du numéro. Le prendre, le
+ * porter, le ranger, le copier, le marquer, le déplacer et le déverrouiller
+ * restent permis. Une copie n'hérite pas du verrou ; elle garde la marque.
+ *
+ * La marque (`color`) est un octet que le serveur garde sans l'interpréter :
+ * la palette est celle du client.
+ *
+ * Le rang (`sort_order`) ordonne la grille, le numéro départage. Un set neuf
+ * prend son numéro pour rang ; déplacer un set renumérote tous les rangs de 1
+ * à n. Un numéro neuf dépasse le nombre de sets : le set neuf va en fin de
+ * grille, sauf quand le compteur saturé fait resservir un petit numéro.
+ */
+
+/// Pose la marque et le verrou du set. `changed` dit si la ligne a changé.
+e_armory_result armory_set_style( map_session_data* sd, uint16 set_no, uint8 color, bool locked, s_armory_set& set, bool& changed );
+
+/**
+ * Place le set `set_no` juste avant le set `before_no`, ou en fin de grille si
+ * `before_no` vaut 0, puis renumérote tous les rangs de 1 à n d'UNE requête :
+ * tout l'ordre change, ou rien.
+ *
+ * @param moved reçoit chaque set dont le rang a changé, tel qu'il est désormais
+ */
+e_armory_result armory_set_move( map_session_data* sd, uint16 set_no, uint16 before_no, std::vector<s_armory_set>& moved );
+
+/**
+ * ── LES GESTES GROUPÉS ──────────────────────────────────────────────────────
+ *
+ * Reprendre ou ranger plusieurs pièces d'une commande : chaque pièce suit le
+ * chemin du geste unitaire, ses refus compris, et le sac se sauvegarde une
+ * fois à la fin. Une pièce faite reste faite : un refus plus loin ne défait
+ * rien, comme une rafale de gestes unitaires.
+ *
+ * Un refus propre à la pièce (elle est absente, sortie, liée, en double, le
+ * plafond de sa famille est plein…) passe à la suivante. Un refus du contexte
+ * (verrou, échange, char-server absent, sac plein ou trop lourd, base en échec)
+ * arrête le lot : la suite le rencontrerait aussi.
+ */
+struct s_armory_many_result {
+	std::vector<s_armory_piece> changed; ///< les lignes ajoutées ou changées, dans l'ordre des gestes
+	std::vector<uint32> gone;            ///< les numéros dont la ligne a quitté la liste
+	uint16 done = 0;                     ///< les pièces faites
+	uint16 first_refused = 0;            ///< le rang (1..n) de la première entrée refusée, 0 : aucune
+};
+
+/// Le refus d'une pièce n'arrête-t-il que cette pièce ?
+bool armory_refusal_is_per_piece( e_armory_result result );
+
+/// Reprend les pièces `piece_nos`, dans l'ordre. Rend la première raison de refus.
+e_armory_result armory_withdraw_many( map_session_data* sd, const std::vector<uint32>& piece_nos, s_armory_many_result& out );
+
+/// Range les pièces des places `inv_indexes` du sac, dans l'ordre ; -1 désigne
+/// une place hors du sac, refusée comme par armory_deposit().
+e_armory_result armory_deposit_many( map_session_data* sd, const std::vector<int16>& inv_indexes, s_armory_many_result& out );
+
+/**
+ * ── LE JOURNAL LU PAR LE JOUEUR ─────────────────────────────────────────────
+ *
+ * Le joueur lit les lignes de SON compte Moonlight, de la plus récente à la
+ * plus ancienne, par pages. Ne lui reviennent que ses gestes, les transits
+ * résolus, et ce que le staff a déplacé dans son armurerie, sans le nom de qui
+ * l'a fait. Les lectures du staff et les anomalies (doublons, états inconnus)
+ * restent au staff.
+ */
+struct s_armory_log_entry {
+	uint64 cursor;      ///< le numéro de la ligne : la page suivante part d'en dessous
+	uint32 time;        ///< l'horodatage, en secondes Unix
+	uint8 action;       ///< e_armory_log_action
+	uint8 cause;        ///< le geste d'ensemble qui l'a portée, 0 : aucun
+	uint32 piece_no;
+	uint16 set_no;
+	uint8 slot;
+	int32 detail;
+	uint32 amount;
+	uint32 amount_left;
+	struct item item;   ///< nameid, refine, enchantgrade, cartes et options ; le reste vaut 0
+	char char_name[NAME_LENGTH];  ///< l'auteur ; vide pour un geste du staff
+	char set_name[ARMORY_SET_NAME_LENGTH + 1];
+	char set_name_was[ARMORY_SET_NAME_LENGTH + 1];
+};
+
+/**
+ * Lit au plus `limit` lignes du journal du compte Moonlight de la session,
+ * plus anciennes que `before` (0 : les plus récentes). Exige que la session
+ * tienne l'armurerie.
+ *
+ * @param more reçoit vrai s'il reste des lignes plus anciennes
+ */
+e_armory_result armory_log_read( map_session_data* sd, uint64 before, uint16 limit, std::vector<s_armory_log_entry>& entries, bool& more );
+
+/**
  * ── LE JOURNAL ──────────────────────────────────────────────────────────────
  *
  * Chaque mouvement laisse une ligne dans `armory_log` (sql-files/armory.sql) :
@@ -546,6 +644,10 @@ enum e_armory_log_action : uint8 {
 	ARMORY_LOG_SET_WEAR = 16,       ///< en-tête ; `detail` 1 : « ranger ce que je retire »
 	ARMORY_LOG_SET_STORE = 17,      ///< en-tête
 	ARMORY_LOG_SET_COPY = 18,       ///< `set_no` et `set_name` la copie ; `detail` : le set copié ; `amount` places recopiées
+	ARMORY_LOG_DEPOSIT_MANY = 50,   ///< en-tête d'un dépôt groupé : `amount` rangées, `amount_left` non faites
+	ARMORY_LOG_WITHDRAW_MANY = 51,  ///< en-tête d'un retrait groupé : `amount` reprises, `amount_left` non faites
+	ARMORY_LOG_SET_STYLE = 52,      ///< `detail` : la marque ; `amount` 1 verrouillé, 0 non ; `amount_left` : la marque d'avant, + 256 s'il était verrouillé
+	ARMORY_LOG_SET_MOVE = 53,       ///< le set déplacé ; `detail` : le set devant lequel il va, 0 en fin ; `amount` sets renumérotés
 	ARMORY_LOG_STAFF_LIST = 20,     ///< le staff lit l'armurerie d'un joueur ; `amount` pièces, `amount_left` sets
 	ARMORY_LOG_STAFF_LOG = 21,      ///< le staff lit le journal d'un joueur ; `amount` lignes
 	ARMORY_LOG_STAFF_RESTORE = 22,  ///< en-tête : le staff rend au storage `amount` pièces, `amount_left` restent

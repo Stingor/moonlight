@@ -97,6 +97,20 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             créer de ligne, une place sortie ailleurs comprise, et refuse
             NO_SET, BAD_NAME, SETS_FULL, y compris pour un set né sous la
             copie. Remet le plafond des sets de la conf.
+  lot21     l'organisation de l'armurerie (lot 21 a) : DEPOSIT_MANY et
+            WITHDRAW_MANY traitent chaque pièce comme le geste unitaire, passent
+            un refus propre à la pièce, s'arrêtent au sac plein, et rendent un
+            verdict (rang du premier refus, faites, non faites) ; une pièce
+            portée se range dans le lot ; SET_STYLE pose la marque et le
+            verrou, qu'un set verrouillé oppose à SET_PLACE, SET_CLEAR,
+            SET_RENAME et SET_DELETE, pas à SET_TAKE, SET_STORE ni SET_COPY,
+            dont la copie naît déverrouillée ; SET_MOVE renumérote les rangs ;
+            le 0x0F86 suit chaque 0x0F81 et 0x0F82 d'un client qui l'annonce,
+            et d'aucun autre ; LOG lit le journal du compte par pages, sans les
+            lectures du staff, les anomalies ni un autre compte.
+  lot21-boot  `break` retire `armory_set`.`color` et `locked` : le
+            map-server doit REFUSER de démarrer ; `restore` les rend par le
+            fichier de mise à jour, joué deux fois ; `check` lit le schéma.
   lot4c-boot  `break` rend la table illisible, `restore` la rétablit : entre
             les deux, le map-server doit REFUSER de démarrer.
   lot4t-boot  la même résolution après un vrai démarrage : `pose` serveurs
@@ -105,7 +119,9 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             écrit dans le fichier donné chaque paquet émis et reçu sur la
             liaison de carte, dans l'ordre : le client le rejoue. Avec
             `--scenario lot19`, l'étoile (FAVORITE, sur une pièce rangée et
-            au sac) et la copie d'un set (SET_COPY), refus compris.
+            au sac) et la copie d'un set (SET_COPY), refus compris. Avec
+            `--scenario lot21`, les gestes groupés, la marque, le verrou et
+            l'ordre des sets, et une page du journal.
 
 Chaque scénario part d'un `prepare` neuf : il laisse les sacs et la table dans
 l'état où il finit.
@@ -3711,6 +3727,16 @@ def cmd_capture(args):
     capture = []
     steps = []  # (rang du premier paquet du geste, ce qu'il fait)
 
+    if args.scenario == "lot21":
+        # Les quatre dagues identiques du lot 21, glissées au sac hors ligne.
+        accounts, chars = test_ids(cur)
+        char_a = chars[accounts[ACCOUNTS[0][0]]]
+        cur.execute("DELETE FROM `inventory` WHERE `char_id` = %s AND `unique_id` BETWEEN %s AND %s",
+                    (char_a, LOT21_KNIFE_UID, LOT21_KNIFE_UID + LOT21_KNIVES - 1))
+        for i in range(LOT21_KNIVES):
+            cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `refine`, `identify`, `unique_id`) VALUES (%s, 1201, 1, 5, 1, %s)",
+                        (char_a, LOT21_KNIFE_UID + i))
+
     a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths, capture=capture)
 
     def step(label, cmd, arg=0, tail=b"", pace=PACE_S):
@@ -3729,9 +3755,33 @@ def cmd_capture(args):
     a.drain(1.0)
     bag = {s[0].split(" u")[0]: where for where, s in bag_state(a).items()}
     sword, shirt, hood = (next(w for f, w in bag.items() if f.startswith(p)) for p in ("1101 +7", "2301 +4", "2501 +1"))
-    step("ouvrir", CMD_OPEN)
+    if args.scenario == "lot21":
+        step("ouvrir en 13 octets, en annonçant le 0x0F86", CMD_OPEN, 1, struct.pack("<I", FEATURE_SET_STYLE))
+    else:
+        step("ouvrir", CMD_OPEN)
     no_sword = step("ranger l'épée (place du sac)", CMD_DEPOSIT, sword + 2)["piece_no"]
-    if args.scenario == "lot19":
+    if args.scenario == "lot21":
+        def piece(piece_no):
+            return struct.pack("<I", piece_no)
+
+        knives = sorted(w for w, s in bag_state(a).items() if s[0].startswith(LOT21_KNIFE))
+        rental = bag_place(a, "2101 ")[0]
+        v = step("ranger x4 les dagues +5, la location glissée en 3e : RENTAL en 3e, 4 rangées", CMD_DEPOSIT_MANY, 0x2101,
+                 many_tail([knives[0] + 2, knives[1] + 2, rental + 2, knives[2] + 2, knives[3] + 2]), pace=SET_PACE_S)
+        knife_nos = [e["piece_no"] for e in v["pieces"]]
+        step("prendre x3 dont un numéro inconnu en 2e : NO_PIECE en 2e, 2 reprises", CMD_WITHDRAW_MANY, 0x2102,
+             many_tail([knife_nos[0], 999999, knife_nos[1]]), pace=SET_PACE_S)
+        first = step("créer le set « Garde »", CMD_SET_CREATE, KIND_GENERAL, set_name("Garde"))["piece_no"]
+        step("poser l'épée à la place de l'arme", CMD_SET_PLACE, first | SLOT_WEAPON << 16, piece(no_sword))
+        step("marquer « Garde » 5 et la verrouiller", CMD_SET_STYLE, first | 5 << 16 | STYLE_LOCKED << 24)
+        step("un refus : renommer un set verrouillé (SET_LOCKED)", CMD_SET_RENAME, first, set_name("Autre"))
+        step("un refus : ôter une place d'un set verrouillé (SET_LOCKED)", CMD_SET_CLEAR, first | SLOT_WEAPON << 16)
+        step("copier « Garde » : la copie garde la marque, déverrouillée", CMD_SET_COPY, first, set_name("Garde bis"), pace=SET_PACE_S)
+        third = step("créer le set « Trois »", CMD_SET_CREATE, KIND_GENERAL, set_name("Trois"))["piece_no"]
+        step("déplacer « Trois » devant « Garde » : trois sets renumérotés", CMD_SET_MOVE, third | first << 16)
+        step("déverrouiller « Garde »", CMD_SET_STYLE, first | 5 << 16)
+        step("lire les 10 dernières lignes du journal", CMD_LOG, 10, struct.pack("<Q", 0), pace=SET_PACE_S)
+    elif args.scenario == "lot19":
         def piece(piece_no):
             return struct.pack("<I", piece_no)
 
@@ -3778,21 +3828,27 @@ def cmd_capture(args):
     cur.execute("SELECT `piece_no`, `state`, `nameid`, `refine`, `favorite` FROM `armory_piece` WHERE `user_id` = %s ORDER BY `piece_no`", (USER_SHARED,))
     pieces = list(cur.fetchall())
     sets = set_rows(cur)
+    attrs = set_attrs(cur) if args.scenario == "lot21" else {}
     a.cut()
 
     lines = [
         "# Capture de l'armurerie (%s) : tools/armory_bot.py capture --scenario %s, serveur d'essai local, base d'essai."
-        % ("lot 19 a, l'étoile et la copie d'un set" if args.scenario == "lot19" else "lot 3", args.scenario),
+        % ({"lot19": "lot 19 a, l'étoile et la copie d'un set", "lot21": "lot 21 a, l'organisation de l'armurerie"}.get(args.scenario, "lot 3"),
+           args.scenario),
         "# Liaison de carte d'un personnage d'essai, de l'entrée en carte à la fermeture de l'armurerie.",
         "# Une ligne par paquet, dans l'ordre : <sens> <opcode> <longueur> <octets en hexadécimal>.",
         "#   C : émis par le client. S : reçu du serveur. L'opcode d'un paquet émis est en clair.",
         "# Une ligne « # geste » précède le premier paquet de chaque geste.",
-        "# Le sac du personnage : épée 1101 +7 favorite, chemise 2301 +4, dague 1201 +3 portée, capuche 2501 +1, et ce que l'armurerie refuse.",
+        "# Le sac du personnage : épée 1101 +7 favorite, chemise 2301 +4, dague 1201 +3 portée, capuche 2501 +1, et ce que l'armurerie refuse."
+        + (" S'y ajoutent quatre dagues 1201 +5 identiques ; la location est l'objet 2101." if args.scenario == "lot21" else ""),
         "#",
         "# État final attendu, lu en base après le dernier geste :",
     ]
     lines += ["#   pièce %d : %s, objet %d, +%d%s" % (p[0], "rangée" if p[1] == 0 else "sortie", p[2], p[3], ", étoilée" if p[4] else "") for p in pieces]
-    lines += ["#   set %d : %r, genre %d, job %d, places %r" % (n, s["name"].decode("utf-8"), s["kind"], s["job"], s["slots"]) for n, s in sorted(sets.items())]
+    lines += ["#   set %d : %r, genre %d, job %d, places %r%s" % (n, s["name"].decode("utf-8"), s["kind"], s["job"], s["slots"],
+                                                         ", rang %d, marque %d, %s" % (attrs[n][2], attrs[n][0], "verrouillé" if attrs[n][1] else "ouvert")
+                                                         if n in attrs else "")
+              for n, s in sorted(sets.items())]
     lines.append("#")
     marks = dict()
     for rank, label in steps:
@@ -5393,6 +5449,491 @@ def cmd_lot19(_args=None):
     return 1 if check.failed else 0
 
 
+# ── Lot 21 a : l'organisation de l'armurerie ────────────────────────────────
+
+ZC_ARMORY_SET_STYLE, ZC_ARMORY_LOG = 0x0F86, 0x0F87
+ARMORY_LENGTHS.update({ZC_ARMORY_SET_STYLE: -1, ZC_ARMORY_LOG: -1})
+RULE_ARMORY_ORGANIZE = 40
+CMD_WITHDRAW_MANY, CMD_DEPOSIT_MANY, CMD_SET_STYLE, CMD_SET_MOVE, CMD_LOG = range(17, 22)
+RESULTS.append("SET_LOCKED")
+LOG.update(DEPOSIT_MANY=50, WITHDRAW_MANY=51, SET_STYLE=52, SET_MOVE=53)
+LOG_NAMES.update({50: "DEPOSIT_MANY", 51: "WITHDRAW_MANY", 52: "SET_STYLE", 53: "SET_MOVE"})
+FEATURE_SET_STYLE = 0x01  # MOONLIGHT_ARMORY_FEATURE_SET_STYLE : le client lit le 0x0F86
+STYLE_LOCKED = 0x01  # MOONLIGHT_ARMORY_SET_STYLE_LOCKED
+MANY_MAX = 16  # MOONLIGHT_ARMORY_MANY_MAX
+ZC_TAKEOFF_ACK = 0x099A  # ZC_REQ_TAKEOFF_EQUIP_ACK : une pièce quitte le personnage
+ZC_DELETE_ITEM = 0x07FA  # une pièce quitte le sac
+LOT21_EMPTY_PLACE = 199  # la dernière place du sac de base (INVENTORY_BASE_SIZE 200) : le personnage d'essai n'y a rien
+LOG_PAGE = 50  # MOONLIGHT_ARMORY_LOG_PAGE
+# Une ligne du 0x0F87 : cursor, time, action, cause, piece_no, set_no, slot, detail, amount, amount_left, nameid,
+# refine, enchantgrade, quatre cartes, cinq options (id, valeur, paramètre), char_name, set_name, set_name_was.
+LOG_LINE = struct.Struct("<QIBBIHBiHHIBB4I" + "hhB" * 5 + "24s24s24s")
+assert LOG_LINE.size == 148
+# Les actions que le joueur lit (ARMORY_LOG_PLAYER_ACTIONS), et celles du staff qu'il lit sans leur auteur.
+PLAYER_ACTIONS = (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 50, 51, 52, 53, 40, 41, 42, 22, 23, 25)
+STAFF_MOVES = (22, 23, 25)
+LOT21_KNIFE = "1201 +5 "  # les quatre dagues identiques que le scénario glisse au sac d'ArmTestA
+LOT21_KNIVES = 4
+LOT21_KNIFE_UID = UID_BASE + 0x2100
+LOT21_STAFF = "Zq#Staff#qZ"  # l'auteur des lignes du staff posées à la main
+LOT21_SETTLED = 9621  # la ligne en transit que le staff tranche vers le sac
+LOT21_FORGED = 9622  # une ligne « rangée » forgée à l'identifiant de la dague portée
+LOT21_COLOR, LOT21_OTHER_COLOR = 7, 3
+UPGRADE_SET_STYLE = REPO / "sql-files/upgrade_armory_set_style.sql"
+
+
+def many_tail(entries):
+    return b"".join(struct.pack("<I", entry & MASK32) for entry in entries)
+
+
+def styles_of(v):
+    """Les 0x0F86 reçus avant le verdict : une liste de [(set_no, color, flags)] par trame."""
+    frames = []
+    for opcode, data in v["frames"]:
+        if opcode == ZC_ARMORY_SET_STYLE:
+            count = struct.unpack_from("<H", data, 4)[0]
+            frames.append([struct.unpack_from("<HBB", data, 6 + 4 * i) for i in range(count)])
+    return frames
+
+
+def log_lines_of(v):
+    """Les lignes des 0x0F87 reçus avant le verdict, en dictionnaires."""
+    lines = []
+    for opcode, data in v["frames"]:
+        if opcode != ZC_ARMORY_LOG:
+            continue
+        count = struct.unpack_from("<H", data, 4)[0]
+        for i in range(count):
+            f = LOG_LINE.unpack_from(data, 6 + LOG_LINE.size * i)
+            lines.append(dict(cursor=f[0], time=f[1], action=f[2], cause=f[3], piece_no=f[4], set_no=f[5], slot=f[6],
+                              detail=f[7], amount=f[8], amount_left=f[9], nameid=f[10], refine=f[11], grade=f[12],
+                              cards=tuple(f[13:17]), options=[tuple(f[17 + 3 * k:20 + 3 * k]) for k in range(5)],
+                              char_name=f[32].rstrip(b"\0").decode("latin-1"), set_name=f[33].rstrip(b"\0"),
+                              set_name_was=f[34].rstrip(b"\0")))
+    return lines
+
+
+def set_attrs(cur, user_id=USER_SHARED):
+    """{set_no: (color, locked, sort_order, name)} en base."""
+    cur.execute("SELECT `set_no`, `color`, `locked`, `sort_order`, `name` FROM `armory_set` WHERE `user_id` = %s", (user_id,))
+    return {r[0]: (r[1], r[2], r[3], bytes(r[4])) for r in cur.fetchall()}
+
+
+def player_log(cur, limit, before=0):
+    """Ce que LOG doit rendre, lu en base : [(id, action, piece_no, nameid, auteur)], du plus récent au plus ancien.
+    Un geste du staff, et toute ligne qu'il cause, se lit sans auteur."""
+    cur.execute("SELECT `id`, `action`, `piece_no`, `nameid`, `char_name`, `cause` FROM `armory_log` WHERE `user_id` = %%s%s"
+                " AND `action` IN %%s ORDER BY `id` DESC LIMIT %d" % (" AND `id` < %s" % int(before) if before else "", limit),
+                (USER_SHARED, list(PLAYER_ACTIONS)))
+    return [(r[0], r[1], r[2], r[3], "" if r[1] in STAFF_MOVES or r[5] in STAFF_MOVES else r[4]) for r in cur.fetchall()]
+
+
+def sets_then_styles(v):
+    """Chaque 0x0F82 du geste est-il suivi aussitôt d'un 0x0F86 qui porte ce set ?"""
+    frames = v["frames"]
+    for i, (opcode, data) in enumerate(frames):
+        if opcode == ZC_ARMORY_SET:
+            nxt = frames[i + 1] if i + 1 < len(frames) else (None, b"")
+            if nxt[0] != ZC_ARMORY_SET_STYLE or struct.unpack_from("<H", nxt[1], 6)[0] != struct.unpack_from("<H", data, 4)[0]:
+                return False
+    return True
+
+
+def cmd_lot21(_args=None):
+    """L'organisation de l'armurerie (lot 21 a) : prendre et ranger plusieurs pièces d'une commande, la marque, le
+    verrou et l'ordre des sets, et le journal que le joueur lit."""
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    check = Check()
+
+    # Quatre dagues identiques au sac d'ArmTestA, hors ligne : le groupe que le client montre « x4 ».
+    _accounts, chars = test_ids(cur)
+    char_a = chars[_accounts[ACCOUNTS[0][0]]]
+    cur.execute("DELETE FROM `inventory` WHERE `char_id` = %s AND `unique_id` BETWEEN %s AND %s",
+                (char_a, LOT21_KNIFE_UID, LOT21_KNIFE_UID + LOT21_KNIVES - 1))
+    for i in range(LOT21_KNIVES):
+        cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `refine`, `identify`, `unique_id`) VALUES (%s, 1201, 1, 5, 1, %s)",
+                    (char_a, LOT21_KNIFE_UID + i))
+
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+    request = [0x2100]
+
+    def next_request():
+        request[0] += 1
+        return request[0]
+
+    def many(cmd, entries, raw=None):
+        time.sleep(SET_PACE_S)
+        arg = next_request()
+        v = a.set_cmd(cmd, arg, many_tail(entries) if raw is None else raw)
+        v["asked"] = arg
+        return v
+
+    def style(set_no, color, flags):
+        time.sleep(PACE_S)
+        return a.set_cmd(CMD_SET_STYLE, set_no | color << 16 | flags << 24)
+
+    def move(set_no, before_no):
+        time.sleep(PACE_S)
+        return a.set_cmd(CMD_SET_MOVE, set_no | before_no << 16)
+
+    def set_gesture(cmd, arg, tail=b""):
+        time.sleep(SET_PACE_S)
+        return a.set_cmd(cmd, arg, tail)
+
+    def paced(cmd, arg, tail=b""):
+        time.sleep(PACE_S)
+        return a.set_cmd(cmd, arg, tail)
+
+    def place_in(set_no, slot, piece_no):
+        return paced(CMD_SET_PLACE, set_no | slot << 16, struct.pack("<I", piece_no))
+
+    def log_page(limit, before=0):
+        time.sleep(SET_PACE_S)
+        return a.set_cmd(CMD_LOG, limit, struct.pack("<Q", before))
+
+    def open_with(features):
+        time.sleep(LOOKS_PACE_S)
+        tail = b"" if features is None else struct.pack("<I", features)
+        return a.set_cmd(CMD_OPEN, next_request(), tail)
+
+    def close():
+        a.send_armory(CMD_CLOSE)
+        a.drain(0.5)
+
+    def places(prefix):
+        return sorted(p for p, s in bag_state(a).items() if s[0].startswith(prefix))
+
+    try:
+        check(a.rules.get(RULE_ARMORY_ORGANIZE) == 1, "le serveur annonce l'organisation (règle 40 = 1)", a.rules.get(RULE_ARMORY_ORGANIZE))
+        v = open_with(FEATURE_SET_STYLE)
+        trace = [o for o, _ in v["frames"]]
+        check(v["result"] == "OK" and v["arg"] == request[0] and styles_of(v) == [[]]
+              and ZC_ARMORY_SET_LIST in trace and trace.index(ZC_ARMORY_SET_LIST) < trace.index(ZC_ARMORY_SET_STYLE),
+              "OPEN de 13 octets, le bit posé : la liste des sets, puis un 0x0F86 vide, puis le verdict", (v["result"], trace))
+
+        print("\n— Ranger plusieurs pièces d'une commande —")
+        knives = places(LOT21_KNIFE)
+        rental = bag_place(a, "2101 ")[0]
+        sword_place = bag_place(a, "1101 +7 ")[0]
+        check(len(knives) == LOT21_KNIVES and rental is not None and sword_place is not None,
+              "au sac : quatre dagues +5, la location, l'épée favorite", (knives, rental, sword_place))
+        mark = log_last_id(cur)
+        listed = [knives[0], knives[1], rental, knives[2], knives[3], sword_place]
+        v = many(CMD_DEPOSIT_MANY, [p + 2 for p in listed])
+        stored = [e["piece_no"] for e in v["pieces"]]
+        check(v["result"] == "RENTAL" and v["arg"] == v["asked"] and v["piece_no"] == 3 and v["count"] == 5 and v["remaining"] == 1,
+              "six places, la troisième une location : RENTAL en 3e, 5 rangées, 1 non faite, le numéro de requête rendu", v)
+        check([e["nameid"] for e in v["pieces"]] == [1201] * 4 + [1101] and all(e["where"] == WHERE_STORED for e in v["pieces"])
+              and [e["favorite"] for e in v["pieces"]] == [0, 0, 0, 0, 1] and len(set(stored)) == 5,
+              "cinq 0x0F7E, dans l'ordre de la liste ; l'épée rangée avec son étoile", v["pieces"])
+        check(places(LOT21_KNIFE) == [] and bag_place(a, "1101 +7 ")[0] is None and bag_place(a, "2101 ")[0] == rental,
+              "le sac n'a plus ni les dagues ni l'épée ; la location y reste", bag_state(a))
+        states = piece_states(cur)
+        check(all(states.get(n, (None,))[0] == 0 for n in stored), "en base, cinq lignes rangées", states)
+        lines = log_rows(cur, mark, USER_SHARED)
+        check([(l["name"], l["cause"], l["amount"], l["amount_left"]) for l in lines]
+              == [("DEPOSIT_MANY", 0, 5, 1)] + [("DEPOSIT", 50, 0, 0)] * 5,
+              "le journal : l'en-tête DEPOSIT_MANY (5 faites, 1 non), puis cinq DEPOSIT qui le nomment", lines)
+        if len(stored) != 5:
+            # La suite du scénario se règle sur ces cinq pièces : sans elles, elle ne prouverait plus rien.
+            print("\nARRÊT : le lot n'a pas rangé ses cinq pièces, la suite du scénario est sans objet.")
+            print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+            return 1
+        knife_nos, sword_no = stored[:4], stored[4]
+
+        worn = bag_place(a, "1201 +3 ")
+        hood_place = bag_place(a, "2501 +1 ")[0]
+        check(worn[1] != 0 and hood_place is not None, "la dague +3 est portée, la capuche au sac", worn)
+        a.command("@kill")
+        v = many(CMD_DEPOSIT_MANY, [LOT21_EMPTY_PLACE + 2, 1, worn[0] + 2])
+        check(v["result"] == "ITEM_GONE" and v["piece_no"] == 1 and v["count"] == 0 and v["remaining"] == 3
+              and bag_place(a, "1201 +3 ")[1] == worn[1] and ZC_TAKEOFF_ACK not in v["trace"],
+              "mort : une place vide, une place hors du sac, la dague portée retenue — ITEM_GONE en 1er, rien n'est fait, "
+              "la dague reste portée", v)
+        a.command("@alive")
+        a.drain(1.0)
+
+        # Une ligne « rangée » à l'identifiant de la dague : la pièce portée est un doublon.
+        worn_uid = int(re.search(r" u(\d+)", bag_state(a)[worn[0]][0]).group(1))
+        cur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `identify`, `refine`, `unique_id`,"
+                    " `stored_by_account`, `stored_by_char`, `holder_account`, `holder_char`) VALUES (%s, %s, 0, 1201, 1, 3, %s, 0, 0, 0, 0)",
+                    (USER_SHARED, LOT21_FORGED, worn_uid))
+        mark = log_last_id(cur)
+        v = many(CMD_DEPOSIT_MANY, [worn[0] + 2])
+        lines = log_rows(cur, mark, USER_SHARED)
+        check(v["result"] == "DUPLICATE" and v["piece_no"] == 1 and v["count"] == 0 and bag_place(a, "1201 +3 ")[1] == worn[1]
+              and ZC_TAKEOFF_ACK not in v["trace"],
+              "la dague portée, doublon d'une ligne rangée : DUPLICATE, elle reste portée", v)
+        check([(l["name"], l["cause"]) for l in lines] == [("DUPLICATE_DEPOSIT", LOG["DEPOSIT_MANY"])],
+              "l'anomalie d'une pièce portée a le lot pour cause", [(l["name"], l["cause"]) for l in lines])
+        cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, LOT21_FORGED))
+
+        v = many(CMD_DEPOSIT_MANY, [hood_place + 2, worn[0] + 2, worn[0] + 2])
+        trace = v["trace"]
+        check(v["result"] == "ITEM_GONE" and v["piece_no"] == 3 and v["count"] == 2 and v["remaining"] == 1
+              and bag_place(a, "1201 +3 ")[0] is None and bag_place(a, "2501 +1 ")[0] is None,
+              "la capuche puis la dague PORTÉE, citée deux fois : 2 rangées, ITEM_GONE en 3e", v)
+        check(trace.count(ZC_TAKEOFF_ACK) == 1, "la dague citée deux fois ne se retire qu'une fois : un seul accusé de retrait",
+              ["%04x" % o for o in trace])
+        check(ZC_TAKEOFF_ACK in trace and ZC_DELETE_ITEM in trace and trace.index(ZC_TAKEOFF_ACK) < trace.index(ZC_DELETE_ITEM),
+              "la dague quitte le personnage avant que la capuche quitte le sac : aucun script de retrait entre deux dépôts",
+              ["%04x" % o for o in trace])
+        hood_no, worn_no = v["pieces"][0]["piece_no"], v["pieces"][1]["piece_no"]
+
+        print("\n— Les trames mal formées —")
+        before = piece_states(cur)
+        for label, raw in (("une liste vide", b""), ("dix-sept entrées", many_tail(knife_nos * 5)[:4 * (MANY_MAX + 1)]),
+                           ("une entrée tronquée", many_tail(knife_nos[:1]) + b"\x01\x02")):
+            v = many(CMD_WITHDRAW_MANY, [], raw=raw)
+            check(v["result"] == "FAIL" and v["count"] == 0 and v["pieces"] == [] and v["gone"] == [], "WITHDRAW_MANY, %s : FAIL" % label, v)
+        check(piece_states(cur) == before, "rien n'a bougé", "")
+
+        print("\n— Reprendre plusieurs pièces d'une commande —")
+        mark = log_last_id(cur)
+        v = many(CMD_WITHDRAW_MANY, [knife_nos[0], knife_nos[1], LOT19_UNKNOWN_PIECE, knife_nos[2]])
+        check(v["result"] == "NO_PIECE" and v["piece_no"] == 3 and v["count"] == 3 and v["remaining"] == 1
+              and v["gone"] == knife_nos[:3] and v["pieces"] == [],
+              "trois dagues et un numéro inconnu en 3e : NO_PIECE en 3e, 3 reprises, trois 0x0F7F", v)
+        check(len(places(LOT21_KNIFE)) == 3, "le sac a trois dagues +5", places(LOT21_KNIFE))
+        lines = log_rows(cur, mark, USER_SHARED)
+        check([(l["name"], l["cause"]) for l in lines] == [("WITHDRAW_MANY", 0)] + [("WITHDRAW", 51)] * 3
+              and lines[0]["amount"] == 3 and lines[0]["amount_left"] == 1,
+              "le journal : l'en-tête WITHDRAW_MANY, puis trois WITHDRAW", lines)
+
+        print("\n— Un sac plein arrête le lot —")
+        a.command("@item %d %d" % (FILLER_ID, FILLER_COUNT), timeout=20)
+        filler = [p for p, s in bag_state(a).items() if s[0].startswith("%d +0" % FILLER_ID) and s[1] == 0][:1]
+        v = many(CMD_DEPOSIT_MANY, [p + 2 for p in filler])
+        check(v["result"] == "OK" and v["count"] == 1, "une case libérée en rangeant un Cutter", v)
+        v = many(CMD_WITHDRAW_MANY, [knife_nos[3], sword_no, hood_no])
+        check(v["result"] == "INVENTORY_FULL" and v["piece_no"] == 2 and v["count"] == 1 and v["remaining"] == 2 and v["gone"] == [knife_nos[3]],
+              "une case pour trois pièces : la première sort, INVENTORY_FULL en 2e, 2 non faites", v)
+        states = piece_states(cur)
+        check(states.get(sword_no, (None,))[0] == 0 and states.get(hood_no, (None,))[0] == 0, "l'épée et la capuche restent rangées", states)
+        a.command("@delitem %d %d" % (FILLER_ID, FILLER_COUNT), timeout=20)
+        a.drain(1.0)
+
+        print("\n— La marque et le verrou d'un set —")
+        v = set_gesture(CMD_SET_CREATE, KIND_GENERAL, set_name("Garde"))
+        s1 = v["piece_no"]
+        check(v["result"] == "OK" and styles_of(v) == [[(s1, 0, 0)]] and sets_then_styles(v),
+              "créer « Garde » : le 0x0F82, puis son 0x0F86 (sans marque, déverrouillé)", v)
+        check(place_in(s1, SLOT_WEAPON, sword_no)["result"] == "OK" and place_in(s1, SLOT_GARMENT, hood_no)["result"] == "OK",
+              "l'épée et la capuche y tiennent leur place", set_rows(cur).get(s1))
+        mark = log_last_id(cur)
+        v = style(s1, LOT21_COLOR, STYLE_LOCKED)
+        check(v["result"] == "OK" and v["count"] == 1 and v["piece_no"] == s1 and [s["set_no"] for s in v["sets"]] == [s1]
+              and styles_of(v) == [[(s1, LOT21_COLOR, STYLE_LOCKED)]] and sets_then_styles(v),
+              "SET_STYLE marque 7, verrouillé : OK, un 0x0F82 puis un 0x0F86", v)
+        check(set_attrs(cur)[s1][:2] == (LOT21_COLOR, 1), "en base : color 7, locked 1", set_attrs(cur).get(s1))
+        lines = log_rows(cur, mark, USER_SHARED)
+        check([(l["name"], l["set_no"], l["detail"], l["amount"], l["amount_left"]) for l in lines] == [("SET_STYLE", s1, LOT21_COLOR, 1, 0)],
+              "le journal : SET_STYLE, la marque, le verrou, et ce qu'ils étaient", lines)
+        v = style(s1, LOT21_COLOR, STYLE_LOCKED)
+        check(v["result"] == "OK" and v["count"] == 0 and v["sets"] == [] and styles_of(v) == [], "le même état : OK, rien ne part", v)
+        v = style(s1, LOT21_COLOR, STYLE_LOCKED | 0x02)
+        check(v["result"] == "FAIL" and set_attrs(cur)[s1][:2] == (LOT21_COLOR, 1), "un drapeau inconnu : FAIL", v)
+
+        print("\n— Un set verrouillé garde ses places, son nom, son existence —")
+        before = (set_rows(cur), set_attrs(cur))
+        refusals = [
+            ("SET_PLACE", place_in(s1, SLOT_WEAPON, worn_no), "SET_LOCKED"),
+            ("SET_CLEAR", paced(CMD_SET_CLEAR, s1 | SLOT_GARMENT << 16), "SET_LOCKED"),
+            ("SET_RENAME", paced(CMD_SET_RENAME, s1, set_name("Autre")), "SET_LOCKED"),
+            ("SET_RENAME, un nom blanc", paced(CMD_SET_RENAME, s1, set_name("   ")), "BAD_NAME"),
+            ("SET_RENAME, un set inconnu", paced(CMD_SET_RENAME, LOT19_UNKNOWN_SET, set_name("Autre")), "NO_SET"),
+            ("SET_DELETE", set_gesture(CMD_SET_DELETE, s1), "SET_LOCKED"),
+        ]
+        for label, v, wanted in refusals:
+            check(v["result"] == wanted and v["sets"] == [] and v["sets_gone"] == [], "%s : %s" % (label, wanted), v)
+        check((set_rows(cur), set_attrs(cur)) == before, "le set n'a pas bougé", "")
+        v = set_gesture(CMD_SET_TAKE, s1)
+        check(v["result"] == "OK" and v["count"] == 2, "SET_TAKE d'un set verrouillé : OK", v)
+        v = set_gesture(CMD_SET_STORE, s1)
+        check(v["result"] == "OK" and v["count"] == 2, "SET_STORE : OK", v)
+        v = set_gesture(CMD_SET_COPY, s1, set_name("Garde bis"))
+        s2 = v["piece_no"]
+        check(v["result"] == "OK" and styles_of(v) == [[(s2, LOT21_COLOR, 0)]] and set_attrs(cur).get(s2, (None, None))[:2] == (LOT21_COLOR, 0)
+              and set_rows(cur)[s2]["slots"] == set_rows(cur)[s1]["slots"],
+              "SET_COPY : la copie garde la marque et naît déverrouillée", v)
+        v = style(s1, LOT21_COLOR, 0)
+        check(v["result"] == "OK" and v["count"] == 1 and styles_of(v) == [[(s1, LOT21_COLOR, 0)]], "le déverrouiller : OK", v)
+        v = set_gesture(CMD_SET_RENAME, s1, set_name("Garde libre"))
+        check(v["result"] == "OK" and set_rows(cur)[s1]["name"] == b"Garde libre", "déverrouillé, il se renomme", v)
+
+        print("\n— L'ordre des sets —")
+        v = set_gesture(CMD_SET_CREATE, KIND_GENERAL, set_name("Trois"))
+        s3 = v["piece_no"]
+        orders = {n: a_[2] for n, a_ in set_attrs(cur).items()}
+        check(orders == {s1: s1, s2: s2, s3: s3}, "trois sets, chacun au rang de son numéro", orders)
+        mark = log_last_id(cur)
+        v = move(s3, s1)
+        check(v["result"] == "OK" and v["count"] == 3 and v["piece_no"] == s3 and sets_then_styles(v)
+              and {s["set_no"]: s["order"] for s in v["sets"]} == {s3: 1, s1: 2, s2: 3},
+              "« Trois » avant « Garde libre » : trois 0x0F82 (et leurs 0x0F86), rangs 1 à 3", v)
+        check({n: a_[2] for n, a_ in set_attrs(cur).items()} == {s3: 1, s1: 2, s2: 3}, "en base, les rangs de 1 à 3", set_attrs(cur))
+        lines = log_rows(cur, mark, USER_SHARED)
+        check([(l["name"], l["set_no"], l["detail"], l["amount"]) for l in lines] == [("SET_MOVE", s3, s1, 3)],
+              "le journal : SET_MOVE, devant quel set, combien renumérotés", lines)
+        v = move(s1, 0)
+        check(v["result"] == "OK" and v["count"] == 2 and {s["set_no"]: s["order"] for s in v["sets"]} == {s2: 2, s1: 3},
+              "« Garde libre » en fin : deux sets seulement changent de rang", v)
+        v = move(s1, s1)
+        check(v["result"] == "OK" and v["count"] == 0 and v["sets"] == [], "devant lui-même : OK, rien ne bouge", v)
+        for label, arg_set, arg_before in (("un set inconnu", LOT19_UNKNOWN_SET, s1), ("devant un set inconnu", s1, LOT19_UNKNOWN_SET)):
+            v = move(arg_set, arg_before)
+            check(v["result"] == "NO_SET" and v["sets"] == [], "%s : NO_SET" % label, v)
+        check(style(s2, LOT21_COLOR, STYLE_LOCKED)["result"] == "OK", "verrouiller la copie", "")
+        v = move(s2, s3)
+        check(v["result"] == "OK" and {s["set_no"]: s["order"] for s in v["sets"]} == {s2: 1, s3: 2},
+              "un set verrouillé se déplace", v)
+        v = set_gesture(CMD_SET_CREATE, KIND_GENERAL, set_name("Quatre"))
+        s4 = v["piece_no"]
+        ranked = [n for n, _ in sorted(set_attrs(cur).items(), key=lambda kv: (kv[1][2], kv[0]))]
+        check(ranked == [s2, s3, s1, s4], "un set neuf après un déplacement va en fin de grille", ranked)
+
+        print("\n— Un client du lot 20 ne reçoit aucun 0x0F86 —")
+        close()
+        v = open_with(None)
+        trace = [o for o, _ in v["frames"]]
+        listed = [parse_set(d, 8 + SET_SIZE * i) for o, d in v["frames"] if o == ZC_ARMORY_SET_LIST
+                  for i in range(struct.unpack_from("<H", d, 6)[0])]
+        check(v["result"] == "OK" and ZC_ARMORY_SET_LIST in trace and ZC_ARMORY_SET_STYLE not in trace
+              and [s["set_no"] for s in listed] == ranked,
+              "OPEN de 9 octets : la liste des sets, dans l'ordre, et aucun 0x0F86", trace)
+        v = style(s4, LOT21_OTHER_COLOR, 0)
+        check(v["result"] == "OK" and [s["set_no"] for s in v["sets"]] == [s4] and styles_of(v) == [],
+              "SET_STYLE : le 0x0F82 part, le 0x0F86 non", v)
+        close()
+        v = open_with(FEATURE_SET_STYLE)
+        attrs = set_attrs(cur)
+        check(v["result"] == "OK" and styles_of(v) == [[(n, attrs[n][0], attrs[n][1]) for n in ranked]],
+              "rouvrir en 13 octets : un 0x0F86 de tous les sets, dans l'ordre de la liste", styles_of(v))
+
+        print("\n— Le journal lu par le joueur —")
+        v = log_page(5)
+        got = [(l["cursor"], l["action"], l["piece_no"], l["nameid"], l["char_name"]) for l in log_lines_of(v)]
+        check(v["result"] == "OK" and v["count"] == 5 and v["remaining"] == 1 and got == player_log(cur, 5),
+              "LOG 5 : les cinq lignes les plus récentes du compte, et il en reste", (got, player_log(cur, 5)))
+        check(got and got[0][1] == LOG["SET_STYLE"] and got[0][4] == ACCOUNTS[0][2], "la plus récente : le SET_STYLE d'ArmTestA", got[:1])
+        v2 = log_page(5, got[-1][0])
+        got2 = [(l["cursor"], l["action"], l["piece_no"], l["nameid"], l["char_name"]) for l in log_lines_of(v2)]
+        check(v2["result"] == "OK" and got2 == player_log(cur, 5, got[-1][0]) and got2 and got2[0][0] < got[-1][0],
+              "la page suivante part sous le curseur, sans recouvrement", got2)
+        pages, before_id, whole, raw = 0, 0, [], b""
+        while pages < 10:
+            v = log_page(LOG_PAGE, before_id)
+            page = log_lines_of(v)
+            whole += page
+            raw += b"".join(d for o, d in v["frames"] if o == ZC_ARMORY_LOG)
+            pages += 1
+            if v["result"] != "OK" or not v["remaining"] or not page:
+                break
+            before_id = page[-1]["cursor"]
+        swords = [l for l in whole if l["action"] == LOG["DEPOSIT"] and l["nameid"] == 1101]
+        check(swords and swords[-1]["refine"] == 7 and swords[-1]["grade"] == 2 and swords[-1]["cards"] == (4001, 4002, 0, 0)
+              and swords[-1]["options"][:2] == [(1, 5, 0), (2, 10, 1)] and swords[-1]["cause"] == LOG["DEPOSIT_MANY"],
+              "l'épée rangée se nomme : +7, grade 2, ses cartes, ses options, le geste groupé pour cause", swords[-1:] if swords else whole[:3])
+        check(all(struct.pack("<Q", LOT21_KNIFE_UID + i) not in raw for i in range(LOT21_KNIVES)),
+              "aucun identifiant d'objet sur le fil", "")
+
+        print("\n— Rien d'un autre compte, ni des lectures du staff, ni des anomalies —")
+        cur.execute("INSERT INTO `armory_log` (`action`, `user_id`, `char_name`, `nameid`) VALUES (%s, %s, %s, 2301)",
+                    (LOG["DEPOSIT"], USER_OTHER, ACCOUNTS[2][2]))
+        other_id = cur.lastrowid
+        hidden = []
+        for action in (LOG["STAFF_LIST"], LOG["DUPLICATE_DEPOSIT"]):
+            cur.execute("INSERT INTO `armory_log` (`action`, `user_id`, `char_name`) VALUES (%s, %s, %s)", (action, USER_SHARED, LOT21_STAFF))
+            hidden.append(cur.lastrowid)
+        cur.execute("INSERT INTO `armory_log` (`action`, `user_id`, `char_name`, `nameid`, `piece_no`) VALUES (%s, %s, %s, 1101, %s)",
+                    (LOG["STAFF_RESTORED"], USER_SHARED, LOT21_STAFF, sword_no))
+        restored_id = cur.lastrowid
+        v = log_page(10)
+        page = log_lines_of(v)
+        cursors = [l["cursor"] for l in page]
+        check(page and page[0]["cursor"] == restored_id and page[0]["action"] == LOG["STAFF_RESTORED"] and page[0]["char_name"] == "",
+              "la restitution du staff se lit, sans le nom de son auteur", page[:1])
+        check(not set(hidden) & set(cursors) and other_id not in cursors and all(l["char_name"] != LOT21_STAFF for l in page),
+              "ni la lecture du staff, ni l'anomalie, ni la ligne d'un autre compte", cursors)
+
+        print("\n— Une ligne que le staff cause ne dit pas son nom —")
+        # Un dépôt d'un personnage supprimé, hors set : tranché vers le sac, sa ligne part.
+        pose_transit(cur, LOT21_SETTLED, TRANSIT_ENTERING, _accounts[ACCOUNTS[0][0]], GHOST_CHAR, 2501, LOT21_KNIFE_UID + 0x80)
+        staff = Player(ACCOUNTS[1][0], ACCOUNTS[1][2], password, lengths)
+        try:
+            staff.send(0x0F24, struct.pack("<HI", 8, 0))
+            staff.drain(1.0)
+            last = staff.command("@armoryadmin tobag %d %s" % (LOT21_SETTLED, ACCOUNTS[0][2]), until="armoryadmin tobag :")[-1]
+        finally:
+            staff.cut()
+        time.sleep(0.3)
+        v = log_page(5)
+        settled = [(l["action"], l["cause"], l["char_name"]) for l in log_lines_of(v) if l["piece_no"] == LOT21_SETTLED]
+        check("OK" in last and settled == [(LOG["ROW_DROPPED"], LOG["STAFF_SETTLE"], ""), (LOG["STAFF_SETTLE"], 0, "")],
+              "le staff tranche vers le sac : la ligne partie a le règlement pour cause, et ni elle ni lui ne nomment le staff",
+              (last, settled))
+        got = [(l["cursor"], l["action"], l["piece_no"], l["nameid"], l["char_name"]) for l in log_lines_of(v)]
+        check(got == player_log(cur, 5), "la page entière : ce que la base dit, auteurs du staff effacés", (got, player_log(cur, 5)))
+
+        print("\n— Les refus de LOG —")
+        for label, limit in (("0 ligne", 0), ("51 lignes", LOG_PAGE + 1)):
+            v = log_page(limit)
+            check(v["result"] == "FAIL" and log_lines_of(v) == [] and v["count"] == 0, "%s : FAIL, aucune trame" % label, v)
+        time.sleep(SET_PACE_S)
+        a.send_armory(CMD_LOG, 5)
+        v = a.read_armory(CMD_LOG)[0]
+        check(v["result"] == "FAIL" and log_lines_of(v) == [], "une trame sans curseur : FAIL", v)
+        close()
+        v = log_page(5)
+        check(v["result"] == "NOT_OPEN" and log_lines_of(v) == [], "armurerie fermée : NOT_OPEN", v)
+    finally:
+        if a is not None:
+            a.cut()
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
+def cmd_lot21_boot(args):
+    """Le démarrage et les colonnes des attributs de set. `break` les retire : le map-server doit REFUSER de démarrer.
+    `restore` les rend par sql-files/upgrade_armory_set_style.sql, joué DEUX fois (il est rejouable) ; `check`, le
+    map-server démarré, vérifie le schéma."""
+    conn = db_connect()
+    cur = conn.cursor()
+    cur.execute("SELECT DATABASE()")
+    if cur.fetchone()[0] != "rathena-test":
+        sys.exit("lot21-boot ne touche que la base d'essai")
+    cur.execute("SHOW COLUMNS FROM `armory_set`")
+    columns = [r[0] for r in cur.fetchall()]
+    if args.stage == "break":
+        if "color" not in columns or "locked" not in columns:
+            sys.exit("les colonnes manquent déjà : lancer `lot21-boot restore`")
+        cur.execute("ALTER TABLE `armory_set` DROP COLUMN `color`, DROP COLUMN `locked`")
+        print("`armory_set`.`color` et `locked` sont retirées : le map-server doit refuser de démarrer. Puis : lot21-boot restore")
+        return 0
+    if args.stage == "restore":
+        text = UPGRADE_SET_STYLE.read_text(encoding="ascii")
+        statement = "\n".join(line for line in text.splitlines() if not line.startswith("--")).strip().rstrip(";")
+        cur.execute(statement)
+        cur.execute(statement)
+        print("colonnes %s ; le fichier de mise à jour, rejoué, passe" % ("déjà là" if "color" in columns and "locked" in columns else "rendues"))
+        return 0
+    check = Check()
+    cur.execute("SHOW CREATE TABLE `armory_set`")
+    schema = cur.fetchone()[1]
+    check("`color` tinyint(3) unsigned NOT NULL DEFAULT 0" in schema and "`locked` tinyint(3) unsigned NOT NULL DEFAULT 0" in schema,
+          "le schéma porte `color` et `locked`, tels que le fichier de mise à jour les écrit", schema)
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -5413,6 +5954,10 @@ def main():
     album.add_argument("--log", help="la sortie du map-server, pour lire sa ligne de démarrage")
     album.set_defaults(func=cmd_lot15)
     sub.add_parser("lot19").set_defaults(func=cmd_lot19)
+    sub.add_parser("lot21").set_defaults(func=cmd_lot21)
+    style_boot = sub.add_parser("lot21-boot")
+    style_boot.add_argument("stage", choices=("break", "restore", "check"))
+    style_boot.set_defaults(func=cmd_lot21_boot)
     family_boot = sub.add_parser("lot14-boot")
     family_boot.add_argument("stage", choices=("break", "restore", "check"))
     family_boot.set_defaults(func=cmd_lot14_boot)
@@ -5424,8 +5969,9 @@ def main():
     boot.set_defaults(func=cmd_lot4t_boot)
     capture = sub.add_parser("capture")
     capture.add_argument("path", help="le fichier où écrire la capture, hors des dépôts")
-    capture.add_argument("--scenario", choices=("lot3", "lot19"), default="lot3",
-                         help="lot3 : ranger, retirer, jouer un set ; lot19 : l'étoile et la copie d'un set")
+    capture.add_argument("--scenario", choices=("lot3", "lot19", "lot21"), default="lot3",
+                         help="lot3 : ranger, retirer, jouer un set ; lot19 : l'étoile et la copie d'un set ; "
+                              "lot21 : les gestes groupés, la marque, le verrou et l'ordre des sets, le journal")
     capture.set_defaults(func=cmd_capture)
     sub.add_parser("clean").set_defaults(func=cmd_clean)
     args = parser.parse_args()

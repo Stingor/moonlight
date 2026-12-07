@@ -469,6 +469,7 @@ public:
 		uint32 storage_flag : 3; //0: closed, 1: Normal Storage open, 2: guild storage open [Skotlex], 3: Premium Storage
 		uint32 card_album_open : 1; // [Stingor] cette session TIENT l'album de cartes (card_album_open/close)
 		uint32 armory_open : 1; // [Stingor] cette session TIENT l'armurerie de son compte Moonlight (armory_open/close)
+		uint32 armory_set_style : 1; // [Stingor] le client a annoncé, à sa dernière ouverture de l'armurerie, qu'il lit le 0x0F86
 		uint32 armory_looks_known : 1; // [Stingor] cette session a demandé la collection de looks : elle en reçoit les trames
 		uint32 armory_looks_stale : 1; // [Stingor] la dernière lecture de la collection a échoué : armory_looks peut retarder sur la base
 		uint32 armory_look_achievement_due : 1; // [Stingor] la collection a grandi avant le chargement : ses succès se comptent à pc_loaded

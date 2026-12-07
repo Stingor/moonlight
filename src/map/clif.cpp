@@ -9631,6 +9631,8 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		// La collection de looks, à cette version de son protocole ; 0 quand sa
 		// table manque : le client ne la demande pas.
 		{ MOONCLIENT_RULE_ARMORY_LOOKS, armory_look_enabled() ? MOONLIGHT_ARMORY_LOOKS_PROTOCOL : 0 },
+		// L'organisation de l'armurerie : gestes groupés, attributs des sets, journal.
+		{ MOONCLIENT_RULE_ARMORY_ORGANIZE, MOONLIGHT_ARMORY_ORGANIZE_PROTOCOL },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
@@ -10317,7 +10319,7 @@ void clif_parse_moonlight_card_album_cmd(int32 fd, map_session_data* sd) {
 	clif_moonclient_card_album(*sd, result);
 }
 
-// ── [Stingor] Armurerie (CZ 0x0F7A -> ZC 0x0F7B à 0x0F83) ───────────────────
+// ── [Stingor] Armurerie (CZ 0x0F7A -> ZC 0x0F7B à 0x0F87) ───────────────────
 //
 // La ligne SQL est la vérité (src/map/armory.hpp) : rien n'est gardé en mémoire
 // entre deux commandes. Les listes partent à l'ouverture, puis chaque geste dit
@@ -10328,6 +10330,13 @@ static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_set_entry ) == 111, "le set de
 static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_set_entry::name ) == ARMORY_SET_NAME_LENGTH, "le nom d'un set tient ARMORY_SET_NAME_LENGTH octets sur le fil" );
 static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_set_entry::pieces ) == ARMORY_SET_SLOTS * sizeof( uint32 ), "un set porte ARMORY_SET_SLOTS places sur le fil" );
 static_assert( sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_name::name ) == ARMORY_SET_NAME_LENGTH, "le nom d'un set tient ARMORY_SET_NAME_LENGTH octets sur le fil" );
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_set_style ) == 4, "la marque d'un set a change de taille : le client la decoupe a 4 octets" );
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_log_entry ) == 148, "la ligne du journal a change de taille : le client la decoupe a 148 octets" );
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_log_entry::char_name ) == NAME_LENGTH, "le nom d'un personnage tient NAME_LENGTH octets sur le fil" );
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_log_entry::set_name ) == ARMORY_SET_NAME_LENGTH, "le nom d'un set tient ARMORY_SET_NAME_LENGTH octets sur le fil" );
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_log_entry::cards ) == MAX_SLOTS * sizeof( uint32 ), "une ligne du journal porte MAX_SLOTS cartes" );
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_log_entry::options ) == MAX_ITEM_RDM_OPT * sizeof( ItemOptions ), "une ligne du journal porte MAX_ITEM_RDM_OPT options" );
+static_assert( sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_many ) == sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD ), "la liste d'un geste groupe suit la commande" );
 
 /// Les entrées qu'une trame de liste porte au plus, sous les 32 767 octets
 /// d'un packetLength signé.
@@ -10665,7 +10674,33 @@ static void clif_moonclient_armory_set_entry( PACKET_ZC_MOONLIGHT_ARMORY_set_ent
 	}
 }
 
-/// Une différence : le set ajouté ou changé.
+/// La marque et le verrou des `count` premiers sets, à une session qui les lit.
+static void clif_moonclient_armory_set_styles( map_session_data& sd, const s_armory_set* sets, size_t count ){
+	if( !sd.state.armory_set_style ){
+		return;
+	}
+
+	const int32 fd = sd.fd;
+	const size_t len = sizeof( PACKET_ZC_MOONLIGHT_ARMORY_SET_STYLE ) + count * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_set_style );
+
+	WFIFOHEAD( fd, len );
+
+	PACKET_ZC_MOONLIGHT_ARMORY_SET_STYLE* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_ARMORY_SET_STYLE*>( WFIFOP( fd, 0 ) );
+
+	p->packetType = HEADER_ZC_MOONLIGHT_ARMORY_SET_STYLE;
+	p->packetLength = static_cast<int16>( len );
+	p->count = static_cast<uint16>( count );
+
+	for( size_t i = 0; i < count; i++ ){
+		p->styles[i].set_no = sets[i].set_no;
+		p->styles[i].color = sets[i].color;
+		p->styles[i].flags = sets[i].locked ? MOONLIGHT_ARMORY_SET_STYLE_LOCKED : 0;
+	}
+
+	WFIFOSET( fd, len );
+}
+
+/// Une différence : le set ajouté ou changé, puis sa marque.
 static void clif_moonclient_armory_set( map_session_data& sd, const s_armory_set& set ){
 	PACKET_ZC_MOONLIGHT_ARMORY_SET p{};
 
@@ -10673,6 +10708,7 @@ static void clif_moonclient_armory_set( map_session_data& sd, const s_armory_set
 	p.packetLength = sizeof( p );
 	clif_moonclient_armory_set_entry( p.set, set );
 	clif_send( &p, sizeof( p ), &sd, SELF );
+	clif_moonclient_armory_set_styles( sd, &set, 1 );
 }
 
 /// Une différence : le set supprimé.
@@ -10712,6 +10748,63 @@ static void clif_moonclient_armory_set_list( map_session_data& sd, const std::ve
 	}
 
 	WFIFOSET( fd, len );
+
+	clif_moonclient_armory_set_styles( sd, sets.data(), count );
+}
+
+/// Une page du journal, en une trame : MOONLIGHT_ARMORY_LOG_PAGE lignes y tiennent.
+static void clif_moonclient_armory_log( map_session_data& sd, const std::vector<s_armory_log_entry>& entries ){
+	static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LOG ) + MOONLIGHT_ARMORY_LOG_PAGE * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_log_entry ) <= INT16_MAX,
+		"une page du journal tient dans une trame" );
+
+	const int32 fd = sd.fd;
+	const size_t count = std::min( entries.size(), static_cast<size_t>( MOONLIGHT_ARMORY_LOG_PAGE ) );
+	const size_t len = sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LOG ) + count * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_log_entry );
+
+	WFIFOHEAD( fd, len );
+	memset( WFIFOP( fd, 0 ), 0, len );
+
+	PACKET_ZC_MOONLIGHT_ARMORY_LOG* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_ARMORY_LOG*>( WFIFOP( fd, 0 ) );
+
+	p->packetType = HEADER_ZC_MOONLIGHT_ARMORY_LOG;
+	p->packetLength = static_cast<int16>( len );
+	p->count = static_cast<uint16>( count );
+
+	for( size_t i = 0; i < count; i++ ){
+		const s_armory_log_entry& entry = entries[i];
+		PACKET_ZC_MOONLIGHT_ARMORY_log_entry& line = p->lines[i];
+
+		line.cursor = entry.cursor;
+		line.time = entry.time;
+		line.action = entry.action;
+		line.cause = entry.cause;
+		line.piece_no = entry.piece_no;
+		line.set_no = entry.set_no;
+		line.slot = entry.slot;
+		line.detail = entry.detail;
+		line.amount = static_cast<uint16>( std::min<uint32>( entry.amount, UINT16_MAX ) );
+		line.amount_left = static_cast<uint16>( std::min<uint32>( entry.amount_left, UINT16_MAX ) );
+		line.nameid = entry.item.nameid;
+		line.refine = static_cast<uint8>( entry.item.refine );
+		line.enchantgrade = entry.item.enchantgrade;
+
+		for( size_t card = 0; card < MAX_SLOTS; card++ ){
+			line.cards[card] = entry.item.card[card];
+		}
+
+		for( size_t option = 0; option < MAX_ITEM_RDM_OPT; option++ ){
+			line.options[option].index = entry.item.option[option].id;
+			line.options[option].value = entry.item.option[option].value;
+			line.options[option].param = static_cast<uint8>( entry.item.option[option].param );
+		}
+
+		// Complétés de zéros, sans terminateur quand le nom remplit le champ.
+		memcpy( line.char_name, entry.char_name, strnlen( entry.char_name, sizeof( line.char_name ) ) );
+		memcpy( line.set_name, entry.set_name, strnlen( entry.set_name, sizeof( line.set_name ) ) );
+		memcpy( line.set_name_was, entry.set_name_was, strnlen( entry.set_name_was, sizeof( line.set_name_was ) ) );
+	}
+
+	WFIFOSET( fd, len );
 }
 
 /// Les différences de pièces d'un geste de set : les lignes changées, puis
@@ -10737,7 +10830,10 @@ static void clif_moonclient_armory_changes( map_session_data& sd, const s_armory
 // plus petit numéro libre, une requête de plus, comptée. Une validation dont la
 // réponse se perd (ROLLBACK, puis le set relu) est hors compte : c'est une
 // panne de la base, pas une cadence de joueur.
-static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
+//
+// Un geste groupé coûte par pièce ce que le geste unitaire coûte hors journal,
+// et le journal une fois : `entries` est la longueur de sa liste.
+static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg, size_t entries ){
 	// Collection fermée (sa table manque), aucun geste ne lit ni n'écrit de look.
 	const int32 LOOKS = armory_look_enabled() ? 2 : 0;
 
@@ -10772,6 +10868,15 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
 			return 28 + LOOKS;
 		case MOONLIGHT_ARMORY_CMD_SET_WEAR:       // prendre, puis ranger d'un lot ce qui est remplacé
 			return ( arg & MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ) != 0 ? 36 + LOOKS : 20;
+		case MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY:  // par pièce : lecture, ligne sortie ; puis le journal
+			return 2 * static_cast<int32>( entries ) + 1;
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY:   // par pièce : lecture, numéro, ligne ; la lecture qui juge les pièces portées ; puis le journal
+			return 3 * static_cast<int32>( entries ) + 2 + LOOKS;
+		case MOONLIGHT_ARMORY_CMD_SET_STYLE:      // le set et ses places, l'écriture, journal
+		case MOONLIGHT_ARMORY_CMD_SET_MOVE:       // les sets et leurs places, les rangs d'une écriture, journal
+			return 4;
+		case MOONLIGHT_ARMORY_CMD_LOG:            // une lecture
+			return 1;
 	}
 
 	return 1;
@@ -10798,6 +10903,11 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 	// traitement la rende aussi.
 	const uint32 favorite_no = cmd == MOONLIGHT_ARMORY_CMD_FAVORITE && packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece ) ?
 		reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( RFIFOP( fd, 0 ) )->piece_no : 0;
+	// La liste d'un geste groupé : 0 si la trame n'en porte pas une entière et
+	// bornée, ce que la commande refuse.
+	const size_t list_bytes = packet_len - sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_many );
+	const size_t many = ( cmd == MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY || cmd == MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY ) &&
+		list_bytes % sizeof( uint32 ) == 0 && list_bytes / sizeof( uint32 ) <= MOONLIGHT_ARMORY_MANY_MAX ? list_bytes / sizeof( uint32 ) : 0;
 
 	// La fermeture rend le verrou : elle passe toujours, et sans réponse, la
 	// fenêtre n'est plus là pour la lire.
@@ -10824,10 +10934,19 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 		case MOONLIGHT_ARMORY_CMD_SET_PLACE:
 		case MOONLIGHT_ARMORY_CMD_SET_CLEAR:
 		case MOONLIGHT_ARMORY_CMD_FAVORITE:
+		case MOONLIGHT_ARMORY_CMD_SET_STYLE:
+		case MOONLIGHT_ARMORY_CMD_SET_MOVE:
 			family = MOONLIGHT_THROTTLE_ARMORY;
 			break;
+		// Un geste groupé est un clic, comme un lot de « ranger le non porté ».
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN:
+		case MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY:
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY:
 			family = MOONLIGHT_THROTTLE_ARMORY_BULK;
+			break;
+		// Une page du journal : un clic, une lecture, 148 octets par ligne.
+		case MOONLIGHT_ARMORY_CMD_LOG:
+			family = MOONLIGHT_THROTTLE_ARMORY_SET;
 			break;
 		// Créer un set depuis ce qui est porté inscrit jusqu'à vingt pièces, en
 		// supprimer un retire autant de lignes : le coût d'un geste de set.
@@ -10852,7 +10971,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 	// Et toutes puisent dans un même budget, compté en requêtes SQL : les
 	// familles ne s'additionnent pas. Le budget se juge avant la famille et ne
 	// se dépense que si elle passe : un refus ne coûte rien, ni à l'un ni à l'autre.
-	const int32 cost = clif_moonclient_armory_cost( cmd, arg );
+	const int32 cost = clif_moonclient_armory_cost( cmd, arg, many );
 
 	if( !clif_moonlight_throttle_room( *sd, MOONLIGHT_THROTTLE_ARMORY_BUDGET, cost ) || !clif_moonlight_throttle_pass( *sd, family ) ){
 		if( clif_moonlight_throttle_pass( *sd, MOONLIGHT_THROTTLE_ARMORY_REFUSAL ) )
@@ -10872,6 +10991,13 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 	// puis la différence, puis le verdict.
 	switch( cmd ){
 		case MOONLIGHT_ARMORY_CMD_OPEN: {
+			// Ce que le client sait lire se dit à chaque ouverture : un OPEN
+			// de 9 octets n'annonce rien.
+			const uint32 features = packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_open ) ?
+				reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_open*>( RFIFOP( fd, 0 ) )->features : 0;
+
+			sd->state.armory_set_style = ( features & MOONLIGHT_ARMORY_FEATURE_SET_STYLE ) != 0;
+
 			e_armory_result result = armory_open( sd );
 			std::vector<s_armory_piece> pieces;
 			std::vector<s_armory_set> sets;
@@ -11100,6 +11226,100 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 			}
 
 			clif_moonclient_armory_verdict( *sd, cmd, result, arg, verdict_no, changes.moved, changes.left );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY:
+		case MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY: {
+			s_armory_many_result out;
+			e_armory_result result = ARMORY_FAIL;
+
+			if( many != 0 ){
+				const PACKET_CZ_MOONLIGHT_ARMORY_CMD_many* listed = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_many*>( RFIFOP( fd, 0 ) );
+
+				if( cmd == MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY ){
+					std::vector<uint32> piece_nos;
+
+					for( size_t i = 0; i < many; i++ ){
+						piece_nos.push_back( listed->entries[i] );
+					}
+
+					result = armory_withdraw_many( sd, piece_nos, out );
+				}else{
+					// Des places du client : le sac décale de deux, comme pour DEPOSIT.
+					std::vector<int16> places;
+
+					for( size_t i = 0; i < many; i++ ){
+						const uint32 place = listed->entries[i];
+						const bool in_bag = place >= client_index( 0 ) && place < static_cast<uint32>( client_index( MAX_INVENTORY ) );
+
+						places.push_back( in_bag ? static_cast<int16>( server_index( static_cast<uint16>( place ) ) ) : -1 );
+					}
+
+					result = armory_deposit_many( sd, places, out );
+				}
+			}
+
+			for( const s_armory_piece& piece : out.changed ){
+				clif_moonclient_armory_piece( *sd, piece );
+			}
+
+			for( const uint32 piece_no : out.gone ){
+				clif_moonclient_armory_piece_gone( *sd, piece_no );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, out.first_refused, out.done,
+				static_cast<uint16>( many > out.done ? many - out.done : 0 ) );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_SET_STYLE: {
+			const uint8 color = static_cast<uint8>( ( arg >> MOONLIGHT_ARMORY_SET_STYLE_COLOR_SHIFT ) & 0xFF );
+			const uint8 flags = static_cast<uint8>( arg >> MOONLIGHT_ARMORY_SET_STYLE_FLAGS_SHIFT );
+			s_armory_set set = {};
+			bool changed = false;
+
+			// Tout drapeau que la commande ne connaît pas la refuse.
+			const e_armory_result result = ( flags & ~MOONLIGHT_ARMORY_SET_STYLE_LOCKED ) != 0 ? ARMORY_FAIL :
+				armory_set_style( sd, set_no, color, ( flags & MOONLIGHT_ARMORY_SET_STYLE_LOCKED ) != 0, set, changed );
+
+			if( result == ARMORY_OK && changed ){
+				clif_moonclient_armory_set( *sd, set );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, set_no, result == ARMORY_OK && changed ? 1 : 0 );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_SET_MOVE: {
+			std::vector<s_armory_set> moved;
+			const e_armory_result result = armory_set_move( sd, set_no, static_cast<uint16>( arg >> MOONLIGHT_ARMORY_SET_MOVE_BEFORE_SHIFT ), moved );
+
+			// L'ordre change d'un bloc : chaque set renuméroté, puis le verdict.
+			for( const s_armory_set& set : moved ){
+				clif_moonclient_armory_set( *sd, set );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, set_no, static_cast<uint16>( moved.size() ) );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_LOG: {
+			std::vector<s_armory_log_entry> entries;
+			bool more = false;
+			e_armory_result result = ARMORY_FAIL;
+
+			if( arg >= 1 && arg <= MOONLIGHT_ARMORY_LOG_PAGE && packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_log ) ){
+				const uint64 before = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_log*>( RFIFOP( fd, 0 ) )->before;
+
+				result = armory_log_read( sd, before, static_cast<uint16>( arg ), entries, more );
+			}
+
+			if( result == ARMORY_OK ){
+				clif_moonclient_armory_log( *sd, entries );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, 0, static_cast<uint16>( entries.size() ), more ? 1 : 0 );
 			break;
 		}
 
