@@ -689,7 +689,7 @@ cheat_fair_play_interval: 300000
 // ne retire rien : la liste part entiere, les retraits passent, et tout depot
 // qui ferait une ligne neuve est refuse (FULL) tant que l'armurerie depasse ;
 // une piece sortie qui garde sa ligne revient toujours.
-armory_max_pieces: 1000
+armory_max_pieces: 2000
 
 // Armurerie : nombre de costumes (objets d'un emplacement de costume) que
 // l'armurerie d'un compte Moonlight peut tenir, a part des pieces : un
