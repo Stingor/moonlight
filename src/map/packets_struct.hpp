@@ -6415,6 +6415,15 @@ enum e_moonlight_armory_cmd : uint8 {
 // plus pour juger ses pièces portées : la borne tient le geste sous le budget
 // de cadence de l'armurerie.
 #define MOONLIGHT_ARMORY_MANY_MAX 16
+// Le `piece_no` du verdict de WITHDRAW_MANY et DEPOSIT_MANY : le rang (1..n)
+// de la première entrée refusée sur ses 16 bits bas, puis l'arrêt du lot : le
+// rang de l'entrée dont le refus l'a arrêté (octet 2) et ce refus (octet 3, un
+// e_armory_result, jamais OK). Les deux octets valent 0 si le lot a jugé toute
+// sa liste. Sans refus propre à une pièce avant l'arrêt, les deux rangs sont
+// égaux, et `result` est le refus de l'octet 3. Un refus qui précède la
+// première entrée (la garde, la lecture des pièces portées) arrête au rang 1.
+#define MOONLIGHT_ARMORY_MANY_STOP_SHIFT 16
+#define MOONLIGHT_ARMORY_MANY_STOP_RESULT_SHIFT 24
 // Les lignes qu'une commande LOG rend au plus.
 #define MOONLIGHT_ARMORY_LOG_PAGE 50
 
@@ -6497,7 +6506,9 @@ enum e_moonlight_armory_entry_flag : uint8 {
 //   ITEM_GONE dit aussi une place vide, hors du sac, ou que le script de
 //   retrait d'une pièce a vidée ; EQUIP_LOCKED, une pièce qu'un tel script a
 //   mise sur le personnage. Tout autre refus arrête le lot (FAIL de la base,
-//   UNAVAILABLE, NOT_OPEN, BUSY, INVENTORY_FULL, OVERWEIGHT…).
+//   UNAVAILABLE, NOT_OPEN, BUSY, INVENTORY_FULL, OVERWEIGHT…), et le verdict
+//   le dit à part du premier refus (MOONLIGHT_ARMORY_MANY_STOP_SHIFT) : un
+//   client n'envoie pas la suite d'un groupe arrêté.
 //   Dans un DEPOSIT_MANY, les pièces portées quittent le personnage AVANT le
 //   premier dépôt, chacune jugée d'abord comme à son rang : un refus ne
 //   déshabille personne. Un refus qui arrête le lot ensuite les laisse au sac,
@@ -6711,7 +6722,10 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //               0 après un refus de SET_CREATE ou de SET_COPY ; pour SET_STYLE
 //               et SET_MOVE, le set visé. Pour WITHDRAW_MANY et DEPOSIT_MANY,
 //               le rang (1..n) de la première entrée refusée, 0 si toutes sont
-//               faites. SET_WEAR y ajoute, au-dessus
+//               faites, et au-dessus de ses 16 bits l'arrêt du lot et sa
+//               raison (MOONLIGHT_ARMORY_MANY_STOP_SHIFT et
+//               _STOP_RESULT_SHIFT) ; 0 entier pour un refus qui ne lit pas
+//               la liste (TOO_FAST, trame mal formée). SET_WEAR y ajoute, au-dessus
 //               de ses 16 bits, les pièces remplacées restées au sac et ce
 //               qui les a retenues (MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT et
 //               _KEPT_RESULT_SHIFT, qui disent l'ordre des raisons). Une
@@ -6726,7 +6740,8 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //               SET_STYLE, 1 si le set a changé ; SET_MOVE, les sets dont le
 //               rang a changé ; LOG, les lignes du 0x0F87 ; 0 sinon.
 //   result    : pour WITHDRAW_MANY et DEPOSIT_MANY, le PREMIER refus, OK si
-//               toutes les entrées sont faites.
+//               toutes les entrées sont faites ; le refus qui a arrêté le lot
+//               se lit dans `piece_no`.
 //   remaining : WITHDRAW_MANY et DEPOSIT_MANY, les entrées non faites
 //               (refusées, ou laissées après un refus qui arrête le lot) ;
 //               LOG, 1 s'il reste des lignes plus anciennes ;

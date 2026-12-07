@@ -11268,7 +11268,14 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 				clif_moonclient_armory_piece_gone( *sd, piece_no );
 			}
 
-			clif_moonclient_armory_verdict( *sd, cmd, result, arg, out.first_refused, out.done,
+			// Le rang de l'arrêt tient dans l'octet 2.
+			static_assert( MOONLIGHT_ARMORY_MANY_MAX <= UINT8_MAX );
+
+			const uint32 verdict_no = out.first_refused |
+				static_cast<uint32>( out.stopped_at ) << MOONLIGHT_ARMORY_MANY_STOP_SHIFT |
+				static_cast<uint32>( out.stop ) << MOONLIGHT_ARMORY_MANY_STOP_RESULT_SHIFT;
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, verdict_no, out.done,
 				static_cast<uint16>( many > out.done ? many - out.done : 0 ) );
 			break;
 		}

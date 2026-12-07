@@ -563,6 +563,8 @@ struct s_armory_many_result {
 	std::vector<uint32> gone;            ///< les numéros dont la ligne a quitté la liste
 	uint16 done = 0;                     ///< les pièces faites
 	uint16 first_refused = 0;            ///< le rang (1..n) de la première entrée refusée, 0 : aucune
+	uint16 stopped_at = 0;               ///< le rang (1..n) de l'entrée dont le refus a arrêté le lot, 0 : aucun arrêt
+	e_armory_result stop = ARMORY_OK;    ///< ce refus, OK sans arrêt
 };
 
 /// Le refus d'une pièce n'arrête-t-il que cette pièce ?

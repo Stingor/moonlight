@@ -5497,7 +5497,23 @@ static bool armory_many_refused( s_armory_many_result& out, e_armory_result& fir
 		out.first_refused = static_cast<uint16>( rank + 1 );
 	}
 
-	return armory_refusal_is_per_piece( result );
+	if( armory_refusal_is_per_piece( result ) ){
+		return true;
+	}
+
+	out.stopped_at = static_cast<uint16>( rank + 1 );
+	out.stop = result;
+
+	return false;
+}
+
+/// Un refus qui arrête le lot avant sa première entrée. Rend ce refus.
+static e_armory_result armory_many_halted( s_armory_many_result& out, e_armory_result result ){
+	out.first_refused = 1;
+	out.stopped_at = 1;
+	out.stop = result;
+
+	return result;
 }
 
 /// L'en-tête d'un geste groupé, en tête de ses lignes.
@@ -5523,8 +5539,7 @@ e_armory_result armory_withdraw_many( map_session_data* sd, const std::vector<ui
 	e_armory_result first = armory_gate( sd );
 
 	if( first != ARMORY_OK ){
-		out.first_refused = 1;
-		return first;
+		return armory_many_halted( out, first );
 	}
 
 	armory_log_context( ARMORY_LOG_WITHDRAW_MANY );
@@ -5569,8 +5584,7 @@ e_armory_result armory_deposit_many( map_session_data* sd, const std::vector<int
 	e_armory_result first = armory_gate( sd );
 
 	if( first != ARMORY_OK ){
-		out.first_refused = 1;
-		return first;
+		return armory_many_halted( out, first );
 	}
 
 	// Toute ligne du lot le nomme, doublons des pièces portées compris.
@@ -5615,8 +5629,7 @@ e_armory_result armory_deposit_many( map_session_data* sd, const std::vector<int
 		std::unordered_map<uint64, s_armory_piece> rows;
 
 		if( !armory_lookup( sd->status.user_id, unique_ids, counts, rows ) ){
-			out.first_refused = 1;
-			return ARMORY_FAIL;
+			return armory_many_halted( out, ARMORY_FAIL );
 		}
 
 		uint32 pending[ARMORY_FAMILY_COUNT] = {};
@@ -5698,8 +5711,7 @@ e_armory_result armory_deposit_many( map_session_data* sd, const std::vector<int
 			first = armory_gate( sd );
 
 			if( first != ARMORY_OK ){
-				out.first_refused = 1;
-				return first;
+				return armory_many_halted( out, first );
 			}
 		}
 	}

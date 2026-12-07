@@ -3771,6 +3771,21 @@ def cmd_capture(args):
         knife_nos = [e["piece_no"] for e in v["pieces"]]
         step("prendre x3 dont un numéro inconnu en 2e : NO_PIECE en 2e, 2 reprises", CMD_WITHDRAW_MANY, 0x2102,
              many_tail([knife_nos[0], 999999, knife_nos[1]]), pace=SET_PACE_S)
+        # La capuche doit être NEUVE pour l'armurerie : c'est son dépôt qui tire le numéro pris. Son
+        # identifiant est celui que `prepare` pose, lu sans commande qui s'inscrirait dans la capture.
+        hood_uid = dict(BAG)["hood"]["unique_id"]
+        cur.execute("SELECT COUNT(*) FROM `armory_piece` WHERE `user_id` = %s AND `unique_id` = %s", (USER_SHARED, hood_uid))
+        if cur.fetchone()[0] != 0:
+            sys.exit("Refusé : la capuche a déjà une ligne dans l'armurerie, le lot ne s'arrêterait pas sur elle ;"
+                     " la capture n'est pas écrite (lancer d'abord : armory_bot.py prepare).")
+        forged = forge_next_piece(cur)
+        v = step("ranger la location, puis la capuche, dont le numéro neuf est pris en base, puis une dague : "
+                 "RENTAL en 1re, le lot ARRÊTÉ en 2e sur FAIL", CMD_DEPOSIT_MANY, 0x2103,
+                 many_tail([rental + 2, hood + 2, knives[0] + 2]), pace=SET_PACE_S)
+        cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, forged))
+        if (v["result"], many_stop(v), v["count"], v["remaining"]) != ("RENTAL", (1, 2, "FAIL"), 0, 3):
+            sys.exit("Refusé : le lot arrêté a rendu %s, %r, %d faites, %d non faites, au lieu de RENTAL, (1, 2, FAIL), 0, 3 ;"
+                     " la capture n'est pas écrite." % (v["result"], many_stop(v), v["count"], v["remaining"]))
         first = step("créer le set « Garde »", CMD_SET_CREATE, KIND_GENERAL, set_name("Garde"))["piece_no"]
         step("poser l'épée à la place de l'arme", CMD_SET_PLACE, first | SLOT_WEAPON << 16, piece(no_sword))
         step("marquer « Garde » 5 et la verrouiller", CMD_SET_STYLE, first | 5 << 16 | STYLE_LOCKED << 24)
@@ -3841,6 +3856,10 @@ def cmd_capture(args):
         "# Une ligne « # geste » précède le premier paquet de chaque geste.",
         "# Le sac du personnage : épée 1101 +7 favorite, chemise 2301 +4, dague 1201 +3 portée, capuche 2501 +1, et ce que l'armurerie refuse."
         + (" S'y ajoutent quatre dagues 1201 +5 identiques ; la location est l'objet 2101." if args.scenario == "lot21" else ""),
+    ] + ([
+        "# Pour arrêter un lot, une ligne « rangée » est posée en base au numéro de pièce que le serveur tire ensuite,"
+        " puis retirée : elle n'est pas dans l'état final.",
+    ] if args.scenario == "lot21" else []) + [
         "#",
         "# État final attendu, lu en base après le dernier geste :",
     ]
@@ -5478,12 +5497,34 @@ LOT21_KNIFE_UID = UID_BASE + 0x2100
 LOT21_STAFF = "Zq#Staff#qZ"  # l'auteur des lignes du staff posées à la main
 LOT21_SETTLED = 9621  # la ligne en transit que le staff tranche vers le sac
 LOT21_FORGED = 9622  # une ligne « rangée » forgée à l'identifiant de la dague portée
+LOT21_COLLIDING_UID = UID_BASE + 0x2180  # la ligne forgée au prochain numéro de pièce
+# Le `piece_no` du verdict de WITHDRAW_MANY et DEPOSIT_MANY (packets_struct.hpp) : le premier refus, puis l'arrêt.
+MANY_STOP_SHIFT, MANY_STOP_RESULT_SHIFT = 16, 24
 LOT21_COLOR, LOT21_OTHER_COLOR = 7, 3
 UPGRADE_SET_STYLE = REPO / "sql-files/upgrade_armory_set_style.sql"
 
 
 def many_tail(entries):
     return b"".join(struct.pack("<I", entry & MASK32) for entry in entries)
+
+
+def many_stop(v):
+    """Le verdict d'un geste groupé : (rang du premier refus, rang de l'arrêt, raison de l'arrêt)."""
+    no = v["piece_no"]
+    stop = no >> MANY_STOP_RESULT_SHIFT
+    return (no & SET_NO_MASK, (no >> MANY_STOP_SHIFT) & BYTE_MASK, RESULTS[stop] if stop < len(RESULTS) else "?%d" % stop)
+
+
+def forge_next_piece(cur):
+    """Une ligne « rangée » au numéro que l'armurerie tirera ensuite : le prochain dépôt d'une pièce NEUVE échoue en
+    base (FAIL), ce qui arrête un lot. Rend ce numéro."""
+    cur.execute("SELECT `last_piece_no` FROM `armory_account` WHERE `user_id` = %s", (USER_SHARED,))
+    row = cur.fetchone()
+    piece_no = (row[0] if row else 0) + 1
+    cur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `identify`, `refine`, `unique_id`,"
+                " `stored_by_account`, `stored_by_char`, `holder_account`, `holder_char`) VALUES (%s, %s, 0, 1201, 1, 0, %s, 0, 0, 0, 0)",
+                (USER_SHARED, piece_no, LOT21_COLLIDING_UID))
+    return piece_no
 
 
 def styles_of(v):
@@ -5692,8 +5733,16 @@ def cmd_lot21(_args=None):
         for label, raw in (("une liste vide", b""), ("dix-sept entrées", many_tail(knife_nos * 5)[:4 * (MANY_MAX + 1)]),
                            ("une entrée tronquée", many_tail(knife_nos[:1]) + b"\x01\x02")):
             v = many(CMD_WITHDRAW_MANY, [], raw=raw)
-            check(v["result"] == "FAIL" and v["count"] == 0 and v["pieces"] == [] and v["gone"] == [], "WITHDRAW_MANY, %s : FAIL" % label, v)
+            check(v["result"] == "FAIL" and v["piece_no"] == 0 and v["count"] == 0 and v["pieces"] == [] and v["gone"] == [],
+                  "WITHDRAW_MANY, %s : FAIL, la liste n'est pas lue (piece_no 0)" % label, v)
         check(piece_states(cur) == before, "rien n'a bougé", "")
+
+        close()
+        v = many(CMD_WITHDRAW_MANY, knife_nos[:2])
+        check(v["result"] == "NOT_OPEN" and many_stop(v) == (1, 1, "NOT_OPEN") and v["count"] == 0 and v["remaining"] == 2,
+              "l'armurerie fermée : NOT_OPEN, le lot arrêté avant sa 1re entrée, et le verdict le dit", (v, many_stop(v)))
+        check(piece_states(cur) == before, "rien n'a bougé", "")
+        check(open_with(FEATURE_SET_STYLE)["result"] == "OK", "la rouvrir", "")
 
         print("\n— Reprendre plusieurs pièces d'une commande —")
         mark = log_last_id(cur)
@@ -5707,14 +5756,30 @@ def cmd_lot21(_args=None):
               and lines[0]["amount"] == 3 and lines[0]["amount_left"] == 1,
               "le journal : l'en-tête WITHDRAW_MANY, puis trois WITHDRAW", lines)
 
-        print("\n— Un sac plein arrête le lot —")
+        print("\n— Un refus de contexte arrête le lot, et le verdict le dit à part du premier refus —")
         a.command("@item %d %d" % (FILLER_ID, FILLER_COUNT), timeout=20)
-        filler = [p for p, s in bag_state(a).items() if s[0].startswith("%d +0" % FILLER_ID) and s[1] == 0][:1]
-        v = many(CMD_DEPOSIT_MANY, [p + 2 for p in filler])
-        check(v["result"] == "OK" and v["count"] == 1, "une case libérée en rangeant un Cutter", v)
-        v = many(CMD_WITHDRAW_MANY, [knife_nos[3], sword_no, hood_no])
-        check(v["result"] == "INVENTORY_FULL" and v["piece_no"] == 2 and v["count"] == 1 and v["remaining"] == 2 and v["gone"] == [knife_nos[3]],
-              "une case pour trois pièces : la première sort, INVENTORY_FULL en 2e, 2 non faites", v)
+        cutter = "%d +0" % FILLER_ID
+        filler = [p for p, s in bag_state(a).items() if s[0].startswith(cutter) and s[1] == 0][:2]
+        forged = forge_next_piece(cur)
+        mark = log_last_id(cur)
+        v = many(CMD_DEPOSIT_MANY, [1] + [p + 2 for p in filler])
+        bag = bag_state(a)
+        check(v["result"] == "ITEM_GONE" and many_stop(v) == (1, 2, "FAIL") and v["count"] == 0 and v["remaining"] == 3
+              and v["pieces"] == [] and all(bag.get(p, ("",))[0].startswith(cutter) for p in filler),
+              "une place hors du sac, puis un Cutter neuf dont le numéro est pris en base : ITEM_GONE en 1er, "
+              "le lot ARRÊTÉ en 2e sur FAIL, le 3e pas tenté", (v, many_stop(v)))
+        check(log_rows(cur, mark, USER_SHARED) == [], "rien de fait : ni en-tête ni ligne au journal", log_rows(cur, mark, USER_SHARED))
+        cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, forged))
+        v = many(CMD_DEPOSIT_MANY, [filler[0] + 2])
+        check(v["result"] == "OK" and v["count"] == 1 and v["piece_no"] == 0, "une case libérée en rangeant un Cutter : aucun refus, aucun arrêt", v)
+        v = many(CMD_WITHDRAW_MANY, [knife_nos[3], LOT19_UNKNOWN_PIECE, sword_no, hood_no])
+        check(v["result"] == "NO_PIECE" and many_stop(v) == (2, 3, "INVENTORY_FULL") and v["count"] == 1 and v["remaining"] == 3
+              and v["gone"] == [knife_nos[3]],
+              "une case pour quatre entrées, un numéro inconnu en 2e : NO_PIECE en 2e, le lot ARRÊTÉ en 3e sur INVENTORY_FULL",
+              (v, many_stop(v)))
+        v = many(CMD_WITHDRAW_MANY, [sword_no, hood_no])
+        check(v["result"] == "INVENTORY_FULL" and many_stop(v) == (1, 1, "INVENTORY_FULL") and v["count"] == 0 and v["remaining"] == 2,
+              "le sac plein dès la 1re entrée : INVENTORY_FULL, le premier refus et l'arrêt au même rang", (v, many_stop(v)))
         states = piece_states(cur)
         check(states.get(sword_no, (None,))[0] == 0 and states.get(hood_no, (None,))[0] == 0, "l'épée et la capuche restent rangées", states)
         a.command("@delitem %d %d" % (FILLER_ID, FILLER_COUNT), timeout=20)
