@@ -13,8 +13,9 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
   lot1      joue le scénario du lot 1 et vérifie chaque verdict, le sac et
             la table. Code de sortie 1 au moindre écart.
   lot2      joue le scénario du protocole : une liste de 3 000 pièces en
-            morceaux, les différences, les verdicts, les cibles forgées, la
-            cadence. Code de sortie 1 au moindre écart.
+            morceaux, au-dessus du plafond de la conf (1 000), qui part
+            entière et refuse les dépôts, les différences, les verdicts, les
+            cibles forgées, la cadence. Code de sortie 1 au moindre écart.
   lot3      joue le scénario des sets : composer, photographier, prendre,
             porter, ranger, d'un compte de jeu à l'autre. Code de sortie 1 au
             moindre écart.
@@ -85,13 +86,25 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             staff n'ouvre rien d'un costume fermé. Avec `--log`, la ligne de
             démarrage du map-server, ses comptes, et qu'elle reste unique. Se
             rejoue sans `prepare`.
+  lot19     l'étoile et la copie d'un set (lot 19 a) : un favori rangé à la
+            main garde son étoile, le retrait la rend au sac, FAVORITE change
+            la ligne d'une pièce rangée et l'objet du sac d'une pièce sortie
+            (0x0908 puis 0x0F7E, et `inventory` à la déconnexion), refuse une
+            pièce sortie ailleurs et une ligne changée sous la commande
+            (CHANGED_UNDER) ; « ranger le non porté » laisse le favori, porter
+            un set le sort étoilé ; SET_COPY recopie places, genre et job sans
+            créer de ligne, une place sortie ailleurs comprise, et refuse
+            NO_SET, BAD_NAME, SETS_FULL, y compris pour un set né sous la
+            copie. Remet le plafond des sets de la conf.
   lot4c-boot  `break` rend la table illisible, `restore` la rétablit : entre
             les deux, le map-server doit REFUSER de démarrer.
   lot4t-boot  la même résolution après un vrai démarrage : `pose` serveurs
             arrêtés, `check` une fois le map-server relancé.
   capture   joue un scénario court (ouvrir, ranger, retirer, jouer un set) et
             écrit dans le fichier donné chaque paquet émis et reçu sur la
-            liaison de carte, dans l'ordre : le client le rejoue.
+            liaison de carte, dans l'ordre : le client le rejoue. Avec
+            `--scenario lot19`, l'étoile (FAVORITE, sur une pièce rangée et
+            au sac) et la copie d'un set (SET_COPY), refus compris.
 
 Chaque scénario part d'un `prepare` neuf : il laisse les sacs et la table dans
 l'état où il finit.
@@ -162,6 +175,8 @@ FILLER_ID, FILLER_COUNT = 1202, 400  # des Cutter, un par case, plus que le sac 
 BOUND_ACCOUNT, BOUND_GUILD, BOUND_PARTY, BOUND_CHAR = 1, 2, 3, 4
 EQP_HAND_R = 2
 UID_BASE = 0x7A7A000000000000  # identifiants d'essai, hors de la plage char_id << 32
+# Les plafonds de la conf (conf/import/battle_conf.txt), que chaque scénario remet en partant.
+DEFAULT_MAX_PIECES, DEFAULT_MAX_COSTUMES = 1000, 3500
 
 # Le sac d'ArmTestA. Chaque ligne : (étiquette, colonnes de `inventory`).
 BAG = [
@@ -343,6 +358,7 @@ def parse_entry(data, offset=0):
      _option_count, options, refine, grade, item_flags) = ENTRY.unpack_from(data, offset)
     return dict(piece_no=piece_no, where=where, holder=holder, flags=flags, index=index, nameid=nameid, location=location,
                 wear=wear, cards=(c0, c1, c2, c3), refine=refine, grade=grade, identified=item_flags & 1,
+                favorite=(item_flags >> 2) & 1,  # Flag.PlaceETCTab, après IsIdentified et IsDamaged : l'étoile
                 options=[struct.unpack_from("<hhb", options, 5 * i) for i in range(5)])
 
 # Un set : set_no, kind, order, job, name, puis le piece_no de chaque place.
@@ -595,6 +611,7 @@ class Player:
                     verdict["sets_gone"] = [struct.unpack_from("<H", d, 4)[0] for o, d in before if o == ZC_ARMORY_SET_GONE]
                     verdict["set_lists"] = [d for o, d in before if o == ZC_ARMORY_SET_LIST]
                     verdict["trace"] = [p[0] for p in self.trace]
+                    verdict["frames"] = before
                     return verdict, packets, [p[0] for p in self.trace]
             raise TimeoutError("%s : pas de verdict pour la commande %d" % (self.name, cmd))
         finally:
@@ -815,7 +832,7 @@ def cmd_lot1(_args=None):
     line, _ = a.armory("put %d" % hood)
     check(verdict(line) == "FULL", "au plafond : FULL", line)
     check(len(rows(cur, USER_SHARED)) == 3, "la table tient toujours 3 lignes", rows(cur, USER_SHARED))
-    a.command("@setbattleflag armory_max_pieces 3000")
+    a.command("@setbattleflag armory_max_pieces %d" % DEFAULT_MAX_PIECES)
 
     print("\n— Retrait : la pièce revient identique —")
     line, _ = a.armory("take 999")
@@ -1098,7 +1115,10 @@ def cmd_lot2(_args=None):
     v, packets, _ = a.read_armory(99)
     check(v["result"] == "FAIL" and packets == [], "une commande inconnue : FAIL", v)
 
-    print("\n— La liste de %d pièces, en morceaux —" % SEED_COUNT)
+    # Le jeu d'essai dépasse le plafond des pièces de la conf : c'est l'armurerie d'un compte qui tenait plus
+    # que le plafond quand il a baissé. Rien ne s'y perd, la liste part entière, les retraits passent.
+    print("\n— La liste de %d pièces, en morceaux, au-dessus du plafond de %d —" % (SEED_COUNT, DEFAULT_MAX_PIECES))
+    check(SEED_COUNT > DEFAULT_MAX_PIECES, "le jeu d'essai dépasse le plafond des pièces de la conf", (SEED_COUNT, DEFAULT_MAX_PIECES))
     started = time.monotonic()
     v, start, entries, end, frames = a.open_armory()
     elapsed = time.monotonic() - started
@@ -1151,9 +1171,9 @@ def cmd_lot2(_args=None):
     print("     mesure : %d octets sur le fil (%d par pièce), reçus en %.0f ms ; zlib les ramènerait à %d (%.0f %%)"
           % (wire_bytes, ENTRY_SIZE, elapsed * 1000, packed, 100.0 * packed / len(blob)))
 
-    print("\n— Au plafond, et les cibles forgées —")
+    print("\n— Au-dessus du plafond, et les cibles forgées —")
     v, packets, _ = paced(a, CMD_DEPOSIT, sword + 2)
-    check(v["result"] == "FULL" and packets == [] and v["piece_no"] == 0, "déposer au plafond : FULL, sans différence", v)
+    check(v["result"] == "FULL" and packets == [] and v["piece_no"] == 0, "déposer au-dessus du plafond : FULL, sans différence", v)
     forged = [(0, "FAIL"), (1, "FAIL"), (65536 + sword + 2, "FAIL"), (0xFFFFFFFF, "FAIL"), (2 + 5000, "FAIL"),
               (rental + 2, "RENTAL"), (not_equipment + 2, None)]
     for arg, want in forged:
@@ -1185,6 +1205,11 @@ def cmd_lot2(_args=None):
     now = bag_state(a)
     taken_fields = [s[0] for s in now.values() if s[0].endswith(" u%d" % (SEED_UID + PIECE_TAKEN))]
     check(len(taken_fields) == 1, "la pièce est dans le sac", taken_fields)
+    v, packets, _ = paced(a, CMD_DEPOSIT, sword + 2)
+    check(v["result"] == "FULL" and packets == [] and count_rows(cur) == SEED_COUNT - 1,
+          "un retrait ne ramène pas sous le plafond : déposer reste FULL, et aucune ligne ne part", (v, count_rows(cur)))
+    # La place d'une pièce, pour la suite du scénario.
+    a.command("@setbattleflag armory_max_pieces %d" % SEED_COUNT)
 
     v, packets, trace = paced(a, CMD_DEPOSIT, sword + 2)
     check(v["result"] == "OK" and v["piece_no"] == SEED_COUNT + 1 and v["count"] == 1, "déposer l'épée : OK, numéro neuf %d" % (SEED_COUNT + 1), v)
@@ -1310,7 +1335,7 @@ def cmd_lot2(_args=None):
     time.sleep(1.1)
     v, packets, _ = a.armory_cmd(CMD_DEPOSIT_UNWORN)
     check(v["result"] == "FULL" and v["count"] == 0 and v["remaining"] == 3 and packets == [], "au plafond : FULL, les trois pièces restent au sac", v)
-    a.command("@setbattleflag armory_max_pieces 3000")
+    a.command("@setbattleflag armory_max_pieces %d" % DEFAULT_MAX_PIECES)
 
     print("\n— Fermer —")
     a.send_armory(CMD_CLOSE)
@@ -2134,7 +2159,7 @@ def cmd_lot4b(_args=None):
     a.command("@setbattleflag armory_max_pieces 1")
     v = deposit(a, "1201 +3")
     check(v["result"] == "FULL" and bag_place(a, "1201 +3")[1] == EQP_HAND_R, "au plafond, ranger la dague portée : FULL, et elle reste portée", (v["result"], bag_place(a, "1201 +3")))
-    a.command("@setbattleflag armory_max_pieces 3000")
+    a.command("@setbattleflag armory_max_pieces %d" % DEFAULT_MAX_PIECES)
     cur.execute("INSERT INTO `armory_piece` (`user_id`, `piece_no`, `state`, `nameid`, `identify`, `refine`, `unique_id`) VALUES (%s, %s, 0, 1201, 1, 3, %s)",
                 (USER_SHARED, forged_knife, knife_uid))
     mark = log_last_id(cur)
@@ -3705,48 +3730,67 @@ def cmd_capture(args):
     sword, shirt, hood = (next(w for f, w in bag.items() if f.startswith(p)) for p in ("1101 +7", "2301 +4", "2501 +1"))
     step("ouvrir", CMD_OPEN)
     no_sword = step("ranger l'épée (place du sac)", CMD_DEPOSIT, sword + 2)["piece_no"]
-    no_shirt = step("ranger la chemise", CMD_DEPOSIT, shirt + 2)["piece_no"]
-    no_hood = step("ranger la capuche", CMD_DEPOSIT, hood + 2)["piece_no"]
-    step("retirer la capuche, hors set : sa ligne part", CMD_WITHDRAW, no_hood)
-    hood = bag_place(a, "2501 +1")[0]
-    no_hood = step("la ranger de nouveau : numéro neuf", CMD_DEPOSIT, hood + 2)["piece_no"]
-    set_no = step("créer le set « Capture »", CMD_SET_CREATE, KIND_GENERAL, set_name("Capture"))["piece_no"]
-    step("poser l'épée à la place de l'arme", CMD_SET_PLACE, set_no | SLOT_WEAPON << 16, struct.pack("<I", no_sword))
-    step("poser la chemise à la place de l'armure", CMD_SET_PLACE, set_no | SLOT_ARMOR << 16, struct.pack("<I", no_shirt))
-    step("poser la capuche à la place de la cape", CMD_SET_PLACE, set_no | SLOT_GARMENT << 16, struct.pack("<I", no_hood))
-    step("retirer la capuche, qu'un set cite : sa ligne reste", CMD_WITHDRAW, no_hood)
-    step("la ranger par son numéro", CMD_DEPOSIT_PIECE, no_hood)
-    step("prendre le set", CMD_SET_TAKE, set_no, pace=SET_PACE_S)
-    step("ranger le set", CMD_SET_STORE, set_no, pace=SET_PACE_S)
-    step("prendre et porter, en rangeant ce qu'il remplace (la dague)", CMD_SET_WEAR, set_no | SET_WEAR_STORE_REPLACED, pace=SET_PACE_S)
-    step("créer « Photo » depuis ce que je porte", CMD_SET_CREATE, KIND_GENERAL | SET_CREATE_FROM_WORN, set_name("Photo"))
-    step("renommer le premier set « Chasse »", CMD_SET_RENAME, set_no, set_name("Chasse"))
-    step("ôter la capuche de sa place", CMD_SET_CLEAR, set_no | SLOT_GARMENT << 16)
-    step("ranger le set", CMD_SET_STORE, set_no, pace=SET_PACE_S)
-    step("supprimer « Chasse »", CMD_SET_DELETE, set_no)
-    step("un refus : prendre un set inconnu", CMD_SET_TAKE, 999, pace=SET_PACE_S)
+    if args.scenario == "lot19":
+        def piece(piece_no):
+            return struct.pack("<I", piece_no)
+
+        no_hood = step("ranger la capuche", CMD_DEPOSIT, hood + 2)["piece_no"]
+        step("étoiler la capuche rangée : sa ligne change", CMD_FAVORITE, 1, piece(no_hood))
+        step("l'étoiler encore : rien ne change", CMD_FAVORITE, 1, piece(no_hood))
+        step("ôter l'étoile de l'épée rangée", CMD_FAVORITE, 0, piece(no_sword))
+        set_no = step("créer le set « Etoiles »", CMD_SET_CREATE, KIND_GENERAL, set_name("Etoiles"))["piece_no"]
+        step("poser l'épée à la place de l'arme", CMD_SET_PLACE, set_no | SLOT_WEAPON << 16, piece(no_sword))
+        step("poser la capuche à la place de la cape", CMD_SET_PLACE, set_no | SLOT_GARMENT << 16, piece(no_hood))
+        step("retirer l'épée, qu'un set cite : elle est au sac", CMD_WITHDRAW, no_sword)
+        step("étoiler l'épée au sac : 0x0908 puis 0x0F7E", CMD_FAVORITE, 1, piece(no_sword))
+        step("la ranger par son numéro : sa ligne prend l'étoile", CMD_DEPOSIT_PIECE, no_sword)
+        step("copier « Etoiles » en « Etoiles (copie) »", CMD_SET_COPY, set_no, set_name("Etoiles (copie)"), pace=SET_PACE_S)
+        step("un refus : copier un set inconnu", CMD_SET_COPY, 999, set_name("Rien"), pace=SET_PACE_S)
+        step("un refus : étoiler une pièce inconnue", CMD_FAVORITE, 1, piece(999999))
+    else:
+        no_shirt = step("ranger la chemise", CMD_DEPOSIT, shirt + 2)["piece_no"]
+        no_hood = step("ranger la capuche", CMD_DEPOSIT, hood + 2)["piece_no"]
+        step("retirer la capuche, hors set : sa ligne part", CMD_WITHDRAW, no_hood)
+        hood = bag_place(a, "2501 +1")[0]
+        no_hood = step("la ranger de nouveau : numéro neuf", CMD_DEPOSIT, hood + 2)["piece_no"]
+        set_no = step("créer le set « Capture »", CMD_SET_CREATE, KIND_GENERAL, set_name("Capture"))["piece_no"]
+        step("poser l'épée à la place de l'arme", CMD_SET_PLACE, set_no | SLOT_WEAPON << 16, struct.pack("<I", no_sword))
+        step("poser la chemise à la place de l'armure", CMD_SET_PLACE, set_no | SLOT_ARMOR << 16, struct.pack("<I", no_shirt))
+        step("poser la capuche à la place de la cape", CMD_SET_PLACE, set_no | SLOT_GARMENT << 16, struct.pack("<I", no_hood))
+        step("retirer la capuche, qu'un set cite : sa ligne reste", CMD_WITHDRAW, no_hood)
+        step("la ranger par son numéro", CMD_DEPOSIT_PIECE, no_hood)
+        step("prendre le set", CMD_SET_TAKE, set_no, pace=SET_PACE_S)
+        step("ranger le set", CMD_SET_STORE, set_no, pace=SET_PACE_S)
+        step("prendre et porter, en rangeant ce qu'il remplace (la dague)", CMD_SET_WEAR, set_no | SET_WEAR_STORE_REPLACED, pace=SET_PACE_S)
+        step("créer « Photo » depuis ce que je porte", CMD_SET_CREATE, KIND_GENERAL | SET_CREATE_FROM_WORN, set_name("Photo"))
+        step("renommer le premier set « Chasse »", CMD_SET_RENAME, set_no, set_name("Chasse"))
+        step("ôter la capuche de sa place", CMD_SET_CLEAR, set_no | SLOT_GARMENT << 16)
+        step("ranger le set", CMD_SET_STORE, set_no, pace=SET_PACE_S)
+        step("supprimer « Chasse »", CMD_SET_DELETE, set_no)
+        step("un refus : prendre un set inconnu", CMD_SET_TAKE, 999, pace=SET_PACE_S)
     steps.append((len(capture), "fermer : aucune réponse"))
     a.send_armory(CMD_CLOSE)
     a.drain(1.0)
     time.sleep(2.0)
 
     settle(cur)
-    cur.execute("SELECT `piece_no`, `state`, `nameid`, `refine` FROM `armory_piece` WHERE `user_id` = %s ORDER BY `piece_no`", (USER_SHARED,))
+    cur.execute("SELECT `piece_no`, `state`, `nameid`, `refine`, `favorite` FROM `armory_piece` WHERE `user_id` = %s ORDER BY `piece_no`", (USER_SHARED,))
     pieces = list(cur.fetchall())
     sets = set_rows(cur)
     a.cut()
 
     lines = [
-        "# Capture de l'armurerie (lot 3) : tools/armory_bot.py capture, serveur d'essai local, base d'essai.",
+        "# Capture de l'armurerie (%s) : tools/armory_bot.py capture --scenario %s, serveur d'essai local, base d'essai."
+        % ("lot 19 a, l'étoile et la copie d'un set" if args.scenario == "lot19" else "lot 3", args.scenario),
         "# Liaison de carte d'un personnage d'essai, de l'entrée en carte à la fermeture de l'armurerie.",
         "# Une ligne par paquet, dans l'ordre : <sens> <opcode> <longueur> <octets en hexadécimal>.",
         "#   C : émis par le client. S : reçu du serveur. L'opcode d'un paquet émis est en clair.",
         "# Une ligne « # geste » précède le premier paquet de chaque geste.",
-        "# Le sac du personnage : épée 1101 +7, chemise 2301 +4, dague 1201 +3 portée, capuche 2501 +1, et ce que l'armurerie refuse.",
+        "# Le sac du personnage : épée 1101 +7 favorite, chemise 2301 +4, dague 1201 +3 portée, capuche 2501 +1, et ce que l'armurerie refuse.",
         "#",
         "# État final attendu, lu en base après le dernier geste :",
     ]
-    lines += ["#   pièce %d : %s, objet %d, +%d" % (p[0], "rangée" if p[1] == 0 else "sortie", p[2], p[3]) for p in pieces]
+    lines += ["#   pièce %d : %s, objet %d, +%d%s" % (p[0], "rangée" if p[1] == 0 else "sortie", p[2], p[3], ", étoilée" if p[4] else "") for p in pieces]
     lines += ["#   set %d : %r, genre %d, job %d, places %r" % (n, s["name"].decode("utf-8"), s["kind"], s["job"], s["slots"]) for n, s in sorted(sets.items())]
     lines.append("#")
     marks = dict()
@@ -4384,7 +4428,6 @@ def cmd_lot12(_args=None):
 
 # ── Lot 14 a : les deux plafonds ────────────────────────────────────────────
 
-DEFAULT_MAX_PIECES, DEFAULT_MAX_COSTUMES = 3000, 3500  # conf/import/battle_conf.txt
 MAX_CEILING = 5000  # ARMORY_MAX_PIECES_CEILING et ARMORY_MAX_COSTUMES_CEILING (armory.hpp)
 LOT14_COSTUMES = LOOK_BATCH[:5]  # cinq coiffes de costume, des objets distincts
 LOT14_PIECES, LOT14_COSTUME_CAP = 5, 3  # les plafonds bas du scénario
@@ -4955,6 +4998,380 @@ def cmd_lot15(args=None):
     return 1 if check.failed else 0
 
 
+# ── Lot 19 a : l'étoile et la copie d'un set ────────────────────────────────
+
+CMD_FAVORITE, CMD_SET_COPY = 15, 16
+LOG.update(FAVORITE=8, SET_COPY=18)
+LOG_NAMES.update({8: "FAVORITE", 18: "SET_COPY"})
+DEFAULT_MAX_SETS = 60  # conf/import/battle_conf.txt
+# ZC_INVENTORY_TAB : [type:2][place+2:2][favorite:1], l'étoile À L'ENVERS (0 pour un objet étoilé).
+ZC_INVENTORY_TAB = 0x0908
+# ZC_ITEM_PICKUP_ACK à ce PACKETVER : `favorite` suit les cinq options, 72 octets en tout.
+ZC_ITEM_PICKUP_ACK, PICKUP_ACK_SIZE, PICKUP_ACK_FAVORITE = 0x0B41, 72, 67
+LOT19_SWORD, LOT19_HOOD = "1101 +7 ", "2501 +1 "  # l'épée favorite et la capuche ordinaire du sac de `prepare`
+LOT19_UNKNOWN_PIECE, LOT19_UNKNOWN_SET = 999999, 4242
+LOT19_SWAPPED_UID = UID_BASE + 0x1900  # l'exemplaire qu'une ligne prend sous FAVORITE
+LOT19_FORGED_SET = 65000  # le set posé sous SET_COPY, loin des numéros que le compteur donne
+SAVE_WAIT_S = 10.0  # ce que le char-server a pour écrire le sac après une déconnexion
+
+
+def starred(state, place):
+    """L'objet de cette place du sac porte-t-il l'étoile ? (`f1` dans les champs de `@armory bag`)"""
+    return place in state and " f1 " in state[place][0] + " "
+
+
+def favorite_column(cur, piece_no):
+    """`armory_piece`.`favorite` de cette pièce, None sans ligne."""
+    settle(cur)
+    cur.execute("SELECT `favorite` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, piece_no))
+    row = cur.fetchone()
+    return None if row is None else row[0]
+
+
+def inventory_tabs(v):
+    """Les 0x0908 reçus avant le verdict : [(place du sac, étoile)], l'octet remis à l'endroit."""
+    return [(struct.unpack_from("<H", data, 2)[0] - 2, 1 - data[4]) for opcode, data in v["frames"] if opcode == ZC_INVENTORY_TAB]
+
+
+def pickup_stars(v):
+    """L'octet `favorite` de chaque accusé d'ajout au sac reçu avant le verdict."""
+    return [data[PICKUP_ACK_FAVORITE] if len(data) == PICKUP_ACK_SIZE else "taille %d" % len(data)
+            for opcode, data in v["frames"] if opcode == ZC_ITEM_PICKUP_ACK]
+
+
+def saved_star(cur, unique_id, wanted):
+    """`inventory`.`favorite` de cet exemplaire, attendu jusqu'à valoir `wanted` ; None sans ligne."""
+    deadline = time.monotonic() + SAVE_WAIT_S
+    while True:
+        cur.execute("SELECT `favorite` FROM `inventory` WHERE `unique_id` = %s", (unique_id,))
+        row = cur.fetchone()
+        value = None if row is None else row[0]
+        if value == wanted or time.monotonic() >= deadline:
+            return value
+        time.sleep(0.1)
+
+
+def under_forge(player, cmd, arg, tail, statement, params):
+    """Pose `statement` dans la base d'essai sans le valider, émet la commande, valide, et rend
+    (le verdict arrivé avant la validation, None s'il n'en est pas venu ; le verdict)."""
+    forge = pymysql.connect(charset="latin1", autocommit=False, **db_settings())
+    try:
+        fcur = forge.cursor()
+        fcur.execute("SELECT DATABASE()")
+        if fcur.fetchone()[0] != "rathena-test":
+            raise RuntimeError("la ligne forgée ne se pose que dans la base d'essai")
+        if fcur.execute(statement, params) != 1:
+            raise RuntimeError("la ligne forgée n'a pas été posée : %s" % statement)
+        body = struct.pack("<BI", cmd, arg & MASK32) + tail
+        player.send(CZ_ARMORY_CMD, struct.pack("<H", 4 + len(body)) + body)
+        # Tant que la ligne forgée n'est pas validée, l'écriture du serveur, qui la touche sous verrou, l'attend.
+        try:
+            early = player.read_armory(cmd, timeout=FORGE_HOLD_S)[0]
+        except TimeoutError:
+            early = None
+        forge.commit()
+        return early, early if early is not None else player.read_armory(cmd)[0]
+    finally:
+        forge.rollback()
+        forge.close()
+
+
+def cmd_lot19(_args=None):
+    """L'étoile et la copie d'un set (lot 19 a) : l'étoile suit la pièce entre le sac et l'armurerie, FAVORITE la pose
+    sur une pièce rangée ou au sac et refuse une pièce sortie ailleurs, et SET_COPY recopie un set sans créer de ligne."""
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    check = Check()
+
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+    b = None
+
+    def deposit(prefix):
+        place = bag_place(a, prefix)[0]
+        time.sleep(PACE_S)
+        return a.armory_cmd(CMD_DEPOSIT, (place if place is not None else 9000) + 2)[0]
+
+    def withdraw(player, piece_no):
+        time.sleep(PACE_S)
+        return player.armory_cmd(CMD_WITHDRAW, piece_no)[0]
+
+    def star(piece_no, arg):
+        time.sleep(PACE_S)
+        return a.set_cmd(CMD_FAVORITE, arg, struct.pack("<I", piece_no))
+
+    def set_gesture(cmd, arg, tail=b""):
+        time.sleep(SET_PACE_S)
+        return a.set_cmd(cmd, arg, tail)
+
+    def place_in(set_no, slot, piece_no):
+        time.sleep(PACE_S)
+        return a.set_cmd(CMD_SET_PLACE, set_no | slot << 16, struct.pack("<I", piece_no))
+
+    def stars_of(v):
+        return [e["favorite"] for e in v["pieces"]]
+
+    def favorite_lines(after_id):
+        return [(line["piece_no"], line["amount"], line["detail"]) for line in log_rows(cur, after_id, USER_SHARED) if line["name"] == "FAVORITE"]
+
+    try:
+        mark = log_last_id(cur)
+        v, _start, _entries, end, _frames = a.open_armory()
+        check(v["result"] == "OK" and end == 0, "ouvrir : OK, une armurerie vide", (v["result"], end))
+
+        print("\n— Un favori rangé à la main garde son étoile —")
+        sword_place = bag_place(a, LOT19_SWORD)[0]
+        check(sword_place is not None and starred(bag_state(a), sword_place), "l'épée du sac est favorite", sword_place)
+        v = deposit(LOT19_SWORD)
+        sword = v["piece_no"]
+        check(v["result"] == "OK" and stars_of(v) == [1], "la ranger : OK, sa différence porte l'étoile (PlaceETCTab)", v)
+        check(favorite_column(cur, sword) == 1 and bag_place(a, LOT19_SWORD)[0] is None,
+              "sa ligne : `favorite` = 1 ; le sac ne l'a plus", favorite_column(cur, sword))
+
+        print("\n— Le retrait la rend favorite au sac —")
+        v = withdraw(a, sword)
+        sword_place = bag_place(a, LOT19_SWORD)[0]
+        check(v["result"] == "OK" and pickup_stars(v) == [1], "la reprendre : OK, l'accusé d'ajout au sac dit « favorite »",
+              (v["result"], pickup_stars(v)))
+        check(sword_place is not None and starred(bag_state(a), sword_place) and v["gone"] == [sword],
+              "l'épée est au sac, favorite ; hors de tout set, sa ligne part", v["gone"])
+        v = deposit(LOT19_SWORD)
+        sword = v["piece_no"]
+        check(v["result"] == "OK" and stars_of(v) == [1] and favorite_column(cur, sword) == 1,
+              "la ranger de nouveau : l'étoile a fait l'aller-retour", v)
+
+        print("\n— FAVORITE sur une pièce rangée : sa ligne change —")
+        v = deposit(LOT19_HOOD)
+        hood = v["piece_no"]
+        check(v["result"] == "OK" and stars_of(v) == [0] and favorite_column(cur, hood) == 0, "une capuche ordinaire rangée : sans étoile", v)
+        v = star(hood, 1)
+        check(v["result"] == "OK" and v["count"] == 1 and v["piece_no"] == hood
+              and [(e["piece_no"], e["where"], e["favorite"]) for e in v["pieces"]] == [(hood, WHERE_STORED, 1)] and inventory_tabs(v) == [],
+              "l'étoiler : OK, un 0x0F7E étoilé, aucun 0x0908", v)
+        check(favorite_column(cur, hood) == 1, "sa ligne : `favorite` = 1", favorite_column(cur, hood))
+        v = star(hood, 1)
+        check(v["result"] == "OK" and v["count"] == 0 and v["pieces"] == [], "l'étoiler encore : OK, sans différence", v)
+        v = star(sword, 0)
+        check(v["result"] == "OK" and v["count"] == 1 and stars_of(v) == [0] and favorite_column(cur, sword) == 0,
+              "ôter l'étoile de l'épée rangée : OK, sa ligne passe à 0", (v, favorite_column(cur, sword)))
+        a.send_armory(CMD_CLOSE)
+        a.drain(0.5)
+        time.sleep(LOOKS_PACE_S)
+        v, _start, entries, _end, _frames = a.open_armory()
+        stars = {e["piece_no"]: e["favorite"] for e in entries}
+        check(v["result"] == "OK" and stars == {sword: 0, hood: 1}, "à la réouverture, la liste dit les deux étoiles", stars)
+        check(favorite_lines(mark) == [(hood, 1, 0), (sword, 0, 0)],
+              "le journal : une ligne FAVORITE par étoile changée, aucune pour l'étoile déjà là", favorite_lines(mark))
+
+        print("\n— La ligne changée entre la lecture et l'écriture : CHANGED_UNDER, l'étoile n'est pas écrite —")
+        sword_uid = row_of(cur, sword)[3]
+        mark = log_last_id(cur)
+        time.sleep(PACE_S)
+        early, v = under_forge(a, CMD_FAVORITE, 1, struct.pack("<I", sword),
+                               "UPDATE `armory_piece` SET `unique_id` = %s WHERE `user_id` = %s AND `piece_no` = %s",
+                               (LOT19_SWAPPED_UID, USER_SHARED, sword))
+        check(early is None, "tant que l'exemplaire changé n'est pas validé, aucun verdict : l'écriture de l'étoile l'attend", early)
+        check(v["result"] == "FAIL" and v["piece_no"] == sword and v["pieces"] == [] and inventory_tabs(v) == [],
+              "étoiler l'épée, son exemplaire changé sous la commande : FAIL, aucune différence", v)
+        lines = [(line["name"], line["piece_no"], line["detail"]) for line in log_rows(cur, mark, USER_SHARED)]
+        check(lines == [("CHANGED_UNDER", sword, LOG["FAVORITE"])] and favorite_column(cur, sword) == 0,
+              "le journal : CHANGED_UNDER, FAVORITE dans `detail`, aucune ligne FAVORITE ; la ligne n'a pas pris l'étoile",
+              (lines, favorite_column(cur, sword)))
+        cur.execute("UPDATE `armory_piece` SET `unique_id` = %s WHERE `user_id` = %s AND `piece_no` = %s", (sword_uid, USER_SHARED, sword))
+        check(row_of(cur, sword)[3] == sword_uid, "l'épée retrouve son exemplaire", row_of(cur, sword))
+
+        print("\n— Une pièce reprise hors de tout set n'a plus de numéro —")
+        v = withdraw(a, hood)
+        hood_place = bag_place(a, LOT19_HOOD)[0]
+        check(v["result"] == "OK" and hood_place is not None and starred(bag_state(a), hood_place),
+              "reprendre la capuche étoilée : elle arrive favorite au sac", v["result"])
+        v = star(hood, 0)
+        check(v["result"] == "NO_PIECE" and v["pieces"] == [] and starred(bag_state(a), hood_place),
+              "FAVORITE sur son ancien numéro : NO_PIECE, le sac n'a pas bougé", v)
+
+        print("\n— FAVORITE sur une pièce sortie, au sac : c'est l'objet du sac qui change —")
+        v = set_gesture(CMD_SET_CREATE, KIND_GENERAL, set_name("Favoris"))
+        favorites_set = v["piece_no"]
+        check(v["result"] == "OK" and favorites_set != 0, "un set « Favoris », fait pour aucun job", v)
+        v = place_in(favorites_set, SLOT_WEAPON, sword)
+        check(v["result"] == "OK" and v["sets"] and v["sets"][0]["pieces"][SLOT_WEAPON] == sword, "l'épée y tient la place de l'arme", v)
+        v = withdraw(a, sword)
+        sword_place = bag_place(a, LOT19_SWORD)[0]
+        check(v["result"] == "OK" and v["gone"] == [] and sword_place is not None and not starred(bag_state(a), sword_place),
+              "la reprendre : citée par le set, sa ligne reste ; au sac, sans étoile", v)
+        mark = log_last_id(cur)
+        v = star(sword, 1)
+        on_me = [(e["where"], e["index"], e["favorite"]) for e in v["pieces"]]
+        order = [opcode for opcode in v["trace"] if opcode in (ZC_INVENTORY_TAB, ZC_ARMORY_PIECE)]
+        check(v["result"] == "OK" and v["count"] == 1 and inventory_tabs(v) == [(sword_place, 1)]
+              and on_me == [(WHERE_ON_ME, sword_place + 2, 1)] and order == [ZC_INVENTORY_TAB, ZC_ARMORY_PIECE],
+              "l'étoiler : OK, un 0x0908 (son octet à 0 : étoilé) PUIS un 0x0F7E « au sac », étoilé", (inventory_tabs(v), on_me, order))
+        check(starred(bag_state(a), sword_place) and favorite_column(cur, sword) == 0,
+              "le sac porte l'étoile ; la ligne de la pièce sortie n'est pas écrite", favorite_column(cur, sword))
+        check(favorite_lines(mark) == [(sword, 1, 1)], "le journal : FAVORITE, `detail` 1, la pièce au sac", favorite_lines(mark))
+        v = star(sword, 0)
+        check(v["result"] == "OK" and inventory_tabs(v) == [(sword_place, 0)] and not starred(bag_state(a), sword_place),
+              "ôter l'étoile : un 0x0908 (son octet à 1), le sac ne l'a plus", inventory_tabs(v))
+        v = star(sword, 1)
+        check(v["result"] == "OK" and starred(bag_state(a), sword_place), "l'étoiler de nouveau", v["result"])
+        time.sleep(PACE_S)
+        v = a.armory_cmd(CMD_DEPOSIT_PIECE, sword)[0]
+        check(v["result"] == "OK" and stars_of(v) == [1] and favorite_column(cur, sword) == 1,
+              "la rendre à sa ligne : la ligne prend l'étoile que le sac lui avait donnée", (v, favorite_column(cur, sword)))
+
+        print("\n— Une pièce sortie ailleurs : PIECE_AWAY, et l'étoile qu'elle avait en sortant —")
+        a.send_armory(CMD_CLOSE)
+        a.drain(0.5)
+        b = Player(ACCOUNTS[1][0], ACCOUNTS[1][2], password, lengths)
+        v = b.open_armory()[0]
+        check(v["result"] == "OK", "ArmTestB, du même compte Moonlight, ouvre l'armurerie", v["result"])
+        v = withdraw(b, sword)
+        b_place = bag_place(b, LOT19_SWORD)[0]
+        check(v["result"] == "OK" and pickup_stars(v) == [1] and b_place is not None and starred(bag_state(b), b_place),
+              "ArmTestB reprend l'épée : elle arrive favorite dans SON sac", (v["result"], pickup_stars(v)))
+        b.send_armory(CMD_CLOSE)
+        b.drain(0.5)
+        time.sleep(LOOKS_PACE_S)
+        v, _start, entries, _end, _frames = a.open_armory()
+        away = next((e for e in entries if e["piece_no"] == sword), None)
+        check(v["result"] == "OK" and away is not None and away["where"] == WHERE_AWAY and away["favorite"] == 1,
+              "ArmTestA rouvre : l'épée est ailleurs, avec l'étoile qu'elle avait en sortant", away)
+        v = star(sword, 0)
+        check(v["result"] == "PIECE_AWAY" and v["pieces"] == [] and inventory_tabs(v) == [] and favorite_column(cur, sword) == 1,
+              "FAVORITE sur elle : PIECE_AWAY, sa ligne n'est pas écrite", (v, favorite_column(cur, sword)))
+
+        print("\n— « Ranger le non porté » laisse le favori au sac —")
+        time.sleep(1.1)
+        v = a.armory_cmd(CMD_DEPOSIT_UNWORN)[0]
+        hood_place = bag_place(a, LOT19_HOOD)[0]
+        check(v["result"] == "OK" and 2501 not in [e["nameid"] for e in v["pieces"]] and hood_place is not None and starred(bag_state(a), hood_place),
+              "le lot range ce qu'il accepte, et pas la capuche favorite", v)
+
+        print("\n— Un favori rangé à la main, puis porté avec son set : il sort étoilé —")
+        v = deposit(LOT19_HOOD)
+        hood = v["piece_no"]
+        check(v["result"] == "OK" and stars_of(v) == [1], "ranger la capuche favorite à la main : elle entre, étoilée", v)
+        v = place_in(favorites_set, SLOT_GARMENT, hood)
+        check(v["result"] == "OK", "elle tient la place de la cape du set", v)
+        v = set_gesture(CMD_SET_WEAR, favorites_set)
+        hood_place, hood_worn = bag_place(a, LOT19_HOOD)
+        check(v["result"] == "OK" and v["remaining"] == 1 and hood_place is not None and hood_worn != 0 and starred(bag_state(a), hood_place),
+              "porter le set : la capuche sort, portée, toujours favorite ; l'épée, ailleurs, est laissée", (v, hood_worn))
+
+        print("\n— Les refus de FAVORITE —")
+        v = star(LOT19_UNKNOWN_PIECE, 1)
+        check(v["result"] == "NO_PIECE" and v["piece_no"] == LOT19_UNKNOWN_PIECE, "un numéro inconnu : NO_PIECE, et le verdict le rend", v)
+        v = star(hood, 2)
+        check(v["result"] == "FAIL" and v["pieces"] == [] and inventory_tabs(v) == [], "`arg` 2 : FAIL, rien ne change", v)
+        time.sleep(PACE_S)
+        a.send_armory(CMD_FAVORITE, 1)
+        v = a.read_armory(CMD_FAVORITE)[0]
+        check(v["result"] == "FAIL", "une trame sans numéro de pièce : FAIL", v)
+
+        print("\n— Copier un set : les mêmes places, le même genre, le même job —")
+        v = set_gesture(CMD_SET_CREATE, KIND_GENERAL | SET_CREATE_FROM_WORN, set_name("Photo"))
+        photo = v["piece_no"]
+        sets = set_rows(cur)
+        check(v["result"] == "OK" and photo in sets and sets[photo]["job"] == JOB_NOVICE and len(sets[photo]["slots"]) >= 2,
+              "photographier ce que porte ArmTestA : un set fait pour le novice, au moins deux places", sets.get(photo))
+        rows_before = count_rows(cur)
+        mark = log_last_id(cur)
+        v = set_gesture(CMD_SET_COPY, photo, set_name("Photo"))
+        copy_no = v["piece_no"]
+        sets = set_rows(cur)
+        source, copied = sets.get(photo, {}), sets.get(copy_no, {})
+        sent = v["sets"][0] if v["sets"] else {}
+        check(v["result"] == "OK" and copy_no not in (0, photo) and v["count"] == len(source.get("slots", {})) and v["remaining"] == 0,
+              "copier « Photo » sous le même nom : OK, deux sets du même nom sont permis, le verdict compte les places", v)
+        check(copied.get("slots") == source.get("slots") and copied.get("order") == copy_no
+              and (copied.get("kind"), copied.get("job"), copied.get("name")) == (source.get("kind"), source.get("job"), source.get("name")),
+              "la copie en base : mêmes places, même genre, même job, en fin de grille", (source, copied))
+        check(sent.get("set_no") == copy_no and sent.get("pieces") == [source.get("slots", {}).get(s, 0) for s in range(SET_SLOTS)]
+              and (sent.get("kind"), sent.get("job"), sent.get("order")) == (source.get("kind"), source.get("job"), copy_no)
+              and v["set_sizes"] == [SET_SIZE + 4], "un 0x0F82 dit la copie telle qu'elle est écrite", sent)
+        check(count_rows(cur) == rows_before and v["pieces"] == [] and v["gone"] == [],
+              "aucune ligne de pièce n'est née ni partie", (rows_before, count_rows(cur)))
+        lines = [(line["name"], line["set_no"], line["detail"], line["amount"]) for line in log_rows(cur, mark, USER_SHARED)]
+        check(lines == [("SET_COPY", copy_no, photo, v["count"])], "le journal : SET_COPY, la source dans `detail`, les places dans `amount`", lines)
+
+        v = set_gesture(CMD_SET_COPY, favorites_set, set_name("Favoris (copie)"))
+        sets = set_rows(cur)
+        copied = sets.get(v["piece_no"], {})
+        check(v["result"] == "OK" and copied.get("slots") == sets.get(favorites_set, {}).get("slots")
+              and copied.get("slots", {}).get(SLOT_WEAPON) == sword and copied.get("job") == NO_JOB,
+              "copier « Favoris » : la place de l'épée, sortie chez ArmTestB, se recopie telle quelle", (sets.get(favorites_set), copied))
+        check(piece_states(cur).get(sword, (None,))[0] == 1 and count_rows(cur) == rows_before,
+              "l'épée reste sortie, et aucune ligne n'est née", piece_states(cur).get(sword))
+
+        print("\n— Les refus de SET_COPY —")
+        before = set_rows(cur)
+        v = set_gesture(CMD_SET_COPY, LOT19_UNKNOWN_SET, set_name("Rien"))
+        check(v["result"] == "NO_SET" and v["piece_no"] == 0 and v["sets"] == [], "un set inconnu : NO_SET", v)
+        v = set_gesture(CMD_SET_COPY, photo | 1 << 16, set_name("Rien"))
+        check(v["result"] == "NO_SET" and v["sets"] == [], "un numéro au-delà de 16 bits : NO_SET", v)
+        v = set_gesture(CMD_SET_COPY, photo, set_name("   "))
+        check(v["result"] == "BAD_NAME" and v["sets"] == [], "un nom blanc : BAD_NAME", v)
+        time.sleep(SET_PACE_S)
+        a.send_armory(CMD_SET_COPY, photo)
+        v = a.read_armory(CMD_SET_COPY)[0]
+        check(v["result"] == "FAIL" and v["sets"] == [], "une trame sans nom : FAIL", v)
+        a.command("@setbattleflag armory_max_sets %d" % len(before))
+        v = set_gesture(CMD_SET_COPY, photo, set_name("Une de trop"))
+        check(v["result"] == "SETS_FULL" and v["piece_no"] == 0 and v["sets"] == [], "au plafond des sets : SETS_FULL", v)
+
+        # Une place reste au compte que la copie lit d'abord ; un set né sous elle la prend avant son écriture.
+        a.command("@setbattleflag armory_max_sets %d" % (len(before) + 1))
+        time.sleep(SET_PACE_S)
+        early, v = under_forge(a, CMD_SET_COPY, photo, set_name("Une de trop"),
+                               "INSERT INTO `armory_set` (`user_id`, `set_no`, `name`) VALUES (%s, %s, 'Forge')",
+                               (USER_SHARED, LOT19_FORGED_SET))
+        check(early is None, "un set posé sans être validé : la copie, qui compte les sets sous verrou, l'attend", early)
+        check(v["result"] == "SETS_FULL" and v["piece_no"] == 0 and v["sets"] == [],
+              "la garde de l'écriture juge de nouveau : SETS_FULL, la dernière place prise sous la copie", v)
+        check(sorted(set_rows(cur)) == sorted(list(before) + [LOT19_FORGED_SET]),
+              "en base, le seul set posé : la copie n'a rien laissé", sorted(set_rows(cur)))
+        cur.execute("DELETE FROM `armory_set` WHERE `user_id` = %s AND `set_no` = %s", (USER_SHARED, LOT19_FORGED_SET))
+        check(set_rows(cur) == before, "aucun refus n'a laissé de set", sorted(set_rows(cur)))
+
+        print("\n— Sans l'armurerie, pas d'étoile —")
+        hood_place = bag_place(a, LOT19_HOOD)[0]
+        v = star(hood, 0)
+        check(v["result"] == "OK" and v["count"] == 1 and inventory_tabs(v) == [(hood_place, 0)],
+              "ôter l'étoile de la capuche portée, armurerie ouverte : OK, un 0x0908", v)
+        v = star(hood, 1)
+        check(v["result"] == "OK" and v["count"] == 1 and inventory_tabs(v) == [(hood_place, 1)] and starred(bag_state(a), hood_place),
+              "la lui rendre par FAVORITE : OK, un 0x0908", v)
+        a.send_armory(CMD_CLOSE)
+        a.drain(0.5)
+        v = star(hood, 0)
+        check(v["result"] == "NOT_OPEN" and v["pieces"] == [] and inventory_tabs(v) == [] and starred(bag_state(a), hood_place),
+              "FAVORITE armurerie fermée : NOT_OPEN, la capuche garde son étoile", v)
+
+        # Le sac de `prepare` la tenait sans étoile : la ligne `inventory` ne la porte que si la sauvegarde l'a écrite.
+        print("\n— L'étoile posée au sac suit dans `inventory` quand le sac est sauvegardé —")
+        hood_uid = re.search(r" u(\d+)$", bag_state(a).get(hood_place, ("",))[0])
+        hood_uid = int(hood_uid.group(1)) if hood_uid else None
+        a.command("@setbattleflag armory_max_sets %d" % DEFAULT_MAX_SETS)
+        # La déconnexion sauvegarde le sac (CSAVE_INVENTORY) ; @save ne sauvegarde que le personnage.
+        a.cut()
+        a = None
+        saved = saved_star(cur, hood_uid, 1) if hood_uid else None
+        check(saved == 1, "ArmTestA déconnecté : la ligne `inventory` de la capuche porte l'étoile", (hood_uid, saved))
+    finally:
+        if a is not None:
+            a.command("@setbattleflag armory_max_sets %d" % DEFAULT_MAX_SETS)
+        if b is not None:
+            b.cut()
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -4974,6 +5391,7 @@ def main():
     album = sub.add_parser("lot15")
     album.add_argument("--log", help="la sortie du map-server, pour lire sa ligne de démarrage")
     album.set_defaults(func=cmd_lot15)
+    sub.add_parser("lot19").set_defaults(func=cmd_lot19)
     family_boot = sub.add_parser("lot14-boot")
     family_boot.add_argument("stage", choices=("break", "restore", "check"))
     family_boot.set_defaults(func=cmd_lot14_boot)
@@ -4985,6 +5403,8 @@ def main():
     boot.set_defaults(func=cmd_lot4t_boot)
     capture = sub.add_parser("capture")
     capture.add_argument("path", help="le fichier où écrire la capture, hors des dépôts")
+    capture.add_argument("--scenario", choices=("lot3", "lot19"), default="lot3",
+                         help="lot3 : ranger, retirer, jouer un set ; lot19 : l'étoile et la copie d'un set")
     capture.set_defaults(func=cmd_capture)
     sub.add_parser("clean").set_defaults(func=cmd_clean)
     args = parser.parse_args()

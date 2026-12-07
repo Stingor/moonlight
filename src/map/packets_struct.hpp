@@ -6370,6 +6370,8 @@ enum e_moonlight_armory_cmd : uint8 {
 	MOONLIGHT_ARMORY_CMD_SET_WEAR,       ///< arg = set_no | MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ; les mêmes, puis le personnage porte le set
 	MOONLIGHT_ARMORY_CMD_SET_STORE,      ///< arg = set_no ; ce que l'émetteur a du set, porté ou au sac, retourne à l'armurerie
 	MOONLIGHT_ARMORY_CMD_LOOKS,          ///< recevoir la collection de looks ; `arg` ignoré, à 0
+	MOONLIGHT_ARMORY_CMD_FAVORITE,       ///< arg = 1 poser l'étoile, 0 la retirer ; suivi de piece_no:4, la pièce
+	MOONLIGHT_ARMORY_CMD_SET_COPY,       ///< arg = set_no du set copié ; suivi de name[24], le nom de la copie
 	MOONLIGHT_ARMORY_CMD_MAX,
 };
 
@@ -6428,8 +6430,33 @@ enum e_moonlight_armory_entry_flag : uint8 {
 //   basse, 1 arme, 2 cape, 3 accessoire, 4 armure, 5 bouclier, 6 chaussures,
 //   7 accessoire, 8 coiffe haute, 9 coiffe du milieu). L'étage Costume n'a que
 //   les places 0, 2, 8 et 9.
-//   SET_CREATE et SET_RENAME portent le nom à la suite (33 octets en tout),
-//   SET_PLACE le numéro de la pièce (13 octets).
+//   SET_CREATE, SET_RENAME et SET_COPY portent le nom à la suite (33 octets
+//   en tout), SET_PLACE et FAVORITE le numéro de la pièce (13 octets).
+//   SET_COPY recopie le set `arg` sous ce nom : même genre, même job, mêmes
+//   pièces à chaque place, en fin de grille. Aucune ligne de pièce ne naît ;
+//   une place dont la pièce est sortie, ou disparue, se recopie telle quelle.
+//   Deux sets du même nom sont permis. Refus : BAD_NAME, NO_SET, SETS_FULL.
+//   Une copie faite reçoit un 0x0F82, puis son verdict.
+//
+// L'étoile (FAVORITE) :
+//   L'étoile d'une pièce est le drapeau favori de l'objet, celui du sac et du
+//   storage. Elle se lit dans l'entrée, `item.Flag.PlaceETCTab` : pour une
+//   pièce WHERE_ON_ME celle de l'objet du sac, sinon celle de la ligne. Une
+//   pièce WHERE_AWAY montre l'étoile qu'elle avait en sortant. Elle suit la
+//   pièce : un dépôt explicite range un favori avec son étoile, un retrait le
+//   rend favori au sac (0x0B41 `favorite`). DEPOSIT_UNWORN et les pièces que
+//   SET_WEAR remplace laissent les favoris au sac ; SET_STORE range ceux du set.
+//   FAVORITE sur une pièce rangée change sa ligne ; sur une pièce WHERE_ON_ME,
+//   l'objet du sac, comme 0x0907, et le serveur l'envoie aussi en 0x0908.
+//   ⚠ 0x0907 et 0x0908 disent l'étoile À L'ENVERS : leur octet `favorite`
+//   vaut 0 pour un objet étoilé, 1 pour un objet ordinaire.
+//   Une étoile changée reçoit un 0x0F7E (après le 0x0908), puis son verdict ;
+//   une étoile déjà dans l'état demandé ne reçoit que le verdict. Refus :
+//   UNAVAILABLE (armurerie coupée), NO_ACCOUNT, NOT_OPEN, NO_PIECE (inconnue,
+//   ou reprise et citée par aucun set), PIECE_AWAY (sortie ailleurs, ou à
+//   trancher), FAIL (`arg` > 1, trame courte, la base, ou la ligne changée
+//   sous la commande).
+//   Ni un échange en cours ni l'absence du char-server ne la refusent.
 //   SET_TAKE et SET_WEAR refusent D'UN BLOC si les cases libres ou le poids
 //   manquent (INVENTORY_FULL, OVERWEIGHT) : rien ne bouge. Une pièce absente,
 //   ou que le personnage ne peut pas porter, n'empêche pas le reste : elle se
@@ -6479,6 +6506,8 @@ struct PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece {
 //                 comme dans les trames d'objets ; 0 sinon.
 //     WearState : pour WHERE_ON_ME, où elle est portée ; 0 sinon.
 //     location  : les emplacements où CE personnage la porterait.
+//     Flag.PlaceETCTab : l'étoile de la pièce, le bit 2 (0x04) du dernier
+//                 octet, après IsIdentified et IsDamaged (voir FAVORITE au 0x0F7A).
 //     Pour WHERE_ON_ME, l'objet est celui du SAC à l'instant de l'envoi, pas
 //     celui que la ligne gardait.
 //   ⚠ `index` et `WearState` sont une photo : le serveur ne les renvoie pas
@@ -6567,9 +6596,11 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //   cmd, arg  : la commande jugée et son argument, rendus tels quels.
 //   result    : e_armory_result (armory.hpp), 0 = fait.
 //   piece_no  : la pièce du geste, 0 s'il n'en a pas (ouverture, lot, refus
-//               d'un dépôt par place). Pour une commande de set, le NUMÉRO DU
-//               SET : celui que SET_CREATE vient de créer, celui visé sinon ;
-//               0 après un refus de SET_CREATE. SET_WEAR y ajoute, au-dessus
+//               d'un dépôt par place) ; pour FAVORITE, la pièce visée, refus
+//               compris, mais 0 si `arg` > 1 ou si la trame est trop courte
+//               pour porter `piece_no` (la pièce n'est alors pas lue). Pour une commande de set, le NUMÉRO DU SET : celui
+//               que SET_CREATE ou SET_COPY vient de créer, celui visé sinon ;
+//               0 après un refus de SET_CREATE ou de SET_COPY. SET_WEAR y ajoute, au-dessus
 //               de ses 16 bits, les pièces remplacées restées au sac et ce
 //               qui les a retenues (MOONLIGHT_ARMORY_SET_WEAR_KEPT_SHIFT et
 //               _KEPT_RESULT_SHIFT, qui disent l'ordre des raisons). Une
@@ -6577,9 +6608,10 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_PIECE_GONE, 0x0f7f);
 //               pas.
 //   count     : OPEN, les entrées de la liste ; DEPOSIT_UNWORN, les pièces
 //               rangées par ce lot ; 1 pour un dépôt ou un retrait fait ;
-//               SET_CREATE, les places photographiées ; SET_TAKE, SET_WEAR et
-//               SET_STORE, les pièces que le geste a déplacées ou habillées ;
-//               0 sinon.
+//               SET_CREATE, les places photographiées ; SET_COPY, les places
+//               recopiées ; SET_TAKE, SET_WEAR et SET_STORE, les pièces que le
+//               geste a déplacées ou habillées ; FAVORITE, 1 si l'étoile a
+//               changé ; 0 sinon.
 //   remaining : DEPOSIT_UNWORN, les pièces acceptables restées au sac ;
 //               SET_CREATE, les pièces portées que l'armurerie refuse ;
 //               SET_TAKE, SET_WEAR et SET_STORE, les pièces du set que le

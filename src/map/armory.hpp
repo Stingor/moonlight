@@ -404,6 +404,9 @@ e_armory_result armory_set_list( map_session_data* sd, std::vector<s_armory_set>
  *   Costume ne photographie que l'étage Costume. Une pièce que l'armurerie
  *   refuse (location, pièce liée) n'entre pas dans le set et se compte dans
  *   `changes.left`.
+ *
+ * Le set et ses places s'écrivent en une transaction : un refus n'en laisse
+ * rien, et les lignes que la photographie a fait naître repartent.
  * @param set reçoit le set tel qu'il est en base
  */
 e_armory_result armory_set_create( map_session_data* sd, const char* raw_name, size_t raw_name_len, uint8 kind, bool from_worn, s_armory_set& set, s_armory_set_changes& changes );
@@ -461,8 +464,53 @@ e_armory_result armory_set_wear( map_session_data* sd, uint16 set_no, bool store
 
 /// Range ce que la session a du set : les pièces portées et celles du sac.
 /// ARMORY_EQUIP_LOCKED, sans rien ranger, si l'une est portée et ne peut pas
-/// être retirée.
+/// être retirée. Une pièce favorite du set se range aussi : le geste la nomme.
 e_armory_result armory_set_store( map_session_data* sd, uint16 set_no, s_armory_set_changes& changes );
+
+/**
+ * Copie le set `source_no` sous un nouveau nom : le même genre, le même job,
+ * les mêmes numéros de pièce à chaque place, au bout de la grille. Aucune
+ * ligne de pièce ne naît : une pièce peut tenir une place dans plusieurs sets.
+ * Une place dont la pièce est sortie, chez la session ou ailleurs, ou dont la
+ * ligne a disparu se recopie telle quelle.
+ *
+ * Deux sets du même nom sont permis, comme pour armory_set_create(). Refus,
+ * dans cet ordre : ceux du verrou (armory_gate), ARMORY_BAD_NAME,
+ * ARMORY_NO_SET (la source n'existe pas), ARMORY_SETS_FULL (jugé de nouveau
+ * dans la requête qui écrit le set), ARMORY_FAIL (la base). La copie et ses
+ * places s'écrivent en une transaction : un refus ne laisse aucun set.
+ *
+ * @param set reçoit la copie telle qu'elle est écrite
+ * @param placed reçoit le nombre de places tenues de la copie
+ */
+e_armory_result armory_set_copy( map_session_data* sd, uint16 source_no, const char* raw_name, size_t raw_name_len, s_armory_set& set, uint16& placed );
+
+/**
+ * Pose ou retire l'étoile de la pièce `piece_no`. L'étoile est le drapeau
+ * `favorite` de l'objet : celui du sac (`inventory`.`favorite`) et du storage
+ * (`storage`.`favorite`), que l'armurerie garde dans `armory_piece`.`favorite`.
+ * Elle suit la pièce dans les deux sens : un dépôt l'écrit depuis le sac, un
+ * retrait la rend au sac.
+ *
+ * - Pièce RANGÉE (ou que la session vient de ranger) : sa ligne change.
+ * - Pièce SORTIE et au sac de la session : c'est l'objet du sac qui change,
+ *   comme par le paquet 0x0907 ; `bag_index` reçoit sa place, et l'appelant
+ *   le dit au client par 0x0908. ⚠ Ces deux paquets disent l'étoile À
+ *   L'ENVERS : leur octet `favorite` vaut 0 pour une pièce étoilée.
+ * - Pièce sortie ailleurs, ou à trancher : ARMORY_PIECE_AWAY. Sa ligne garde
+ *   l'étoile qu'elle avait en sortant ; elle ne change pas.
+ *
+ * Une étoile ne déplace rien : ni un échange en cours (ARMORY_BUSY) ni
+ * l'absence du char-server ne l'empêchent, comme pour 0x0907. Il faut tenir
+ * l'armurerie (ARMORY_NOT_OPEN). Un numéro inconnu, ou celui d'une pièce
+ * reprise que plus aucun set ne cite, rend ARMORY_NO_PIECE. Poser une étoile
+ * déjà là rend ARMORY_OK, sans rien écrire.
+ *
+ * @param piece reçoit la ligne telle que la session la voit, l'étoile à jour
+ * @param changed reçoit vrai si l'étoile a changé
+ * @param bag_index reçoit la place du sac qui a changé, -1 si aucune
+ */
+e_armory_result armory_favorite( map_session_data* sd, uint32 piece_no, bool favorite, s_armory_piece& piece, bool& changed, int16& bag_index );
 
 /**
  * ── LE JOURNAL ──────────────────────────────────────────────────────────────
@@ -488,6 +536,7 @@ enum e_armory_log_action : uint8 {
 	ARMORY_LOG_REGISTERED = 5,      ///< une pièce portée reçoit une ligne « sortie », sans bouger (photographie)
 	ARMORY_LOG_DEPOSIT_UNWORN = 6,  ///< un lot de « ranger l'équipement non porté » : `amount` rangées, `amount_left` restées
 	ARMORY_LOG_LOOK = 7,            ///< la pièce rangée ouvre un look de la collection ; `detail` : l'objet qui représente le look
+	ARMORY_LOG_FAVORITE = 8,        ///< l'étoile d'une pièce change ; `amount` 1 posée, 0 retirée ; `detail` 1 : la pièce est au sac de l'auteur
 	ARMORY_LOG_SET_CREATE = 10,     ///< `detail` : le genre, + 256 si photographié ; `amount` places tenues
 	ARMORY_LOG_SET_RENAME = 11,     ///< `set_name` le nouveau nom, `set_name_was` l'ancien
 	ARMORY_LOG_SET_DELETE = 12,
@@ -496,6 +545,7 @@ enum e_armory_log_action : uint8 {
 	ARMORY_LOG_SET_TAKE = 15,       ///< en-tête : `amount` pièces déplacées, `amount_left` laissées
 	ARMORY_LOG_SET_WEAR = 16,       ///< en-tête ; `detail` 1 : « ranger ce que je retire »
 	ARMORY_LOG_SET_STORE = 17,      ///< en-tête
+	ARMORY_LOG_SET_COPY = 18,       ///< `set_no` et `set_name` la copie ; `detail` : le set copié ; `amount` places recopiées
 	ARMORY_LOG_STAFF_LIST = 20,     ///< le staff lit l'armurerie d'un joueur ; `amount` pièces, `amount_left` sets
 	ARMORY_LOG_STAFF_LOG = 21,      ///< le staff lit le journal d'un joueur ; `amount` lignes
 	ARMORY_LOG_STAFF_RESTORE = 22,  ///< en-tête : le staff rend au storage `amount` pièces, `amount_left` restent

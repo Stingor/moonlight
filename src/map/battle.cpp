@@ -8760,7 +8760,7 @@ static const struct _battle_data {
 	{ "area_size",                          &battle_config.area_size,                       14,     0,      INT_MAX,        },
 	{ "moonclient_area_size",               &battle_config.moonclient_area_size,            40,     0,      128,            },
 	{ "moonclient_style_atelier",           &battle_config.moonclient_style_atelier,        0,      0,      1,              },
-	{ "armory_max_pieces",                  &battle_config.armory_max_pieces,               3000,   0,      ARMORY_MAX_PIECES_CEILING,      }, // [Stingor]
+	{ "armory_max_pieces",                  &battle_config.armory_max_pieces,               1000,   0,     ARMORY_MAX_PIECES_CEILING,      }, // [Stingor]
 	{ "armory_max_costumes",                &battle_config.armory_max_costumes,             3500,   0,      ARMORY_MAX_COSTUMES_CEILING,    }, // [Stingor]
 	{ "armory_max_sets",                    &battle_config.armory_max_sets,                 60,     0,      250,            },
 	{ "script_reissue_unique_id",           &battle_config.script_reissue_unique_id,        1,      0,      1,              },

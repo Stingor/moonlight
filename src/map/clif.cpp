@@ -10744,6 +10744,10 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
 		case MOONLIGHT_ARMORY_CMD_WITHDRAW:      // lecture, ligne sortie, ligne supprimée, journal
 		case MOONLIGHT_ARMORY_CMD_SET_RENAME:
 			return 4;
+		case MOONLIGHT_ARMORY_CMD_FAVORITE:       // lecture, l'étoile écrite (rien pour une pièce au sac), journal
+			return 3;
+		case MOONLIGHT_ARMORY_CMD_SET_COPY:       // la source et ses places, le compte, un numéro, le témoin, la transaction (le set, ses places, la validation), journal
+			return 10;
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT:        // lecture, numéro, ligne, journal
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
 			return 4 + LOOKS;
@@ -10753,8 +10757,8 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg ){
 			return 7;
 		case MOONLIGHT_ARMORY_CMD_SET_PLACE:      // le set lu deux fois, la pièce, deux écritures, une ligne supprimée, journal
 			return 9;
-		case MOONLIGHT_ARMORY_CMD_SET_CREATE:     // photographié : une lecture, un numéro et une écriture pour toutes les pièces portées, une relecture si un plafond la refuse
-			return ( arg & MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN ) != 0 ? 12 : 6;
+		case MOONLIGHT_ARMORY_CMD_SET_CREATE:     // photographié : une lecture, un numéro et une écriture pour toutes les pièces portées, une relecture si un plafond la refuse ; puis le témoin et la transaction
+			return ( arg & MOONLIGHT_ARMORY_SET_CREATE_FROM_WORN ) != 0 ? 15 : 9;
 		case MOONLIGHT_ARMORY_CMD_SET_TAKE:       // une écriture par pièce, et cinq requêtes autour
 			return 20;
 		case MOONLIGHT_ARMORY_CMD_SET_STORE:
@@ -10809,6 +10813,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 		case MOONLIGHT_ARMORY_CMD_SET_RENAME:
 		case MOONLIGHT_ARMORY_CMD_SET_PLACE:
 		case MOONLIGHT_ARMORY_CMD_SET_CLEAR:
+		case MOONLIGHT_ARMORY_CMD_FAVORITE:
 			family = MOONLIGHT_THROTTLE_ARMORY;
 			break;
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN:
@@ -10817,6 +10822,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 		// Créer un set depuis ce qui est porté inscrit jusqu'à vingt pièces, en
 		// supprimer un retire autant de lignes : le coût d'un geste de set.
 		case MOONLIGHT_ARMORY_CMD_SET_CREATE:
+		case MOONLIGHT_ARMORY_CMD_SET_COPY:
 		case MOONLIGHT_ARMORY_CMD_SET_DELETE:
 		case MOONLIGHT_ARMORY_CMD_SET_TAKE:
 		case MOONLIGHT_ARMORY_CMD_SET_WEAR:
@@ -10966,6 +10972,53 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 
 			clif_moonclient_armory_verdict( *sd, cmd, result, arg, result == ARMORY_OK ? set.set_no : ( cmd == MOONLIGHT_ARMORY_CMD_SET_RENAME ? set_no : 0 ),
 				changes.moved, changes.left );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_SET_COPY: {
+			s_armory_set set = {};
+			uint16 placed = 0;
+			e_armory_result result = ARMORY_FAIL;
+
+			// Le nom se lit dans la trame, et seulement si elle le porte entier.
+			if( packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_name ) ){
+				const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name* named = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name*>( RFIFOP( fd, 0 ) );
+
+				result = arg > UINT16_MAX ? ARMORY_NO_SET : armory_set_copy( sd, set_no, named->name, sizeof( named->name ), set, placed );
+			}
+
+			if( result == ARMORY_OK ){
+				clif_moonclient_armory_set( *sd, set );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, result == ARMORY_OK ? set.set_no : 0, placed );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_FAVORITE: {
+			s_armory_piece piece = {};
+			bool changed = false;
+			int16 bag_index = -1;
+			uint32 piece_no = 0;
+			e_armory_result result = ARMORY_FAIL;
+
+			// `arg` vaut 1 pour poser l'étoile, 0 pour la retirer ; rien d'autre.
+			if( arg <= 1 && packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece ) ){
+				piece_no = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( RFIFOP( fd, 0 ) )->piece_no;
+				result = armory_favorite( sd, piece_no, arg == 1, piece, changed, bag_index );
+			}
+
+			if( result == ARMORY_OK && changed ){
+				// Le sac d'abord, par la trame que le client suit déjà (0x0908,
+				// l'étoile À L'ENVERS), puis la différence de l'armurerie.
+				if( bag_index >= 0 ){
+					clif_favorite_item( *sd, static_cast<uint16>( bag_index ) );
+				}
+
+				clif_moonclient_armory_piece( *sd, piece );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, piece_no, result == ARMORY_OK && changed ? 1 : 0 );
 			break;
 		}
 

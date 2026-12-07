@@ -276,7 +276,7 @@ def run_pass(args):
     check(v["result"] == "OK", "elle se range de nouveau", v["result"])
     expected.append(("DEPOSIT", v["piece_no"], 0))
     p.send_armory(bot.CMD_CLOSE)
-    p.command("@setbattleflag armory_max_pieces 3000")
+    p.command("@setbattleflag armory_max_pieces %d" % bot.DEFAULT_MAX_PIECES)
     p.drain(0.5)
     p.cut()
     time.sleep(3.0)  # le char-server écrit le sac à la déconnexion
