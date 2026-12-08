@@ -1848,6 +1848,21 @@ bool pc_can_wear( const map_session_data* sd, const item_data* item ){
 	return pc_job_can_use_item( sd, item ) && pc_isItemClass( sd, item );
 }
 
+// [Stingor] Les refus de pc_can_wear qui tiennent au job seul.
+bool pc_job_can_wear( const map_session_data* sd, const item_data* item ){
+	nullpo_retr( false, sd );
+
+	if( item == nullptr ){
+		return false;
+	}
+
+	if( pc_has_permission( sd, PC_PERM_USE_ALL_EQUIPMENT ) ){
+		return true;
+	}
+
+	return pc_job_can_use_item( sd, item ) && pc_isItemClass( sd, item );
+}
+
 /**
  * Performs some special modifications to a player's last point location,
  * if the map has a nosave mapflag or if the map was an instance.
@@ -2684,6 +2699,7 @@ void pc_reg_received(map_session_data *sd)
 	pc_ignorechat_load(sd); // @ignore : liste des personnages dont le chat est masqué
 	card_album_load(sd); // Album de cartes : les emplacements débloqués du compte
 	armory_look_load(sd); // [Stingor] Collection de looks : les looks acquis du compte Moonlight
+	armory_wardrobe_load(sd); // [Stingor] Garde-robe : les looks que ce personnage porte
 	storage_partition_load(sd); // [Stingor] lot 5 ter : les partitions du coffre
 	// MVP tracker : index de diffusion. Un même compte Moonlight peut avoir
 	// plusieurs comptes de jeu connectés, d'où un vecteur et non un pointeur.
@@ -11754,6 +11770,9 @@ bool pc_jobchange(map_session_data *sd,int32 job, char upper)
 	status_calc_pc(sd,SCO_FORCE);
 	pc_checkallowskill(sd);
 	pc_equiplookall(sd);
+	// [Stingor] Un look de la garde-robe se rejuge au nouveau job : interdit, il
+	// reste porté sans se montrer.
+	pc_set_costume_view(sd);
 	pc_show_questinfo(sd);
 	achievement_update_objective(sd, AG_JOB_CHANGE, 2, sd->status.base_level, job);
 	if( sd->status.party_id ){
@@ -13220,6 +13239,9 @@ static void pc_unequipitem_sub(map_session_data *sd, int32 n, int32 flag) {
 	}
 
 	sd->npc_item_flag = iflag;
+	// [Stingor] Le script de retrait a pu ôter un effet ou un statut qu'un look
+	// montré de la garde-robe porte aussi : il revient.
+	armory_wardrobe_unequipped(sd);
 }
 
 /**
@@ -16625,6 +16647,10 @@ void pc_set_costume_view(map_session_data *sd) {
 			sd->status.robe = id->look;
 	}
 
+	// [Stingor] Les looks de la garde-robe sont des costumes sans objet : après
+	// les vrais costumes, sous la même garde, et sous les `setlook`.
+	armory_wardrobe_apply_view(sd, !map_getmapflag(sd->m, MF_NOCOSTUME) && !sd->status.disable_showcostumes);
+
 	if (sd->setlook_head_bottom)
 		sd->status.head_bottom = sd->setlook_head_bottom;
 	if (sd->setlook_head_mid)
@@ -16642,6 +16668,9 @@ void pc_set_costume_view(map_session_data *sd) {
 		clif_changelook(sd, LOOK_HEAD_TOP, sd->status.head_top);
 	if (robe != sd->status.robe)
 		clif_changelook(sd, LOOK_ROBE, sd->status.robe);
+	// [Stingor] Les effets des looks montrés suivent la vue, et le client qui lit
+	// la garde-robe reçoit l'état porté s'il a changé.
+	armory_wardrobe_view_changed(sd);
 	// [Stingor] Ce qu'il affiche a changé : ses teintures de calques suivent,
 	// après le paquet natif d'apparence.
 	style_layers_look_changed(*sd);

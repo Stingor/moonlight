@@ -4,6 +4,7 @@
 #ifndef PC_HPP
 #define PC_HPP
 
+#include <array> // [Stingor] armory_wardrobe_worn
 #include <bitset>
 #include <deque> // [Stingor] armory_waiting
 #include <memory>
@@ -15,6 +16,7 @@
 #include <common/strlib.hpp>// StringBuf
 #include <common/timer.hpp>
 
+#include "armory_wardrobe.hpp" // [Stingor] ARMORY_WARDROBE_SLOTS, s_armory_worn_place
 #include "battleground.hpp"
 #include "buyingstore.hpp" // struct s_buyingstore
 #include "card_album.hpp" // struct s_card_album_entry
@@ -473,6 +475,7 @@ public:
 		uint32 armory_set_style : 1; // [Stingor] le client a annoncé, à sa dernière ouverture de l'armurerie, qu'il lit le 0x0F86
 		uint32 armory_looks_known : 1; // [Stingor] cette session a demandé la collection de looks : elle en reçoit les trames
 		uint32 armory_look_achievement_due : 1; // [Stingor] la collection a grandi avant le chargement : ses succès se comptent à pc_loaded
+		uint32 armory_wardrobe_known : 1; // [Stingor] le client a annoncé, par sa commande LOOKS, qu'il lit la garde-robe : il reçoit le 0x0F88
 		uint32 snovice_dead_flag : 1; //Explosion spirits on death: 0 off, 1 used.
 		uint32 abra_flag : 2; // Abracadabra bugfix by Aru
 		uint32 autocast : 1; // Autospell flag [Inkfish]
@@ -697,6 +700,29 @@ public:
 	// Le représentant de chaque look que la session a appris d'une relecture et
 	// que son client ne sait pas encore. Vidé à chaque verdict de l'armurerie.
 	std::vector<t_itemid> armory_look_news;
+	// [Stingor] Garde-robe (src/map/armory_wardrobe.hpp), par place
+	// (e_armory_wardrobe_slot) : le représentant du look que le PERSONNAGE
+	// porte, relu de `armory_look_worn` au chargement ; ce que la vue en montre
+	// (0 : caché par la carte, le réglage ou le job) ; et ce qui était montré
+	// quand les effets ont été jugés pour la dernière fois.
+	std::array<t_itemid, ARMORY_WARDROBE_SLOTS> armory_wardrobe_worn{};
+	std::array<t_itemid, ARMORY_WARDROBE_SLOTS> armory_wardrobe_shown{};
+	std::array<t_itemid, ARMORY_WARDROBE_SLOTS> armory_wardrobe_synced{};
+	// Les effets de chapeau et les statuts d'affichage que la garde-robe a posés
+	// elle-même : elle ne retire que ceux-là.
+	std::vector<int16> armory_wardrobe_effects;
+	std::vector<int32> armory_wardrobe_statuses;
+	// Un script de retrait a pu ôter un effet qu'un look montré porte : les
+	// effets se rejugent à la prochaine vue.
+	bool armory_wardrobe_dirty = false;
+	// Le dernier état porté envoyé (0x0F88) ; faux : rien d'envoyé encore.
+	std::vector<s_armory_worn_place> armory_wardrobe_sent;
+	bool armory_wardrobe_sent_valid = false;
+	// Un geste a pu changer l'état porté : il se rebâtit au prochain envoi. Le
+	// job et le groupe du dernier envoi, dont dépend HIDDEN_JOB.
+	bool armory_wardrobe_send_due = false;
+	int16 armory_wardrobe_sent_class = 0;
+	int32 armory_wardrobe_sent_group = 0;
 	// [Stingor] Les commandes de l'armurerie qui attendent que le sac soit
 	// sauvegardé, ou que le personnage arrive sur la carte, dans l'ordre
 	// d'arrivée (clif_moonlight_armory_replay) : la première attend, les
@@ -1724,6 +1750,9 @@ uint8 pc_isequip( const map_session_data* sd, int32 n );
 // [Stingor] Vrai si ce personnage peut porter cet objet par ce qu'il EST : job,
 // classe, niveau, sexe. Ni l'état de la pièce ni celui du personnage ne comptent.
 bool pc_can_wear( const map_session_data* sd, const item_data* item );
+// [Stingor] Vrai si le JOB et la classe de ce personnage permettent cet objet,
+// ce qu'un look de la garde-robe juge seul : ni niveau ni sexe.
+bool pc_job_can_wear( const map_session_data* sd, const item_data* item );
 int32 pc_equippoint( const map_session_data* sd, int32 n );
 int32 pc_equippoint_sub( const map_session_data* sd, const item_data* id );
 void pc_setinventorydata( map_session_data& sd );

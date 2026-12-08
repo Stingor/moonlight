@@ -19,6 +19,11 @@
 -- `account_id` et `char_id` disent qui l'a acquise ; 0 pour une ligne sans
 -- auteur connu.
 --
+-- `bound_unique_id` : l'exemplaire que le deblocage (LOOK_UNLOCK) a lie au
+-- compte pour ouvrir le look ; 0 pour une ligne d'avant le deblocage, ou posee
+-- par une operation sur la base. Une base qui porte deja la table sans elle la
+-- recoit par sql-files/armory_wardrobe.sql, qui cree aussi la garde-robe.
+--
 -- A deployer APRES armory.sql et AVANT de lancer un map-server qui porte la
 -- collection. Sans elle, le map-server le dit au demarrage et tient la
 -- collection fermee : l'armurerie sert comme avant.
@@ -29,5 +34,6 @@ CREATE TABLE IF NOT EXISTS `armory_look` (
   `unlocked_at` datetime         NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `account_id`  int(11) unsigned NOT NULL DEFAULT 0,
   `char_id`     int(11) unsigned NOT NULL DEFAULT 0,
+  `bound_unique_id` bigint(20) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`user_id`,`nameid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

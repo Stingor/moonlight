@@ -95,6 +95,19 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             ensemble qui comptait deux costumes ; aucune caractéristique ne
             bouge, ni portés ni ôtés, et l'effet de coiffe d'un costume
             s'annonce toujours. Se rejoue sans `prepare`.
+  lot27     la garde-robe (lot 27) : la règle 41, l'annonce par LOOKS 0x01 et
+            ses bits ; porter un look débloqué aux trois étages et en cape,
+            sans bonus, au-dessus d'un vrai costume, vu d'un autre joueur et
+            enregistré dans `char` ; masqué par le réglage et la carte sans
+            costume ; repris à la connexion ; retenu par le job ; le styliste,
+            dans les deux ordres ; un effet de chapeau et un statut d'affichage
+            qui suivent le look ; chaque refus, la cadence ; débloquer en liant
+            la pièce au compte, chaque refus, puis la pièce liée qui ne
+            s'échange ni ne se vend, et que l'autre compte de jeu reprend.
+            Change le job d'ArmTestA : à jouer en dernier, après `prepare`.
+  lot27-boot  `install` joue sql-files/armory_wardrobe.sql dans la base
+            d'essai ; `break` renomme une colonne d'`armory_look_worn` : le map-server
+            démarre la garde-robe fermée, `check` le vérifie ; `restore`.
   lot19     l'étoile et la copie d'un set (lot 19 a) : un favori rangé à la
             main garde son étoile, le retrait la rend au sac, FAVORITE change
             la ligne d'une pièce rangée et l'objet du sac d'une pièce sortie
@@ -310,6 +323,7 @@ def cmd_clean(_args=None, quiet=False):
         for table in ("armory_piece", "armory_account", "armory_set", "armory_set_slot", "armory_log"):
             cur.execute("DELETE FROM `%s` WHERE `user_id` = %%s" % table, (user_id,))
     clean_looks(cur, char_ids)
+    clean_wardrobe(cur, char_ids)
     if not quiet:
         print("Retiré : %d compte(s), %d personnage(s)." % (len(accounts), len(char_ids)))
 
@@ -4298,8 +4312,9 @@ def cmd_lot12(_args=None):
           (acquired, acquired_of(entries)))
     check(flags_of(entries, LOOK_TWIN_OTHER) is None, "le second objet du sprite n'a pas d'entrée : il partage le look du premier")
     check(flags_of(entries, LOOK_NO_STORAGE) is None, "un costume que sa fiche interdit de déposer n'est pas de la collection")
-    v, trace = looks_exchange(a, CMD_LOOKS, 1)
-    check(v["result"] == "FAIL" and look_opcodes(trace) == [], "LOOKS avec un argument : FAIL, aucune trame", (v["result"], look_opcodes(trace)))
+    # 0x01 annonce la garde-robe (lot 27) : tout autre bit est refusé.
+    v, trace = looks_exchange(a, CMD_LOOKS, 0x02)
+    check(v["result"] == "FAIL" and look_opcodes(trace) == [], "LOOKS avec un argument inconnu : FAIL, aucune trame", (v["result"], look_opcodes(trace)))
     last_looks[a.name] = time.monotonic() + LOOKS_PACE_S
     cape = [e for e in entries if e[0] == LOOK_CAPE]
     plain = [e for e in entries if e[0] == LOOK_NO_SPRITE]
@@ -6484,6 +6499,722 @@ def cmd_lot28(_args=None):
     return 1 if check.failed else 0
 
 
+# ── Lot 27 : la garde-robe ──────────────────────────────────────────────────
+
+ZC_ARMORY_LOOK_WORN = 0x0F88
+ARMORY_LENGTHS[ZC_ARMORY_LOOK_WORN] = -1
+RULE_ARMORY_WARDROBE = 41
+CMD_LOOK_WEAR, CMD_LOOK_REMOVE, CMD_LOOK_UNLOCK = 22, 23, 24
+WARDROBE_RESULTS_FROM = 31  # e_armory_result : les verdicts de la garde-robe suivent NO_UNIQUE_ID
+assert len(RESULTS) == WARDROBE_RESULTS_FROM, RESULTS
+RESULTS.extend(["LOOK_NOT_ACQUIRED", "LOOK_JOB", "LOOK_NOT_IN_ALBUM", "LOOK_ALREADY"])
+LOG.update(LOOK_UNLOCK=9)
+LOG_NAMES.update({9: "LOOK_UNLOCK"})
+LOOKS_WARDROBE = 0x01  # l'argument de LOOKS qui annonce la garde-robe
+LOOK_WEARABLE, LOOK_PLACE_TOP, LOOK_PLACE_MID, LOOK_PLACE_LOW = 0x04, 0x08, 0x10, 0x20
+LOOK_FLOORS = LOOK_PLACE_TOP | LOOK_PLACE_MID | LOOK_PLACE_LOW
+WORN_HIDDEN_JOB = 0x01
+ENTRY_BIND_FIELD = 14  # le rang de bindOnEquipType dans ENTRY : 2 pour une pièce liée
+WORN_HEAD, WORN_ENTRY = 5, 10  # 0x0F88 : [type:2][len:2][count:1], puis [place:1][nameid:4][transmog:4][flags:1]
+PLACE_LOW, PLACE_GARMENT, PLACE_TOP, PLACE_MID = 0, 2, 8, 9
+# enum look (map.hpp) de chaque place, et la colonne de `char` où sa vue s'enregistre.
+LOOK_TYPE_OF = {PLACE_LOW: 3, PLACE_TOP: 4, PLACE_MID: 5, PLACE_GARMENT: 12}
+CHAR_COLUMN_OF = {PLACE_LOW: "head_bottom", PLACE_TOP: "head_top", PLACE_MID: "head_mid", PLACE_GARMENT: "robe"}
+ZC_SPRITE_CHANGE = 0x01D7  # [type:2][aid:4][look:1][val:4][val2:4]
+ZC_STATUS_ICONS = (0x0983, 0x043F, 0x0196)  # [type:2][efst:2][aid:4][state:1]…
+CZ_CONFIG, CONFIG_DISABLE_SHOWCOSTUMES = 0x02D8, 5
+CZ_TRADE_REQUEST, ZC_TRADE_REQUESTED, CZ_TRADE_ANSWER, ZC_TRADE_ANSWERED = 0x00E4, 0x01F4, 0x00E6, 0x01F5
+CZ_TRADE_ADD, ZC_TRADE_ADDED, CZ_TRADE_CANCEL = 0x00E8, 0x00EA, 0x00ED
+TRADE_ACCEPT, EXITEM_ADD_SUCCEED, EXITEM_ADD_FAILED_CLOSED = 3, 0, 2
+ZC_SELL_LIST, CZ_SELL, ZC_SELL_RESULT = 0x00C7, 0x00C9, 0x00CB
+COSTUME_HEAD_ALL = 0x400 | 0x800 | 0x1000  # EQP_COSTUME_HEAD_TOP | MID | LOW
+JOB_SUMMONER = 4218
+NOCOSTUME_MAP = "teg_dun01"  # npc/re/mapflag/nocostume.txt
+WARDROBE_NPC = "tests/armory_wardrobe_bot"  # moon/tests/armory_wardrobe_bot.npc, chargé par @reloadnpcfile
+STYLIST_VIEW = 777  # une vue que le styliste pose
+VIEW_SETTLE_S = 0.8  # ce que les trames de vue mettent à arriver chez l'observateur
+CHAR_SAVE_S = 8.0  # l'écriture de `char` par le char-server, après @save
+TOO_FAST_FLOOD = 20  # plus de gestes d'un coup que la cadence n'en laisse passer
+FLOOD_QUIET_S = 3.0  # le silence qui dit que les verdicts du flot sont tous venus
+
+# Les looks du scénario : (le costume envoyé, le représentant, la vue).
+W_TOP = 5909, 5909, 940
+W_LOW = 5911, 5911, 935
+W_TWIN = 31525, 5912, 1036  # un autre costume du look de 5912 : le serveur porte le représentant
+W_CAPE = 20502, 20502, 12
+W_NO_SPRITE = 19602, 19602, 0
+W_EFFECT = 15842, 15842, 1998  # son script pose un effet de chapeau
+W_EFFECT_ITEM = 400074  # un costume d'un autre look qui pose le même effet
+W_STATUS = 18741, 18741, 880  # son script d'équipement pose un statut d'affichage
+W_JOB = 31847, 31847, 1945  # interdit au Summoner, le seul costume de son look
+W_JOB_MIXED = 19598, 19598, 490  # 19598 interdit au Novice, 400325 du même look le permet
+W_LOCKED = 5913, 5913, 906  # non débloqué : la pièce du déblocage
+W_REAL = 5977  # un vrai costume porté sous un look
+U_ALREADY, U_BOUND, U_AWAY = 5909, 5915, 5980  # pièces : look déjà débloqué, liée, sortie
+U_NOT_COSTUME = 1101  # l'épée du sac d'ArmTestA
+W_HAT = 2220, 16  # une coiffe NORMALE du haut, et sa vue : le setlook que pose la remise à zéro du styliste
+UNLOCK_WAIT_S = 2.5  # au moins ce que dure l'attente de l'accusé (3 s au plus) avant que le déblocage s'exécute quand même
+LOT27_UID = UID_BASE + 0x2700
+SEEDED_LOOKS = [W_TOP, W_LOW, W_TWIN, W_CAPE, W_NO_SPRITE, W_EFFECT, W_STATUS, W_JOB, W_JOB_MIXED]
+
+
+class WardrobePlayer(Player):
+    """Un joueur qui retient aussi les vues, les icônes de statut et l'état porté qu'il reçoit."""
+
+    def __init__(self, *args, **kwargs):
+        self.sprites = []  # (aid, type de vue, valeur)
+        self.icons = []  # (aid, efst, état)
+        self.worn_frames = []  # chaque 0x0F88 reçu, analysé
+        self.trade_frames = []  # (opcode, octets) des trames d'échange et de vente
+        super().__init__(*args, **kwargs)
+
+    def note(self, got):
+        opcode, data = got
+        if opcode == ZC_SPRITE_CHANGE:
+            aid, kind, value = struct.unpack_from("<IBi", data, 2)
+            self.sprites.append((aid, kind, value))
+        elif opcode in ZC_STATUS_ICONS:
+            efst, aid, state = struct.unpack_from("<HIB", data, 2)
+            self.icons.append((aid, efst, state))
+        elif opcode == ZC_ARMORY_LOOK_WORN:
+            self.worn_frames.append(parse_worn(data))
+        elif opcode in (ZC_TRADE_REQUESTED, ZC_TRADE_ANSWERED, ZC_TRADE_ADDED, ZC_SELL_LIST, ZC_SELL_RESULT):
+            self.trade_frames.append(got)
+        return super().note(got)
+
+    def view(self, aid, place):
+        """La dernière valeur reçue pour cette place de ce joueur ; None si rien n'est venu."""
+        found = [value for who, kind, value in self.sprites if who == aid and kind == LOOK_TYPE_OF[place]]
+        return found[-1] if found else None
+
+
+def parse_worn(data):
+    """Un 0x0F88 : [(place, représentant, transmog, drapeaux)], ou None s'il est mal formé."""
+    length, count = struct.unpack_from("<HB", data, 2)
+    if length != len(data) or length != WORN_HEAD + WORN_ENTRY * count:
+        return None
+    return [struct.unpack_from("<BIIB", data, WORN_HEAD + WORN_ENTRY * i) for i in range(count)]
+
+
+def worn_of(trace):
+    return [parse_worn(d) for o, d in trace if o == ZC_ARMORY_LOOK_WORN]
+
+
+def worn_rows(cur, char_id):
+    cur.execute("SELECT `place`, `nameid` FROM `armory_look_worn` WHERE `char_id` = %s ORDER BY `place`", (char_id,))
+    return list(cur.fetchall())
+
+
+def wait_char_view(cur, char_id, wanted, timeout=CHAR_SAVE_S):
+    """Attend que `char` enregistre ces vues {place: vue}. Rend ce qu'elle tient au bout du délai."""
+    columns = [CHAR_COLUMN_OF[place] for place in sorted(wanted)]
+    deadline = time.monotonic() + timeout
+    while True:
+        cur.execute("SELECT %s FROM `char` WHERE `char_id` = %%s" % ", ".join("`%s`" % c for c in columns), (char_id,))
+        got = dict(zip(sorted(wanted), cur.fetchone()))
+        if got == wanted or time.monotonic() >= deadline:
+            return got
+        time.sleep(0.2)
+
+
+def clean_wardrobe(cur, char_ids):
+    """Retire les places portées des personnages d'essai."""
+    cur.execute("SHOW TABLES LIKE 'armory_look_worn'")
+    if cur.fetchone() and char_ids:
+        cur.execute("DELETE FROM `armory_look_worn` WHERE `char_id` IN %s", (list(char_ids),))
+
+
+def cmd_lot27(_args=None):
+    """La garde-robe (lot 27) : porter un look débloqué sans l'objet, et débloquer un look en liant la pièce au compte."""
+    global SETTLE
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    cur.execute("SHOW TABLES LIKE 'armory_look_worn'")
+    has_table = bool(cur.fetchone())
+    cur.execute("SHOW COLUMNS FROM `armory_look` LIKE 'bound_unique_id'")
+    if not has_table or not cur.fetchone():
+        sys.exit("La garde-robe manque à la base d'essai : sql-files/armory_wardrobe.sql")
+    accounts, chars = test_ids(cur)
+    check = Check()
+    account_a = accounts[ACCOUNTS[0][0]]
+    char_a, char_b, char_c = chars[account_a], chars[accounts[ACCOUNTS[1][0]]], chars[accounts[ACCOUNTS[2][0]]]
+
+    print("— Le catalogue relu : les représentants du scénario —")
+    reps = {sent: look_representative(sent) for sent, _rep, _view in SEEDED_LOOKS + [W_LOCKED]}
+    check(all(reps[sent] == rep for sent, rep, _view in SEEDED_LOOKS + [W_LOCKED]) and look_representative(U_NOT_COSTUME) is None,
+          "chaque costume du scénario est du look attendu, l'épée d'aucun", reps)
+    views = {rep: view for rep, view, _garment in expected_looks()}
+    check(all(views.get(rep) == view for _sent, rep, view in SEEDED_LOOKS + [W_LOCKED]), "et chaque look a la vue attendue",
+          {rep: views.get(rep) for _s, rep, _v in SEEDED_LOOKS})
+
+    # ArmTestA est hors ligne : son sac et la collection s'écrivent.
+    check(all(wait_char_offline(cur, char_id, 30) for char_id in (char_a, char_b, char_c)), "les trois personnages sont hors ligne")
+    clean_looks(cur, [char_a, char_b, char_c])
+    clean_wardrobe(cur, [char_a, char_b, char_c])
+    for _sent, rep, _view in SEEDED_LOOKS:
+        cur.execute("INSERT INTO `armory_look` (`user_id`, `nameid`, `account_id`, `char_id`) VALUES (%s, %s, 0, 0)", (USER_SHARED, rep))
+    bag = [(W_EFFECT_ITEM, 0), (W_REAL, 0), (W_LOCKED[0], 0), (U_ALREADY, 0), (U_BOUND, BOUND_ACCOUNT), (U_AWAY, 0), (W_HAT[0], 0)]
+    cur.execute("DELETE FROM `inventory` WHERE `char_id` = %s AND `nameid` IN %s", (char_a, [nameid for nameid, _b in bag]))
+    uid_of = {}
+    for offset, (nameid, bound) in enumerate(bag):
+        uid_of[nameid] = LOT27_UID + offset
+        cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `bound`, `unique_id`) VALUES (%s, %s, 1, 1, %s, %s)",
+                    (char_a, nameid, bound, uid_of[nameid]))
+    cur.execute("DELETE FROM `char_reg_num` WHERE `char_id` = %s AND `key` LIKE 'Transmog%%'", (char_a,))
+    last_looks = {}
+
+    def looks(player, arg=0):
+        wait = LOOKS_PACE_S - (time.monotonic() - last_looks.get(player.name, 0))
+        if wait > 0:
+            time.sleep(wait)
+        last_looks[player.name] = time.monotonic()
+        v, trace = looks_exchange(player, CMD_LOOKS, arg)
+        total, acquired, entries, sound = parse_look_list(trace)
+        return v, trace, {e[0]: e[2] for e in entries}, sound
+
+    def wear(player, place, nameid, length=None):
+        time.sleep(PACE_S)
+        body = struct.pack("<BII", CMD_LOOK_WEAR, place, nameid)
+        if length is not None:
+            body = body[:length - 4]
+        player.send(CZ_ARMORY_CMD, struct.pack("<H", 4 + len(body)) + body)
+        return looks_exchange_read(player, CMD_LOOK_WEAR)
+
+    def remove(player, place):
+        time.sleep(PACE_S)
+        return looks_exchange(player, CMD_LOOK_REMOVE, place)
+
+    def unlock(player, piece_no):
+        time.sleep(PACE_S)
+        return looks_exchange(player, CMD_LOOK_UNLOCK, piece_no)
+
+    def seen(place):
+        """Ce que l'observateur voit à cette place d'ArmTestA."""
+        c.drain(VIEW_SETTLE_S)
+        return c.view(a.account_id, place)
+
+    def deposit(player, nameid):
+        where, _ = bag_place(player, "%d " % nameid)
+        time.sleep(PACE_S)
+        return looks_exchange(player, CMD_DEPOSIT, (where if where is not None else 9000) + 2)[0]
+
+    def heard_worn(player, seconds=VIEW_SETTLE_S):
+        before = len(player.worn_frames)
+        player.drain(seconds)
+        return player.worn_frames[before:]
+
+    def efst_events(player, since):
+        return [(efst, state) for aid, efst, state in player.icons[since:] if aid == player.account_id]
+
+    def effect_events(player, since):
+        return [(effect, lit) for aid, lit, effect in player.hat_effects[since:] if aid == player.account_id]
+
+    def last_state(events, key):
+        found = [state for k, state in events if k == key]
+        return found[-1] if found else None
+
+    # L'autre compte de jeu du compte Moonlight connaît la collection, sans la garde-robe.
+    b = WardrobePlayer(ACCOUNTS[1][0], ACCOUNTS[1][2], password, lengths)
+    v, _ = looks_exchange(b, CMD_OPEN)
+    vb, trace_b, _flags, _s = looks(b)
+    check(v["result"] == "OK" and vb["result"] == "OK" and ZC_ARMORY_LOOK_WORN not in [o for o, _ in trace_b],
+          "ArmTestB ouvre et demande la collection sans la garde-robe : aucun 0x0F88", (v["result"], vb["result"]))
+    b.send_armory(CMD_CLOSE)
+    b.drain(0.5)
+
+    a = WardrobePlayer(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    c = WardrobePlayer(ACCOUNTS[2][0], ACCOUNTS[2][2], password, lengths)
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+    c.drain(1.0)
+    c.trace = []  # tout ce que l'observateur reçoit : il ne doit jamais voir un 0x0F88
+    # Le styliste, la vente, et la carte sans costume du scénario.
+    a.command("@reloadnpcfile " + WARDROBE_NPC)
+
+    print("\n— La règle 41 —")
+    check(a.rules.get(RULE_ARMORY_WARDROBE) == 1 and a.rules.get(RULE_ARMORY_LOOKS) == 1,
+          "la règle 41 vaut 1, la règle 39 aussi", (a.rules.get(RULE_ARMORY_WARDROBE), a.rules.get(RULE_ARMORY_LOOKS)))
+
+    print("\n— Sans l'annonce, rien —")
+    v, trace = wear(a, PLACE_TOP, W_TOP[0])
+    check(v["result"] == "NOT_OPEN" and worn_of(trace) == [], "LOOK_WEAR sans tenir l'armurerie : NOT_OPEN", v)
+    v, _ = looks_exchange(a, CMD_OPEN)
+    check(v["result"] == "OK", "ArmTestA ouvre", v["result"])
+    results = [wear(a, PLACE_TOP, W_TOP[0])[0]["result"], remove(a, PLACE_TOP)[0]["result"], unlock(a, 1)[0]["result"]]
+    check(results == ["FAIL"] * 3 and a.worn_frames == [], "sans l'annonce, LOOK_WEAR, LOOK_REMOVE et LOOK_UNLOCK : FAIL, aucun 0x0F88", results)
+    v, trace, flags, sound = looks(a)
+    check(v["result"] == "OK" and sound and worn_of(trace) == [] and not any(f & (LOOK_WEARABLE | LOOK_FLOORS) for f in flags.values()),
+          "LOOKS sans le drapeau : la liste d'aujourd'hui, sans les bits neufs ni 0x0F88", (v, sound))
+    v, trace, _flags, _s = looks(a, 0x02)
+    check(v["result"] == "FAIL" and look_opcodes(trace) == [] and worn_of(trace) == [], "LOOKS avec un autre bit : FAIL, aucune trame", v)
+
+    print("\n— L'annonce —")
+    v, trace, flags, sound = looks(a, LOOKS_WARDROBE)
+    order = [o for o, _ in trace if o in (ZC_ARMORY_LOOK_LIST, ZC_ARMORY_LOOK_WORN)]
+    check(v["result"] == "OK" and sound and order.count(ZC_ARMORY_LOOK_WORN) == 1 and order[-1] == ZC_ARMORY_LOOK_WORN
+          and worn_of(trace) == [[]], "LOOKS avec 0x01 : les 0x0F84, puis UN 0x0F88 vide, puis le verdict", (v, order, worn_of(trace)))
+    head = LOOK_ACQUIRED | LOOK_WEARABLE | LOOK_FLOORS
+    expected_flags = {W_TOP[1]: head, W_TWIN[1]: head, W_CAPE[1]: LOOK_ACQUIRED | LOOK_GARMENT | LOOK_WEARABLE,
+                      W_NO_SPRITE[1]: LOOK_ACQUIRED | LOOK_WEARABLE, W_JOB[1]: head, W_JOB_MIXED[1]: head,
+                      W_LOCKED[1]: LOOK_WEARABLE | LOOK_FLOORS}
+    check({rep: flags.get(rep) for rep in expected_flags} == expected_flags,
+          "les bits : une coiffe aux trois étages, une cape sans étage, un look sans sprite à aucune place ; portable "
+          "si un costume du look permet le job", {rep: flags.get(rep) for rep in expected_flags})
+
+    print("\n— Les refus de LOOK_WEAR —")
+    cases = [("place 1", 1, W_TOP[0], None, "BAD_PLACE", 0), ("une épée", PLACE_TOP, 1101, None, "LOOK_NOT_IN_ALBUM", 0),
+             ("un look non débloqué", PLACE_TOP, W_LOCKED[0], None, "LOOK_NOT_ACQUIRED", W_LOCKED[1]),
+             ("une cape en coiffe", PLACE_TOP, W_CAPE[0], None, "BAD_PLACE", W_CAPE[1]),
+             ("une coiffe en cape", PLACE_GARMENT, W_TOP[0], None, "BAD_PLACE", W_TOP[1]),
+             ("un look sans sprite", PLACE_TOP, W_NO_SPRITE[0], None, "BAD_PLACE", W_NO_SPRITE[1]),
+             ("une trame courte", PLACE_TOP, W_TOP[0], 9, "FAIL", 0)]
+    for label, place, nameid, length, result, piece_no in cases:
+        v, trace = wear(a, place, nameid, length)
+        check((v["result"], v["piece_no"], v["count"]) == (result, piece_no, 0) and worn_of(trace) == [],
+              "%s : %s, piece_no %d, aucun 0x0F88" % (label, result, piece_no), v)
+    check(worn_rows(cur, char_a) == [], "rien en base", worn_rows(cur, char_a))
+
+    print("\n— Porter aux trois étages et en cape —")
+    stats_before = stats(a)
+    v, trace = wear(a, PLACE_TOP, W_TOP[0])
+    check((v["result"], v["piece_no"], v["count"]) == ("OK", W_TOP[1], 1) and worn_of(trace) == [[(PLACE_TOP, W_TOP[1], 0, 0)]],
+          "coiffe haute : OK, le 0x0F88 avant le verdict", (v, worn_of(trace)))
+    check(seen(PLACE_TOP) == W_TOP[2], "l'observateur la voit", c.view(a.account_id, PLACE_TOP))
+    v, trace = wear(a, PLACE_TOP, W_TOP[0])
+    check((v["result"], v["count"]) == ("OK", 0) and worn_of(trace) == [], "la même : OK, count 0, aucun 0x0F88", v)
+    v, trace = wear(a, PLACE_MID, W_TWIN[0])
+    check((v["result"], v["piece_no"]) == ("OK", W_TWIN[1]) and worn_of(trace) == [[(PLACE_TOP, W_TOP[1], 0, 0), (PLACE_MID, W_TWIN[1], 0, 0)]],
+          "coiffe du milieu par un AUTRE costume du look : le représentant est porté, deux places à la fois", (v, worn_of(trace)))
+    v, trace = wear(a, PLACE_LOW, W_LOW[0])
+    v2, trace2 = wear(a, PLACE_GARMENT, W_CAPE[0])
+    check(v["result"] == v2["result"] == "OK" and worn_of(trace2) == [[(PLACE_LOW, W_LOW[1], 0, 0), (PLACE_GARMENT, W_CAPE[1], 0, 0),
+                                                                     (PLACE_TOP, W_TOP[1], 0, 0), (PLACE_MID, W_TWIN[1], 0, 0)]],
+          "coiffe basse et cape : quatre places, par place croissante", worn_of(trace2))
+    check([seen(p) for p in (PLACE_MID, PLACE_LOW, PLACE_GARMENT)] == [W_TWIN[2], W_LOW[2], W_CAPE[2]], "l'observateur voit les quatre",
+          [c.view(a.account_id, p) for p in (PLACE_MID, PLACE_LOW, PLACE_GARMENT)])
+    full = [(PLACE_LOW, W_LOW[1]), (PLACE_GARMENT, W_CAPE[1]), (PLACE_TOP, W_TOP[1]), (PLACE_MID, W_TWIN[1])]
+    check(worn_rows(cur, char_a) == full, "`armory_look_worn` tient une ligne par place, au représentant", worn_rows(cur, char_a))
+    a.drain(LOT28_SETTLE_S)
+    check(moved(stats_before, stats(a)) == [], "un look ne porte aucun bonus (D37) : aucune caractéristique n'a bougé", moved(stats_before, stats(a)))
+    a.command("@save")
+    shown = {PLACE_TOP: W_TOP[2], PLACE_MID: W_TWIN[2], PLACE_LOW: W_LOW[2], PLACE_GARMENT: W_CAPE[2]}
+    check(wait_char_view(cur, char_a, shown) == shown, "la vue enregistrée dans `char`, celle de l'écran de sélection, porte les looks",
+          wait_char_view(cur, char_a, shown, 0))
+
+    print("\n— Un vrai costume sous un look —")
+    a.wear(bag_place(a, "%d " % W_REAL)[0], 0x400)
+    check(bag_place(a, "%d " % W_REAL)[1] & 0x400 and seen(PLACE_TOP) == W_TOP[2] and seen(PLACE_MID) == W_TWIN[2],
+          "le costume porté, le look passe au-dessus : l'observateur voit toujours les looks", bag_state(a))
+    v, trace = remove(a, PLACE_TOP)
+    check((v["result"], v["count"]) == ("OK", 1) and seen(PLACE_TOP) == views[W_REAL] and worn_of(trace)
+          and (PLACE_TOP, W_TOP[1], 0, 0) not in worn_of(trace)[-1], "ôter le look haut : le costume se montre", (v, c.view(a.account_id, PLACE_TOP)))
+    v, trace = remove(a, PLACE_TOP)
+    check((v["result"], v["count"]) == ("OK", 0) and worn_of(trace) == [], "ôter une place vide : OK, count 0, aucun 0x0F88", v)
+    a.take_off(bag_place(a, "%d " % W_REAL)[0])
+    v, _ = wear(a, PLACE_TOP, W_TOP[0])
+    check(v["result"] == "OK" and seen(PLACE_TOP) == W_TOP[2], "le costume ôté, le look revient", (v, c.view(a.account_id, PLACE_TOP)))
+
+    print("\n— Un effet de chapeau qui survit au retrait d'un costume —")
+    mark = len(a.hat_effects)
+    v, _ = wear(a, PLACE_TOP, W_EFFECT[0])
+    a.drain(VIEW_SETTLE_S)
+    lit = {effect for effect, state in effect_events(a, mark) if state == 1}
+    check(v["result"] == "OK" and len(lit) == 1, "le look à effet porté : son effet s'allume", effect_events(a, mark))
+    effect = next(iter(lit)) if len(lit) == 1 else None
+    item_place = bag_place(a, "%d " % W_EFFECT_ITEM)[0]
+    a.wear(item_place, 0x800)
+    mark = len(a.hat_effects)
+    a.take_off(item_place)
+    a.drain(VIEW_SETTLE_S)
+    check(effect is not None and last_state(effect_events(a, mark), effect) in (None, 1),
+          "un costume du même effet porté puis ôté : l'effet du look reste allumé", effect_events(a, mark))
+    mark = len(a.hat_effects)
+    v, _ = remove(a, PLACE_TOP)
+    a.drain(VIEW_SETTLE_S)
+    check(v["result"] == "OK" and last_state(effect_events(a, mark), effect) == 0, "le look ôté : l'effet s'éteint", effect_events(a, mark))
+    a.wear(item_place, 0x800)
+    v, _ = wear(a, PLACE_TOP, W_EFFECT[0])
+    mark = len(a.hat_effects)
+    v2, _ = remove(a, PLACE_TOP)
+    a.drain(VIEW_SETTLE_S)
+    check(v["result"] == v2["result"] == "OK" and last_state(effect_events(a, mark), effect) is None,
+          "l'ordre inverse : le look ôté, l'effet que le costume porté nomme reste allumé", effect_events(a, mark))
+    mark = len(a.hat_effects)
+    a.take_off(item_place)
+    a.drain(VIEW_SETTLE_S)
+    check(last_state(effect_events(a, mark), effect) == 0, "puis le costume ôté l'éteint", effect_events(a, mark))
+
+    print("\n— Un statut d'affichage —")
+    mark = len(a.icons)
+    v, _ = wear(a, PLACE_MID, W_STATUS[0])
+    a.drain(VIEW_SETTLE_S)
+    on = {efst for efst, state in efst_events(a, mark) if state == 1}
+    check(v["result"] == "OK" and len(on) == 1, "le look au statut porté : une icône s'allume", efst_events(a, mark))
+    mark = len(a.icons)
+    v, _ = wear(a, PLACE_MID, W_TWIN[0])
+    a.drain(VIEW_SETTLE_S)
+    check(v["result"] == "OK" and len(on) == 1 and last_state(efst_events(a, mark), next(iter(on))) == 0,
+          "un autre look à la même place : elle s'éteint", efst_events(a, mark))
+    v, _ = wear(a, PLACE_TOP, W_TOP[0])
+
+    print("\n— Masquer les costumes, et la carte sans costume —")
+    a.send(CZ_CONFIG, struct.pack("<II", CONFIG_DISABLE_SHOWCOSTUMES, 1))
+    told = heard_worn(a)
+    check([seen(p) for p in (PLACE_TOP, PLACE_MID, PLACE_LOW, PLACE_GARMENT)] == [0, 0, 0, 0] and told == [],
+          "le réglage posé : l'observateur ne voit plus aucun look ; l'état porté ne change pas, aucun 0x0F88",
+          ([c.view(a.account_id, p) for p in (PLACE_TOP, PLACE_MID, PLACE_LOW, PLACE_GARMENT)], told))
+    a.send(CZ_CONFIG, struct.pack("<II", CONFIG_DISABLE_SHOWCOSTUMES, 0))
+    check([seen(p) for p in (PLACE_TOP, PLACE_MID, PLACE_LOW, PLACE_GARMENT)] == [W_TOP[2], W_TWIN[2], W_LOW[2], W_CAPE[2]],
+          "levé : ils reviennent", [c.view(a.account_id, p) for p in (PLACE_TOP, PLACE_MID, PLACE_LOW, PLACE_GARMENT)])
+
+    def warp(player, where):
+        player.trace = []
+        player.command("@warp " + where)
+        deadline = time.monotonic() + 10
+        while ZC_CHANGE_MAP not in [o for o, _ in player.trace] and time.monotonic() < deadline:
+            player.drain(0.3)
+        player.trace = None
+        player.send(0x007D)
+        player.drain(1.0)
+
+    warp(a, NOCOSTUME_MAP)
+    a.command("@save")
+    hidden = {PLACE_TOP: 0, PLACE_MID: 0, PLACE_LOW: 0, PLACE_GARMENT: 0}
+    check(wait_char_view(cur, char_a, hidden) == hidden, "sur %s (nocostume), la vue enregistrée n'a aucun look" % NOCOSTUME_MAP,
+          wait_char_view(cur, char_a, hidden, 0))
+    mark = len(a.sprites)
+    v, trace = remove(a, PLACE_MID)
+    v2, trace2 = wear(a, PLACE_MID, W_TWIN[0])
+    a.drain(VIEW_SETTLE_S)
+    own = [(kind, value) for aid, kind, value in a.sprites[mark:] if aid == a.account_id and value != 0]
+    check(v["result"] == v2["result"] == "OK" and worn_of(trace2) and (PLACE_MID, W_TWIN[1], 0, 0) in worn_of(trace2)[-1] and own == [],
+          "y ôter puis porter un look : OK, le 0x0F88 le dit, aucune vue ne se montre", (v, v2, own))
+    warp(a, "%s %d %d" % START)
+    a.command("@save")
+    check(wait_char_view(cur, char_a, shown) == shown, "revenu sur %s, la vue enregistrée porte de nouveau les quatre looks" % START[0],
+          wait_char_view(cur, char_a, shown, 0))
+    c.drain(VIEW_SETTLE_S)
+
+    print("\n— La reprise à la connexion —")
+    a.cut()
+    check(wait_char_offline(cur, char_a, 30), "ArmTestA se déconnecte")
+    check(wait_char_view(cur, char_a, shown) == shown, "la sauvegarde de sortie garde les looks dans `char`", wait_char_view(cur, char_a, shown, 0))
+    a = WardrobePlayer(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.drain(1.0)
+    v, _ = looks_exchange(a, CMD_OPEN)
+    v2, _ = looks_exchange(a, CMD_WITHDRAW, 999999)
+    check(v["result"] == "OK" and a.worn_frames == [], "revenue : aucun 0x0F88 avant son LOOKS", a.worn_frames)
+    a.command("@save")
+    check(wait_char_view(cur, char_a, shown) == shown, "la vue se pose au chargement, sans le client", wait_char_view(cur, char_a, shown, 0))
+    last_looks.pop(a.name, None)
+    v, trace, flags, _s = looks(a, LOOKS_WARDROBE)
+    check(worn_of(trace) == [[(PLACE_LOW, W_LOW[1], 0, 0), (PLACE_GARMENT, W_CAPE[1], 0, 0), (PLACE_TOP, W_TOP[1], 0, 0), (PLACE_MID, W_TWIN[1], 0, 0)]],
+          "son LOOKS annoncé : l'état porté relu de la base", worn_of(trace))
+
+    print("\n— Le job —")
+    v, _ = wear(a, PLACE_LOW, W_JOB[0])
+    check(v["result"] == "OK" and seen(PLACE_LOW) == W_JOB[2], "Novice, ArmTestA porte en bas un look interdit au seul Summoner", v)
+    mark = len(a.worn_frames)
+    a.command("@job %d" % JOB_SUMMONER)
+    a.drain(2.0)
+    told = a.worn_frames[mark:]
+    check(told and told[-1] is not None and (PLACE_LOW, W_JOB[1], 0, WORN_HIDDEN_JOB) in told[-1], "devenue Summoner : un 0x0F88 seul, la place basse HIDDEN_JOB", told)
+    check(seen(PLACE_LOW) == 0 and seen(PLACE_TOP) == W_TOP[2], "l'observateur ne voit plus le look du bas, toujours celui du haut",
+          (c.view(a.account_id, PLACE_LOW), c.view(a.account_id, PLACE_TOP)))
+    v, trace = wear(a, PLACE_MID, W_JOB[0])
+    check((v["result"], v["piece_no"]) == ("LOOK_JOB", W_JOB[1]) and worn_of(trace) == [], "le porter au milieu : LOOK_JOB", v)
+    v, trace, flags, _s = looks(a, LOOKS_WARDROBE)
+    check(flags.get(W_JOB[1], 0) & LOOK_WEARABLE == 0 and flags.get(W_TOP[1], 0) & LOOK_WEARABLE, "LOOKS : le look interdit perd WEARABLE, les autres le gardent",
+          (flags.get(W_JOB[1]), flags.get(W_TOP[1])))
+    check(worn_rows(cur, char_a)[0] == (PLACE_LOW, W_JOB[1]), "la place reste en base", worn_rows(cur, char_a))
+    mark = len(a.worn_frames)
+    a.command("@job 0")
+    a.drain(2.0)
+    told = a.worn_frames[mark:]
+    check(told and told[-1] is not None and (PLACE_LOW, W_JOB[1], 0, 0) in told[-1] and seen(PLACE_LOW) == W_JOB[2],
+          "de nouveau Novice : le look du bas se montre", (told, c.view(a.account_id, PLACE_LOW)))
+    v, _ = wear(a, PLACE_LOW, W_LOW[0])
+
+    print("\n— Le styliste : le dernier geste l'emporte —")
+    mark = len(a.worn_frames)
+    line = a.command("@wardq pose top %d" % STYLIST_VIEW, until="wardq pose :")[-1]
+    a.drain(VIEW_SETTLE_S)
+    told = a.worn_frames[mark:]
+    check(line.endswith("DONE") and told and told[-1] is not None and (PLACE_TOP, 0, STYLIST_VIEW, 0) in told[-1] and seen(PLACE_TOP) == STYLIST_VIEW,
+          "le styliste pose un transmog en haut : le look s'en va, un 0x0F88 seul le dit, l'observateur voit le transmog", (line, told))
+    check((PLACE_TOP, W_TOP[1]) not in worn_rows(cur, char_a), "la place haute quitte la base", worn_rows(cur, char_a))
+    v, trace = wear(a, PLACE_TOP, W_TOP[0])
+    check(v["result"] == "OK" and worn_of(trace) and (PLACE_TOP, W_TOP[1], 0, 0) in worn_of(trace)[-1] and seen(PLACE_TOP) == W_TOP[2],
+          "porter un look en haut efface le transmog : le look se montre", (v, worn_of(trace)))
+    a.command("@save")
+    time.sleep(1.0)
+    cur.execute("SELECT COALESCE(MAX(`value`), 0) FROM `char_reg_num` WHERE `char_id` = %s AND `key` = 'TransmogTop'", (char_a,))
+    check(cur.fetchone()[0] == 0, "la variable TransmogTop est à 0")
+    # La remise à zéro pose le setlook de la coiffe normale portée : il en faut une.
+    hat_place = bag_place(a, "%d " % W_HAT[0])[0]
+    a.wear(hat_place, 0x100)
+    check(bag_place(a, "%d " % W_HAT[0])[1] & 0x100 and seen(PLACE_TOP) == W_TOP[2], "une coiffe normale portée en haut, sous le look",
+          (bag_state(a), c.view(a.account_id, PLACE_TOP)))
+    mark = len(a.worn_frames)
+    line = a.command("@wardq reset top", until="wardq reset :")[-1]
+    a.drain(VIEW_SETTLE_S)
+    told = a.worn_frames[mark:]
+    check(line.endswith("DONE") and told == [] and seen(PLACE_TOP) == W_TOP[2] != W_HAT[1],
+          "remettre le transmog à zéro laisse le look se montrer, et non la vue %d de la coiffe" % W_HAT[1], (line, told, c.view(a.account_id, PLACE_TOP)))
+    a.take_off(bag_place(a, "%d " % W_HAT[0])[0])
+
+    print("\n— La cadence —")
+    for _ in range(TOO_FAST_FLOOD):
+        a.send_armory(CMD_LOOK_REMOVE, 1)
+    # Un refus de cadence a lui-même sa cadence : certains gestes n'ont aucun verdict.
+    got = []
+    while True:
+        try:
+            got.append(looks_exchange_read(a, CMD_LOOK_REMOVE, timeout=FLOOD_QUIET_S)[0]["result"])
+        except TimeoutError:
+            break
+    check("TOO_FAST" in got and set(got) <= {"BAD_PLACE", "TOO_FAST"}, "%d LOOK_REMOVE d'un coup : la cadence en refuse" % TOO_FAST_FLOOD, got)
+    time.sleep(2.0)
+
+    print("\n— Les refus de LOOK_UNLOCK —")
+    pieces = {}
+    for nameid in (U_ALREADY, U_BOUND, U_AWAY, U_NOT_COSTUME):
+        v = deposit(a, nameid)
+        pieces[nameid] = v["piece_no"]
+        check(v["result"] == "OK", "ranger %d" % nameid, v)
+    time.sleep(SET_PACE_S)
+    created = a.set_cmd(CMD_SET_CREATE, KIND_COSTUME, set_name("Away"))
+    time.sleep(PACE_S)
+    placed = a.set_cmd(CMD_SET_PLACE, created["piece_no"] | (COSTUME + LOOK_SET_PLACE_TOP) << 16, struct.pack("<I", pieces[U_AWAY]))
+    time.sleep(SET_PACE_S)
+    taken = a.set_cmd(CMD_SET_TAKE, created["piece_no"])
+    check(created["result"] == placed["result"] == taken["result"] == "OK", "un set cite une pièce sortie", (created, placed, taken))
+    mark = log_last_id(cur)
+    for label, piece_no, result in [("aucune pièce", 999999, "NO_PIECE"), ("une pièce sortie", pieces[U_AWAY], "PIECE_AWAY"),
+                                    ("l'épée", pieces[U_NOT_COSTUME], "LOOK_NOT_IN_ALBUM"), ("une pièce liée", pieces[U_BOUND], "BOUND"),
+                                    ("un look déjà débloqué", pieces[U_ALREADY], "LOOK_ALREADY")]:
+        v, trace = unlock(a, piece_no)
+        check((v["result"], v["piece_no"], v["count"]) == (result, piece_no, 0) and ZC_ARMORY_PIECE not in [o for o, _ in trace]
+              and parse_look_news(trace) == [], "%s : %s, rien d'envoyé" % (label, result), v)
+    cur.execute("SELECT `bound` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, pieces[U_ALREADY]))
+    check(cur.fetchone()[0] == 0 and log_rows(cur, mark, USER_SHARED) == [], "rien n'est lié, rien au journal")
+
+    print("\n— Une pièce qui entre encore ne se lie pas —")
+    pid = char_server_pid()
+    check(pid is not None, "le char-server d'essai est trouvé par son port", pid)
+    time.sleep(1.0)  # les accusés des dépôts d'avant sont venus : le sac est sauvegardé
+    SETTLE = False
+    with Frozen(pid):
+        v = deposit(a, W_LOCKED[0])
+        piece_no = pieces[W_LOCKED[0]] = v["piece_no"]
+        started = time.monotonic()
+        v2, trace = unlock(a, piece_no)
+        waited = time.monotonic() - started
+        cur.execute("SELECT `state`, `bound` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, piece_no))
+        raw = cur.fetchone()
+    SETTLE = True
+    check(v["result"] == "OK", "char-server suspendu, ranger %d : sa ligne entre" % W_LOCKED[0], v)
+    check((v2["result"], v2["count"]) == ("PIECE_AWAY", 0) and waited >= UNLOCK_WAIT_S and ZC_ARMORY_PIECE not in [o for o, _ in trace]
+          and raw == (TRANSIT_ENTERING, 0), "la débloquer aussitôt : elle attend l'accusé, puis PIECE_AWAY ; la ligne entre encore, non liée",
+          (v2, round(waited, 2), raw))
+    settle(cur)
+    time.sleep(1.0)
+
+    print("\n— Débloquer —")
+    b.drain(0.3)
+    time.sleep(PACE_S)
+    v, _ = looks_exchange(a, CMD_WITHDRAW, piece_no)
+    check(v["result"] == "OK", "ArmTestA la reprend au sac", v)
+    settle(cur)
+    v = deposit(a, W_LOCKED[0])
+    piece_no = v["piece_no"]
+    mark = log_last_id(cur)
+    # Aussitôt après le dépôt : le déblocage attend l'accusé qui range la pièce.
+    v, trace = looks_exchange(a, CMD_LOOK_UNLOCK, piece_no)
+    order = [o for o, _ in trace if o in (ZC_ARMORY_PIECE, ZC_ARMORY_LOOK)]
+    entry = [parse_entry(d, 4) for o, d in trace if o == ZC_ARMORY_PIECE]
+    bind = [ENTRY.unpack_from(d, 4)[ENTRY_BIND_FIELD] for o, d in trace if o == ZC_ARMORY_PIECE]
+    check((v["result"], v["piece_no"], v["count"]) == ("OK", piece_no, 1) and order == [ZC_ARMORY_PIECE, ZC_ARMORY_LOOK]
+          and entry and entry[0]["piece_no"] == piece_no and bind == [2] and parse_look_news(trace)[0][1] == [W_LOCKED[1]],
+          "LOOK_UNLOCK : OK ; la pièce liée (bindOnEquipType 2), puis le look appris, puis le verdict", (v, order, bind, parse_look_news(trace)))
+    cur.execute("SELECT `bound`, `state` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, piece_no))
+    check(cur.fetchone() == (BOUND_ACCOUNT, 0), "la ligne de la pièce : liée au compte, toujours rangée")
+    cur.execute("SELECT `account_id`, `char_id`, `bound_unique_id` FROM `armory_look` WHERE `user_id` = %s AND `nameid` = %s", (USER_SHARED, W_LOCKED[1]))
+    check(cur.fetchall() == ((account_a, char_a, uid_of[W_LOCKED[0]]),), "la ligne du look naît, avec l'exemplaire lié")
+    lines = log_rows(cur, mark, USER_SHARED)
+    check([(l["name"], l["piece_no"], l["detail"]) for l in lines] == [("LOOK_UNLOCK", piece_no, W_LOCKED[1])], "une ligne LOOK_UNLOCK au journal",
+          [(l["name"], l["piece_no"], l["detail"]) for l in lines])
+    b.trace = []
+    b.drain(1.0)
+    check([news[1] for news in parse_look_news(b.trace)] == [[W_LOCKED[1]]], "ArmTestB, en jeu, l'apprend", parse_look_news(b.trace))
+    b.trace = None
+    v, _ = unlock(a, piece_no)
+    check(v["result"] == "BOUND", "la débloquer encore : BOUND", v)
+    v, trace = wear(a, PLACE_TOP, W_LOCKED[0])
+    check(v["result"] == "OK" and seen(PLACE_TOP) == W_LOCKED[2], "le look débloqué se porte", v)
+
+    print("\n— La pièce liée ne s'échange ni ne se vend —")
+    time.sleep(PACE_S)
+    v, _ = looks_exchange(a, CMD_WITHDRAW, piece_no)
+    where, _ = bag_place(a, "%d " % W_LOCKED[0])
+    # Le témoin : un costume libre du même sac, que l'échange et la vente acceptent.
+    control, _ = bag_place(a, "%d " % W_REAL)
+    check(v["result"] == "OK" and where is not None and control is not None, "ArmTestA la reprend au sac", (v, where, control))
+    a.command("@adjgroup 0")
+    a.send(CZ_TRADE_REQUEST, struct.pack("<I", c.account_id))
+    c.drain(1.0)
+    c.send(CZ_TRADE_ANSWER, struct.pack("<B", TRADE_ACCEPT))
+    a.drain(1.0)
+    a.send(CZ_TRADE_ADD, struct.pack("<Hi", where + 2, 1))
+    a.send(CZ_TRADE_ADD, struct.pack("<Hi", control + 2, 1))
+    a.drain(1.0)
+    added = [struct.unpack_from("<HB", d, 2) for o, d in a.trade_frames if o == ZC_TRADE_ADDED]
+    check(added == [(where + 2, EXITEM_ADD_FAILED_CLOSED), (control + 2, EXITEM_ADD_SUCCEED)],
+          "un joueur sans droit d'échanger un objet lié : la pièce est refusée à l'échange, le témoin passe", added)
+    a.send(CZ_TRADE_CANCEL)
+    a.drain(0.5)
+    c.drain(0.5)
+    line = a.command("@wardq sell", until="wardq sell :")[-1]
+    a.drain(1.0)
+    sellable = [[struct.unpack_from("<H", d, 4 + 10 * i)[0] for i in range((len(d) - 4) // 10)] for o, d in a.trade_frames if o == ZC_SELL_LIST]
+    check(line.endswith("DONE") and sellable and where + 2 not in sellable[-1] and control + 2 in sellable[-1],
+          "la vente d'une boutique : la pièce n'est pas dans la liste, le témoin oui", (line, sellable))
+    a.send(CZ_SELL, struct.pack("<HHi", 4 + 6, where + 2, 1))
+    a.drain(1.0)
+    sold = [d[2] for o, d in a.trade_frames if o == ZC_SELL_RESULT]
+    check(bool(sold) and sold[-1] != 0, "la vendre quand même : refusé", sold)
+    time.sleep(PACE_S)
+    v, _ = looks_exchange(a, CMD_DEPOSIT, where + 2)
+    check(v["result"] == "OK", "elle était toujours au sac, et se range de nouveau, liée", v)
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+
+    print("\n— Chez un autre compte de jeu du compte Moonlight —")
+    v, _ = looks_exchange(b, CMD_OPEN)
+    time.sleep(PACE_S)
+    v2, _ = looks_exchange(b, CMD_WITHDRAW, deposit_no(cur, uid_of[W_LOCKED[0]]))
+    check(v["result"] == v2["result"] == "OK", "ArmTestB l'ouvre et la reprend", (v, v2))
+    b.cut()
+    check(wait_char_offline(cur, char_b, 30), "ArmTestB se déconnecte")
+    cur.execute("SELECT `bound` FROM `inventory` WHERE `char_id` = %s AND `unique_id` = %s", (char_b, uid_of[W_LOCKED[0]]))
+    check(cur.fetchall() == ((BOUND_ACCOUNT,),), "elle est au sac d'ArmTestB, liée au compte")
+
+    print("\n— Au chargement : un look que le compte ne sait plus, un transmog sous un look —")
+    a.cut()
+    check(wait_char_offline(cur, char_a, 30), "ArmTestA se déconnecte")
+    cur.execute("DELETE FROM `armory_look` WHERE `user_id` = %s AND `nameid` = %s", (USER_SHARED, W_LOCKED[1]))
+    cur.execute("INSERT INTO `char_reg_num` (`char_id`, `key`, `index`, `value`) VALUES (%s, 'TransmogMid', 0, %s)"
+                " ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)", (char_a, STYLIST_VIEW))
+    rows = worn_rows(cur, char_a)
+    check((PLACE_TOP, W_LOCKED[1]) in rows and (PLACE_MID, W_TWIN[1]) in rows, "en base : le look débloqué en haut, un look au milieu", rows)
+    a = WardrobePlayer(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.drain(1.0)
+    v, _ = looks_exchange(a, CMD_OPEN)
+    a.command("@save")
+    reloaded = {PLACE_TOP: 0, PLACE_LOW: W_LOW[2], PLACE_GARMENT: W_CAPE[2]}
+    check(wait_char_view(cur, char_a, reloaded) == reloaded, "la vue enregistrée n'a plus le look que le compte ne sait plus",
+          wait_char_view(cur, char_a, reloaded, 0))
+    last_looks.pop(a.name, None)
+    v, trace, _flags, _s = looks(a, LOOKS_WARDROBE)
+    check(v["result"] == "OK" and worn_of(trace) == [[(PLACE_LOW, W_LOW[1], 0, 0), (PLACE_GARMENT, W_CAPE[1], 0, 0), (PLACE_MID, 0, STYLIST_VIEW, 0)]],
+          "le 0x0F88 : aucun look en haut ; au milieu le transmog seul", worn_of(trace))
+    rows = worn_rows(cur, char_a)
+    check((PLACE_TOP, W_LOCKED[1]) in rows and all(place != PLACE_MID for place, _n in rows),
+          "la ligne du haut reste en base, celle du milieu, sous le transmog, s'efface", rows)
+    a.send_armory(CMD_CLOSE)
+    a.drain(0.5)
+
+    print("\n— L'observateur n'a jamais reçu de 0x0F88 —")
+    check(ZC_ARMORY_LOOK_WORN not in [o for o, _ in c.trace], "ArmTestC, qui n'a rien annoncé, n'en a reçu aucun")
+    c.trace = None
+
+    a.cut()
+    c.cut()
+    for char_id in (char_a, char_c):
+        wait_char_offline(cur, char_id, 30)
+    cur.execute("DELETE FROM `char_reg_num` WHERE `char_id` = %s AND `key` LIKE 'Transmog%%'", (char_a,))
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
+WARDROBE_SQL = "sql-files/armory_wardrobe.sql"
+WARDROBE_COLUMN_OFF = "nameid_lot27"  # le nom que prend `armory_look_worn`.`nameid` le temps d'un démarrage sans elle
+
+
+def sql_statements(path):
+    """Les instructions d'un fichier SQL du dépôt, sans ses commentaires."""
+    text = "\n".join(line for line in (REPO / path).read_text(encoding="latin-1").splitlines() if not line.lstrip().startswith("--"))
+    return [statement.strip() for statement in text.split(";") if statement.strip()]
+
+
+def cmd_lot27_boot(args):
+    """Le démarrage de la garde-robe. `install` joue sql-files/armory_wardrobe.sql dans la base d'essai, deux fois ;
+    `break` renomme la colonne `nameid` d'`armory_look_worn` ; `check`, le map-server démarré, vérifie que la garde-robe est fermée et que
+    la collection sert ; `restore` rend le nom."""
+    conn = db_connect()
+    cur = conn.cursor()
+    cur.execute("SELECT DATABASE()")
+    if cur.fetchone()[0] != TEST_DATABASE:
+        sys.exit("lot27-boot ne touche que la base d'essai")
+    if args.stage == "install":
+        for _ in range(2):
+            for statement in sql_statements(WARDROBE_SQL):
+                cur.execute(statement)
+        cur.execute("SHOW COLUMNS FROM `armory_look` LIKE 'bound_unique_id'")
+        column = cur.fetchone()
+        cur.execute("SHOW INDEX FROM `armory_look_worn` WHERE `Key_name` = 'PRIMARY'")
+        key = [row[4] for row in cur.fetchall()]
+        print("%s joué deux fois : colonne %s, clé %s" % (WARDROBE_SQL, column[:2] if column else None, key))
+        return 0 if column and key == ["char_id", "place"] else 1
+    cur.execute("SHOW COLUMNS FROM `armory_look_worn` LIKE %s", (WARDROBE_COLUMN_OFF,))
+    broken = bool(cur.fetchone())
+    if args.stage == "break":
+        if broken:
+            sys.exit("la colonne est déjà renommée : lancer `lot27-boot restore`")
+        cur.execute("ALTER TABLE `armory_look_worn` RENAME COLUMN `nameid` TO `%s`" % WARDROBE_COLUMN_OFF)
+        print("`armory_look_worn`.`nameid` renommée. Lancer le map-server, puis : lot27-boot check")
+        return 0
+    if args.stage == "restore":
+        if broken:
+            cur.execute("ALTER TABLE `armory_look_worn` RENAME COLUMN `%s` TO `nameid`" % WARDROBE_COLUMN_OFF)
+        print("colonne %s" % ("rendue" if broken else "déjà là"))
+        return 0
+    check = Check()
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], SECRET_FILE.read_text(encoding="ascii").strip(), load_lengths())
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+    check(a.rules.get(RULE_ARMORY_WARDROBE) == 0 and a.rules.get(RULE_ARMORY_LOOKS) == 1,
+          "la table n'a plus sa forme : la règle 41 vaut 0, la collection reste ouverte (règle 39 à 1)",
+          (a.rules.get(RULE_ARMORY_WARDROBE), a.rules.get(RULE_ARMORY_LOOKS)))
+    v, _ = looks_exchange(a, CMD_OPEN)
+    v_bit, trace_bit = looks_exchange(a, CMD_LOOKS, LOOKS_WARDROBE)
+    time.sleep(LOOKS_PACE_S)
+    v_plain, trace_plain = looks_exchange(a, CMD_LOOKS)
+    check(v["result"] == "OK" and v_bit["result"] == "FAIL" and look_opcodes(trace_bit) == [] and v_plain["result"] == "OK"
+          and parse_look_list(trace_plain)[3], "LOOKS avec 0x01 : FAIL ; sans lui, la collection", (v, v_bit, v_plain))
+    results = []
+    for cmd, arg in ((CMD_LOOK_WEAR, PLACE_TOP), (CMD_LOOK_REMOVE, PLACE_TOP), (CMD_LOOK_UNLOCK, 1)):
+        time.sleep(PACE_S)
+        results.append(looks_exchange(a, cmd, arg)[0]["result"])
+    check(results == ["UNAVAILABLE"] * 3, "LOOK_WEAR, LOOK_REMOVE, LOOK_UNLOCK : UNAVAILABLE", results)
+    check(ZC_ARMORY_LOOK_WORN not in [o for o, _ in trace_bit + trace_plain], "aucun 0x0F88")
+    a.cut()
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
+def deposit_no(cur, unique_id):
+    """Le numéro de la pièce rangée de cet exemplaire, 0 s'il n'y en a pas."""
+    settle(cur)
+    cur.execute("SELECT `piece_no` FROM `armory_piece` WHERE `user_id` = %s AND `unique_id` = %s AND `state` = 0", (USER_SHARED, unique_id))
+    found = cur.fetchall()
+    return found[0][0] if len(found) == 1 else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -6507,6 +7238,10 @@ def main():
     sub.add_parser("lot21").set_defaults(func=cmd_lot21)
     sub.add_parser("lot26").set_defaults(func=cmd_lot26)
     sub.add_parser("lot28").set_defaults(func=cmd_lot28)
+    sub.add_parser("lot27").set_defaults(func=cmd_lot27)
+    wardrobe_boot = sub.add_parser("lot27-boot")
+    wardrobe_boot.add_argument("stage", choices=("install", "break", "restore", "check"))
+    wardrobe_boot.set_defaults(func=cmd_lot27_boot)
     schema_boot = sub.add_parser("lot26-boot")
     schema_boot.add_argument("stage", choices=("break", "restore", "check"))
     schema_boot.set_defaults(func=cmd_lot26_boot)

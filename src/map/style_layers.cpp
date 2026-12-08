@@ -733,6 +733,8 @@ block_list* active_companion(map_session_data& sd, uint32 expected_class) {
 // en pose deux en a deux. Le serveur sait quel objet pose quel effet : les
 // scripts de `item_db` le nomment.
 
+} // namespace
+
 // Les effets de chapeau que le script de chaque objet nomme, par identifiant
 // d'objet, lus une fois.
 const std::unordered_map<t_itemid, std::vector<int16>>& hat_effects_of_items() {
@@ -764,6 +766,8 @@ const std::unordered_map<t_itemid, std::vector<int16>>& hat_effects_of_items() {
 	}
 	return s_map;
 }
+
+namespace {
 
 // L'effet se montre-t-il chez ce joueur : posé sur lui, hors d'une carte sans
 // costume (où aucun effet de chapeau ne se diffuse), et jamais le micro.

@@ -203,6 +203,9 @@
     <ClInclude Include="staff_trace.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="armory_wardrobe.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="style_layers.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -374,6 +377,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="staff_trace.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="armory_wardrobe.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="style_layers.cpp">

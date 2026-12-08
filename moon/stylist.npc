@@ -43,14 +43,17 @@ L_mainmenu:
 					case 1:
 						TransmogTop = 0;
 						setlook LOOK_HEAD_TOP,(getequipid(EQI_HEAD_TOP) > 0?getiteminfo(getequipid(EQI_HEAD_TOP),ITEMINFO_VIEW):0);
+						armorylook_transmog EQI_HEAD_TOP;
 						break;
 					case 2:
 						TransmogMid = 0;
 						setlook LOOK_HEAD_MID,(getequipid(EQI_HEAD_MID) > 0?getiteminfo(getequipid(EQI_HEAD_MID),ITEMINFO_VIEW):0);
+						armorylook_transmog EQI_HEAD_MID;
 						break;
 					case 3:
 						TransmogLow = 0;
 						setlook LOOK_HEAD_BOTTOM,(getequipid(EQI_HEAD_LOW) > 0?getiteminfo(getequipid(EQI_HEAD_LOW),ITEMINFO_VIEW):0);
+						armorylook_transmog EQI_HEAD_LOW;
 						break;
 					default:
 				}
@@ -131,6 +134,8 @@ L_mainmenu:
 				TransmogLow = getiteminfo(.@array[.@men], ITEMINFO_VIEW);
 				break;
 		}
+		// [Stingor] Une seule verite par etage : le transmog pose efface le look de la garde-robe.
+		armorylook_transmog .@part;
 		close;
 	}
 	if (.@s == 5) {

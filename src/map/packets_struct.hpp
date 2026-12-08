@@ -6331,7 +6331,7 @@ struct PACKET_CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_STORAGE_FAVORITE_IMPORT, 0x0f79);
 
-// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F87) ─────────────────────
+// ── [Stingor] Armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F88) ─────────────────────
 //
 // L'armurerie range l'équipement d'un COMPTE MOONLIGHT (src/map/armory.hpp).
 // 🔴 SESSIONS VÉRIFIÉES SEULEMENT, et le client n'envoie rien avant d'avoir lu
@@ -6378,6 +6378,11 @@ enum e_moonlight_armory_cmd : uint8 {
 	MOONLIGHT_ARMORY_CMD_SET_STYLE,      ///< arg = set_no | color << 16 | flags << 24 (MOONLIGHT_ARMORY_SET_STYLE_LOCKED) ; la marque et le verrou du set
 	MOONLIGHT_ARMORY_CMD_SET_MOVE,       ///< arg = set_no | before_no << 16 ; le set va juste avant `before_no`, en fin de grille si 0
 	MOONLIGHT_ARMORY_CMD_LOG,            ///< arg = lignes voulues (1..MOONLIGHT_ARMORY_LOG_PAGE) ; suivi de before:8, le curseur
+	// Les commandes qui suivent ne partent qu'après MOONCLIENT_RULE_ARMORY_WARDROBE,
+	// et d'une session qui a annoncé la garde-robe (MOONLIGHT_ARMORY_LOOKS_WARDROBE).
+	MOONLIGHT_ARMORY_CMD_LOOK_WEAR,      ///< arg = place (e_armory_wardrobe_place) ; suivi de nameid:4, un costume du look
+	MOONLIGHT_ARMORY_CMD_LOOK_REMOVE,    ///< arg = place ; la place redevient libre
+	MOONLIGHT_ARMORY_CMD_LOOK_UNLOCK,    ///< arg = piece_no d'une pièce rangée, que le déblocage lie au compte
 	MOONLIGHT_ARMORY_CMD_MAX,
 };
 
@@ -6913,8 +6918,9 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOG, 0x0f87);
 //
 // Un LOOK est une apparence de costume : une coiffe ou une cape, et son
 // sprite. Plusieurs objets du même sprite sont UN look ; un costume sans
-// sprite est un look à lui seul. Un look acquis le reste au compte Moonlight.
-// Ranger un costume n'ouvre aucun look, et aucun geste du staff non plus.
+// sprite est un look à lui seul. Un look acquis, ou débloqué, le reste au
+// compte Moonlight. Ranger un costume n'ouvre aucun look, et aucun geste du
+// staff non plus : seul LOOK_UNLOCK en ouvre un.
 //
 // 🔴 Le client n'envoie pas la commande LOOKS avant d'avoir lu
 // MOONCLIENT_RULE_ARMORY_LOOKS, et le serveur n'envoie NI 0x0F84 NI 0x0F85 à
@@ -6924,10 +6930,23 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOG, 0x0f87);
 // La commande exige que la session tienne l'armurerie (NOT_OPEN sinon). Elle
 // reçoit les 0x0F84, puis son verdict 0x0F80 dont `count` est le nombre de
 // looks acquis. Refusée, elle ne reçoit que le verdict.
+//
+// `arg` vaut 0, ou MOONLIGHT_ARMORY_LOOKS_WARDROBE : le client lit aussi la
+// GARDE-ROBE, et ne le pose qu'après MOONCLIENT_RULE_ARMORY_WARDROBE. La
+// session le garde jusqu'à sa déconnexion : ses 0x0F84 portent les bits de
+// la garde-robe, et l'état porté (0x0F88) suit les 0x0F84, avant le verdict.
+// Tout autre bit, ou ce bit quand la garde-robe est fermée, rend FAIL.
+#define MOONLIGHT_ARMORY_LOOKS_WARDROBE 0x01
 
 enum e_moonlight_armory_look_flag : uint8 {
-	MOONLIGHT_ARMORY_LOOK_ACQUIRED = 0x01, ///< le compte Moonlight l'a ouvert
+	MOONLIGHT_ARMORY_LOOK_ACQUIRED = 0x01, ///< le compte Moonlight l'a débloqué
 	MOONLIGHT_ARMORY_LOOK_GARMENT  = 0x02, ///< une cape ; sinon une coiffe
+	// Les bits qui suivent ne valent que pour une session qui a annoncé la
+	// garde-robe ; ailleurs ils restent à 0.
+	MOONLIGHT_ARMORY_LOOK_WEARABLE  = 0x04, ///< le personnage connecté peut le porter : un de ses costumes permet son job, à la demande de la collection
+	MOONLIGHT_ARMORY_LOOK_PLACE_TOP = 0x08, ///< coiffe : il se porte à l'étage haut
+	MOONLIGHT_ARMORY_LOOK_PLACE_MID = 0x10, ///< coiffe : il se porte à l'étage du milieu
+	MOONLIGHT_ARMORY_LOOK_PLACE_LOW = 0x20, ///< coiffe : il se porte à l'étage du bas
 };
 
 // Un look de la collection. 7 octets.
@@ -6969,11 +6988,12 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOOK_LIST, 0x0f84);
 // Layout: [packetType:2][packetLength:2][acquired:2][count:2] puis count * [nameid:4]
 //   acquired : le nouveau nombre de looks acquis.
 //   nameids  : le représentant de chaque look appris, tel que la liste le porte.
-// Aucun geste de la session n'ouvre de look : la trame dit ce qu'une relecture
-// de la collection a trouvé de neuf, une ligne posée par une opération sur la
-// base. Elle part seule, ou avant le prochain verdict de
-// l'armurerie (celui d'OPEN, qui relit sous le verrou). Le client l'applique
-// tel quel.
+// Le seul geste qui ouvre un look est LOOK_UNLOCK : la trame part avant son
+// verdict, après la différence de la pièce liée. Ailleurs, elle dit ce qu'une
+// relecture de la collection a trouvé de neuf : un déblocage fait par un autre
+// compte de jeu du compte Moonlight, ou une ligne posée par une opération sur
+// la base. Elle part seule, ou avant le prochain verdict de l'armurerie (celui
+// d'OPEN, qui relit sous le verrou). Le client l'applique tel quel.
 struct PACKET_ZC_MOONLIGHT_ARMORY_LOOK {
 	int16 packetType;
 	int16 packetLength;
@@ -6982,6 +7002,79 @@ struct PACKET_ZC_MOONLIGHT_ARMORY_LOOK {
 	uint32 nameids[];
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOOK, 0x0f85);
+
+// ── La garde-robe (commandes LOOK_WEAR à LOOK_UNLOCK, ZC 0x0F88) ────────────
+//
+// Un personnage porte un look DÉBLOQUÉ à une place de costume, sans l'objet
+// (src/map/armory_wardrobe.hpp). 🔴 Le client n'envoie ni les trois commandes
+// ni le drapeau MOONLIGHT_ARMORY_LOOKS_WARDROBE avant d'avoir lu
+// MOONCLIENT_RULE_ARMORY_WARDROBE, et le serveur n'envoie le 0x0F88 qu'à une
+// session qui a annoncé la garde-robe par sa commande LOOKS.
+//
+// Les places : 0 coiffe basse, 2 cape, 8 coiffe haute, 9 coiffe du milieu,
+// comme l'étage Costume des sets ; autre chose rend BAD_PLACE.
+//
+// Les trois commandes exigent la session qui tient l'armurerie (NOT_OPEN) ;
+// une session qui n'a pas annoncé la garde-robe, ou une trame trop courte,
+// rend FAIL sans rien faire. Elles ont la cadence de DEPOSIT.
+//
+// LOOK_WEAR (13 octets : [cmd][arg][nameid:4]) : `nameid` est un costume du
+//   look, de préférence son représentant. Refus, dans l'ordre : UNAVAILABLE,
+//   NO_ACCOUNT, NOT_OPEN, FAIL, BAD_PLACE (place), LOOK_NOT_IN_ALBUM,
+//   LOOK_NOT_ACQUIRED (relu en base), BAD_PLACE (le look ne s'y porte pas :
+//   sans sprite, cape à un étage, coiffe en cape, étage qu'aucun de ses
+//   costumes ne permet), LOOK_JOB (aucun de ses costumes ne permet le job).
+//   Porter efface le transmog du styliste de la place. Le 0x0F88 part, puis le
+//   verdict : `piece_no` le représentant du look dès que `nameid` est d'un look
+//   de l'album, 0 sinon ; `count` 1 si la place a changé, 0 si le même look y
+//   était (le verdict seul).
+// LOOK_REMOVE (9 octets) : les refus de LOOK_WEAR jusqu'à BAD_PLACE (place).
+//   Le transmog n'est pas touché. `count` 1 si la place portait un look, puis
+//   le 0x0F88 avant le verdict ; 0 sinon, le verdict seul.
+// LOOK_UNLOCK (9 octets) : `arg` est le numéro d'une pièce RANGÉE. Refus, dans
+//   l'ordre : UNAVAILABLE, NO_ACCOUNT, NOT_OPEN, FAIL, NO_PIECE, PIECE_AWAY,
+//   LOOK_NOT_IN_ALBUM (ni costume de l'album), BOUND (déjà liée, au compte
+//   compris), RENTAL, LOOK_ALREADY (rien n'est lié). D'une transaction, la
+//   pièce se lie au compte (BOUND_ACCOUNT : elle ne s'échange, ne se vend, ne
+//   se poste ni ne se jette plus, et n'entre pas au storage de guilde) et la
+//   ligne du look naît. Partent un 0x0F7E de la pièce (`bindOnEquipType` 2),
+//   un 0x0F85, puis le verdict : `piece_no` la pièce, `count` 1. Définitif.
+
+// Une place de l'état porté. 10 octets.
+//   place    : 0, 2, 8 ou 9.
+//   nameid   : le représentant du look porté ; 0 si aucun.
+//   transmog : la vue que le styliste pose à cette place ; 0 si aucune,
+//              toujours 0 pour la cape. Un look et un transmog ne sont jamais
+//              posés ensemble : le dernier geste l'emporte.
+//   flags    : MOONLIGHT_ARMORY_WORN_HIDDEN_JOB.
+struct PACKET_ZC_MOONLIGHT_ARMORY_worn_place {
+	uint8 place;
+	uint32 nameid;
+	uint32 transmog;
+	uint8 flags;
+} __attribute__((packed));
+
+// Le look est retenu mais ne se montre pas : le job ne le permet plus.
+#define MOONLIGHT_ARMORY_WORN_HIDDEN_JOB 0x01
+
+// ZC (server -> client): l'état porté ENTIER. VARIABLE.
+// Layout: [packetType:2][packetLength:2][count:1] puis count * place (10)
+//   Chaque place qui a un look ou un transmog, par place croissante ; une
+//   place absente n'a ni l'un ni l'autre, et `count` 0 veut dire que rien
+//   n'est porté. Le client remplace tout son état.
+//   Il part dans la réponse au LOOKS qui annonce la garde-robe, après un
+//   LOOK_WEAR ou un LOOK_REMOVE qui change une place, avant le verdict, et
+//   seul quand l'état change hors des commandes : le styliste, un job qui
+//   cache ou montre un look. Une carte sans costume et le réglage qui masque
+//   les costumes cachent aussi un look, comme un costume : la trame ne le dit
+//   pas.
+struct PACKET_ZC_MOONLIGHT_ARMORY_LOOK_WORN {
+	int16 packetType;
+	int16 packetLength;
+	uint8 count;
+	struct PACKET_ZC_MOONLIGHT_ARMORY_worn_place places[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOOK_WORN, 0x0f88);
 
 // CZ (client -> server): ouvrir un storage, ou BASCULER vers un autre depuis les
 // onglets du viewer. Fixe 5.
@@ -7830,6 +7923,12 @@ enum e_moonclient_server_rule : uint16 {
 	// WITHDRAW_MANY à LOG, ZC 0x0F86 et 0x0F87). moonclient n'envoie ni ces
 	// commandes ni l'OPEN de 13 octets avant de l'avoir lue.
 	MOONCLIENT_RULE_ARMORY_ORGANIZE            = 40, ///< MOONLIGHT_ARMORY_ORGANIZE_PROTOCOL
+	// 🔴 PREUVE que le serveur sert la garde-robe : porter un look, le
+	// débloquer (commandes LOOK_WEAR à LOOK_UNLOCK, ZC 0x0F88, bits de la
+	// garde-robe du 0x0F84). 0 quand ses tables manquent. moonclient n'envoie
+	// ni ces commandes ni le drapeau MOONLIGHT_ARMORY_LOOKS_WARDROBE avant de
+	// l'avoir lue.
+	MOONCLIENT_RULE_ARMORY_WARDROBE            = 41, ///< MOONLIGHT_ARMORY_WARDROBE_PROTOCOL
 };
 
 /// La version du protocole de l'armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F83).
@@ -7842,6 +7941,9 @@ enum e_moonclient_server_rule : uint16 {
 /// La version de l'organisation de l'armurerie (commandes WITHDRAW_MANY à LOG,
 /// ZC 0x0F86 et 0x0F87).
 #define MOONLIGHT_ARMORY_ORGANIZE_PROTOCOL 1
+
+/// La version de la garde-robe (commandes LOOK_WEAR à LOOK_UNLOCK, ZC 0x0F88).
+#define MOONLIGHT_ARMORY_WARDROBE_PROTOCOL 1
 
 struct PACKET_ZC_MOONLIGHT_SERVER_RULES_entry {
 	uint16 key;
@@ -9966,7 +10068,7 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_HATEFFECT_MAP, 0x0f17);
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F88 au 2026-12-07).
+// dans ce fichier (0x0F89 au 2026-12-08).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

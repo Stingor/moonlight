@@ -2081,6 +2081,10 @@ void clif_moonclient_card_album(map_session_data& sd, e_card_album_result result
 // qui attendent dans sd.armory_look_news, à une session qui a demandé la
 // collection ; les oublie pour les autres.
 void clif_moonclient_armory_look_news( map_session_data& sd );
+// [Stingor] Garde-robe : l'état porté entier (ZC 0x0F88), à une session qui l'a
+// annoncée (armory_wardrobe.hpp).
+struct s_armory_worn_place;
+void clif_moonclient_armory_look_worn( map_session_data& sd, const std::vector<s_armory_worn_place>& places );
 void clif_parse_moonlight_card_album_cmd(int32 fd, map_session_data* sd);
 
 // [Stingor] Armurerie (CZ 0x0F7A -> ZC 0x0F7B à 0x0F87, voir packets_struct.hpp).

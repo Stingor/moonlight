@@ -12100,3 +12100,24 @@ Example:
     voicerevoke 2000001;      // revoke from a specific account
 
 ---------------------------------------
+
+*armorylook_transmog <equip index>;
+
+[Stingor] Tells the armory wardrobe that the stylist has just changed the
+transmog of one headgear floor (TransmogTop, TransmogMid or TransmogLow).
+<equip index> is EQI_HEAD_TOP, EQI_HEAD_MID or EQI_HEAD_LOW.
+
+A floor shows either a wardrobe look or a stylist transmog, never both: the
+last gesture wins. When the floor now has a transmog, the look the attached
+character wears there is taken off. When it has none, the floor drops the
+setlook of the stylist and shows its headgear, costume or look again. The
+character's view is then recomputed,
+and a client that reads the wardrobe receives the new worn state (0x0F88).
+Call it after setting or clearing the transmog variable and its setlook.
+
+Example:
+    TransmogTop = getiteminfo(.@item, ITEMINFO_VIEW);
+    setlook LOOK_HEAD_TOP, TransmogTop;
+    armorylook_transmog EQI_HEAD_TOP;
+
+---------------------------------------

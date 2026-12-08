@@ -34,6 +34,7 @@
 
 #include "achievement.hpp"
 #include "armory.hpp" // [Stingor] armory_find_held : un identifiant rendu n'est porté par rien
+#include "armory_wardrobe.hpp" // [Stingor] armory_wardrobe_transmog_changed : le styliste et la garde-robe
 #include "atcommand.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
@@ -28478,6 +28479,30 @@ BUILDIN_FUNC(unitisforcewalk)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/**
+ * [Stingor] Le styliste vient de changer le transmog d'un étage : un transmog
+ * posé efface le look de la garde-robe à cet étage ; un étage remis à zéro
+ * montre de nouveau son équipement, son costume ou son look. Puis la vue se
+ * recalcule.
+ *   armorylook_transmog <EQI_HEAD_TOP|EQI_HEAD_MID|EQI_HEAD_LOW>;
+ */
+BUILDIN_FUNC(armorylook_transmog)
+{
+	map_session_data* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	const int32 equip_index = script_getnum(st, 2);
+
+	if (!armory_wardrobe_transmog_changed(sd, equip_index)) {
+		ShowError("buildin_armorylook_transmog: %d is not a headgear slot (EQI_HEAD_TOP, EQI_HEAD_MID, EQI_HEAD_LOW).\n", equip_index);
+		return SCRIPT_CMD_FAILURE;
+	}
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
 #include <custom/script.inc>
 
 /**
@@ -29327,6 +29352,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(voicerevoke,"?"),
 
 	BUILDIN_DEF(unitisforcewalk, "i"), // [Stingor] episode 19
+	BUILDIN_DEF(armorylook_transmog, "i"), // [Stingor] la garde-robe suit le styliste
 
 #include <custom/script_def.inc>
 

@@ -1,0 +1,93 @@
+//===== Moonlight Script =====================================
+//= Banc de la garde-robe : les gestes du styliste, et une vente
+//===== Description: =========================================
+//= N'est charge par AUCUNE conf : tools/armory_bot.py (scenario lot27)
+//= le charge sur le serveur d'essai par @reloadnpcfile
+//= tests/armory_wardrobe_bot.
+//=
+//= @wardq <geste> <argument> rejoue, mot pour mot, ce que fait le
+//= styliste (moon/stylist.npc) a un etage de coiffe :
+//=   pose <top|mid|low> <vue>  setlook, la variable Transmog, puis
+//=                             armorylook_transmog (le chemin de pose)
+//=   reset <top|mid|low>       la variable a 0, le setlook de la
+//=                             coiffe portee, puis armorylook_transmog
+//=   sell                      ouvre la vente d'une boutique : la liste
+//=                             dit ce que le personnage peut vendre
+//=   ping                      repond
+//= Tout joueur peut la taper : le scenario la tape d'un compte sans
+//= droit d'echanger un objet lie.
+//=
+//= teg_dun01 devient une carte sans costume : aucune carte du serveur
+//= ne l'est, et le scenario y porte un look.
+//============================================================
+
+teg_dun01	mapflag	nocostume
+
+-	shop	WardrobeBotShop	-1,501:50
+
+-	script	ArmoryWardrobeBot	-1,{
+	end;
+
+OnInit:
+	bindatcmd "wardq", strnpcinfo(3) + "::OnCommand", 0, 99;
+	end;
+
+OnCommand:
+	.@what$ = .@atcmd_parameters$[0];
+	.@floor$ = .@atcmd_parameters$[1];
+	.@view = atoi(.@atcmd_parameters$[2]);
+	.@done$ = "wardq " + .@what$ + " : ";
+
+	if (.@what$ == "ping") {
+		message strcharinfo(0), .@done$ + "DONE";
+		end;
+	}
+	if (.@what$ == "sell") {
+		message strcharinfo(0), .@done$ + "DONE";
+		callshop "WardrobeBotShop", 2;
+		end;
+	}
+	if (.@what$ == "pose") {
+		if (.@floor$ == "top") {
+			setlook LOOK_HEAD_TOP, .@view;
+			TransmogTop = .@view;
+			.@part = EQI_HEAD_TOP;
+		} else if (.@floor$ == "mid") {
+			setlook LOOK_HEAD_MID, .@view;
+			TransmogMid = .@view;
+			.@part = EQI_HEAD_MID;
+		} else if (.@floor$ == "low") {
+			setlook LOOK_HEAD_BOTTOM, .@view;
+			TransmogLow = .@view;
+			.@part = EQI_HEAD_LOW;
+		} else {
+			message strcharinfo(0), .@done$ + "BAD";
+			end;
+		}
+		armorylook_transmog .@part;
+		message strcharinfo(0), .@done$ + "DONE";
+		end;
+	}
+	if (.@what$ == "reset") {
+		if (.@floor$ == "top") {
+			TransmogTop = 0;
+			setlook LOOK_HEAD_TOP,(getequipid(EQI_HEAD_TOP) > 0?getiteminfo(getequipid(EQI_HEAD_TOP),ITEMINFO_VIEW):0);
+			armorylook_transmog EQI_HEAD_TOP;
+		} else if (.@floor$ == "mid") {
+			TransmogMid = 0;
+			setlook LOOK_HEAD_MID,(getequipid(EQI_HEAD_MID) > 0?getiteminfo(getequipid(EQI_HEAD_MID),ITEMINFO_VIEW):0);
+			armorylook_transmog EQI_HEAD_MID;
+		} else if (.@floor$ == "low") {
+			TransmogLow = 0;
+			setlook LOOK_HEAD_BOTTOM,(getequipid(EQI_HEAD_LOW) > 0?getiteminfo(getequipid(EQI_HEAD_LOW),ITEMINFO_VIEW):0);
+			armorylook_transmog EQI_HEAD_LOW;
+		} else {
+			message strcharinfo(0), .@done$ + "BAD";
+			end;
+		}
+		message strcharinfo(0), .@done$ + "DONE";
+		end;
+	}
+	message strcharinfo(0), .@done$ + "UNKNOWN";
+	end;
+}

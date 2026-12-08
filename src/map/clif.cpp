@@ -33,6 +33,7 @@
 #include "battle.hpp"
 #include "battleground.hpp"
 #include "armory.hpp"
+#include "armory_wardrobe.hpp" // [Stingor] la garde-robe : LOOK_WEAR à LOOK_UNLOCK, 0x0F88
 #include "card_album.hpp"
 #include "cashshop.hpp"
 #include "channel.hpp"
@@ -9633,6 +9634,9 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		{ MOONCLIENT_RULE_ARMORY_LOOKS, armory_look_enabled() ? MOONLIGHT_ARMORY_LOOKS_PROTOCOL : 0 },
 		// L'organisation de l'armurerie : gestes groupés, attributs des sets, journal.
 		{ MOONCLIENT_RULE_ARMORY_ORGANIZE, MOONLIGHT_ARMORY_ORGANIZE_PROTOCOL },
+		// La garde-robe, à cette version de son protocole ; 0 quand ses tables
+		// manquent : le client ne l'annonce pas.
+		{ MOONCLIENT_RULE_ARMORY_WARDROBE, armory_wardrobe_enabled() ? MOONLIGHT_ARMORY_WARDROBE_PROTOCOL : 0 },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
@@ -10464,7 +10468,17 @@ static uint16 clif_moonclient_armory_look_list( map_session_data& sd ){
 
 			p->looks[i].nameid = look.nameid;
 			p->looks[i].look = look.look;
-			p->looks[i].flags = ( acquired[first + i] ? MOONLIGHT_ARMORY_LOOK_ACQUIRED : 0 ) | ( look.garment ? MOONLIGHT_ARMORY_LOOK_GARMENT : 0 );
+			uint8 flags = ( acquired[first + i] ? MOONLIGHT_ARMORY_LOOK_ACQUIRED : 0 ) | ( look.garment ? MOONLIGHT_ARMORY_LOOK_GARMENT : 0 );
+
+			// Les bits de la garde-robe, pour un client qui la lit seulement.
+			if( sd.state.armory_wardrobe_known ){
+				flags |= ( armory_wardrobe_job_allows( &sd, look ) ? MOONLIGHT_ARMORY_LOOK_WEARABLE : 0 ) |
+					( armory_wardrobe_fits( look, ARMORY_WARDROBE_TOP ) ? MOONLIGHT_ARMORY_LOOK_PLACE_TOP : 0 ) |
+					( armory_wardrobe_fits( look, ARMORY_WARDROBE_MID ) ? MOONLIGHT_ARMORY_LOOK_PLACE_MID : 0 ) |
+					( armory_wardrobe_fits( look, ARMORY_WARDROBE_LOW ) ? MOONLIGHT_ARMORY_LOOK_PLACE_LOW : 0 );
+			}
+
+			p->looks[i].flags = flags;
 		}
 
 		WFIFOSET( fd, len );
@@ -10505,6 +10519,32 @@ void clif_moonclient_armory_look_news( map_session_data& sd ){
 
 	for( size_t i = 0; i < count; i++ ){
 		p->nameids[i] = news[i];
+	}
+
+	WFIFOSET( fd, len );
+}
+
+static_assert( sizeof( PACKET_ZC_MOONLIGHT_ARMORY_worn_place ) == 10, "la place de l'etat porte a change de taille : le client la decoupe a 10 octets" );
+
+/// L'état porté de la garde-robe, entier (0x0F88).
+void clif_moonclient_armory_look_worn( map_session_data& sd, const std::vector<s_armory_worn_place>& places ){
+	const int32 fd = sd.fd;
+	const size_t count = std::min<size_t>( places.size(), UINT8_MAX );
+	const size_t len = sizeof( PACKET_ZC_MOONLIGHT_ARMORY_LOOK_WORN ) + count * sizeof( PACKET_ZC_MOONLIGHT_ARMORY_worn_place );
+
+	WFIFOHEAD( fd, len );
+
+	PACKET_ZC_MOONLIGHT_ARMORY_LOOK_WORN* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_ARMORY_LOOK_WORN*>( WFIFOP( fd, 0 ) );
+
+	p->packetType = HEADER_ZC_MOONLIGHT_ARMORY_LOOK_WORN;
+	p->packetLength = static_cast<int16>( len );
+	p->count = static_cast<uint8>( count );
+
+	for( size_t i = 0; i < count; i++ ){
+		p->places[i].place = places[i].place;
+		p->places[i].nameid = places[i].nameid;
+		p->places[i].transmog = places[i].transmog;
+		p->places[i].flags = places[i].hidden_job ? MOONLIGHT_ARMORY_WORN_HIDDEN_JOB : 0;
 	}
 
 	WFIFOSET( fd, len );
@@ -10873,6 +10913,17 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg, size_t entries 
 			return 4;
 		case MOONLIGHT_ARMORY_CMD_LOG:            // une lecture
 			return 1;
+		case MOONLIGHT_ARMORY_CMD_LOOK_WEAR:      // les looks débloqués relus, la place écrite
+			return 2;
+		case MOONLIGHT_ARMORY_CMD_LOOK_REMOVE:    // la place effacée
+			return 1;
+		// La pièce, les looks relus ; le témoin, la transaction (le lien, la ligne,
+		// la validation), les deux lectures qui la vérifient, le témoin levé ; le
+		// journal, la relecture des looks. S'y ajoute une lecture par autre
+		// session en ligne du compte Moonlight, qui ne se paie qu'au succès : une fois
+		// par look.
+		case MOONLIGHT_ARMORY_CMD_LOOK_UNLOCK:
+			return 12;
 	}
 
 	return 1;
@@ -10951,6 +11002,9 @@ static bool clif_moonlight_armory_run( map_session_data* sd, const uint8* frame,
 			case MOONLIGHT_ARMORY_CMD_FAVORITE:
 			case MOONLIGHT_ARMORY_CMD_SET_STYLE:
 			case MOONLIGHT_ARMORY_CMD_SET_MOVE:
+			case MOONLIGHT_ARMORY_CMD_LOOK_WEAR:
+			case MOONLIGHT_ARMORY_CMD_LOOK_REMOVE:
+			case MOONLIGHT_ARMORY_CMD_LOOK_UNLOCK:
 				family = MOONLIGHT_THROTTLE_ARMORY;
 				break;
 			// Un geste groupé est un clic, comme un lot de « ranger le non porté ».
@@ -11026,7 +11080,11 @@ static bool clif_moonlight_armory_run( map_session_data* sd, const uint8* frame,
 				break;
 		}
 
-		if( stores && !armory_bag_ready( sd ) ){
+		// Le déblocage ne lie qu'une pièce rangée : celle que la session vient de
+		// ranger l'est à l'accusé de la sauvegarde qui la porte.
+		const bool piece_moving = cmd == MOONLIGHT_ARMORY_CMD_LOOK_UNLOCK && armory_piece_in_transit( sd, arg );
+
+		if( ( stores && !armory_bag_ready( sd ) ) || piece_moving ){
 			clif_moonlight_armory_wait( *sd, frame, packet_len, true, static_cast<uint8>( waits + 1 ), true );
 			return true;
 		}
@@ -11383,16 +11441,73 @@ static bool clif_moonlight_armory_run( map_session_data* sd, const uint8* frame,
 
 		case MOONLIGHT_ARMORY_CMD_LOOKS: {
 			// La commande est l'annonce : c'est en la recevant que le serveur
-			// sait que ce client connaît la collection.
-			// `arg` ne désigne rien : autre chose que 0 est une trame mal formée.
-			const e_armory_result result = arg != 0 ? ARMORY_FAIL : armory_look_request( sd );
+			// sait que ce client connaît la collection, et, par son drapeau, la
+			// garde-robe. Autre chose est une trame mal formée.
+			const bool wardrobe = arg == MOONLIGHT_ARMORY_LOOKS_WARDROBE;
+			const e_armory_result result = arg != 0 && !( wardrobe && armory_wardrobe_enabled() ) ? ARMORY_FAIL : armory_look_request( sd );
 			uint16 acquired = 0;
 
 			if( result == ARMORY_OK ){
+				// Avant la liste : ses entrées portent alors les bits de la garde-robe.
+				if( wardrobe ){
+					sd->state.armory_wardrobe_known = 1;
+				}
+
 				acquired = clif_moonclient_armory_look_list( *sd );
+
+				if( wardrobe ){
+					armory_wardrobe_announced( sd );
+				}
 			}
 
 			clif_moonclient_armory_verdict( *sd, cmd, result, arg, 0, acquired );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_LOOK_WEAR: {
+			e_armory_result result = armory_wardrobe_guard( sd );
+			t_itemid worn = 0;
+			bool changed = false;
+
+			if( result == ARMORY_OK && packet_len < sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece ) ){
+				result = ARMORY_FAIL;
+			}
+
+			// Le 0x0F88 part du geste lui-même, quand la vue se recalcule.
+			if( result == ARMORY_OK ){
+				result = armory_wardrobe_wear( sd, arg, reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( frame )->piece_no, worn, changed );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, worn, changed ? 1 : 0 );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_LOOK_REMOVE: {
+			e_armory_result result = armory_wardrobe_guard( sd );
+			bool changed = false;
+
+			if( result == ARMORY_OK ){
+				result = armory_wardrobe_remove( sd, arg, changed );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, 0, changed ? 1 : 0 );
+			break;
+		}
+
+		case MOONLIGHT_ARMORY_CMD_LOOK_UNLOCK: {
+			e_armory_result result = armory_wardrobe_guard( sd );
+			s_armory_piece piece = {};
+
+			if( result == ARMORY_OK ){
+				result = armory_look_unlock( sd, arg, piece );
+			}
+
+			// La pièce liée, puis le look appris (avant le verdict), puis le verdict.
+			if( result == ARMORY_OK ){
+				clif_moonclient_armory_piece( *sd, piece );
+			}
+
+			clif_moonclient_armory_verdict( *sd, cmd, result, arg, arg, result == ARMORY_OK ? 1 : 0 );
 			break;
 		}
 	}

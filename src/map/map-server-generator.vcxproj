@@ -202,6 +202,7 @@
     <ClInclude Include="battleground.hpp" />
     <ClInclude Include="buyingstore.hpp" />
     <ClInclude Include="armory.hpp" />
+    <ClInclude Include="armory_wardrobe.hpp" />
     <ClInclude Include="card_album.hpp" />
     <ClInclude Include="cashshop.hpp" />
     <ClInclude Include="channel.hpp" />
@@ -268,6 +269,7 @@
     <ClCompile Include="battleground.cpp" />
     <ClCompile Include="buyingstore.cpp" />
     <ClCompile Include="armory.cpp" />
+    <ClCompile Include="armory_wardrobe.cpp" />
     <ClCompile Include="card_album.cpp" />
     <ClCompile Include="cashshop.cpp" />
     <ClCompile Include="channel.cpp" />

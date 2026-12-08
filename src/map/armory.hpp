@@ -160,6 +160,10 @@ enum e_armory_result : uint8 {
 	ARMORY_COSTUMES_FULL,  ///< le plafond de costumes est atteint
 	ARMORY_SET_LOCKED,     ///< le set est verrouillé : ni ses places, ni son nom, ni sa suppression ne changent
 	ARMORY_NO_UNIQUE_ID,   ///< la pièce n'a pas d'identifiant : rien ne la distinguerait d'un autre exemplaire
+	ARMORY_LOOK_NOT_ACQUIRED, ///< le look n'est pas débloqué pour ce compte Moonlight
+	ARMORY_LOOK_JOB,          ///< aucun costume du look ne permet le job du personnage
+	ARMORY_LOOK_NOT_IN_ALBUM, ///< ce costume, ou celui de la pièce, n'est d'aucun look de la collection
+	ARMORY_LOOK_ALREADY,      ///< ce look est déjà débloqué : la pièce n'est pas liée
 };
 
 /**
@@ -363,6 +367,10 @@ bool armory_bag_saved( const map_session_data* sd );
 /// sauvegarde qui le portera est demandée, et le geste doit attendre son accusé :
 /// clif_moonlight_armory_replay() le rejoue alors.
 bool armory_bag_ready( map_session_data* sd );
+/// La pièce est-elle en transit pour la session : elle vient de la ranger ou de
+/// la reprendre, et l'accusé de la sauvegarde n'est pas venu ? La levée du
+/// transit rejoue les gestes qui attendent (clif_moonlight_armory_replay).
+bool armory_piece_in_transit( const map_session_data* sd, uint32 piece_no );
 
 /// Le nom d'un verdict, pour les messages du staff et le journal.
 const char* armory_result_name( e_armory_result result );
@@ -673,6 +681,7 @@ enum e_armory_log_action : uint8 {
 	ARMORY_LOG_DEPOSIT_UNWORN = 6,  ///< un lot de « ranger l'équipement non porté » : `amount` rangées, `amount_left` restées
 	ARMORY_LOG_LOOK = 7,            ///< la pièce rangée a ouvert un look de la collection ; `detail` : l'objet qui représente le look. L'action n'est plus écrite ; des lignes anciennes la portent
 	ARMORY_LOG_FAVORITE = 8,        ///< l'étoile d'une pièce change ; `amount` 1 posée, 0 retirée ; `detail` 1 : la pièce est au sac de l'auteur
+	ARMORY_LOG_LOOK_UNLOCK = 9,     ///< la pièce rangée est liée au compte et débloque son look ; `detail` : l'objet qui représente le look
 	ARMORY_LOG_SET_CREATE = 10,     ///< `detail` : le genre, + 256 si photographié ; `amount` places tenues
 	ARMORY_LOG_SET_RENAME = 11,     ///< `set_name` le nouveau nom, `set_name_was` l'ancien
 	ARMORY_LOG_SET_DELETE = 12,
@@ -833,7 +842,7 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
  * plus du catalogue reste en base, ni lue ni comptée, et revaut si son look
  * y revient.
  *
- * Un look acquis l'est au compte Moonlight, pour toujours.
+ * Un look acquis, ou DÉBLOQUÉ, l'est au compte Moonlight, pour toujours.
  *
  *   - La table `armory_look` (sql-files/armory_look.sql) tient une ligne par
  *     OBJET ; un look est acquis dès qu'un de ses objets a la sienne. La ligne
@@ -841,10 +850,14 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
  *   - RANGER UN COSTUME N'OUVRE RIEN, par aucun geste du joueur : ni le dépôt
  *     d'une pièce, ni un lot, ni le rangement d'un set. Les lignes qui
  *     existent restent acquises.
- *   - Le staff n'en ouvre pas davantage : trancher qu'une pièce EST à
- *     l'armurerie (armory_staff_settle) n'écrit rien, et `@armoryadmin
- *     looks` refuse. Une ligne ne naît que d'une opération sur la base ;
- *     une session l'apprend à sa prochaine relecture.
+ *   - Le seul geste qui ouvre un look est le DÉBLOCAGE (armory_look_unlock) :
+ *     une pièce rangée se lie au compte, et sa ligne naît dans la même
+ *     transaction. `bound_unique_id` dit quel exemplaire a payé le look ; 0
+ *     pour une ligne d'avant le déblocage ou posée par une opération sur la base.
+ *   - Le staff n'en ouvre pas : trancher qu'une pièce EST à l'armurerie
+ *     (armory_staff_settle) n'écrit rien, et `@armoryadmin looks` refuse. Une
+ *     ligne posée par une opération sur la base s'apprend à la prochaine
+ *     relecture de la session.
  *   - Sans la table, la collection est FERMÉE pour la séance : rien ne
  *     s'annonce, et l'armurerie sert comme avant.
  *
@@ -854,10 +867,32 @@ struct s_armory_look {
 	t_itemid nameid; ///< l'objet qui représente le look : le plus petit identifiant des costumes vendus qui le partagent
 	uint16 look;     ///< le numéro de sprite ; 0 : aucun
 	bool garment;    ///< une cape ; sinon une coiffe
+	/// Les étages de coiffe de ses costumes, réunis (EQP_COSTUME_HEAD_*) : un
+	/// costume qui les porte tous se met à l'étage qu'on veut. 0 pour une cape.
+	uint32 head_floors;
+	/// Les costumes du look : le représentant et ceux du même sprite.
+	std::vector<t_itemid> items;
 };
 
 /// La table `armory_look` existe-t-elle ? Lu au démarrage.
 bool armory_look_enabled( void );
+
+/// Le rang, dans le catalogue, du look de ce costume ; faux s'il n'est
+/// d'aucun look de la collection.
+bool armory_look_find( t_itemid nameid, uint32& rank );
+
+/**
+ * Débloque le look d'une pièce RANGÉE : la pièce se lie au compte de jeu
+ * (BOUND_ACCOUNT) et la ligne du look naît, d'une transaction. La session doit
+ * tenir l'armurerie.
+ *
+ * Refus, dans l'ordre : UNAVAILABLE, NO_ACCOUNT, NOT_OPEN, NO_PIECE,
+ * PIECE_AWAY (sortie), LOOK_NOT_IN_ALBUM, BOUND (déjà liée, au compte compris),
+ * RENTAL, LOOK_ALREADY ; FAIL pour la base. Un refus ne change rien.
+ *
+ * @param piece reçoit la ligne liée, telle que la session la voit
+ */
+e_armory_result armory_look_unlock( map_session_data* sd, uint32 piece_no, s_armory_piece& piece );
 
 /// Tous les looks, par représentant croissant. Bâti une fois de la base
 /// d'objets et de la boutique de votes, et gardé.
@@ -866,6 +901,11 @@ const std::vector<s_armory_look>& armory_look_catalog( void );
 /// Relit en base les lignes du compte Moonlight de la session, et recompte ses
 /// looks. Faux si la base n'a pas répondu : la session garde ce qu'elle savait.
 bool armory_look_load( map_session_data* sd );
+
+/// Relit la collection de la session, comme armory_look_load(), et garde les
+/// looks qu'elle ne savait pas pour le prochain verdict de l'armurerie.
+/// Faux si la base n'a pas répondu.
+bool armory_look_relearn( map_session_data* sd );
 
 /**
  * Le personnage est chargé. Ses succès sont arrivés avant ses statuts, et le

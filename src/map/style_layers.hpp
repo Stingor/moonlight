@@ -26,9 +26,11 @@
 #define MAP_STYLE_LAYERS_HPP
 
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include <common/cbasetypes.hpp>
+#include <common/mmo.hpp> // t_itemid
 
 class map_session_data;
 struct block_list;
@@ -89,6 +91,10 @@ void style_layers_forget_companion(uint8 kind, int32 companion_id);
 // bloc repart à la zone, lui compris, s'il diffère du dernier diffusé. Appelé
 // APRÈS le paquet natif d'apparence.
 void style_layers_look_changed(map_session_data& owner);
+
+// Les effets de chapeau que le script de chaque objet nomme, par identifiant
+// d'objet, lus une fois de la base d'objets.
+const std::unordered_map<t_itemid, std::vector<int16>>& hat_effects_of_items();
 
 // ── Verdict et atelier ─────────────────────────────────────────────────────
 
