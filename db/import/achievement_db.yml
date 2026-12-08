@@ -2923,8 +2923,8 @@ Body:
 
 # ── [Stingor] ARMURERIE : la collection de looks ─────────────────────────────
 #
-# Un look s'ouvre la premiere fois qu'un costume est RANGE dans l'armurerie
-# (voir src/map/armory.hpp), et reste acquis au compte Moonlight. Plusieurs
+# Un look acquis le reste au compte Moonlight (voir src/map/armory.hpp) ;
+# ranger un costume dans l'armurerie n'en ouvre aucun. Plusieurs
 # costumes du meme sprite ne font qu'un look, et seuls comptent les sprites
 # que la boutique de votes vend : 2 649 looks au 2026-12-06.
 #

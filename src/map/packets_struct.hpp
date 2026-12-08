@@ -6913,8 +6913,8 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOG, 0x0f87);
 //
 // Un LOOK est une apparence de costume : une coiffe ou une cape, et son
 // sprite. Plusieurs objets du même sprite sont UN look ; un costume sans
-// sprite est un look à lui seul. Un look s'ouvre la première fois qu'un de ses
-// objets est rangé dans l'armurerie, et reste acquis au compte Moonlight.
+// sprite est un look à lui seul. Un look acquis le reste au compte Moonlight.
+// Ranger un costume n'ouvre aucun look, et aucun geste du staff non plus.
 //
 // 🔴 Le client n'envoie pas la commande LOOKS avant d'avoir lu
 // MOONCLIENT_RULE_ARMORY_LOOKS, et le serveur n'envoie NI 0x0F84 NI 0x0F85 à
@@ -6964,17 +6964,16 @@ struct PACKET_ZC_MOONLIGHT_ARMORY_LOOK_LIST {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ARMORY_LOOK_LIST, 0x0f84);
 
-// ZC (server -> client): une différence, les looks qu'un geste vient d'OUVRIR.
-// VARIABLE.
+// ZC (server -> client): une différence, les looks que la session vient
+// d'APPRENDRE. VARIABLE.
 // Layout: [packetType:2][packetLength:2][acquired:2][count:2] puis count * [nameid:4]
 //   acquired : le nouveau nombre de looks acquis.
-//   nameids  : le représentant de chaque look ouvert, tel que la liste le porte.
-// Il part après les différences de pièces du geste et AVANT son verdict, une
-// fois par geste au plus. Rien ne part si le geste n'ouvre aucun look : ranger
-// un autre objet d'un look déjà acquis n'annonce rien.
-// Il part aussi HORS de tout geste de la session, avant le verdict d'OPEN ou
-// seul : quand un autre compte de jeu du compte Moonlight, ou le staff, a
-// ouvert un look que la session ne savait pas. Le client l'applique tel quel.
+//   nameids  : le représentant de chaque look appris, tel que la liste le porte.
+// Aucun geste de la session n'ouvre de look : la trame dit ce qu'une relecture
+// de la collection a trouvé de neuf, une ligne posée par une opération sur la
+// base. Elle part seule, ou avant le prochain verdict de
+// l'armurerie (celui d'OPEN, qui relit sous le verrou). Le client l'applique
+// tel quel.
 struct PACKET_ZC_MOONLIGHT_ARMORY_LOOK {
 	int16 packetType;
 	int16 packetLength;

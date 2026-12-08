@@ -671,7 +671,7 @@ enum e_armory_log_action : uint8 {
 	ARMORY_LOG_ROW_DROPPED = 4,     ///< la ligne d'une pièce sortie part : plus aucun set ne la cite
 	ARMORY_LOG_REGISTERED = 5,      ///< une pièce portée reçoit une ligne « sortie », sans bouger (photographie)
 	ARMORY_LOG_DEPOSIT_UNWORN = 6,  ///< un lot de « ranger l'équipement non porté » : `amount` rangées, `amount_left` restées
-	ARMORY_LOG_LOOK = 7,            ///< la pièce rangée ouvre un look de la collection ; `detail` : l'objet qui représente le look
+	ARMORY_LOG_LOOK = 7,            ///< la pièce rangée a ouvert un look de la collection ; `detail` : l'objet qui représente le look. L'action n'est plus écrite ; des lignes anciennes la portent
 	ARMORY_LOG_FAVORITE = 8,        ///< l'étoile d'une pièce change ; `amount` 1 posée, 0 retirée ; `detail` 1 : la pièce est au sac de l'auteur
 	ARMORY_LOG_SET_CREATE = 10,     ///< `detail` : le genre, + 256 si photographié ; `amount` places tenues
 	ARMORY_LOG_SET_RENAME = 11,     ///< `set_name` le nouveau nom, `set_name_was` l'ancien
@@ -692,7 +692,7 @@ enum e_armory_log_action : uint8 {
 	ARMORY_LOG_STAFF_RESTORED = 23, ///< une pièce rendue au storage du compte de jeu `target_account_id`
 	ARMORY_LOG_STAFF_TRANSITS = 24, ///< le staff lit les transits d'un joueur ; `amount` lignes, `amount_left` personnages réarmés
 	ARMORY_LOG_STAFF_SETTLE = 25,   ///< le staff tranche un transit ; `amount` 1 vers le sac, 0 vers l'armurerie ; `detail` : l'état qu'elle avait ; `target_*` : le personnage dont le sac tranchait
-	ARMORY_LOG_STAFF_LOOKS = 26,    ///< le staff rattrape la collection de looks d'un compte Moonlight ; `amount` looks ouverts, `amount_left` lignes ajoutées
+	ARMORY_LOG_STAFF_LOOKS = 26,    ///< le staff a rattrapé la collection de looks d'un compte Moonlight ; `amount` looks ouverts, `amount_left` lignes ajoutées. L'action n'est plus écrite ; des lignes anciennes la portent
 	ARMORY_LOG_DUPLICATE_DEPOSIT = 30, ///< dépôt refusé : cet `unique_id` est déjà rangé ici
 	ARMORY_LOG_STORED_AND_HELD = 31,   ///< rangée ET tenue par la session ; `detail` : e_armory_held
 	ARMORY_LOG_UNKNOWN_STATE = 32,     ///< l'écriture a échoué et la ligne n'a pas pu être relue
@@ -819,9 +819,9 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
  *
  *   - un look est un sprite qu'au moins un costume VENDU porte, et que le
  *     storage accepte (armory_is_costume) ;
- *   - un costume hors boutique au même sprite l'ouvre aussi ;
- *   - un costume au sprite non vendu n'ouvre rien, mais se range comme tout
- *     costume, sous le plafond des costumes ;
+ *   - un costume hors boutique au même sprite en est aussi : sa ligne compte ;
+ *   - un costume au sprite non vendu n'est d'aucun look, et se range comme
+ *     tout costume, sous le plafond des costumes ;
  *   - le représentant est le plus petit identifiant des costumes VENDUS du
  *     groupe : l'album montre un objet que la boutique propose.
  *
@@ -833,19 +833,20 @@ e_armory_result armory_staff_restore( map_session_data* staff, const s_armory_st
  * plus du catalogue reste en base, ni lue ni comptée, et revaut si son look
  * y revient.
  *
- * Un look S'OUVRE la première fois qu'un de ses costumes est RANGÉ dans
- * l'armurerie, et reste acquis au compte Moonlight : la pièce peut repartir.
+ * Un look acquis l'est au compte Moonlight, pour toujours.
  *
  *   - La table `armory_look` (sql-files/armory_look.sql) tient une ligne par
- *     OBJET rangé une fois ; un look est acquis dès qu'un de ses objets a la
- *     sienne. La ligne ne se supprime jamais.
- *   - Elle s'écrit dans le geste de dépôt, quand la base a pris la pièce et
- *     que le sac l'a perdue, d'UN `INSERT IGNORE` pour tout le geste. Elle
- *     n'attend pas la levée du transit : un look n'est pas un objet, l'ouvrir
- *     avant que le sac soit sauvegardé ne duplique ni ne perd rien.
- *   - Photographier un set (une ligne « sortie », sans dépôt) n'ouvre rien.
- *   - Sans la table, la collection est FERMÉE pour la séance : rien ne s'ouvre,
- *     rien ne s'annonce, et l'armurerie sert comme avant.
+ *     OBJET ; un look est acquis dès qu'un de ses objets a la sienne. La ligne
+ *     ne se supprime jamais.
+ *   - RANGER UN COSTUME N'OUVRE RIEN, par aucun geste du joueur : ni le dépôt
+ *     d'une pièce, ni un lot, ni le rangement d'un set. Les lignes qui
+ *     existent restent acquises.
+ *   - Le staff n'en ouvre pas davantage : trancher qu'une pièce EST à
+ *     l'armurerie (armory_staff_settle) n'écrit rien, et `@armoryadmin
+ *     looks` refuse. Une ligne ne naît que d'une opération sur la base ;
+ *     une session l'apprend à sa prochaine relecture.
+ *   - Sans la table, la collection est FERMÉE pour la séance : rien ne
+ *     s'annonce, et l'armurerie sert comme avant.
  *
  * Les succès du groupe AG_ARMORY_LOOK comptent les looks acquis.
  */
@@ -863,8 +864,7 @@ bool armory_look_enabled( void );
 const std::vector<s_armory_look>& armory_look_catalog( void );
 
 /// Relit en base les lignes du compte Moonlight de la session, et recompte ses
-/// looks. Faux si la base n'a pas répondu : la session garde ce qu'elle savait,
-/// marqué périmé, et son prochain dépôt relit avant de se fier au cache.
+/// looks. Faux si la base n'a pas répondu : la session garde ce qu'elle savait.
 bool armory_look_load( map_session_data* sd );
 
 /**
@@ -879,35 +879,9 @@ void armory_look_acquired( const map_session_data* sd, std::vector<bool>& acquir
 
 /**
  * La collection demandée par le client : la session doit tenir l'armurerie
- * (ARMORY_NOT_OPEN), ce qui garantit que personne d'autre du compte Moonlight
- * n'ouvre de look tant qu'elle la tient. Relit la base, note que la session
- * connaît la collection, et met ses succès à jour.
+ * (ARMORY_NOT_OPEN). Relit la base, note que la session connaît la
+ * collection, et met ses succès à jour.
  */
 e_armory_result armory_look_request( map_session_data* sd );
-
-/**
- * Le rattrapage, par le staff : ouvre à chaque compte Moonlight les looks des
- * costumes que son armurerie range ou que son journal dit avoir été rangés.
- * Rejouable : ce qui est déjà ouvert ne bouge pas. Une ligne au journal par
- * compte servi, `ARMORY_LOG_STAFF_LOOKS`.
- *
- * Il ne fait que DÉMARRER : les comptes sont servis par tranches, d'un pas de
- * minuterie à l'autre, pour que le map-server serve tout le monde entre deux.
- * Un pas sert peu de comptes ET lit peu de lignes du journal : un gros journal
- * s'étale sur plusieurs pas. Chaque lecture suit l'index de `user_id`. Le
- * bilan arrive en une ligne de chat au membre du staff, qui doit rester en
- * jeu : s'il part, le rattrapage s'arrête et se relance. Un seul à la fois
- * (ARMORY_BUSY). Les sessions en ligne des comptes servis relisent leur
- * collection, et celles qui l'ont demandée reçoivent les looks ouverts.
- *
- * ⚠ Le catalogue se bâtit une fois, au démarrage : ni `@reloaditemdb` ni
- * `@reloadcashdb` ne le refont. Un costume ajouté à la base d'objets ou mis en
- * boutique n'entre dans la collection qu'au prochain démarrage du map-server,
- * et ses dépôts d'ici là n'écrivent aucune ligne : après ce démarrage, ce
- * rattrapage les ouvre.
- *
- * @param users reçoit le nombre de comptes Moonlight que le rattrapage va lire
- */
-e_armory_result armory_staff_looks( map_session_data* staff, uint32& users );
 
 #endif /* ARMORY_HPP */

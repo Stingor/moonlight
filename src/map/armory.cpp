@@ -19,13 +19,13 @@
 #include <common/showmsg.hpp>
 #include <common/sql.hpp>
 #include <common/strlib.hpp> // StringBuf
-#include <common/timer.hpp> // add_timer : le rattrapage des looks, par tranches
+#include <common/timer.hpp> // gettick
 
 #include "achievement.hpp" // achievement_update_objective : les paliers de la collection de looks
 #include "battle.hpp" // battle_config.armory_max_pieces, armory_max_costumes
 #include "cashshop.hpp" // cash_shop_db : la boutique de votes, dont le catalogue des looks se tire
 #include "chrif.hpp" // chrif_save : le sac suit l'armurerie en base
-#include "clif.hpp" // clif_moonclient_armory_look_news : un look ouvert hors d'un geste de la session
+#include "clif.hpp" // clif_moonclient_armory_look_news : un look appris d'une relecture, hors d'un geste de la session
 #include "itemdb.hpp"
 #include "log.hpp"
 #include "map.hpp" // mmysql_handle
@@ -48,8 +48,6 @@ static std::unordered_map<uint32, uint32> armory_holders;
 
 static bool armory_look_refresh( map_session_data* sd, bool send );
 static void armory_look_refresh_users( const std::unordered_set<uint32>& user_ids, const map_session_data* except = nullptr );
-static void armory_look_open_settled( uint32 user_id, t_itemid nameid );
-static TIMER_FUNC( armory_look_catchup_timer );
 
 bool armory_is_open( const map_session_data* sd ){
 	return sd != nullptr && sd->state.armory_open != 0;
@@ -150,11 +148,10 @@ e_armory_result armory_open( map_session_data* sd ){
 	armory_holders[sd->status.user_id] = sd->status.account_id;
 	sd->state.armory_open = 1;
 
-	// Un autre compte de jeu du compte Moonlight a pu ouvrir des looks depuis
-	// que la session a lu les siens. Elle les relit en prenant le verrou : tant
-	// qu'elle le tient, personne d'autre n'en ouvre, et ce qu'elle sait est vrai.
-	// Si son compteur grandit, les autres sessions du compte relisent aussi :
-	// une ligne dont la session a perdu la réponse n'a été dite à personne.
+	// La base a pu gagner des lignes depuis la dernière lecture de la session
+	// (une opération sur la base, ou une relecture en échec). Elle les relit en
+	// prenant le verrou ; si son compteur grandit, les autres sessions du
+	// compte relisent aussi.
 	if( armory_look_refresh( sd, false ) ){
 		armory_look_refresh_users( { sd->status.user_id }, sd );
 	}
@@ -294,13 +291,11 @@ static void armory_log_flush(){
 }
 
 static void armory_transit_commit();
-static void armory_look_commit();
 
 /// Tient un geste ouvert : ses lignes partent quand le dernier geste ouvert se
 /// ferme. Un geste de set qui range ou reprend ses pièces une à une les écrit
 /// ainsi toutes d'une requête. Les transits qu'il a posés sans les lier à une
-/// sauvegarde attendent alors la prochaine. Les looks que ses dépôts ouvrent
-/// s'écrivent juste avant, pour que leurs lignes partent avec les siennes.
+/// sauvegarde attendent alors la prochaine.
 class c_armory_log_scope {
 public:
 	c_armory_log_scope(){
@@ -308,10 +303,6 @@ public:
 	}
 
 	~c_armory_log_scope(){
-		if( armory_journal.depth == 1 ){
-			armory_look_commit();
-		}
-
 		if( --armory_journal.depth == 0 ){
 			armory_log_flush();
 			armory_transit_commit();
@@ -439,10 +430,6 @@ static void armory_log_piece( map_session_data* sd, e_armory_log_action action, 
 	line.detail = detail;
 	armory_log_push( sd, line );
 }
-
-/// Une pièce vient d'être rangée par un geste de `sd` : si c'est un costume, le
-/// geste ouvrira son look en se fermant (armory_look_commit).
-static void armory_look_note( map_session_data* sd, uint32 piece_no, const struct item& it );
 
 /// Les anomalies déjà écrites pendant la séance : une anomalie que le joueur
 /// peut provoquer à chaque geste ne s'écrit qu'une fois par pièce. Bornées :
@@ -2749,7 +2736,6 @@ static e_armory_result armory_deposit_one( map_session_data* sd, int16 inv_index
 	}
 
 	armory_log_piece( sd, ARMORY_LOG_DEPOSIT, piece_no, it, returned ? 1 : 0 );
-	armory_look_note( sd, piece_no, it );
 
 	if( piece != nullptr ){
 		armory_fill_stored( *piece, sd, piece_no, it );
@@ -3195,7 +3181,6 @@ static e_armory_result armory_deposit_places( map_session_data* sd, const std::v
 			}
 
 			armory_log_piece( sd, ARMORY_LOG_DEPOSIT, piece_no, items[i] );
-			armory_look_note( sd, piece_no, items[i] );
 
 			s_armory_piece piece;
 
@@ -6809,10 +6794,6 @@ e_armory_result armory_staff_settle( map_session_data* staff, const s_armory_sta
 		armory_log_push( staff, dropped );
 	}
 
-	if( !to_bag ){
-		armory_look_open_settled( target.user_id, row.item.nameid );
-	}
-
 	ShowInfo( "armory_staff_settle: piece %u of user %u (unique_id %" PRIu64 ", item %u, state %u, char %u) settled %s by account %u, char %u.\n",
 		piece_no, target.user_id, row.item.unique_id, row.item.nameid, static_cast<uint32>( row.state ), row.holder_char,
 		to_bag ? "as OUT" : "as STORED", staff->status.account_id, staff->status.char_id );
@@ -7069,8 +7050,8 @@ bool armory_look_enabled( void ){
 	return !armory_disabled && !armory_look_disabled;
 }
 
-/// Les colonnes d'identifiant que le module écrit : un type plus étroit qu'un
-/// entier de 32 bits non signé les tronquerait sans erreur sous `INSERT IGNORE`.
+/// Les colonnes d'identifiant de la table : un type plus étroit qu'un entier
+/// de 32 bits non signé ne tiendrait pas tous les identifiants qu'elle range.
 static const char* const ARMORY_LOOK_ID_COLUMNS[] = { "user_id", "nameid", "account_id", "char_id" };
 
 /// Un type de colonne qui tient un identifiant de 32 bits non signé.
@@ -7084,10 +7065,9 @@ static bool armory_look_id_type( std::string type ){
 
 /**
  * La table tient-elle ce dont le module dépend, que les colonnes seules ne
- * disent pas ? Sa seule clé unique est (`user_id`,`nameid`) : c'est elle qui
- * fait d'un `INSERT IGNORE` « une ligne par costume et par compte Moonlight »,
- * et le compte des lignes qu'il touche. Ses identifiants tiennent sur 32 bits
- * non signés. Lu sans rien écrire.
+ * disent pas ? Sa seule clé unique est (`user_id`,`nameid`) : une ligne par
+ * costume et par compte Moonlight. Ses identifiants tiennent sur 32 bits non
+ * signés. Lu sans rien écrire.
  * @param why reçoit ce qui manque
  */
 static bool armory_look_schema_holds( std::string& why ){
@@ -7163,12 +7143,10 @@ static bool armory_look_schema_holds( std::string& why ){
 
 static void armory_look_init(){
 	armory_look_disabled = false;
-	add_timer_func_list( armory_look_catchup_timer, "armory_look_catchup_timer" );
 
-	// Les colonnes que le module lit et écrit, nommées une à une, puis une
-	// écriture qui ne pose aucune ligne : un schéma d'une autre forme ou un
-	// droit d'écriture manquant ferment la collection au lieu de la laisser
-	// s'annoncer ouverte.
+	// Les colonnes que le module lit, nommées une à une, puis une écriture qui
+	// ne pose aucune ligne : un schéma d'une autre forme ou un droit d'écriture
+	// manquant ferment la collection au lieu de la laisser s'annoncer ouverte.
 	const bool readable = Sql_QueryStr( mmysql_handle, "SELECT `user_id`,`nameid`,`unlocked_at`,`account_id`,`char_id` FROM `armory_look` LIMIT 0" ) == SQL_SUCCESS;
 
 	if( readable ){
@@ -7250,9 +7228,9 @@ const std::vector<s_armory_look>& armory_look_catalog( void ){
 		costumes++;
 
 		// Un costume que sa fiche interdit de déposer n'entre jamais à
-		// l'armurerie (armory_check_item) : il n'ouvrirait rien, et un look dont
-		// il serait le seul objet ne s'ouvrirait jamais. Une location ou une
-		// pièce liée sont des états de l'EXEMPLAIRE, que la fiche ne dit pas.
+		// l'armurerie (armory_check_item) : la collection ne compte que ce que
+		// l'armurerie peut tenir. Une location ou une pièce liée sont des états
+		// de l'EXEMPLAIRE, que la fiche ne dit pas.
 		if( idata->flag.trade_restriction.storage ){
 			unstorable++;
 			continue;
@@ -7295,8 +7273,8 @@ const std::vector<s_armory_look>& armory_look_catalog( void ){
 		}
 	}
 
-	// Un groupe dont aucun costume n'est vendu n'est pas un look : ses costumes
-	// se rangent sans rien ouvrir.
+	// Un groupe dont aucun costume n'est vendu n'est pas un look : la collection
+	// ne le montre ni ne le compte.
 	size_t sold_costumes = 0;
 	size_t other_costumes = 0;
 	size_t closed_costumes = 0;
@@ -7382,19 +7360,13 @@ static uint16 armory_look_count_of( const std::vector<t_itemid>& items ){
 	return static_cast<uint16>( ranks.size() );
 }
 
-/// Une ligne de `armory_look` : le costume, et si c'est ce personnage qui l'a ouverte.
-struct s_armory_look_row {
-	t_itemid nameid;
-	bool by_me;
-};
+/// Lit les costumes du compte Moonlight qui ont une ligne, par nameid
+/// croissant. Un costume sorti du catalogue garde sa ligne en base ; il n'est
+/// ni lu ni compté.
+static bool armory_look_read( uint32 user_id, std::vector<t_itemid>& nameids ){
+	nameids.clear();
 
-/// Lit les lignes du compte Moonlight, par nameid croissant. Un costume sorti
-/// de la base d'objets garde sa ligne en base ; il n'est ni lu ni compté.
-static bool armory_look_read( uint32 user_id, uint32 account_id, uint32 char_id, std::vector<s_armory_look_row>& rows ){
-	rows.clear();
-
-	if( Sql_Query( mmysql_handle, "SELECT `nameid`,(`account_id`='%u' AND `char_id`='%u') FROM `armory_look` WHERE `user_id`='%u' ORDER BY `nameid` ASC",
-			account_id, char_id, user_id ) != SQL_SUCCESS ){
+	if( Sql_Query( mmysql_handle, "SELECT `nameid` FROM `armory_look` WHERE `user_id`='%u' ORDER BY `nameid` ASC", user_id ) != SQL_SUCCESS ){
 		Sql_ShowDebug( mmysql_handle );
 		return false;
 	}
@@ -7404,10 +7376,8 @@ static bool armory_look_read( uint32 user_id, uint32 account_id, uint32 char_id,
 
 	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
 		char* nameid_data = nullptr;
-		char* mine_data = nullptr;
 
-		if( Sql_GetData( mmysql_handle, 0, &nameid_data, nullptr ) != SQL_SUCCESS || nameid_data == nullptr ||
-			Sql_GetData( mmysql_handle, 1, &mine_data, nullptr ) != SQL_SUCCESS || mine_data == nullptr ){
+		if( Sql_GetData( mmysql_handle, 0, &nameid_data, nullptr ) != SQL_SUCCESS || nameid_data == nullptr ){
 			complete = false;
 			break;
 		}
@@ -7416,7 +7386,7 @@ static bool armory_look_read( uint32 user_id, uint32 account_id, uint32 char_id,
 		uint32 rank;
 
 		if( armory_look_rank( nameid, rank ) ){
-			rows.push_back( { nameid, mine_data[0] == '1' } );
+			nameids.push_back( nameid );
 		}
 	}
 
@@ -7437,20 +7407,13 @@ bool armory_look_load( map_session_data* sd ){
 		return true;
 	}
 
-	std::vector<s_armory_look_row> rows;
+	std::vector<t_itemid> nameids;
 
-	if( !armory_look_read( sd->status.user_id, sd->status.account_id, sd->status.char_id, rows ) ){
-		sd->state.armory_looks_stale = 1;
+	if( !armory_look_read( sd->status.user_id, nameids ) ){
 		return false;
 	}
 
-	sd->state.armory_looks_stale = 0;
-	sd->armory_looks.clear();
-
-	for( const s_armory_look_row& row : rows ){
-		sd->armory_looks.push_back( row.nameid );
-	}
-
+	sd->armory_looks.swap( nameids );
 	sd->armory_look_count = armory_look_count_of( sd->armory_looks );
 
 	return true;
@@ -7497,294 +7460,6 @@ e_armory_result armory_look_request( map_session_data* sd ){
 	achievement_update_objective( sd, AG_ARMORY_LOOK, 0 );
 
 	return ARMORY_OK;
-}
-
-/// Un costume que le geste en cours a rangé.
-struct s_armory_look_stored {
-	uint32 piece_no;
-	struct item item;
-};
-
-/// Les costumes que le geste en cours a rangés, et qui l'a fait.
-static struct {
-	map_session_data* sd = nullptr;
-	std::vector<s_armory_look_stored> stored;
-} armory_look_pending;
-
-static void armory_look_note( map_session_data* sd, uint32 piece_no, const struct item& it ){
-	uint32 rank;
-
-	if( !armory_look_enabled() || !armory_look_rank( it.nameid, rank ) ){
-		return;
-	}
-
-	if( armory_look_pending.sd != sd ){
-		armory_look_pending.stored.clear();
-		armory_look_pending.sd = sd;
-	}
-
-	armory_look_pending.stored.push_back( { piece_no, it } );
-}
-
-/**
- * Ouvre les looks des costumes que le geste vient de ranger : UN `INSERT
- * IGNORE` pour ceux que la session ne sait pas acquis, et aucune requête s'il
- * n'y en a pas.
- *
- * Les lignes touchées disent combien sont entrées. Si le compte diffère de
- * l'attendu, la session retardait sur la base (un autre compte de jeu du compte
- * Moonlight a rangé depuis sa dernière lecture) : une relecture dit lesquelles
- * sont de ce geste. Seul un look dont AUCUN costume n'avait de ligne avant le
- * geste est neuf : il laisse une ligne au journal et s'annonce au client.
- */
-static void armory_look_commit(){
-	if( armory_look_pending.stored.empty() ){
-		return;
-	}
-
-	map_session_data* sd = armory_look_pending.sd;
-	std::vector<s_armory_look_stored> stored;
-
-	stored.swap( armory_look_pending.stored );
-	armory_look_pending.sd = nullptr;
-
-	if( sd == nullptr || sd->status.user_id == 0 ){
-		return;
-	}
-
-	// Le compteur que les succès et les autres sessions du compte ont vu : ce
-	// geste peut le faire grandir sans ouvrir de look à son nom, en apprenant
-	// une ligne qu'une écriture ratée a pourtant posée, ou celles d'un autre
-	// compte de jeu.
-	const uint16 count_before = sd->armory_look_count;
-	// Les succès se rangent au compte : une autre session du compte Moonlight
-	// qui garderait l'ancien compteur le réécrirait en base à sa prochaine
-	// sauvegarde. Elle relit, à chaque sortie du geste.
-	const auto tell_others = [sd, count_before](){
-		if( sd->armory_look_count > count_before ){
-			armory_look_refresh_users( { sd->status.user_id }, sd );
-		}
-	};
-
-	// Une lecture ou une écriture a échoué depuis la dernière lecture réussie :
-	// le cache peut ignorer des lignes, et le compte des lignes écrites ne le
-	// révélerait pas. La session relit d'abord ; si elle n'y parvient pas, le
-	// geste relit après son écriture.
-	if( sd->state.armory_looks_stale ){
-		armory_look_refresh( sd, false );
-	}
-
-	std::vector<t_itemid> fresh;
-
-	for( const s_armory_look_stored& piece : stored ){
-		if( !std::binary_search( sd->armory_looks.begin(), sd->armory_looks.end(), piece.item.nameid ) &&
-			std::find( fresh.begin(), fresh.end(), piece.item.nameid ) == fresh.end() ){
-			fresh.push_back( piece.item.nameid );
-		}
-	}
-
-	if( fresh.empty() ){
-		tell_others();
-		return;
-	}
-
-	std::string query = "INSERT IGNORE INTO `armory_look` (`user_id`,`nameid`,`account_id`,`char_id`) VALUES ";
-
-	for( size_t i = 0; i < fresh.size(); i++ ){
-		if( i != 0 ){
-			query += ',';
-		}
-
-		query += "('" + std::to_string( sd->status.user_id ) + "','" + std::to_string( fresh[i] ) + "','" +
-			std::to_string( sd->status.account_id ) + "','" + std::to_string( sd->status.char_id ) + "')";
-	}
-
-	const int64 written = armory_exec( query );
-
-	// Un échec ne dit pas que rien n'est écrit : une réponse perdue laisse les
-	// lignes en base et le cache sans elles. La session est périmée, son
-	// prochain dépôt relira avant de se fier à ce qu'elle sait.
-	if( written < 0 ){
-		ShowError( "armory_look: the looks of %d costume(s) stored by user %u (account %u, char %u) could not be written. `@armoryadmin looks` opens them from the journal.\n",
-			static_cast<int32>( fresh.size() ), sd->status.user_id, sd->status.account_id, sd->status.char_id );
-		sd->state.armory_looks_stale = 1;
-		tell_others();
-		return;
-	}
-
-	// `before` : ce qui avait une ligne avant le geste ; `mine` : ce qu'il a écrit.
-	std::vector<t_itemid> before = sd->armory_looks;
-	std::vector<t_itemid> mine = fresh;
-
-	if( static_cast<size_t>( written ) != fresh.size() || sd->state.armory_looks_stale ){
-		std::vector<s_armory_look_row> rows;
-
-		if( !armory_look_read( sd->status.user_id, sd->status.account_id, sd->status.char_id, rows ) ){
-			ShowError( "armory_look: the looks of user %u could not be read back after a deposit (account %u, char %u); nothing is announced.\n",
-				sd->status.user_id, sd->status.account_id, sd->status.char_id );
-			sd->state.armory_looks_stale = 1;
-			tell_others();
-			return;
-		}
-
-		before.clear();
-		mine.clear();
-
-		for( const s_armory_look_row& row : rows ){
-			const bool known = std::binary_search( sd->armory_looks.begin(), sd->armory_looks.end(), row.nameid );
-
-			if( row.by_me && !known && std::find( fresh.begin(), fresh.end(), row.nameid ) != fresh.end() ){
-				mine.push_back( row.nameid );
-			}else{
-				before.push_back( row.nameid );
-			}
-		}
-
-		// Un cache périmé peut ignorer des lignes que ce personnage a écrites
-		// avant le geste : s'il en trouve plus à son nom que le geste n'en a
-		// écrit, rien ne dit lesquelles sont neuves, et rien ne s'annonce.
-		if( mine.size() != static_cast<size_t>( written ) ){
-			before.insert( before.end(), mine.begin(), mine.end() );
-			mine.clear();
-		}
-
-		sd->state.armory_looks_stale = 0;
-	}
-
-	std::unordered_set<uint32> held;
-	uint32 rank;
-
-	for( const t_itemid nameid : before ){
-		if( armory_look_rank( nameid, rank ) ){
-			held.insert( rank );
-		}
-	}
-
-	const std::vector<s_armory_look>& catalog = armory_look_catalog();
-
-	for( const s_armory_look_stored& piece : stored ){
-		if( std::find( mine.begin(), mine.end(), piece.item.nameid ) == mine.end() || !armory_look_rank( piece.item.nameid, rank ) ){
-			continue;
-		}
-
-		if( !held.insert( rank ).second ){
-			continue;
-		}
-
-		s_armory_log_line line( ARMORY_LOG_LOOK );
-
-		line.piece_no = piece.piece_no;
-		line.item = &piece.item;
-		line.detail = static_cast<int32>( catalog[rank].nameid );
-		armory_log_push( sd, line );
-
-		sd->armory_look_news.push_back( catalog[rank].nameid );
-	}
-
-	before.insert( before.end(), mine.begin(), mine.end() );
-	std::sort( before.begin(), before.end() );
-	sd->armory_looks.swap( before );
-	sd->armory_look_count = static_cast<uint16>( held.size() );
-
-	if( sd->armory_look_count > count_before ){
-		achievement_update_objective( sd, AG_ARMORY_LOOK, 0 );
-	}
-
-	tell_others();
-}
-
-/// Lit une colonne de costumes ; ne garde que ceux de la collection.
-static bool armory_look_read_items( const std::string& query, std::set<t_itemid>& items ){
-	if( Sql_QueryStr( mmysql_handle, query.c_str() ) != SQL_SUCCESS ){
-		Sql_ShowDebug( mmysql_handle );
-		return false;
-	}
-
-	bool complete = true;
-	int32 fetched;
-
-	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
-		char* nameid_data = nullptr;
-
-		if( Sql_GetData( mmysql_handle, 0, &nameid_data, nullptr ) != SQL_SUCCESS || nameid_data == nullptr ){
-			complete = false;
-			break;
-		}
-
-		const t_itemid nameid = static_cast<t_itemid>( strtoul( nameid_data, nullptr, 10 ) );
-		uint32 rank;
-
-		if( armory_look_rank( nameid, rank ) ){
-			items.insert( nameid );
-		}
-	}
-
-	if( fetched == SQL_ERROR ){
-		Sql_ShowDebug( mmysql_handle );
-		complete = false;
-	}
-
-	Sql_FreeResult( mmysql_handle );
-
-	return complete;
-}
-
-/**
- * Lit une page du journal d'un compte Moonlight, après la ligne `after_id`, et
- * garde les costumes qu'il a déposés.
- *
- * La page compte ses lignes QUELLE QUE SOIT leur action : l'index
- * (`user_id`,`id`) ne couvre pas l'action, et un filtre sur elle lirait tout
- * le journal du compte pour en trouver `limit` dépôts. Ainsi une page lit
- * `limit` lignes au plus.
- * @param after_id avance jusqu'à la dernière ligne lue
- * @param read reçoit le nombre de lignes lues ; moins que `limit` : le journal est fini
- */
-static bool armory_look_read_deposits( uint32 user_id, uint64& after_id, uint32 limit, uint32& read, std::set<t_itemid>& items ){
-	read = 0;
-
-	const std::string query = "SELECT `id`,`action`,`nameid` FROM `armory_log` WHERE `user_id`='" + std::to_string( user_id ) +
-		"' AND `id`>'" + std::to_string( after_id ) + "' ORDER BY `id` ASC LIMIT " + std::to_string( limit );
-
-	if( Sql_QueryStr( mmysql_handle, query.c_str() ) != SQL_SUCCESS ){
-		Sql_ShowDebug( mmysql_handle );
-		return false;
-	}
-
-	bool complete = true;
-	int32 fetched;
-
-	while( ( fetched = Sql_NextRow( mmysql_handle ) ) == SQL_SUCCESS ){
-		char* id_data = nullptr;
-		char* action_data = nullptr;
-		char* nameid_data = nullptr;
-
-		if( Sql_GetData( mmysql_handle, 0, &id_data, nullptr ) != SQL_SUCCESS || id_data == nullptr ||
-			Sql_GetData( mmysql_handle, 1, &action_data, nullptr ) != SQL_SUCCESS || action_data == nullptr ||
-			Sql_GetData( mmysql_handle, 2, &nameid_data, nullptr ) != SQL_SUCCESS || nameid_data == nullptr ){
-			complete = false;
-			break;
-		}
-
-		after_id = static_cast<uint64>( strtoull( id_data, nullptr, 10 ) );
-		read++;
-
-		const t_itemid nameid = static_cast<t_itemid>( strtoul( nameid_data, nullptr, 10 ) );
-		uint32 rank;
-
-		if( strtoul( action_data, nullptr, 10 ) == ARMORY_LOG_DEPOSIT && armory_look_rank( nameid, rank ) ){
-			items.insert( nameid );
-		}
-	}
-
-	if( fetched == SQL_ERROR ){
-		Sql_ShowDebug( mmysql_handle );
-		complete = false;
-	}
-
-	Sql_FreeResult( mmysql_handle );
-
-	return complete;
 }
 
 /// Relit la collection d'une session, et lui apprend les looks que la base
@@ -7860,242 +7535,4 @@ static void armory_look_refresh_users( const std::unordered_set<uint32>& user_id
 	}
 
 	mapit_free( iter );
-}
-
-/// Le staff dit qu'une pièce EST à l'armurerie : son look s'ouvre au compte,
-/// sans auteur, comme par le rattrapage.
-static void armory_look_open_settled( uint32 user_id, t_itemid nameid ){
-	uint32 rank;
-
-	if( !armory_look_enabled() || !armory_look_rank( nameid, rank ) ){
-		return;
-	}
-
-	if( armory_exec( "INSERT IGNORE INTO `armory_look` (`user_id`,`nameid`,`account_id`,`char_id`) VALUES ('" +
-			std::to_string( user_id ) + "','" + std::to_string( nameid ) + "','0','0')" ) > 0 ){
-		armory_look_refresh_users( { user_id } );
-	}
-}
-
-/// Ce qu'un pas du rattrapage fait au plus, et l'écart entre deux pas : le
-/// map-server sert tout le monde entre deux. Un pas s'arrête au premier
-/// plafond atteint, des comptes servis ou des lignes du journal lues : un
-/// journal plus long que le second s'étale sur plusieurs pas.
-static constexpr size_t ARMORY_LOOK_CATCHUP_USERS = 20;
-static constexpr uint32 ARMORY_LOOK_CATCHUP_LOG_ROWS = 5000;
-static constexpr t_tick ARMORY_LOOK_CATCHUP_INTERVAL_MS = 50;
-
-/// Le rattrapage en cours, s'il y en a un.
-static struct {
-	bool running = false;
-	uint32 staff_account = 0;
-	uint32 staff_char = 0;
-	std::vector<uint32> users;  ///< les comptes Moonlight qui ont une armurerie
-	size_t next = 0;            ///< le compte en cours de lecture
-	bool pieces_read = false;   ///< ses pièces rangées sont lues
-	uint64 log_after = 0;       ///< la dernière ligne de son journal lue
-	std::set<t_itemid> stored;  ///< ce qu'il a rangé un jour, lu jusque-là
-	uint32 served = 0;
-	uint32 looks = 0;
-	uint32 rows = 0;
-	bool failed = false;
-} armory_look_catchup;
-
-/// Ouvre à un compte Moonlight les looks de ce qu'il a rangé un jour et qui
-/// n'ont pas encore leur ligne : une écriture s'il en manque, et une ligne au
-/// journal s'il en a gagné.
-/// @param served reçoit le compte s'il a gagné des lignes
-static bool armory_look_catchup_user( map_session_data* staff, uint32 user_id, const std::set<t_itemid>& stored, std::unordered_set<uint32>& served ){
-	std::set<t_itemid> had;
-
-	if( !armory_look_read_items( "SELECT `nameid` FROM `armory_look` WHERE `user_id`='" + std::to_string( user_id ) + "'", had ) ){
-		return false;
-	}
-
-	std::unordered_set<uint32> held;
-	std::unordered_set<uint32> opened;
-	std::string values;
-	uint32 rank;
-
-	for( const t_itemid nameid : had ){
-		if( armory_look_rank( nameid, rank ) ){
-			held.insert( rank );
-		}
-	}
-
-	for( const t_itemid nameid : stored ){
-		if( had.count( nameid ) != 0 ){
-			continue;
-		}
-
-		if( !values.empty() ){
-			values += ',';
-		}
-
-		values += "('" + std::to_string( user_id ) + "','" + std::to_string( nameid ) + "','0','0')";
-
-		if( armory_look_rank( nameid, rank ) && held.count( rank ) == 0 ){
-			opened.insert( rank );
-		}
-	}
-
-	if( values.empty() ){
-		return true;
-	}
-
-	const int64 written = armory_exec( "INSERT IGNORE INTO `armory_look` (`user_id`,`nameid`,`account_id`,`char_id`) VALUES " + values );
-
-	if( written < 0 ){
-		return false;
-	}
-
-	if( written == 0 ){
-		return true;
-	}
-
-	s_armory_staff_target target = {};
-
-	target.user_id = user_id;
-	armory_log_staff( staff, ARMORY_LOG_STAFF_LOOKS, target, static_cast<uint32>( opened.size() ), static_cast<uint32>( written ) );
-
-	served.insert( user_id );
-	armory_look_catchup.served++;
-	armory_look_catchup.looks += static_cast<uint32>( opened.size() );
-	armory_look_catchup.rows += static_cast<uint32>( written );
-
-	return true;
-}
-
-/// Sert les comptes suivants. Chacun est lu en entier — ses pièces rangées,
-/// puis son journal page après page — avant qu'on écrive ce qui lui manque ;
-/// celui dont le journal dépasse ce pas reprend au suivant, à sa page.
-static void armory_look_catchup_step( map_session_data* staff ){
-	auto& run = armory_look_catchup;
-	c_armory_log_scope scope;
-	std::unordered_set<uint32> served;
-	size_t users = 0;
-	uint32 log_rows = 0;
-
-	while( run.next < run.users.size() && users < ARMORY_LOOK_CATCHUP_USERS && log_rows < ARMORY_LOOK_CATCHUP_LOG_ROWS ){
-		const uint32 user_id = run.users[run.next];
-		bool complete = true;
-
-		if( !run.pieces_read ){
-			// Ce que son armurerie range : armory_max_pieces plus
-			// armory_max_costumes lignes au plus.
-			complete = armory_look_read_items( "SELECT DISTINCT `nameid` FROM `armory_piece` WHERE `user_id`='" + std::to_string( user_id ) +
-				"' AND `state` IN ('" + std::to_string( ARMORY_PIECE_STORED ) + "','" + std::to_string( ARMORY_PIECE_ENTERING ) + "','" +
-				std::to_string( ARMORY_PIECE_HELD_ENTERING ) + "')", run.stored );
-			run.pieces_read = true;
-		}
-
-		if( complete ){
-			// Ce qui en est reparti : les dépôts de son journal.
-			const uint32 limit = ARMORY_LOOK_CATCHUP_LOG_ROWS - log_rows;
-			uint32 read = 0;
-
-			complete = armory_look_read_deposits( user_id, run.log_after, limit, read, run.stored );
-			log_rows += read;
-
-			// Une page pleine : le journal peut continuer, au pas suivant.
-			if( complete && read == limit ){
-				continue;
-			}
-		}
-
-		if( !complete || !armory_look_catchup_user( staff, user_id, run.stored, served ) ){
-			run.failed = true;
-		}
-
-		run.next++;
-		run.pieces_read = false;
-		run.log_after = 0;
-		run.stored.clear();
-		users++;
-	}
-
-	armory_look_refresh_users( served );
-}
-
-/// Un pas du rattrapage. Il s'arrête si le membre du staff qui l'a lancé n'est
-/// plus là : ses lignes de journal n'auraient plus d'auteur. Le relancer
-/// reprend où il faut, ce qui est ouvert ne bouge pas.
-static TIMER_FUNC( armory_look_catchup_timer ){
-	auto& run = armory_look_catchup;
-
-	if( !run.running ){
-		return 0;
-	}
-
-	map_session_data* staff = map_id2sd( run.staff_account );
-
-	if( staff == nullptr || staff->status.char_id != run.staff_char || !armory_look_enabled() ){
-		ShowWarning( "armory_staff_looks: stopped at %u of %u user(s): the staff member who started it left (account %u, char %u). Run it again.\n",
-			static_cast<uint32>( run.next ), static_cast<uint32>( run.users.size() ), run.staff_account, run.staff_char );
-		run.running = false;
-		return 0;
-	}
-
-	armory_look_catchup_step( staff );
-
-	if( run.next < run.users.size() ){
-		add_timer( gettick() + ARMORY_LOOK_CATCHUP_INTERVAL_MS, armory_look_catchup_timer, 0, 0 );
-		return 0;
-	}
-
-	run.running = false;
-
-	char message[CHAT_SIZE_MAX];
-
-	safesnprintf( message, sizeof( message ), "armoryadmin looks : %s, %u entree(s) de l'album ouverte(s) a %u compte(s) Moonlight, %u ligne(s) ajoutee(s)",
-		armory_result_name( run.failed ? ARMORY_FAIL : ARMORY_OK ), run.looks, run.served, run.rows );
-	clif_displaymessage( staff->fd, message );
-	ShowInfo( "armory_staff_looks: %u look(s) opened to %u user(s) of %u, %u row(s) added, by account %u, char %u%s.\n",
-		run.looks, run.served, static_cast<uint32>( run.users.size() ), run.rows, run.staff_account, run.staff_char, run.failed ? " (some writes FAILED)" : "" );
-
-	return 0;
-}
-
-e_armory_result armory_staff_looks( map_session_data* staff, uint32& users ){
-	nullpo_retr( ARMORY_FAIL, staff );
-
-	users = 0;
-
-	if( !armory_look_enabled() ){
-		return ARMORY_UNAVAILABLE;
-	}
-
-	if( armory_look_catchup.running ){
-		return ARMORY_BUSY;
-	}
-
-	// Tout compte Moonlight qui a rangé une pièce un jour a sa ligne ici.
-	if( Sql_QueryStr( mmysql_handle, "SELECT `user_id` FROM `armory_account` ORDER BY `user_id` ASC" ) != SQL_SUCCESS ){
-		Sql_ShowDebug( mmysql_handle );
-		return ARMORY_FAIL;
-	}
-
-	armory_look_catchup = {};
-
-	char* data = nullptr;
-
-	while( Sql_NextRow( mmysql_handle ) == SQL_SUCCESS ){
-		if( Sql_GetData( mmysql_handle, 0, &data, nullptr ) == SQL_SUCCESS && data != nullptr ){
-			const uint32 user_id = static_cast<uint32>( strtoul( data, nullptr, 10 ) );
-
-			if( user_id != 0 ){
-				armory_look_catchup.users.push_back( user_id );
-			}
-		}
-	}
-
-	Sql_FreeResult( mmysql_handle );
-
-	users = static_cast<uint32>( armory_look_catchup.users.size() );
-	armory_look_catchup.running = true;
-	armory_look_catchup.staff_account = staff->status.account_id;
-	armory_look_catchup.staff_char = staff->status.char_id;
-	add_timer( gettick() + ARMORY_LOOK_CATCHUP_INTERVAL_MS, armory_look_catchup_timer, 0, 0 );
-
-	return ARMORY_OK;
 }

@@ -10474,9 +10474,9 @@ static uint16 clif_moonclient_armory_look_list( map_session_data& sd ){
 	return acquired_count;
 }
 
-/// Une différence : les looks que la session a ouverts depuis sa dernière
+/// Une différence : les looks que la session a appris depuis sa dernière
 /// trame. Elle ne part qu'à une session qui a demandé la collection ; les
-/// autres ne reçoivent rien, et leurs looks s'ouvrent quand même.
+/// autres ne reçoivent rien, et leurs looks sont acquis quand même.
 void clif_moonclient_armory_look_news( map_session_data& sd ){
 	if( sd.armory_look_news.empty() ){
 		return;
@@ -10510,7 +10510,7 @@ void clif_moonclient_armory_look_news( map_session_data& sd ){
 	WFIFOSET( fd, len );
 }
 
-/// Le verdict d'une commande. Les looks que son geste a ouverts partent juste
+/// Le verdict d'une commande. Les looks que la session a appris partent juste
 /// avant lui, après les différences de pièces.
 static void clif_moonclient_armory_verdict( map_session_data& sd, uint8 cmd, e_armory_result result, uint32 arg, uint32 piece_no = 0, uint16 count = 0, uint16 remaining = 0 ){
 	clif_moonclient_armory_look_news( sd );
@@ -10822,9 +10822,8 @@ static void clif_moonclient_armory_changes( map_session_data& sd, const s_armory
 // Ce qu'une commande de l'armurerie pèse dans le budget de la session
 // (MOONLIGHT_THROTTLE_ARMORY_BUDGET) : le nombre de requêtes SQL synchrones
 // qu'elle fait AU PIRE, journal compris. Un set tient quatorze pièces au plus :
-// dix places à l'étage Général, quatre à l'étage Costume. Un geste qui range
-// compte deux requêtes pour la collection de looks : l'écriture des looks de
-// ses costumes, et leur relecture quand la session retardait sur la base.
+// dix places à l'étage Général, quatre à l'étage Costume. Aucun geste qui
+// range ne lit ni n'écrit la collection de looks.
 //
 // Un set neuf tire son numéro d'un compteur ; saturé, le compteur cherche le
 // plus petit numéro libre, une requête de plus, comptée. Une validation dont la
@@ -10834,9 +10833,6 @@ static void clif_moonclient_armory_changes( map_session_data& sd, const s_armory
 // Un geste groupé coûte par pièce ce que le geste unitaire coûte hors journal,
 // et le journal une fois : `entries` est la longueur de sa liste.
 static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg, size_t entries ){
-	// Collection fermée (sa table manque), aucun geste ne lit ni n'écrit de look.
-	const int32 LOOKS = armory_look_enabled() ? 2 : 0;
-
 	switch( cmd ){
 		case MOONLIGHT_ARMORY_CMD_LOOKS:          // une lecture
 			return 1;
@@ -10851,7 +10847,7 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg, size_t entries 
 			return 12;
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT:        // lecture, numéro, ligne, journal
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
-			return 4 + LOOKS;
+			return 4;
 		case MOONLIGHT_ARMORY_CMD_SET_DELETE:     // le set lu, supprimé, ses lignes sorties relues et supprimées, journal
 			return 6;
 		case MOONLIGHT_ARMORY_CMD_SET_CLEAR:
@@ -10863,15 +10859,15 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg, size_t entries 
 		case MOONLIGHT_ARMORY_CMD_SET_TAKE:       // une écriture par pièce, et cinq requêtes autour
 			return 20;
 		case MOONLIGHT_ARMORY_CMD_SET_STORE:
-			return 20 + LOOKS;
+			return 20;
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN: // une écriture par pièce qui REVIENT, les pièces neuves d'une par famille
-			return 28 + LOOKS;
+			return 28;
 		case MOONLIGHT_ARMORY_CMD_SET_WEAR:       // prendre, puis ranger d'un lot ce qui est remplacé
-			return ( arg & MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ) != 0 ? 36 + LOOKS : 20;
+			return ( arg & MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ) != 0 ? 36 : 20;
 		case MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY:  // par pièce : lecture, ligne sortie ; puis le journal
 			return 2 * static_cast<int32>( entries ) + 1;
 		case MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY:   // par pièce : lecture, numéro, ligne ; la lecture qui juge les pièces portées ; puis le journal
-			return 3 * static_cast<int32>( entries ) + 2 + LOOKS;
+			return 3 * static_cast<int32>( entries ) + 2;
 		case MOONLIGHT_ARMORY_CMD_SET_STYLE:      // le set et ses places, l'écriture, journal
 		case MOONLIGHT_ARMORY_CMD_SET_MOVE:       // les sets et leurs places, les rangs d'une écriture, journal
 			return 4;

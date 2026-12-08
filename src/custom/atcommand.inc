@@ -2840,8 +2840,8 @@ ACMD_FUNC(armory)
 		s_armory_piece piece = {};
 		const e_armory_result result = number < MAX_INVENTORY ? armory_deposit(sd, static_cast<int16>(number), &piece) : ARMORY_FAIL;
 
-		// Aucun verdict ne suit une commande du staff : le look que le depot
-		// vient d'ouvrir part ici.
+		// Aucun verdict ne suit une commande du staff : ce que la session a
+		// appris de sa collection part ici. Le depot, lui, n'ouvre aucun look.
 		clif_moonclient_armory_look_news(*sd);
 
 		if (result == ARMORY_OK)
@@ -2886,14 +2886,9 @@ ACMD_FUNC(armory)
  *            personne ne doit tenir l'armurerie.
  * Chaque geste laisse sa ligne au journal du joueur vise.
  *
- * @armoryadmin looks, sans personnage : le rattrapage de la collection de
- * looks. Ouvre a chaque compte Moonlight les looks des costumes que son
- * armurerie range ou que son journal dit avoir ete ranges. Rejouable. Il
- * tourne par tranches : le bilan arrive en une ligne, rester en jeu jusque-la.
- * ATTENTION : le catalogue des looks se batit au demarrage du map-server ;
- * @reloaditemdb ne le refait pas. Un costume ajoute n'est de la collection
- * qu'apres le redemarrage, et ses depots d'ici la n'ouvrent rien : apres le
- * redemarrage, relancer @armoryadmin looks.
+ * @armoryadmin looks : REFUSE. Ranger un costume n'ouvre plus de look, et un
+ * rattrapage lu dans le journal ouvrirait ceux de tout ce qui a ete range,
+ * par chaque compte qui l'a tenu un instant.
  *------------------------------------------*/
 ACMD_FUNC(armoryadmin)
 {
@@ -2912,28 +2907,11 @@ ACMD_FUNC(armoryadmin)
 		return -1;
 	}
 
-	// Le rattrapage de la collection de looks ne vise personne : il sert tous
-	// les comptes Moonlight d'un coup.
+	// Le rattrapage de la collection de looks est ferme : ranger un costume
+	// n'ouvre plus de look, et lire le journal ouvrirait tout ce qui a ete range.
 	if (message && *message && sscanf(message, "%15s", action) == 1 && strcmpi(action, "looks") == 0) {
-		char extra[2] = "";
-
-		// `looks` seul : un nom a sa suite voudrait dire « de ce joueur », ce
-		// que la commande ne fait pas.
-		if (sscanf(message, "%15s %1s", action, extra) != 1) {
-			clif_displaymessage(fd, "Usage : @armoryadmin looks (sans personnage : tous les comptes Moonlight)");
-			return -1;
-		}
-
-		uint32 users = 0;
-		const e_armory_result looks_result = armory_staff_looks(sd, users);
-
-		// Le bilan (« armoryadmin looks : ... ») vient du rattrapage, a sa fin.
-		if (looks_result == ARMORY_OK)
-			safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin : rattrapage des costumes lance sur %u compte(s) Moonlight, restez en jeu jusqu'au bilan", users);
-		else
-			safesnprintf(atcmd_output, sizeof(atcmd_output), "armoryadmin looks : %s", armory_result_name(looks_result));
-		clif_displaymessage(fd, atcmd_output);
-		return looks_result == ARMORY_OK ? 0 : -1;
+		clif_displaymessage(fd, "armoryadmin looks : REFUSED, le rattrapage est ferme : ranger un costume n'ouvre plus de look");
+		return -1;
 	}
 
 	uint32 settle_piece_no = 0;
@@ -2950,7 +2928,6 @@ ACMD_FUNC(armoryadmin)
 	} else if (!message || !*message || sscanf(message, "%15s %23[^\n]", action, name) < 2) {
 		clif_displaymessage(fd, "Usage : @armoryadmin <list|log|transit|restore> <nom d'un personnage>");
 		clif_displaymessage(fd, "        @armoryadmin <tobag|toarmory> <numero de piece> <nom d'un personnage>");
-		clif_displaymessage(fd, "        @armoryadmin looks");
 		return -1;
 	}
 
