@@ -13,7 +13,7 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
   lot1      joue le scénario du lot 1 et vérifie chaque verdict, le sac et
             la table. Code de sortie 1 au moindre écart.
   lot2      joue le scénario du protocole : une liste de 3 000 pièces en
-            morceaux, au-dessus du plafond de la conf (1 000), qui part
+            morceaux, au-dessus du plafond de la conf (2 000), qui part
             entière et refuse les dépôts, les différences, les verdicts, les
             cibles forgées, la cadence. Code de sortie 1 au moindre écart.
   lot3      joue le scénario des sets : composer, photographier, prendre,
@@ -193,12 +193,12 @@ BOUND_ACCOUNT, BOUND_GUILD, BOUND_PARTY, BOUND_CHAR = 1, 2, 3, 4
 EQP_HAND_R = 2
 UID_BASE = 0x7A7A000000000000  # identifiants d'essai, hors de la plage char_id << 32
 # Les plafonds de la conf (conf/import/battle_conf.txt), que chaque scénario remet en partant.
-DEFAULT_MAX_PIECES, DEFAULT_MAX_COSTUMES = 1000, 3500
+DEFAULT_MAX_PIECES, DEFAULT_MAX_COSTUMES = 2000, 3500
 
 # Le sac d'ArmTestA. Chaque ligne : (étiquette, colonnes de `inventory`).
 BAG = [
     ("sword", dict(nameid=1101, refine=7, card0=4001, card1=4002, option_id0=1, option_val0=5, option_parm0=0,
-                   option_id1=2, option_val1=10, option_parm1=1, enchantgrade=2, favorite=1, identify=1, unique_id=0)),
+                   option_id1=2, option_val1=10, option_parm1=1, enchantgrade=2, favorite=1, identify=1, unique_id=UID_BASE + 1)),
     ("shirt", dict(nameid=2301, refine=4, identify=0, attribute=1, bound=BOUND_ACCOUNT, unique_id=UID_BASE + 2)),
     ("knife", dict(nameid=1201, refine=3, identify=1, equip=EQP_HAND_R, unique_id=UID_BASE + 3)),
     ("rental", dict(nameid=2101, identify=1, expire_time=int(time.time()) + 30 * 24 * 3600, unique_id=UID_BASE + 4)),
@@ -246,10 +246,23 @@ def test_ids(cur):
     return accounts, chars
 
 
+CLEAN_OFFLINE_WAIT_S = 10.0  # un personnage qui vient de quitter le jeu : sa sauvegarde de sortie, au pire d'un char-server chargé
+
+
 def cmd_clean(_args=None, quiet=False):
     conn = db_connect()
     cur = conn.cursor()
     accounts, chars = test_ids(cur)
+    # Un personnage de la suite d'avant peut être encore en jeu : sa dernière
+    # sauvegarde réécrirait son sac APRÈS l'effacement, sous un personnage qui
+    # n'existe plus, et une suite suivante compterait deux exemplaires. Le
+    # char-server le dit hors ligne une fois son sac écrit.
+    deadline = time.monotonic() + CLEAN_OFFLINE_WAIT_S
+    while accounts and time.monotonic() < deadline:
+        cur.execute("SELECT COUNT(*) FROM `char` WHERE `account_id` IN %s AND `online` <> 0", (list(accounts.values()),))
+        if cur.fetchone()[0] == 0:
+            break
+        time.sleep(0.2)
     # Tous les personnages des comptes d'essai : un scénario peut en ajouter.
     char_ids = []
     if accounts:
@@ -310,6 +323,7 @@ def cmd_prepare(_args=None):
 CZ_ARMORY_CMD = 0x0F7A
 ZC_ARMORY_LIST_START, ZC_ARMORY_LIST, ZC_ARMORY_LIST_END = 0x0F7B, 0x0F7C, 0x0F7D
 ZC_ARMORY_PIECE, ZC_ARMORY_PIECE_GONE, ZC_ARMORY_VERDICT = 0x0F7E, 0x0F7F, 0x0F80
+ZC_CHANGE_MAP = 0x0091  # le personnage quitte la carte : il n'y revient qu'à la fin de chargement du client (0x007D)
 ZC_ARMORY_SET_LIST, ZC_ARMORY_SET, ZC_ARMORY_SET_GONE = 0x0F81, 0x0F82, 0x0F83
 ARMORY_LENGTHS = {opcode: -1 for opcode in range(CZ_ARMORY_CMD, ZC_ARMORY_SET_GONE + 1)}
 ZC_SERVER_RULES = 0x0F38
@@ -773,9 +787,6 @@ def cmd_lot1(_args=None):
     sword, shirt, knife = find(before, "1101 +7"), find(before, "2301 +4"), find(before, "1201 +3")
     hood = find(before, "2501 +1")
     check(len(before) == 8, "le sac porte ses 8 équipements", before)
-    # item_check n'est pas actif ici : la connexion ne pose pas l'identifiant
-    # manquant, et c'est donc le dépôt qui doit le faire (D4).
-    check(before[sword].endswith(" u0"), "l'épée n'a pas d'unique_id avant son dépôt", before[sword])
 
     print("\n— Sans le verrou —")
     line, _ = a.armory("put %d" % sword)
@@ -817,9 +828,6 @@ def cmd_lot1(_args=None):
             stored[label] = number
             expected[label] = fields
             same = fields == before[place]
-            if before[place].endswith(" u0"):
-                same = fields.rsplit(" u", 1)[0] == before[place].rsplit(" u", 1)[0]
-                check(not fields.endswith(" u0"), "%s : un unique_id lui a été posé au dépôt" % label, line)
             check(state == "rangee" and same and holder == "0/0" and by == "%d/%d" % (a.account_id, a.char_id),
                   "%s : la ligne porte la pièce champ pour champ, et qui l'a rangée" % label, (line, before[place]))
     check(sorted(stored.values()) == [1, 2, 3], "numéros locaux 1, 2, 3", stored)
@@ -2089,6 +2097,7 @@ def cmd_lot4b(_args=None):
     char_a, char_b = chars[account_a], chars[account_b]
     knife_uid, hood_uid = UID_BASE + 3, UID_BASE + 8
     uid_coffer, uid_cart, uid_broken, uid_collision = UID_BASE + 600, UID_BASE + 601, UID_BASE + 602, UID_BASE + 603
+    uid_sandals = UID_BASE + 604
     forged_knife, forged_coffer, forged_cart = 9100, 9200, 9201
 
     def sc(player, cmd, arg=0, tail=b"", pace=PACE_S):
@@ -2131,8 +2140,8 @@ def cmd_lot4b(_args=None):
     cur.execute("INSERT INTO `storage` (`account_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, 2301, 1, 1, %s)", (account_a, uid_coffer))
     cur.execute("INSERT INTO `cart_inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, 2501, 1, 1, %s)", (char_a, uid_cart))
     cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `attribute`, `unique_id`) VALUES (%s, 2401, 1, 1, 1, %s)", (char_a, uid_broken))
-    # Et des sandales saines SANS identifiant, qu'il portera : la photographie devra le poser.
-    cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`) VALUES (%s, 2401, 1, 1)", (char_a,))
+    # Et des sandales saines, qu'il portera.
+    cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `unique_id`) VALUES (%s, 2401, 1, 1, %s)", (char_a, uid_sandals))
 
     a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
     a.send(0x0F24, struct.pack("<HI", 8, 0))
@@ -2143,9 +2152,8 @@ def cmd_lot4b(_args=None):
     a.wear(bag_place(a, "1201 +3")[0], EQP_HAND_R)
     a.wear(bag_place(a, "2501 +1")[0], EQP_GARMENT)
     a.wear(bag_place(a, PLAIN_SANDALS)[0], EQP_SHOES)
-    check(bag_place(a, "1201 +3")[1] == EQP_HAND_R and bag_place(a, "2501 +1")[1] == EQP_GARMENT and bag_place(a, PLAIN_SANDALS)[1] == EQP_SHOES
-          and bag_state(a)[bag_place(a, PLAIN_SANDALS)[0]][0].endswith(" u0"),
-          "le personnage porte sa dague, sa capuche et des sandales sans identifiant", bag_state(a))
+    check(bag_place(a, "1201 +3")[1] == EQP_HAND_R and bag_place(a, "2501 +1")[1] == EQP_GARMENT and bag_place(a, PLAIN_SANDALS)[1] == EQP_SHOES,
+          "le personnage porte sa dague, sa capuche et des sandales", bag_state(a))
 
     print("\n— Le budget commun aux familles de cadence —")
     v = a.open_armory()[0]
@@ -2261,8 +2269,7 @@ def cmd_lot4b(_args=None):
     born = sorted(p for p in s if p)
     after = bag_state(a)
     shoes = bag_place(a, PLAIN_SANDALS)[0]
-    # Seul l'identifiant posé sur les sandales distingue le sac d'avant de celui d'après.
-    same_bag = shoes is not None and {p: f for p, f in after.items() if p != shoes} == {p: f for p, f in before.items() if p != shoes}
+    same_bag = shoes is not None and after == before
     check(v["result"] == "OK" and (v["count"], v["remaining"]) == (3, 0) and len(born) == 3 and born == list(range(born[0], born[0] + 3)) and
           knife_row and hood_row and knife_row[1] == 1 and hood_row[1] == 1 and same_bag and after[shoes][1] == EQP_SHOES,
           "photographier trois pièces portées : trois lignes sorties, de numéros qui se suivent, et rien n'a bougé", (v["result"], v["count"], v["remaining"], born))
@@ -2271,13 +2278,9 @@ def cmd_lot4b(_args=None):
           "le journal : l'en-tête d'abord, puis une ligne REGISTERED par ligne née", [(l["name"], l["piece_no"], l["detail"]) for l in lines])
     check(knife_row and hood_row and s[SLOT_WEAPON] == knife_row[0] and s[SLOT_GARMENT] == hood_row[0] and s[SLOT_SHOES] != 0,
           "le set tient la dague, la capuche et les sandales à leurs places", s)
-    time.sleep(2.5)  # le char-server écrit le sac que la photographie a poussé
-    cur.execute("SELECT `unique_id` FROM `inventory` WHERE `char_id` = %s AND `nameid` = 2401 AND `attribute` = 0 AND `bound` = 0", (char_a,))
-    in_bag = [r[0] for r in cur.fetchall()]
     cur.execute("SELECT `unique_id` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, s[SLOT_SHOES]))
     in_row = [r[0] for r in cur.fetchall()]
-    check(len(in_bag) == 1 and in_bag[0] != 0 and in_row == in_bag and not after[shoes][0].endswith(" u0"),
-          "les sandales ont reçu leur identifiant, et le sac le porte en base sans attendre un autre geste : la ligne et le sac s'accordent", (in_bag, in_row))
+    check(in_row == [uid_sandals], "la ligne des sandales porte leur identifiant", in_row)
     # La pièce a changé de mains hors de l'armurerie : sa ligne nomme encore l'autre.
     cur.execute("UPDATE `armory_piece` SET `holder_account` = %s, `holder_char` = %s WHERE `user_id` = %s AND `piece_no` = %s", (account_b, char_b, USER_SHARED, knife_row[0]))
     count_before = count_rows(cur)
@@ -5475,6 +5478,7 @@ ARMORY_LENGTHS.update({ZC_ARMORY_SET_STYLE: -1, ZC_ARMORY_LOG: -1})
 RULE_ARMORY_ORGANIZE = 40
 CMD_WITHDRAW_MANY, CMD_DEPOSIT_MANY, CMD_SET_STYLE, CMD_SET_MOVE, CMD_LOG = range(17, 22)
 RESULTS.append("SET_LOCKED")
+RESULTS.append("NO_UNIQUE_ID")  # lot 26 : une pièce sans identifiant n'entre pas
 LOG.update(DEPOSIT_MANY=50, WITHDRAW_MANY=51, SET_STYLE=52, SET_MOVE=53)
 LOG_NAMES.update({50: "DEPOSIT_MANY", 51: "WITHDRAW_MANY", 52: "SET_STYLE", 53: "SET_MOVE"})
 FEATURE_SET_STYLE = 0x01  # MOONLIGHT_ARMORY_FEATURE_SET_STYLE : le client lit le 0x0F86
@@ -5999,6 +6003,364 @@ def cmd_lot21_boot(args):
     return 1 if check.failed else 0
 
 
+LOT26_FRESH = 1104  # une arme neuve, que `@item` fait entrer au sac comme un échange ou un retrait du storage
+LOT26_FRESH_PREFIX = "%d +0" % LOT26_FRESH
+# Deux lignes forgées, hors de la plage des numéros que l'armurerie tire. Une anomalie ne s'écrit qu'une fois par
+# séance du map-server et par ligne : chaque passe prend des numéros neufs.
+LOT26_FORGED_BASE = 100000 + (int(time.time()) % 100000) * 2
+LOT26_TWIN_NO, LOT26_DUP_NO = LOT26_FORGED_BASE, LOT26_FORGED_BASE + 1
+LOT26_TRANSIT_NO, LOT26_TRANSIT_UID = 2603, UID_BASE + 2603
+LOT26_BARE_PREFIX = "%d +2" % LOT26_FRESH  # la même arme, raffinée, posée en base sans identifiant
+LOT26_MANY_REQUEST = 0x2601
+LOT26_STARS = 505  # au-delà de la borne du jour des gestes sans mouvement (500), quoi qu'aient écrit les suites d'avant
+LOT26_TOO_FAST_WAIT_S = 1.0
+LOT26_LOG_SPACING_S = 0.7  # au-dessus d'une demi-seconde : trois lectures du journal passent leur cadence à l'arrivée
+WAIT_MAX_S = 3.0  # la borne de l'attente d'un geste qui range, côté serveur (MOONLIGHT_ARMORY_WAIT_MAX_MS)
+OPEN_PACE_S = 2.6  # au-dessus de la cadence des ouvertures (deux par 5 s)
+
+
+def all_verdicts(player, seconds):
+    """Les verdicts reçus pendant `seconds` secondes, dans l'ordre : [(commande, résultat)]."""
+    found = []
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        got = player.wire.packet(0.2)
+        if got is None:
+            continue
+        player.note(got)
+        if got[0] == ZC_ARMORY_VERDICT:
+            v_cmd, result = struct.unpack_from("<BB", got[1], 4)
+            found.append((v_cmd, RESULTS[result] if result < len(RESULTS) else "?%d" % result))
+    return found
+
+
+def watch(player, seconds):
+    """Ce qui arrive pendant `seconds` secondes : les verdicts dans l'ordre, et l'ensemble des opcodes reçus."""
+    verdicts, opcodes = [], set()
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        got = player.wire.packet(0.2)
+        if got is None:
+            continue
+        player.note(got)
+        opcodes.add(got[0])
+        if got[0] == ZC_ARMORY_VERDICT:
+            v_cmd, result = struct.unpack_from("<BB", got[1], 4)
+            verdicts.append((v_cmd, RESULTS[result] if result < len(RESULTS) else "?%d" % result))
+    return verdicts, opcodes
+
+
+def say(player, text):
+    """Tape `text` sans lire la réponse : ce qui suit la lit."""
+    message = ("%s : %s" % (player.name, text)).encode("latin-1") + b"\0"
+    player.send(0x00F3, struct.pack("<H", 4 + len(message)) + message)
+
+
+def log_count(cur, after_id, action, user_id=USER_SHARED):
+    cur.execute("SELECT COUNT(*) FROM `armory_log` WHERE `id` > %s AND `user_id` = %s AND `action` = %s", (after_id, user_id, action))
+    return cur.fetchone()[0]
+
+
+def cmd_lot26(_args=None):
+    """Le lot 26 : rien ne se range d'un sac qui n'est pas en base (B1), un identifiant partagé ne redresse que la même
+    pièce (R1), et le journal n'écrit une anomalie qu'une fois et les gestes sans mouvement qu'à concurrence d'une borne (R3)."""
+    global SETTLE
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    accounts, chars = test_ids(cur)
+    char_ids = list(chars.values())
+    check = Check()
+    account_a = accounts[ACCOUNTS[0][0]]
+    char_a = chars[account_a]
+    hood_uid = UID_BASE + 8
+
+    def saved_uids():
+        cur.execute("SELECT `unique_id` FROM `inventory` WHERE `char_id` = %s", (char_a,))
+        return {r[0] for r in cur.fetchall()}
+
+    def reopen():
+        a.send_armory(CMD_CLOSE)
+        a.drain(0.5)
+        time.sleep(OPEN_PACE_S)
+        return a.open_armory()[0]
+
+    # Une pièce sans identifiant, comme l'équipement de départ que le char-server écrit.
+    cur.execute("INSERT INTO `inventory` (`char_id`, `nameid`, `amount`, `identify`, `refine`) VALUES (%s, %s, 1, 1, 2)", (char_a, LOT26_FRESH))
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+
+    print("\n— Un identifiant partagé ne redresse que la même pièce (R1) —")
+    # Une ligne rangée porte l'identifiant de la capuche du sac, mais pas son
+    # raffinement : un identifiant réémis après un recul du compteur.
+    pose_transit(cur, LOT26_TWIN_NO, 0, 0, 0, 2501, hood_uid, refine=0)
+    mark = log_last_id(cur)
+    v = a.open_armory()[0]
+    check(v["result"] == "OK", "ouvrir : OK", v["result"])
+    check(raw_states(cur).get(LOT26_TWIN_NO) == (0, 0), "la ligne d'un autre objet sous le même identifiant reste rangée", raw_states(cur).get(LOT26_TWIN_NO))
+    cur.execute("SELECT `detail` FROM `armory_log` WHERE `id` > %s AND `action` = %s AND `piece_no` = %s", (mark, LOG["STORED_AND_HELD"], LOT26_TWIN_NO))
+    noted = [r[0] for r in cur.fetchall()]
+    check(len(noted) == 1 and noted[0] < 0, "le journal le dit une fois, son détail en négatif : rien n'a été redressé", noted)
+    v = reopen()
+    check(v["result"] == "OK" and log_count(cur, mark, LOG["STORED_AND_HELD"]) == 1 and raw_states(cur).get(LOT26_TWIN_NO) == (0, 0),
+          "rouvrir : la ligne ne bouge pas, et l'anomalie ne se répète pas", log_count(cur, mark, LOG["STORED_AND_HELD"]))
+    cur.execute("UPDATE `armory_piece` SET `refine` = 1 WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, LOT26_TWIN_NO))
+    mark = log_last_id(cur)
+    v = reopen()
+    check(v["result"] == "OK" and LOT26_TWIN_NO not in raw_states(cur) and log_count(cur, mark, LOG["ROW_DROPPED"]) == 1,
+          "la même pièce, champ pour champ : le sac la tient, sa ligne hors set part",
+          (v["result"], raw_states(cur).get(LOT26_TWIN_NO), log_count(cur, mark, LOG["ROW_DROPPED"])))
+    # L'anomalie de la même pièce est déjà notée : le redressement, lui, change
+    # l'état de la ligne, et s'écrit quand même.
+    cur.execute("SELECT `detail` FROM `armory_log` WHERE `id` > %s AND `action` = %s AND `piece_no` = %s", (mark, LOG["STORED_AND_HELD"], LOT26_TWIN_NO))
+    redressed = [r[0] for r in cur.fetchall()]
+    check(len(redressed) == 1 and redressed[0] > 0, "le redressement s'écrit au journal, son détail en positif, bien que l'anomalie soit déjà notée", redressed)
+
+    print("\n— Une pièce sans identifiant n'entre pas : dépôt, commande du staff, lot (B1 ; le rangement du non porté en fin de suite) —")
+    bare_place, sword_place = bag_place(a, LOT26_BARE_PREFIX)[0], bag_place(a, "1101 +7")[0]
+    check(bare_place is not None and bag_state(a)[bare_place][0].endswith(" u0") and sword_place is not None,
+          "le sac porte une arme sans identifiant, et l'épée", bag_state(a).get(bare_place))
+    before = raw_states(cur)
+    time.sleep(PACE_S)
+    v = a.armory_cmd(CMD_DEPOSIT, bare_place + 2)[0]
+    check(v["result"] == "NO_UNIQUE_ID" and raw_states(cur) == before, "la déposer : NO_UNIQUE_ID, aucune ligne", (v["result"], raw_states(cur)))
+    line, _ = a.armory("put %d" % bare_place)
+    check(verdict(line) == "NO_UNIQUE_ID" and raw_states(cur) == before, "par la commande du staff : NO_UNIQUE_ID", line)
+    time.sleep(SET_PACE_S)
+    v = a.set_cmd(CMD_DEPOSIT_MANY, LOT26_MANY_REQUEST, many_tail([bare_place + 2, sword_place + 2]))
+    stored = {p["nameid"]: p["piece_no"] for p in v["pieces"]}
+    sword_no = stored.get(1101)
+    check(v["result"] == "NO_UNIQUE_ID" and v["count"] == 1 and sword_no is not None and list(stored) == [1101],
+          "un lot, l'arme nue en tête : NO_UNIQUE_ID est un refus de la pièce, l'épée se range quand même", (v["result"], v["count"], v["remaining"], stored))
+    bag = bag_state(a)
+    check(bare_place in bag and bag[bare_place][0].endswith(" u0") and bag_place(a, "1101 +7")[0] is None,
+          "l'arme nue est restée au sac, toujours sans identifiant : l'armurerie n'en pose aucun", bag.get(bare_place))
+    raw = wait_raw(cur, lambda r: r.get(sword_no) == (0, 0))
+    cur.execute("SELECT `unique_id` FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, sword_no))
+    row = cur.fetchone()
+    sword_uid = row[0] if row else None
+    time.sleep(0.5)
+    check(raw.get(sword_no) == (0, 0) and sword_uid == UID_BASE + 1 and len(places_of(cur, sword_uid, char_ids)) == 1 and sword_uid not in saved_uids(),
+          "l'épée : un seul exemplaire en base, à l'armurerie", (sword_uid, places_of(cur, sword_uid, char_ids)))
+    SETTLE = False
+    pid = char_server_pid()
+    if not check(pid is not None, "le char-server d'essai est trouvé par son port", pid):
+        sys.exit("Sans char-server à suspendre, la suite ne prouve rien.")
+
+    print("\n— Une pièce reçue attend que son sac soit sauvegardé (variante de B1) ; au-delà de la borne, le dépôt refuse sans rien écrire —")
+    a.command("@item %d 1" % LOT26_FRESH)
+    a.drain(0.5)
+    fresh_place = bag_place(a, LOT26_FRESH_PREFIX)[0]
+    fresh_uid = int(bag_state(a)[fresh_place][0].rsplit(" u", 1)[1]) if fresh_place is not None else None
+    check(fresh_place is not None and fresh_uid, "une arme neuve entre au sac, avec son identifiant", fresh_place)
+    time.sleep(1.0)
+    before = raw_states(cur)
+    with Frozen(pid):
+        time.sleep(PACE_S)
+        a.send_armory(CMD_DEPOSIT, fresh_place + 2)
+        early = all_verdicts(a, 1.5)
+        check(early == [], "char-server muet : le dépôt de la pièce reçue attend", early)
+        v = a.read_armory(CMD_DEPOSIT, timeout=WAIT_MAX_S + 2)[0]
+        check(v["result"] == "UNAVAILABLE" and raw_states(cur) == before and bag_place(a, LOT26_FRESH_PREFIX)[0] == fresh_place,
+              "la borne de l'attente passée : UNAVAILABLE, aucune ligne, la pièce au sac", (v["result"], raw_states(cur)))
+    time.sleep(1.0)
+    check(fresh_uid in saved_uids(), "l'accusé venu, le sac en base porte la pièce reçue", fresh_uid)
+    time.sleep(PACE_S)
+    v = a.armory_cmd(CMD_DEPOSIT, fresh_place + 2)[0]
+    fresh_no = v["piece_no"]
+    raw = wait_raw(cur, lambda r: r.get(fresh_no) == (0, 0))
+    check(v["result"] == "OK" and raw.get(fresh_no) == (0, 0), "le sac sauvegardé, le même geste range : OK", v["result"])
+
+    print("\n— Derrière un geste qui attend, les commandes attendent leur tour, et leur cadence se juge à l'arrivée —")
+    a.command("@item %d 1" % LOT26_FRESH)
+    a.drain(0.5)
+    second_place = bag_place(a, LOT26_FRESH_PREFIX)[0]
+    time.sleep(1.0)
+    with Frozen(pid):
+        time.sleep(PACE_S)
+        a.send_armory(CMD_DEPOSIT, second_place + 2)
+        time.sleep(PACE_S)
+        a.send_armory(CMD_WITHDRAW, sword_no)
+        time.sleep(PACE_S)
+        a.send_armory(CMD_WITHDRAW, fresh_no)
+        early = all_verdicts(a, 0.8)
+        check(early == [], "char-server muet : aucune des trois n'a de verdict", early)
+    got = all_verdicts(a, 3.0)
+    check(got == [(CMD_DEPOSIT, "OK"), (CMD_WITHDRAW, "OK"), (CMD_WITHDRAW, "OK")],
+          "l'accusé venu : le dépôt, puis les deux retraits, dans l'ordre, sans TOO_FAST", got)
+    SETTLE = True
+    settle(cur)
+    second_no = [n for n, s in raw_states(cur).items() if n not in (sword_no, fresh_no, LOT26_TWIN_NO)]
+    check(sword_no not in raw_states(cur) and fresh_no not in raw_states(cur) and len(second_no) == 1,
+          "l'épée et la première arme sont au sac, la seconde à l'armurerie", raw_states(cur))
+    # Le journal a la cadence la plus serrée (une échéance d'une seconde, deux
+    # d'avance) : trois lectures espacées de plus d'une demi-seconde la passent à
+    # l'arrivée, mais rejouées d'un coup, la troisième la manquerait si elle se
+    # jugeait au rejeu. À 0,7 s, le char-server reste muet moins de deux
+    # secondes, loin de la borne de trois.
+    held = {p for p, s in bag_state(a).items() if s[0].startswith(LOT26_FRESH_PREFIX)}
+    a.command("@item %d 1" % LOT26_FRESH)
+    a.drain(0.5)
+    new = [p for p, s in bag_state(a).items() if s[0].startswith(LOT26_FRESH_PREFIX) and p not in held]
+    time.sleep(SET_PACE_S)
+    with Frozen(pid):
+        time.sleep(PACE_S)
+        a.send_armory(CMD_DEPOSIT, (new[0] if len(new) == 1 else 9999) + 2)
+        for _ in range(3):
+            time.sleep(0.1 if _ == 0 else LOT26_LOG_SPACING_S)
+            body = struct.pack("<BI", CMD_LOG, 5) + struct.pack("<Q", 0)
+            a.send(CZ_ARMORY_CMD, struct.pack("<H", 4 + len(body)) + body)
+        early = all_verdicts(a, 0.3)
+        check(early == [], "char-server muet : ni le dépôt ni les trois lectures du journal n'ont de verdict", early)
+    got = all_verdicts(a, 3.0)
+    check(got == [(CMD_DEPOSIT, "OK"), (CMD_LOG, "OK"), (CMD_LOG, "OK"), (CMD_LOG, "OK")],
+          "l'accusé venu : le dépôt, puis les trois lectures, sans TOO_FAST : leur cadence a été jugée à l'arrivée", got)
+    settle(cur)
+
+    print("\n— Pendant un changement de carte, un geste qui attend attend l'arrivée sur la carte (m1) —")
+    held = {p for p, s in bag_state(a).items() if s[0].startswith(LOT26_FRESH_PREFIX)}
+    a.command("@item %d 1" % LOT26_FRESH)
+    a.drain(0.5)
+    new = [p for p, s in bag_state(a).items() if s[0].startswith(LOT26_FRESH_PREFIX) and p not in held]
+    rows_before = count_rows(cur)
+    with Frozen(pid):
+        time.sleep(PACE_S)
+        a.send_armory(CMD_DEPOSIT, (new[0] if len(new) == 1 else 9999) + 2)
+        say(a, "@jump")
+        verdicts, opcodes = watch(a, 0.5)
+        check(verdicts == [] and ZC_CHANGE_MAP in opcodes, "char-server muet : le dépôt attend, et le personnage quitte la carte pour s'y reposer",
+              (verdicts, sorted(opcodes)))
+    verdicts, _ = watch(a, 0.8)
+    check(verdicts == [] and count_rows(cur) == rows_before, "l'accusé venu hors de la carte : rien ne s'exécute", (verdicts, count_rows(cur)))
+    a.send(0x007D)
+    verdicts, _ = watch(a, 1.0)
+    check(verdicts == [(CMD_DEPOSIT, "OK")] and count_rows(cur) == rows_before + 1,
+          "arrivé sur la carte, bien avant la borne : le dépôt s'exécute, OK", (verdicts, count_rows(cur)))
+    settle(cur)
+
+    print("\n— Par la commande du staff, le dépôt d'une pièce reçue refuse jusqu'à la sauvegarde —")
+    held = {p for p, s in bag_state(a).items() if s[0].startswith(LOT26_FRESH_PREFIX)}
+    a.command("@item %d 1" % LOT26_FRESH)
+    a.drain(0.5)
+    new = [p for p, s in bag_state(a).items() if s[0].startswith(LOT26_FRESH_PREFIX) and p not in held]
+    third_place = new[0] if len(new) == 1 else 9999
+    rows_before = count_rows(cur)
+    line, _ = a.armory("put %d" % third_place)
+    check(verdict(line) == "UNAVAILABLE" and count_rows(cur) == rows_before, "@armory put : UNAVAILABLE, aucune ligne", line)
+    time.sleep(1.5)
+    line, _ = a.armory("put %d" % third_place)
+    check(verdict(line) == "OK" and count_rows(cur) == rows_before + 1, "le sac sauvegardé : OK", line)
+
+    print("\n— Une anomalie qu'un geste répète ne s'écrit qu'une fois (R3) —")
+    pose_transit(cur, LOT26_DUP_NO, 0, 0, 0, 2501, hood_uid, refine=1)
+    mark = log_last_id(cur)
+    hood_place = bag_place(a, "2501 +1")[0]
+    for attempt in (1, 2, 3):
+        time.sleep(PACE_S)
+        v = a.armory_cmd(CMD_DEPOSIT, hood_place + 2)[0]
+        check(v["result"] == "DUPLICATE", "déposer la capuche, dont l'identifiant est déjà rangé (%d) : DUPLICATE" % attempt, v["result"])
+    time.sleep(0.3)
+    check(log_count(cur, mark, LOG["DUPLICATE_DEPOSIT"]) == 1, "le journal ne le dit qu'une fois", log_count(cur, mark, LOG["DUPLICATE_DEPOSIT"]))
+    cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, LOT26_DUP_NO))
+
+    print("\n— Les gestes sans mouvement sont bornés par jour ; les mouvements jamais (R3) —")
+    star_no = second_no[0] if second_no else 0
+    mark = log_last_id(cur)
+    done, refused = 0, 0
+    while done < LOT26_STARS and refused < 50:
+        time.sleep(PACE_S)
+        v = a.set_cmd(CMD_FAVORITE, (done + 1) % 2, struct.pack("<I", star_no))
+        if v["result"] == "TOO_FAST":
+            refused += 1
+            time.sleep(LOT26_TOO_FAST_WAIT_S)
+            continue
+        if v["result"] != "OK":
+            check(False, "une étoile refusée", v["result"])
+            break
+        done += 1
+    time.sleep(0.3)
+    stars = log_count(cur, mark, LOG["FAVORITE"])
+    check(done == LOT26_STARS and 0 < stars < done and stars <= 500,
+          "%d étoiles posées et ôtées : %d lignes écrites, la borne du jour passée" % (done, stars), (done, stars, refused))
+    for _ in range(3):
+        time.sleep(PACE_S)
+        a.set_cmd(CMD_FAVORITE, 1, struct.pack("<I", star_no))
+    time.sleep(0.3)
+    check(log_count(cur, mark, LOG["FAVORITE"]) == stars, "au-delà, plus aucune", log_count(cur, mark, LOG["FAVORITE"]))
+    time.sleep(PACE_S)
+    v = a.armory_cmd(CMD_WITHDRAW, star_no)[0]
+    time.sleep(0.3)
+    check(v["result"] == "OK" and log_count(cur, mark, LOG["WITHDRAW"]) == 1, "un retrait s'écrit toujours", (v["result"], log_count(cur, mark, LOG["WITHDRAW"])))
+
+    print("\n— Le rangement du non porté laisse au sac la pièce sans identifiant (B1) —")
+    bare_place = bag_place(a, LOT26_BARE_PREFIX)[0]
+    batches, stored_total = 0, 0
+    while batches < 6:
+        time.sleep(SET_PACE_S)
+        v = a.armory_cmd(CMD_DEPOSIT_UNWORN)[0]
+        batches += 1
+        stored_total += v["count"]
+        if v["count"] == 0:
+            break
+    bag = bag_state(a)
+    cur.execute("SELECT COUNT(*) FROM `armory_piece` WHERE `user_id` = %s AND `nameid` = %s AND `refine` = 2", (USER_SHARED, LOT26_FRESH))
+    bare_rows = cur.fetchone()[0]
+    check(stored_total > 0 and bare_place in bag and bag[bare_place][0].endswith(" u0") and bare_rows == 0,
+          "le reste du sac se range, l'arme nue y reste, toujours sans identifiant, et aucune ligne ne la porte",
+          (stored_total, bag.get(bare_place), bare_rows, v["result"]))
+
+    a.cut()
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
+def cmd_lot26_boot(args):
+    """Le contrôle du schéma au démarrage (R4). `break` retire la clé unique (user_id, unique_id) de `armory_piece` et pose
+    un transit ; `check`, le map-server démarré, vérifie que les gestes sont fermés et que le transit se résout ;
+    `restore` rend la clé."""
+    conn = db_connect()
+    cur = conn.cursor()
+    cur.execute("SELECT DATABASE()")
+    if cur.fetchone()[0] != "rathena-test":
+        sys.exit("lot26-boot ne touche que la base d'essai")
+    cur.execute("SHOW INDEX FROM `armory_piece` WHERE `Key_name` = 'user_unique_id'")
+    has_key = bool(cur.fetchall())
+    if args.stage == "break":
+        if not has_key:
+            sys.exit("la clé manque déjà : lancer `lot26-boot restore`")
+        accounts, chars = test_ids(cur)
+        account_a = accounts[ACCOUNTS[0][0]]
+        cur.execute("ALTER TABLE `armory_piece` DROP KEY `user_unique_id`")
+        pose_transit(cur, LOT26_TRANSIT_NO, TRANSIT_LEAVING, account_a, chars[account_a], 2301, LOT26_TRANSIT_UID)
+        print("Clé `user_unique_id` retirée, transit #%d posé. Lancer le map-server, puis : lot26-boot check" % LOT26_TRANSIT_NO)
+        return 0
+    if args.stage == "restore":
+        if not has_key:
+            cur.execute("ALTER TABLE `armory_piece` ADD UNIQUE KEY `user_unique_id` (`user_id`,`unique_id`)")
+        print("clé %s" % ("déjà là" if has_key else "rendue"))
+        return 0
+    check = Check()
+    mark = log_last_id(cur)
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], SECRET_FILE.read_text(encoding="ascii").strip(), load_lengths())
+    a.send(0x0F24, struct.pack("<HI", 8, 0))
+    a.drain(1.0)
+    raw = raw_states(cur)
+    check(raw.get(LOT26_TRANSIT_NO) == (0, 0) and log_count(cur, mark, LOG["TRANSIT_TO_ARMORY"]) == 1,
+          "le schéma incomplet, le transit laissé en plan se résout au chargement", raw.get(LOT26_TRANSIT_NO))
+    v = a.open_armory()[0]
+    check(v["result"] == "UNAVAILABLE", "mais l'armurerie est fermée à tout geste : UNAVAILABLE", v["result"])
+    line, _ = a.armory("open")
+    check(verdict(line) == "UNAVAILABLE", "par la commande du staff aussi", line)
+    a.cut()
+    cur.execute("DELETE FROM `armory_piece` WHERE `user_id` = %s AND `piece_no` = %s", (USER_SHARED, LOT26_TRANSIT_NO))
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -6020,6 +6382,10 @@ def main():
     album.set_defaults(func=cmd_lot15)
     sub.add_parser("lot19").set_defaults(func=cmd_lot19)
     sub.add_parser("lot21").set_defaults(func=cmd_lot21)
+    sub.add_parser("lot26").set_defaults(func=cmd_lot26)
+    schema_boot = sub.add_parser("lot26-boot")
+    schema_boot.add_argument("stage", choices=("break", "restore", "check"))
+    schema_boot.set_defaults(func=cmd_lot26_boot)
     style_boot = sub.add_parser("lot21-boot")
     style_boot.add_argument("stage", choices=("break", "restore", "check"))
     style_boot.set_defaults(func=cmd_lot21_boot)

@@ -684,7 +684,7 @@ cheat_fair_play_interval: 300000
 
 // Armurerie : nombre de pieces qui ne sont pas des costumes que l'armurerie
 // d'un compte Moonlight peut tenir (5000 au plus). Une piece sortie qui garde
-// sa ligne (elle appartient a un set) compte aussi. 1000 : les costumes ont
+// sa ligne (elle appartient a un set) compte aussi. 2000 : les costumes ont
 // leur propre plafond, celui-ci ne range que l'equipement. Baisser la valeur
 // ne retire rien : la liste part entiere, les retraits passent, et tout depot
 // qui ferait une ligne neuve est refuse (FULL) tant que l'armurerie depasse ;

@@ -62,6 +62,30 @@ class map_session_data;
  *     son sac ne tranchera plus jamais. Seul le staff la tranche
  *     (armory_staff_settle). C'est la base qui le dit, pas une date.
  *
+ * ── CE QUI VIENT D'ENTRER AU SAC ────────────────────────────────────────────
+ *
+ * « Son sac sauvegardé tranche » ne vaut que si la pièce y est, sous son
+ * identifiant, AVANT que la ligne s'écrive.
+ *
+ *   - Une pièce SANS identifiant n'entre pas (ARMORY_NO_UNIQUE_ID) : son sac
+ *     sauvegardé la porterait sous l'identifiant 0, et rien ne dirait que
+ *     c'est elle. L'armurerie n'en pose aucun.
+ *   - Une pièce reçue depuis la dernière sauvegarde accusée — échange,
+ *     storage, chariot, butin — n'est en base nulle part, ou ailleurs : si la
+ *     sauvegarde du dépôt se perd, le sac relu ne la porte pas, et la ligne
+ *     passerait « rangée » d'une pièce qui existe encore. Tout objet
+ *     d'équipement qui entre au sac par une autre voie que l'armurerie
+ *     (armory_on_item_entering) rend le sac NON SAUVEGARDÉ jusqu'à l'accusé
+ *     d'une sauvegarde partie après lui.
+ *   - Aucun dépôt n'écrit de ligne tant que le sac de la session n'est pas
+ *     sauvegardé : il demande la sauvegarde et refuse (ARMORY_UNAVAILABLE).
+ *   - Le paquet du client n'en voit rien : un geste qui range ATTEND l'accusé
+ *     avant de s'exécuter (armory_bag_ready, clif_moonlight_armory_replay), et les
+ *     commandes qui le suivent attendent derrière lui. Le refus ne se voit que
+ *     si l'accusé tarde au-delà d'une borne.
+ *   - Une pièce reprise ne compte pas : sa ligne, en transit, est l'endroit où
+ *     elle est en base.
+ *
  * Le personnage qui porte le transit enchaîne ses propres gestes sans attendre :
  * il range ce qu'il vient de reprendre, reprend ce qu'il vient de ranger. Cela
  * ne vaut que pour un transit que la mémoire du map-server porte : une ligne
@@ -124,7 +148,7 @@ enum e_armory_result : uint8 {
 	ARMORY_INVENTORY_FULL, ///< aucune case libre dans le sac
 	ARMORY_OVERWEIGHT,     ///< le sac ne porte pas ce poids
 	ARMORY_ITEM_GONE,      ///< l'objet n'existe plus dans la base d'objets, ou la place visée n'en tient plus : vide, hors du sac, vidée par un script
-	ARMORY_UNAVAILABLE,    ///< le char-server est absent : le sac ne serait pas sauvegardé
+	ARMORY_UNAVAILABLE,    ///< le char-server est absent, ou le sac n'est pas sauvegardé : rien ne se range d'un sac qui n'est pas en base
 	ARMORY_TOO_FAST,       ///< la commande dépasse la cadence de sa famille
 	ARMORY_NOT_IN_BAG,     ///< la pièce sortie n'est pas dans le sac de la session
 	ARMORY_ALREADY_STORED, ///< la pièce désignée par son numéro est déjà rangée
@@ -135,6 +159,7 @@ enum e_armory_result : uint8 {
 	ARMORY_BAD_PLACE,      ///< la place n'existe pas, ou la pièce ne s'y porte pas
 	ARMORY_COSTUMES_FULL,  ///< le plafond de costumes est atteint
 	ARMORY_SET_LOCKED,     ///< le set est verrouillé : ni ses places, ni son nom, ni sa suppression ne changent
+	ARMORY_NO_UNIQUE_ID,   ///< la pièce n'a pas d'identifiant : rien ne la distinguerait d'un autre exemplaire
 };
 
 /**
@@ -327,6 +352,17 @@ bool armory_on_inventory_loading( map_session_data* sd, const struct s_storage& 
 /// Un objet va quitter le sac de la session. Si son retrait est en transit et
 /// qu'il part par une autre voie que l'armurerie, le transit est levé d'abord.
 void armory_on_item_leaving( map_session_data* sd, const struct item& it );
+/// L'objet de cette place vient d'entrer au sac de la session : un objet
+/// d'équipement rend le sac non sauvegardé, sauf s'il sort de l'armurerie.
+void armory_on_item_entering( map_session_data* sd, int16 inv_index );
+
+/// Le sac de la session porte-t-il en base tout ce qui y est entré ? Un geste
+/// qui range ne s'exécute que s'il le porte.
+bool armory_bag_saved( const map_session_data* sd );
+/// Avant un geste qui range : le sac est-il sauvegardé ? S'il ne l'est pas, la
+/// sauvegarde qui le portera est demandée, et le geste doit attendre son accusé :
+/// clif_moonlight_armory_replay() le rejoue alors.
+bool armory_bag_ready( map_session_data* sd );
 
 /// Le nom d'un verdict, pour les messages du staff et le journal.
 const char* armory_result_name( e_armory_result result );

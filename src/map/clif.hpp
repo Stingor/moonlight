@@ -2087,6 +2087,11 @@ void clif_parse_moonlight_card_album_cmd(int32 fd, map_session_data* sd);
 // La liste ne part qu'à l'ouverture et les différences qu'en réponse à une
 // commande de ce paquet : `@armory`, la commande du staff, n'en émet aucune.
 void clif_parse_moonlight_armory_cmd(int32 fd, map_session_data* sd);
+// [Stingor] Les commandes de l'armurerie que la session a mises en attente du
+// sac sauvegardé (armory.hpp) s'exécutent, dans l'ordre. Une commande qui range
+// attend de nouveau si le sac ne l'est toujours pas, sauf `forced` : la borne
+// de l'attente est passée, et le dépôt refuse.
+void clif_moonlight_armory_replay( map_session_data& sd, bool forced );
 
 // [Stingor] Taille du corps d'une unite (episode 20, brHades) : statut client 1421.
 void clif_body_size( const block_list* bl, int32 size, map_session_data* to = nullptr );

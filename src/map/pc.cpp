@@ -32,7 +32,7 @@
 #include <common/utils.hpp>
 
 #include "achievement.hpp"
-#include "armory.hpp" // armory_on_item_leaving : une pièce dont le retrait est en transit quitte le sac
+#include "armory.hpp" // armory_on_item_leaving, armory_on_item_entering : ce qui quitte le sac, ce qui y entre
 #include "atcommand.hpp" // get_atcommand_level()
 #include "battle.hpp" // battle_config
 #include "battleground.hpp"
@@ -6592,6 +6592,10 @@ enum e_additem_result pc_additem(map_session_data *sd,struct item *item,int32 am
 
 		if (!itemdb_isstackable2(id) || id->flag.guid)
 			sd->inventory.u.items_inventory[i].unique_id = item->unique_id ? item->unique_id : pc_generate_unique_id(sd);
+
+		// [Stingor] Armurerie : une pièce entrée au sac n'en sort vers
+		// l'armurerie qu'une fois ce sac sauvegardé (armory.hpp).
+		armory_on_item_entering(sd, i);
 
 		clif_additem(sd,i,amount,0);
 	}

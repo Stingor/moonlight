@@ -5,6 +5,7 @@
 #define PC_HPP
 
 #include <bitset>
+#include <deque> // [Stingor] armory_waiting
 #include <memory>
 #include <vector>
 
@@ -700,6 +701,20 @@ public:
 	// Le représentant de chaque look que la session a ouvert et que son client
 	// n'a pas encore appris. Vidé à chaque verdict de l'armurerie.
 	std::vector<t_itemid> armory_look_news;
+	// [Stingor] Les commandes de l'armurerie qui attendent que le sac soit
+	// sauvegardé, ou que le personnage arrive sur la carte, dans l'ordre
+	// d'arrivée (clif_moonlight_armory_replay) : la première attend, les
+	// suivantes la suivent.
+	struct s_armory_waiting {
+		std::vector<uint8> frame;
+		/// Sa cadence est déjà comptée : elle a passé ses familles en arrivant.
+		bool charged = false;
+		/// Les fois où elle a attendu un accusé, bornées.
+		uint8 waits = 0;
+	};
+	std::deque<s_armory_waiting> armory_waiting;
+	// La borne de l'attente, INVALID_TIMER sans attente.
+	int32 armory_waiting_timer = INVALID_TIMER;
 
 	int32 followtimer; // [MouseJstr]
 	int32 followtarget;

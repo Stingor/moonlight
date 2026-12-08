@@ -10882,27 +10882,39 @@ static int32 clif_moonclient_armory_cost( uint8 cmd, uint32 arg, size_t entries 
 	return 1;
 }
 
-// Handles CZ_MOONLIGHT_ARMORY_CMD (0x0F7A).
-void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
-	nullpo_retv( sd );
-	if( !sd->state.client_verified )
-		return;
+/// Les commandes qui attendent derrière une autre, au plus : au-delà, chacune
+/// est refusée pour sa cadence. La fermeture attend toujours.
+static constexpr size_t MOONLIGHT_ARMORY_WAITING_MAX = 8;
+/// Les accusés qu'une commande qui range attend, au plus, avant de s'exécuter
+/// quand même : le dépôt refuse alors, le sac n'étant pas sauvegardé.
+static constexpr uint8 MOONLIGHT_ARMORY_WAITS_MAX = 3;
+/// La borne de l'attente, depuis la première commande qui attend : un
+/// char-server qui n'accuse rien ne retient pas le joueur plus longtemps.
+static constexpr t_tick MOONLIGHT_ARMORY_WAIT_MAX_MS = 3000;
 
-	// La longueur d'abord : rien ne se lit d'une trame trop courte.
-	const size_t packet_len = RFIFOW( fd, 2 );
+static void clif_moonlight_armory_wait( map_session_data& sd, const uint8* frame, size_t packet_len, bool charged, uint8 waits, bool first );
+static TIMER_FUNC( clif_moonlight_armory_waiting_timer );
 
-	if( packet_len < sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD ) )
-		return;
-
-	const PACKET_CZ_MOONLIGHT_ARMORY_CMD* p =
-		reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD*>( RFIFOP( fd, 0 ) );
+/**
+ * Exécute une commande de l'armurerie (0x0F7A), qu'elle arrive ou qu'elle ait
+ * attendu. `packet_len` est déjà jugé : la trame porte au moins son en-tête.
+ *
+ * @param charged sa cadence est déjà comptée : elle a passé ses familles
+ * @param waits les fois où elle a déjà attendu un accusé
+ * @param forced la borne de l'attente est passée : elle s'exécute sans attendre
+ * @param behind une autre attend devant elle : sa cadence se juge à son
+ *   arrivée, puis elle attend son tour
+ * @return vrai si elle attend : celles qui la suivent attendent derrière elle
+ */
+static bool clif_moonlight_armory_run( map_session_data* sd, const uint8* frame, size_t packet_len, bool charged, uint8 waits, bool forced, bool behind ){
+	const PACKET_CZ_MOONLIGHT_ARMORY_CMD* p = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD*>( frame );
 	const uint8 cmd = p->cmd;
 	const uint32 arg = p->arg;
 	// Le client rattache le verdict d'une étoile à sa pièce, et non à `arg` :
 	// la pièce se lit dès que la trame la porte, pour qu'un refus avant
 	// traitement la rende aussi.
 	const uint32 favorite_no = cmd == MOONLIGHT_ARMORY_CMD_FAVORITE && packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece ) ?
-		reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( RFIFOP( fd, 0 ) )->piece_no : 0;
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( frame )->piece_no : 0;
 	// La liste d'un geste groupé : 0 si la trame n'en porte pas une entière et
 	// bornée, ce que la commande refuse.
 	const size_t list_bytes = packet_len - sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_many );
@@ -10912,74 +10924,117 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 	// La fermeture rend le verrou : elle passe toujours, et sans réponse, la
 	// fenêtre n'est plus là pour la lire.
 	if( cmd == MOONLIGHT_ARMORY_CMD_CLOSE ){
+		if( behind ){
+			clif_moonlight_armory_wait( *sd, frame, packet_len, true, waits, false );
+			return true;
+		}
+
 		armory_close( sd );
-		return;
+		return false;
 	}
 
 	// Chaque commande a sa famille de cadence, à la mesure de ce qu'elle coûte.
 	// Le refus se dit, pour que la fenêtre rende la main sur la pièce, mais
 	// sous sa propre cadence : qui inonde ne reçoit pas un verdict par paquet.
-	e_moonlight_throttle family;
+	// Une commande qui attendait l'a déjà passée.
+	if( !charged ){
+		e_moonlight_throttle family;
 
-	switch( cmd ){
-		case MOONLIGHT_ARMORY_CMD_OPEN:
-			family = MOONLIGHT_THROTTLE_ARMORY_OPEN;
-			break;
-		case MOONLIGHT_ARMORY_CMD_DEPOSIT:
-		case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
-		case MOONLIGHT_ARMORY_CMD_WITHDRAW:
-			family = MOONLIGHT_THROTTLE_ARMORY;
-			break;
-		case MOONLIGHT_ARMORY_CMD_SET_RENAME:
-		case MOONLIGHT_ARMORY_CMD_SET_PLACE:
-		case MOONLIGHT_ARMORY_CMD_SET_CLEAR:
-		case MOONLIGHT_ARMORY_CMD_FAVORITE:
-		case MOONLIGHT_ARMORY_CMD_SET_STYLE:
-		case MOONLIGHT_ARMORY_CMD_SET_MOVE:
-			family = MOONLIGHT_THROTTLE_ARMORY;
-			break;
-		// Un geste groupé est un clic, comme un lot de « ranger le non porté ».
-		case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN:
-		case MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY:
-		case MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY:
-			family = MOONLIGHT_THROTTLE_ARMORY_BULK;
-			break;
-		// Une page du journal : un clic, une lecture, 148 octets par ligne.
-		case MOONLIGHT_ARMORY_CMD_LOG:
-			family = MOONLIGHT_THROTTLE_ARMORY_SET;
-			break;
-		// Créer un set depuis ce qui est porté inscrit jusqu'à vingt pièces, en
-		// supprimer un retire autant de lignes : le coût d'un geste de set.
-		case MOONLIGHT_ARMORY_CMD_SET_CREATE:
-		case MOONLIGHT_ARMORY_CMD_SET_COPY:
-		case MOONLIGHT_ARMORY_CMD_SET_DELETE:
-		case MOONLIGHT_ARMORY_CMD_SET_TAKE:
-		case MOONLIGHT_ARMORY_CMD_SET_WEAR:
-		case MOONLIGHT_ARMORY_CMD_SET_STORE:
-			family = MOONLIGHT_THROTTLE_ARMORY_SET;
-			break;
-		case MOONLIGHT_ARMORY_CMD_LOOKS:
-			family = MOONLIGHT_THROTTLE_ARMORY_LOOKS;
-			break;
-		default:
-			// Une commande que ce serveur ne connaît pas : refusée sans rien lire.
+		switch( cmd ){
+			case MOONLIGHT_ARMORY_CMD_OPEN:
+				family = MOONLIGHT_THROTTLE_ARMORY_OPEN;
+				break;
+			case MOONLIGHT_ARMORY_CMD_DEPOSIT:
+			case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
+			case MOONLIGHT_ARMORY_CMD_WITHDRAW:
+				family = MOONLIGHT_THROTTLE_ARMORY;
+				break;
+			case MOONLIGHT_ARMORY_CMD_SET_RENAME:
+			case MOONLIGHT_ARMORY_CMD_SET_PLACE:
+			case MOONLIGHT_ARMORY_CMD_SET_CLEAR:
+			case MOONLIGHT_ARMORY_CMD_FAVORITE:
+			case MOONLIGHT_ARMORY_CMD_SET_STYLE:
+			case MOONLIGHT_ARMORY_CMD_SET_MOVE:
+				family = MOONLIGHT_THROTTLE_ARMORY;
+				break;
+			// Un geste groupé est un clic, comme un lot de « ranger le non porté ».
+			case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN:
+			case MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY:
+			case MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY:
+				family = MOONLIGHT_THROTTLE_ARMORY_BULK;
+				break;
+			// Une page du journal : un clic, une lecture, 148 octets par ligne.
+			case MOONLIGHT_ARMORY_CMD_LOG:
+				family = MOONLIGHT_THROTTLE_ARMORY_SET;
+				break;
+			// Créer un set depuis ce qui est porté inscrit jusqu'à vingt pièces, en
+			// supprimer un retire autant de lignes : le coût d'un geste de set.
+			case MOONLIGHT_ARMORY_CMD_SET_CREATE:
+			case MOONLIGHT_ARMORY_CMD_SET_COPY:
+			case MOONLIGHT_ARMORY_CMD_SET_DELETE:
+			case MOONLIGHT_ARMORY_CMD_SET_TAKE:
+			case MOONLIGHT_ARMORY_CMD_SET_WEAR:
+			case MOONLIGHT_ARMORY_CMD_SET_STORE:
+				family = MOONLIGHT_THROTTLE_ARMORY_SET;
+				break;
+			case MOONLIGHT_ARMORY_CMD_LOOKS:
+				family = MOONLIGHT_THROTTLE_ARMORY_LOOKS;
+				break;
+			default:
+				// Une commande que ce serveur ne connaît pas : refusée sans rien lire.
+				if( clif_moonlight_throttle_pass( *sd, MOONLIGHT_THROTTLE_ARMORY_REFUSAL ) )
+					clif_moonclient_armory_verdict( *sd, cmd, ARMORY_FAIL, arg );
+				return false;
+		}
+
+		// Et toutes puisent dans un même budget, compté en requêtes SQL : les
+		// familles ne s'additionnent pas. Le budget se juge avant la famille et ne
+		// se dépense que si elle passe : un refus ne coûte rien, ni à l'un ni à l'autre.
+		const int32 cost = clif_moonclient_armory_cost( cmd, arg, many );
+
+		if( !clif_moonlight_throttle_room( *sd, MOONLIGHT_THROTTLE_ARMORY_BUDGET, cost ) || !clif_moonlight_throttle_pass( *sd, family ) ){
 			if( clif_moonlight_throttle_pass( *sd, MOONLIGHT_THROTTLE_ARMORY_REFUSAL ) )
-				clif_moonclient_armory_verdict( *sd, cmd, ARMORY_FAIL, arg );
-			return;
+				clif_moonclient_armory_verdict( *sd, cmd, ARMORY_TOO_FAST, arg, favorite_no );
+			return false;
+		}
+
+		clif_moonlight_throttle_spend( *sd, MOONLIGHT_THROTTLE_ARMORY_BUDGET, cost );
 	}
 
-	// Et toutes puisent dans un même budget, compté en requêtes SQL : les
-	// familles ne s'additionnent pas. Le budget se juge avant la famille et ne
-	// se dépense que si elle passe : un refus ne coûte rien, ni à l'un ni à l'autre.
-	const int32 cost = clif_moonclient_armory_cost( cmd, arg, many );
-
-	if( !clif_moonlight_throttle_room( *sd, MOONLIGHT_THROTTLE_ARMORY_BUDGET, cost ) || !clif_moonlight_throttle_pass( *sd, family ) ){
-		if( clif_moonlight_throttle_pass( *sd, MOONLIGHT_THROTTLE_ARMORY_REFUSAL ) )
-			clif_moonclient_armory_verdict( *sd, cmd, ARMORY_TOO_FAST, arg, favorite_no );
-		return;
+	// Sa cadence passée à l'arrivée, elle ne se rejuge pas au rejeu : des
+	// commandes envoyées à la cadence ne se refusent pas pour avoir attendu.
+	if( behind ){
+		clif_moonlight_armory_wait( *sd, frame, packet_len, true, waits, false );
+		return true;
 	}
 
-	clif_moonlight_throttle_spend( *sd, MOONLIGHT_THROTTLE_ARMORY_BUDGET, cost );
+	// Un geste qui range n'écrit rien tant que le sac de la session n'est pas
+	// sauvegardé (armory.hpp) : il attend l'accusé de la sauvegarde qui le
+	// porte, et le client n'en voit qu'un verdict plus lent.
+	if( !forced && waits < MOONLIGHT_ARMORY_WAITS_MAX && armory_is_open( sd ) && chrif_isconnected() ){
+		bool stores;
+
+		switch( cmd ){
+			case MOONLIGHT_ARMORY_CMD_DEPOSIT:
+			case MOONLIGHT_ARMORY_CMD_DEPOSIT_PIECE:
+			case MOONLIGHT_ARMORY_CMD_DEPOSIT_UNWORN:
+			case MOONLIGHT_ARMORY_CMD_DEPOSIT_MANY:
+			case MOONLIGHT_ARMORY_CMD_SET_STORE:
+				stores = true;
+				break;
+			case MOONLIGHT_ARMORY_CMD_SET_WEAR:
+				stores = ( arg & MOONLIGHT_ARMORY_SET_WEAR_STORE_REPLACED ) != 0;
+				break;
+			default:
+				stores = false;
+				break;
+		}
+
+		if( stores && !armory_bag_ready( sd ) ){
+			clif_moonlight_armory_wait( *sd, frame, packet_len, true, static_cast<uint8>( waits + 1 ), true );
+			return true;
+		}
+	}
 
 	// Ce que `arg` désigne pour une commande de set. Le numéro et la place ne
 	// valent que dans le compte Moonlight de la session : le module les relit.
@@ -10994,7 +11049,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 			// Ce que le client sait lire se dit à chaque ouverture : un OPEN
 			// de 9 octets n'annonce rien.
 			const uint32 features = packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_open ) ?
-				reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_open*>( RFIFOP( fd, 0 ) )->features : 0;
+				reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_open*>( frame )->features : 0;
 
 			sd->state.armory_set_style = ( features & MOONLIGHT_ARMORY_FEATURE_SET_STYLE ) != 0;
 
@@ -11089,7 +11144,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 
 			// Le nom se lit dans la trame, et seulement si elle le porte entier.
 			if( packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_name ) ){
-				const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name* named = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name*>( RFIFOP( fd, 0 ) );
+				const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name* named = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name*>( frame );
 
 				if( cmd == MOONLIGHT_ARMORY_CMD_SET_CREATE ){
 					// Tout bit que la commande ne connaît pas la refuse.
@@ -11118,7 +11173,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 
 			// Le nom se lit dans la trame, et seulement si elle le porte entier.
 			if( packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_name ) ){
-				const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name* named = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name*>( RFIFOP( fd, 0 ) );
+				const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name* named = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_name*>( frame );
 
 				result = arg > UINT16_MAX ? ARMORY_NO_SET : armory_set_copy( sd, set_no, named->name, sizeof( named->name ), set, placed );
 			}
@@ -11183,7 +11238,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 			}else if( cmd == MOONLIGHT_ARMORY_CMD_SET_CLEAR ){
 				result = armory_set_place( sd, set_no, slot, 0, set, changes );
 			}else if( packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece ) ){
-				piece_no = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( RFIFOP( fd, 0 ) )->piece_no;
+				piece_no = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( frame )->piece_no;
 				// Poser « aucune pièce » n'est pas ôter : c'est une autre commande.
 				result = piece_no == 0 ? ARMORY_NO_PIECE : armory_set_place( sd, set_no, slot, piece_no, set, changes );
 			}
@@ -11235,7 +11290,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 			e_armory_result result = ARMORY_FAIL;
 
 			if( many != 0 ){
-				const PACKET_CZ_MOONLIGHT_ARMORY_CMD_many* listed = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_many*>( RFIFOP( fd, 0 ) );
+				const PACKET_CZ_MOONLIGHT_ARMORY_CMD_many* listed = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_many*>( frame );
 
 				if( cmd == MOONLIGHT_ARMORY_CMD_WITHDRAW_MANY ){
 					std::vector<uint32> piece_nos;
@@ -11317,7 +11372,7 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 			e_armory_result result = ARMORY_FAIL;
 
 			if( arg >= 1 && arg <= MOONLIGHT_ARMORY_LOG_PAGE && packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_log ) ){
-				const uint64 before = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_log*>( RFIFOP( fd, 0 ) )->before;
+				const uint64 before = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_log*>( frame )->before;
 
 				result = armory_log_read( sd, before, static_cast<uint16>( arg ), entries, more );
 			}
@@ -11345,6 +11400,132 @@ void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
 			break;
 		}
 	}
+
+	return false;
+}
+
+/// Met la commande en attente : au bout de la file, ou en tête pour celle qui
+/// attend de nouveau. La borne de l'attente part avec la première.
+static void clif_moonlight_armory_wait( map_session_data& sd, const uint8* frame, size_t packet_len, bool charged, uint8 waits, bool first ){
+	const PACKET_CZ_MOONLIGHT_ARMORY_CMD* p = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD*>( frame );
+
+	// Qui inonde pendant l'attente : la commande est refusée pour sa cadence.
+	if( !first && p->cmd != MOONLIGHT_ARMORY_CMD_CLOSE && sd.armory_waiting.size() >= MOONLIGHT_ARMORY_WAITING_MAX ){
+		if( clif_moonlight_throttle_pass( sd, MOONLIGHT_THROTTLE_ARMORY_REFUSAL ) ){
+			const uint32 favorite_no = p->cmd == MOONLIGHT_ARMORY_CMD_FAVORITE && packet_len >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece ) ?
+				reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( frame )->piece_no : 0;
+
+			clif_moonclient_armory_verdict( sd, p->cmd, ARMORY_TOO_FAST, p->arg, favorite_no );
+		}
+
+		return;
+	}
+
+	// La fermeture n'a ni cadence ni verdict : celle qui suit une autre
+	// fermeture en file ne change rien, et n'y entre pas. La file tient ainsi au
+	// plus une fermeture derrière chacune des autres commandes.
+	if( !first && p->cmd == MOONLIGHT_ARMORY_CMD_CLOSE && !sd.armory_waiting.empty() &&
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD*>( sd.armory_waiting.back().frame.data() )->cmd == MOONLIGHT_ARMORY_CMD_CLOSE ){
+		return;
+	}
+
+	map_session_data::s_armory_waiting waiting;
+
+	waiting.frame.assign( frame, frame + packet_len );
+	waiting.charged = charged;
+	waiting.waits = waits;
+
+	if( first ){
+		sd.armory_waiting.push_front( std::move( waiting ) );
+	}else{
+		sd.armory_waiting.push_back( std::move( waiting ) );
+	}
+
+	if( sd.armory_waiting_timer == INVALID_TIMER ){
+		sd.armory_waiting_timer = add_timer( gettick() + MOONLIGHT_ARMORY_WAIT_MAX_MS, clif_moonlight_armory_waiting_timer, sd.id, 0 );
+	}
+}
+
+/// La borne de l'attente est passée : les commandes s'exécutent, et un dépôt
+/// d'un sac toujours non sauvegardé refuse.
+static TIMER_FUNC( clif_moonlight_armory_waiting_timer ){
+	map_session_data* sd = map_id2sd( id );
+
+	if( sd == nullptr || sd->armory_waiting_timer != tid ){
+		return 0;
+	}
+
+	sd->armory_waiting_timer = INVALID_TIMER;
+	clif_moonlight_armory_replay( *sd, true );
+
+	return 0;
+}
+
+void clif_moonlight_armory_replay( map_session_data& sd, bool forced ){
+	// Une session sans client n'attend plus de verdict.
+	if( sd.state.autotrade || !session_isActive( sd.fd ) ){
+		sd.armory_waiting.clear();
+	}
+
+	// Hors de la carte — un changement de carte —, aucune commande du client ne
+	// s'exécute : celles qui attendent non plus. Elles attendent l'arrivée sur
+	// la carte (clif_parse_LoadEndAck) ; la borne passée avant, chacune refuse
+	// sans rien faire, et la fermeture rend le verrou.
+	if( sd.prev == nullptr && !sd.armory_waiting.empty() ){
+		if( !forced ){
+			return;
+		}
+
+		for( const map_session_data::s_armory_waiting& waiting : sd.armory_waiting ){
+			const PACKET_CZ_MOONLIGHT_ARMORY_CMD* p = reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD*>( waiting.frame.data() );
+
+			if( p->cmd == MOONLIGHT_ARMORY_CMD_CLOSE ){
+				armory_close( &sd );
+				continue;
+			}
+
+			const uint32 favorite_no = p->cmd == MOONLIGHT_ARMORY_CMD_FAVORITE && waiting.frame.size() >= sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece ) ?
+				reinterpret_cast<const PACKET_CZ_MOONLIGHT_ARMORY_CMD_piece*>( waiting.frame.data() )->piece_no : 0;
+
+			clif_moonclient_armory_verdict( sd, p->cmd, ARMORY_UNAVAILABLE, p->arg, favorite_no );
+		}
+
+		sd.armory_waiting.clear();
+	}
+
+	while( !sd.armory_waiting.empty() ){
+		map_session_data::s_armory_waiting waiting = std::move( sd.armory_waiting.front() );
+
+		sd.armory_waiting.pop_front();
+
+		// Elle attend de nouveau, et les suivantes derrière elle.
+		if( clif_moonlight_armory_run( &sd, waiting.frame.data(), waiting.frame.size(), waiting.charged, waiting.waits, forced, false ) ){
+			return;
+		}
+	}
+
+	if( sd.armory_waiting_timer != INVALID_TIMER ){
+		delete_timer( sd.armory_waiting_timer, clif_moonlight_armory_waiting_timer );
+		sd.armory_waiting_timer = INVALID_TIMER;
+	}
+}
+
+// Handles CZ_MOONLIGHT_ARMORY_CMD (0x0F7A).
+void clif_parse_moonlight_armory_cmd( int32 fd, map_session_data* sd ){
+	nullpo_retv( sd );
+	if( !sd->state.client_verified )
+		return;
+
+	// La longueur d'abord : rien ne se lit d'une trame trop courte.
+	const size_t packet_len = RFIFOW( fd, 2 );
+
+	if( packet_len < sizeof( PACKET_CZ_MOONLIGHT_ARMORY_CMD ) )
+		return;
+
+	// Derrière une commande qui attend, toute commande attend son tour, la
+	// fermeture comprise : les verdicts partent dans l'ordre des commandes.
+	// Seul un refus de cadence part aussitôt : la commande n'entre pas en file.
+	clif_moonlight_armory_run( sd, RFIFOP( fd, 0 ), packet_len, false, 0, false, !sd->armory_waiting.empty() );
 }
 
 // [Stingor] Outillage NPC du menu contextuel (CZ 0x0F25).
@@ -20638,6 +20819,10 @@ void clif_parse_LoadEndAck(int32 fd, map_session_data* sd)
 	cheat_watch_fair_play_on_arrival(*sd);
 	// [Stingor] Les événements en cours (moonlight_events.hpp).
 	moonlight_events_send(*sd);
+	// [Stingor] Les gestes de l'armurerie qui attendaient pendant le changement
+	// de carte (clif_moonlight_armory_replay).
+	if (!sd->armory_waiting.empty())
+		clif_moonlight_armory_replay(*sd, false);
 }
 
 
@@ -36032,6 +36217,7 @@ void do_init_clif(void) {
 
 	add_timer_func_list(clif_clearunit_delayed_sub, "clif_clearunit_delayed_sub");
 	add_timer_func_list(clif_delayquit, "clif_delayquit");
+	add_timer_func_list(clif_moonlight_armory_waiting_timer, "clif_moonlight_armory_waiting_timer");
 	add_timer_func_list(clif_moonclient_check_handshake_timer, "clif_moonclient_check_handshake_timer");
 	add_timer_func_list(spectator_session_ttl_timer, "spectator_session_ttl_timer");
 

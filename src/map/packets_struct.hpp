@@ -6394,7 +6394,8 @@ enum e_moonlight_armory_cmd : uint8 {
 // fois) et ce qui les a retenues (octet 3). L'octet 3 est un e_armory_result,
 // n'importe lequel sauf OK, choisi dans cet ordre : FAIL (la base), puis le
 // refus propre à une pièce, le premier rencontré, tel qu'un dépôt de cette
-// pièce le rendrait (BOUND, RENTAL, NOT_STORABLE, EQUIP_SWITCH, DUPLICATE…),
+// pièce le rendrait (BOUND, RENTAL, NOT_STORABLE, NO_UNIQUE_ID, EQUIP_SWITCH,
+// DUPLICATE…),
 // puis FULL, puis COSTUMES_FULL. Une pièce favorite n'est pas proposée au
 // rangement et ne compte pas : ni dans le nombre, ni dans la raison.
 // Les deux octets valent 0 si tout est rangé ou si le drapeau manque.
@@ -6455,6 +6456,25 @@ enum e_moonlight_armory_entry_flag : uint8 {
 //   ⚠ Une commande hors cadence reçoit TOO_FAST, mais ce verdict a lui-même
 //   une cadence (deux par seconde) : un client qui inonde n'obtient plus rien,
 //   et lève de lui-même l'attente d'une commande restée sans verdict.
+//   Un geste qui range (DEPOSIT, DEPOSIT_PIECE, DEPOSIT_UNWORN, DEPOSIT_MANY,
+//   SET_STORE, SET_WEAR qui range ce qu'il remplace) n'écrit rien tant que le
+//   sac de la session n'est pas sauvegardé : une pièce reçue depuis la dernière
+//   sauvegarde accusée n'est pas encore en base. Le serveur demande la
+//   sauvegarde et ATTEND son accusé avant d'exécuter le geste ; les commandes
+//   suivantes attendent derrière lui, et les verdicts partent dans l'ordre ;
+//   seul un refus de cadence, jugé à l'arrivée de la commande, part aussitôt.
+//   Le client n'en voit qu'un verdict plus lent, de l'ordre d'un aller-retour
+//   au char-server. Au-delà de trois secondes, le geste s'exécute et refuse :
+//   UNAVAILABLE, rien n'a bougé, le geste se réessaie ; SET_WEAR, lui, porte
+//   le set, et seules les pièces qu'il remplace restent au sac, UNAVAILABLE
+//   dans l'octet 3 de son verdict. Au-delà de huit commandes en attente,
+//   chacune reçoit TOO_FAST ; une fermeture qui en suit une autre en file est
+//   ignorée. Pendant un changement de carte, les commandes qui attendent
+//   attendent l'arrivée sur la carte ; la borne passée avant, chacune reçoit
+//   UNAVAILABLE sans rien faire.
+//   Une pièce sans `unique_id` (0) n'entre pas, par aucun chemin : NO_UNIQUE_ID
+//   (30), refus propre à la pièce, jugé après NOT_STORABLE. Le serveur ne lui
+//   en pose aucun ; elle en reçoit un en passant par le storage ou le chariot.
 //
 // Les commandes des sets :
 //   Un set a deux étages de dix places : `slot = étage * 10 + place`, étage 0
@@ -6502,7 +6522,8 @@ enum e_moonlight_armory_entry_flag : uint8 {
 //   se jugent avant chaque pièce. Une pièce faite reste faite.
 //   Un refus propre à l'entrée passe à la suivante : NO_PIECE, PIECE_AWAY,
 //   ALREADY_STORED, NOT_IN_BAG, NOT_EQUIPMENT, RENTAL, BOUND, EQUIP_SWITCH,
-//   NOT_STORABLE, DUPLICATE, ITEM_GONE, EQUIP_LOCKED, FULL, COSTUMES_FULL ;
+//   NOT_STORABLE, NO_UNIQUE_ID, DUPLICATE, ITEM_GONE, EQUIP_LOCKED, FULL,
+//   COSTUMES_FULL ;
 //   ITEM_GONE dit aussi une place vide, hors du sac, ou que le script de
 //   retrait d'une pièce a vidée ; EQUIP_LOCKED, une pièce qu'un tel script a
 //   mise sur le personnage. Tout autre refus arrête le lot (FAIL de la base,
