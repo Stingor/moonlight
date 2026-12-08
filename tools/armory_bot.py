@@ -224,6 +224,11 @@ BAG = [
 
 # ── Base ────────────────────────────────────────────────────────────────────
 
+# La seule base que le robot ouvre. La production est dans la même instance MariaDB : un nom qui ne fait que
+# ressembler (« rathena_latest », « test2 ») est refusé, et la base réellement ouverte est relue après connexion.
+TEST_DATABASE = "rathena-test"
+
+
 def db_settings():
     conf = {}
     for line in (REPO / "conf/import/inter_conf.txt").read_text(encoding="latin-1").splitlines():
@@ -231,8 +236,8 @@ def db_settings():
         if m:
             conf[m.group(1)] = m.group(2)
     database = os.environ.get("DB_NAME", conf.get("db", ""))
-    if "test" not in database.lower():
-        sys.exit("Refusé : %r n'est pas une base d'essai." % database)
+    if database != TEST_DATABASE:
+        sys.exit("Refusé : %r n'est pas la base d'essai %r." % (database, TEST_DATABASE))
     return {
         "host": os.environ.get("DB_HOST", conf.get("ip", "localhost")),
         "port": int(os.environ.get("DB_PORT", conf.get("port", "3306"))),
@@ -242,8 +247,21 @@ def db_settings():
     }
 
 
+def db_open(autocommit=True):
+    """Une connexion à la base d'essai, et à elle seule : la base ouverte est relue avant toute autre requête."""
+    conn = pymysql.connect(charset="latin1", autocommit=autocommit, **db_settings())
+    cur = conn.cursor()
+    cur.execute("SELECT DATABASE()")
+    opened = cur.fetchone()[0]
+    cur.close()
+    if opened != TEST_DATABASE:
+        conn.close()
+        sys.exit("Refusé : la connexion a ouvert %r et non la base d'essai %r." % (opened, TEST_DATABASE))
+    return conn
+
+
 def db_connect():
-    return pymysql.connect(charset="latin1", autocommit=True, **db_settings())
+    return db_open()
 
 
 def test_ids(cur):
@@ -2810,11 +2828,8 @@ class RowLock:
         self.conn = None
 
     def __enter__(self):
-        self.conn = pymysql.connect(charset="latin1", autocommit=False, **db_settings())
+        self.conn = db_open(autocommit=False)
         cur = self.conn.cursor()
-        cur.execute("SELECT DATABASE()")
-        if cur.fetchone()[0] != "rathena-test":
-            raise RuntimeError("le verrou ne se pose que dans la base d'essai")
         cur.execute(self.query + " FOR UPDATE", self.params)
         cur.fetchall()
         return self
@@ -4727,7 +4742,7 @@ def cmd_lot14(_args=None):
         raced_place = bag_place(a, "%d " % LOT14_RACED)[0]
         check(raced_place is not None and family_rows(cur) == (LOT14_PIECES + 2, LOT14_COSTUME_CAP + 3),
               "une place de costume reste : la lecture d'avant le dépôt la verra", family_rows(cur))
-        forge = pymysql.connect(charset="latin1", autocommit=False, **db_settings())
+        forge = db_open(autocommit=False)
         try:
             fcur = forge.cursor()
             fcur.execute("SELECT DATABASE()")
@@ -5141,7 +5156,7 @@ def saved_star(cur, unique_id, wanted):
 def under_forge(player, cmd, arg, tail, statement, params):
     """Pose `statement` dans la base d'essai sans le valider, émet la commande, valide, et rend
     (le verdict arrivé avant la validation, None s'il n'en est pas venu ; le verdict)."""
-    forge = pymysql.connect(charset="latin1", autocommit=False, **db_settings())
+    forge = db_open(autocommit=False)
     try:
         fcur = forge.cursor()
         fcur.execute("SELECT DATABASE()")
