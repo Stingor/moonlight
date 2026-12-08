@@ -155,4 +155,8 @@ void armory_wardrobe_state( map_session_data* sd, std::vector<s_armory_worn_plac
 /// envoi, même inchangé.
 void armory_wardrobe_announced( map_session_data* sd );
 
+/// La base d'objets vient de se recharger : les effets et statuts des looks se
+/// relisent à leur prochain usage.
+void armory_wardrobe_item_db_reloaded( void );
+
 #endif /* ARMORY_WARDROBE_HPP */

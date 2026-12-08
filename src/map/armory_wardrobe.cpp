@@ -317,10 +317,19 @@ void armory_wardrobe_apply_view( map_session_data* sd, bool costumes_shown ){
 	}
 }
 
+/// Les statuts que le script d'équipement de chaque objet pose, lus une fois
+/// par objet et vidés quand la base d'objets se recharge.
+static std::unordered_map<t_itemid, std::vector<int32>> armory_wardrobe_status_cache;
+
+void armory_wardrobe_item_db_reloaded( void ){
+	armory_wardrobe_status_cache.clear();
+	hat_effects_of_items_reset();
+}
+
 /// Les statuts d'affichage que le script d'équipement d'un objet pose
 /// (`sc_start SC_…`), lus une fois par objet.
 static const std::vector<int32>& armory_wardrobe_statuses_of( t_itemid nameid ){
-	static std::unordered_map<t_itemid, std::vector<int32>> cache;
+	std::unordered_map<t_itemid, std::vector<int32>>& cache = armory_wardrobe_status_cache;
 
 	const auto found = cache.find( nameid );
 
@@ -341,10 +350,12 @@ static const std::vector<int32>& armory_wardrobe_statuses_of( t_itemid nameid ){
 	};
 
 	for( size_t at = src.find( "sc_start" ); at != std::string::npos; at = src.find( "sc_start", at + 1 ) ){
+		// Le statut que nomme CETTE instruction : rien au-delà de son `;`.
+		const size_t statement_end = std::min( src.find( ';', at ), src.size() );
 		const size_t name = src.find( "SC_", at );
 
-		if( name == std::string::npos ){
-			break;
+		if( name == std::string::npos || name >= statement_end ){
+			continue;
 		}
 
 		size_t end = name;
@@ -582,7 +593,7 @@ void armory_wardrobe_announced( map_session_data* sd ){
 e_armory_result armory_wardrobe_guard( const map_session_data* sd ){
 	nullpo_retr( ARMORY_FAIL, sd );
 
-	if( !armory_wardrobe_enabled() ){
+	if( !armory_wardrobe_enabled() || !armory_gestures_open() ){
 		return ARMORY_UNAVAILABLE;
 	}
 
@@ -694,11 +705,16 @@ e_armory_result armory_wardrobe_wear( map_session_data* sd, uint32 place, t_item
 }
 
 /// Retire la ligne d'une place, et la place de la session.
-static bool armory_wardrobe_clear( map_session_data* sd, e_armory_wardrobe_slot slot ){
+/// @param deleted reçoit vrai si une ligne a quitté la base
+static bool armory_wardrobe_clear( map_session_data* sd, e_armory_wardrobe_slot slot, bool* deleted = nullptr ){
 	if( Sql_Query( mmysql_handle, "DELETE FROM `armory_look_worn` WHERE `char_id` = '%u' AND `place` = '%u'", sd->status.char_id,
 			static_cast<uint32>( ARMORY_WARDROBE_SLOT_DEFS[slot].place ) ) != SQL_SUCCESS ){
 		Sql_ShowDebug( mmysql_handle );
 		return false;
+	}
+
+	if( deleted != nullptr ){
+		*deleted = Sql_NumRowsAffected( mmysql_handle ) > 0;
 	}
 
 	sd->armory_wardrobe_worn[slot] = 0;
@@ -722,15 +738,18 @@ e_armory_result armory_wardrobe_remove( map_session_data* sd, uint32 place, bool
 	}
 
 	const bool worn = sd->armory_wardrobe_worn[slot] != 0;
+	bool deleted = false;
 
 	// La ligne part même si la session ne la montrait pas : un look sorti de
-	// l'album ne reste pas en base.
-	if( !armory_wardrobe_clear( sd, slot ) ){
+	// l'album, ou que le compte ne sait plus, ne reste pas en base.
+	if( !armory_wardrobe_clear( sd, slot, &deleted ) ){
 		return ARMORY_FAIL;
 	}
 
-	if( worn ){
+	if( worn || deleted ){
 		changed = true;
+		// L'état porté repart, même inchangé : le retrait d'une ligne le suit.
+		sd->armory_wardrobe_sent_valid = false;
 		pc_set_costume_view( sd );
 	}
 

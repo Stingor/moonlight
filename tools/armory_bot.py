@@ -107,7 +107,9 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             Change le job d'ArmTestA : à jouer en dernier, après `prepare`.
   lot27-boot  `install` joue sql-files/armory_wardrobe.sql dans la base
             d'essai ; `break` renomme une colonne d'`armory_look_worn` : le map-server
-            démarre la garde-robe fermée, `check` le vérifie ; `restore`.
+            démarre la garde-robe fermée, `check` le vérifie ; `break-gestures`
+            renomme une colonne d'`armory_log` : les gestes de l'armurerie se
+            ferment, `check-gestures` lit UNAVAILABLE partout ; `restore`.
   lot19     l'étoile et la copie d'un set (lot 19 a) : un favori rangé à la
             main garde son étoile, le retrait la rend au sac, FAVORITE change
             la ligne d'une pièce rangée et l'objet du sac d'une pièce sortie
@@ -7125,6 +7127,10 @@ def cmd_lot27(_args=None):
     rows = worn_rows(cur, char_a)
     check((PLACE_TOP, W_LOCKED[1]) in rows and all(place != PLACE_MID for place, _n in rows),
           "la ligne du haut reste en base, celle du milieu, sous le transmog, s'efface", rows)
+    v, trace = remove(a, PLACE_TOP)
+    check((v["result"], v["count"]) == ("OK", 1) and worn_of(trace) and all(entry[0] != PLACE_TOP for entry in worn_of(trace)[-1])
+          and all(place != PLACE_TOP for place, _n in worn_rows(cur, char_a)),
+          "ôter la place haute, que la session ne montrait pas : count 1, sa ligne s'efface, le 0x0F88 part", (v, worn_of(trace)))
     a.send_armory(CMD_CLOSE)
     a.drain(0.5)
 
@@ -7143,6 +7149,7 @@ def cmd_lot27(_args=None):
 
 WARDROBE_SQL = "sql-files/armory_wardrobe.sql"
 WARDROBE_COLUMN_OFF = "nameid_lot27"  # le nom que prend `armory_look_worn`.`nameid` le temps d'un démarrage sans elle
+GESTURES_COLUMN_OFF = "time_lot27"  # le nom que prend `armory_log`.`time` le temps d'un démarrage aux gestes fermés
 
 
 def sql_statements(path):
@@ -7170,6 +7177,26 @@ def cmd_lot27_boot(args):
         key = [row[4] for row in cur.fetchall()]
         print("%s joué deux fois : colonne %s, clé %s" % (WARDROBE_SQL, column[:2] if column else None, key))
         return 0 if column and key == ["char_id", "place"] else 1
+    cur.execute("SHOW COLUMNS FROM `armory_log` LIKE %s", (GESTURES_COLUMN_OFF,))
+    gestures_broken = bool(cur.fetchone())
+    if args.stage == "break-gestures":
+        if gestures_broken:
+            sys.exit("la colonne est déjà renommée : lancer `lot27-boot restore`")
+        cur.execute("ALTER TABLE `armory_log` RENAME COLUMN `time` TO `%s`" % GESTURES_COLUMN_OFF)
+        print("`armory_log`.`time` renommée. Lancer le map-server, puis : lot27-boot check-gestures")
+        return 0
+    if args.stage == "check-gestures":
+        check = Check()
+        a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], SECRET_FILE.read_text(encoding="ascii").strip(), load_lengths())
+        a.drain(1.0)
+        results = [looks_exchange(a, CMD_OPEN)[0]["result"]]
+        for cmd, arg in ((CMD_LOOK_WEAR, PLACE_TOP), (CMD_LOOK_REMOVE, PLACE_TOP), (CMD_LOOK_UNLOCK, 1)):
+            time.sleep(PACE_S)
+            results.append(looks_exchange(a, cmd, arg)[0]["result"])
+        check(results == ["UNAVAILABLE"] * 4, "les gestes de l'armurerie fermés : OPEN, LOOK_WEAR, LOOK_REMOVE, LOOK_UNLOCK rendent UNAVAILABLE", results)
+        a.cut()
+        print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+        return 1 if check.failed else 0
     cur.execute("SHOW COLUMNS FROM `armory_look_worn` LIKE %s", (WARDROBE_COLUMN_OFF,))
     broken = bool(cur.fetchone())
     if args.stage == "break":
@@ -7181,7 +7208,9 @@ def cmd_lot27_boot(args):
     if args.stage == "restore":
         if broken:
             cur.execute("ALTER TABLE `armory_look_worn` RENAME COLUMN `%s` TO `nameid`" % WARDROBE_COLUMN_OFF)
-        print("colonne %s" % ("rendue" if broken else "déjà là"))
+        if gestures_broken:
+            cur.execute("ALTER TABLE `armory_log` RENAME COLUMN `%s` TO `time`" % GESTURES_COLUMN_OFF)
+        print("colonnes %s" % ("rendues" if broken or gestures_broken else "déjà là"))
         return 0
     check = Check()
     a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], SECRET_FILE.read_text(encoding="ascii").strip(), load_lengths())
@@ -7240,7 +7269,7 @@ def main():
     sub.add_parser("lot28").set_defaults(func=cmd_lot28)
     sub.add_parser("lot27").set_defaults(func=cmd_lot27)
     wardrobe_boot = sub.add_parser("lot27-boot")
-    wardrobe_boot.add_argument("stage", choices=("install", "break", "restore", "check"))
+    wardrobe_boot.add_argument("stage", choices=("install", "break", "restore", "check", "break-gestures", "check-gestures"))
     wardrobe_boot.set_defaults(func=cmd_lot27_boot)
     schema_boot = sub.add_parser("lot26-boot")
     schema_boot.add_argument("stage", choices=("break", "restore", "check"))

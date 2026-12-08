@@ -7066,6 +7066,10 @@ bool armory_look_enabled( void ){
 	return !armory_disabled && !armory_look_disabled;
 }
 
+bool armory_gestures_open( void ){
+	return !armory_disabled && !armory_gestures_closed;
+}
+
 /// Les colonnes d'identifiant de la table : un type plus étroit qu'un entier
 /// de 32 bits non signé ne tiendrait pas tous les identifiants qu'elle range.
 static const char* const ARMORY_LOOK_ID_COLUMNS[] = { "user_id", "nameid", "account_id", "char_id" };
@@ -7694,14 +7698,14 @@ e_armory_result armory_look_unlock( map_session_data* sd, uint32 piece_no, s_arm
 
 	// La pièce se lie si elle est toujours celle qu'on a lue, au même état, et
 	// libre de tout lien.
-	whole = whole && armory_exec( "UPDATE `armory_piece` SET `bound` = '" + std::to_string( static_cast<uint32>( BOUND_ACCOUNT ) ) +
+	const int64 linked = !whole ? -1 : armory_exec( "UPDATE `armory_piece` SET `bound` = '" + std::to_string( static_cast<uint32>( BOUND_ACCOUNT ) ) +
 		"' WHERE `user_id` = '" + user + "' AND `piece_no` = '" + std::to_string( piece_no ) + "' AND `unique_id` = '" +
 		std::to_string( row.item.unique_id ) + "' AND `state` = '" + std::to_string( static_cast<uint32>( row.state ) ) + "' AND `bound` = '" +
-		std::to_string( static_cast<uint32>( BOUND_NONE ) ) + "'" + witness ) == 1;
+		std::to_string( static_cast<uint32>( BOUND_NONE ) ) + "'" + witness );
 
 	// Le look naît seulement si aucun de ses costumes n'a déjà sa ligne : deux
 	// déblocages croisés ne lient pas deux pièces.
-	const int64 opened = whole ? armory_exec( "INSERT INTO `armory_look` (`user_id`,`nameid`,`account_id`,`char_id`,`bound_unique_id`) SELECT '" + user +
+	const int64 opened = linked == 1 ? armory_exec( "INSERT INTO `armory_look` (`user_id`,`nameid`,`account_id`,`char_id`,`bound_unique_id`) SELECT '" + user +
 		"','" + std::to_string( row.item.nameid ) + "','" + std::to_string( sd->status.account_id ) + "','" + std::to_string( sd->status.char_id ) + "','" +
 		std::to_string( row.item.unique_id ) + "' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `armory_look` WHERE `user_id` = '" + user +
 		"' AND `nameid` IN (" + armory_look_item_list( look ) + "))" + witness ) : -1;
@@ -7715,7 +7719,14 @@ e_armory_result armory_look_unlock( map_session_data* sd, uint32 piece_no, s_arm
 			return ARMORY_LOOK_ALREADY;
 		}
 
-		armory_log_piece( sd, ARMORY_LOG_CHANGED_UNDER, piece_no, row.item, ARMORY_LOG_LOOK_UNLOCK );
+		// La pièce ou le look ont changé sous le geste.
+		if( linked == 0 || opened == 0 ){
+			armory_log_piece( sd, ARMORY_LOG_CHANGED_UNDER, piece_no, row.item, ARMORY_LOG_LOOK_UNLOCK );
+			return ARMORY_FAIL;
+		}
+
+		// La base a failli : rien n'est écrit, la transaction est défaite.
+		ShowError( "armory_look_unlock: the database failed during the unlock of piece %u of user %u; nothing was bound.\n", piece_no, user_id );
 		return ARMORY_FAIL;
 	}
 

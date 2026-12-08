@@ -5156,6 +5156,7 @@ void itemdb_reload(void) {
 	// read new data
 	itemdb_read();
 	cashshop_reloaddb();
+	armory_wardrobe_item_db_reloaded(); // [Stingor] les effets et statuts des looks se relisent
 
 	mob_reload_itemmob_data();
 

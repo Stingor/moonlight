@@ -877,6 +877,10 @@ struct s_armory_look {
 /// La table `armory_look` existe-t-elle ? Lu au démarrage.
 bool armory_look_enabled( void );
 
+/// Les gestes de l'armurerie sont-ils ouverts pour la séance ? Faux si sa table
+/// manque ou si le schéma des gestes est incomplet.
+bool armory_gestures_open( void );
+
 /// Le rang, dans le catalogue, du look de ce costume ; faux s'il n'est
 /// d'aucun look de la collection.
 bool armory_look_find( t_itemid nameid, uint32& rank );

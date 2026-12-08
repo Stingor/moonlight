@@ -95,6 +95,9 @@ void style_layers_look_changed(map_session_data& owner);
 // Les effets de chapeau que le script de chaque objet nomme, par identifiant
 // d'objet, lus une fois de la base d'objets.
 const std::unordered_map<t_itemid, std::vector<int16>>& hat_effects_of_items();
+// Les oublie : ils se relisent au prochain appel, après un rechargement de la
+// base d'objets.
+void hat_effects_of_items_reset();
 
 // ── Verdict et atelier ─────────────────────────────────────────────────────
 

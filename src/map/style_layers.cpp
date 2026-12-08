@@ -737,12 +737,19 @@ block_list* active_companion(map_session_data& sd, uint32 expected_class) {
 
 // Les effets de chapeau que le script de chaque objet nomme, par identifiant
 // d'objet, lus une fois.
+static std::unordered_map<t_itemid, std::vector<int16>> hat_effects_map;
+static bool hat_effects_built = false;
+
+void hat_effects_of_items_reset() {
+	hat_effects_map.clear();
+	hat_effects_built = false;
+}
+
 const std::unordered_map<t_itemid, std::vector<int16>>& hat_effects_of_items() {
-	static std::unordered_map<t_itemid, std::vector<int16>> s_map;
-	static bool built = false;
-	if (built)
+	std::unordered_map<t_itemid, std::vector<int16>>& s_map = hat_effects_map;
+	if (hat_effects_built)
 		return s_map;
-	built = true;
+	hat_effects_built = true;
 	const auto is_ident = [](char c) {
 		return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_';
 	};
