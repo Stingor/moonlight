@@ -88,6 +88,13 @@ ce que le serveur répond. Aucune fenêtre, aucun client de jeu : c'est ce qui
             staff refuse et ne pose rien. Avec `--log`, la ligne de
             démarrage du map-server, ses comptes, et qu'elle reste unique. Se
             rejoue sans `prepare`.
+  lot28     un costume n'a aucun bonus (D37), et c'est la base qui le tient :
+            check_costume_bonus.py admet la base du dépôt ; ArmTestA porte
+            tour à tour des costumes jadis à bonus de script, un raffinage
+            resté sur un costume, la défense d'une cape de costume, un
+            ensemble qui comptait deux costumes ; aucune caractéristique ne
+            bouge, ni portés ni ôtés, et l'effet de coiffe d'un costume
+            s'annonce toujours. Se rejoue sans `prepare`.
   lot19     l'étoile et la copie d'un set (lot 19 a) : un favori rangé à la
             main garde son étoile, le retrait la rend au sac, FAVORITE change
             la ligne d'une pièce rangée et l'objet du sac d'une pièce sortie
@@ -183,6 +190,8 @@ ACCOUNTS = [
     ("armtest2", USER_SHARED, "ArmTestB", 99, JOB_MERCHANT),
     ("armtest3", USER_OTHER, "ArmTestC", 99, JOB_NOVICE),
 ]
+ZC_COUPLESTATUS = 0x0141  # une caractéristique : type, base, bonus
+ZC_EQUIPMENT_EFFECT = 0x0A3B  # effets de coiffe : longueur, aid, allumé, effets
 SKILL_VENDING = 41
 STAFF_GROUP = 99
 START = ("prontera", 156, 180)
@@ -483,6 +492,7 @@ class Player:
         self.status = {}  # type de statut -> dernière valeur reçue
         self.rules = {}  # règles du serveur (ZC 0x0F38)
         self.trace = None  # les paquets reçus pendant une commande de l'armurerie
+        self.hat_effects = []  # (aid, allumé, effet) de chaque trame d'effet de coiffe
         # Connexion.
         wire = Wire(LOGIN_PORT, lengths)
         wire.send(struct.pack("<HI24s24sB", 0x0064, 20250716, userid.encode(), password.encode(), 0))
@@ -561,6 +571,13 @@ class Player:
         if opcode == 0x00B0:
             kind, value = struct.unpack_from("<Hi", data, 2)
             self.status[kind] = value
+        if opcode == ZC_COUPLESTATUS:
+            kind, base, plus = struct.unpack_from("<iii", data, 2)
+            self.status[(ZC_COUPLESTATUS, kind)] = (base, plus)
+        if opcode == ZC_EQUIPMENT_EFFECT:
+            aid, lit = struct.unpack_from("<IB", data, 4)
+            for offset in range(9, len(data) - 1, 2):
+                self.hat_effects.append((aid, lit, struct.unpack_from("<H", data, offset)[0]))
         return False
 
     def drain(self, quiet_s):
@@ -6350,6 +6367,108 @@ def cmd_lot26_boot(args):
     return 1 if check.failed else 0
 
 
+# ── Lot 28 : un costume n'a aucun bonus ─────────────────────────────────────
+
+COSTUME_HEAD_TOP = 0x400  # EQP_COSTUME_HEAD_TOP
+COSTUME_HEAD_MID = 0x800  # EQP_COSTUME_HEAD_MID
+COSTUME_GARMENT = 0x2000  # EQP_COSTUME_GARMENT
+REFINE_PLUS = 10
+# (titre, [(nameid, emplacement, champs du sac)]) : ce qui se porte ensemble.
+LOT28_CASES = [
+    ("C_Panda_Cap, script bAllStats,1", [(19733, COSTUME_HEAD_TOP, {})]),
+    ("C_Gloomy_Pumpkin_Hat, script bSpeedRate,25", [(19917, COSTUME_HEAD_TOP, {})]),
+    ("C_Adv_Whisper_Mask, script bFlee,20", [(19920, COSTUME_HEAD_TOP, {})]),
+    ("RPC13_1ST_Wreath, script bAllStats,3 ; bMdef,3", [(19897, COSTUME_HEAD_TOP, {})]),
+    ("C_Halloween_Hat raffinable, raffiné +10", [(19910, COSTUME_HEAD_TOP, {"refine": REFINE_PLUS})]),
+    ("Angel_Feather, Defense 6", [(20826, COSTUME_GARMENT, {})]),
+    # Un raffinage resté sur un objet NON raffinable ne compte pas (no_refine) : la base n'en marque aucun.
+    ("C_Gigant_Helm non raffinable, raffiné +10", [(19288, COSTUME_HEAD_TOP, {"refine": REFINE_PLUS})]),
+    ("l'ensemble C_12_Anniversary (bAllStats,12), ses deux costumes",
+     [(20135, COSTUME_HEAD_TOP, {}), (20136, COSTUME_HEAD_MID, {})]),
+    ("Earmuff_Flowerform, son effet de coiffe", [(5914, COSTUME_HEAD_TOP, {})]),
+]
+LOT28_HAT = 5914  # le costume dont l'effet de coiffe doit s'annoncer
+LOT28_UID = UID_BASE + 0x2800
+LOT28_SETTLE_S = 1.0  # ce que le serveur met à renvoyer les caractéristiques d'un changement d'équipement
+# Ce que la régénération fait bouger sans rien porter : les points de vie et de magie COURANTS (enum _sp).
+SP_SP = 7
+LOT28_REGEN = {SP_HP, SP_SP}
+
+
+def stats(player):
+    """Ce que les trames de statut ont dit du personnage, sans les points courants qui se régénèrent."""
+    return {kind: value for kind, value in player.status.items() if kind not in LOT28_REGEN}
+
+
+def moved(before, after):
+    return sorted(((k, before.get(k), after.get(k)) for k in set(before) | set(after) if before.get(k) != after.get(k)), key=str)
+
+
+def cmd_lot28(_args=None):
+    """Un costume n'a aucun bonus (D37) : porter puis ôter un costume ne change aucune caractéristique."""
+    if not SECRET_FILE.exists():
+        sys.exit("Lancer d'abord : armory_bot.py prepare")
+    password = SECRET_FILE.read_text(encoding="ascii").strip()
+    lengths = load_lengths()
+    conn = db_connect()
+    cur = conn.cursor()
+    accounts, chars = test_ids(cur)
+    check = Check()
+    tool = subprocess.run([sys.executable, str(REPO / "tools/check_costume_bonus.py"), "--root", str(REPO)],
+                          capture_output=True, text=True, encoding="utf-8")
+    check(tool.returncode == 0, "tools/check_costume_bonus.py admet tous les costumes de la base du dépôt",
+          tool.stdout.strip().splitlines()[-4:])
+    char_a = chars[accounts[ACCOUNTS[0][0]]]
+    pieces = [piece for _title, worn in LOT28_CASES for piece in worn]
+
+    check(wait_char_offline(cur, char_a, 30), "ArmTestA est hors ligne : son sac peut s'écrire")
+    cur.execute("DELETE FROM `inventory` WHERE `char_id` = %s AND `nameid` IN %s", (char_a, [nameid for nameid, _pos, _f in pieces]))
+    for offset, (nameid, _position, fields) in enumerate(pieces):
+        columns = {"char_id": char_a, "nameid": nameid, "amount": 1, "identify": 1, "unique_id": LOT28_UID + offset}
+        columns.update(fields)
+        cur.execute("INSERT INTO `inventory` (%s) VALUES (%s)" % (", ".join("`%s`" % c for c in columns), ", ".join(["%s"] * len(columns))),
+                    list(columns.values()))
+
+    a = Player(ACCOUNTS[0][0], ACCOUNTS[0][2], password, lengths)
+    a.drain(LOT28_SETTLE_S)
+    shown = {k: v for k, v in a.status.items() if isinstance(k, tuple)}
+    check(len(shown) >= 6, "la connexion a dit les six caractéristiques (0x0141)", sorted(shown))
+
+    for title, worn in LOT28_CASES:
+        print("\n— %s —" % title)
+        places = [bag_place(a, "%d " % nameid)[0] for nameid, _pos, _f in worn]
+        check(None not in places, "les pièces sont dans le sac", places)
+        if None in places:
+            continue
+        before = stats(a)
+        a.hat_effects = []
+        for place, (_nameid, position, _f) in zip(places, worn):
+            a.wear(place, position)
+        a.drain(LOT28_SETTLE_S)
+        on = stats(a)
+        lit = [(aid, state, effect) for aid, state, effect in a.hat_effects if aid == a.account_id]
+        positions = [bag_place(a, "%d " % nameid)[1] for nameid, _pos, _f in worn]
+        a.hat_effects = []
+        for place in places:
+            a.take_off(place)
+        a.drain(LOT28_SETTLE_S)
+        after = stats(a)
+        unlit = [(aid, state, effect) for aid, state, effect in a.hat_effects if aid == a.account_id]
+        off = [bag_place(a, "%d " % nameid)[1] for nameid, _pos, _f in worn]
+        check(positions == [position for _n, position, _f in worn] and off == [0] * len(worn),
+              "elles se portent là où on les met, puis s'ôtent", (positions, off))
+        check(moved(before, on) == [], "portées : aucune caractéristique ne bouge", moved(before, on))
+        check(moved(before, after) == [], "ôtées : tout est comme avant", moved(before, after))
+        if any(nameid == LOT28_HAT for nameid, _pos, _f in worn):
+            effects = {effect for _aid, state, effect in lit if state == 1}
+            check(len(effects) == 1, "portée, la coiffe annonce son effet", lit)
+            check({effect for _aid, state, effect in unlit if state == 0} == effects, "ôtée, elle l'éteint", unlit)
+    a.cut()
+
+    print("\n%d contrôle(s), %d échec(s)." % (check.count, check.failed))
+    return 1 if check.failed else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -6372,6 +6491,7 @@ def main():
     sub.add_parser("lot19").set_defaults(func=cmd_lot19)
     sub.add_parser("lot21").set_defaults(func=cmd_lot21)
     sub.add_parser("lot26").set_defaults(func=cmd_lot26)
+    sub.add_parser("lot28").set_defaults(func=cmd_lot28)
     schema_boot = sub.add_parser("lot26-boot")
     schema_boot.add_argument("stage", choices=("break", "restore", "check"))
     schema_boot.set_defaults(func=cmd_lot26_boot)

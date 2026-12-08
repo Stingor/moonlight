@@ -28,6 +28,9 @@
 #   Script                  Script to execute when one of the combos is equipped. (Default: null)
 #   Clear                   Remove the defined combos from database. (Default: false)
 ###########################################################################
+# [Stingor] Un costume est esthétique (D37) : aucun ensemble ne compte un costume. Le map-server en
+# jouerait le script comme pour toute autre pièce. tools/check_costume_bonus.py le vérifie : le passer après
+# toute retouche de cette table.
 
 Header:
   Type: COMBO_DB
@@ -4138,12 +4141,6 @@ Body:
           - Morpheus_Armlet_IL
     Script: |
       bonus bInt,5; bonus bMaxSPrate,10; bonus bDef,10; bonus2 bMagicAtkEle,Ele_Water,10; bonus2 bMagicAtkEle,Ele_Earth,10; bonus2 bMagicAtkEle,Ele_Neutral,10; .@head = getequiprefinerycnt(EQI_HEAD_TOP); .@garment = getequiprefinerycnt(EQI_GARMENT); if (.@head >= 7 && .@garment >= 7) { .@matk = 40; } if ((.@head + .@garment) >= 18) { .@matk += 40; bonus2 bMagicAtkEle,Ele_Ghost,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus2 bMagicAtkEle,Ele_Holy,15; if (getallrefine() >= 44) { bonus bMatkRate,10; bonus2 bIgnoreMdefRaceRate,RC_Formless,50; bonus2 bIgnoreMdefRaceRate,RC_Demon,50; bonus2 bIgnoreMdefRaceRate,RC_Brute,50; } } bonus bMatk,.@matk;
-  - Combos:
-      - Combo:
-          - C_12_Anniversary_Crown_Of_Saint
-          - C_12_Anniversary_Elf_Ears
-    Script: |
-      bonus bAllStats,12;
   - Combos:
       - Combo:
           - Sol_Manteau
@@ -8708,27 +8705,6 @@ Body:
       bonus2 bAddRace,RC_Insect,.@r*2;
   - Combos:
       - Combo:
-          - Protect_Feathers
-          - Protect_Cloth
-    Script: |
-      bonus bMdef,5;
-      bonus bDef,5;
-      bonus bAspdRate,5;
-      bonus bVit,5;
-      bonus2 bSubRace,RC_Player_Human,3;
-      if (readparam(bVit) >= 108) {
-         bonus bMdef,5;
-         bonus bDef,5;
-         bonus bAspdRate,5;
-         bonus bVit,5;
-      }
-      if (readparam(bVit) >= 120) {
-         bonus bMdef,10;
-         bonus bDef,10;
-         bonus bVit,10;
-      }
-  - Combos:
-      - Combo:
           - Destruction_Rod_M
           - Racing_Cap_WL
     Script: |
@@ -9057,84 +9033,6 @@ Body:
       bonus bCritAtkRate,3*(readparam(bLuk)/30);
   - Combos:
       - Combo:
-          - Sigrun_Wing
-          - C_Violet_Halo
-      - Combo:
-          - Sigruns_Wings_
-          - C_Violet_Halo
-    Script: |
-      bonus bCritAtkRate,14;
-  - Combos:
-      - Combo:
-          - Dark_Blindfold
-          - C_Violet_Halo
-      - Combo:
-          - Dark_Blindfold_
-          - C_Violet_Halo
-    Script: |
-      bonus bDelayrate,-6;
-  - Combos:
-      - Combo:
-          - Chrismas_Tree
-          - Red_Lantern
-          - Evilspirit_Gloves
-    Script: |
-      bonus bAspdRate,10;
-      bonus bMatkRate,10;
-      bonus bHit,10;
-      if (getequiprefinerycnt(EQI_GARMENT) >= 10) {
-         bonus3 bAutoSpell,"PF_SOULBURN",3,1;
-      }
-  - Combos:
-      - Combo:
-          - Chrismas_Tree
-          - Hurt_Mind
-          - KindHeart
-    Script: |
-      bonus bLongAtkRate,10;
-      bonus bAspdRate,10;
-      bonus2 bAddClass,Class_All,10;
-      if (getequiprefinerycnt(EQI_GARMENT) >= 10) {
-         bonus bCritAtkRate,15;
-         bonus bHit,15;
-      }
-  - Combos:
-      - Combo:
-          - Chrismas_Tree
-          - Hurt_Mind
-          - Noble_Cross
-    Script: |
-      bonus bMatk,30;
-      bonus2 bAddRace,RC_Undead,40;
-      bonus2 bMagicAddRace,RC_Undead,40;
-      if (getequiprefinerycnt(EQI_HAND_R) >= 10) {
-         bonus2 bAddRace,RC_Undead,20;
-         bonus2 bMagicAddRace,RC_Undead,20;
-      }
-  - Combos:
-      - Combo:
-          - Chrismas_Tree
-          - KindHeart
-          - Noble_Cross
-    Script: |
-      bonus bBaseAtk,30;
-      bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",40;
-      if (getequiprefinerycnt(EQI_HAND_R) >= 10) {
-         bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",20;
-      }
-  - Combos:
-      - Combo:
-          - Chrismas_Tree
-          - Evilspirit_Gloves
-          - Old_Parasol
-    Script: |
-      bonus3 bAutoSpell,"MG_SOULSTRIKE",10,1;
-      bonus bMatk,80;
-      if (getequiprefinerycnt(EQI_HAND_R) >= 10) {
-         bonus3 bAutoSpell,"HW_NAPALMVULCAN",5,1;
-      }
-  - Combos:
-      - Combo:
           - EP18_Grey_Wolf_Card
           - EP18_Phantom_Wolf_Card
     Script: |
@@ -9444,12 +9342,6 @@ Body:
       bonus bCritAtkRate,5;
       if (.@r>=7)
          bonus bCritAtkRate,5;
-  - Combos:
-      - Combo:
-          - C_Summer_Fan_
-          - C_Pinwheel_Hat
-    Script: |
-      bonus bFixedCast,-200;
   - Combos:
       - Combo:
           - Xylitol_2011
