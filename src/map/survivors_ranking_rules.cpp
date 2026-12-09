@@ -429,6 +429,40 @@ constexpr s_survivors_arena_bound RULESET_12_ARENAS[] = {
 // survivors_ranked_test.cpp, n'a pas bougé).
 constexpr uint16 RULESET_13 = 13;
 
+// ── LE RULESET 14 ────────────────────────────────────────────────────────────
+// Le donjon de magma (lot 23 de moonclient, arène 6) est classé. Les quatre
+// autres arènes gardent les bornes du ruleset 12, et le magma a les siennes
+// (ro::sim::RankingBoundsOf, épinglé par survivors_ranked_test.cpp) :
+//  - les candidats de chaque créneau de mini-boss, au plus riche ;
+//  - trois Dead Branch dès 3:00, chacune au plus riche des mini-boss du biome ;
+//  - le Golden Thief Bug dès 6:00 ;
+//  - Ifrit, le boss final, à 15:00.
+// Les tués ordinaires, la durée, le dépassement, la courbe, la horde et la
+// majoration sont ceux du ruleset 8.
+constexpr uint16 RULESET_14 = 14;
+constexpr s_survivors_boss_bound RULESET_14_MAGMA_BRANCH = { 3 * MINUTE_MS, 91 * MINI_BOSS_KILL_FACTOR, 45, false };
+constexpr s_survivors_boss_bound RULESET_14_MAGMA_BOSSES[] = {
+	{  3 * MINUTE_MS, 86 * MINI_BOSS_KILL_FACTOR, 30, false },
+	RULESET_14_MAGMA_BRANCH,
+	RULESET_14_MAGMA_BRANCH,
+	RULESET_14_MAGMA_BRANCH,
+	{  5 * MINUTE_MS, 86 * MINI_BOSS_KILL_FACTOR, 30, false },
+	RULESET_12_THIEF_BUG,
+	{  7 * MINUTE_MS, 85 * MINI_BOSS_KILL_FACTOR, 40, false },
+	{  9 * MINUTE_MS, 91 * MINI_BOSS_KILL_FACTOR, 45, false },
+	{ 11 * MINUTE_MS, 91 * MINI_BOSS_KILL_FACTOR, 45, false },
+	{ 15 * MINUTE_MS, 99 * BOSS_KILL_FACTOR,       0, true  },
+};
+constexpr s_survivors_arena_bound RULESET_14_ARENAS[] = {
+	RULESET_12_ARENAS[0],
+	RULESET_12_ARENAS[1],
+	RULESET_12_ARENAS[2],
+	RULESET_12_ARENAS[3],
+	{ 6, RULESET_14_MAGMA_BOSSES, std::size(RULESET_14_MAGMA_BOSSES),
+	  78 * ELITE_FACTOR, 14 * ELITE_FACTOR },
+};
+static_assert(std::size(RULESET_12_ARENAS) == 4, "le ruleset 14 reprend les quatre arènes du ruleset 12");
+
 // Le journal d'une partie : inconnu des versions d'avant le ruleset 11, exigé
 // depuis.
 constexpr bool JOURNAL_NOT_SENT = false;
@@ -499,6 +533,12 @@ constexpr s_survivors_ruleset RULESETS[] = {
 	  RULESET_6_KILLS_PER_SECOND, RULESET_6_EXP_GAIN_PCT, JOURNAL_REQUIRED },
 	{ RULESET_13,
 	  RULESET_12_ARENAS, std::size(RULESET_12_ARENAS),
+	  RULESET_8_CLASSES, std::size(RULESET_8_CLASSES),
+	  RULESET_6_RUN_MS, RULESET_6_OVERTIME_MS,
+	  RULESET_6_EXP_CURVE, std::size(RULESET_6_EXP_CURVE),
+	  RULESET_6_KILLS_PER_SECOND, RULESET_6_EXP_GAIN_PCT, JOURNAL_REQUIRED },
+	{ RULESET_14,
+	  RULESET_14_ARENAS, std::size(RULESET_14_ARENAS),
 	  RULESET_8_CLASSES, std::size(RULESET_8_CLASSES),
 	  RULESET_6_RUN_MS, RULESET_6_OVERTIME_MS,
 	  RULESET_6_EXP_CURVE, std::size(RULESET_6_EXP_CURVE),
