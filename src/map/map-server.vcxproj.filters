@@ -469,6 +469,9 @@
     <ClCompile Include="survivors_ranking_rules.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="survivors_reward.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="trade.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

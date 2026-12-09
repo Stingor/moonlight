@@ -14,6 +14,11 @@ verdict (`sql-files/moonclient_survivors.sql` dit les colonnes) :
     autre    -> `survivors_run.verified` = 3 : la ligne ou l'outil a fait
                 défaut, à reprendre à la main (remettre 0 la refait passer).
 
+ELLE CRÉE AUSSI LES POINTS D'EVENT (`survivors_reward`), et elle seule : la
+partie classée prouvée paie dans la transaction de son verdict, le défi de la
+semaine paie à sa clôture. `survivors_rewards.py` en tient la règle ; le serveur
+de carte ne fait que verser les lignes au compte de jeu en ligne.
+
 IL TOURNE HORS DU SERVEUR DE CARTE, en priorité basse : un rejeu prend une
 vingtaine de secondes d'un cœur, et le serveur de carte n'a qu'un fil.
 
@@ -38,6 +43,8 @@ import os
 import subprocess
 import sys
 import time
+
+import survivors_rewards as rewards
 
 LOG = logging.getLogger("survivors_verify_queue")
 
@@ -65,6 +72,10 @@ NOTE_MOST_CHARS = 255
 VERIFIER_TIMEOUT_S = 600
 RULESET_TIMEOUT_S = 10
 VERIFIER_PREFIX = "survivors-verifier"
+# Une partie dont le verdict ne s'écrit pas autant de fois de suite est mise de
+# côté jusqu'au redémarrage de la file : une table absente ou un droit manquant
+# ne bloque pas les parties qui la suivent.
+MOST_VERDICT_FAILURES = 3
 
 
 class QueueError(Exception):
@@ -80,11 +91,17 @@ class Database:
         self.database = database
 
     def run(self, sql):
-        """Joue `sql` d'un seul tenant et rend ses lignes, champs séparés."""
-        done = subprocess.run(
-            [self.client, f"--defaults-extra-file={self.defaults_file}", "--batch", "--raw",
-             "--skip-column-names", self.database, "-e", sql],
-            capture_output=True, check=False)
+        """Joue `sql` d'un seul tenant et rend ses lignes, champs séparés. Le texte
+        passe par l'entrée standard : une clôture de semaine dépasserait la longueur
+        d'un argument. Le client s'arrête à la première erreur, et la session qui
+        se ferme défait la transaction restée ouverte."""
+        try:
+            done = subprocess.run(
+                [self.client, f"--defaults-extra-file={self.defaults_file}", "--batch", "--raw",
+                 "--skip-column-names", self.database],
+                input=sql.encode("utf-8"), capture_output=True, check=False)
+        except OSError as error:
+            raise QueueError(f"base : {error}") from error
         if done.returncode != 0:
             raise QueueError("base : " + done.stderr.decode("utf-8", errors="replace").strip())
         return [line.split("\t") for line in done.stdout.decode("utf-8").splitlines()]
@@ -114,14 +131,19 @@ def find_verifiers(folder):
     return verifiers
 
 
-def next_run(database, rulesets):
-    """La plus ancienne partie à vérifier d'une version qui a son binaire."""
+def next_run(database, rulesets, set_aside=()):
+    """La plus ancienne partie à vérifier d'une version qui a son binaire, hors des
+    parties mises de côté."""
     if not rulesets:
         return None
     listed = ", ".join(str(int(ruleset)) for ruleset in sorted(rulesets))
+    aside = ""
+    if set_aside:
+        aside = " AND `run_id` NOT IN (" + ", ".join(str(int(run)) for run in sorted(set_aside)) + ")"
     rows = database.run(
         f"SELECT {RUN_COLUMNS} FROM `survivors_run` WHERE `verified` = {PENDING} "
-        f"AND `journal` IS NOT NULL AND `ruleset` IN ({listed}) ORDER BY `run_id` LIMIT 1")
+        f"AND `journal` IS NOT NULL AND `ruleset` IN ({listed}){aside} "
+        "ORDER BY `run_id` LIMIT 1")
     if not rows:
         return None
     if len(rows[0]) != RUN_FIELDS:
@@ -150,8 +172,9 @@ def text_literal(text):
     return "CONVERT(UNHEX('" + text[:NOTE_MOST_CHARS].encode("utf-8").hex() + "') USING utf8mb4)"
 
 
-def verdict_sql(run_id, verdict, flaw, detail):
-    """Ce qui range le verdict d'une partie, d'un seul tenant."""
+def verdict_sql(run_id, verdict, flaw, detail, reward_sql=""):
+    """Ce qui range le verdict d'une partie, d'un seul tenant. `reward_sql`, la
+    récompense d'une partie classée prouvée, part dans la même transaction."""
     run_id = int(run_id)
     if verdict == "proven":
         return (
@@ -159,6 +182,7 @@ def verdict_sql(run_id, verdict, flaw, detail):
             f"UPDATE `survivors_run` SET `verified` = {PROVEN}, `verify_note` = '', "
             f"`verified_at` = UNIX_TIMESTAMP() WHERE `run_id` = {run_id} AND `verified` = {PENDING}; "
             f"UPDATE `survivors_best` SET `verified` = 1 WHERE `run_id` = {run_id}; "
+            f"{reward_sql}"
             "COMMIT;")
     note = text_literal(f"{flaw} : {detail}" if detail else flaw)
     if verdict != "refuted":
@@ -188,23 +212,127 @@ def verdict_sql(run_id, verdict, flaw, detail):
         "COMMIT;")
 
 
-def drain(database, verifiers):
-    """Vide la file des versions qui ont leur binaire ; rend le nombre de parties jugées."""
+def ranked_reward(database, run_id, now_utc):
+    """La récompense d'une partie prouvée : (SQL, points), ou ("", 0) pour une
+    partie de défi ou qui ne paie rien. La file seule crée ces lignes : la somme
+    de la semaine ne bouge pas entre cette lecture et l'écriture du verdict."""
+    rows = database.run(
+        "SELECT `board`, `user_id`, `issued_at`, `score` FROM `survivors_run` "
+        f"WHERE `run_id` = {int(run_id)}")
+    if len(rows) != 1 or len(rows[0]) != 4:
+        raise QueueError(f"partie {run_id} illisible pour sa récompense")
+    board, user_id, issued_at, score = (int(field) for field in rows[0])
+    if board != rewards.BOARD_RANKED:
+        return "", 0
+    week = rewards.iso_week_key(issued_at)
+    held = database.run(
+        "SELECT COALESCE(SUM(`points`), 0) FROM `survivors_reward` "
+        f"WHERE `user_id` = {user_id} AND `kind` = {rewards.KIND_RANKED} AND `week` = {week}")
+    already = int(held[0][0]) if held and held[0] else 0
+    points = rewards.ranked_points(score, already)
+    if points <= 0:
+        return "", 0
+    return rewards.ranked_reward_sql(run_id, week, points, now_utc), points
+
+
+def drain(database, verifiers, failures, now=time.time):
+    """Vide la file des versions qui ont leur binaire ; rend le nombre de parties jugées.
+    `failures` compte, par partie, les verdicts qui n'ont pas pu s'écrire ; il
+    survit d'un appel à l'autre, et une partie qui en compte assez est sautée."""
     judged = 0
     while True:
-        row = next_run(database, verifiers.keys())
+        set_aside = {run for run, count in failures.items() if count >= MOST_VERDICT_FAILURES}
+        row = next_run(database, verifiers.keys(), set_aside)
         if row is None:
             return judged
         run_id, ruleset = row[0], int(row[1])
         began = time.monotonic()
         verdict, flaw, detail = judge(verifiers[ruleset], row)
-        database.run(verdict_sql(run_id, verdict, flaw, detail))
+        try:
+            reward_sql, points = ("", 0)
+            if verdict == "proven":
+                reward_sql, points = ranked_reward(database, run_id, int(now()))
+            database.run(verdict_sql(run_id, verdict, flaw, detail, reward_sql))
+        except QueueError:
+            failures[int(run_id)] = failures.get(int(run_id), 0) + 1
+            if failures[int(run_id)] >= MOST_VERDICT_FAILURES:
+                LOG.error("partie %s : son verdict ne s'écrit pas, %d fois de suite ; mise de "
+                          "côté jusqu'au redémarrage de la file", run_id, failures[int(run_id)])
+            raise
+        failures.pop(int(run_id), None)
         elapsed_s = time.monotonic() - began
         if verdict == "proven":
-            LOG.info("partie %s : prouvée (%.1f s)", run_id, elapsed_s)
+            LOG.info("partie %s : prouvée (%.1f s)%s", run_id, elapsed_s,
+                     f", {points} point(s) d'event" if points else "")
         else:
             LOG.warning("partie %s : %s, %s — %s (%.1f s)", run_id, verdict, flaw, detail, elapsed_s)
         judged += 1
+
+
+def warn_missing_verifiers(database, verifiers, warned):
+    """Dit, une fois par version, qu'une partie à vérifier n'a pas son binaire : elle
+    attend, et la clôture de son défi aussi. `warned` survit d'un tour à l'autre."""
+    rows = database.run(
+        f"SELECT DISTINCT `ruleset` FROM `survivors_run` WHERE `verified` = {PENDING} "
+        "AND `journal` IS NOT NULL ORDER BY `ruleset`")
+    for row in rows:
+        ruleset = int(row[0])
+        if ruleset not in verifiers and ruleset not in warned:
+            LOG.warning("des parties du ruleset %s attendent : aucun binaire %s-r%s posé",
+                        ruleset, VERIFIER_PREFIX, ruleset)
+            warned.add(ruleset)
+
+
+def open_challenge_weeks(database):
+    """Les semaines de défi jouées et pas closes, de la plus ancienne à la plus récente."""
+    rows = database.run(
+        "SELECT DISTINCT `week` FROM `survivors_run` "
+        f"WHERE `board` = {rewards.BOARD_CHALLENGE} AND `week` > 0 AND `week` NOT IN "
+        "(SELECT `week` FROM `survivors_challenge_close`) ORDER BY `week`")
+    return [int(row[0]) for row in rows if row and row[0]]
+
+
+def waiting_runs(database, week):
+    """Les parties de défi de la semaine qui ont un journal et attendent un verdict :
+    à vérifier, ou illisibles parce que l'outil a fait défaut. (run_id, ruleset)."""
+    rows = database.run(
+        "SELECT `run_id`, `ruleset` FROM `survivors_run` "
+        f"WHERE `board` = {rewards.BOARD_CHALLENGE} AND `week` = {int(week)} "
+        f"AND `journal` IS NOT NULL AND (`verified` = {PENDING} OR (`verified` = {UNREADABLE} "
+        f"AND `verify_note` LIKE '{rewards.TOOL_FAILURE_NOTE_PREFIX}%')) ORDER BY `run_id`")
+    return [(int(row[0]), int(row[1])) for row in rows]
+
+
+def proven_challenge_runs(database, week):
+    """Les parties de défi prouvées de la semaine."""
+    rows = database.run(
+        "SELECT `run_id`, `user_id`, `account_id`, `ruleset`, `arena`, `class_id`, `score`, "
+        "`survived_steps` FROM `survivors_run` "
+        f"WHERE `board` = {rewards.BOARD_CHALLENGE} AND `week` = {int(week)} "
+        f"AND `verified` = {PROVEN}")
+    return [rewards.ChallengeRun(*(int(field) for field in row)) for row in rows]
+
+
+def close_weeks(database, verifiers, now=time.time):
+    """Clôt les semaines de défi dont le temps est venu ; rend le nombre de closes."""
+    closed = 0
+    for week in open_challenge_weeks(database):
+        now_utc = int(now())
+        waiting = waiting_runs(database, week)
+        decision = rewards.close_decision(week, now_utc, len(waiting))
+        if decision == rewards.CLOSE_WAIT:
+            continue
+        if decision == rewards.CLOSE_FORCED:
+            for run_id, ruleset in waiting:
+                LOG.warning("défi %s : la partie %s n'est pas jugée à la limite et n'y compte "
+                            "pas%s", week, run_id,
+                            "" if ruleset in verifiers else f" (aucun binaire du ruleset {ruleset})")
+        awards = rewards.challenge_awards(week, proven_challenge_runs(database, week))
+        database.run(rewards.close_sql(week, awards, now_utc))
+        LOG.info("défi %s clos : %d récompense(s), %d point(s) d'event", week, len(awards),
+                 sum(award.points for award in awards))
+        closed += 1
+    return closed
 
 
 def main(argv=None):
@@ -224,6 +352,8 @@ def main(argv=None):
 
     database = Database(args.client, args.defaults_file, args.database)
     known = None
+    failures = {}
+    warned = set()
     while True:
         try:
             # Relu à chaque passe : un binaire posé pour une version neuve est
@@ -232,7 +362,9 @@ def main(argv=None):
             if sorted(verifiers) != known:
                 known = sorted(verifiers)
                 LOG.info("versions de règles jugées : %s", known or "aucune")
-            drain(database, verifiers)
+            drain(database, verifiers, failures)
+            warn_missing_verifiers(database, verifiers, warned)
+            close_weeks(database, verifiers)
         except QueueError as error:
             LOG.error("%s", error)
             if args.once:

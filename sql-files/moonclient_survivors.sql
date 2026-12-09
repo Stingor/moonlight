@@ -113,6 +113,58 @@ ALTER TABLE `survivors_best`
   ADD INDEX IF NOT EXISTS `run_id` (`run_id`);
 
 --
+-- Les points d'event que rapportent les parties prouvees (cahier des
+-- recompenses de moonclient, docs/survivors/recompenses.md, section 8). La
+-- file de verification CREE les lignes, et elle seule : c'est elle qui fixe les
+-- montants et lit le plafond. Le serveur de carte VERSE une ligne au compte de
+-- jeu en ligne (src/map/survivors_reward.cpp) et ne touche qu'a `granted_at` et
+-- `granted_char_id`.
+--   `kind`           : 1 partie classee prouvee, 2 rang au defi de la semaine,
+--                      3 participation au defi.
+--   `week`           : la semaine payee, annee ISO x 100 + semaine, en UTC,
+--                      de l'heure du jeton de la partie.
+--   `run_id`         : la partie payee, ou celle qui donne le rang ou la
+--                      participation.
+--   `ranked_run_id`  : `run_id` pour le genre 1, NULL sinon : une partie ne
+--                      paie qu'une fois.
+--   `challenge_week` : `week` pour les genres 2 et 3, NULL sinon : un compte
+--                      Moonlight ne touche qu'une recompense de defi par semaine.
+--   `place`          : le rang au defi, 0 hors rang.
+--   `granted_at`     : secondes UTC du versement, 0 tant qu'il est a faire.
+--
+CREATE TABLE IF NOT EXISTS `survivors_reward` (
+  `reward_id`       bigint(20) unsigned  NOT NULL AUTO_INCREMENT,
+  `user_id`         int(11) unsigned     NOT NULL,
+  `account_id`      int(11) unsigned     NOT NULL,
+  `kind`            tinyint(3) unsigned  NOT NULL,
+  `week`            int(11) unsigned     NOT NULL,
+  `run_id`          bigint(20) unsigned  NOT NULL,
+  `ranked_run_id`   bigint(20) unsigned  NULL DEFAULT NULL,
+  `challenge_week`  int(11) unsigned     NULL DEFAULT NULL,
+  `place`           smallint(5) unsigned NOT NULL DEFAULT 0,
+  `points`          int(11) unsigned     NOT NULL,
+  `created_at`      bigint(20)           NOT NULL,
+  `granted_at`      bigint(20)           NOT NULL DEFAULT 0,
+  `granted_char_id` int(11) unsigned     NOT NULL DEFAULT 0,
+  PRIMARY KEY (`reward_id`),
+  UNIQUE KEY `ranked_run_id` (`ranked_run_id`),
+  UNIQUE KEY `challenge_once` (`challenge_week`, `user_id`),
+  KEY `to_grant` (`granted_at`, `account_id`),
+  KEY `weekly_cap` (`user_id`, `kind`, `week`),
+  CONSTRAINT `points_positive` CHECK (`points` > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Les semaines de defi closes : une semaine close l'est une fois pour toutes,
+-- et sa cloture ecrit ses recompenses dans la meme transaction.
+--
+CREATE TABLE IF NOT EXISTS `survivors_challenge_close` (
+  `week`      int(11) unsigned NOT NULL,
+  `closed_at` bigint(20)       NOT NULL,
+  PRIMARY KEY (`week`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
 -- La presence en arene (lot 13 de moonclient, src/map/survivors_presence.cpp) :
 -- une ligne par personnage en partie, ecrite a l'entree et a chaque changement
 -- d'etat, effacee a la sortie, a la deconnexion, au changement de carte, et

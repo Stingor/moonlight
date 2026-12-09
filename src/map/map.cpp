@@ -5752,6 +5752,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	// [Stingor] Personne n'est en arène au démarrage : la table du site se vide.
 	do_init_survivors_presence();
 	do_init_survivors_coop();
+	do_init_survivors_reward();
 	if (log_config.sql_logs)
 		log_sql_init();
 

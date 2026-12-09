@@ -20908,6 +20908,10 @@ void clif_parse_LoadEndAck(int32 fd, map_session_data* sd)
 	// s'afficher.
 	if (sd->state.connect_new && !sd->state.spectator && !sd->state.autotrade)
 		moonlight_attendance_login(*sd);
+	// [Stingor] Les points d'event du mode survivors gagnés hors ligne, ici pour
+	// la même raison : le message qui les annonce a une fenêtre où s'afficher.
+	if (sd->state.connect_new)
+		survivors_reward_loaded(*sd);
 
 	sd->state.connect_new = 0;
 	sd->state.changemap = false;

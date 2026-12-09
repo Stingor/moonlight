@@ -11,6 +11,19 @@
 #
 # Les binaires `survivors-verifier-r<version>` se bâtissent depuis moonclient,
 # un par version de règles classée, et se posent dans le dossier de --verifiers.
+# `survivors_rewards.py` se pose À CÔTÉ de `survivors_verify_queue.py`, qui
+# l'importe.
+#
+# Le compte de la base n'a que ces droits, et le SQL se rejoue AVANT de poser
+# une file neuve (une table absente ferait mettre ses verdicts de côté) :
+#
+#     GRANT SELECT, UPDATE ON <base>.survivors_run TO <compte>;
+#     GRANT SELECT, INSERT, UPDATE, DELETE ON <base>.survivors_best TO <compte>;
+#     GRANT SELECT, INSERT ON <base>.survivors_reward TO <compte>;
+#     GRANT SELECT, INSERT ON <base>.survivors_challenge_close TO <compte>;
+#
+# UNE SEULE FILE à la fois : elle seule crée les points d'event et lit leur
+# plafond, et deux files pourraient le dépasser ensemble.
 
 [Unit]
 Description=Moonlight : file de vérification des parties classées survivors

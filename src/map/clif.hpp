@@ -2013,6 +2013,12 @@ void survivors_coop_member_moved(map_session_data& sd);
 void survivors_coop_party_left(int32 party_id, uint32 char_id);
 void survivors_coop_party_changed(int32 party_id);
 void survivors_coop_party_broken(int32 party_id);
+// [Stingor] Les points d'event du mode survivors, tenus par survivors_reward.cpp :
+// les lignes que la file de vérification crée sont versées au compte de jeu.
+//   `_loaded` : la première carte d'une connexion est chargée, le client écoute ;
+//   `do_init_` : le minuteur qui verse aux comptes déjà en ligne.
+void survivors_reward_loaded(map_session_data& sd);
+void do_init_survivors_reward();
 // La part du bouclier d'arène que tient la coop : voir survivors_in_arena.
 bool survivors_coop_shields(const map_session_data& sd);
 void survivors_coop_walked(const map_session_data& sd);
