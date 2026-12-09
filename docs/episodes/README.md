@@ -152,7 +152,7 @@ et dans les fiches client :
 
 | Trait | Devient |
 |---|---|
-| `bPow`, `bSta`, `bSpl`, `bWis`, `bCon`, `bCrt` | `bStr`, `bVit`, `bInt`, `bInt`, `bDex`, `bLuk`, même valeur ; `bAllTraitStats` → `bAllStats` |
+| `bPow`, `bSta`, `bSpl`, `bWis`, `bCon`, `bCrt` | `bStr`, `bVit`, `bInt`, `bInt`, `bDex`, `bLuk`, même valeur ; `bAllTraitStats` → `bAllStats`. Vaut aussi pour une condition : `readparam(bSta)` devient `readparam(bVit)`, et la fiche dit « base VIT » |
 | `bPAtk n` | `bonus2 bAddClass,Class_All,n` (1 P.ATK = +1 % de dégâts) |
 | `bSMatk n` | `bonus2 bMagicAddClass,Class_All,n` |
 | `bRes n` | `bNearAtkDef` et `bLongAtkDef` de round(80n/(n+400)), au moins 1 (formule de RES) |

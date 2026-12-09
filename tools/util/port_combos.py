@@ -183,6 +183,11 @@ def traits(script, notes):
         script, n = re.subn(rf"\bbonus {a},", f"bonus {b},", script)
         if n:
             notes.append(f"{a} -> {b}")
+    # une condition qui LIT un trait le lit nul en pre-re : elle suit la meme table
+    for a, b in simple[:6]:
+        script, n = re.subn(rf"\breadparam\({a}\)", f"readparam({b})", script)
+        if n:
+            notes.append(f"readparam({a}) -> readparam({b})")
     for a, b in [("bAtkRate", "bAddClass"), ("bPAtk", "bAddClass"), ("bSMatk", "bMagicAddClass")]:
         script, n = re.subn(rf"\bbonus {a},([^;]+);", rf"bonus2 {b},Class_All,\1;", script)
         if n:

@@ -12310,7 +12310,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bPow)/15);
+      .@param = (readparam(bStr)/15);
       .@g = getenchantgrade();
       bonus bShortAtkRate,.@param;
       bonus bBaseAtk,5*.@param;
@@ -12336,7 +12336,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bPow)/15);
+      .@param = (readparam(bStr)/15);
       .@g = getenchantgrade();
       bonus bShortAtkRate,.@param;
       bonus bBaseAtk,7*.@param;
@@ -12362,7 +12362,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bPow)/15);
+      .@param = (readparam(bStr)/15);
       .@g = getenchantgrade();
       bonus bShortAtkRate,2*.@param;
       bonus bBaseAtk,15*.@param;
@@ -12388,7 +12388,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bSta)/15);
+      .@param = (readparam(bVit)/15);
       .@g = getenchantgrade();
       bonus bMaxHPrate,.@param;
       bonus bNearAtkDef,80*(.@param)/((.@param)+400); bonus bLongAtkDef,80*(.@param)/((.@param)+400);
@@ -12414,7 +12414,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bSta)/15);
+      .@param = (readparam(bVit)/15);
       .@g = getenchantgrade();
       bonus bMaxHPrate,2*.@param;
       bonus bNearAtkDef,80*(2*.@param)/((2*.@param)+400); bonus bLongAtkDef,80*(2*.@param)/((2*.@param)+400);
@@ -12440,7 +12440,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bSta)/15);
+      .@param = (readparam(bVit)/15);
       .@g = getenchantgrade();
       bonus bMaxHPrate,3*.@param;
       bonus bNearAtkDef,80*(4*.@param)/((4*.@param)+400); bonus bLongAtkDef,80*(4*.@param)/((4*.@param)+400);
@@ -12466,7 +12466,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bCon)/15);
+      .@param = (readparam(bDex)/15);
       .@g = getenchantgrade();
       bonus bLongAtkRate,.@param;
       bonus bBaseAtk,5*.@param;
@@ -12492,7 +12492,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bCon)/15);
+      .@param = (readparam(bDex)/15);
       .@g = getenchantgrade();
       bonus bLongAtkRate,2*.@param;
       bonus bBaseAtk,7*.@param;
@@ -12518,7 +12518,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bCon)/15);
+      .@param = (readparam(bDex)/15);
       .@g = getenchantgrade();
       bonus bLongAtkRate,2*.@param;
       bonus bBaseAtk,15*.@param;
@@ -12544,7 +12544,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bCrt)/15);
+      .@param = (readparam(bLuk)/15);
       .@g = getenchantgrade();
       bonus bCritAtkRate,.@param;
       bonus bBaseAtk,5*.@param;
@@ -12570,7 +12570,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bCrt)/15);
+      .@param = (readparam(bLuk)/15);
       .@g = getenchantgrade();
       bonus bCritAtkRate,2*.@param;
       bonus bBaseAtk,7*.@param;
@@ -12596,7 +12596,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bCrt)/15);
+      .@param = (readparam(bLuk)/15);
       .@g = getenchantgrade();
       bonus bCritAtkRate,3*.@param;
       bonus bBaseAtk,15*.@param;
@@ -12622,7 +12622,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bSpl)/15);
+      .@param = (readparam(bInt)/15);
       .@g = getenchantgrade();
       bonus2 bMagicAtkEle,Ele_All,.@param;
       bonus bMatk,5*.@param;
@@ -12648,7 +12648,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bSpl)/15);
+      .@param = (readparam(bInt)/15);
       .@g = getenchantgrade();
       bonus2 bMagicAtkEle,Ele_All,2*.@param;
       bonus bMatk,7*.@param;
@@ -12674,7 +12674,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bSpl)/15);
+      .@param = (readparam(bInt)/15);
       .@g = getenchantgrade();
       bonus2 bMagicAtkEle,Ele_All,3*.@param;
       bonus bMatk,15*.@param;
@@ -12700,7 +12700,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bWis)/15);
+      .@param = (readparam(bInt)/15);
       .@g = getenchantgrade();
       bonus bMaxSPrate,.@param;
       bonus bHealPower,.@param;
@@ -12728,7 +12728,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bWis)/15);
+      .@param = (readparam(bInt)/15);
       .@g = getenchantgrade();
       bonus bMaxSPrate,.@param;
       bonus bHealPower,3*.@param;
@@ -12756,7 +12756,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      .@param = (readparam(bWis)/15);
+      .@param = (readparam(bInt)/15);
       .@g = getenchantgrade();
       bonus bMaxSPrate,2*.@param;
       bonus bHealPower,5*.@param;
@@ -13366,8 +13366,8 @@ Body:
       bonus2 bAddRace,RC_All,5;
       bonus2 bAddRace,RC_Player_Human,-5;
       bonus2 bAddRace,RC_Player_Doram,-5;
-      bonus2 bAddClass,Class_All,(readparam(bPow)/20);
-      bonus bBaseAtk,5*(readparam(bCon)/20);
+      bonus2 bAddClass,Class_All,(readparam(bStr)/20);
+      bonus bBaseAtk,5*(readparam(bDex)/20);
   - Id: 313029
     AegisName: Star_Cluster_Of_Luk1
     Name: Star Cluster of Luck 1Lv
@@ -13377,8 +13377,8 @@ Body:
       bonus2 bAddRace,RC_All,5;
       bonus2 bAddRace,RC_Player_Human,-5;
       bonus2 bAddRace,RC_Player_Doram,-5;
-      bonus2 bAddClass,Class_All,(readparam(bPow)/20);
-      bonus bBaseAtk,5*(readparam(bCrt)/20);
+      bonus2 bAddClass,Class_All,(readparam(bStr)/20);
+      bonus bBaseAtk,5*(readparam(bLuk)/20);
   - Id: 313034
     AegisName: Star_Cluster_Of_Int1
     Name: Star Cluster of Intelligence 1Lv
@@ -13388,8 +13388,8 @@ Body:
       bonus2 bMagicAddRace,RC_All,5;
       bonus2 bMagicAddRace,RC_Player_Human,-5;
       bonus2 bMagicAddRace,RC_Player_Doram,-5;
-      bonus2 bMagicAddClass,Class_All,(readparam(bSpl)/20);
-      bonus bMatk,5*(readparam(bCon)/20);
+      bonus2 bMagicAddClass,Class_All,(readparam(bInt)/20);
+      bonus bMatk,5*(readparam(bDex)/20);
   - Id: 313039
     AegisName: Star_Cluster_Of_Res1
     Name: Star Cluster of Resistance 1Lv
@@ -13398,8 +13398,8 @@ Body:
     Script: |
       bonus bMagicAtkDef,2;
       bonus bNearAtkDef,2; bonus bLongAtkDef,2;
-      bonus bDef,10*(readparam(bSta)/20);
-      bonus bMdef,5*(readparam(bWis)/20);
+      bonus bDef,10*(readparam(bVit)/20);
+      bonus bMdef,5*(readparam(bInt)/20);
   # Orbes de glace et de serpent (EP20, sous-lot D2a) : enchantements 89 a 97. Traits, DEF/50, MDEF/5, grade retire.
   - Id: 300454
     AegisName: Ice_C_Orb_Hp
