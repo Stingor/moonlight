@@ -12,6 +12,7 @@ gon_in,93,20,4	script	Sratos::grade_gon	4_JP_GARM_H,{
 	switch( select( "Améliorer le grade d'une arme", "Échanger des objets Etel", "Qu'est-ce qu'un grade ?" ) ) {
 	case 1:
 		mes .@npc_name$;
+		mes "Je ne travaille que les ^0000FFarmes^000000, pas les armures.";
 		mes "Transférer la magie d'un joyau n'a rien de simple.";
 		mes "Elle peut exploser sur place... et l'arme avec.";
 		next;
@@ -34,7 +35,8 @@ gon_in,93,20,4	script	Sratos::grade_gon	4_JP_GARM_H,{
 	case 3:
 		mes .@npc_name$;
 		mes "Le grade se gagne pas à pas : D, puis C, B et enfin A.";
-		mes "Il ne prend que sur une arme assez raffinée :";
+		mes "Il ne prend que sur une arme, jamais sur une armure,";
+		mes "et seulement si elle est assez raffinée :";
 		mes "^0000FF+7^000000 pour D, ^0000FF+8^000000 pour C,";
 		mes "^0000FF+9^000000 pour B, ^0000FF+10^000000 pour A.";
 		mes "Attention : une réussite ramène l'arme à ^FF0000+0^000000,";
