@@ -463,6 +463,16 @@ constexpr s_survivors_arena_bound RULESET_14_ARENAS[] = {
 };
 static_assert(std::size(RULESET_12_ARENAS) == 4, "le ruleset 14 reprend les quatre arènes du ruleset 12");
 
+// ── LE RULESET 15 ────────────────────────────────────────────────────────────
+// Le Croisé (6) entre au classement. Aucune borne ne lit la classe :
+//  - un tué par renvoi est un tué de la horde, aux points et à l'XP de son
+//    espèce ;
+//  - les PV que Grand Cross coûte au héros ne sont pas une borne ;
+//  - aucune de ses cartes ne majore l'XP.
+// Il reprend toutes les bornes du ruleset 14, sur les six classes.
+constexpr uint16 RULESET_15 = 15;
+constexpr uint16 RULESET_15_CLASSES[] = { 1, 2, 3, 4, 5, 6 };
+
 // Le journal d'une partie : inconnu des versions d'avant le ruleset 11, exigé
 // depuis.
 constexpr bool JOURNAL_NOT_SENT = false;
@@ -540,6 +550,12 @@ constexpr s_survivors_ruleset RULESETS[] = {
 	{ RULESET_14,
 	  RULESET_14_ARENAS, std::size(RULESET_14_ARENAS),
 	  RULESET_8_CLASSES, std::size(RULESET_8_CLASSES),
+	  RULESET_6_RUN_MS, RULESET_6_OVERTIME_MS,
+	  RULESET_6_EXP_CURVE, std::size(RULESET_6_EXP_CURVE),
+	  RULESET_6_KILLS_PER_SECOND, RULESET_6_EXP_GAIN_PCT, JOURNAL_REQUIRED },
+	{ RULESET_15,
+	  RULESET_14_ARENAS, std::size(RULESET_14_ARENAS),
+	  RULESET_15_CLASSES, std::size(RULESET_15_CLASSES),
 	  RULESET_6_RUN_MS, RULESET_6_OVERTIME_MS,
 	  RULESET_6_EXP_CURVE, std::size(RULESET_6_EXP_CURVE),
 	  RULESET_6_KILLS_PER_SECOND, RULESET_6_EXP_GAIN_PCT, JOURNAL_REQUIRED },
