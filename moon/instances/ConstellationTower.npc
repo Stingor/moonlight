@@ -1926,6 +1926,9 @@ OnTimer1000:
 end;
 }
 
+// Tant qu'un joueur de la salle du boss est mort, Betelguese ignore les degats.
+// L'etat se reevalue a chaque seconde : un joueur qui se releve, sort ou se
+// deconnecte ne laisse jamais le boss bloque.
 3@ch_t,1,1,0	script	#ctower_check_dead	HIDDEN_WARP_NPC,{
 	end;
 
@@ -1934,70 +1937,62 @@ OnCheck:
 end;
 
 OnTimer1000:
-	if(get_instance_var("boss_dead")) end;
 	stopnpctimer;
-	.@count = get_instance_var("count");
-	.@map$ = get_instance_var("map$");
+	if(get_instance_var("boss_dead")) end;
 	.@gid = get_instance_var("gid");
-	if(!.@gid){	
+	if(!.@gid || !unitexists(.@gid)){
 		initnpctimer;
 		end;
 	}
-	if(unitexists(.@gid))
-		getunitdata .@gid,.@data;
-	else
-		initnpctimer;
-	.@mode = .@data[UMOB_MODE];
-	for ( .@i = 0; .@i < .@count; ++.@i ){
-		if( attachrid(get_instance_var("aid_" + .@i)) ){
-			if(Hp < 1){
-				.@gid = get_instance_var("gid");
-				if(!.@gid){
-					initnpctimer;
-					end;
-				}
-				if(unitexists(.@gid))
-					setunitdata .@gid,UMOB_MODE,(.@mode|MD_IGNOREMELEE|MD_IGNOREMAGIC|MD_IGNORERANGED|MD_IGNOREMISC);
-				else
-					initnpctimer;
-				while(Hp < 1)
-					sleep2 1000;
-				setunitdata .@gid,UMOB_MODE,.@mode;
-			}
-			detachrid;
+	getunitdata .@gid,.@data;
+	// Le mode d'origine se releve a la premiere vue de chaque boss, avant toute retouche.
+	if(get_instance_var("base_mode_gid") != .@gid){
+		set_instance_var("base_mode_gid",.@gid);
+		set_instance_var("base_mode",.@data[UMOB_MODE]);
+	}
+	.@base_mode = get_instance_var("base_mode");
+	.@ignore_mode = .@base_mode | MD_IGNOREMELEE | MD_IGNOREMAGIC | MD_IGNORERANGED | MD_IGNOREMISC;
+
+	.@player_count = getmapunits(BL_PC,get_instance_var("map$"),.@player_names$);
+	.@someone_dead = false;
+	for ( .@i = 0; .@i < .@player_count; ++.@i ){
+		// -1 : joueur parti entre le releve et la lecture, il n'est pas mort.
+		if(readparam(Hp,.@player_names$[.@i]) == 0){
+			.@someone_dead = true;
+			break;
 		}
 	}
+	.@wanted_mode = .@someone_dead ? .@ignore_mode : .@base_mode;
+	if(.@data[UMOB_MODE] != .@wanted_mode)
+		setunitdata .@gid,UMOB_MODE,.@wanted_mode;
 	initnpctimer;
 end;
 }
-	
+
+// Betelguese ne peut etre cible tant qu'un joueur encore dans l'instance n'est
+// pas dans sa salle. Celui qui en sort (point de sauvegarde, deconnexion) ne
+// compte plus, et celui qui arrive tard dans la salle ne bloque rien.
 3@ch_t,1,1,0	script	#ctower_party_check	HIDDEN_WARP_NPC,{
 	end;
-	
+
 OnCheck:
 	initnpctimer;
 end;
 
 OnTimer1000:
 	stopnpctimer;
-	.@count = get_instance_var("count");
-	.@map$ = get_instance_var("map$");
+	if(get_instance_var("boss_dead")) end;
 	.@gid = get_instance_var("gid");
-	if(getmapunits(BL_PC,.@map$) == .@count)
+	if(!.@gid || !unitexists(.@gid)){
 		initnpctimer;
-	else {
-		while ( getmapunits(BL_PC,.@map$) != .@count ) {
-			if(unitexists(.@gid))
-					setunitdata .@gid,UMOB_DMGIMMUNE,true;
-				else
-					break;
-			sleep 100;
-		}
-		if(unitexists(get_instance_var("gid")))
-			setunitdata .@gid,UMOB_DMGIMMUNE,false;
-		initnpctimer;
+		end;
 	}
-	end;
+	.@other_rooms_count = getmapunits(BL_PC,instance_mapname("1@ch_t")) + getmapunits(BL_PC,instance_mapname("2@ch_t"));
+	.@wanted_immune = (.@other_rooms_count > 0);
+	getunitdata .@gid,.@data;
+	if(.@data[UMOB_DMGIMMUNE] != .@wanted_immune)
+		setunitdata .@gid,UMOB_DMGIMMUNE,.@wanted_immune;
+	initnpctimer;
 end;
 }
 
