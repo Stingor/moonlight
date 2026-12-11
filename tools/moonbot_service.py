@@ -775,14 +775,14 @@ def _is_admin(player: str) -> bool:
 # que personne n'avait abordé. Indépendant du modèle : Qwen faisait pareil.
 _FIGURE_NOTES = {
     "stingor": "C'est Stingor EN PERSONNE qui t'écrit, là, maintenant : ton mentor et "
-               "l'admin du serveur. Tu réponds À LUI, en le tutoyant, avec un minimum "
+               "l'admin du serveur. Tu réponds À LUI, Stingor, en le tutoyant, avec un minimum "
                "de respect (à ta façon).",
     "atheist": "C'est Atheist LUI-MÊME qui t'écrit, le spécialiste stuff. Ne le renvoie "
                "donc PAS vers Atheist, et ne lui parle pas de stuff s'il n'en parle pas.",
     "spider":  "C'est Spider LUI-MÊME qui t'écrit, le gars des pavés sur le forum. Ne le "
                "renvoie pas vers Spider.",
-    "castor":  "C'est Castor LUI-MÊME qui t'écrit, l'admin de New-Horizon.",
-    "faust":   "C'est Faust LUI-MÊME qui t'écrit, l'admin de New-Horizon.",
+    "castor":  "C'est Castor LUI-MÊME qui t'écrit, admin de New-Horizon.",
+    "faust":   "C'est Faust LUI-MÊME qui t'écrit, admin de New-Horizon.",
     "doo":     "C'est Doo LUI-MÊME qui t'écrit, admin de New-Horizon.",
     "evenom":  "C'est Evenom LUI-MÊME qui t'écrit.",
     "blissey": "C'est Blissey ELLE-MÊME qui t'écrit, la GM.",
