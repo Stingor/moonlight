@@ -10407,6 +10407,21 @@ static void clif_moonclient_armory_entry( map_session_data& sd, PACKET_ZC_MOONLI
 	}else{
 		entry.where = MOONLIGHT_ARMORY_WHERE_AWAY;
 		entry.holder = holder;
+
+		// Sortie par ce compte de jeu, elle peut être passée du sac au storage
+		// ou au cart : le nom de qui l'a prise ne dit plus où la chercher.
+		if( piece.holder_account == sd.status.account_id ){
+			switch( armory_find_held( &sd, piece.item.unique_id ) ){
+				case ARMORY_HELD_STORAGE:
+					entry.flags |= MOONLIGHT_ARMORY_ENTRY_IN_STORAGE;
+					break;
+				case ARMORY_HELD_CART:
+					entry.flags |= MOONLIGHT_ARMORY_ENTRY_IN_CART;
+					break;
+				default:
+					break;
+			}
+		}
 	}
 
 	const std::shared_ptr<item_data> id = item_db.find( it->nameid );

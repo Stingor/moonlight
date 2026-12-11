@@ -6443,6 +6443,8 @@ enum e_moonlight_armory_where : uint8 {
 enum e_moonlight_armory_entry_flag : uint8 {
 	MOONLIGHT_ARMORY_ENTRY_WEARABLE = 0x01, ///< le personnage connecté peut la porter : job, niveau, sexe
 	MOONLIGHT_ARMORY_ENTRY_COSTUME = 0x02,  ///< la ligne compte sous le plafond des costumes (`max_costumes`), sinon sous celui des pièces
+	MOONLIGHT_ARMORY_ENTRY_IN_STORAGE = 0x04, ///< AWAY sortie par ce compte de jeu, et dans son storage : elle se reprend de là, pas d'un autre personnage
+	MOONLIGHT_ARMORY_ENTRY_IN_CART = 0x08,    ///< AWAY, et dans le cart du personnage connecté
 };
 
 // CZ (client -> server): une commande. VARIABLE, 9 octets au moins.
