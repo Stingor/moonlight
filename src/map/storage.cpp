@@ -201,6 +201,9 @@ void inventory_sortitem(struct item* items, struct item_data** item_data, uint32
  */
 void do_init_storage(void)
 {
+#ifndef MAP_GENERATOR
+	// [Stingor] Le générateur ne touche aucune base : aucun coffre ne s'y ouvre,
+	// et il ne vérifie pas la table des partitions.
 	// [Stingor] Lot 5 ter : les définitions des partitions se lisent à chaque
 	// connexion et s'écrivent à chaque opération. Sans la table, chaque coffre
 	// serait mal réconcilié : on ne démarre pas.
@@ -210,6 +213,7 @@ void do_init_storage(void)
 		exit( EXIT_FAILURE );
 	}
 	Sql_FreeResult( mmysql_handle );
+#endif
 }
 
 /**

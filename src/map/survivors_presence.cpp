@@ -295,8 +295,12 @@ void survivors_arena_walked(const map_session_data& sd) {
 }
 
 void do_init_survivors_presence() {
+#ifndef MAP_GENERATOR
+	// [Stingor] Le générateur ne touche aucune base : il ne vide pas la table de
+	// présence que lit le site.
 	if (SQL_SUCCESS != Sql_QueryStr(mmysql_handle, "DELETE FROM `survivors_presence`"))
 		Sql_ShowDebug(mmysql_handle);
+#endif
 }
 
 void clif_moonlight_survivors_presence_announce(map_session_data& sd) {
