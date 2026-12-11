@@ -201,6 +201,7 @@ La Bataille de simulation, qu'on croyait absente, est dans `BaggotLaboratory.txt
 | Coffres | `Aquila_Antiquity` et `Aquila_Antiquity2`, et leurs groupes dans `item_group_db/ep19.yml` : Dim Glacier et extraits écartés, raffinements au-delà de 10 ramenés à 10 ; `Black_Dia` ajouté |
 | Mapflags | jeu standard de l'épisode 18 sur les quatre cartes : `nomemo`, `noteleport`, `monster_noteleport`, `nowarpto`, `partylock`, `restricted 6` (sans `nobranch`) |
 | Warp agent | Instance > Iwin Patrol, Airship Destruction, Simulation Battle, qui envoient près de leur PNJ d'entrée |
+| Hard mode | Simulation Battle seule (2026‑12‑11, non validé en jeu). Arolong fait choisir la difficulté Moonlight au chef de groupe à la création, par `hardmode_menu` de `moon/func.npc`, que le warp agent emploie aussi. Juncea apparaît par `mobhm` et reprend son mode d'origine par-dessus : sans cela elle perdrait son rang de MVP, donc son butin de MVP, et ses immunités de boss. Expérience de base × N. À la mort du boss, dès 2, qui vient d'achever la chasse de la quête 16662 reçoit N millions de zeny, 4 × (N − 1) Snow Flower, N − 1 Snow Flower Ore et, dès 7, un Mystical Card Album ; la récompense d'Arolong ne change pas |
 
 **Contrôle de chargement** (2026‑11‑15) : `map-server-generator --generate-navi` sur une conf
 factice charge toutes les bases et les 21 679 PNJ, **0 erreur, 0 avertissement** après correction du

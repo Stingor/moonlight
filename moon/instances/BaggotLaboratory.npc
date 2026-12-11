@@ -91,6 +91,7 @@ OnInstanceInit:
 	else {	// MD "Simulation"
 		disablenpc instance_npcname("#jorlab_hw1");
 		disablenpc instance_npcname("Juncea#ep19re3");
+		setmapflag 'map_jorlab$,mf_bexp,('hm * 100);	// difficulté N : expérience de base x N
 	}
 	end;
 }
@@ -391,8 +392,16 @@ jor_nest,66,260,3	script	Arolong#ep19re2	4_EP19_IWIN,{
 	cutin "",255;
 	switch( select( .@menu$, "Enter Bagot's Lab", "Do not challenge" ) ) {
 	case 1:
+		// La difficulté se choisit à la création et l'instance la garde ('hm) : un groupe
+		// qui a déjà son instance n'a plus rien à choisir.
+		.@hardmode = 1;
+		if (instance_id(IM_PARTY) == 0) {
+			.@hardmode = callfunc("hardmode_menu", "[Arolong]");
+			clear;
+		}
 		mes "- ^0000ff Preparation for entry has started. After you are ready, press the button to enter the lab in Bagot.^000000 -";
-		instance_create(.@md_name$);
+		if (instance_create(.@md_name$, IM_PARTY, getcharid(1), .@hardmode) > 0 && .@hardmode > 1)
+			logmes "Création de l'instance: " + .@md_name$ + " niveau " + .@hardmode;
 		close;
 	case 2:
 		switch( instance_enter(.@md_name$) ) {
@@ -480,12 +489,32 @@ OnInit:
 1@jorlab,1,1,0	script	ep19_simulation_battle	-1,{
 	end;
 OnStart:
-	monster 'map_jorlab$,58,67,"--ja--","EP19_MD_JUNCEA_S",1, instance_npcname("ep19_simulation_battle") + "::OnBossDead";
+	.@gid = mobhm('hm,0,'map_jorlab$,58,67,"--ja--",21533,1, instance_npcname("ep19_simulation_battle") + "::OnBossDead");	// EP19_MD_JUNCEA_S
+	// mobhm remplace le mode du monstre dès la difficulté 2 : Juncea y perdrait son rang de
+	// MVP, donc son butin de MVP, et ses immunités de boss. Son mode d'origine lui est rendu
+	// par-dessus celui de la difficulté.
+	if ('hm > 1 && unitexists(.@gid)) {
+		getunitdata .@gid, .@data;
+		setunitdata .@gid, UMOB_MODE, .@data[UMOB_MODE] | getmonsterinfo(21533, MOB_MODE);
+	}
 	end;
 OnBossDead:
 	if ('event != 1)
 		end;
 	'event = 2;
 	enablenpc instance_npcname("Summon Device#ep19re1");
+	if ('hm > 1) {
+		// Arolong remet au retour la récompense d'origine. La difficulté N y ajoute sur place N
+		// millions de zeny et de quoi porter ses objets à N fois, à qui vient d'achever la chasse
+		// de la quête : le délai du jour ne se pose qu'à la remise, et un joueur resté hors de
+		// portée du boss, que la quête ne compte pas, recommencerait sinon le jour même.
+		addrid(5,0,'map_jorlab$);
+		if (checkquest(16662,HUNTING) != 2)
+			end;
+		setarray .@item$[0], 1000608, 1000811, 12246;	// Ep19_Snow_Flower, Snow_F_Ore, Magic_Card_Album
+		setarray .@amount$[0], 4*('hm-1), 'hm-1, ('hm >= 7?1:0);
+		logmes "Fin d'instance "+instance_live_info(ILI_NAME)+""+('hm>1?" niveau "+'hm+" ":" ")+" Owner: "+getpartyleader(instance_live_info(ILI_OWNER));
+		callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
+	}
 	end;
 }
