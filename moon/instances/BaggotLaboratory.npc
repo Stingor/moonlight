@@ -489,14 +489,7 @@ OnInit:
 1@jorlab,1,1,0	script	ep19_simulation_battle	-1,{
 	end;
 OnStart:
-	.@gid = mobhm('hm,0,'map_jorlab$,58,67,"--ja--",21533,1, instance_npcname("ep19_simulation_battle") + "::OnBossDead");	// EP19_MD_JUNCEA_S
-	// mobhm remplace le mode du monstre dès la difficulté 2 : Juncea y perdrait son rang de
-	// MVP, donc son butin de MVP, et ses immunités de boss. Son mode d'origine lui est rendu
-	// par-dessus celui de la difficulté.
-	if ('hm > 1 && unitexists(.@gid)) {
-		getunitdata .@gid, .@data;
-		setunitdata .@gid, UMOB_MODE, .@data[UMOB_MODE] | getmonsterinfo(21533, MOB_MODE);
-	}
+	mobhm('hm,0,'map_jorlab$,58,67,"--ja--",21533,1, instance_npcname("ep19_simulation_battle") + "::OnBossDead");	// EP19_MD_JUNCEA_S
 	end;
 OnBossDead:
 	if ('event != 1)

@@ -320,6 +320,12 @@ function	script	mobhm	{
 		.@mobuid = .@mobarray[0];
 
 	if( .@hardmode > 1 ) {
+		// La difficulté pose son propre mode, mais le monstre garde ce que sa table lui donne de
+		// rang et d'immunités : rang de MVP (donc butin et expérience de MVP), insensibilité au
+		// recul et aux altérations d'état, détection des joueurs cachés. Le reste du mode de la
+		// table ne revient pas : un monstre qui ne prend qu'un point de dégât par coup serait
+		// intuable une fois ses PV multipliés.
+		.@kept_mode = getmonsterinfo(.@mobid, MOB_MODE) & (MD_MVP|MD_KNOCKBACKIMMUNE|MD_STATUSIMMUNE|MD_DETECTOR);
 		for( .@i = 0; .@i < .@count; .@i++) {
 			.@mobgid = .@mobarray[.@i];
 			sleep 5;
@@ -329,9 +335,9 @@ function	script	mobhm	{
 				setunitdata .@mobgid, UMOB_MAXHP, (.@data[UMOB_MAXHP] < 5000*.@hardmode?5000*.@hardmode:.@data[UMOB_MAXHP])*.@hardmode*3;
 				setunitdata .@mobgid, UMOB_HP,    (.@data[UMOB_HP]    < 5000*.@hardmode?5000*.@hardmode:.@data[UMOB_HP])*.@hardmode*3;
 				if( .@hardmode >= 5 )
-					setunitdata .@mobgid, UMOB_MODE, MD_CANMOVE|MD_AGGRESSIVE|MD_ASSIST|MD_CANATTACK|MD_CHANGECHASE|MD_ANGRY|MD_CHANGETARGETMELEE|MD_KNOCKBACKIMMUNE|MD_STATUSIMMUNE;
+					setunitdata .@mobgid, UMOB_MODE, MD_CANMOVE|MD_AGGRESSIVE|MD_ASSIST|MD_CANATTACK|MD_CHANGECHASE|MD_ANGRY|MD_CHANGETARGETMELEE|MD_KNOCKBACKIMMUNE|MD_STATUSIMMUNE|.@kept_mode;
 				else if( .@hardmode > 1 )
-					setunitdata .@mobgid, UMOB_MODE, MD_CANMOVE|MD_AGGRESSIVE|MD_ASSIST|MD_CANATTACK|MD_CHANGECHASE|MD_ANGRY|MD_CHANGETARGETMELEE;
+					setunitdata .@mobgid, UMOB_MODE, MD_CANMOVE|MD_AGGRESSIVE|MD_ASSIST|MD_CANATTACK|MD_CHANGECHASE|MD_ANGRY|MD_CHANGETARGETMELEE|.@kept_mode;
 				// --- ATK / MATK : plafond explicite --------------------------------
 				// Avant le debornage 32 bits de l'ATK (efd77f28), setunitdata castait
 				// ATKMIN/ATKMAX en uint16 : les anciennes formules (15000*hm^2 a
@@ -398,8 +404,9 @@ function	script	hardmode_info	{
 	mes "^0000FFDifficulté N : le comportement^000000";
 	mes "- Dès 2 : les monstres sont agressifs, s'entraident et changent de cible.";
 	mes "- Dès 3 : DEX 300.";
-	mes "- Dès 5 : insensibles au recul et aux altérations d'état.";
+	mes "- Dès 5 : tous insensibles au recul et aux altérations d'état.";
 	mes "- Dès 10 : les MVP apparaissent en taille géante.";
+	mes "MVP et boss gardent à toute difficulté leur rang, leur butin de MVP et leurs immunités.";
 	next;
 	clear;
 	mes .@npc_name$;
