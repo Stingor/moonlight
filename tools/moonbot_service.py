@@ -1079,13 +1079,63 @@ _STAGE_VERBS = (
 # Parenthèse en toute fin de message, seule candidate à la didascalie.
 _TRAILING_PAREN_RE = re.compile(r"\s*\(([^()]{12,})\)\s*$")
 
+# Balises du contexte que le prompt donne au modèle : un petit modèle les
+# recopie telles quelles (« Hé [JOUEUR], … le statut d'[MÉMOIRE] »). Les jetons
+# de sort [[HEAL]] sont à doubles crochets et ne sont pas touchés.
+_CONTEXT_TAG_RE = re.compile(
+    r"(?<!\[)\[\s*(?:JOUEUR|M[ÉE]MOIRE|CALCUL|VARI[ÉE]T[ÉE]|DONN[ÉE]ES? SERVEUR|"
+    r"PAS DE DONN[ÉE]E SERVEUR|PERSONNAGE|INTERDIT|SYSTEM|INST)\b[^\]\n]{0,80}\](?!\])"
+    r"(?:\s*[—–:-](?=\s))?",
+    re.IGNORECASE)
+# Jeton de sort à crochets dépareillés (« [BUFF]] », « [[HEAL] ») : le PNJ ne le
+# reconnaît pas et l'afficherait brut.
+_BROKEN_SPELL_TOKEN_RE = re.compile(
+    r"(?<!\[)\[(?:HEAL|RES|BUFF)\]\]|\[\[(?:HEAL|RES|BUFF)\](?!\])", re.IGNORECASE)
+# Gras et italique Markdown, que le chat du jeu affiche en astérisques bruts.
+_MARKDOWN_EMPHASIS_RE = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
+
+# Plafond de phrases d'une réplique, 0 = sans plafond. Un petit modèle (1-3 B)
+# déroule un pavé là où la consigne demande deux phrases.
+LLM_MAX_SENTENCES = int(os.environ.get("LLM_MAX_SENTENCES", "0"))
+_SENTENCE_END_RE = re.compile(r"[.!?…]+(?=\s|\||$)")
+
+
+def _strip_context_echo(text: str) -> str:
+    """Retire les balises de contexte recopiées et le gras Markdown."""
+    sans_balise = _BROKEN_SPELL_TOKEN_RE.sub("", _CONTEXT_TAG_RE.sub("", text))
+    if sans_balise != text:
+        # « le statut d'[MÉMOIRE] alors » laisse une élision sans mot derrière.
+        sans_balise = re.sub(r"\b(?:d|l|j|qu)['’]\s+", "", sans_balise, flags=re.IGNORECASE)
+        # Seules la virgule et le point se collent au mot ; « : ! ? » gardent
+        # l'espace de la typographie française.
+        sans_balise = re.sub(r"\s+([,.])", r"\1", sans_balise)
+    text = _MARKDOWN_EMPHASIS_RE.sub(lambda m: m.group(1) or m.group(2), sans_balise)
+    # Une astérisque restée seule (italique ouvert jamais fermé) : le chat du jeu
+    # n'en fait rien d'autre qu'un caractère parasite.
+    text = text.replace("*", "")
+    return re.sub(r"[ \t]{2,}", " ", text).strip()
+
+
+def _cap_sentences(text: str, max_sentences: int = None) -> str:
+    """Garde les max_sentences premières phrases, segments « | » compris."""
+    if max_sentences is None:
+        max_sentences = LLM_MAX_SENTENCES
+    if max_sentences <= 0:
+        return text
+    ends = list(_SENTENCE_END_RE.finditer(text))
+    if len(ends) <= max_sentences:
+        return text
+    return text[:ends[max_sentences - 1].end()].rstrip(" |")
+
 
 def _strip_stage_directions(text: str) -> str:
-    """Retire la didascalie finale, puis les guillemets englobants.
+    """Retire les balises de contexte recopiées, la didascalie finale, puis les
+    guillemets englobants.
 
     L'ordre compte : tant que la didascalie est là, la réplique ne se TERMINE pas
     par un guillemet, et le retrait des guillemets ne se déclencherait pas.
     """
+    text = _strip_context_echo(text)
     # Didascalie finale. Le premier mot doit être un verbe d'instruction : sans ce
     # garde-fou on couperait « Va farmer (si t'as le courage, ce dont je doute) »,
     # qui fait partie de la réplique.
@@ -1559,6 +1609,7 @@ def moonbot_chat(messages: list) -> str:
     # Si la réponse a été coupée par max_tokens, on rogne le fragment final incomplet
     if finish == "length":
         reply = _trim_truncated(reply)
+    reply = _cap_sentences(reply)
     if reply:
         _RECENT_REPLIES.append(reply)
     return _split_response(reply)
