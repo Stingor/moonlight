@@ -3725,6 +3725,10 @@ Body:
                 Chance: 2950
   # Tour des Constellations : armures Star et Signets (groupes de db/re, choix surs retires,
   # leurs materiaux n'ayant pas de source).
+  # Ameliorations sures d'apres le wiki de RevivalRO (Freya), absentes de db/re : armures,
+  # chaque palier des trois cases ; Signets, les Star Of jusqu'au Lv5 et les enchantements
+  # Lv4 ordinaires vers le Lv5. L'amelioration au hasard des Star Cluster des Signets n'est
+  # pas portee : rAthena ne donne pas de chance a une amelioration.
   - Id: 7
     TargetItems:
       Star_Armor_Of_Pow: true
@@ -3906,6 +3910,67 @@ Body:
           Chance: 500
         - Item: Dexterity4
           Chance: 500
+      Upgrades:
+      - Enchant: Strength3
+        Upgrade: Strength4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Strength4
+        Upgrade: Strength5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Inteligence3
+        Upgrade: Inteligence4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Inteligence4
+        Upgrade: Inteligence5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Agility3
+        Upgrade: Agility4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Agility4
+        Upgrade: Agility5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Vitality3
+        Upgrade: Vitality4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Vitality4
+        Upgrade: Vitality5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Dexterity2
+        Upgrade: Dexterity3
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Dexterity3
+        Upgrade: Dexterity4
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
     - Slot: 2
       Price: 100000
       Materials:
@@ -4102,6 +4167,79 @@ Body:
           Chance: 300
         - Item: Nebula_Of_HP3
           Chance: 300
+      Upgrades:
+      - Enchant: Nebula_Of_FS1
+        Upgrade: Nebula_Of_FS2
+        Price: 500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_FS2
+        Upgrade: Nebula_Of_FS3
+        Price: 1500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_EA1
+        Upgrade: Nebula_Of_EA2
+        Price: 500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_EA2
+        Upgrade: Nebula_Of_EA3
+        Price: 1500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SH1
+        Upgrade: Nebula_Of_SH2
+        Price: 500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SH2
+        Upgrade: Nebula_Of_SH3
+        Price: 1500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SP1
+        Upgrade: Nebula_Of_SP2
+        Price: 500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SP2
+        Upgrade: Nebula_Of_SP3
+        Price: 1500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HL1
+        Upgrade: Nebula_Of_HL2
+        Price: 500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HL2
+        Upgrade: Nebula_Of_HL3
+        Price: 1500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HP1
+        Upgrade: Nebula_Of_HP2
+        Price: 500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HP2
+        Upgrade: Nebula_Of_HP3
+        Price: 1500000
+        Materials:
+        - Material: Pow_Meteorite_Dust
+          Amount: 75
     - Slot: 1
       Price: 1000000
       Materials:
@@ -4298,6 +4436,79 @@ Body:
           Chance: 300
         - Item: Star_Cluster_Of_Wis3
           Chance: 300
+      Upgrades:
+      - Enchant: Star_Cluster_Of_Pow1
+        Upgrade: Star_Cluster_Of_Pow2
+        Price: 5000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Pow2
+        Upgrade: Star_Cluster_Of_Pow3
+        Price: 15000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Sta1
+        Upgrade: Star_Cluster_Of_Sta2
+        Price: 5000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Sta2
+        Upgrade: Star_Cluster_Of_Sta3
+        Price: 15000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Con1
+        Upgrade: Star_Cluster_Of_Con2
+        Price: 5000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Con2
+        Upgrade: Star_Cluster_Of_Con3
+        Price: 15000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Crt1
+        Upgrade: Star_Cluster_Of_Crt2
+        Price: 5000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Crt2
+        Upgrade: Star_Cluster_Of_Crt3
+        Price: 15000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Spl1
+        Upgrade: Star_Cluster_Of_Spl2
+        Price: 5000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Spl2
+        Upgrade: Star_Cluster_Of_Spl3
+        Price: 15000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Wis1
+        Upgrade: Star_Cluster_Of_Wis2
+        Price: 5000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Wis2
+        Upgrade: Star_Cluster_Of_Wis3
+        Price: 15000000
+        Materials:
+        - Material: Pow_Meteorite_Fragment
+          Amount: 75
   - Id: 8
     TargetItems:
       Star_Armor_Of_Sta: true
@@ -4479,6 +4690,67 @@ Body:
           Chance: 500
         - Item: Dexterity4
           Chance: 500
+      Upgrades:
+      - Enchant: Strength3
+        Upgrade: Strength4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Strength4
+        Upgrade: Strength5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Inteligence3
+        Upgrade: Inteligence4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Inteligence4
+        Upgrade: Inteligence5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Agility3
+        Upgrade: Agility4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Agility4
+        Upgrade: Agility5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Vitality3
+        Upgrade: Vitality4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Vitality4
+        Upgrade: Vitality5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Dexterity2
+        Upgrade: Dexterity3
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Dexterity3
+        Upgrade: Dexterity4
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
     - Slot: 2
       Price: 100000
       Materials:
@@ -4675,6 +4947,79 @@ Body:
           Chance: 300
         - Item: Nebula_Of_HP3
           Chance: 300
+      Upgrades:
+      - Enchant: Nebula_Of_FS1
+        Upgrade: Nebula_Of_FS2
+        Price: 500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_FS2
+        Upgrade: Nebula_Of_FS3
+        Price: 1500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_EA1
+        Upgrade: Nebula_Of_EA2
+        Price: 500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_EA2
+        Upgrade: Nebula_Of_EA3
+        Price: 1500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SH1
+        Upgrade: Nebula_Of_SH2
+        Price: 500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SH2
+        Upgrade: Nebula_Of_SH3
+        Price: 1500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SP1
+        Upgrade: Nebula_Of_SP2
+        Price: 500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SP2
+        Upgrade: Nebula_Of_SP3
+        Price: 1500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HL1
+        Upgrade: Nebula_Of_HL2
+        Price: 500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HL2
+        Upgrade: Nebula_Of_HL3
+        Price: 1500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HP1
+        Upgrade: Nebula_Of_HP2
+        Price: 500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HP2
+        Upgrade: Nebula_Of_HP3
+        Price: 1500000
+        Materials:
+        - Material: Sta_Meteorite_Dust
+          Amount: 75
     - Slot: 1
       Price: 1000000
       Materials:
@@ -4871,6 +5216,79 @@ Body:
           Chance: 300
         - Item: Star_Cluster_Of_Wis3
           Chance: 300
+      Upgrades:
+      - Enchant: Star_Cluster_Of_Pow1
+        Upgrade: Star_Cluster_Of_Pow2
+        Price: 5000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Pow2
+        Upgrade: Star_Cluster_Of_Pow3
+        Price: 15000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Sta1
+        Upgrade: Star_Cluster_Of_Sta2
+        Price: 5000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Sta2
+        Upgrade: Star_Cluster_Of_Sta3
+        Price: 15000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Con1
+        Upgrade: Star_Cluster_Of_Con2
+        Price: 5000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Con2
+        Upgrade: Star_Cluster_Of_Con3
+        Price: 15000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Crt1
+        Upgrade: Star_Cluster_Of_Crt2
+        Price: 5000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Crt2
+        Upgrade: Star_Cluster_Of_Crt3
+        Price: 15000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Spl1
+        Upgrade: Star_Cluster_Of_Spl2
+        Price: 5000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Spl2
+        Upgrade: Star_Cluster_Of_Spl3
+        Price: 15000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Wis1
+        Upgrade: Star_Cluster_Of_Wis2
+        Price: 5000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Wis2
+        Upgrade: Star_Cluster_Of_Wis3
+        Price: 15000000
+        Materials:
+        - Material: Sta_Meteorite_Fragment
+          Amount: 75
   - Id: 9
     TargetItems:
       Star_Suit_Of_Con: true
@@ -5052,6 +5470,67 @@ Body:
           Chance: 500
         - Item: Dexterity4
           Chance: 500
+      Upgrades:
+      - Enchant: Strength3
+        Upgrade: Strength4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Strength4
+        Upgrade: Strength5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Inteligence3
+        Upgrade: Inteligence4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Inteligence4
+        Upgrade: Inteligence5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Agility3
+        Upgrade: Agility4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Agility4
+        Upgrade: Agility5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Vitality3
+        Upgrade: Vitality4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Vitality4
+        Upgrade: Vitality5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Dexterity2
+        Upgrade: Dexterity3
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Dexterity3
+        Upgrade: Dexterity4
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
     - Slot: 2
       Price: 100000
       Materials:
@@ -5248,6 +5727,79 @@ Body:
           Chance: 300
         - Item: Nebula_Of_HP3
           Chance: 300
+      Upgrades:
+      - Enchant: Nebula_Of_FS1
+        Upgrade: Nebula_Of_FS2
+        Price: 500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_FS2
+        Upgrade: Nebula_Of_FS3
+        Price: 1500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_EA1
+        Upgrade: Nebula_Of_EA2
+        Price: 500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_EA2
+        Upgrade: Nebula_Of_EA3
+        Price: 1500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SH1
+        Upgrade: Nebula_Of_SH2
+        Price: 500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SH2
+        Upgrade: Nebula_Of_SH3
+        Price: 1500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SP1
+        Upgrade: Nebula_Of_SP2
+        Price: 500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SP2
+        Upgrade: Nebula_Of_SP3
+        Price: 1500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HL1
+        Upgrade: Nebula_Of_HL2
+        Price: 500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HL2
+        Upgrade: Nebula_Of_HL3
+        Price: 1500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HP1
+        Upgrade: Nebula_Of_HP2
+        Price: 500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HP2
+        Upgrade: Nebula_Of_HP3
+        Price: 1500000
+        Materials:
+        - Material: Con_Meteorite_Dust
+          Amount: 75
     - Slot: 1
       Price: 1000000
       Materials:
@@ -5444,6 +5996,79 @@ Body:
           Chance: 300
         - Item: Star_Cluster_Of_Wis3
           Chance: 300
+      Upgrades:
+      - Enchant: Star_Cluster_Of_Pow1
+        Upgrade: Star_Cluster_Of_Pow2
+        Price: 5000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Pow2
+        Upgrade: Star_Cluster_Of_Pow3
+        Price: 15000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Sta1
+        Upgrade: Star_Cluster_Of_Sta2
+        Price: 5000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Sta2
+        Upgrade: Star_Cluster_Of_Sta3
+        Price: 15000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Con1
+        Upgrade: Star_Cluster_Of_Con2
+        Price: 5000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Con2
+        Upgrade: Star_Cluster_Of_Con3
+        Price: 15000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Crt1
+        Upgrade: Star_Cluster_Of_Crt2
+        Price: 5000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Crt2
+        Upgrade: Star_Cluster_Of_Crt3
+        Price: 15000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Spl1
+        Upgrade: Star_Cluster_Of_Spl2
+        Price: 5000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Spl2
+        Upgrade: Star_Cluster_Of_Spl3
+        Price: 15000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Wis1
+        Upgrade: Star_Cluster_Of_Wis2
+        Price: 5000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Wis2
+        Upgrade: Star_Cluster_Of_Wis3
+        Price: 15000000
+        Materials:
+        - Material: Con_Meteorite_Fragment
+          Amount: 75
   - Id: 10
     TargetItems:
       Star_Suit_Of_Crt: true
@@ -5625,6 +6250,67 @@ Body:
           Chance: 500
         - Item: Dexterity4
           Chance: 500
+      Upgrades:
+      - Enchant: Strength3
+        Upgrade: Strength4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Strength4
+        Upgrade: Strength5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Inteligence3
+        Upgrade: Inteligence4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Inteligence4
+        Upgrade: Inteligence5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Agility3
+        Upgrade: Agility4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Agility4
+        Upgrade: Agility5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Vitality3
+        Upgrade: Vitality4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Vitality4
+        Upgrade: Vitality5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Dexterity2
+        Upgrade: Dexterity3
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Dexterity3
+        Upgrade: Dexterity4
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
     - Slot: 2
       Price: 100000
       Materials:
@@ -5821,6 +6507,79 @@ Body:
           Chance: 300
         - Item: Nebula_Of_HP3
           Chance: 300
+      Upgrades:
+      - Enchant: Nebula_Of_FS1
+        Upgrade: Nebula_Of_FS2
+        Price: 500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_FS2
+        Upgrade: Nebula_Of_FS3
+        Price: 1500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_EA1
+        Upgrade: Nebula_Of_EA2
+        Price: 500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_EA2
+        Upgrade: Nebula_Of_EA3
+        Price: 1500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SH1
+        Upgrade: Nebula_Of_SH2
+        Price: 500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SH2
+        Upgrade: Nebula_Of_SH3
+        Price: 1500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SP1
+        Upgrade: Nebula_Of_SP2
+        Price: 500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SP2
+        Upgrade: Nebula_Of_SP3
+        Price: 1500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HL1
+        Upgrade: Nebula_Of_HL2
+        Price: 500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HL2
+        Upgrade: Nebula_Of_HL3
+        Price: 1500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HP1
+        Upgrade: Nebula_Of_HP2
+        Price: 500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HP2
+        Upgrade: Nebula_Of_HP3
+        Price: 1500000
+        Materials:
+        - Material: Crt_Meteorite_Dust
+          Amount: 75
     - Slot: 1
       Price: 1000000
       Materials:
@@ -6017,6 +6776,79 @@ Body:
           Chance: 300
         - Item: Star_Cluster_Of_Wis3
           Chance: 300
+      Upgrades:
+      - Enchant: Star_Cluster_Of_Pow1
+        Upgrade: Star_Cluster_Of_Pow2
+        Price: 5000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Pow2
+        Upgrade: Star_Cluster_Of_Pow3
+        Price: 15000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Sta1
+        Upgrade: Star_Cluster_Of_Sta2
+        Price: 5000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Sta2
+        Upgrade: Star_Cluster_Of_Sta3
+        Price: 15000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Con1
+        Upgrade: Star_Cluster_Of_Con2
+        Price: 5000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Con2
+        Upgrade: Star_Cluster_Of_Con3
+        Price: 15000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Crt1
+        Upgrade: Star_Cluster_Of_Crt2
+        Price: 5000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Crt2
+        Upgrade: Star_Cluster_Of_Crt3
+        Price: 15000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Spl1
+        Upgrade: Star_Cluster_Of_Spl2
+        Price: 5000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Spl2
+        Upgrade: Star_Cluster_Of_Spl3
+        Price: 15000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Wis1
+        Upgrade: Star_Cluster_Of_Wis2
+        Price: 5000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Wis2
+        Upgrade: Star_Cluster_Of_Wis3
+        Price: 15000000
+        Materials:
+        - Material: Crt_Meteorite_Fragment
+          Amount: 75
   - Id: 11
     TargetItems:
       Star_Robe_Of_Spl: true
@@ -6198,6 +7030,67 @@ Body:
           Chance: 500
         - Item: Dexterity4
           Chance: 500
+      Upgrades:
+      - Enchant: Strength3
+        Upgrade: Strength4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Strength4
+        Upgrade: Strength5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Inteligence3
+        Upgrade: Inteligence4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Inteligence4
+        Upgrade: Inteligence5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Agility3
+        Upgrade: Agility4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Agility4
+        Upgrade: Agility5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Vitality3
+        Upgrade: Vitality4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Vitality4
+        Upgrade: Vitality5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Dexterity2
+        Upgrade: Dexterity3
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Dexterity3
+        Upgrade: Dexterity4
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
     - Slot: 2
       Price: 100000
       Materials:
@@ -6394,6 +7287,79 @@ Body:
           Chance: 300
         - Item: Nebula_Of_HP3
           Chance: 300
+      Upgrades:
+      - Enchant: Nebula_Of_FS1
+        Upgrade: Nebula_Of_FS2
+        Price: 500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_FS2
+        Upgrade: Nebula_Of_FS3
+        Price: 1500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_EA1
+        Upgrade: Nebula_Of_EA2
+        Price: 500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_EA2
+        Upgrade: Nebula_Of_EA3
+        Price: 1500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SH1
+        Upgrade: Nebula_Of_SH2
+        Price: 500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SH2
+        Upgrade: Nebula_Of_SH3
+        Price: 1500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SP1
+        Upgrade: Nebula_Of_SP2
+        Price: 500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SP2
+        Upgrade: Nebula_Of_SP3
+        Price: 1500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HL1
+        Upgrade: Nebula_Of_HL2
+        Price: 500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HL2
+        Upgrade: Nebula_Of_HL3
+        Price: 1500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HP1
+        Upgrade: Nebula_Of_HP2
+        Price: 500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HP2
+        Upgrade: Nebula_Of_HP3
+        Price: 1500000
+        Materials:
+        - Material: Spl_Meteorite_Dust
+          Amount: 75
     - Slot: 1
       Price: 1000000
       Materials:
@@ -6590,6 +7556,79 @@ Body:
           Chance: 900
         - Item: Star_Cluster_Of_Wis3
           Chance: 300
+      Upgrades:
+      - Enchant: Star_Cluster_Of_Pow1
+        Upgrade: Star_Cluster_Of_Pow2
+        Price: 5000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Pow2
+        Upgrade: Star_Cluster_Of_Pow3
+        Price: 15000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Sta1
+        Upgrade: Star_Cluster_Of_Sta2
+        Price: 5000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Sta2
+        Upgrade: Star_Cluster_Of_Sta3
+        Price: 15000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Con1
+        Upgrade: Star_Cluster_Of_Con2
+        Price: 5000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Con2
+        Upgrade: Star_Cluster_Of_Con3
+        Price: 15000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Crt1
+        Upgrade: Star_Cluster_Of_Crt2
+        Price: 5000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Crt2
+        Upgrade: Star_Cluster_Of_Crt3
+        Price: 15000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Spl1
+        Upgrade: Star_Cluster_Of_Spl2
+        Price: 5000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Spl2
+        Upgrade: Star_Cluster_Of_Spl3
+        Price: 15000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Wis1
+        Upgrade: Star_Cluster_Of_Wis2
+        Price: 5000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Wis2
+        Upgrade: Star_Cluster_Of_Wis3
+        Price: 15000000
+        Materials:
+        - Material: Spl_Meteorite_Fragment
+          Amount: 75
   - Id: 12
     TargetItems:
       Star_Robe_Of_Wis: true
@@ -6771,6 +7810,67 @@ Body:
           Chance: 500
         - Item: Dexterity4
           Chance: 500
+      Upgrades:
+      - Enchant: Strength3
+        Upgrade: Strength4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Strength4
+        Upgrade: Strength5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Inteligence3
+        Upgrade: Inteligence4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Inteligence4
+        Upgrade: Inteligence5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Agility3
+        Upgrade: Agility4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Agility4
+        Upgrade: Agility5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Vitality3
+        Upgrade: Vitality4
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Vitality4
+        Upgrade: Vitality5
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
+      - Enchant: Dexterity2
+        Upgrade: Dexterity3
+        Price: 250000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 25
+      - Enchant: Dexterity3
+        Upgrade: Dexterity4
+        Price: 750000
+        Materials:
+        - Material: Meteorite_Dust
+          Amount: 75
     - Slot: 2
       Price: 100000
       Materials:
@@ -6967,6 +8067,79 @@ Body:
           Chance: 300
         - Item: Nebula_Of_HP3
           Chance: 300
+      Upgrades:
+      - Enchant: Nebula_Of_FS1
+        Upgrade: Nebula_Of_FS2
+        Price: 500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_FS2
+        Upgrade: Nebula_Of_FS3
+        Price: 1500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_EA1
+        Upgrade: Nebula_Of_EA2
+        Price: 500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_EA2
+        Upgrade: Nebula_Of_EA3
+        Price: 1500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SH1
+        Upgrade: Nebula_Of_SH2
+        Price: 500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SH2
+        Upgrade: Nebula_Of_SH3
+        Price: 1500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_SP1
+        Upgrade: Nebula_Of_SP2
+        Price: 500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_SP2
+        Upgrade: Nebula_Of_SP3
+        Price: 1500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HL1
+        Upgrade: Nebula_Of_HL2
+        Price: 500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HL2
+        Upgrade: Nebula_Of_HL3
+        Price: 1500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 75
+      - Enchant: Nebula_Of_HP1
+        Upgrade: Nebula_Of_HP2
+        Price: 500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 25
+      - Enchant: Nebula_Of_HP2
+        Upgrade: Nebula_Of_HP3
+        Price: 1500000
+        Materials:
+        - Material: Wis_Meteorite_Dust
+          Amount: 75
     - Slot: 1
       Price: 1000000
       Materials:
@@ -7163,6 +8336,79 @@ Body:
           Chance: 300
         - Item: Star_Cluster_Of_Wis3
           Chance: 900
+      Upgrades:
+      - Enchant: Star_Cluster_Of_Pow1
+        Upgrade: Star_Cluster_Of_Pow2
+        Price: 5000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Pow2
+        Upgrade: Star_Cluster_Of_Pow3
+        Price: 15000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Sta1
+        Upgrade: Star_Cluster_Of_Sta2
+        Price: 5000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Sta2
+        Upgrade: Star_Cluster_Of_Sta3
+        Price: 15000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Con1
+        Upgrade: Star_Cluster_Of_Con2
+        Price: 5000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Con2
+        Upgrade: Star_Cluster_Of_Con3
+        Price: 15000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Crt1
+        Upgrade: Star_Cluster_Of_Crt2
+        Price: 5000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Crt2
+        Upgrade: Star_Cluster_Of_Crt3
+        Price: 15000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Spl1
+        Upgrade: Star_Cluster_Of_Spl2
+        Price: 5000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Spl2
+        Upgrade: Star_Cluster_Of_Spl3
+        Price: 15000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Cluster_Of_Wis1
+        Upgrade: Star_Cluster_Of_Wis2
+        Price: 5000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Cluster_Of_Wis2
+        Upgrade: Star_Cluster_Of_Wis3
+        Price: 15000000
+        Materials:
+        - Material: Wis_Meteorite_Fragment
+          Amount: 75
   - Id: 13
     TargetItems:
       Signet_Of_Pow_Star: true
@@ -7685,6 +8931,199 @@ Body:
         - Material: Sta_Meteor_Extract
         - Material: Frontier_Extract_BL
         - Material: Frontier_Extract_YL
+      Upgrades:
+      - Enchant: Star_Of_Mettle1
+        Upgrade: Star_Of_Mettle2
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Of_Mettle2
+        Upgrade: Star_Of_Mettle3
+        Price: 4500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Of_Mettle3
+        Upgrade: Star_Of_Mettle4
+        Price: 9000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Mettle4
+        Upgrade: Star_Of_Mettle5
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 250
+      - Enchant: Star_Of_MasterArcher1
+        Upgrade: Star_Of_MasterArcher2
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Of_MasterArcher2
+        Upgrade: Star_Of_MasterArcher3
+        Price: 4500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Of_MasterArcher3
+        Upgrade: Star_Of_MasterArcher4
+        Price: 9000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_MasterArcher4
+        Upgrade: Star_Of_MasterArcher5
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 250
+      - Enchant: Star_Of_Sharp1
+        Upgrade: Star_Of_Sharp2
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Of_Sharp2
+        Upgrade: Star_Of_Sharp3
+        Price: 4500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Of_Sharp3
+        Upgrade: Star_Of_Sharp4
+        Price: 9000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Sharp4
+        Upgrade: Star_Of_Sharp5
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 250
+      - Enchant: Star_Of_Spell1
+        Upgrade: Star_Of_Spell2
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Of_Spell2
+        Upgrade: Star_Of_Spell3
+        Price: 4500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Of_Spell3
+        Upgrade: Star_Of_Spell4
+        Price: 9000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Spell4
+        Upgrade: Star_Of_Spell5
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 250
+      - Enchant: Star_Of_Speed1
+        Upgrade: Star_Of_Speed2
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Of_Speed2
+        Upgrade: Star_Of_Speed3
+        Price: 4500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Of_Speed3
+        Upgrade: Star_Of_Speed4
+        Price: 9000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Speed4
+        Upgrade: Star_Of_Speed5
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 250
+      - Enchant: Star_Of_Vital1
+        Upgrade: Star_Of_Vital2
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Of_Vital2
+        Upgrade: Star_Of_Vital3
+        Price: 4500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Of_Vital3
+        Upgrade: Star_Of_Vital4
+        Price: 9000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Vital4
+        Upgrade: Star_Of_Vital5
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 250
+      - Enchant: Star_Of_Spirit1
+        Upgrade: Star_Of_Spirit2
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Star_Of_Spirit2
+        Upgrade: Star_Of_Spirit3
+        Price: 4500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 75
+      - Enchant: Star_Of_Spirit3
+        Upgrade: Star_Of_Spirit4
+        Price: 9000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Spirit4
+        Upgrade: Star_Of_Spirit5
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 250
+      - Enchant: Fighting_Spirit4
+        Upgrade: Fighting_Spirit5
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Expert_Archer4
+        Upgrade: Expert_Archer5
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Sharp4
+        Upgrade: Sharp5
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
+      - Enchant: Spell4
+        Upgrade: Spell5
+        Price: 1500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 25
     - Slot: 2
       Price: 500000
       Materials:
@@ -8209,6 +9648,199 @@ Body:
           Amount: 3
         - Material: Frontier_Extract_YL
           Amount: 3
+      Upgrades:
+      - Enchant: Star_Of_Mettle1
+        Upgrade: Star_Of_Mettle2
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Star_Of_Mettle2
+        Upgrade: Star_Of_Mettle3
+        Price: 7500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Mettle3
+        Upgrade: Star_Of_Mettle4
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 300
+      - Enchant: Star_Of_Mettle4
+        Upgrade: Star_Of_Mettle5
+        Price: 25000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 500
+      - Enchant: Star_Of_MasterArcher1
+        Upgrade: Star_Of_MasterArcher2
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Star_Of_MasterArcher2
+        Upgrade: Star_Of_MasterArcher3
+        Price: 7500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_MasterArcher3
+        Upgrade: Star_Of_MasterArcher4
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 300
+      - Enchant: Star_Of_MasterArcher4
+        Upgrade: Star_Of_MasterArcher5
+        Price: 25000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 500
+      - Enchant: Star_Of_Sharp1
+        Upgrade: Star_Of_Sharp2
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Star_Of_Sharp2
+        Upgrade: Star_Of_Sharp3
+        Price: 7500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Sharp3
+        Upgrade: Star_Of_Sharp4
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 300
+      - Enchant: Star_Of_Sharp4
+        Upgrade: Star_Of_Sharp5
+        Price: 25000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 500
+      - Enchant: Star_Of_Spell1
+        Upgrade: Star_Of_Spell2
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Star_Of_Spell2
+        Upgrade: Star_Of_Spell3
+        Price: 7500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Spell3
+        Upgrade: Star_Of_Spell4
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 300
+      - Enchant: Star_Of_Spell4
+        Upgrade: Star_Of_Spell5
+        Price: 25000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 500
+      - Enchant: Star_Of_Speed1
+        Upgrade: Star_Of_Speed2
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Star_Of_Speed2
+        Upgrade: Star_Of_Speed3
+        Price: 7500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Speed3
+        Upgrade: Star_Of_Speed4
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 300
+      - Enchant: Star_Of_Speed4
+        Upgrade: Star_Of_Speed5
+        Price: 25000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 500
+      - Enchant: Star_Of_Vital1
+        Upgrade: Star_Of_Vital2
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Star_Of_Vital2
+        Upgrade: Star_Of_Vital3
+        Price: 7500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Vital3
+        Upgrade: Star_Of_Vital4
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 300
+      - Enchant: Star_Of_Vital4
+        Upgrade: Star_Of_Vital5
+        Price: 25000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 500
+      - Enchant: Star_Of_Spirit1
+        Upgrade: Star_Of_Spirit2
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Star_Of_Spirit2
+        Upgrade: Star_Of_Spirit3
+        Price: 7500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 150
+      - Enchant: Star_Of_Spirit3
+        Upgrade: Star_Of_Spirit4
+        Price: 15000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 300
+      - Enchant: Star_Of_Spirit4
+        Upgrade: Star_Of_Spirit5
+        Price: 25000000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 500
+      - Enchant: Fighting_Spirit4
+        Upgrade: Fighting_Spirit5
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Expert_Archer4
+        Upgrade: Expert_Archer5
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Sharp4
+        Upgrade: Sharp5
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
+      - Enchant: Spell4
+        Upgrade: Spell5
+        Price: 2500000
+        Materials:
+        - Material: Meteorite_Fragment
+          Amount: 50
     - Slot: 1
       PerfectEnchants:
       - Item: Star_Cluster_Of_Str1
