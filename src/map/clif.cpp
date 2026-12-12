@@ -24086,7 +24086,11 @@ void clif_parse_PartyBookingSearchReq(int32 fd, map_session_data* sd){
 void clif_PartyBookingSearchAck(int32 fd, const party_booking_ad_info** results, int32 count, bool more_result)
 {
 	int32 i, j;
-	int32 size = sizeof(struct party_booking_ad_info); // structure size (48)
+	// Taille d'une annonce sur le fil, fixée par le protocole : 48 octets.
+	// sizeof(party_booking_ad_info) ne convient pas : ses `long` font 8 octets
+	// sous Linux 64 bits, la structure y pèse 56 octets, et le client refusait
+	// la trame (la recherche de groupe restait « en cours »).
+	const int32 size = 4 + NAME_LENGTH + 4 + 2 + 2 + MAX_PARTY_BOOKING_JOBS * 2;
 	const party_booking_ad_info *pb_ad;
 	WFIFOHEAD(fd,size*count + 5);
 	WFIFOW(fd,0) = 0x805;
