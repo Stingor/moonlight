@@ -193,7 +193,9 @@ enum e_enchantgrade : uint16{
 	#define MAX_ARMOR_LEVEL 2
 	#define MAX_ENCHANTGRADE ENCHANTGRADE_A
 #else
-	#define MAX_WEAPON_LEVEL 4
+	// Moonlight: weapons keep their official level; level 5 behaves like level 4
+	// (refine, grade, price, repair, Weapon Refine).
+	#define MAX_WEAPON_LEVEL 5
 	// Moonlight: armors keep their official level; level 2 refines like level 1
 	// (db/import/refine.yml) and is the only one to take a grade (db/import/enchantgrade.yml).
 	#define MAX_ARMOR_LEVEL 2

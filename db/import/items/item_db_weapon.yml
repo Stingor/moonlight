@@ -26788,7 +26788,7 @@ Body:
       Alchemist: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26808,7 +26808,7 @@ Body:
       Rogue: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26829,7 +26829,7 @@ Body:
       Ninja: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26849,7 +26849,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26870,7 +26870,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26892,7 +26892,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26913,7 +26913,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26933,7 +26933,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26956,7 +26956,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26976,7 +26976,7 @@ Body:
       Blacksmith: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -26997,7 +26997,7 @@ Body:
       Ninja: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27018,7 +27018,7 @@ Body:
       Hunter: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27038,7 +27038,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27058,7 +27058,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27078,7 +27078,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27099,7 +27099,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27119,7 +27119,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27139,7 +27139,7 @@ Body:
       Sage: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27161,7 +27161,7 @@ Body:
       SuperNovice: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27181,7 +27181,7 @@ Body:
       Ninja: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27203,7 +27203,7 @@ Body:
       SuperNovice: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27226,7 +27226,7 @@ Body:
       Crusader: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27246,7 +27246,7 @@ Body:
       SoulLinker: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27268,7 +27268,7 @@ Body:
       Wizard: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -27290,7 +27290,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 200
     Refineable: true
     Script: |
@@ -28536,7 +28536,7 @@ Body:
       Hunter: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28584,7 +28584,7 @@ Body:
       Blacksmith: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28633,7 +28633,7 @@ Body:
       Hunter: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28682,7 +28682,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28737,7 +28737,7 @@ Body:
       Rogue: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28785,7 +28785,7 @@ Body:
       Ninja: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28835,7 +28835,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28883,7 +28883,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28931,7 +28931,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -28979,7 +28979,7 @@ Body:
       SoulLinker: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29029,7 +29029,7 @@ Body:
       Rogue: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29077,7 +29077,7 @@ Body:
       Crusader: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29125,7 +29125,7 @@ Body:
       Crusader: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29175,7 +29175,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29223,7 +29223,7 @@ Body:
       Alchemist: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29273,7 +29273,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29322,7 +29322,7 @@ Body:
       Ninja: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29371,7 +29371,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29419,7 +29419,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29467,7 +29467,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29515,7 +29515,7 @@ Body:
       Alchemist: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29563,7 +29563,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29611,7 +29611,7 @@ Body:
       Sage: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29660,7 +29660,7 @@ Body:
       Blacksmith: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29709,7 +29709,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29757,7 +29757,7 @@ Body:
       Sage: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29806,7 +29806,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29858,7 +29858,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29907,7 +29907,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -29956,7 +29956,7 @@ Body:
       Wizard: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -30006,7 +30006,7 @@ Body:
       SoulLinker: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -30062,7 +30062,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -30111,7 +30111,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -30159,7 +30159,7 @@ Body:
       Wizard: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -30209,7 +30209,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -30258,7 +30258,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -30306,7 +30306,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Gradable: true
@@ -30360,7 +30360,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30378,7 +30378,7 @@ Body:
       SuperNovice: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30395,7 +30395,7 @@ Body:
       Rogue: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30413,7 +30413,7 @@ Body:
       SuperNovice: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30435,7 +30435,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30455,7 +30455,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30474,7 +30474,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30500,7 +30500,7 @@ Body:
       SoulLinker: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30518,7 +30518,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30536,7 +30536,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30554,7 +30554,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30579,7 +30579,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30597,7 +30597,7 @@ Body:
       Blacksmith: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30615,7 +30615,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30632,7 +30632,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30649,7 +30649,7 @@ Body:
       Blacksmith: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30667,7 +30667,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30690,7 +30690,7 @@ Body:
       Wizard: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30708,7 +30708,7 @@ Body:
       Ninja: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30729,7 +30729,7 @@ Body:
       Rogue: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30746,7 +30746,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30763,7 +30763,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30780,7 +30780,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30798,7 +30798,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30815,7 +30815,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -30834,7 +30834,7 @@ Body:
       Alchemist: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -30880,7 +30880,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -30921,7 +30921,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -30970,7 +30970,7 @@ Body:
       Rogue: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31016,7 +31016,7 @@ Body:
       Wizard: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31062,7 +31062,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31105,7 +31105,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31147,7 +31147,7 @@ Body:
       Sage: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31191,7 +31191,7 @@ Body:
       Crusader: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31233,7 +31233,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31279,7 +31279,7 @@ Body:
       Blacksmith: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31326,7 +31326,7 @@ Body:
       Hunter: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31368,7 +31368,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 190
     Refineable: true
     Gradable: true
@@ -31412,7 +31412,7 @@ Body:
       Swordman: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31445,7 +31445,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31476,7 +31476,7 @@ Body:
       Blacksmith: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31509,7 +31509,7 @@ Body:
       Hunter: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31540,7 +31540,7 @@ Body:
       BardDancer: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31568,7 +31568,7 @@ Body:
       Rogue: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31598,7 +31598,7 @@ Body:
       Rebellion: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31626,7 +31626,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31666,7 +31666,7 @@ Body:
       SuperNovice: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31697,7 +31697,7 @@ Body:
       Alchemist: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31727,7 +31727,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31767,7 +31767,7 @@ Body:
       Wizard: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31801,7 +31801,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31834,7 +31834,7 @@ Body:
       Ninja: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31875,7 +31875,7 @@ Body:
       Crusader: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 170
     Refineable: true
     Script: |
@@ -31905,7 +31905,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -31947,7 +31947,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -31986,7 +31986,7 @@ Body:
       Blacksmith: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32030,7 +32030,7 @@ Body:
       Blacksmith: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32073,7 +32073,7 @@ Body:
       Alchemist: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32115,7 +32115,7 @@ Body:
       Alchemist: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32156,7 +32156,7 @@ Body:
       Wizard: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32204,7 +32204,7 @@ Body:
       Wizard: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32248,7 +32248,7 @@ Body:
       Sage: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32296,7 +32296,7 @@ Body:
       Sage: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32340,7 +32340,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32384,7 +32384,7 @@ Body:
       Priest: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32430,7 +32430,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32473,7 +32473,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32512,7 +32512,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32555,7 +32555,7 @@ Body:
       Assassin: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32594,7 +32594,7 @@ Body:
       Rogue: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32633,7 +32633,7 @@ Body:
       Rogue: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32672,7 +32672,7 @@ Body:
       Hunter: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32711,7 +32711,7 @@ Body:
       Hunter: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32754,7 +32754,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32795,7 +32795,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32835,7 +32835,7 @@ Body:
       BardDancer: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32874,7 +32874,7 @@ Body:
       Crusader: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32914,7 +32914,7 @@ Body:
       Crusader: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -32959,7 +32959,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -32980,7 +32980,7 @@ Body:
       SuperNovice: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33000,7 +33000,7 @@ Body:
       Rogue: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33021,7 +33021,7 @@ Body:
       SuperNovice: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33046,7 +33046,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33069,7 +33069,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33091,7 +33091,7 @@ Body:
       StarGladiator: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33120,7 +33120,7 @@ Body:
       SoulLinker: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33141,7 +33141,7 @@ Body:
       Monk: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33162,7 +33162,7 @@ Body:
     Gender: Male
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33183,7 +33183,7 @@ Body:
     Gender: Female
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33211,7 +33211,7 @@ Body:
       Swordman: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33232,7 +33232,7 @@ Body:
       Blacksmith: true
     Locations:
       Right_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33253,7 +33253,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33273,7 +33273,7 @@ Body:
       Assassin: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33293,7 +33293,7 @@ Body:
       Blacksmith: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33314,7 +33314,7 @@ Body:
       Knight: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33340,7 +33340,7 @@ Body:
       Wizard: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33361,7 +33361,7 @@ Body:
       Ninja: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33385,7 +33385,7 @@ Body:
       Rogue: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33405,7 +33405,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33425,7 +33425,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33445,7 +33445,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33466,7 +33466,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -33486,7 +33486,7 @@ Body:
       Gunslinger: true
     Locations:
       Both_Hand: true
-    WeaponLevel: 4
+    WeaponLevel: 5
     EquipLevelMin: 230
     Refineable: true
     Flags:

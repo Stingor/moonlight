@@ -522,3 +522,140 @@ Body:
                 Price: 2000
                 Material: Enriched_Elunium
                 BreakingRate: 10000
+  # Moonlight : une arme de niveau 5 se raffine exactement comme une arme de
+  # niveau 4 (palier recopié de db/pre-re/refine.yml).
+  - Group: Weapon
+    Levels:
+      - Level: 5
+        RefineLevels:
+          - Level: 1
+            Bonus: 700
+            Chances:
+              - Type: Normal
+                Rate: 10000
+                Price: 20000
+                Material: Oridecon
+              - Type: Enriched
+                Rate: 10000
+                Price: 2000
+                Material: Enriched_Oridecon
+          - Level: 2
+            Bonus: 1400
+            Chances:
+              - Type: Normal
+                Rate: 10000
+                Price: 20000
+                Material: Oridecon
+              - Type: Enriched
+                Rate: 10000
+                Price: 2000
+                Material: Enriched_Oridecon
+          - Level: 3
+            Bonus: 2100
+            Chances:
+              - Type: Normal
+                Rate: 10000
+                Price: 20000
+                Material: Oridecon
+              - Type: Enriched
+                Rate: 10000
+                Price: 2000
+                Material: Enriched_Oridecon
+          - Level: 4
+            Bonus: 2800
+            Chances:
+              - Type: Normal
+                Rate: 10000
+                Price: 20000
+                Material: Oridecon
+              - Type: Enriched
+                Rate: 10000
+                Price: 2000
+                Material: Enriched_Oridecon
+          - Level: 5
+            Bonus: 3500
+            RandomBonus: 1300
+            Chances:
+              - Type: Normal
+                Rate: 6000
+                Price: 20000
+                Material: Oridecon
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 9000
+                Price: 2000
+                Material: Enriched_Oridecon
+                BreakingRate: 10000
+          - Level: 6
+            Bonus: 4200
+            RandomBonus: 2600
+            Chances:
+              - Type: Normal
+                Rate: 4000
+                Price: 20000
+                Material: Oridecon
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 7000
+                Price: 2000
+                Material: Enriched_Oridecon
+                BreakingRate: 10000
+          - Level: 7
+            Bonus: 4900
+            RandomBonus: 3900
+            Chances:
+              - Type: Normal
+                Rate: 4000
+                Price: 20000
+                Material: Oridecon
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 7000
+                Price: 2000
+                Material: Enriched_Oridecon
+                BreakingRate: 10000
+          - Level: 8
+            Bonus: 5600
+            RandomBonus: 5200
+            BlacksmithBlessingAmount: 1
+            Chances:
+              - Type: Normal
+                Rate: 2000
+                Price: 20000
+                Material: Oridecon
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 4000
+                Price: 2000
+                Material: Enriched_Oridecon
+                BreakingRate: 10000
+          - Level: 9
+            Bonus: 6300
+            RandomBonus: 6500
+            BlacksmithBlessingAmount: 2
+            Chances:
+              - Type: Normal
+                Rate: 2000
+                Price: 20000
+                Material: Oridecon
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 4000
+                Price: 2000
+                Material: Enriched_Oridecon
+                BreakingRate: 10000
+          - Level: 10
+            Bonus: 7000
+            RandomBonus: 7800
+            BlacksmithBlessingAmount: 4
+            Chances:
+              - Type: Normal
+                Rate: 1000
+                Price: 20000
+                Material: Oridecon
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 2000
+                Price: 2000
+                Material: Enriched_Oridecon
+                BreakingRate: 10000

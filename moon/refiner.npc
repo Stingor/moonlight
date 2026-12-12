@@ -539,7 +539,8 @@ F_MarcelRefineCost:
 		case 1: setarray getarg(1), Phracon, 50, 7; break;       // arme lv1
 		case 2: setarray getarg(1), Emveretarcon, 200, 6; break; // arme lv2
 		case 3: setarray getarg(1), Oridecon, 5000, 5; break;    // arme lv3
-		case 4: setarray getarg(1), Oridecon, 20000, 4; break;   // arme lv4
+		case 4:                                                  // arme lv4
+		case 5: setarray getarg(1), Oridecon, 20000, 4; break;   // arme lv5, comme lv4
 		default: setarray getarg(1), Elunium, 2000, 4; break;    // armure
 	}
 	return;

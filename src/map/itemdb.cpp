@@ -1200,6 +1200,7 @@ void ItemDatabase::loadingFinished(){
 						sell = buy / 20u;
 						break;
 					case 4:
+					case 5: // Moonlight: level 5 is priced like level 4.
 						// 8 000 000z base + 10 000z/atk + 150 000z/slot  |  sell = buy / 100
 						buy  = 8000000u + item->atk * 10000u + item->slots * 150000u;
 						sell = buy / 100u;

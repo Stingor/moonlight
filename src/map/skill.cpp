@@ -10720,6 +10720,9 @@ void skill_repairweapon( map_session_data& sd, int32 idx ){
 		ITEMID_ORIDECON_STONE,
 #ifdef RENEWAL
 		0
+#else
+		// Moonlight: level 5 weapons are repaired like level 4.
+		ITEMID_ORIDECON_STONE
 #endif
 	};
 	static const t_itemid armor_materials[MAX_ARMOR_LEVEL] = {
@@ -10816,6 +10819,9 @@ void skill_weaponrefine( map_session_data& sd, int32 idx ){
 		ITEMID_ORIDECON,
 #ifdef RENEWAL
 		0
+#else
+		// Moonlight: level 5 weapons are refined like level 4.
+		ITEMID_ORIDECON
 #endif
 	};
 

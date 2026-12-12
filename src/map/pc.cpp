@@ -1719,7 +1719,7 @@ uint8 pc_isequip( const map_session_data* sd, int32 n )
 		if (sd->status.base_level >= 90 && item->equip & EQP_HELM)
 			return ITEM_EQUIP_ACK_OK; //Can equip all helms
 
-		if (sd->status.base_level >= 96 && item->equip & EQP_ARMS && item->type == IT_WEAPON && item->weapon_level == 4)
+		if (sd->status.base_level >= 96 && item->equip & EQP_ARMS && item->type == IT_WEAPON && item->weapon_level >= 4) // Moonlight: level 5 counts as level 4
 			switch (item->subtype) { //In weapons, the look determines type of weapon.
 				case W_DAGGER: //All level 4 - Daggers
 				case W_1HSWORD: //All level 4 - 1H Swords

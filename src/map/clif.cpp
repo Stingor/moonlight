@@ -16714,6 +16714,9 @@ void clif_item_refine_list( map_session_data& sd ){
 	refine_item[2] = refine_item[3] = pc_search_inventory( &sd, ITEMID_ORIDECON );
 #ifdef RENEWAL
 	refine_item[4] = -1;
+#else
+	// Moonlight: level 5 weapons are refined with Oridecon, like level 4.
+	refine_item[4] = refine_item[3];
 #endif
 
 	int32 count = 0;
