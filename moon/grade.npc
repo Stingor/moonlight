@@ -1,7 +1,8 @@
 //===== Moonlight-Destiny ====================================
-//= Grades d'armes : l'amélioration D, C, B, A et l'échange des objets Etel.
+//= Grades d'équipement : l'amélioration D, C, B, A et l'échange des objets Etel.
 //= Échelle pré-renewal (db/import/enchantgrade.yml) : D dès +7, C dès +8,
-//= B dès +9, A dès +10 ; le grade augmente l'ATK de raffinage.
+//= B dès +9, A dès +10 ; le grade augmente l'ATK de raffinage d'une arme,
+//= et éveille les bonus par grade d'une armure qui en porte.
 //============================================================
 
 gon_in,93,20,4	script	Sratos::grade_gon	4_JP_GARM_H,{
@@ -9,12 +10,13 @@ gon_in,93,20,4	script	Sratos::grade_gon	4_JP_GARM_H,{
 	mes .@npc_name$;
 	mes "Bonjour ! Envie de tenter un miracle aujourd'hui ?";
 	next;
-	switch( select( "Améliorer le grade d'une arme", "Échanger des objets Etel", "Qu'est-ce qu'un grade ?" ) ) {
+	switch( select( "Améliorer le grade d'un équipement", "Échanger des objets Etel", "Qu'est-ce qu'un grade ?" ) ) {
 	case 1:
 		mes .@npc_name$;
-		mes "Je ne travaille que les ^0000FFarmes^000000, pas les armures.";
+		mes "Je travaille les ^0000FFarmes^000000, et les ^0000FFarmures^000000";
+		mes "dont la description donne des bonus par grade.";
 		mes "Transférer la magie d'un joyau n'a rien de simple.";
-		mes "Elle peut exploser sur place... et l'arme avec.";
+		mes "Elle peut exploser sur place... et la pièce avec.";
 		next;
 		if( select( "Je tente quand même !", "Je vais réfléchir." ) == 2 ) {
 			mes .@npc_name$;
@@ -35,19 +37,22 @@ gon_in,93,20,4	script	Sratos::grade_gon	4_JP_GARM_H,{
 	case 3:
 		mes .@npc_name$;
 		mes "Le grade se gagne pas à pas : D, puis C, B et enfin A.";
-		mes "Il ne prend que sur une arme, jamais sur une armure,";
+		mes "Il prend sur toute arme, et sur les armures dont";
+		mes "la description donne des ^0000FF[Bonus by Grade]^000000,";
 		mes "et seulement si elle est assez raffinée :";
 		mes "^0000FF+7^000000 pour D, ^0000FF+8^000000 pour C,";
 		mes "^0000FF+9^000000 pour B, ^0000FF+10^000000 pour A.";
-		mes "Attention : une réussite ramène l'arme à ^FF0000+0^000000,";
+		mes "Attention : une réussite ramène la pièce à ^FF0000+0^000000,";
 		mes "il faudra la raffiner de nouveau pour le grade suivant.";
 		next;
 		mes .@npc_name$;
-		mes "Chaque grade renforce l'ATK que donne le raffinage :";
+		mes "Sur une arme, chaque grade renforce l'ATK du raffinage :";
 		mes "+10 % en D, +30 % en C, +50 % en B, +100 % en A.";
+		mes "Une armure, elle, gagne les bonus que sa description";
+		mes "annonce pour chaque grade, et ils s'additionnent.";
 		next;
 		mes .@npc_name$;
-		mes "Avec un seul joyau, un échec détruit l'arme.";
+		mes "Avec un seul joyau, un échec détruit la pièce.";
 		mes "Avec la mise forte, cinq fois plus chère, elle ne risque rien.";
 		mes "La Poussière d'Etel bénie ajoute 1 % de chance par dose, jusqu'à 10.";
 		close;
@@ -55,6 +60,6 @@ gon_in,93,20,4	script	Sratos::grade_gon	4_JP_GARM_H,{
 	end;
 
 OnInit:
-	setunittitle getnpcid(0), "<Grades d'armes>";
+	setunittitle getnpcid(0), "<Grades d'équipement>";
 	end;
 }

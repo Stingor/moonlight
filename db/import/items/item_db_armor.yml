@@ -35220,7 +35220,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -35241,7 +35241,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -35262,7 +35262,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -35285,7 +35285,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -35307,7 +35307,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -35329,7 +35329,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Refineable: true
     Script: |
@@ -35350,7 +35350,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Script: |
       bonus2 bAddClass,Class_All,7;
@@ -35363,7 +35363,7 @@ Body:
     Slots: 1
     Locations:
       Left_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Script: |
       bonus2 bAddClass,Class_All,7;
@@ -35376,7 +35376,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Script: |
       bonus bMatkRate,7;
@@ -35389,7 +35389,7 @@ Body:
     Slots: 1
     Locations:
       Left_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 210
     Script: |
       bonus bMatkRate,7;
@@ -35404,7 +35404,7 @@ Body:
     Slots: 1
     Locations:
       Head_Top: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 150
     Refineable: true
     Gradable: true
@@ -35451,7 +35451,7 @@ Body:
     Slots: 1
     Locations:
       Head_Top: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 150
     Refineable: true
     Gradable: true
@@ -35502,7 +35502,7 @@ Body:
     Slots: 1
     Locations:
       Head_Top: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 150
     Refineable: true
     Gradable: true
@@ -35551,7 +35551,7 @@ Body:
     Slots: 1
     Locations:
       Head_Top: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 150
     Refineable: true
     Gradable: true
@@ -35602,7 +35602,7 @@ Body:
       Crusader: true
     Locations:
       Left_Hand: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -35956,7 +35956,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Script: |
@@ -35977,7 +35977,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Script: |
@@ -35999,7 +35999,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Script: |
@@ -36020,7 +36020,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Gradable: true
@@ -36071,7 +36071,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Gradable: true
@@ -36121,7 +36121,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Gradable: true
@@ -36172,7 +36172,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Gradable: true
@@ -36223,7 +36223,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Gradable: true
@@ -36274,7 +36274,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Refineable: true
     Gradable: true
@@ -36326,7 +36326,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
   - Id: 490132
     AegisName: Signet_Of_Pow_Star
@@ -36337,7 +36337,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Trade:
       NoDrop: true
@@ -36358,7 +36358,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Trade:
       NoDrop: true
@@ -36379,7 +36379,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Trade:
       NoDrop: true
@@ -36400,7 +36400,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Trade:
       NoDrop: true
@@ -36421,7 +36421,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Trade:
       NoDrop: true
@@ -36442,7 +36442,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 240
     Trade:
       NoDrop: true
@@ -36464,7 +36464,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -36491,7 +36491,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -36518,7 +36518,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -36547,7 +36547,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -36575,7 +36575,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -36603,7 +36603,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Gradable: true
@@ -36633,7 +36633,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36664,7 +36664,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36694,7 +36694,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36717,7 +36717,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36741,7 +36741,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36764,7 +36764,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36789,7 +36789,7 @@ Body:
     Slots: 1
     Locations:
       Left_Hand: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     View: 1
@@ -36815,7 +36815,7 @@ Body:
     Slots: 1
     Locations:
       Left_Hand: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     View: 1
@@ -36871,7 +36871,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36899,7 +36899,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36926,7 +36926,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36951,7 +36951,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -36976,7 +36976,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -37002,7 +37002,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Script: |
@@ -37029,7 +37029,7 @@ Body:
     Slots: 1
     Locations:
       Left_Hand: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     View: 1
@@ -37055,7 +37055,7 @@ Body:
     Slots: 1
     Locations:
       Left_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Script: |
       bonus2 bAddClass,Class_All,8;
@@ -37068,7 +37068,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Script: |
       bonus2 bAddClass,Class_All,8;
@@ -37081,7 +37081,7 @@ Body:
     Slots: 1
     Locations:
       Left_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Script: |
       bonus bMatkRate,8;
@@ -37094,7 +37094,7 @@ Body:
     Slots: 1
     Locations:
       Right_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Script: |
       bonus bMatkRate,8;
@@ -37109,7 +37109,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -37140,7 +37140,7 @@ Body:
     Slots: 1
     Locations:
       Armor: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -37170,7 +37170,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -37199,7 +37199,7 @@ Body:
     Slots: 1
     Locations:
       Shoes: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -37227,7 +37227,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -37255,7 +37255,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 230
     Refineable: true
     Flags:
@@ -37298,7 +37298,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
     Script: |
@@ -37327,7 +37327,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
     Script: |
@@ -37356,7 +37356,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
     Script: |
@@ -37386,7 +37386,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
     Script: |
@@ -37416,7 +37416,7 @@ Body:
     Slots: 1
     Locations:
       Left_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Trade:
       NoDrop: true
@@ -37436,7 +37436,7 @@ Body:
     Slots: 1
     Locations:
       Left_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Trade:
       NoDrop: true
@@ -37456,7 +37456,7 @@ Body:
     Slots: 1
     Locations:
       Left_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Trade:
       NoDrop: true
@@ -37476,7 +37476,7 @@ Body:
     Slots: 1
     Locations:
       Left_Accessory: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Trade:
       NoDrop: true
@@ -37498,7 +37498,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
     Trade:
@@ -37534,7 +37534,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
     Trade:
@@ -37570,7 +37570,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
     Trade:
@@ -37607,7 +37607,7 @@ Body:
     Slots: 1
     Locations:
       Garment: true
-    ArmorLevel: 1
+    ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
     Trade:

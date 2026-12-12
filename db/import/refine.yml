@@ -389,3 +389,136 @@ Header:
 #            Chances:
 #              - Type: Enriched
 #                Rate: 3500
+
+# Moonlight : une armure de niveau 2 se raffine exactement comme une armure de
+# niveau 1 (palier recopié de db/pre-re/refine.yml).
+Body:
+  - Group: Armor
+    Levels:
+      - Level: 2
+        RefineLevels:
+          - Level: 1
+            Bonus: 70
+            Chances:
+              - Type: Normal
+                Rate: 10000
+                Price: 2000
+                Material: Elunium
+              - Type: Enriched
+                Rate: 10000
+                Price: 2000
+                Material: Enriched_Elunium
+          - Level: 2
+            Bonus: 140
+            Chances:
+              - Type: Normal
+                Rate: 10000
+                Price: 2000
+                Material: Elunium
+              - Type: Enriched
+                Rate: 10000
+                Price: 2000
+                Material: Enriched_Elunium
+          - Level: 3
+            Bonus: 210
+            Chances:
+              - Type: Normal
+                Rate: 10000
+                Price: 2000
+                Material: Elunium
+              - Type: Enriched
+                Rate: 10000
+                Price: 2000
+                Material: Enriched_Elunium
+          - Level: 4
+            Bonus: 280
+            Chances:
+              - Type: Normal
+                Rate: 10000
+                Price: 2000
+                Material: Elunium
+              - Type: Enriched
+                Rate: 10000
+                Price: 2000
+                Material: Enriched_Elunium
+          - Level: 5
+            Bonus: 350
+            Chances:
+              - Type: Normal
+                Rate: 6000
+                Price: 2000
+                Material: Elunium
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 9000
+                Price: 2000
+                Material: Enriched_Elunium
+                BreakingRate: 10000
+          - Level: 6
+            Bonus: 420
+            Chances:
+              - Type: Normal
+                Rate: 4000
+                Price: 2000
+                Material: Elunium
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 7000
+                Price: 2000
+                Material: Enriched_Elunium
+                BreakingRate: 10000
+          - Level: 7
+            Bonus: 490
+            Chances:
+              - Type: Normal
+                Rate: 4000
+                Price: 2000
+                Material: Elunium
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 7000
+                Price: 2000
+                Material: Enriched_Elunium
+                BreakingRate: 10000
+          - Level: 8
+            Bonus: 560
+            BlacksmithBlessingAmount: 1
+            Chances:
+              - Type: Normal
+                Rate: 2000
+                Price: 2000
+                Material: Elunium
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 4000
+                Price: 2000
+                Material: Enriched_Elunium
+                BreakingRate: 10000
+          - Level: 9
+            Bonus: 630
+            BlacksmithBlessingAmount: 2
+            Chances:
+              - Type: Normal
+                Rate: 2000
+                Price: 2000
+                Material: Elunium
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 4000
+                Price: 2000
+                Material: Enriched_Elunium
+                BreakingRate: 10000
+          - Level: 10
+            Bonus: 700
+            BlacksmithBlessingAmount: 4
+            Chances:
+              - Type: Normal
+                Rate: 1000
+                Price: 2000
+                Material: Elunium
+                BreakingRate: 10000
+              - Type: Enriched
+                Rate: 2000
+                Price: 2000
+                Material: Enriched_Elunium
+                BreakingRate: 10000

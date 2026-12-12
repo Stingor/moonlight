@@ -10726,6 +10726,9 @@ void skill_repairweapon( map_session_data& sd, int32 idx ){
 		ITEMID_STEEL,
 #ifdef RENEWAL
 		0
+#else
+		// Moonlight: level 2 armor is repaired with Steel, like level 1.
+		ITEMID_STEEL
 #endif
 	};
 	t_itemid material = 0;
