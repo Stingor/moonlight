@@ -5033,6 +5033,21 @@ BUILDIN_FUNC(clear)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// [Stingor] Une fenetre d'objet (enchantement, reforme, grade, affinage) ouverte
+/// par un PNJ prend la place de son dialogue : celui-ci se ferme en entier.
+/// Les scripts finissent ces ouvertures par `end`, qui n'envoie rien, et le
+/// dialogue restait derriere la fenetre. « Fermer » puis « effacer » le retire,
+/// liste de choix comprise, sans attendre un clic du joueur.
+static void script_close_dialog_for_ui( struct script_state* st, map_session_data& sd ){
+	if( !st->mes_active || st->rid != sd.id ){
+		return;
+	}
+
+	st->mes_active = 0;
+	clif_scriptclose( sd, st->oid );
+	clif_scriptclear( sd, st->oid );
+}
+
 /// Ends the script and displays the button 'close' on the npc dialog.
 /// The dialog is closed when the button is pressed.
 ///
@@ -27274,6 +27289,7 @@ BUILDIN_FUNC(refineui){
 	}
 
 	if( !sd->state.refineui_open ){
+		script_close_dialog_for_ui( st, *sd );
 		clif_refineui_open(sd);
 	}
 
@@ -27778,6 +27794,7 @@ BUILDIN_FUNC( enchantgradeui ){
 		return SCRIPT_CMD_FAILURE;
 	}
 
+	script_close_dialog_for_ui( st, *sd );
 	clif_ui_open( *sd, OUT_UI_ENCHANTGRADE, 0 );
 
 	return SCRIPT_CMD_SUCCESS;
@@ -27960,6 +27977,7 @@ BUILDIN_FUNC(item_reform){
 		return SCRIPT_CMD_FAILURE;
 	}
 
+	script_close_dialog_for_ui( st, *sd );
 	clif_item_reform_open( *sd, item_id );
 
 	return SCRIPT_CMD_SUCCESS;
@@ -27984,6 +28002,7 @@ BUILDIN_FUNC(item_enchant){
 		return SCRIPT_CMD_FAILURE;
 	}
 
+	script_close_dialog_for_ui( st, *sd );
 	clif_enchantwindow_open( *sd, clientLuaIndex );
 
 	return SCRIPT_CMD_SUCCESS;
