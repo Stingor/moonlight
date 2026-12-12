@@ -1091,6 +1091,15 @@ _CONTEXT_TAG_RE = re.compile(
 # reconnaît pas et l'afficherait brut.
 _BROKEN_SPELL_TOKEN_RE = re.compile(
     r"(?<!\[)\[(?:HEAL|RES|BUFF)\]\]|\[\[(?:HEAL|RES|BUFF)\](?!\])", re.IGNORECASE)
+# Jeton inventé (« [[SW]] ») : le PNJ ne connaît que [[HEAL]], [[RES]] et [[BUFF]].
+_UNKNOWN_SPELL_TOKEN_RE = re.compile(r"\[\[(?!(?:HEAL|RES|BUFF)\]\])[^\[\]\n]{1,30}\]\]")
+# Fiche du bloc [JOUEUR] recopiée sans sa balise : « Stingor — High Priest
+# niv.999/80, 993 /557 /489,548 zeny, 12% poids ». Sa queue après « zeny »
+# (poids, voisins) part avec elle jusqu'à la fin de la phrase ou de la ligne.
+_PLAYER_SHEET_ECHO_RE = re.compile(
+    r"[^\s—][^—\n]{0,29}\s+—\s+[^,\n]{1,40}?\s*niv\.\s*\d+\s*/\s*\d+[^\n]*?\bzeny\b"
+    r"(?:,[^\n.!?]*[.!?]?)?\s*",
+    re.IGNORECASE)
 # Gras et italique Markdown, que le chat du jeu affiche en astérisques bruts.
 _MARKDOWN_EMPHASIS_RE = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
 
@@ -1102,13 +1111,15 @@ _SENTENCE_END_RE = re.compile(r"[.!?…]+(?=\s|\||$)")
 
 def _strip_context_echo(text: str) -> str:
     """Retire les balises de contexte recopiées et le gras Markdown."""
-    sans_balise = _BROKEN_SPELL_TOKEN_RE.sub("", _CONTEXT_TAG_RE.sub("", text))
+    sans_balise = _CONTEXT_TAG_RE.sub("", text)
+    for parasite in (_PLAYER_SHEET_ECHO_RE, _BROKEN_SPELL_TOKEN_RE, _UNKNOWN_SPELL_TOKEN_RE):
+        sans_balise = parasite.sub("", sans_balise)
     if sans_balise != text:
         # « le statut d'[MÉMOIRE] alors » laisse une élision sans mot derrière.
         sans_balise = re.sub(r"\b(?:d|l|j|qu)['’]\s+", "", sans_balise, flags=re.IGNORECASE)
         # Seules la virgule et le point se collent au mot ; « : ! ? » gardent
         # l'espace de la typographie française.
-        sans_balise = re.sub(r"\s+([,.])", r"\1", sans_balise)
+        sans_balise = re.sub(r"\s+([,.)])", r"\1", sans_balise)
     text = _MARKDOWN_EMPHASIS_RE.sub(lambda m: m.group(1) or m.group(2), sans_balise)
     # Une astérisque restée seule (italique ouvert jamais fermé) : le chat du jeu
     # n'en fait rien d'autre qu'un caractère parasite.
