@@ -32573,8 +32573,6 @@ Body:
     Weight: 500
     Defense: 8
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Head_Top: true
     EquipLevelMin: 200
@@ -32599,8 +32597,6 @@ Body:
     Weight: 500
     Defense: 8
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Head_Top: true
     EquipLevelMin: 200
@@ -32625,8 +32621,6 @@ Body:
     Weight: 500
     Defense: 8
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Head_Top: true
     EquipLevelMin: 200
@@ -32728,8 +32722,6 @@ Body:
     Weight: 100
     Jobs:
       Assassin: true
-    Classes:
-      Fourth: true
     Locations:
       Head_Low: true
     EquipLevelMin: 200
@@ -32776,8 +32768,6 @@ Body:
     Weight: 100
     Jobs:
       Priest: true
-    Classes:
-      Fourth: true
     Locations:
       Head_Low: true
     EquipLevelMin: 200
@@ -32794,8 +32784,6 @@ Body:
     Weight: 100
     Jobs:
       Sage: true
-    Classes:
-      Fourth: true
     Locations:
       Head_Low: true
     EquipLevelMin: 200
@@ -32812,8 +32800,6 @@ Body:
     Weight: 100
     Jobs:
       BardDancer: true
-    Classes:
-      Fourth: true
     Locations:
       Head_Low: true
     EquipLevelMin: 200
@@ -32830,8 +32816,6 @@ Body:
     Weight: 100
     Jobs:
       KagerouOboro: true
-    Classes:
-      Third: true
     Locations:
       Head_Low: true
     EquipLevelMin: 200
@@ -33112,8 +33096,6 @@ Body:
     Type: Armor
     Weight: 1000
     Defense: 12
-    Classes:
-      Fourth: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33184,8 +33166,6 @@ Body:
     Slots: 1
     Jobs:
       Knight: true
-    Classes:
-      Fourth: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33216,8 +33196,6 @@ Body:
     Slots: 1
     Jobs:
       KagerouOboro: true
-    Classes:
-      Third: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33248,8 +33226,6 @@ Body:
     Slots: 1
     Jobs:
       Knight: true
-    Classes:
-      Fourth: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33281,8 +33257,6 @@ Body:
     Slots: 1
     Jobs:
       Alchemist: true
-    Classes:
-      Fourth: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33313,8 +33287,6 @@ Body:
     Slots: 1
     Jobs:
       BardDancer: true
-    Classes:
-      Fourth: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33347,8 +33319,6 @@ Body:
     Slots: 1
     Jobs:
       SuperNovice: true
-    Classes:
-      Fourth: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33379,8 +33349,6 @@ Body:
     Slots: 1
     Jobs:
       KagerouOboro: true
-    Classes:
-      Third: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33411,8 +33379,6 @@ Body:
     Slots: 1
     Jobs:
       Wizard: true
-    Classes:
-      Fourth: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -33567,8 +33533,6 @@ Body:
     Weight: 100
     Jobs:
       Knight: true
-    Classes:
-      Fourth: true
     Locations:
       Head_Low: true
     EquipLevelMin: 200
@@ -33660,8 +33624,6 @@ Body:
     Type: Armor
     Weight: 600
     Defense: 6
-    Classes:
-      Fourth: true
     Locations:
       Shoes: true
     EquipLevelMin: 200
@@ -33694,8 +33656,6 @@ Body:
     Weight: 600
     Defense: 6
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Shoes: true
     EquipLevelMin: 200
@@ -33868,8 +33828,6 @@ Body:
     Type: Armor
     Weight: 400
     Defense: 6
-    Classes:
-      Fourth: true
     Locations:
       Garment: true
     EquipLevelMin: 200
@@ -39713,8 +39671,6 @@ Body:
     Type: Armor
     Weight: 100
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Left_Accessory: true
     EquipLevelMin: 200
@@ -39736,8 +39692,6 @@ Body:
     Type: Armor
     Weight: 100
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Left_Accessory: true
     EquipLevelMin: 200
@@ -39756,8 +39710,6 @@ Body:
     Name: Celestial Ring
     Type: Armor
     Weight: 100
-    Classes:
-      Fourth: true
     Locations:
       Both_Accessory: true
     EquipLevelMin: 200
@@ -39776,8 +39728,6 @@ Body:
     Type: Armor
     Weight: 100
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Both_Accessory: true
     EquipLevelMin: 200
@@ -39796,8 +39746,6 @@ Body:
     Type: Armor
     Weight: 100
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Both_Accessory: true
     EquipLevelMin: 200
@@ -39816,8 +39764,6 @@ Body:
     Slots: 1
     Jobs:
       Priest: true
-    Classes:
-      Fourth: true
     Locations:
       Left_Accessory: true
     EquipLevelMin: 200
@@ -39892,8 +39838,6 @@ Body:
     Type: Armor
     Weight: 100
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Both_Accessory: true
     EquipLevelMin: 200
@@ -39908,8 +39852,6 @@ Body:
     Type: Armor
     Weight: 100
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Both_Accessory: true
     EquipLevelMin: 200
@@ -39926,8 +39868,6 @@ Body:
     Type: Armor
     Weight: 100
     Slots: 1
-    Classes:
-      Fourth: true
     Locations:
       Both_Accessory: true
     EquipLevelMin: 200

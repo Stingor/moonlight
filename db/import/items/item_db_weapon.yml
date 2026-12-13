@@ -25990,8 +25990,6 @@ Body:
     Slots: 1
     Jobs:
       Alchemist: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26016,8 +26014,6 @@ Body:
     Slots: 1
     Jobs:
       Alchemist: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26073,8 +26069,6 @@ Body:
     Slots: 1
     Jobs:
       Rogue: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26099,8 +26093,6 @@ Body:
     Slots: 1
     Jobs:
       Assassin: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26124,8 +26116,6 @@ Body:
     Slots: 1
     Jobs:
       Rogue: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26149,8 +26139,6 @@ Body:
     Slots: 1
     Jobs:
       KagerouOboro: true
-    Classes:
-      Third: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26174,8 +26162,6 @@ Body:
     Slots: 1
     Jobs:
       Blacksmith: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26234,8 +26220,6 @@ Body:
     Slots: 1
     Jobs:
       Crusader: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26260,8 +26244,6 @@ Body:
     Slots: 1
     Jobs:
       Crusader: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26284,8 +26266,6 @@ Body:
     Slots: 1
     Jobs:
       Crusader: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26309,8 +26289,6 @@ Body:
     Slots: 1
     Jobs:
       Sage: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26335,8 +26313,6 @@ Body:
     Slots: 1
     Jobs:
       Sage: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26360,8 +26336,6 @@ Body:
     Slots: 1
     Jobs:
       Sage: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26385,8 +26359,6 @@ Body:
     Slots: 1
     Jobs:
       StarGladiator: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26492,8 +26464,6 @@ Body:
     Slots: 1
     Jobs:
       Priest: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26542,8 +26512,6 @@ Body:
     Slots: 1
     Jobs:
       Wizard: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26567,8 +26535,6 @@ Body:
     Slots: 1
     Jobs:
       SuperNovice: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26592,8 +26558,6 @@ Body:
     Slots: 1
     Jobs:
       SoulLinker: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26617,8 +26581,6 @@ Body:
     Slots: 1
     Jobs:
       Priest: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26688,8 +26650,6 @@ Body:
     Slots: 1
     Jobs:
       Monk: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26714,8 +26674,6 @@ Body:
     Slots: 1
     Jobs:
       Monk: true
-    Classes:
-      Fourth: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -26773,8 +26731,6 @@ Body:
     Slots: 1
     Jobs:
       BardDancer: true
-    Classes:
-      Fourth: true
     Gender: Male
     Locations:
       Right_Hand: true
@@ -26800,8 +26756,6 @@ Body:
     Slots: 1
     Jobs:
       BardDancer: true
-    Classes:
-      Fourth: true
     Gender: Male
     Locations:
       Right_Hand: true
@@ -26860,8 +26814,6 @@ Body:
     Slots: 1
     Jobs:
       BardDancer: true
-    Classes:
-      Fourth: true
     Gender: Female
     Locations:
       Right_Hand: true
@@ -26887,8 +26839,6 @@ Body:
     Slots: 1
     Jobs:
       BardDancer: true
-    Classes:
-      Fourth: true
     Gender: Female
     Locations:
       Right_Hand: true
@@ -26949,8 +26899,6 @@ Body:
     Slots: 1
     Jobs:
       Knight: true
-    Classes:
-      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -27006,8 +26954,6 @@ Body:
     Slots: 1
     Jobs:
       Assassin: true
-    Classes:
-      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -27069,8 +27015,6 @@ Body:
     Slots: 1
     Jobs:
       Blacksmith: true
-    Classes:
-      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -28083,8 +28027,6 @@ Body:
     Slots: 1
     Jobs:
       Knight: true
-    Classes:
-      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -28110,8 +28052,6 @@ Body:
     Slots: 1
     Jobs:
       Wizard: true
-    Classes:
-      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -28135,8 +28075,6 @@ Body:
     Slots: 1
     Jobs:
       Wizard: true
-    Classes:
-      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -28183,8 +28121,6 @@ Body:
     Slots: 1
     Jobs:
       KagerouOboro: true
-    Classes:
-      Third: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -28230,8 +28166,6 @@ Body:
     Slots: 1
     Jobs:
       Hunter: true
-    Classes:
-      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -28257,8 +28191,6 @@ Body:
     Slots: 1
     Jobs:
       Hunter: true
-    Classes:
-      Fourth: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -28323,8 +28255,6 @@ Body:
     Slots: 1
     Jobs:
       Rebellion: true
-    Classes:
-      Third: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -28353,8 +28283,6 @@ Body:
     Range: 9
     Jobs:
       Rebellion: true
-    Classes:
-      Third: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -34972,8 +34900,6 @@ Body:
     Slots: 1
     Jobs:
       Rebellion: true
-    Classes:
-      Third: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
