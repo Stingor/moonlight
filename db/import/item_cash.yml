@@ -3964,7 +3964,7 @@ Body:
       # - Item: C_ML_KA_EW  # Id: 2020001 | ViewID = 20001 - s'affiche mais n'est pas d'image de colection ou de sprite item sol/sac
       # - Item: C_ML_Archangel_Wing  # Id: 2100049 | ViewID = 49 - s'affiche mais n'est pas d'image de colection ou de sprite item sol/sac
       - Item: C_ML_C_Rotating_Gears  # Id: 2100094 | ViewID = 94
-      - Item: C_ML_C_Snow_Powder  # Id: 2100100 | ViewID = 100
+      # - Item: C_ML_C_Snow_Powder  # Id: 2100100 | ViewID = 100 -- retiré : le sprite de la cape 100 est un sac à dos à tête de cochon, sans rapport avec Snow Powder (480097, en vente, est l'effet de neige)
       - Item: C_ML_2022RTC_V_Coat3  # Id: 2100141 | ViewID = 141
       - Item: C_ML_2022RTC_V_Coat2  # Id: 2100142 | ViewID = 142
       - Item: C_ML_2022RTC_V_Coat1  # Id: 2100143 | ViewID = 143
