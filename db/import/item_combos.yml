@@ -9875,3 +9875,1282 @@ Body:
     Script: |
       bonus2 bMagicAddClass,Class_All,5;
       bonus bVariableCastrate,-20;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Caster_1
+    Script: |
+      bonus bVariableCastrate,-15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_S_Delay
+    Script: |
+      bonus bDelayrate,-15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Speed_1
+    Script: |
+      bonus bAspdRate,10;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Speed_2
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,10;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Caster_2
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,10;
+  - Combos:
+      - Combo:
+          - Thanos_Helm_2
+          - Thanos_Sword_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bAddSize,Size_All,10;
+      bonus2 bSkillAtk,"GN_CARTCANNON",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_2
+          - Thanos_Bow_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bAddRace,RC_Formless,10;
+      bonus2 bAddRace,RC_Undead,10;
+      bonus2 bAddRace,RC_Brute,10;
+      bonus2 bAddRace,RC_Plant,10;
+      bonus2 bAddRace,RC_Insect,10;
+      bonus2 bAddRace,RC_Fish,10;
+      bonus2 bAddRace,RC_Demon,10;
+      bonus2 bAddRace,RC_DemiHuman,10;
+      bonus2 bAddRace,RC_Angel,10;
+      bonus2 bAddRace,RC_Dragon,10;
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_2
+          - Thanos_Violin_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus bLongAtkRate,10;
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_2
+          - Thanos_Whip_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus bLongAtkRate,10;
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_3
+          - Thanos_Staff_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bMagicAddRace,RC_Plant,10;
+      bonus2 bMagicAddRace,RC_Undead,10;
+      bonus2 bMagicAddRace,RC_Formless,10;
+      bonus2 bMagicAddRace,RC_Angel,10;
+      bonus2 bMagicAddRace,RC_Dragon,10;
+      bonus2 bMagicAddRace,RC_Fish,10;
+      bonus2 bMagicAddRace,RC_Insect,10;
+      bonus2 bMagicAddRace,RC_Brute,10;
+      bonus2 bMagicAddRace,RC_Demon,10;
+      bonus2 bMagicAddRace,RC_DemiHuman,10;
+      bonus2 bSkillAtk,"SO_VARETYR_SPEAR",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_3
+          - Thanos_Rod_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bMagicAddSize,Size_All,10;
+      bonus2 bSkillAtk,"WL_CRIMSONROCK",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_3
+          - Thanos_Dagger_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bMagicAtkEle,Ele_All,10;
+      bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_4
+          - Thanos_Katar_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus bDelayrate,-10;
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_4
+          - Thanos_Knuckle_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"SR_TIGERCANNON",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm_4
+          - Thanos_Hammer_AD
+    Script: |
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bAddSize,Size_All,10;
+      bonus2 bMagicAddSize,Size_All,10;
+      bonus2 bSkillAtk,"AB_DUPLELIGHT_MELEE",10*(.@r_weapon/2);
+      bonus2 bSkillAtk,"AB_DUPLELIGHT_MAGIC",10*(.@r_weapon/2);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_AB1
+          - Adulter_F_Wand
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      bonus2 bMagicAtkEle,Ele_Holy,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"AB_ADORAMUS",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_AB1
+          - Vivatus_F_Wand
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      bonus2 bMagicAtkEle,Ele_Holy,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"AB_ADORAMUS",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_AB2
+          - Adulter_F_Bible
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"AB_DUPLELIGHT_MELEE",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"AB_DUPLELIGHT_MAGIC",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_AB2
+          - Vivatus_F_Bible
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"AB_DUPLELIGHT_MELEE",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"AB_DUPLELIGHT_MAGIC",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SC1
+          - Adulter_F_Dagger
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SC_FATALMENACE",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SC1
+          - Vivatus_F_Dagger
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SC_FATALMENACE",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SC2
+          - Adulter_F_C_Bow
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SC_TRIANGLESHOT",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SC2
+          - Vivatus_F_C_Bow
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SC_TRIANGLESHOT",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RA1
+          - Adulter_F_Ballista
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RA_ARROWSTORM",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RA1
+          - Vivatus_F_Ballista
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RA_ARROWSTORM",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RA2
+          - Adulter_F_A_Bow
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RA_AIMEDBOLT",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RA2
+          - Vivatus_F_A_Bow
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RA_AIMEDBOLT",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_LG1
+          - Adulter_F_G_Sword
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      bonus2 bMagicAtkEle,Ele_Holy,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"LG_RAYOFGENESIS",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_LG1
+          - Vivatus_F_G_Sword
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      bonus2 bMagicAtkEle,Ele_Holy,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"LG_RAYOFGENESIS",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_LG2
+          - Adulter_F_G_Spear
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"LG_OVERBRAND",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_LG2
+          - Vivatus_F_G_Spear
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"LG_OVERBRAND",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_GC1
+          - Adulter_F_Katar
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_GC1
+          - Vivatus_F_Katar
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_GC2
+          - Adulter_F_Cakram
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_GC2
+          - Vivatus_F_Cakram
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RK1
+          - Adulter_F_T_Sword
+    Script: |
+      bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-500;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RK_IGNITIONBREAK",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"RK_WINDCUTTER",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RK1
+          - Vivatus_F_T_Sword
+    Script: |
+      bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-1000;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RK_IGNITIONBREAK",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"RK_WINDCUTTER",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RK2
+          - Adulter_F_Lance
+    Script: |
+      bonus2 bSkillCooldown,"RK_HUNDREDSPEAR",-200;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RK_HUNDREDSPEAR",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RK2
+          - Vivatus_F_Lance
+    Script: |
+      bonus2 bSkillCooldown,"RK_HUNDREDSPEAR",-500;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RK_HUNDREDSPEAR",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_WM1
+          - Adulter_F_Harp
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WM_METALICSOUND",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_WM1
+          - Adulter_F_Ribbon
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WM_METALICSOUND",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_WM1
+          - Vivatus_F_Harp
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WM_METALICSOUND",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_WM1
+          - Vivatus_F_Ribbon
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WM_METALICSOUND",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_WM2
+          - Adulter_F_Violin
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_WM2
+          - Adulter_F_C_Rope
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_WM2
+          - Vivatus_F_Violin
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_WM2
+          - Vivatus_F_C_Rope
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_NC1
+          - Adulter_F_Axe
+    Script: |
+      bonus bLongAtkRate,10;
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"NC_AXETORNADO",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"NC_AXEBOOMERANG",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_NC1
+          - Vivatus_F_Axe
+    Script: |
+      bonus bLongAtkRate,10;
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"NC_AXETORNADO",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"NC_AXEBOOMERANG",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_NC2
+          - Adulter_F_Mace
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"NC_VULCANARM",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_NC2
+          - Vivatus_F_Mace
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"NC_VULCANARM",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_GN1
+          - Adulter_F_Lapier
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GN_CARTCANNON",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_GN1
+          - Vivatus_F_Lapier
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GN_CARTCANNON",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_GN2
+          - Adulter_F_Hall
+    Script: |
+      bonus2 bSkillCooldown,"GN_CART_TORNADO",-150;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GN_CART_TORNADO",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_GN2
+          - Vivatus_F_Hall
+    Script: |
+      bonus2 bSkillCooldown,"GN_CART_TORNADO",-300;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GN_HELLS_PLANT",15*(.@r_weapon/3);
+      bonus2 bSkillAtk,"GN_CART_TORNADO",5*(.@r_weapon/3);
+      if (getenchantgrade(EQI_HAND_R) >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"GN_HELLS_PLANT",25;
+      }
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_KO1
+          - Adulter_F_Humma
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"KO_HUUMARANKA",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_KO1
+          - Vivatus_F_Humma
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"KO_HUUMARANKA",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_KO2
+          - Adulter_F_C_Humma
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"KO_JYUMONJIKIRI",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_KO2
+          - Vivatus_F_C_Humma
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"KO_JYUMONJIKIRI",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL1
+          - Vivatus_F_Launcher
+    Script: |
+      bonus2 bSkillCooldown,"RL_D_TAIL",-2000;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_D_TAIL",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL1
+          - Adulter_F_Revolver
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_FIREDANCE",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL1
+          - Vivatus_F_Revolver
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_FIREDANCE",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL1
+          - Adulter_F_Rifle
+    Script: |
+      bonus2 bSkillCooldown,"RL_HAMMER_OF_GOD",-10000;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_HAMMER_OF_GOD",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL1
+          - Vivatus_F_Rifle
+    Script: |
+      bonus2 bSkillCooldown,"RL_HAMMER_OF_GOD",-10000;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_HAMMER_OF_GOD",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL1
+          - Adulter_F_Launcher
+    Script: |
+      bonus2 bSkillCooldown,"RL_D_TAIL",-2000;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_D_TAIL",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL2
+          - Adulter_F_Shotgun
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_S_STORM",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL2
+          - Vivatus_F_Shotgun
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_S_STORM",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL2
+          - Adulter_F_Gatling
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_R_TRIP",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_RL2
+          - Vivatus_F_Gatling
+    Script: |
+      bonus bLongAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RL_R_TRIP",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SP1
+          - Adulter_F_S_Stick
+    Script: |
+      bonus2 bMagicAtkEle,Ele_All,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SP_SPA",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"SP_SWHOO",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SP1
+          - Vivatus_F_S_Stick
+    Script: |
+      bonus2 bMagicAtkEle,Ele_All,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SP_SPA",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"SP_SWHOO",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SP2
+          - Adulter_F_D_Wand
+    Script: |
+      bonus2 bSkillCooldown,"SP_SOULCURSE",-2000;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SP_CURSEEXPLOSION",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SP2
+          - Vivatus_F_D_Wand
+    Script: |
+      bonus2 bSkillCooldown,"SP_SOULCURSE",-2000;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SP_CURSEEXPLOSION",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SJ1
+          - Adulter_F_Moon_B
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SJ_FULLMOONKICK",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"SJ_NEWMOONKICK",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SJ1
+          - Vivatus_F_Moon_B
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SJ_FULLMOONKICK",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"SJ_NEWMOONKICK",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SJ2
+          - Adulter_F_Star_B
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SJ_FALLINGSTAR_ATK",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"SJ_FALLINGSTAR_ATK2",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Viva_Adul_Hat_SJ2
+          - Vivatus_F_Star_B
+    Script: |
+      bonus bShortAtkRate,10;
+      .@r_weapon = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SJ_FALLINGSTAR_ATK",5*(.@r_weapon/3);
+      bonus2 bSkillAtk,"SJ_FALLINGSTAR_ATK2",5*(.@r_weapon/3);
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Vit_1
+    Script: |
+      bonus bVit,15;
+  - Combos:
+      - Combo:
+          - Thanos_Helm2_LT
+          - Thanos_Sword_AD
+    Script: |
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bSkillAtk,"GN_CARTCANNON",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm2_LT
+          - Thanos_Violin_AD
+    Script: |
+      bonus bLongAtkRate,15;
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm2_LT
+          - Thanos_Whip_AD
+    Script: |
+      bonus bLongAtkRate,15;
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm2_LT
+          - Thanos_Bow_AD
+    Script: |
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bAddRace,RC_Player_Human,-15;
+      bonus2 bAddRace,RC_Player_Doram,-15;
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm3_LT
+          - Thanos_Dagger_AD
+    Script: |
+      bonus2 bMagicAtkEle,Ele_All,15;
+      bonus2 bSkillAtk,"SO_PSYCHIC_WAVE",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm3_LT
+          - Thanos_Staff_AD
+    Script: |
+      bonus2 bMagicAddRace,RC_Plant,15;
+      bonus2 bMagicAddRace,RC_Undead,15;
+      bonus2 bMagicAddRace,RC_Formless,15;
+      bonus2 bMagicAddRace,RC_Angel,15;
+      bonus2 bMagicAddRace,RC_Dragon,15;
+      bonus2 bMagicAddRace,RC_Fish,15;
+      bonus2 bMagicAddRace,RC_Insect,15;
+      bonus2 bMagicAddRace,RC_Brute,15;
+      bonus2 bMagicAddRace,RC_Demon,15;
+      bonus2 bMagicAddRace,RC_DemiHuman,15;
+      bonus2 bSkillAtk,"SO_VARETYR_SPEAR",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm3_LT
+          - Thanos_Rod_AD
+    Script: |
+      bonus2 bMagicAddSize,Size_All,15;
+      bonus2 bSkillAtk,"WL_CRIMSONROCK",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm4_LT
+          - Thanos_Knuckle_AD
+    Script: |
+      bonus bMaxHPrate,15;
+      bonus2 bSkillAtk,"SR_TIGERCANNON",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm4_LT
+          - Thanos_Hammer_AD
+    Script: |
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bMagicAddSize,Size_All,15;
+      bonus2 bSkillAtk,"AB_DUPLELIGHT_MELEE",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+      bonus2 bSkillAtk,"AB_DUPLELIGHT_MAGIC",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Thanos_Helm4_LT
+          - Thanos_Katar_AD
+    Script: |
+      bonus bDelayrate,-15;
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",12*(getequiprefinerycnt(EQI_HAND_R)/2);
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Gray_W_Pendant
+    Script: |
+      bonus bAtkRate,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Gray_W_Ring
+    Script: |
+      bonus bAtkRate,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Gray_W_Earing
+    Script: |
+      bonus bMatkRate,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Gray_W_Necklace
+    Script: |
+      bonus bMatkRate,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Gray_W_Suits
+          - Gray_W_Manteau
+          - Gray_W_Boots
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,20;
+      bonus2 bResEff,Eff_Freeze,10000;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Gray_W_Robe
+          - Gray_W_Muffler
+          - Gray_W_Shoes
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,20;
+      bonus2 bResEff,Eff_Freeze,10000;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Str_1
+    Script: |
+      bonus bStr,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Agi_1
+    Script: |
+      bonus bAgi,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Int_1
+    Script: |
+      bonus bInt,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Dex_1
+    Script: |
+      bonus bDex,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_luk_1
+    Script: |
+      bonus bLuk,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Str_2
+    Script: |
+      bonus bPow,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Vit_2
+    Script: |
+      bonus bSta,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Agi_2
+    Script: |
+      bonus bWis,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Int_2
+    Script: |
+      bonus bSpl,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Dex_2
+    Script: |
+      bonus bCon,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_luk_2
+    Script: |
+      bonus bCrt,15;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Def_1
+    Script: |
+      bonus bDef,30;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Mdef_1
+    Script: |
+      bonus bMdef,30;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Robust_1
+    Script: |
+      bonus bBaseAtk,BaseLevel;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Robust_2
+    Script: |
+      bonus bMatk,BaseLevel;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_War_2
+    Script: |
+      bonus2 bIgnoreDefRaceRate,RC_All,50;
+  - Combos:
+      - Combo:
+          - Wild_Beast
+          - Wolf_Orb_Mag_2
+    Script: |
+      bonus2 bIgnoreMdefRaceRate,RC_All,50;
+  - Combos:
+      - Combo:
+          - Poenetentia_B_Crown
+          - Poenitentia_Ensis
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bShortAtkRate,15;
+      bonus2 bSkillAtk,"RK_STORMBLAST",8*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_B_Crown
+          - Poenitentia_Catapulta
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bLongAtkRate,15;
+      bonus2 bSkillAtk,"RK_HUNDREDSPEAR",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_B_Crown
+          - Poenitentia_Hasta
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bShortAtkRate,15;
+      bonus2 bSkillAtk,"LG_OVERBRAND",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_B_Crown
+          - Poenitentia_Liber
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bShortAtkRate,15;
+      bonus bCritical,3*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_V_Crown
+          - Poenitentia_Manus
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bPAtk,10;
+      bonus2 bSkillAtk,"GC_ROLLINGCUTTER",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_V_Crown
+          - Poenitentia_Mucro
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bCritAtkRate,20;
+      bonus2 bSkillAtk,"GC_CROSSIMPACT",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_V_Crown
+          - Poenetentia_Dilacero
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bPAtk,10;
+      bonus2 bSkillAtk,"SC_FATALMENACE",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_V_Crown
+          - Poenitentia_Caestus
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bShortAtkRate,15;
+      bonus2 bSkillAtk,"SR_TIGERCANNON",8*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_V_Crown
+          - Poenitentia_Ungula
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bLongAtkRate,15;
+      bonus2 bSkillAtk,"SR_RAMPAGEBLASTER",8*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_D_Crown
+          - Poenitentia_Tenon
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bLongAtkRate,15;
+      bonus2 bSkillAtk,"SC_TRIANGLESHOT",8*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_D_Crown
+          - Poenitentia_Nervus
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bLongAtkRate,15;
+      bonus2 bSkillAtk,"RA_AIMEDBOLT",8*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_D_Crown
+          - Poenetentia_Attendo
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bLongAtkRate,15;
+      bonus2 bSkillAtk,"RA_ARROWSTORM",8*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_D_Crown
+          - Poenetentia_Vatia
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bLongAtkRate,15;
+      bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Remorse_Crown
+          - Poenitentia_Clava
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bPAtk,10;
+      bonus2 bSkillAtk,"NC_VULCANARM",12*(.@r/2);
+      bonus2 bSkillAtk,"NC_ARMSCANNON",12*(.@r/2);
+  - Combos:
+      - Combo:
+          - Remorse_Crown
+          - Poenitentia_Pendulus
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bPAtk,10;
+      bonus2 bSkillAtk,"GN_CART_TORNADO",12*(.@r/2);
+  - Combos:
+      - Combo:
+          - Remorse_Crown
+          - Poenitentia_Ligula
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bPAtk,10;
+      bonus2 bSkillAtk,"GN_CARTCANNON",12*(.@r/2);
+  - Combos:
+      - Combo:
+          - Remorse_Crown
+          - Poenitentia_Ascia
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bPAtk,10;
+      bonus2 bSkillAtk,"NC_AXETORNADO",12*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_H_Crown
+          - Poenitentia_Gladius
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillCooldown,"LG_RAYOFGENESIS",-1000;
+      bonus2 bSkillAtk,"LG_RAYOFGENESIS",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_H_Crown
+          - Poenitentia_Crystallum
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillCooldown,"AB_ADORAMUS",-1000;
+      bonus2 bSkillAtk,"AB_ADORAMUS",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_H_Crown
+          - Poenitentia_Chorda
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bSMatk,10;
+      bonus2 bSkillAtk,"WM_REVERBERATION",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Poenetentia_H_Crown
+          - Poenitentia_Flagellum
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus bSMatk,10;
+      bonus2 bSkillAtk,"WM_REVERBERATION",10*(.@r/2);
+  - Combos:
+      - Combo:
+          - Death_Guidance
+          - aegis_400488
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HEAD_TOP);
+      bonus3 bAutoSpell,"LK_PARRYING",max(getskilllv("LK_PARRYING"),1),10*.@r;
+      bonus3 bAutoSpell,"NPC_VAMPIRE_GIFT",1,10*.@r;
+  - Combos:
+      - Combo:
+          - Death_Guidance
+          - aegis_400489
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HEAD_TOP);
+      bonus3 bAutoSpell,"LK_PARRYING",max(getskilllv("LK_PARRYING"),1),10*.@r;
+      bonus3 bAutoSpell,"NPC_VAMPIRE_GIFT",1,10*.@r;
+  - Combos:
+      - Combo:
+          - Hairband_Of_Asmodeus
+          - Jasper_Crest
+    Script: |
+      bonus2 bSkillCooldown,"RK_IGNITIONBREAK",2500;
+  - Combos:
+      - Combo:
+          - Hairband_Of_Asmodeus_
+          - Jasper_Crest
+    Script: |
+      bonus2 bSkillCooldown,"RK_IGNITIONBREAK",2500;
+  - Combos:
+      - Combo:
+          - New_Wave_Sunglasses
+          - Ghost_Fire
+    Script: |
+      .@a = (readparam(bPow)/18);
+      .@b = (readparam(bSta)/18);
+      .@c = (readparam(bWis)/18);
+      .@d = (readparam(bSpl)/18);
+      .@e = (readparam(bCon)/18);
+      .@f = (readparam(bCrt)/18);
+      bonus2 bAddRace,RC_All,7*.@a;
+      bonus2 bMagicAddRace,RC_All,7*.@d;
+      bonus bBaseAtk,60*.@b;
+      bonus bMatk,60*.@c;
+      bonus bAtkRate,4*.@e;
+      bonus bMatkRate,4*.@e;
+      bonus bCritAtkRate,7*.@f;
+      bonus bFixedCast,-50*.@f;
+  - Combos:
+      - Combo:
+          - New_Wave_Sunglasses_
+          - Ghost_Fire
+    Script: |
+      .@a = (readparam(bPow)/18);
+      .@b = (readparam(bSta)/18);
+      .@c = (readparam(bWis)/18);
+      .@d = (readparam(bSpl)/18);
+      .@e = (readparam(bCon)/18);
+      .@f = (readparam(bCrt)/18);
+      bonus2 bAddRace,RC_All,7*.@a;
+      bonus2 bMagicAddRace,RC_All,7*.@d;
+      bonus bBaseAtk,60*.@b;
+      bonus bMatk,60*.@c;
+      bonus bAtkRate,4*.@e;
+      bonus bMatkRate,4*.@e;
+      bonus bCritAtkRate,7*.@f;
+      bonus bFixedCast,-50*.@f;
+  - Combos:
+      - Combo:
+          - Shadow_Booster_
+          - TwinCannon_LT_TW
+    Script: |
+      bonus bDelayrate,-5;
+      bonus bAspd,1;
+      bonus bFixedCast,-100;
+      bonus bLongAtkRate,10;
+      bonus bShortAtkRate,10;
+      bonus bPAtk,5;
+      bonus bPerfectHitAddRate,10;
+  - Combos:
+      - Combo:
+          - Star_Cluster_Of_Sta3
+          - Astraea_Helm_LT
+    Script: |
+      bonus2 bSubSize,Size_Medium,15;
+      if (readparam(bSta)>=90) {
+         bonus bLongAtkDef,10;
+         bonus bNearAtkDef,-10;
+      }
+  - Combos:
+      - Combo:
+          - Star_Cluster_Of_Wis3
+          - Astraea_Helm_LT
+    Script: |
+      bonus2 bMagicSubSize,Size_All,15;
+      if (readparam(bWis)>=90) {
+         bonus bLongAtkDef,-10;
+         bonus bNearAtkDef,10;
+      }
+  - Combos:
+      - Combo:
+          - Sunglasses
+          - Mob_Scarf_LT
+    Script: |
+      .@a = (readparam(bStr)+readparam(bLuk))/80;
+      .@b = (readparam(bAgi)+readparam(bVit))/80;
+      .@c = (readparam(bInt)+readparam(bDex))/80;
+      .@d = (readparam(bPow)+readparam(bCrt))/60;
+      .@e = (readparam(bSpl)+readparam(bCon))/60;
+      .@f = (readparam(bSta)+readparam(bWis))/60;
+      bonus2 bSubRace,RC_DemiHuman,((2*.@b)+2);
+      bonus2 bSubRace,RC_Player_Doram,((2*.@b)+2);
+      bonus2 bSubRace,RC_Player_Human,((2*.@b)+2);
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bMagicAddRace,RC_All,15;
+      bonus2 bAddClass,Class_All,5*.@a;
+      bonus bCritical,5*.@a;
+      bonus bCritAtkRate,15*.@a;
+      bonus bMatk,150*.@c;
+      bonus bFixedCast,-((100*.@c)+(100*.@e));
+      bonus bHealPower,10*.@c;
+      bonus bAspdRate,7*.@b;
+      bonus bMaxHPrate,7*.@b;
+      bonus bBaseAtk,120*.@d;
+      bonus bCRate,7*.@d;
+      bonus2 bMagicAddClass,Class_All,7*.@e;
+      bonus bShortAtkRate,15*.@f;
+      bonus bLongAtkRate,15*.@f;
+      bonus2 bMagicAtkEle,Ele_All,15*.@f;
+  - Combos:
+      - Combo:
+          - Sunglasses_
+          - Mob_Scarf_LT
+    Script: |
+      .@a = (readparam(bStr)+readparam(bLuk))/80;
+      .@b = (readparam(bAgi)+readparam(bVit))/80;
+      .@c = (readparam(bInt)+readparam(bDex))/80;
+      .@d = (readparam(bPow)+readparam(bCrt))/60;
+      .@e = (readparam(bSpl)+readparam(bCon))/60;
+      .@f = (readparam(bSta)+readparam(bWis))/60;
+      bonus2 bSubRace,RC_DemiHuman,((2*.@b)+2);
+      bonus2 bSubRace,RC_Player_Doram,((2*.@b)+2);
+      bonus2 bSubRace,RC_Player_Human,((2*.@b)+2);
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bMagicAddRace,RC_All,15;
+      bonus2 bAddClass,Class_All,5*.@a;
+      bonus bCritical,5*.@a;
+      bonus bCritAtkRate,15*.@a;
+      bonus bMatk,150*.@c;
+      bonus bFixedCast,-((100*.@c)+(100*.@e));
+      bonus bHealPower,10*.@c;
+      bonus bAspdRate,7*.@b;
+      bonus bMaxHPrate,7*.@b;
+      bonus bBaseAtk,120*.@d;
+      bonus bCRate,7*.@d;
+      bonus2 bMagicAddClass,Class_All,7*.@e;
+      bonus bShortAtkRate,15*.@f;
+      bonus bLongAtkRate,15*.@f;
+      bonus2 bMagicAtkEle,Ele_All,15*.@f;
+  - Combos:
+      - Combo:
+          - Glasses
+          - Mob_Scarf_LT
+    Script: |
+      .@a = (readparam(bStr)+readparam(bLuk))/80;
+      .@b = (readparam(bAgi)+readparam(bVit))/80;
+      .@c = (readparam(bInt)+readparam(bDex))/80;
+      .@d = (readparam(bPow)+readparam(bCrt))/60;
+      .@e = (readparam(bSpl)+readparam(bCon))/60;
+      .@f = (readparam(bSta)+readparam(bWis))/60;
+      bonus2 bSubRace,RC_DemiHuman,((2*.@b)+2);
+      bonus2 bSubRace,RC_Player_Doram,((2*.@b)+2);
+      bonus2 bSubRace,RC_Player_Human,((2*.@b)+2);
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bMagicAddRace,RC_All,15;
+      bonus2 bAddClass,Class_All,5*.@a;
+      bonus bCritical,5*.@a;
+      bonus bCritAtkRate,15*.@a;
+      bonus bMatk,150*.@c;
+      bonus bFixedCast,-((100*.@c)+(100*.@e));
+      bonus bHealPower,10*.@c;
+      bonus bAspdRate,7*.@b;
+      bonus bMaxHPrate,7*.@b;
+      bonus bBaseAtk,120*.@d;
+      bonus bCRate,7*.@d;
+      bonus2 bMagicAddClass,Class_All,7*.@e;
+      bonus bShortAtkRate,15*.@f;
+      bonus bLongAtkRate,15*.@f;
+      bonus2 bMagicAtkEle,Ele_All,15*.@f;
+  - Combos:
+      - Combo:
+          - Glasses_
+          - Mob_Scarf_LT
+    Script: |
+      .@a = (readparam(bStr)+readparam(bLuk))/80;
+      .@b = (readparam(bAgi)+readparam(bVit))/80;
+      .@c = (readparam(bInt)+readparam(bDex))/80;
+      .@d = (readparam(bPow)+readparam(bCrt))/60;
+      .@e = (readparam(bSpl)+readparam(bCon))/60;
+      .@f = (readparam(bSta)+readparam(bWis))/60;
+      bonus2 bSubRace,RC_DemiHuman,((2*.@b)+2);
+      bonus2 bSubRace,RC_Player_Doram,((2*.@b)+2);
+      bonus2 bSubRace,RC_Player_Human,((2*.@b)+2);
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bMagicAddRace,RC_All,15;
+      bonus2 bAddClass,Class_All,5*.@a;
+      bonus bCritical,5*.@a;
+      bonus bCritAtkRate,15*.@a;
+      bonus bMatk,150*.@c;
+      bonus bFixedCast,-((100*.@c)+(100*.@e));
+      bonus bHealPower,10*.@c;
+      bonus bAspdRate,7*.@b;
+      bonus bMaxHPrate,7*.@b;
+      bonus bBaseAtk,120*.@d;
+      bonus bCRate,7*.@d;
+      bonus2 bMagicAddClass,Class_All,7*.@e;
+      bonus bShortAtkRate,15*.@f;
+      bonus bLongAtkRate,15*.@f;
+      bonus2 bMagicAtkEle,Ele_All,15*.@f;
+  - Combos:
+      - Combo:
+          - Handiness_Telescope_LT
+          - Rescue_whistle_LT
+    Script: |
+      bonus bDelayrate,-15;
+      bonus bFixedCast,-200;
+      bonus2 bSkillCooldown,"NV_FIRSTAID",5000;
+      bonus5 bAutoSpellOnSkill,"NV_FIRSTAID","MG_SAFETYWALL",5,1000,1;
