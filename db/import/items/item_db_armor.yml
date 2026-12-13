@@ -34224,7 +34224,7 @@ Body:
       bonus bLongAtkRate,7*(.@r/4);
       bonus bShortAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bAspdRate,5;
@@ -34241,8 +34241,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34271,7 +34271,7 @@ Body:
       bonus bShortAtkRate,7*(.@r/4);
       bonus2 bMagicAtkEle,Ele_Holy,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bAspdRate,5;
             bonus bVariableCastrate,-5;
@@ -34288,8 +34288,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34318,7 +34318,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Ghost,7*(.@r/4);
       bonus2 bMagicAtkEle,Ele_Dark,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bVariableCastrate,-10;
          }
@@ -34334,8 +34334,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34365,7 +34365,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Water,7*(.@r/4);
       bonus2 bMagicAtkEle,Ele_Poison,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bVariableCastrate,-10;
          }
@@ -34381,8 +34381,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34411,7 +34411,7 @@ Body:
       bonus bShortAtkRate,7*(.@r/4);
       bonus2 bMagicAtkEle,Ele_Holy,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bCritical,5;
@@ -34428,8 +34428,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34457,7 +34457,7 @@ Body:
       bonus bLongAtkRate,7*(.@r/4);
       bonus bShortAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bCritical,10;
          }
@@ -34473,8 +34473,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34502,7 +34502,7 @@ Body:
       bonus bLongAtkRate,7*(.@r/4);
       bonus bShortAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bAspdRate,5;
             bonus bCritical,5;
@@ -34519,8 +34519,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34548,7 +34548,7 @@ Body:
       bonus bLongAtkRate,7*(.@r/4);
       bonus bShortAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bAspdRate,5;
             bonus bCritical,5;
@@ -34565,8 +34565,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34593,7 +34593,7 @@ Body:
       bonus2 bAddRace,RC_All,5*(.@r/3);
       bonus bShortAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bAspdRate,10;
          }
@@ -34609,8 +34609,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34638,7 +34638,7 @@ Body:
       bonus bLongAtkRate,7*(.@r/4);
       bonus bShortAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bAspdRate,5;
             bonus bCritical,5;
@@ -34655,8 +34655,8 @@ Body:
                bonus bSpl,2;
                bonus bCon,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34684,7 +34684,7 @@ Body:
       bonus bLongAtkRate,7*(.@r/4);
       bonus bShortAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bVariableCastrate,-5;
             bonus bCritical,5;
@@ -34701,8 +34701,8 @@ Body:
                bonus bSpl,2;
                bonus bCon,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34731,7 +34731,7 @@ Body:
       bonus bLongAtkRate,7*(.@r/4);
       bonus2 bMagicAtkEle,Ele_All,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bVariableCastrate,-10;
          }
@@ -34747,8 +34747,8 @@ Body:
                bonus bSpl,2;
                bonus bCon,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34777,7 +34777,7 @@ Body:
       bonus bLongAtkRate,7*(.@r/4);
       bonus2 bMagicAtkEle,Ele_All,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bVariableCastrate,-5;
@@ -34794,8 +34794,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34822,7 +34822,7 @@ Body:
       bonus2 bAddRace,RC_All,5*(.@r/3);
       bonus bShortAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bVariableCastrate,-5;
@@ -34839,8 +34839,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34867,7 +34867,7 @@ Body:
       bonus2 bMagicAddRace,RC_All,5*(.@r/3);
       bonus2 bMagicAtkEle,Ele_All,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bVariableCastrate,-10;
          }
@@ -34883,8 +34883,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34914,7 +34914,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Ghost,7*(.@r/4);
       bonus2 bMagicAtkEle,Ele_Neutral,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bVariableCastrate,-5;
@@ -34931,8 +34931,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -34962,7 +34962,7 @@ Body:
       bonus2 bMagicAtkEle,Ele_Ghost,7*(.@r/4);
       bonus2 bMagicAtkEle,Ele_Neutral,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bVariableCastrate,-5;
             bonus bCritical,5;
@@ -34979,8 +34979,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -35007,7 +35007,7 @@ Body:
       bonus2 bAddRace,RC_All,5*(.@r/3);
       bonus bLongAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bAspdRate,5;
@@ -35024,8 +35024,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -35052,7 +35052,7 @@ Body:
       bonus2 bAddRace,RC_All,5*(.@r/3);
       bonus bLongAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bAspdRate,5;
@@ -35069,8 +35069,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -35097,7 +35097,7 @@ Body:
       bonus2 bAddRace,RC_All,5*(.@r/3);
       bonus bLongAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bAspdRate,5;
@@ -35114,8 +35114,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -35142,7 +35142,7 @@ Body:
       bonus2 bAddRace,RC_All,5*(.@r/3);
       bonus bLongAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bAspdRate,5;
@@ -35159,8 +35159,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -35187,7 +35187,7 @@ Body:
       bonus2 bAddRace,RC_All,5*(.@r/3);
       bonus bLongAtkRate,7*(.@r/4);
       if (.@r>=7) {
-         bonus bRes,50;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
          if (.@r>=9) {
             bonus bDelayrate,-5;
             bonus bAspdRate,5;
@@ -35204,8 +35204,8 @@ Body:
                bonus bPow,2;
                bonus bSpl,2;
                if (.@g>=ENCHANTGRADE_A) {
-                  bonus bMRes,50;
-                  bonus bRes,50;
+                  bonus3 bSubRace,RC_All,7,BF_WEAPON;
+                  bonus3 bSubRace,RC_All,9,BF_MAGIC;
                }
             }
          }
@@ -37939,7 +37939,7 @@ Body:
       bonus2 bSubSize,Size_All,2*(.@r/4);
       if (.@r>=7) {
          bonus bMaxHPrate,7;
-         bonus bMRes,20;
+         bonus3 bSubRace,RC_All,4,BF_MAGIC;
          if (.@r>=9) {
             bonus bVariableCastrate,-15;
             if (.@r>=11) {
@@ -37952,8 +37952,8 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bRes,30;
-         bonus bMRes,30;
+         bonus3 bSubRace,RC_All,6,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bPow,5;
             bonus bSpl,5;
@@ -40070,7 +40070,7 @@ Body:
       bonus2 bAddRace,RC_Player_Doram,.@f;
       bonus2 bAddRace,RC_Player_Human,.@f;
       bonus2 bAddRace,RC_All,.@h;
-      bonus bRes,.@h;
+      bonus3 bSubRace,RC_All,.@h/5,BF_WEAPON;
       bonus bPow,.@g;
       bonus bPAtk,.@g;
   - Id: 410340
@@ -40300,7 +40300,7 @@ Body:
       bonus2 bAddEle,Ele_Earth,(readparam(bInt)/20)*2;
       bonus2 bAddEle,Ele_Fire,(readparam(bDex)/20)*2;
       bonus2 bAddEle,Ele_Wind,(readparam(bLuk)/20)*2;
-      bonus bMRes,.@b;
+      bonus3 bSubRace,RC_All,.@b/5,BF_MAGIC;
       bonus bCon,.@a;
       bonus bPAtk,.@a;
   - Id: 420392
@@ -47650,8 +47650,8 @@ Body:
       Left_Accessory: true
     EquipLevelMin: 200
     Script: |
-      bonus bRes,15;
-      bonus bMres,15;
+      bonus3 bSubRace,RC_All,3,BF_WEAPON;
+      bonus3 bSubRace,RC_All,3,BF_MAGIC;
       bonus bAspdRate,15;
       bonus bDelayrate,-15;
       bonus2 bSubRace,RC_Player_Human,3;
