@@ -1368,6 +1368,32 @@ end;
 	end;
 }
 
+// Part des degats que Betelguese subit reellement, en pourcents (UMOB_DAMAGETAKEN).
+// Le serveur est pre-renewal : la RES et la MRES n'y reduisent aucun degat, l'etoile de
+// resistance et les ames passent donc par ce levier, qui agit sur tous les types d'attaque.
+// - Chaque phase pose NPC_RELIEVE_ON 9 (90 % de reduction), comme Naght Sieger.
+// - Mode 2 (breche du 75e) : moitie des degats restants, soit 95 % de reduction en tout.
+// - Etoile de resistance : l'effet qu'avaient les +300 RES par etoile sous la formule renewal,
+//   rapporte a la RES de base de 500 du boss.
+// - Chaque ame en vie retire encore 10 % des degats restants.
+function	script	ctower_apply_damagetaken	{
+	.@gid = getarg(0);
+	if( !unitexists(.@gid) ) return;
+	.@hard_mode_damagetaken_pct = 50;
+	setarray .@res_star_damagetaken_pct[0], 100, 84, 74, 68, 63, 60;
+	.@soul_damagetaken_pct = 90;
+
+	.@damagetaken_pct = 100;
+	if( get_instance_var("mode") >= 2 )
+		.@damagetaken_pct = .@hard_mode_damagetaken_pct;
+	.@damagetaken_pct = .@damagetaken_pct * .@res_star_damagetaken_pct[get_instance_var("RES")] / 100;
+	.@soul_count = mobcount(get_instance_var("map$"), instance_npcname("#ctower_skill_soul") + "::OnSkillDead");
+	for( .@i = 0; .@i < .@soul_count; ++.@i )
+		.@damagetaken_pct = .@damagetaken_pct * .@soul_damagetaken_pct / 100;
+	setunitdata .@gid, UMOB_DAMAGETAKEN, max(1, .@damagetaken_pct);
+	return;
+}
+
 //= Calculate Stats
 function	script	ctower_calc_stats	{
 	.@gid = getarg(0);
@@ -1375,15 +1401,15 @@ function	script	ctower_calc_stats	{
 		getunitdata .@gid,.@data;
 		.@HP = get_instance_var("HP");
 		.@ATK = get_instance_var("ATK");
-		.@RES = get_instance_var("RES");
 		if( .@HP ){
 			.@MOB_HP = min(33344528, .@data[UMOB_MAXHP] + (5001679 * .@HP));
 			setunitdata .@gid,UMOB_MAXHP,.@MOB_HP;
 			setunitdata .@gid,UMOB_HP,.@MOB_HP;
 			set_instance_var("BOSS_HP", .@MOB_HP);
 		}
-		if( .@ATK ){
-			
+		// Les valeurs de base se relevent meme sans etoile d'attaque : les phases suivantes
+		// et le retour a l'arene repartent d'elles.
+		{
 			.@MOB_ATK = min(65000, .@data[UMOB_ATKMIN] + (5000 * .@ATK));
 			.@MOB_ATK2 = min(65000, .@data[UMOB_ATKMAX] + (5000 * .@ATK));
 			
@@ -1419,14 +1445,7 @@ function	script	ctower_calc_stats	{
 			set_instance_var("BOSS_DEX", .@DEX);
 			set_instance_var("BOSS_LUK", .@LUK);
 		}
-		if( .@RES ) {
-			.@RES = .@data[UMOB_RES] + (300 * .@RES);
-			.@MRES = .@data[UMOB_MRES] + (300 * .@MRES);
-			setunitdata .@gid,UMOB_RES,.@RES;
-			setunitdata .@gid,UMOB_MRES,.@MRES;
-			set_instance_var("BOSS_RES",.@RES);
-			set_instance_var("BOSS_MRES",.@MRES);
-		}
+		ctower_apply_damagetaken(.@gid);
 	}
 	return;
 }
@@ -1436,6 +1455,8 @@ function	script	ctower_revert_stats	{
 	if( unitexists(.@gid) ) {
 		setunitdata .@gid, UMOB_ATKMIN, get_instance_var("BOSS_ATK");
 		setunitdata .@gid, UMOB_ATKMAX, get_instance_var("BOSS_ATK2");
+		setunitdata .@gid, UMOB_MATKMIN, get_instance_var("BOSS_MATK");
+		setunitdata .@gid, UMOB_MATKMAX, get_instance_var("BOSS_MATK2");
 		setunitdata .@gid, UMOB_STR, get_instance_var("BOSS_STR");
 		setunitdata .@gid, UMOB_AGI, get_instance_var("BOSS_AGI");
 		setunitdata .@gid, UMOB_VIT, get_instance_var("BOSS_VIT");
@@ -1487,7 +1508,7 @@ OnFirstPhase:
 	.@event$ = instance_npcname(strnpcinfo(0)) + "::OnBossKill";
 	monster .@map$,156,85,"Betelguese",20994,1,.@event$;
 	set_instance_var("gid",$@mobid[0]);
-    unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",10;
+    unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",9;
     ctower_calc_stats($@mobid[0]);
 	instance_event("#ctower_party_check","OnCheck",false);
 	instance_event("#ctower_check_area","OnCheck",false);
@@ -1560,7 +1581,7 @@ OnSecondPhaseTalk:
 	instance_enable("#ctower_betel_1",false);
 	monster .@map$, 156, 80,"Betelguese", 20994, 1, .@event$;
 	set_instance_var("gid",$@mobid[0]);
-    unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",10;
+    unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",9;
     ctower_calc_stats($@mobid[0]);
 	ctower_recalc_stats($@mobid[0],1);
 	instance_event(strnpcinfo(0),"OnSecondPhaseCheck",false);
@@ -1624,7 +1645,7 @@ OnThirdPhaseTalk:
 	instance_enable("#ctower_betel_2",false);
 	monster .@map$,156,80,"Betelguese",20994,1,.@event$;
 	set_instance_var("gid",$@mobid[0]);
-    unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",10;
+    unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",9;
     ctower_calc_stats($@mobid[0]);
 	ctower_recalc_stats($@mobid[0],2);
 end;
@@ -1847,19 +1868,14 @@ function	SafeSkill	{
 	.@map$ = get_instance_var("map$");
 	.@event$ = instance_npcname(strnpcinfo(0)) + "::OnSkillDead";
 	monster .@map$,rand(148,163),rand(74,101),"Betelguese's Soul",20995,2,.@event$;
-	getunitdata .@gid,.@data;
-	setunitdata .@gid,UMOB_RES,.@data[UMOB_RES] + 100;
-	setunitdata .@gid,UMOB_MRES,.@data[UMOB_MRES] + 100;
+	ctower_apply_damagetaken(.@gid);
 	mapannounce .@map$,"Betelguese reproduced his soul and spread it all over the place. Betelguese resistance rises as much as the number of souls around the area.",bc_blue;
 	return;
 }
 
+// L'ame qui meurt n'est deja plus comptee : sa part de protection tombe aussitot.
 OnSkillDead:
-	.@gid = get_instance_var("gid");
-	if ( !unitexists(.@gid) ) end;
-	getunitdata .@gid,.@data;
-	setunitdata .@gid,UMOB_RES,.@data[UMOB_RES] - 50;
-	setunitdata .@gid,UMOB_MRES,.@data[UMOB_MRES] - 50;
+	ctower_apply_damagetaken(get_instance_var("gid"));
 end;
 }
 
@@ -1879,8 +1895,10 @@ OnTimer5000:
 		end;
 	}
 	getunitdata .@gid,.@data;
-	//RECO * 2% (MAX_HP)
-	.@HEAL = (.@data[UMOB_MAXHP]/100) * (get_instance_var("RECO") * 2);
+	// 0,2 % des PV max par etoile de recuperation, toutes les 5 s. Au-dela, le soin
+	// rattrape ce qu'un groupe inflige a travers la reduction de 90 a 95 % du boss.
+	.@heal_per_mille_per_star = 2;
+	.@HEAL = (.@data[UMOB_MAXHP]/1000) * (get_instance_var("RECO") * .@heal_per_mille_per_star);
 	setunitdata .@gid,UMOB_HP,.@data[UMOB_HP] + .@HEAL;
 	initnpctimer;
 end;

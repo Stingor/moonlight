@@ -312,17 +312,13 @@ OnInstanceInit:
 		5,
 		8;
 
-	// boss res by mode (custom, unknown value)
-	setarray 'mode_res[0],
-		0,
+	// Part des degats que le boss subit, en pourcents (UMOB_DAMAGETAKEN), par mode.
+	// La RES et la MRES n'agissent pas en pre-renewal : ce levier reprend l'effet qu'avaient
+	// les RES/MRES 0/100/200 du boss sous la formule renewal (1 - 0,8 x RES / (RES + 400)).
+	setarray 'mode_damagetaken[0],
 		100,
-		200;
-
-	// boss mres by mode (custom, unknown value)
-	setarray 'mode_mres[0],
-		0,
-		100,
-		200;
+		84,
+		73;
 
 	// [1/value] chance to activate the event from airshipD_DE_BERSERKAIZER by mode every 1s
 	setarray 'rate_event_2[0],
@@ -1068,8 +1064,7 @@ OnStart:
 	unitskilluseid 'boss_id, 771, 'mode_boss_relieve[ 'mode ];	// NPC_RELIEVE_ON
 	setunitdata 'boss_id, UMOB_MAXHP, 'boss_hp;
 	setunitdata 'boss_id, UMOB_HP, 'boss_hp;
-	setunitdata 'boss_id, UMOB_RES, 'mode_res[ 'mode ];
-	setunitdata 'boss_id, UMOB_MRES, 'mode_mres[ 'mode ];
+	setunitdata 'boss_id, UMOB_DAMAGETAKEN, 'mode_damagetaken[ 'mode ];
 
 	initnpctimer;
 	donpcevent instance_npcname("airshipD_hp_regen") + "::OnStart";
@@ -1479,8 +1474,6 @@ OnTimer5000:
 		// unitskilluseid 'boss_id, "DE_BERSERKAIZER",1;	// only used to display the effect
 	// }
 	// setunitdata 'boss_id, UMOB_HP, 'boss_hp;
-	// setunitdata 'boss_id, UMOB_RES, 'mode_res[ 'mode ];
-	// setunitdata 'boss_id, UMOB_MRES, 'mode_mres[ 'mode ];
 	end;
 OnStop:
 	stopnpctimer;
