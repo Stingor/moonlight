@@ -24856,7 +24856,7 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 170
     Refineable: true
-    Script: ".@r = getrefine(); bonus bBaseAtk,4*.@r; bonus2 bSkillAtk,\"RG_BACKSTAP\",40; if (.@r>=9) {} if (getallrefine() >= 22) bonus2 bSkillUseSPrate,\"RG_BACKSTAP\",10;\n"
+    Script: ".@r = getrefine(); bonus bBaseAtk,4*.@r; bonus2 bSkillAtk,\"RG_BACKSTAP\",40; if (.@r>=9) bonus2 bSkillAtk,\"RG_BACKSTAP\",30; if (getallrefine() >= 22) bonus2 bSkillUseSPrate,\"RG_BACKSTAP\",10;\n"
   - Id: 28768
     AegisName: Platinum_Dagger
     Name: Platinum Dagger
@@ -28715,6 +28715,8 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bAddRace,RC_Undead,25;
+         bonus2 bMagicAddRace,RC_Undead,25;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             bonus2 bAddClass,Class_All,7;
@@ -29590,6 +29592,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"GS_DESPERADO",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
