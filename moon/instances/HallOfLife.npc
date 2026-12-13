@@ -13,7 +13,9 @@
 //=   (MVP niveau 275) : phase 1 de 8,3 M (barriere 1) a 16,7 M (barriere 20),
 //=   phase 2 de 5,2 M a 13,6 M, au lieu de 500 M a 1,45 G ;
 //= - plus de reduction des degats (UMOB_DAMAGETAKEN, 99 % hors groggy) :
-//=   jamais porte ici ; plus de RES/MRES (inertes en pre-re) ;
+//=   jamais porte ici, ni le Relieve (-90 %) des niveaux 4+ ; plus de
+//=   RES/MRES (inertes en pre-re) ;
+//= - portails violets : 20 % des PV max par niveau, plafonne a 90 % ;
 //= - barriere : la Protection est retiree puis rendue avec sa nouvelle
 //=   pierre (modifyequipitem n'existe pas ici) ;
 //= - plus de desactivation des "Dimension Prison#2" amont, absents ici ;
@@ -485,16 +487,12 @@ OnGroggy:
 	setunitdata 'boss_gid, UMOB_DMGIMMUNE, false;
 	// Groggy suspends both normal attacks and the Garden mob-skill schedule.
 	setunitdata 'boss_gid, UMOB_MODE, ('boss_mode | MD_NOCAST) & ~(MD_CANMOVE | MD_CANATTACK | MD_AGGRESSIVE);
-	if ('relieve_level)
-		sc_end SC_RELIEVE_ON, 'boss_gid;
 	unitskilluseid 'boss_gid, "NPC_GROGGY_ON", 10, 'boss_gid, -10000;
 	instance_announce instance_id(), "The illusions collapse. Rigel is groggy and vulnerable for 20 seconds!", BC_MAP, 0xCCFF00;
 	sleep 20000;
 	if ('stage != 1 || !unitexists('boss_gid))
 		end;
 	setunitdata 'boss_gid, UMOB_MODE, 'boss_mode;
-	if ('relieve_level)
-		sc_start SC_RELIEVE_ON, INFINITE_TICK, 'relieve_level, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF | SCSTART_NORATEDEF, 'boss_gid;
 	'groggy = 0;
 	'phantom_entries = 0;
 	initnpctimer instance_npcname("#pn_hol_traps");
@@ -560,28 +558,25 @@ S_StopHazards:
 
 S_ApplyDifficulty:
 	.@phase = getarg(0);
+	// [Stingor] pas de Relieve (-90 % de degats) au-dela du niveau 3 :
+	// les PV sont deja convertis, il decuplait la robustesse de Rigel.
 	if ('level <= 3) {
-		.@relieve = 0;
 		'heal_pct = 4;
 		'sanctuary_interval = 15;
 	}
 	else if ('level < 10) {
-		.@relieve = 9;
 		'heal_pct = 5;
 		'sanctuary_interval = 15;
 	}
 	else if ('level < 15) {
-		.@relieve = 9;
 		'heal_pct = 5;
 		'sanctuary_interval = 10;
 	}
 	else if ('level < 18) {
-		.@relieve = 9;
 		'heal_pct = 7;
 		'sanctuary_interval = 10;
 	}
 	else {
-		.@relieve = 9;
 		'heal_pct = 10;
 		'sanctuary_interval = 7;
 	}
@@ -611,9 +606,6 @@ S_ApplyDifficulty:
 	setunitdata 'boss_gid, UMOB_MATKMIN, min('base_matkmin + .@carried_bonus, 65000);
 	setunitdata 'boss_gid, UMOB_MATKMAX, min('base_matkmax + .@carried_bonus, 65000);
 	'boss_mode = .@data[UMOB_MODE];
-	'relieve_level = .@relieve;
-	if (.@relieve)
-		sc_start SC_RELIEVE_ON, INFINITE_TICK, .@relieve, 10000, SCSTART_NOAVOID | SCSTART_NOTICKDEF | SCSTART_NORATEDEF, 'boss_gid;
 	return;
 }
 
@@ -737,7 +729,9 @@ OnTouch:
 	specialeffect2 EF_ACIDDEMON;
 	pushpc rand(1,7), rand(1,2);
 	if (.@id <= 4) {
-		.@damage = (MaxHp / 5) * 'level;
+		// [Stingor] 20 % des PV max par niveau, plafonne a 90 % : un contact
+		// ne tue plus a coup sur des le niveau 5.
+		.@damage = MaxHp * min(20 * 'level, 90) / 100;
 		if (.@damage >= Hp)
 			unitkill getcharid(3);
 		else
