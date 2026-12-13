@@ -53698,3 +53698,4 @@ Footer:
   - Path: db/import/mobs/garden_of_time_instances.yml
   - Path: db/import/mobs/pets.yml
   - Path: db/import/mobs/jro.yml
+  - Path: db/import/mobs/jro_sans_numero.yml
