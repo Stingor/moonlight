@@ -84,17 +84,16 @@ void SkillBowlingBash::castendDamageId(block_list* src, block_list* target, uint
 	}
 	// Add current target to the list of already hit targets
 	idb_put(bowling_db, target->id, target);
-	// Keep moving target in direction square by square
+	// La cible ne recule pas : seule la case de collision avance, case par case,
+	// dans la direction du coup, et la cible reste sur place.
 	tx = target->x;
 	ty = target->y;
 	for(i=0;i<c;i++) {
-		// Target coordinates (get changed even if knockback fails)
 		tx -= dirx[dir];
 		ty -= diry[dir];
 		// If target cell is a wall then break
 		if(map_getcell(target->m,tx,ty,CELL_CHKWALL))
 			break;
-		skill_blown(src,target,1,dir,BLOWN_NONE);
 
 		int32 count;
 
