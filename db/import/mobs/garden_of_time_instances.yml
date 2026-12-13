@@ -3,7 +3,8 @@
 # rAthena amont n'a que les AegisName. Resistance/MagicResistance (inertes en pre-re) et
 # DamageTaken retires ; HP, DEF, MDEF et EXP convertis par tools/util/re_to_prere_mob.py.
 # Les PV de Rigel (22174, 22175) sont reposes par le script selon le niveau de barriere.
-# Sans drops : patnawa posait nomobloot/nomvploot, la recompense passe par la sortie du Lac.
+# Rigel reste sans drops. Les quatre boss du Lac lachent ceux de Divine Pride (kRO) :
+# le script leve nomobloot pour l'arene finale.
 # Boss du Lac : noms et 22180 (Dragon/Eau 1) d'apres garden_of_time_combat_mob_db.yml.
 Header:
   Type: MOB_DB
@@ -134,6 +135,26 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    Drops:
+      - Item: Energy_Of_Spring
+        Rate: 2000
+      - Item: Energy_Of_Spring
+        Rate: 1000
+      - Item: MD_Hol_Fragment
+        Rate: 1000
+      - Item: Spring_Material_1
+        Rate: 500
+      - Item: Spring_Material_2
+        Rate: 500
+      - Item: Spring_Material_3
+        Rate: 500
+    MvpDrops:
+      - Item: Energy_Of_Spring
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 2500
+      - Item: Magic_Card_Album
+        Rate: 2500
   - Id: 22178
     AegisName: MD_PRI_DRAGON_2
     Name: Coral Marine
@@ -165,6 +186,26 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    Drops:
+      - Item: Energy_Of_Summer
+        Rate: 2000
+      - Item: Energy_Of_Summer
+        Rate: 1000
+      - Item: MD_Hol_Fragment
+        Rate: 1000
+      - Item: Summer_Material_1
+        Rate: 500
+      - Item: Summer_Material_2
+        Rate: 500
+      - Item: Summer_Material_3
+        Rate: 500
+    MvpDrops:
+      - Item: Energy_Of_Summer
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 2500
+      - Item: Magic_Card_Album
+        Rate: 2500
   - Id: 22179
     AegisName: MD_PRI_DRAGON_3
     Name: Maple Tree
@@ -196,6 +237,26 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    Drops:
+      - Item: Energy_Of_Autumn
+        Rate: 2000
+      - Item: Energy_Of_Autumn
+        Rate: 1000
+      - Item: MD_Hol_Fragment
+        Rate: 1000
+      - Item: Autumn_Material_1
+        Rate: 500
+      - Item: Autumn_Material_2
+        Rate: 500
+      - Item: Autumn_Material_3
+        Rate: 500
+    MvpDrops:
+      - Item: Energy_Of_Autumn
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 2500
+      - Item: Magic_Card_Album
+        Rate: 2500
   - Id: 22180
     AegisName: MD_PRI_DRAGON_4
     Name: Monarch Penguin
@@ -227,6 +288,26 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    Drops:
+      - Item: Energy_Of_Winter
+        Rate: 2000
+      - Item: Energy_Of_Winter
+        Rate: 1000
+      - Item: MD_Hol_Fragment
+        Rate: 1000
+      - Item: Winter_Material_1
+        Rate: 500
+      - Item: Winter_Material_2
+        Rate: 500
+      - Item: Winter_Material_3
+        Rate: 500
+    MvpDrops:
+      - Item: Energy_Of_Winter
+        Rate: 5000
+      - Item: Old_Card_Album
+        Rate: 2500
+      - Item: Magic_Card_Album
+        Rate: 2500
   # Lake of Fire : sprite des pieges (MD_MANASTORM), de hayakawakaki/rathena-script-collection
   # (GPL-3.0). Jamais invoque ; Resistance, MagicResistance et DamageTaken retires, HP/DEF/MDEF
   # convertis par tools/util/re_to_prere_mob.py.
