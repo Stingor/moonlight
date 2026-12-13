@@ -1672,6 +1672,9 @@ static bool pc_isItemClass ( const map_session_data* sd, const item_data* item )
 		//items for third classes can be used for all third classes
 		if (item->class_upper&(ITEMJ_THIRD|ITEMJ_THIRD_UPPER|ITEMJ_THIRD_BABY) && sd->class_&JOBL_THIRD)
 			break;
+		//items for fourth classes can be used by all fourth classes
+		if (item->class_upper&ITEMJ_FOURTH && sd->class_&JOBL_FOURTH)
+			break;
 #else
 		//trans. classes (exl. third-trans.)
 		if (item->class_upper&ITEMJ_UPPER && sd->class_&JOBL_UPPER && !(sd->class_&JOBL_THIRD))
