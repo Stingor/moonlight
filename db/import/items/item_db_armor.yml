@@ -33146,8 +33146,8 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bLongAtkRate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,2;
-            bonus bPow,2;
+            bonus2 bAddClass,Class_All,2;
+            bonus bStr,2;
          }
       }
   - Id: 400145
@@ -33177,8 +33177,8 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus2 bMagicAtkEle,Ele_All,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bSMatk,2;
-            bonus bSpl,2;
+            bonus2 bMagicAddClass,Class_All,2;
+            bonus bInt,2;
          }
       }
   - Id: 400146
@@ -33252,8 +33252,8 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bShortAtkRate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,2;
-            bonus bPow,2;
+            bonus2 bAddClass,Class_All,2;
+            bonus bStr,2;
          }
       }
   - Id: 400189
@@ -33274,12 +33274,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bSMatk,1;
-         bonus bSpl,2;
+         bonus2 bMagicAddClass,Class_All,1;
+         bonus bInt,2;
       }
       if (BaseLevel>=230) {
-         bonus bSMatk,2;
-         bonus bSpl,3;
+         bonus2 bMagicAddClass,Class_All,2;
+         bonus bInt,3;
       }
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
@@ -33306,12 +33306,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus bCritical,15;
@@ -33339,12 +33339,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33370,12 +33370,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus bCritical,15;
@@ -33401,12 +33401,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33432,12 +33432,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus bCritical,15;
@@ -33463,12 +33463,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bSMatk,1;
-         bonus bSpl,2;
+         bonus2 bMagicAddClass,Class_All,1;
+         bonus bInt,2;
       }
       if (BaseLevel>=230) {
-         bonus bSMatk,2;
-         bonus bSpl,3;
+         bonus2 bMagicAddClass,Class_All,2;
+         bonus bInt,3;
       }
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
@@ -33495,12 +33495,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33526,12 +33526,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33557,12 +33557,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus bCritical,15;
@@ -33588,12 +33588,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33620,12 +33620,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33651,12 +33651,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bSMatk,1;
-         bonus bSpl,2;
+         bonus2 bMagicAddClass,Class_All,1;
+         bonus bInt,2;
       }
       if (BaseLevel>=230) {
-         bonus bSMatk,2;
-         bonus bSpl,3;
+         bonus2 bMagicAddClass,Class_All,2;
+         bonus bInt,3;
       }
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
@@ -33682,12 +33682,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus bCritical,15;
@@ -33713,12 +33713,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33745,12 +33745,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33776,12 +33776,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33807,12 +33807,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33839,12 +33839,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33871,12 +33871,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33903,12 +33903,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33937,12 +33937,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -33969,12 +33969,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bSMatk,1;
-         bonus bSpl,2;
+         bonus2 bMagicAddClass,Class_All,1;
+         bonus bInt,2;
       }
       if (BaseLevel>=230) {
-         bonus bSMatk,2;
-         bonus bSpl,3;
+         bonus2 bMagicAddClass,Class_All,2;
+         bonus bInt,3;
       }
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
@@ -34001,12 +34001,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bSMatk,1;
-         bonus bSpl,2;
+         bonus2 bMagicAddClass,Class_All,1;
+         bonus bInt,2;
       }
       if (BaseLevel>=230) {
-         bonus bSMatk,2;
-         bonus bSpl,3;
+         bonus2 bMagicAddClass,Class_All,2;
+         bonus bInt,3;
       }
       if (.@r>=7) {
          bonus2 bMagicAddSize,Size_All,5;
@@ -34032,12 +34032,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -34064,12 +34064,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -34097,12 +34097,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bPAtk,1;
-         bonus bPow,2;
+         bonus2 bAddClass,Class_All,1;
+         bonus bStr,2;
       }
       if (BaseLevel>=230) {
-         bonus bPAtk,2;
-         bonus bPow,3;
+         bonus2 bAddClass,Class_All,2;
+         bonus bStr,3;
       }
       if (.@r>=7) {
          bonus2 bAddSize,Size_All,5;
@@ -34130,12 +34130,12 @@ Body:
     Script: |
       .@r = getrefine();
       if (BaseLevel>=210) {
-         bonus bSMatk,1;
-         bonus bSpl,2;
+         bonus2 bMagicAddClass,Class_All,1;
+         bonus bInt,2;
       }
       if (BaseLevel>=230) {
-         bonus bSMatk,2;
-         bonus bSpl,3;
+         bonus2 bMagicAddClass,Class_All,2;
+         bonus bInt,3;
       }
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
@@ -34233,13 +34233,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34280,13 +34280,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34326,13 +34326,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34373,13 +34373,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34420,13 +34420,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34465,13 +34465,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34511,13 +34511,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34557,13 +34557,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34601,13 +34601,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34647,13 +34647,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bSpl,2;
-               bonus bCon,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bInt,2;
+               bonus bDex,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34693,13 +34693,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bSpl,2;
-               bonus bCon,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bInt,2;
+               bonus bDex,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34739,13 +34739,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bSpl,2;
-               bonus bCon,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bInt,2;
+               bonus bDex,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34786,13 +34786,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34831,13 +34831,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34875,13 +34875,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34923,13 +34923,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -34971,13 +34971,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -35016,13 +35016,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -35061,13 +35061,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -35106,13 +35106,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -35151,13 +35151,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -35196,13 +35196,13 @@ Body:
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMaxHPrate,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,3;
-            bonus bSMatk,3;
+            bonus2 bAddClass,Class_All,3;
+            bonus2 bMagicAddClass,Class_All,3;
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,2;
-               bonus bSMatk,2;
-               bonus bPow,2;
-               bonus bSpl,2;
+               bonus2 bAddClass,Class_All,2;
+               bonus2 bMagicAddClass,Class_All,2;
+               bonus bStr,2;
+               bonus bInt,2;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus3 bSubRace,RC_All,7,BF_WEAPON;
                   bonus3 bSubRace,RC_All,9,BF_MAGIC;
@@ -35232,8 +35232,8 @@ Body:
       bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",10*(.@r/2);
       bonus bLongAtkRate,5*(.@r/3);
       if (BaseLevel>=200) {
-         bonus bPow,3;
-         bonus bPAtk,2;
+         bonus bStr,3;
+         bonus2 bAddClass,Class_All,2;
       }
       if (.@r>=7) {
          bonus bAspd,1;
@@ -35242,7 +35242,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
       }
   - Id: 400409
     AegisName: Wild_Beast
@@ -35277,7 +35277,7 @@ Body:
     View: 2358
     Script: |
       .@r = getrefine();
-      bonus bPow,3+.@r;
+      bonus bStr,3+.@r;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubClass,Class_Normal,20;
@@ -35314,8 +35314,8 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
-         bonus bSMatk,5;
+         bonus2 bAddClass,Class_All,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHP,15000;
             bonus bDelayrate,-5;
@@ -35341,7 +35341,7 @@ Body:
     Refineable: true
     View: 2381
     Script: |
-      bonus bPow,3+getrefine();
+      bonus bStr,3+getrefine();
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubClass,Class_Boss,20;
@@ -35449,7 +35449,7 @@ Body:
     Refineable: true
     View: 2415
     Script: |
-      bonus bCrt,3+getrefine();
+      bonus bLuk,3+getrefine();
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubClass,Class_Boss,20;
@@ -35556,7 +35556,7 @@ Body:
          bonus bShortAtkRate,10;
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -35565,7 +35565,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -35612,8 +35612,8 @@ Body:
          bonus2 bMagicAtkEle,Ele_All,10;
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
-            bonus bSMatk,5;
+            bonus2 bAddClass,Class_All,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -35625,8 +35625,8 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -35673,7 +35673,7 @@ Body:
          bonus bShortAtkRate,10;
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -35682,7 +35682,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -35728,7 +35728,7 @@ Body:
          bonus bShortAtkRate,10;
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -35737,7 +35737,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -35782,7 +35782,7 @@ Body:
       if (.@r>=7) {
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -35791,7 +35791,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -35836,7 +35836,7 @@ Body:
          bonus bShortAtkRate,10;
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -35845,7 +35845,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -35890,7 +35890,7 @@ Body:
       if (.@r>=7) {
          bonus2 bMagicAtkEle,Ele_All,10;
          if (.@r>=9) {
-            bonus bSMatk,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -35899,7 +35899,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -35943,7 +35943,7 @@ Body:
       if (.@r>=7) {
          bonus2 bMagicAtkEle,Ele_All,10;
          if (.@r>=9) {
-            bonus bSMatk,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -35952,7 +35952,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -35998,8 +35998,8 @@ Body:
          bonus2 bMagicAtkEle,Ele_All,10;
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
-            bonus bSMatk,5;
+            bonus2 bAddClass,Class_All,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -36011,8 +36011,8 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36059,7 +36059,7 @@ Body:
          bonus bShortAtkRate,10;
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -36068,7 +36068,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36113,7 +36113,7 @@ Body:
       if (.@r>=7) {
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -36122,7 +36122,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36168,8 +36168,8 @@ Body:
          bonus2 bMagicAtkEle,Ele_All,10;
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
-            bonus bSMatk,5;
+            bonus2 bAddClass,Class_All,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -36185,8 +36185,8 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36234,8 +36234,8 @@ Body:
          bonus2 bMagicAtkEle,Ele_All,10;
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
-            bonus bSMatk,5;
+            bonus2 bAddClass,Class_All,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -36251,8 +36251,8 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36298,7 +36298,7 @@ Body:
       if (.@r>=7) {
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -36311,7 +36311,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36355,7 +36355,7 @@ Body:
       if (.@r>=7) {
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bAddRace,RC_Player_Human,-15;
@@ -36368,7 +36368,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
+         bonus2 bAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36412,7 +36412,7 @@ Body:
       if (.@r>=7) {
          bonus2 bMagicAtkEle,Ele_All,10;
          if (.@r>=9) {
-            bonus bSMatk,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -36425,7 +36425,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36471,8 +36471,8 @@ Body:
          bonus2 bMagicAtkEle,Ele_All,10;
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
-            bonus bSMatk,5;
+            bonus2 bAddClass,Class_All,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -36488,8 +36488,8 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36537,8 +36537,8 @@ Body:
          bonus2 bMagicAtkEle,Ele_All,10;
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
-            bonus bSMatk,5;
+            bonus2 bAddClass,Class_All,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=10) {
                bonus2 bMagicAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_Player_Human,-15;
@@ -36554,8 +36554,8 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,3;
             bonus bMaxSPrate,3;
@@ -36623,8 +36623,8 @@ Body:
             bonus2 bSkillAtk,"SP_CURSEEXPLOSION",10*(.@r/3);
             bonus2 bSkillAtk,"SP_SPA",10*(.@r/3);
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,7;
-               bonus bSMatk,7;
+               bonus2 bAddClass,Class_All,7;
+               bonus2 bMagicAddClass,Class_All,7;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddRace,RC_All,10;
                   bonus2 bMagicAddRace,RC_All,10;
@@ -36687,8 +36687,8 @@ Body:
             bonus2 bSkillAtk,"NJ_HYOUSYOURAKU",10*(.@r/3);
             bonus2 bSkillAtk,"NJ_KAMAITACHI",10*(.@r/3);
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,7;
-               bonus bSMatk,7;
+               bonus2 bAddClass,Class_All,7;
+               bonus2 bMagicAddClass,Class_All,7;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddRace,RC_All,10;
                   bonus2 bMagicAddRace,RC_All,10;
@@ -36745,8 +36745,8 @@ Body:
             bonus2 bSkillAtk,"RL_FIREDANCE",10*(.@r/3);
             bonus2 bSkillAtk,"RL_D_TAIL",10*(.@r/3);
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,7;
-               bonus bSMatk,7;
+               bonus2 bAddClass,Class_All,7;
+               bonus2 bMagicAddClass,Class_All,7;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddRace,RC_All,10;
                   bonus2 bMagicAddRace,RC_All,10;
@@ -36812,8 +36812,8 @@ Body:
             bonus2 bSkillAtk,"SU_SV_STEMSPEAR",10*(.@r/3);
             bonus2 bSkillAtk,"SU_CN_METEOR",10*(.@r/3);
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,7;
-               bonus bSMatk,7;
+               bonus2 bAddClass,Class_All,7;
+               bonus2 bMagicAddClass,Class_All,7;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddRace,RC_All,10;
                   bonus2 bMagicAddRace,RC_All,10;
@@ -36880,8 +36880,8 @@ Body:
             bonus2 bSkillAtk,"RK_IGNITIONBREAK",15*(.@r/2);
             bonus2 bSkillAtk,"WL_CRIMSONROCK",15*(.@r/2);
             if (.@g>=ENCHANTGRADE_B) {
-               bonus bPAtk,7;
-               bonus bSMatk,7;
+               bonus2 bAddClass,Class_All,7;
+               bonus2 bMagicAddClass,Class_All,7;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddRace,RC_All,10;
                   bonus2 bMagicAddRace,RC_All,10;
@@ -36906,7 +36906,7 @@ Body:
     View: 2505
     Script: |
       .@r = getrefine();
-      bonus bPow,3+.@r;
+      bonus bStr,3+.@r;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubClass,Class_Normal,20;
@@ -36947,9 +36947,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bLongAtkRate,10;
             if (.@g>=ENCHANTGRADE_B) {
@@ -36957,7 +36957,7 @@ Body:
                bonus2 bAddClass,Class_All,5;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bCritAtkRate,15;
-                  bonus bCRate,5;
+                  bonus bCritAtkRate,5;
                }
             }
          }
@@ -36996,11 +36996,11 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
-         bonus bPow,5;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             bonus2 bMagicAtkEle,Ele_All,10;
@@ -37011,8 +37011,8 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bMagicAtkEle,Ele_All,15;
                   bonus bCritAtkRate,15;
-                  bonus bPAtk,5;
-                  bonus bSMatk,5;
+                  bonus2 bAddClass,Class_All,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37048,9 +37048,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             if (.@g>=ENCHANTGRADE_B) {
@@ -37058,7 +37058,7 @@ Body:
                bonus2 bAddClass,Class_All,5;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bShortAtkRate,15;
-                  bonus bPAtk,5;
+                  bonus2 bAddClass,Class_All,5;
                }
             }
          }
@@ -37094,9 +37094,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bCritAtkRate,10;
             bonus bLongAtkRate,10;
@@ -37106,7 +37106,7 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bCritAtkRate,15;
                   bonus bLongAtkRate,15;
-                  bonus bPAtk,5;
+                  bonus2 bAddClass,Class_All,5;
                }
             }
          }
@@ -37145,11 +37145,11 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
-         bonus bPow,5;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             bonus2 bMagicAtkEle,Ele_All,10;
@@ -37160,8 +37160,8 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bShortAtkRate,15;
                   bonus2 bMagicAtkEle,Ele_All,15;
-                  bonus bPAtk,5;
-                  bonus bSMatk,5;
+                  bonus2 bAddClass,Class_All,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37200,11 +37200,11 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
-         bonus bPow,5;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bLongAtkRate,10;
             bonus2 bMagicAtkEle,Ele_All,10;
@@ -37215,8 +37215,8 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bLongAtkRate,15;
                   bonus2 bMagicAtkEle,Ele_All,15;
-                  bonus bPAtk,5;
-                  bonus bSMatk,5;
+                  bonus2 bAddClass,Class_All,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37293,7 +37293,7 @@ Body:
     View: 2519
     Script: |
       .@r = getrefine();
-      bonus bSpl,3+.@r;
+      bonus bInt,3+.@r;
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubClass,Class_Boss,20;
@@ -37335,9 +37335,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             bonus bLongAtkRate,10;
@@ -37347,7 +37347,7 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bShortAtkRate,15;
                   bonus bLongAtkRate,15;
-                  bonus bPAtk,5;
+                  bonus2 bAddClass,Class_All,5;
                }
             }
          }
@@ -37384,9 +37384,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             bonus bCritAtkRate,10;
@@ -37396,7 +37396,7 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bShortAtkRate,15;
                   bonus bCritAtkRate,15;
-                  bonus bPAtk,5;
+                  bonus2 bAddClass,Class_All,5;
                }
             }
          }
@@ -37440,11 +37440,11 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
-         bonus bPow,5;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bMagicAtkEle,Ele_All,10;
             bonus bLongAtkRate,10;
@@ -37460,8 +37460,8 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bMagicAtkEle,Ele_All,15;
                   bonus bLongAtkRate,15;
-                  bonus bPAtk,5;
-                  bonus bSMatk,5;
+                  bonus2 bAddClass,Class_All,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37498,9 +37498,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             bonus bLongAtkRate,10;
@@ -37510,7 +37510,7 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bShortAtkRate,15;
                   bonus bLongAtkRate,15;
-                  bonus bPAtk,5;
+                  bonus2 bAddClass,Class_All,5;
                }
             }
          }
@@ -37546,9 +37546,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,3;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bMagicAtkEle,Ele_All,10;
             if (.@g>=ENCHANTGRADE_B) {
@@ -37556,7 +37556,7 @@ Body:
                bonus bMatkRate,5;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bMagicAtkEle,Ele_All,15;
-                  bonus bSMatk,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37592,9 +37592,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,3;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bMagicAtkEle,Ele_All,10;
             if (.@g>=ENCHANTGRADE_B) {
@@ -37602,7 +37602,7 @@ Body:
                bonus bMatkRate,5;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bMagicAtkEle,Ele_All,15;
-                  bonus bSMatk,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37642,11 +37642,11 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
-         bonus bPow,5;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bLongAtkRate,10;
             bonus2 bMagicAtkEle,Ele_All,10;
@@ -37658,8 +37658,8 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bLongAtkRate,15;
                   bonus2 bMagicAtkEle,Ele_All,15;
-                  bonus bPAtk,5;
-                  bonus bSMatk,5;
+                  bonus2 bAddClass,Class_All,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37696,9 +37696,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             bonus bCritAtkRate,10;
@@ -37710,7 +37710,7 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bShortAtkRate,15;
                   bonus bCritAtkRate,15;
-                  bonus bPAtk,5;
+                  bonus2 bAddClass,Class_All,5;
                }
             }
          }
@@ -37749,11 +37749,11 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bSMatk,3;
-         bonus bPow,5;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             bonus2 bMagicAtkEle,Ele_All,10;
@@ -37764,8 +37764,8 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bShortAtkRate,15;
                   bonus2 bMagicAtkEle,Ele_All,15;
-                  bonus bPAtk,5;
-                  bonus bSMatk,5;
+                  bonus2 bAddClass,Class_All,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37801,9 +37801,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,3;
-         bonus bSpl,5;
-         bonus bCon,5;
+         bonus2 bMagicAddClass,Class_All,3;
+         bonus bInt,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bMagicAtkEle,Ele_All,10;
             if (.@g>=ENCHANTGRADE_B) {
@@ -37811,7 +37811,7 @@ Body:
                bonus bMatkRate,5;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bMagicAtkEle,Ele_All,15;
-                  bonus bSMatk,5;
+                  bonus2 bMagicAddClass,Class_All,5;
                }
             }
          }
@@ -37848,9 +37848,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bShortAtkRate,10;
             bonus bLongAtkRate,10;
@@ -37860,7 +37860,7 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bShortAtkRate,15;
                   bonus bLongAtkRate,15;
-                  bonus bPAtk,5;
+                  bonus2 bAddClass,Class_All,5;
                }
             }
          }
@@ -37897,9 +37897,9 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,3;
-         bonus bPow,5;
-         bonus bCon,5;
+         bonus2 bAddClass,Class_All,3;
+         bonus bStr,5;
+         bonus bDex,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bLongAtkRate,10;
             bonus bCritAtkRate,10;
@@ -37909,7 +37909,7 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bCritAtkRate,15;
                   bonus bLongAtkRate,15;
-                  bonus bPAtk,5;
+                  bonus2 bAddClass,Class_All,5;
                }
             }
          }
@@ -37955,9 +37955,9 @@ Body:
          bonus3 bSubRace,RC_All,6,BF_WEAPON;
          bonus3 bSubRace,RC_All,5,BF_MAGIC;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPow,5;
-            bonus bSpl,5;
-            bonus bCon,5;
+            bonus bStr,5;
+            bonus bInt,5;
+            bonus bDex,5;
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bAddRace,RC_All,15;
                bonus2 bMagicAddRace,RC_All,15;
@@ -38027,7 +38027,7 @@ Body:
          bonus bLongAtkRate,10;
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,8;
+            bonus2 bAddClass,Class_All,8;
             if (.@r>=10) {
                bonus bAspdRate,10;
                if (.@r>=11) {
@@ -38038,7 +38038,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,7;
+         bonus2 bAddClass,Class_All,7;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bAddRace,RC_All,15;
@@ -38079,7 +38079,7 @@ Body:
       if (.@r>=7) {
          bonus2 bMagicAtkEle,Ele_All,10;
          if (.@r>=9) {
-            bonus bSMatk,8;
+            bonus2 bMagicAddClass,Class_All,8;
             if (.@r>=10) {
                bonus bAspdRate,10;
                if (.@r>=11) {
@@ -38090,7 +38090,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,7;
+         bonus2 bMagicAddClass,Class_All,7;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bMagicAddRace,RC_All,15;
@@ -38116,7 +38116,7 @@ Body:
     View: 2608
     Script: |
       .@r = getrefine();
-      bonus bPow,3+.@r;
+      bonus bStr,3+.@r;
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubClass,Class_Normal,20;
@@ -38140,7 +38140,7 @@ Body:
     View: 2689
     Script: |
       .@r = getrefine();
-      bonus bSpl,3+.@r;
+      bonus bInt,3+.@r;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubClass,Class_Normal,20;
@@ -38183,7 +38183,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bCritAtkRate,15;
                bonus bCritical,15;
@@ -38191,7 +38191,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38236,7 +38236,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus bNonCritAtkRate,15;
@@ -38245,7 +38245,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38290,7 +38290,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bNonCritAtkRate,15;
                bonus bDelayrate,-5;
@@ -38299,7 +38299,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38344,7 +38344,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bNonCritAtkRate,15;
                bonus bBaseAtk,75;
@@ -38352,7 +38352,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38397,7 +38397,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bCritAtkRate,15;
                bonus bCritical,15;
@@ -38405,7 +38405,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38451,7 +38451,7 @@ Body:
             bonus2 bMagicAddRace,RC_All,15;
             bonus2 bMagicAddRace,RC_Player_Human,-15;
             bonus2 bMagicAddRace,RC_Player_Doram,-15;
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             if (.@r>=12) {
                bonus2 bMagicAtkEle,Ele_Fire,15;
                bonus2 bMagicAtkEle,Ele_Neutral,15;
@@ -38461,7 +38461,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38508,7 +38508,7 @@ Body:
             bonus2 bMagicAddRace,RC_All,15;
             bonus2 bMagicAddRace,RC_Player_Human,-15;
             bonus2 bMagicAddRace,RC_Player_Doram,-15;
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus2 bMagicAtkEle,Ele_Fire,15;
@@ -38518,7 +38518,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38571,7 +38571,7 @@ Body:
             bonus2 bMagicAddRace,RC_All,15;
             bonus2 bMagicAddRace,RC_Player_Human,-15;
             bonus2 bMagicAddRace,RC_Player_Doram,-15;
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             if (.@r>=12) {
                bonus2 bMagicAtkEle,Ele_Ghost,15;
                bonus2 bMagicAtkEle,Ele_Fire,15;
@@ -38583,7 +38583,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38632,7 +38632,7 @@ Body:
             bonus2 bMagicAddRace,RC_All,15;
             bonus2 bMagicAddRace,RC_Player_Human,-15;
             bonus2 bMagicAddRace,RC_Player_Doram,-15;
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus2 bMagicAtkEle,Ele_Holy,15;
@@ -38642,7 +38642,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38688,7 +38688,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus bCritAtkRate,15;
@@ -38697,7 +38697,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38742,7 +38742,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus bCritAtkRate,15;
@@ -38751,7 +38751,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38796,7 +38796,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bNonCritAtkRate,15;
                bonus bVariableCastrate,-10;
@@ -38805,7 +38805,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38850,7 +38850,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bNonCritAtkRate,15;
                bonus bBaseAtk,75;
@@ -38858,7 +38858,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38903,7 +38903,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus bCritAtkRate,15;
@@ -38912,7 +38912,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -38957,7 +38957,7 @@ Body:
             bonus2 bAddRace,RC_All,15;
             bonus2 bAddRace,RC_Player_Human,-15;
             bonus2 bAddRace,RC_Player_Doram,-15;
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bCritAtkRate,15;
                bonus bCritical,15;
@@ -38965,7 +38965,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -39017,7 +39017,7 @@ Body:
             bonus2 bMagicAddRace,RC_All,15;
             bonus2 bMagicAddRace,RC_Player_Human,-15;
             bonus2 bMagicAddRace,RC_Player_Doram,-15;
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus2 bMagicAtkEle,Ele_Holy,15;
@@ -39033,7 +39033,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -39086,7 +39086,7 @@ Body:
             bonus2 bMagicAddRace,RC_All,15;
             bonus2 bMagicAddRace,RC_Player_Human,-15;
             bonus2 bMagicAddRace,RC_Player_Doram,-15;
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus2 bMagicAtkEle,Ele_Wind,15;
@@ -39096,7 +39096,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -39148,7 +39148,7 @@ Body:
             bonus2 bMagicAddRace,RC_All,15;
             bonus2 bMagicAddRace,RC_Player_Human,-15;
             bonus2 bMagicAddRace,RC_Player_Doram,-15;
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             if (.@r>=12) {
                bonus bVariableCast,-500;
                bonus2 bMagicAtkEle,Ele_Holy,15;
@@ -39163,7 +39163,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bMaxHPrate,5;
             bonus bMaxSPrate,5;
@@ -39198,27 +39198,27 @@ Body:
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
-      bonus bPow,5;
-      bonus bCon,5;
+      bonus bStr,5;
+      bonus bDex,5;
       bonus bCritAtkRate,4*(.@r/2);
       bonus bBaseAtk,20*(.@r/2);
       if (.@r>=7) {
          bonus bShortAtkRate,15;
          bonus bLongAtkRate,15;
          if (.@r>=9) {
-            bonus bCRate,5;
+            bonus bCritAtkRate,5;
             bonus2 bAddClass,Class_All,10;
             if (.@r>=11) {
                bonus bCritAtkRate,25;
-               bonus bPAtk,8;
+               bonus2 bAddClass,Class_All,8;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
          bonus2 bAddClass,Class_All,5;
-         bonus bPow,5;
+         bonus bStr,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bCRate,5;
+            bonus bCritAtkRate,5;
             bonus bCritical,15;
             if (.@g>=ENCHANTGRADE_B) {
                bonus bVariableCast,-500;
@@ -39250,27 +39250,27 @@ Body:
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
-      bonus bPow,5;
-      bonus bCon,5;
+      bonus bStr,5;
+      bonus bDex,5;
       bonus bBaseAtk,30*(.@r/2);
       if (.@r>=7) {
          bonus bShortAtkRate,15;
          bonus bLongAtkRate,15;
          if (.@r>=9) {
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             bonus2 bAddClass,Class_All,12;
             if (.@r>=11) {
                bonus bShortAtkRate,25;
                bonus bLongAtkRate,25;
-               bonus bPAtk,8;
+               bonus2 bAddClass,Class_All,8;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
          bonus2 bAddClass,Class_All,5;
-         bonus bPow,5;
+         bonus bStr,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bPAtk,7;
+            bonus2 bAddClass,Class_All,7;
             bonus bBaseAtk,25;
             if (.@g>=ENCHANTGRADE_B) {
                bonus bVariableCast,-500;
@@ -39300,25 +39300,25 @@ Body:
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
-      bonus bSpl,5;
-      bonus bCon,5;
+      bonus bInt,5;
+      bonus bDex,5;
       bonus bMatk,25*(.@r/2);
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
          if (.@r>=9) {
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             bonus bMatkRate,12;
             if (.@r>=11) {
                bonus2 bMagicAtkEle,Ele_All,25;
-               bonus bSMatk,8;
+               bonus2 bMagicAddClass,Class_All,8;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
          bonus bMatkRate,5;
-         bonus bSpl,5;
+         bonus bInt,5;
          if (.@g>=ENCHANTGRADE_C) {
-            bonus bSMatk,7;
+            bonus2 bMagicAddClass,Class_All,7;
             bonus bMatk,25;
             if (.@g>=ENCHANTGRADE_B) {
                bonus bVariableCast,-500;
@@ -39357,14 +39357,14 @@ Body:
          bonus2 bMagicAtkEle,Ele_Holy,10;
          bonus2 bMagicAtkEle,Ele_Neutral,10;
          if (.@r>=9) {
-            bonus bSMatk,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bVariableCast,-500;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus bDelayrate,-10;
             if (.@g>=ENCHANTGRADE_B) {
@@ -39401,14 +39401,14 @@ Body:
       if (.@r>=7) {
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bDelayrate,-10;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bAddSize,Size_All,10;
@@ -39443,14 +39443,14 @@ Body:
       if (.@r>=7) {
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bVariableCast,-500;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bAddSize,Size_All,10;
@@ -39486,14 +39486,14 @@ Body:
       if (.@r>=7) {
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bDelayrate,-10;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bAddSize,Size_All,10;
@@ -39528,14 +39528,14 @@ Body:
       if (.@r>=7) {
          bonus bLongAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bVariableCast,-500;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bAddSize,Size_All,10;
@@ -39571,14 +39571,14 @@ Body:
          bonus2 bMagicAtkEle,Ele_Ghost,10;
          bonus2 bMagicAtkEle,Ele_Wind,10;
          if (.@r>=9) {
-            bonus bSMatk,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bVariableCast,-500;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bMagicAddSize,Size_All,10;
@@ -39612,14 +39612,14 @@ Body:
       if (.@r>=7) {
          bonus2 bMagicAtkEle,Ele_Holy,10;
          if (.@r>=9) {
-            bonus bSMatk,5;
+            bonus2 bMagicAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bVariableCast,-500;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bSMatk,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bMagicAddSize,Size_All,10;
@@ -39655,7 +39655,7 @@ Body:
       if (.@r>=7) {
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bPerfectHitAddRate,5;
                bonus bMaxHPrate,5;
@@ -39663,7 +39663,7 @@ Body:
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             bonus2 bSkillAtk,"SR_TIGERCANNON",15;
             if (.@g>=ENCHANTGRADE_B) {
@@ -39700,14 +39700,14 @@ Body:
       if (.@r>=7) {
          bonus bShortAtkRate,10;
          if (.@r>=9) {
-            bonus bPAtk,5;
+            bonus2 bAddClass,Class_All,5;
             if (.@r>=11) {
                bonus bUseSPrate,-5;
             }
          }
       }
       if (.@g>=ENCHANTGRADE_D) {
-         bonus bPAtk,5;
+         bonus2 bAddClass,Class_All,5;
          if (.@g>=ENCHANTGRADE_C) {
             if (.@g>=ENCHANTGRADE_B) {
                bonus2 bAddSize,Size_All,10;
@@ -39731,7 +39731,7 @@ Body:
     View: 2784
     Script: |
       .@r = getrefine();
-      bonus bSpl,3+.@r;
+      bonus bInt,3+.@r;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubClass,Class_Normal,20;
@@ -39755,7 +39755,7 @@ Body:
     View: 2787
     Script: |
       .@r = getrefine();
-      bonus bSpl,3+.@r;
+      bonus bInt,3+.@r;
       bonus2 bSubRace,RC_Player_Human,13;
       bonus2 bSubRace,RC_Player_Doram,13;
       bonus2 bSubClass,Class_Normal,20;
@@ -39887,7 +39887,7 @@ Body:
       .@a = (readparam(bDex)+readparam(bLuk))/15;
       .@b = (readparam(bDex)+readparam(bLuk))/30;
       .@c = (readparam(bDex)+readparam(bLuk))/250;
-      bonus bCon,.@a;
+      bonus bDex,.@a;
       bonus bLongAtkRate,.@b+(15*.@c);
   - Id: 410216
     AegisName: Ear_OF_Abyss
@@ -39903,7 +39903,7 @@ Body:
       .@a = (readparam(bAgi)+readparam(bInt))/15;
       .@b = (readparam(bAgi)+readparam(bInt))/30;
       .@c = (readparam(bAgi)+readparam(bInt))/250;
-      bonus bSpl,.@a;
+      bonus bInt,.@a;
       bonus bMatkRate,.@b+(15*.@c);
   - Id: 410270
     AegisName: aegis_410270
@@ -40059,8 +40059,8 @@ Body:
       bonus2 bAddRace,RC_Player_Human,.@f;
       bonus2 bAddRace,RC_All,.@h;
       bonus3 bSubRace,RC_All,.@h/5,BF_WEAPON;
-      bonus bPow,.@g;
-      bonus bPAtk,.@g;
+      bonus bStr,.@g;
+      bonus2 bAddClass,Class_All,.@g;
   - Id: 410340
     AegisName: Interdimensional_Rift2
     Name: Interdimensional Rift (Effect Off)
@@ -40289,8 +40289,8 @@ Body:
       bonus2 bAddEle,Ele_Fire,(readparam(bDex)/20)*2;
       bonus2 bAddEle,Ele_Wind,(readparam(bLuk)/20)*2;
       bonus3 bSubRace,RC_All,.@b/5,BF_MAGIC;
-      bonus bCon,.@a;
-      bonus bPAtk,.@a;
+      bonus bDex,.@a;
+      bonus2 bAddClass,Class_All,.@a;
   - Id: 420392
     AegisName: Twin_Canon_TH_LT
     Name: Twin Cannon-LT
@@ -41481,27 +41481,27 @@ Body:
       }
       if (.@r>=11) {
          if (readparam(bStr)>=120) {
-            bonus bPow,3;
+            bonus bStr,3;
             bonus bShortAtkRate,5;
          }
          if (readparam(bAgi)>=120) {
-            bonus bSta,3;
+            bonus bVit,3;
             bonus bDelayrate,-5;
          }
          if (readparam(bVit)>=120) {
-            bonus bWis,3;
+            bonus bInt,3;
             bonus2 bSubRace,RC_All,5;
          }
          if (readparam(bInt)>=120) {
-            bonus bSpl,3;
+            bonus bInt,3;
             bonus2 bMagicAddRace,RC_All,5;
          }
          if (readparam(bDex)>=120) {
-            bonus bCon,3;
+            bonus bDex,3;
             bonus bLongAtkRate,5;
          }
          if (readparam(bLuk)>=120) {
-            bonus bCrt,3;
+            bonus bLuk,3;
             bonus bCritAtkRate,5;
          }
       }
@@ -41582,8 +41582,8 @@ Body:
       bonus bMatkRate,2*(.@r/3);
       bonus2 bSubClass,Class_Normal,3*(.@r/4);
       if (.@r>=9) {
-         bonus bPAtk,5;
-         bonus bSMatk,5;
+         bonus2 bAddClass,Class_All,5;
+         bonus2 bMagicAddClass,Class_All,5;
          if (.@r>=11) {
             bonus bShortAtkRate,12;
             bonus bLongAtkRate,12;
@@ -47599,7 +47599,7 @@ Body:
       Both_Accessory: true
     EquipLevelMin: 200
     Script: |
-      bonus bPow,3;
+      bonus bStr,3;
       bonus2 bAddClass,Class_All,40;
       bonus2 bSubRace,RC_Player_Human,3;
       bonus2 bSubRace,RC_Player_Doram,3;
@@ -47617,7 +47617,7 @@ Body:
       Left_Accessory: true
     EquipLevelMin: 200
     Script: |
-      bonus bHplus,15;
+      bonus bHealPower,15;
       bonus bAspdRate,15;
       bonus bDelayrate,-15;
       bonus2 bSubRace,RC_Player_Human,3;
@@ -47691,7 +47691,7 @@ Body:
       Both_Accessory: true
     EquipLevelMin: 200
     Script: |
-      bonus bPow,3;
+      bonus bStr,3;
       bonus2 bAddClass,Class_All,40;
       bonus2 bSubRace,RC_Player_Human,3;
       bonus2 bSubRace,RC_Player_Doram,3;
@@ -47705,7 +47705,7 @@ Body:
       Both_Accessory: true
     EquipLevelMin: 200
     Script: |
-      bonus bSpl,3;
+      bonus bInt,3;
       bonus bAspdRate,15;
       bonus bDelayrate,-15;
       bonus2 bMagicAddClass,Class_All,40;
@@ -47721,7 +47721,7 @@ Body:
       Both_Accessory: true
     EquipLevelMin: 200
     Script: |
-      bonus bPow,3;
+      bonus bStr,3;
       bonus bCritical,50;
       bonus bAspdRate,15;
       bonus bDelayrate,-15;

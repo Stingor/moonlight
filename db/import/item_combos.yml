@@ -10691,37 +10691,37 @@ Body:
           - Wild_Beast
           - Wolf_Orb_Str_2
     Script: |
-      bonus bPow,15;
+      bonus bStr,15;
   - Combos:
       - Combo:
           - Wild_Beast
           - Wolf_Orb_Vit_2
     Script: |
-      bonus bSta,15;
+      bonus bVit,15;
   - Combos:
       - Combo:
           - Wild_Beast
           - Wolf_Orb_Agi_2
     Script: |
-      bonus bWis,15;
+      bonus bInt,15;
   - Combos:
       - Combo:
           - Wild_Beast
           - Wolf_Orb_Int_2
     Script: |
-      bonus bSpl,15;
+      bonus bInt,15;
   - Combos:
       - Combo:
           - Wild_Beast
           - Wolf_Orb_Dex_2
     Script: |
-      bonus bCon,15;
+      bonus bDex,15;
   - Combos:
       - Combo:
           - Wild_Beast
           - Wolf_Orb_luk_2
     Script: |
-      bonus bCrt,15;
+      bonus bLuk,15;
   - Combos:
       - Combo:
           - Wild_Beast
@@ -10796,7 +10796,7 @@ Body:
           - Poenitentia_Manus
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
-      bonus bPAtk,10;
+      bonus2 bAddClass,Class_All,10;
       bonus2 bSkillAtk,"GC_ROLLINGCUTTER",10*(.@r/2);
   - Combos:
       - Combo:
@@ -10812,7 +10812,7 @@ Body:
           - Poenetentia_Dilacero
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
-      bonus bPAtk,10;
+      bonus2 bAddClass,Class_All,10;
       bonus2 bSkillAtk,"SC_FATALMENACE",10*(.@r/2);
   - Combos:
       - Combo:
@@ -10868,7 +10868,7 @@ Body:
           - Poenitentia_Clava
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
-      bonus bPAtk,10;
+      bonus2 bAddClass,Class_All,10;
       bonus2 bSkillAtk,"NC_VULCANARM",12*(.@r/2);
       bonus2 bSkillAtk,"NC_ARMSCANNON",12*(.@r/2);
   - Combos:
@@ -10877,7 +10877,7 @@ Body:
           - Poenitentia_Pendulus
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
-      bonus bPAtk,10;
+      bonus2 bAddClass,Class_All,10;
       bonus2 bSkillAtk,"GN_CART_TORNADO",12*(.@r/2);
   - Combos:
       - Combo:
@@ -10885,7 +10885,7 @@ Body:
           - Poenitentia_Ligula
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
-      bonus bPAtk,10;
+      bonus2 bAddClass,Class_All,10;
       bonus2 bSkillAtk,"GN_CARTCANNON",12*(.@r/2);
   - Combos:
       - Combo:
@@ -10893,7 +10893,7 @@ Body:
           - Poenitentia_Ascia
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
-      bonus bPAtk,10;
+      bonus2 bAddClass,Class_All,10;
       bonus2 bSkillAtk,"NC_AXETORNADO",12*(.@r/2);
   - Combos:
       - Combo:
@@ -10917,7 +10917,7 @@ Body:
           - Poenitentia_Chorda
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
-      bonus bSMatk,10;
+      bonus2 bMagicAddClass,Class_All,10;
       bonus2 bSkillAtk,"WM_REVERBERATION",10*(.@r/2);
   - Combos:
       - Combo:
@@ -10925,7 +10925,7 @@ Body:
           - Poenitentia_Flagellum
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
-      bonus bSMatk,10;
+      bonus2 bMagicAddClass,Class_All,10;
       bonus2 bSkillAtk,"WM_REVERBERATION",10*(.@r/2);
   - Combos:
       - Combo:
@@ -10960,12 +10960,12 @@ Body:
           - New_Wave_Sunglasses
           - Ghost_Fire
     Script: |
-      .@a = (readparam(bPow)/18);
-      .@b = (readparam(bSta)/18);
-      .@c = (readparam(bWis)/18);
-      .@d = (readparam(bSpl)/18);
-      .@e = (readparam(bCon)/18);
-      .@f = (readparam(bCrt)/18);
+      .@a = (readparam(bStr)/18);
+      .@b = (readparam(bVit)/18);
+      .@c = (readparam(bInt)/18);
+      .@d = (readparam(bInt)/18);
+      .@e = (readparam(bDex)/18);
+      .@f = (readparam(bLuk)/18);
       bonus2 bAddRace,RC_All,7*.@a;
       bonus2 bMagicAddRace,RC_All,7*.@d;
       bonus bBaseAtk,60*.@b;
@@ -10979,12 +10979,12 @@ Body:
           - New_Wave_Sunglasses_
           - Ghost_Fire
     Script: |
-      .@a = (readparam(bPow)/18);
-      .@b = (readparam(bSta)/18);
-      .@c = (readparam(bWis)/18);
-      .@d = (readparam(bSpl)/18);
-      .@e = (readparam(bCon)/18);
-      .@f = (readparam(bCrt)/18);
+      .@a = (readparam(bStr)/18);
+      .@b = (readparam(bVit)/18);
+      .@c = (readparam(bInt)/18);
+      .@d = (readparam(bInt)/18);
+      .@e = (readparam(bDex)/18);
+      .@f = (readparam(bLuk)/18);
       bonus2 bAddRace,RC_All,7*.@a;
       bonus2 bMagicAddRace,RC_All,7*.@d;
       bonus bBaseAtk,60*.@b;
@@ -11003,7 +11003,7 @@ Body:
       bonus bVariableCast,-100;
       bonus bLongAtkRate,10;
       bonus bShortAtkRate,10;
-      bonus bPAtk,5;
+      bonus2 bAddClass,Class_All,5;
       bonus bPerfectHitAddRate,10;
   - Combos:
       - Combo:
@@ -11011,7 +11011,7 @@ Body:
           - Astraea_Helm_LT
     Script: |
       bonus2 bSubSize,Size_Medium,15;
-      if (readparam(bSta)>=90) {
+      if (readparam(bVit)>=90) {
          bonus bLongAtkDef,10;
          bonus bNearAtkDef,-10;
       }
@@ -11021,7 +11021,7 @@ Body:
           - Astraea_Helm_LT
     Script: |
       bonus2 bMagicSubSize,Size_All,15;
-      if (readparam(bWis)>=90) {
+      if (readparam(bInt)>=90) {
          bonus bLongAtkDef,-10;
          bonus bNearAtkDef,10;
       }
@@ -11033,9 +11033,9 @@ Body:
       .@a = (readparam(bStr)+readparam(bLuk))/80;
       .@b = (readparam(bAgi)+readparam(bVit))/80;
       .@c = (readparam(bInt)+readparam(bDex))/80;
-      .@d = (readparam(bPow)+readparam(bCrt))/60;
-      .@e = (readparam(bSpl)+readparam(bCon))/60;
-      .@f = (readparam(bSta)+readparam(bWis))/60;
+      .@d = (readparam(bStr)+readparam(bLuk))/60;
+      .@e = (readparam(bInt)+readparam(bDex))/60;
+      .@f = (readparam(bVit)+readparam(bInt))/60;
       bonus2 bSubRace,RC_DemiHuman,((2*.@b)+2);
       bonus2 bSubRace,RC_Player_Doram,((2*.@b)+2);
       bonus2 bSubRace,RC_Player_Human,((2*.@b)+2);
@@ -11050,7 +11050,7 @@ Body:
       bonus bAspdRate,7*.@b;
       bonus bMaxHPrate,7*.@b;
       bonus bBaseAtk,120*.@d;
-      bonus bCRate,7*.@d;
+      bonus bCritAtkRate,7*.@d;
       bonus2 bMagicAddClass,Class_All,7*.@e;
       bonus bShortAtkRate,15*.@f;
       bonus bLongAtkRate,15*.@f;
@@ -11063,9 +11063,9 @@ Body:
       .@a = (readparam(bStr)+readparam(bLuk))/80;
       .@b = (readparam(bAgi)+readparam(bVit))/80;
       .@c = (readparam(bInt)+readparam(bDex))/80;
-      .@d = (readparam(bPow)+readparam(bCrt))/60;
-      .@e = (readparam(bSpl)+readparam(bCon))/60;
-      .@f = (readparam(bSta)+readparam(bWis))/60;
+      .@d = (readparam(bStr)+readparam(bLuk))/60;
+      .@e = (readparam(bInt)+readparam(bDex))/60;
+      .@f = (readparam(bVit)+readparam(bInt))/60;
       bonus2 bSubRace,RC_DemiHuman,((2*.@b)+2);
       bonus2 bSubRace,RC_Player_Doram,((2*.@b)+2);
       bonus2 bSubRace,RC_Player_Human,((2*.@b)+2);
@@ -11080,7 +11080,7 @@ Body:
       bonus bAspdRate,7*.@b;
       bonus bMaxHPrate,7*.@b;
       bonus bBaseAtk,120*.@d;
-      bonus bCRate,7*.@d;
+      bonus bCritAtkRate,7*.@d;
       bonus2 bMagicAddClass,Class_All,7*.@e;
       bonus bShortAtkRate,15*.@f;
       bonus bLongAtkRate,15*.@f;
@@ -11093,9 +11093,9 @@ Body:
       .@a = (readparam(bStr)+readparam(bLuk))/80;
       .@b = (readparam(bAgi)+readparam(bVit))/80;
       .@c = (readparam(bInt)+readparam(bDex))/80;
-      .@d = (readparam(bPow)+readparam(bCrt))/60;
-      .@e = (readparam(bSpl)+readparam(bCon))/60;
-      .@f = (readparam(bSta)+readparam(bWis))/60;
+      .@d = (readparam(bStr)+readparam(bLuk))/60;
+      .@e = (readparam(bInt)+readparam(bDex))/60;
+      .@f = (readparam(bVit)+readparam(bInt))/60;
       bonus2 bSubRace,RC_DemiHuman,((2*.@b)+2);
       bonus2 bSubRace,RC_Player_Doram,((2*.@b)+2);
       bonus2 bSubRace,RC_Player_Human,((2*.@b)+2);
@@ -11110,7 +11110,7 @@ Body:
       bonus bAspdRate,7*.@b;
       bonus bMaxHPrate,7*.@b;
       bonus bBaseAtk,120*.@d;
-      bonus bCRate,7*.@d;
+      bonus bCritAtkRate,7*.@d;
       bonus2 bMagicAddClass,Class_All,7*.@e;
       bonus bShortAtkRate,15*.@f;
       bonus bLongAtkRate,15*.@f;
@@ -11123,9 +11123,9 @@ Body:
       .@a = (readparam(bStr)+readparam(bLuk))/80;
       .@b = (readparam(bAgi)+readparam(bVit))/80;
       .@c = (readparam(bInt)+readparam(bDex))/80;
-      .@d = (readparam(bPow)+readparam(bCrt))/60;
-      .@e = (readparam(bSpl)+readparam(bCon))/60;
-      .@f = (readparam(bSta)+readparam(bWis))/60;
+      .@d = (readparam(bStr)+readparam(bLuk))/60;
+      .@e = (readparam(bInt)+readparam(bDex))/60;
+      .@f = (readparam(bVit)+readparam(bInt))/60;
       bonus2 bSubRace,RC_DemiHuman,((2*.@b)+2);
       bonus2 bSubRace,RC_Player_Doram,((2*.@b)+2);
       bonus2 bSubRace,RC_Player_Human,((2*.@b)+2);
@@ -11140,7 +11140,7 @@ Body:
       bonus bAspdRate,7*.@b;
       bonus bMaxHPrate,7*.@b;
       bonus bBaseAtk,120*.@d;
-      bonus bCRate,7*.@d;
+      bonus bCritAtkRate,7*.@d;
       bonus2 bMagicAddClass,Class_All,7*.@e;
       bonus bShortAtkRate,15*.@f;
       bonus bLongAtkRate,15*.@f;
