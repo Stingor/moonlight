@@ -773,6 +773,10 @@ int32 log_config_read( const char* cfgName )
 				safestrncpy( log_config.log_cash, w2, sizeof( log_config.log_cash ) );
 			else if( strcmpi( w1, "log_feeding_db" ) == 0 )
 				safestrncpy( log_config.log_feeding, w2, sizeof( log_config.log_feeding ) );
+			else if( strcmpi( w1, "log_dps" ) == 0 )
+				log_config.dps = config_switch( w2 ) > 0;
+			else if( strcmpi( w1, "log_dps_db" ) == 0 )
+				safestrncpy( log_config.log_dps, w2, sizeof( log_config.log_dps ) );
 			// log file timestamp format
 			else if( strcmpi( w1, "log_timestamp_format" ) == 0 )
 				safestrncpy(log_timestamp_format, w2, sizeof(log_timestamp_format));
@@ -802,6 +806,7 @@ int32 log_config_read( const char* cfgName )
 		log_config.npc = 0;
 		log_config.chat = 0;
 		log_config.feeding = 0;
+		log_config.dps = false;
 #endif
 		const char* target = log_config.sql_logs ? "table" : "file";
 
@@ -838,6 +843,12 @@ int32 log_config_read( const char* cfgName )
 		}
 		if( log_config.feeding ){
 			ShowInfo( "Logging Feeding items to %s '%s'.\n", target, log_config.log_feeding );
+		}
+		if( log_config.dps ){
+			if( log_config.sql_logs )
+				ShowInfo( "Logging player DPS to table '%s'.\n", log_config.log_dps );
+			else
+				ShowWarning( "log_dps needs sql_logs: player DPS is not logged.\n" );
 		}
 	}
 

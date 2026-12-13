@@ -108,6 +108,14 @@ enum e_log_chat_blocks_read : uint8 {
 // du plus récent au plus ancien, au plus `max_rows`.
 e_log_chat_blocks_read log_read_chat_blocks( const char* target_name, size_t max_rows, std::vector<s_log_chat_block>& out );
 
+// [Stingor] Le relevé du DPS des joueurs, tenu par dps_log.cpp.
+//   `dps_log_damage` : un coup porté à `target` ; `damage` est ce que le coup
+//   annonçait, `hp_removed` les PV vraiment ôtés, `skill_id` 0 pour l'attaque normale ;
+//   `do_final_` écrit les combats encore ouverts.
+void dps_log_damage( block_list& src, block_list& target, int64 damage, int64 hp_removed, uint16 skill_id );
+void do_init_dps_log();
+void do_final_dps_log();
+
 /// old, but useful logs
 void log_branch( map_session_data* sd );
 void log_mvpdrop( const map_session_data* sd, int32 monster_id, t_itemid nameid, t_exp exp );
@@ -126,6 +134,8 @@ extern struct Log_Config
 	unsigned feeding : 2;
 	char log_branch[64], log_pick[64], log_zeny[64], log_mvpdrop[64], log_gm[64], log_npc[64], log_chat[64], log_cash[64];
 	char log_feeding[64];
+	bool dps; // [Stingor] relevé du DPS, en table seulement
+	char log_dps[64];
 } log_config;
 
 #endif /* LOG_HPP */

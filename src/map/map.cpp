@@ -5366,6 +5366,8 @@ void MapServer::finalize(){
 	voice_bridge_final();
 	chrif_char_reset_offline();
 	chrif_flush_fifo();
+	// [Stingor] Les combats encore ouverts, tant que la base des logs répond.
+	do_final_dps_log();
 
 #ifndef MAP_GENERATOR
 	do_final_admin(); // [Stingor] custom: admin channel (src/map/admin.cpp)
@@ -5753,6 +5755,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_survivors_presence();
 	do_init_survivors_coop();
 	do_init_survivors_reward();
+	do_init_dps_log();
 	if (log_config.sql_logs)
 		log_sql_init();
 

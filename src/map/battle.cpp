@@ -345,6 +345,9 @@ int32 battle_damage(block_list *src, block_list *target, int64 damage, int16 div
 		dmg_change = status_damage(src, target, damage, 0, delay, 16, skill_id); // Coma attack
 	else if (dmg_lv > ATK_BLOCK)
 		dmg_change = status_fix_damage(src, target, damage, delay, skill_id);
+	// [Stingor] Le relevé du DPS : seuls les coups qui ont porté.
+	if (src != nullptr && dmg_lv > ATK_BLOCK)
+		dps_log_damage(*src, *target, damage, dmg_change, skill_id);
 	if (attack_type && !status_isdead(*target) && additional_effects)
 		skill_additional_effect(src, target, skill_id, skill_lv, attack_type, dmg_lv, tick);
 	if (dmg_lv > ATK_BLOCK && attack_type && additional_effects)
