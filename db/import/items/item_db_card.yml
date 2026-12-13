@@ -5260,7 +5260,7 @@ Body:
       Head_Low: true
       Head_Mid: true
       Head_Top: true
-    Script: "bonus bMatk,10; autobonus \"{ bonus bFixedCastrate,-50; }\",5,4000,BF_MAGIC,\"{ specialeffect2 EF_SUFFRAGIUM; }\";\n"
+    Script: "bonus bMatk,10; autobonus \"{ bonus bVariableCastrate,-10; }\",5,4000,BF_MAGIC,\"{ specialeffect2 EF_SUFFRAGIUM; }\";\n"
   - Id: 4460
     AegisName: Ringco_Card
     Name: Rhyncho Card
@@ -6172,7 +6172,7 @@ Body:
       Head_Low: true
       Head_Mid: true
       Head_Top: true
-    Script: "bonus bMatk,50+getrefine()*5; bonus bFixedCastrate,-70;\n"
+    Script: "bonus bMatk,50+getrefine()*5; bonus bVariableCastrate,-14;\n"
   - Id: 4557
     AegisName: Fenrir_Card_
     Name: Weakened Fenrir Card
@@ -9988,7 +9988,7 @@ Body:
       DropEffect: CLIENT
     Script: |
       .@r = getrefine();
-      bonus bAtkRate,.@r;
+      bonus2 bAddClass,Class_All,.@r;
       bonus bMatkRate,.@r;
   - Id: 300140
     AegisName: ILL_Sropho_Card
@@ -12250,7 +12250,7 @@ Body:
       bonus2 bAddClass,Class_All,2*(.@r/3);
       bonus2 bMagicAddClass,Class_All,2*(.@r/3);
       if (getallrefine() >= 22) {
-        bonus bFixedCast,-500;
+        bonus bVariableCast,-500;
       }
   - Id: 300378
     AegisName: Simulation_Juncea_Card

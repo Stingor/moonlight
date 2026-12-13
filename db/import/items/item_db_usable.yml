@@ -4758,7 +4758,7 @@ Body:
     Name: Magic Candy
     Type: Usable
     Weight: 10
-    Script: "specialeffect2 EF_HASTEUP; bonus_script \"{ bonus bMatk,30; bonus bFixedCastrate,-70; bonus bNoCastCancel; bonus2 bSPLossRate,90,10000; }\",60,0,0,EFST_MAGIC_CANDY;\n"
+    Script: "specialeffect2 EF_HASTEUP; bonus_script \"{ bonus bMatk,30; bonus bVariableCastrate,-14; bonus bNoCastCancel; bonus2 bSPLossRate,90,10000; }\",60,0,0,EFST_MAGIC_CANDY;\n"
   - Id: 12597
     AegisName: Opor_Ayam
     Name: Opor Ayam
@@ -10182,7 +10182,7 @@ Body:
     Type: Usable
     Buy: 10
     Weight: 10
-    Script: "bonus_script \"{ bonus bMatk,25; bonus bFixedCastRate,-50; }\",300,1025;\n"
+    Script: "bonus_script \"{ bonus bMatk,25; bonus bVariableCastrate,-10; }\",300,1025;\n"
   - Id: 22513
     AegisName: King_of_Gift_Box
     Name: King of Gift Box

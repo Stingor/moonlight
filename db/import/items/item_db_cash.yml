@@ -6644,7 +6644,7 @@ Body:
     Type: Cash
     Buy: 10
     Weight: 10
-    Script: "bonus_script \"{ bonus bBaseAtk,30; bonus bMatk,30; bonus2 bAddClass,Class_All,1; bonus bMatkRate,1; bonus bHit,30; bonus bFlee,30; bonus bAspd,1; bonus bUseSPrate,-5; bonus bFixedCastrate,-30; }\",1800,1,1;\n"
+    Script: "bonus_script \"{ bonus bBaseAtk,30; bonus bMatk,30; bonus2 bAddClass,Class_All,1; bonus bMatkRate,1; bonus bHit,30; bonus bFlee,30; bonus bAspd,1; bonus bUseSPrate,-5; bonus bVariableCastrate,-6; }\",1800,1,1;\n"
   - Id: 14805
     AegisName: July_Lucky_Scroll
     Name: Almighty Lucky Egg

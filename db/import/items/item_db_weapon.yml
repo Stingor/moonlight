@@ -9577,7 +9577,7 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
-    Script: "bonus bMatk,10000; bonus bAllStats,50; bonus bBaseAtk,3300; bonus bMatkRate,200; bonus2 bHPDrainRate,1000,100; bonus2 bSPDrainRate,1000,20; bonus bHealPower,200; bonus2 bAddClass,Class_All,100; skill \"WZ_STORMGUST\",10; Skill \"WZ_METEOR\",10; Skill \"WZ_VERMILION\",10; skill \"GM_SANDMAN\",1; bonus bVariableCastrate,-100; bonus bFixedCastrate,-100;\n"
+    Script: "bonus bMatk,10000; bonus bAllStats,50; bonus bBaseAtk,3300; bonus bMatkRate,200; bonus2 bHPDrainRate,1000,100; bonus2 bSPDrainRate,1000,20; bonus bHealPower,200; bonus2 bAddClass,Class_All,100; skill \"WZ_STORMGUST\",10; Skill \"WZ_METEOR\",10; Skill \"WZ_VERMILION\",10; skill \"GM_SANDMAN\",1; bonus bVariableCastrate,-100; bonus bVariableCastrate,-20;\n"
   - Id: 1600
     AegisName: Sinister_Rod
     Name: Rod of Vicious Mind [1]
@@ -10661,7 +10661,7 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 100
     Refineable: true
-    Script: "bonus bMatk,180; bonus bFixedCastRate,-getrefine();\n"
+    Script: "bonus bMatk,180; bonus bVariableCastrate,(-getrefine())/5;\n"
   - Id: 1650
     AegisName: P_Staff1
     Name: Eden Staff I
@@ -11261,7 +11261,7 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 100
     Refineable: true
-    Script: "bonus bMatk,180; bonus bFixedCastRate,-getrefine();\n"
+    Script: "bonus bMatk,180; bonus bVariableCastrate,(-getrefine())/5;\n"
   - Id: 1680
     AegisName: Scarlet_Rod
     Name: Crimson One-Handed Staff [2]
@@ -11427,7 +11427,7 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 100
     Refineable: true
-    Script: "bonus bMatk,240; bonus bMaxSP,100; .@r = getrefine(); bonus bMatkRate,2*(.@r/3); bonus bMaxSPrate,.@r/3; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bWeaponMatkRate,(20*.@r)+40; }\n"
+    Script: "bonus bMatk,240; bonus bMaxSP,100; .@r = getrefine(); bonus bMatkRate,2*(.@r/3); bonus bMaxSPrate,.@r/3; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bMatk,240*((20*.@r)+40)/100; }\n"
   - Id: 1692
     AegisName: Magical_Foxtail_Staff
     Name: Magical Foxtail Staff [2]
@@ -11443,7 +11443,7 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 140
     Refineable: true
-    Script: "bonus bMatk,260; bonus bMaxSP,100; .@r = getrefine(); bonus bMatkRate,2*(.@r/3); bonus bMaxSPrate,.@r/3; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bWeaponMatkRate,(20*.@r)+40; }\n"
+    Script: "bonus bMatk,260; bonus bMaxSP,100; .@r = getrefine(); bonus bMatkRate,2*(.@r/3); bonus bMaxSPrate,.@r/3; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bMatk,260*((20*.@r)+40)/100; }\n"
   - Id: 1693
     AegisName: Magical_Yellow_Foxtail_Staff
     Name: Magical Yellow Foxtail Staff [1]
@@ -11459,7 +11459,7 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 175
     Refineable: true
-    Script: "bonus bMatk,280; .@r = getrefine(); bonus bMatkRate,3*(.@r/2); if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bWeaponMatkRate,(20*.@r)+40; }\n"
+    Script: "bonus bMatk,280; .@r = getrefine(); bonus bMatkRate,3*(.@r/2); if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bMatk,280*((20*.@r)+40)/100; }\n"
   - Id: 1694
     AegisName: Foxtail_Model
     Name: Foxtail Model [3]
@@ -11491,7 +11491,7 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 100
     Refineable: true
-    Script: "bonus bLongAtkRate,8; bonus bMaxHP,200; .@r = getrefine(); bonus bDex,(.@r/3)*3; bonus bMaxSP,(.@r/3)*15; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bWeaponMatkRate,(20*.@r)+40; }\n"
+    Script: "bonus bLongAtkRate,8; bonus bMaxHP,200; .@r = getrefine(); bonus bDex,(.@r/3)*3; bonus bMaxSP,(.@r/3)*15; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; }\n"
   - Id: 1696
     AegisName: Exquisite_Foxtail_Model
     Name: Exquisite Foxtail Model [2]
@@ -11507,7 +11507,7 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 140
     Refineable: true
-    Script: "bonus bLongAtkRate,8; bonus bMaxHPrate,5; .@r = getrefine(); bonus bDex,(.@r/2)*3; bonus bMaxSP,(.@r/2)*15; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bWeaponMatkRate,(20*.@r)+40; }\n"
+    Script: "bonus bLongAtkRate,8; bonus bMaxHPrate,5; .@r = getrefine(); bonus bDex,(.@r/2)*3; bonus bMaxSP,(.@r/2)*15; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; }\n"
   - Id: 1697
     AegisName: Exquisite_Yellow_Foxtail_Model
     Name: Exquisite Yellow Foxtail Model [1]
@@ -11523,7 +11523,7 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 175
     Refineable: true
-    Script: "bonus bLongAtkRate,9; bonus bMaxHPrate,7; .@r = getrefine(); bonus bLongAtkRate,.@r/2; bonus bMaxSP,(.@r/2)*20; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bWeaponMatkRate,(20*.@r)+40; }\n"
+    Script: "bonus bLongAtkRate,9; bonus bMaxHPrate,7; .@r = getrefine(); bonus bLongAtkRate,.@r/2; bonus bMaxSP,(.@r/2)*20; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; }\n"
   - Id: 1698
     AegisName: Requiem_Arc_Wand
     Name: Requiem Arc Wand
@@ -12933,7 +12933,7 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 80
     Refineable: true
-    Script: "bonus2 bAddRace,RC_DemiHuman,95; bonus2 bAddRace,RC_PLAYER_HUMAN,95; bonus2 bIgnoreDefRaceRate,RC_DemiHuman,20; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,20; bonus bUnbreakableWeapon; .@r = getrefine(); if(.@r>5) { bonus2 bAddRace,RC_DemiHuman,pow(min(14,.@r)-4,2); bonus2 bAddRace,RC_PLAYER_HUMAN,pow(min(14,.@r)-4,2); bonus2 bIgnoreDefRaceRate,RC_DemiHuman,5; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,5; } if(.@r>8) { bonus2 bVariableCastrate,\"MO_EXTREMITYFIST\",-100; bonus2 bFixedCastrate,\"MO_EXTREMITYFIST\",-100; bonus4 bautospellonskill,\"MO_EXPLOSIONSPIRITS\",\"CH_SOULCOLLECT\",1,1000; }\n"
+    Script: "bonus2 bAddRace,RC_DemiHuman,95; bonus2 bAddRace,RC_PLAYER_HUMAN,95; bonus2 bIgnoreDefRaceRate,RC_DemiHuman,20; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,20; bonus bUnbreakableWeapon; .@r = getrefine(); if(.@r>5) { bonus2 bAddRace,RC_DemiHuman,pow(min(14,.@r)-4,2); bonus2 bAddRace,RC_PLAYER_HUMAN,pow(min(14,.@r)-4,2); bonus2 bIgnoreDefRaceRate,RC_DemiHuman,5; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,5; } if(.@r>8) { bonus2 bVariableCastrate,\"MO_EXTREMITYFIST\",-100; bonus4 bautospellonskill,\"MO_EXPLOSIONSPIRITS\",\"CH_SOULCOLLECT\",1,1000; }\n"
   - Id: 1828
     AegisName: Monk_Knuckle
     Name: Monk Knuckle
@@ -13010,7 +13010,7 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 95
     Refineable: true
-    Script: "bonus2 bAddRace,RC_PLAYER_HUMAN,100; .@r = getrefine(); if(.@r>7) { bonus2 bAddRace,RC_PLAYER_HUMAN,20; } if(.@r>9) { bonus2 bVariableCastrate,\"MO_EXTREMITYFIST\",-100; bonus2 bFixedCastrate,\"MO_EXTREMITYFIST\",-100; bonus4 bAutoSpellOnSkill,\"MO_EXPLOSIONSPIRITS\",\"CH_SOULCOLLECT\",1,10000; bonus2 bHPLossRate,500,3000; }\n"
+    Script: "bonus2 bAddRace,RC_PLAYER_HUMAN,100; .@r = getrefine(); if(.@r>7) { bonus2 bAddRace,RC_PLAYER_HUMAN,20; } if(.@r>9) { bonus2 bVariableCastrate,\"MO_EXTREMITYFIST\",-100; bonus4 bAutoSpellOnSkill,\"MO_EXPLOSIONSPIRITS\",\"CH_SOULCOLLECT\",1,10000; bonus2 bHPLossRate,500,3000; }\n"
   - Id: 1833
     AegisName: Claw_Of_Flash
     Name: Claw of Flash [2]
@@ -14817,7 +14817,7 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 80
     Refineable: true
-    Script: "bonus bMatk,280; .@r = getrefine; bonus bMatkRate,.@r/2; bonus bInt,3; bonus bAgi,10; bonus bUseSPrate,(.@r*2); bonus3 bAutoSpellWhenHit,\"WZ_JUPITEL\",5,(.@r*20); bonus2 bFixedCastrate,\"HW_MAGICPOWER\",-50;\n"
+    Script: "bonus bMatk,280; .@r = getrefine; bonus bMatkRate,.@r/2; bonus bInt,3; bonus bAgi,10; bonus bUseSPrate,(.@r*2); bonus3 bAutoSpellWhenHit,\"WZ_JUPITEL\",5,(.@r*20); bonus2 bVariableCastrate,\"HW_MAGICPOWER\",-10;\n"
   - Id: 2001
     AegisName: Divine_Cross
     Name: Divine Cross
@@ -15107,7 +15107,7 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 95
     Refineable: true
-    Script: "bonus bMatk,220; bonus bUnbreakableWeapon; bonus2 bMagicAddRace,RC_PLAYER_HUMAN,25; bonus2 bIgnoreMdefRaceRate,RC_PLAYER_HUMAN,25; .@r = getrefine(); if(.@r>5) { bonus2 bMagicAddRace,RC_PLAYER_HUMAN,15; } if(.@r>8) { bonus bVariableCastrate,-50; bonus bFixedCast,-200; }\n"
+    Script: "bonus bMatk,220; bonus bUnbreakableWeapon; bonus2 bMagicAddRace,RC_PLAYER_HUMAN,25; bonus2 bIgnoreMdefRaceRate,RC_PLAYER_HUMAN,25; .@r = getrefine(); if(.@r>5) { bonus2 bMagicAddRace,RC_PLAYER_HUMAN,15; } if(.@r>8) { bonus bVariableCastrate,-50; bonus bVariableCast,-200; }\n"
   - Id: 2017
     AegisName: Divine_Cross_
     Name: Divine Cross [1]
@@ -34148,7 +34148,7 @@ Body:
          if (.@r>=9) {
             bonus2 bSkillAtk,"BA_MUSICALSTRIKE",30;
             if (getallrefine() >= 22) {
-               bonus2 bSkillFixedCast,"BA_MUSICALSTRIKE",-500;
+               bonus2 bSkillVariableCast,"BA_MUSICALSTRIKE",-500;
             }
          }
       }
@@ -34192,7 +34192,7 @@ Body:
          if (.@r>=9) {
             bonus2 bSkillAtk,"DC_THROWARROW",30;
             if (getallrefine() >= 22) {
-               bonus2 bSkillFixedCast,"DC_THROWARROW",-500;
+               bonus2 bSkillVariableCast,"DC_THROWARROW",-500;
             }
          }
       }

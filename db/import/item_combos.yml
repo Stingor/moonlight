@@ -3465,7 +3465,7 @@ Body:
           - Private_Doram_Manteau
           - Private_Doram_Shoes
     Script: |
-      bonus bMaxHP,2000; bonus bNoCastCancel; bonus bFixedCastrate,-15-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES));
+      bonus bMaxHP,2000; bonus bNoCastCancel; bonus bVariableCastrate,(-15-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES)))/5;
   - Combos:
       - Combo:
           - Female_Poring_Balloon
@@ -3505,7 +3505,7 @@ Body:
           - Luxury_Doram_Manteau
           - Luxury_Doram_Shoes
     Script: |
-      bonus bMaxHP,3000; bonus bNoCastCancel; bonus bFixedCastrate,-20-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES));
+      bonus bMaxHP,3000; bonus bNoCastCancel; bonus bVariableCastrate,(-20-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES)))/5;
   - Combos:
       - Combo:
           - Blue_Bellflower_Hat
@@ -3584,7 +3584,7 @@ Body:
           - Elegant_Doram_Manteau
           - Elegant_Doram_Shoes
     Script: |
-      bonus bMaxHP,4000; bonus bNoCastCancel; bonus bFixedCastrate,-25-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES));
+      bonus bMaxHP,4000; bonus bNoCastCancel; bonus bVariableCastrate,(-25-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES)))/5;
   - Combos:
       - Combo:
           - Elegant_Doram_Suit
@@ -3814,7 +3814,7 @@ Body:
           - Goibne_Shoulder_IL
           - Goibne_Boots_IL
     Script: |
-      bonus bVit,5; bonus bMaxSPrate,5; bonus bDef,5; bonus bMdef,15; bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Fire,10; bonus2 bSubEle,Ele_Wind,10; .@hp = 15; .@r[0] = getequiprefinerycnt(EQI_ARMOR); .@r[1] = getequiprefinerycnt(EQI_HEAD_TOP); .@r[2] = getequiprefinerycnt(EQI_GARMENT); .@r[3] = getequiprefinerycnt(EQI_SHOES); .@sum = .@r[0]+.@r[1]+.@r[2]+.@r[3]; if (.@r[0] >= 7 && .@r[1] >= 7 && .@r[2] >= 7 && .@r[3] >= 7) { .@hp += 10; } bonus bMaxHPrate,.@hp; if (.@sum >= 36) { bonus bFixedCast,-700; if (.@sum >= 40) { bonus bDelayrate,-20; } }
+      bonus bVit,5; bonus bMaxSPrate,5; bonus bDef,5; bonus bMdef,15; bonus2 bSubEle,Ele_Water,10; bonus2 bSubEle,Ele_Earth,10; bonus2 bSubEle,Ele_Fire,10; bonus2 bSubEle,Ele_Wind,10; .@hp = 15; .@r[0] = getequiprefinerycnt(EQI_ARMOR); .@r[1] = getequiprefinerycnt(EQI_HEAD_TOP); .@r[2] = getequiprefinerycnt(EQI_GARMENT); .@r[3] = getequiprefinerycnt(EQI_SHOES); .@sum = .@r[0]+.@r[1]+.@r[2]+.@r[3]; if (.@r[0] >= 7 && .@r[1] >= 7 && .@r[2] >= 7 && .@r[3] >= 7) { .@hp += 10; } bonus bMaxHPrate,.@hp; if (.@sum >= 36) { bonus bVariableCast,-700; if (.@sum >= 40) { bonus bDelayrate,-20; } }
   - Combos:
       - Combo:
           - Illusion_Armor_A
@@ -3986,7 +3986,7 @@ Body:
           - Heart_Wing_Hairband
           - Love_Piece
     Script: |
-      bonus bFixedCastrate,-10;
+      bonus bVariableCastrate,-2;
   - Combos:
       - Combo:
           - Improved_Kiss_Of_Angel
@@ -4022,7 +4022,7 @@ Body:
           - Celines_Ribbon
           - Celine_Brooch_K
     Script: |
-      .@r = getequiprefinerycnt(EQI_HEAD_TOP); bonus bFixedCast,-300; if (.@r > 0) { bonus bMatk,(10*.@r); if (.@r >= 7) { bonus2 bMagicAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_Player_Human,10; bonus2 bMagicAddRace,RC_Demon,10; if (.@r >= 9) { bonus2 bMagicAtkEle,Ele_Water,10; bonus2 bMagicAtkEle,Ele_Wind,10; bonus2 bMagicAtkEle,Ele_Earth,10; bonus2 bMagicAtkEle,Ele_Fire,10; bonus2 bMagicAtkEle,Ele_Neutral,10; if (getallrefine() >= 22) { bonus2 bMagicAddClass,Class_Boss,20; } } } }
+      .@r = getequiprefinerycnt(EQI_HEAD_TOP); bonus bVariableCast,-300; if (.@r > 0) { bonus bMatk,(10*.@r); if (.@r >= 7) { bonus2 bMagicAddRace,RC_DemiHuman,10; bonus2 bMagicAddRace,RC_Player_Human,10; bonus2 bMagicAddRace,RC_Demon,10; if (.@r >= 9) { bonus2 bMagicAtkEle,Ele_Water,10; bonus2 bMagicAtkEle,Ele_Wind,10; bonus2 bMagicAtkEle,Ele_Earth,10; bonus2 bMagicAtkEle,Ele_Fire,10; bonus2 bMagicAtkEle,Ele_Neutral,10; if (getallrefine() >= 22) { bonus2 bMagicAddClass,Class_Boss,20; } } } }
   - Combos:
       - Combo:
           - Vajra
@@ -4102,13 +4102,13 @@ Body:
           - Poring_Sunglasses_
           - Angel_Poring_Boots
     Script: |
-      bonus2 bDropAddRace,RC_All,5; bonus2 bExpAddRace,RC_All,5; if(getallrefine() >= 24) { bonus bFixedCast,-400; }
+      bonus2 bDropAddRace,RC_All,5; bonus2 bExpAddRace,RC_All,5; if(getallrefine() >= 24) { bonus bVariableCast,-400; }
   - Combos:
       - Combo:
           - Poring_Sunglasses__
           - Angel_Poring_Boots
     Script: |
-      bonus2 bDropAddRace,RC_All,4; bonus2 bExpAddRace,RC_All,4; if(getallrefine() >= 24) { bonus bFixedCast,-400; }
+      bonus2 bDropAddRace,RC_All,4; bonus2 bExpAddRace,RC_All,4; if(getallrefine() >= 24) { bonus bVariableCast,-400; }
   - Combos:
       - Combo:
           - SurviveOrb
@@ -4512,7 +4512,7 @@ Body:
           - Taegoolyeon_IL
           - Boots_IL
     Script: |
-      bonus bLongAtkRate,3; .@eq = getequiprefinerycnt(EQI_SHOES); .@weapon = getequiprefinerycnt(EQI_HAND_R); if (.@eq >= 7 && .@weapon >= 7) { bonus bVariableCastrate,-10; } if ((.@eq + .@weapon) >= 18) { bonus bFixedCast,-500; if (getallrefine() >= 44) { bonus2 bSkillAtk,"KN_BOWLINGBASH",20; } }
+      bonus bLongAtkRate,3; .@eq = getequiprefinerycnt(EQI_SHOES); .@weapon = getequiprefinerycnt(EQI_HAND_R); if (.@eq >= 7 && .@weapon >= 7) { bonus bVariableCastrate,-10; } if ((.@eq + .@weapon) >= 18) { bonus bVariableCast,-500; if (getallrefine() >= 44) { bonus2 bSkillAtk,"KN_BOWLINGBASH",20; } }
   - Combos:
       - Combo:
           - Lian_Shoes
@@ -5124,7 +5124,7 @@ Body:
           - Racing_Cap_WL
           - Destruction_Rod
     Script: |
-      bonus2 bFixedCastrate,"HW_MAGICPOWER",50;
+      bonus2 bVariableCastrate,"HW_MAGICPOWER",10;
   - Combos:
       - Combo:
           - Racing_Cap_WL
@@ -5352,13 +5352,13 @@ Body:
           - Racing_Cap_SU
           - Racing_SU_2
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
   - Combos:
       - Combo:
           - Racing_Cap_SU
           - Racing_SU_3
     Script: |
-      bonus bFixedCast,-500;
+      bonus bVariableCast,-500;
   - Combos:
       - Combo:
           - Racing_Cap_SG
@@ -5777,7 +5777,7 @@ Body:
             bonus2 bMagicAddRace,RC_Demon,20;
             bonus2 bMagicAddEle,Ele_Dark,20;
             if (getallrefine() >= 44) {
-               bonus bFixedCast,-500;
+               bonus bVariableCast,-500;
                bonus2 bMagicAddSize,Size_All,15;
             }
          }
@@ -5841,7 +5841,7 @@ Body:
             bonus bLongAtkRate,15;
             bonus bShortAtkRate,15;
             if (getallrefine() >= 44) {
-               bonus bFixedCast,-700;
+               bonus bVariableCast,-700;
                bonus2 bAddClass,Class_Boss,25;
             }
          }
@@ -6258,7 +6258,7 @@ Body:
           - Ein_SAFETY_PENDL
           - Ein_SAFETY_EPAULL
     Script: |
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
       bonus bDelayrate,-7;
       bonus2 bWeaponSubSize,Size_All,3;
   - Combos:
@@ -6970,7 +6970,7 @@ Body:
       if (.@sum >= 27) {
       bonus2 bAddClass,Class_All,10;
       bonus bDelayrate,-20;
-      bonus bFixedCastrate,-20;
+      bonus bVariableCastrate,-4;
       }
   - Combos:
       - Combo: # Odin Past
@@ -6987,7 +6987,7 @@ Body:
       if (.@sum >= 27) {
       bonus bLongAtkRate,10;
       bonus bDelayrate,-20;
-      bonus bFixedCastrate,-20;
+      bonus bVariableCastrate,-4;
       }
   - Combos:
       - Combo: # Odin Past
@@ -7005,7 +7005,7 @@ Body:
       bonus bMatkRate,4;
       bonus2 bAddClass,Class_All,4;
       bonus bDelayrate,-20;
-      bonus bFixedCastrate,-20;
+      bonus bVariableCastrate,-4;
       }
   - Combos:
       - Combo: # Odin Past
@@ -7023,7 +7023,7 @@ Body:
       bonus bMatkRate,7;
       bonus2 bAddClass,Class_All,7;
       bonus bDelayrate,-20;
-      bonus bFixedCastrate,-20;
+      bonus bVariableCastrate,-4;
       }
   - Combos:
       - Combo: # Odin Past
@@ -7040,7 +7040,7 @@ Body:
       if (.@sum >= 27) {
       bonus bMatkRate,10;
       bonus bDelayrate,-20;
-      bonus bFixedCastrate,-20;
+      bonus bVariableCastrate,-4;
       }
   - Combos:
       - Combo: # Odin Past
@@ -7057,7 +7057,7 @@ Body:
       if (.@sum >= 27) {
       bonus2 bAddClass,Class_All,10;
       bonus bDelayrate,-20;
-      bonus bFixedCastrate,-20;
+      bonus bVariableCastrate,-4;
       }
   - Combos:
       - Combo: # Odin Past
@@ -7106,7 +7106,7 @@ Body:
           - Cassock_Dex
           - CassockA_DEX
     Script: |
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
   - Combos:
       - Combo: # Odin Past
           - Cassock_Int
@@ -7398,7 +7398,7 @@ Body:
           - Glacier_Armor
           - Glacier_Ring
     Script: |
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
       bonus2 bAddClass,Class_All,5;
   - Combos:
       - Combo:
@@ -7414,7 +7414,7 @@ Body:
           - Glacier_Robe
           - Glacier_Earring
     Script: |
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
       bonus bMatkRate,5;
   - Combos:
       - Combo:
@@ -7969,7 +7969,7 @@ Body:
           - Drag_Manteau
           - Dragon_Boots
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bSubRace,RC_Angel,10;
       bonus2 bSubRace,RC_Dragon,10;
       bonus2 bAddRace,RC_Angel,20;
@@ -7981,7 +7981,7 @@ Body:
           - Sin_Ring_R
     Script: |
       bonus bDelayrate,-5;
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
       bonus2 bAddRace,RC_Angel,15;
       bonus2 bAddRace,RC_Dragon,15;
   - Combos:
@@ -7992,7 +7992,7 @@ Body:
           - Sin_Necklace_O
           - Sin_Ring_O
     Script: |
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
       bonus2 bAddRace,RC_Angel,15;
       bonus2 bAddRace,RC_Dragon,15;
       bonus bDelayrate,-5;
@@ -8008,7 +8008,7 @@ Body:
           - Drag_Manteau
           - Dragon_Boots
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bSubRace,RC_Angel,10;
       bonus2 bSubRace,RC_Dragon,10;
       bonus2 bAddRace,RC_Angel,20;
@@ -8024,7 +8024,7 @@ Body:
           - Sin_Necklace_A
           - Sin_Ring_A
     Script: |
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
       bonus2 bAddRace,RC_Angel,15;
       bonus2 bMagicAddRace,RC_Angel,15;
       bonus2 bAddRace,RC_Dragon,15;
@@ -8037,7 +8037,7 @@ Body:
           - Drag_Manteau
           - Dragon_Boots
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bSubRace,RC_Angel,10;
       bonus2 bSubRace,RC_Dragon,10;
       bonus2 bMagicAddRace,RC_Angel,20;
@@ -8048,7 +8048,7 @@ Body:
           - Sin_Necklace_S
           - Sin_Ring_S
     Script: |
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
       bonus2 bMagicAddRace,RC_Angel,15;
       bonus2 bMagicAddRace,RC_Dragon,15;
       bonus bDelayrate,-5;
@@ -8069,7 +8069,7 @@ Body:
           - Cassock_Manteau
           - Cassock_Boots
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bSubRace,RC_Angel,10;
       bonus2 bSubRace,RC_Demon,10;
       bonus2 bAddRace,RC_Angel,20;
@@ -8086,7 +8086,7 @@ Body:
           - Shine_Necklace_AQ
           - Shine_Ring_AQ
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bAddRace,RC_Angel,15;
       bonus2 bAddRace,RC_Demon,15;
       bonus bDelayrate,-5;
@@ -8102,7 +8102,7 @@ Body:
           - Cassock_Manteau
           - Cassock_Boots
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bSubRace,RC_Angel,10;
       bonus2 bSubRace,RC_Demon,10;
       bonus2 bAddRace,RC_Angel,20;
@@ -8118,7 +8118,7 @@ Body:
           - Shine_Necklace_E
           - Shine_Ring_E
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bAddRace,RC_Angel,15;
       bonus2 bMagicAddRace,RC_Angel,15;
       bonus2 bAddRace,RC_Demon,15;
@@ -8131,7 +8131,7 @@ Body:
           - Cassock_Manteau
           - Cassock_Boots
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bSubRace,RC_Angel,10;
       bonus2 bSubRace,RC_Demon,10;
       bonus2 bMagicAddRace,RC_Angel,20;
@@ -8142,7 +8142,7 @@ Body:
           - Shine_Necklace_S
           - Shine_Ring_S
     Script: |
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bMagicAddRace,RC_Angel,15;
       bonus2 bMagicAddRace,RC_Demon,15;
       bonus bDelayrate,-5;
@@ -10619,13 +10619,13 @@ Body:
           - Wild_Beast
           - Gray_W_Pendant
     Script: |
-      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_All,15;
   - Combos:
       - Combo:
           - Wild_Beast
           - Gray_W_Ring
     Script: |
-      bonus bAtkRate,15;
+      bonus2 bAddClass,Class_All,15;
   - Combos:
       - Combo:
           - Wild_Beast
@@ -10970,10 +10970,10 @@ Body:
       bonus2 bMagicAddRace,RC_All,7*.@d;
       bonus bBaseAtk,60*.@b;
       bonus bMatk,60*.@c;
-      bonus bAtkRate,4*.@e;
+      bonus2 bAddClass,Class_All,4*.@e;
       bonus bMatkRate,4*.@e;
       bonus bCritAtkRate,7*.@f;
-      bonus bFixedCast,-50*.@f;
+      bonus bVariableCast,-50*.@f;
   - Combos:
       - Combo:
           - New_Wave_Sunglasses_
@@ -10989,10 +10989,10 @@ Body:
       bonus2 bMagicAddRace,RC_All,7*.@d;
       bonus bBaseAtk,60*.@b;
       bonus bMatk,60*.@c;
-      bonus bAtkRate,4*.@e;
+      bonus2 bAddClass,Class_All,4*.@e;
       bonus bMatkRate,4*.@e;
       bonus bCritAtkRate,7*.@f;
-      bonus bFixedCast,-50*.@f;
+      bonus bVariableCast,-50*.@f;
   - Combos:
       - Combo:
           - Shadow_Booster_
@@ -11000,7 +11000,7 @@ Body:
     Script: |
       bonus bDelayrate,-5;
       bonus bAspd,1;
-      bonus bFixedCast,-100;
+      bonus bVariableCast,-100;
       bonus bLongAtkRate,10;
       bonus bShortAtkRate,10;
       bonus bPAtk,5;
@@ -11045,7 +11045,7 @@ Body:
       bonus bCritical,5*.@a;
       bonus bCritAtkRate,15*.@a;
       bonus bMatk,150*.@c;
-      bonus bFixedCast,-((100*.@c)+(100*.@e));
+      bonus bVariableCast,-((100*.@c)+(100*.@e));
       bonus bHealPower,10*.@c;
       bonus bAspdRate,7*.@b;
       bonus bMaxHPrate,7*.@b;
@@ -11075,7 +11075,7 @@ Body:
       bonus bCritical,5*.@a;
       bonus bCritAtkRate,15*.@a;
       bonus bMatk,150*.@c;
-      bonus bFixedCast,-((100*.@c)+(100*.@e));
+      bonus bVariableCast,-((100*.@c)+(100*.@e));
       bonus bHealPower,10*.@c;
       bonus bAspdRate,7*.@b;
       bonus bMaxHPrate,7*.@b;
@@ -11105,7 +11105,7 @@ Body:
       bonus bCritical,5*.@a;
       bonus bCritAtkRate,15*.@a;
       bonus bMatk,150*.@c;
-      bonus bFixedCast,-((100*.@c)+(100*.@e));
+      bonus bVariableCast,-((100*.@c)+(100*.@e));
       bonus bHealPower,10*.@c;
       bonus bAspdRate,7*.@b;
       bonus bMaxHPrate,7*.@b;
@@ -11135,7 +11135,7 @@ Body:
       bonus bCritical,5*.@a;
       bonus bCritAtkRate,15*.@a;
       bonus bMatk,150*.@c;
-      bonus bFixedCast,-((100*.@c)+(100*.@e));
+      bonus bVariableCast,-((100*.@c)+(100*.@e));
       bonus bHealPower,10*.@c;
       bonus bAspdRate,7*.@b;
       bonus bMaxHPrate,7*.@b;
@@ -11151,6 +11151,6 @@ Body:
           - Rescue_whistle_LT
     Script: |
       bonus bDelayrate,-15;
-      bonus bFixedCast,-200;
+      bonus bVariableCast,-200;
       bonus2 bSkillCooldown,"NV_FIRSTAID",5000;
       bonus5 bAutoSpellOnSkill,"NV_FIRSTAID","MG_SAFETYWALL",5,1000,1;

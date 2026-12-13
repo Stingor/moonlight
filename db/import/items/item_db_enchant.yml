@@ -511,7 +511,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bMatkRate,1; bonus bFixedCastrate,-1;\n"
+    Script: "bonus bMatkRate,1;\n"
   - Id: 4761 # Verified
     AegisName: Matk2
     Name: MATK+2%
@@ -519,7 +519,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bMatkRate,2; bonus bFixedCastrate,-1;\n"
+    Script: "bonus bMatkRate,2;\n"
   - Id: 4762 # Verified
     AegisName: Evasion6
     Name: FLEE+6
@@ -736,7 +736,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bMatkRate,3; bonus bFixedCastrate,-1;\n"
+    Script: "bonus bMatkRate,3;\n"
   - Id: 4807
     AegisName: Atk_Speed1
     Name: Atk Speed1
@@ -1104,7 +1104,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bStr,1; .@r = getrefine(); if(.@r>7) { bonus bStr,3; } if(.@r>8) { bonus2 bAddClass,Class_All,1; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bFixedCastrate,-7; }\n"
+    Script: "bonus bStr,1; .@r = getrefine(); if(.@r>7) { bonus bStr,3; } if(.@r>8) { bonus2 bAddClass,Class_All,1; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bVariableCastrate,-1; }\n"
   - Id: 4854
     AegisName: S_Agi
     Name: Special Agi
@@ -1112,7 +1112,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bAgi,1; .@r = getrefine(); if(.@r>7) { bonus bAgi,3; } if(.@r>8) { bonus2 bAddClass,Class_All,1; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bFixedCastrate,-7; }\n"
+    Script: "bonus bAgi,1; .@r = getrefine(); if(.@r>7) { bonus bAgi,3; } if(.@r>8) { bonus2 bAddClass,Class_All,1; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bVariableCastrate,-1; }\n"
   - Id: 4855
     AegisName: S_Vital
     Name: Special Vit
@@ -1120,7 +1120,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bVit,1; .@r = getrefine(); if(.@r>7) { bonus bVit,3; } if(.@r>8) { bonus bMaxSPrate,1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bFixedCastrate,-7; }\n"
+    Script: "bonus bVit,1; .@r = getrefine(); if(.@r>7) { bonus bVit,3; } if(.@r>8) { bonus bMaxSPrate,1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bVariableCastrate,-1; }\n"
   - Id: 4856
     AegisName: S_Int
     Name: Special Int
@@ -1128,7 +1128,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bInt,1; .@r = getrefine(); if(.@r>7) { bonus bInt,3; } if(.@r>8) { bonus bMatkRate,1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bFixedCastrate,-7; }\n"
+    Script: "bonus bInt,1; .@r = getrefine(); if(.@r>7) { bonus bInt,3; } if(.@r>8) { bonus bMatkRate,1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bVariableCastrate,-1; }\n"
   - Id: 4857
     AegisName: S_Dex
     Name: Special Dex
@@ -1136,7 +1136,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bDex,1; .@r = getrefine(); if(.@r>7) { bonus bDex,3; } if(.@r>8) { bonus bMatkRate,1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bFixedCastrate,-7; }\n"
+    Script: "bonus bDex,1; .@r = getrefine(); if(.@r>7) { bonus bDex,3; } if(.@r>8) { bonus bMatkRate,1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bVariableCastrate,-1; }\n"
   - Id: 4858
     AegisName: S_Luck
     Name: Special Luk
@@ -1144,7 +1144,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "bonus bLuk,1; .@r = getrefine(); if(.@r>7) { bonus bLuk,3; } if(.@r>8) { bonus bMaxHPrate,1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bFixedCastrate,-7; }\n"
+    Script: "bonus bLuk,1; .@r = getrefine(); if(.@r>7) { bonus bLuk,3; } if(.@r>8) { bonus bMaxHPrate,1; } if(getallrefine()>=24) { bonus bAspd,1; bonus bVariableCastrate,-1; }\n"
   - Id: 4859
     AegisName: Evasion1
     Name: Evasion1
@@ -1825,7 +1825,7 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: ".@r = getrefine(); .@val = -300; if (.@r >= 9) { .@val -= 400; } else if (.@r >= 7) { .@val -= 200; } bonus bFixedCast,.@val;\n"
+    Script: ".@r = getrefine(); .@val = -300; if (.@r >= 9) { .@val -= 400; } else if (.@r >= 7) { .@val -= 200; } bonus bVariableCast,.@val;\n"
   - Id: 25695
     AegisName: EP17_1_EVT28
     Name: Modification Module (Above All)
@@ -2074,70 +2074,70 @@ Body:
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,3; bonus bFixedCast,-100;\n"
+    Script: "bonus bMatkRate,3; bonus bVariableCast,-100;\n"
   - Id: 29072
     AegisName: Tab2Lv
     Name: Magic Essence Lv. 2
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,6; bonus bFixedCast,-200;\n"
+    Script: "bonus bMatkRate,6; bonus bVariableCast,-200;\n"
   - Id: 29073
     AegisName: Tab3Lv
     Name: Magic Essence Lv. 3
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,9; bonus bFixedCast,-300;\n"
+    Script: "bonus bMatkRate,9; bonus bVariableCast,-300;\n"
   - Id: 29074
     AegisName: Tab4Lv
     Name: Magic Essence Lv. 4
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,12; bonus bFixedCast,-400;\n"
+    Script: "bonus bMatkRate,12; bonus bVariableCast,-400;\n"
   - Id: 29075
     AegisName: Tab5Lv
     Name: Magic Essence Lv. 5
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,15; bonus bFixedCast,-500;\n"
+    Script: "bonus bMatkRate,15; bonus bVariableCast,-500;\n"
   - Id: 29076
     AegisName: Tab6Lv
     Name: Magic Essence Lv. 6
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,18; bonus bFixedCast,-600;\n"
+    Script: "bonus bMatkRate,18; bonus bVariableCast,-600;\n"
   - Id: 29077
     AegisName: Tab7Lv
     Name: Magic Essence Lv. 7
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,21; bonus bFixedCast,-700;\n"
+    Script: "bonus bMatkRate,21; bonus bVariableCast,-700;\n"
   - Id: 29078
     AegisName: Tab8Lv
     Name: Magic Essence Lv. 8
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,24; bonus bFixedCast,-800;\n"
+    Script: "bonus bMatkRate,24; bonus bVariableCast,-800;\n"
   - Id: 29079
     AegisName: Tab9Lv
     Name: Magic Essence Lv. 9
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,27; bonus bFixedCast,-900;\n"
+    Script: "bonus bMatkRate,27; bonus bVariableCast,-900;\n"
   - Id: 29080
     AegisName: Tab10Lv
     Name: Magic Essence Lv. 10
     Type: Card
     SubType: Enchant
     Buy: 10
-    Script: "bonus bMatkRate,33; bonus bFixedCast,-1000;\n"
+    Script: "bonus bMatkRate,33; bonus bVariableCast,-1000;\n"
   - Id: 29081
     AegisName: Expect1Lv
     Name: Acute Lv. 1
@@ -3934,11 +3934,11 @@ Body:
     SubType: Enchant
     Script: |
       .@r = getrefine();
-      bonus bFixedCast,-300;
+      bonus bVariableCast,-300;
       if (.@r>=7) {
-         bonus bFixedCast,-200;
+         bonus bVariableCast,-200;
          if (.@r>=9) {
-            bonus bFixedCast,-200;
+            bonus bVariableCast,-200;
          }
       }
   - Id: 29542
@@ -4563,11 +4563,11 @@ Body:
     SubType: Enchant
     Script: |
       .@r = getrefine();
-      bonus bFixedCast,-100;
+      bonus bVariableCast,-100;
       if (.@r>=9) {
-         bonus bFixedCast,-200;
+         bonus bVariableCast,-200;
          if (getallrefine() >= 22) {
-            bonus bFixedCast,-500;
+            bonus bVariableCast,-500;
          }
       }
   - Id: 310112
@@ -7065,7 +7065,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      bonus bFixedCast,-1000;
+      bonus bVariableCast,-1000;
   - Id: 311118
     AegisName: Ice_F_Orb_M_F
     Name: Ice Magic Orb (Magical Force)
@@ -11052,21 +11052,21 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      bonus bFixedCast,-500;
+      bonus bVariableCast,-500;
   - Id: 310601
     AegisName: Wolf_Orb_F_Cast_2
     Name: Wolf Orb (Fixed Casting) Level 2
     Type: Card
     SubType: Enchant
     Script: |
-      bonus bFixedCast,-700;
+      bonus bVariableCast,-700;
   - Id: 310602
     AegisName: Wolf_Orb_F_Cast_3
     Name: Wolf Orb (Fixed Casting) Level 3
     Type: Card
     SubType: Enchant
     Script: |
-      bonus bFixedCast,-1000;
+      bonus bVariableCast,-1000;
   - Id: 310603
     AegisName: Wolf_Orb_M_F_1
     Name: Wolf Orb (Magical Force) Level 1
@@ -13853,7 +13853,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
-      bonus bFixedCast,-1000;
+      bonus bVariableCast,-1000;
   - Id: 312077
     AegisName: Ice_C_Orb_P_F
     Name: Glacier Flower Meow Power (Physical Force)
