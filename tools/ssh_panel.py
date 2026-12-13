@@ -164,6 +164,12 @@ STOP_EFFECTS = {
     "survivors": "La file de vérification s'interrompt ; le jeu n'est pas touché.",
 }
 
+# Le pare-feu est un service systemd, hors de ./start. `sudo` sans -n : s'il
+# demande un mot de passe, la ligne du bas y répond (case « masquer »).
+FIREWALL_RESTART = RemoteCommand("Recharger le firewall", "sudo systemctl restart moonlight-firewall",
+                                 confirm="Redémarrer le service moonlight-firewall ? "
+                                         "Ses règles sont rechargées.")
+
 
 NPC_CHECK = "tools/npc_check.py"
 NPC_CHECK_MISSING = f"{NPC_CHECK} absent sur le serveur : contrôle d'encodage sauté (git pull pour l'avoir)."
@@ -351,6 +357,9 @@ class SshWindow:
             self._action(ttk.Button(services, text=f"./start {action}",
                                     command=lambda a=action, c=confirm: self._run_start(a, c))).pack(
                 side="left", padx=2)
+        ttk.Separator(services, orient="vertical").pack(side="left", fill="y", padx=6, pady=4)
+        self._action(ttk.Button(services, text=FIREWALL_RESTART.label,
+                                command=lambda: self._run([FIREWALL_RESTART]))).pack(side="left", padx=2)
         if self._open_logs is not None:
             ttk.Button(services, text="Journaux…", command=self._open_logs).pack(side="right", padx=4)
 
