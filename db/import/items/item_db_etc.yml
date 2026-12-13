@@ -13095,6 +13095,42 @@ Body:
     Weight: 20
     Flags:
       BuyingStore: true
+  - Id: 25785
+    AegisName: Burnt_MemoryMedium_JP
+    Name: Burnt Memory Medium
+    Type: Etc
+    Weight: 10
+  - Id: 25788
+    AegisName: Aries_
+    Name: Aries Fragment
+    Type: Etc
+  - Id: 25911
+    AegisName: CurseEffect_top_J
+    Name: Charm <Curse>
+    Type: Etc
+    Weight: 100
+  - Id: 25912
+    AegisName: StarEffect_top_J
+    Name: Charm <Star>
+    Type: Etc
+    Weight: 100
+  - Id: 103580
+    AegisName: EV_RWP1
+    Name: Ragnarok World Passport
+    Type: Etc
+  - Id: 103581
+    AegisName: EV_RWP2
+    Name: Ragnarok World Passport (VIP)
+    Type: Etc
+  - Id: 1000418
+    AegisName: JP_Event_autumn1
+    Name: Amino Vit Platinum
+    Type: Etc
+  - Id: 1000553
+    AegisName: Pet_Smoking_Pipe
+    Name: Pet Pipe Tobacco
+    Type: Etc
+    Weight: 10
   - Id: 1001083
     AegisName: Turn_Yellow_Leaf
     Name: Maple Leaves
@@ -15185,6 +15221,14 @@ Body:
     Type: Etc
     Flags:
       BuyingStore: true
+  - Id: 1001192
+    AegisName: Re_Costama_Ticket_1
+    Name: Reissued Costama Exchange Ticket (Season 1)
+    Type: Etc
+  - Id: 1001195
+    AegisName: Re_Costama_Ticket_4
+    Name: Reissued Costama Exchange Ticket (Season 4)
+    Type: Etc
   - Id: 1001478
     AegisName: Cubic_Dia
     Name: Pure Diamond
@@ -16167,6 +16211,28 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  - Id: 1001811
+    AegisName: HD_Shadowdeite_J
+    Name: HD Shadowdecon
+    Type: Etc
+  - Id: 1001864
+    AegisName: 22nd_Souvenir_Medal3
+    Name: 22nd Souvenir Medal (1K)
+    Type: Etc
+  - Id: 1002025
+    AegisName: Gluttony_Stone_2
+    Name: Magic Stone of Gluttony
+    Type: Etc
+    Weight: 10
+  - Id: 1002027
+    AegisName: Gluttony_Energy
+    Name: Energy of Gluttony
+    Type: Etc
+  - Id: 1002028
+    AegisName: Gluttony_Essence
+    Name: Essence of Gluttony
+    Type: Etc
+    Weight: 1
   - Id: 1002137
     AegisName: Pow_Meteor_Extract
     Name: Power Meteorite Extract
@@ -17011,3 +17077,16 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
+  - Id: 1002378
+    AegisName: Sepulchrum_H_Energy
+    Name: Energy of the Phantom
+    Type: Etc
+  - Id: 1002400
+    AegisName: Gluttony_Bloodstain
+    Name: Coagulated Blood of Gluttony
+    Type: Etc
+  - Id: 1002521
+    AegisName: NewYear_Letter2026
+    Name: New Year Card 2026
+    Type: Etc
+    Weight: 10

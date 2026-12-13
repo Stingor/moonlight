@@ -100,6 +100,45 @@ Body:
     Type: Cash
     Buy: 10
     Script: "resetstatus;\n"
+  - Id: 10526
+    AegisName: Costama_Egg77
+    Name: Costama Egg Spring Party III
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 10571
+    AegisName: Costama_Egg93_1
+    Name: Costama Egg Hair Collection VI (Light)
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 10626
+    AegisName: Costama_Egg105_2
+    Name: Costama Egg Hair Collection VII (Dark)
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 12583
     AegisName: PR_Team_Box
     Name: Public Relations box
@@ -9176,3 +9215,243 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getgroupitem(IG_Agust_Lucky_Scroll);\n"
+  - Id: 200009
+    AegisName: Costama_Egg79
+    Name: Costama Egg Monsters VII
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200020
+    AegisName: Costama_Egg82
+    Name: Costama Egg Halloween IV
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200026
+    AegisName: Costama_Egg84_1
+    Name: Costama Egg Hair Collection V (Light)
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200027
+    AegisName: Costama_Egg84_2
+    Name: Costama Egg Hair Collection V (Dark)
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200063
+    AegisName: Costama_Egg91
+    Name: Costama Egg Oriental
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200089
+    AegisName: Costama_Egg93_2
+    Name: Costama Egg Hair Collection VI (Dark)
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200165
+    AegisName: Costama_Egg105_1
+    Name: Costama Egg Hair Collection VII (Light)
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200228
+    AegisName: Costama_Egg115
+    Name: Costama Egg Halloween VI
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200265
+    AegisName: Costama_Egg117_1
+    Name: Costama Egg Hair Collection VIII (Light)
+    Type: Etc
+    Weight: 10
+  - Id: 200266
+    AegisName: Costama_Egg117_2
+    Name: Costama Egg Hair Collection VIII (Dark)
+    Type: Etc
+    Weight: 10
+  - Id: 200277
+    AegisName: Costama_Egg118
+    Name: Costama Egg Frozen VII
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200324
+    AegisName: Costama_Egg126
+    Name: Costama Egg Oriental III
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200339
+    AegisName: Costama_Egg128
+    Name: Costama Egg Animals IX
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200343
+    AegisName: Costama_Egg129_1
+    Name: Costama Egg Hair Collection IX (Light)
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200344
+    AegisName: Costama_Egg129_2
+    Name: Costama Egg Hair Collection IX (Dark)
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200365
+    AegisName: Costama_Egg131
+    Name: Costama Egg Cute III
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200384
+    AegisName: Costama_Egg133
+    Name: Costama Egg Flower Garden IV
+    Type: Etc
+    Weight: 10
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 200477
+    AegisName: Costama_Egg140
+    Name: Costama Egg Theme Park
+    Type: Etc
+    Weight: 10
+  - Id: 200498
+    AegisName: Costama_Egg141_2
+    Name: Costama Egg Hair Collection X (Dark)
+    Type: Etc
+    Weight: 10
+  - Id: 200563
+    AegisName: Costama_Egg143
+    Name: Costama Egg Cute IV
+    Type: Etc
+    Weight: 10
+  - Id: 200709
+    AegisName: Costama_Egg149
+    Name: Costama Egg Seaside VI
+    Type: Etc
+    Weight: 10
+  - Id: 200781
+    AegisName: Costama_Egg153_1
+    Name: Costama Egg Hair Collection XI (Light)
+    Type: Etc
+    Weight: 10
+  - Id: 200782
+    AegisName: Costama_Egg153_2
+    Name: Costama Egg Hair Collection XI (Dark)
+    Type: Etc
+    Weight: 10
+  - Id: 200823
+    AegisName: Costama_Egg155
+    Name: Costama Egg Cute V
+    Type: Etc
+    Weight: 10

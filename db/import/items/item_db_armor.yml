@@ -23596,6 +23596,48 @@ Body:
     EquipLevelMin: 130
     Refineable: true
     Script: ".@r = getrefine(); bonus2 bAddEle,Ele_Fire,(.@r/3)*2; bonus2 bAddEle,Ele_Dark,(.@r/3)*2; bonus2 bMagicAddEle,Ele_Fire,(.@r/3)*2; bonus2 bMagicAddEle,Ele_Dark,(.@r/3)*2; if(.@r > 6){ bonus2 bSubRace,RC_Dragon,5; bonus2 bSubRace,RC_Formless,5; } if(getallrefine() >= 22){ bonus2 bAddRace,RC_Dragon,15; bonus2 bAddRace,RC_Formless,15; bonus2 bMagicAddRace,RC_Dragon,15; bonus2 bMagicAddRace,RC_Formless,15; }\n"
+  - Id: 15421
+    AegisName: Triad_God_Mail_J_
+    Name: Kuraokami's Feather Robe [1]
+    Type: Armor
+    Weight: 900
+    Defense: 12
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMdef,10;
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus bAspdRate,.@r;
+      if (.@r>=7)
+         bonus2 bAddRace,RC_All,10;
+      if (.@r>=9)
+         bonus2 bAddRace,RC_All,10;
+  - Id: 15422
+    AegisName: Triad_God_Mail_J
+    Name: Old Feather Robe [1]
+    Type: Armor
+    Weight: 900
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,5;
+      bonus bMaxSPrate,5;
+      bonus bAspdRate,.@r/3;
+      if (.@r>=7)
+         bonus2 bAddRace,RC_All,3;
+      if (.@r>=9)
+         bonus2 bAddRace,RC_All,3;
   - Id: 18500
     AegisName: Cheer_Scarf6
     Name: Cheer Scarf6
@@ -30926,6 +30968,47 @@ Body:
     EquipLevelMin: 130
     Refineable: true
     Script: ".@r = getrefine(); bonus bMaxSP,200+(20*(.@r/2)); if (.@r >= 7) { bonus2 bMagicAtkEle,Ele_All,5; }\n"
+  - Id: 22228
+    AegisName: Triad_God_Shoes_J_
+    Name: Dark Mitsuwa God Shoes
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 6
+    Locations:
+      Shoes: true
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMdef,10;
+      bonus2 bMagicAddClass,Class_Boss,15;
+      bonus bMatk,5*.@r;
+      bonus bAspdRate,.@r;
+      bonus2 bMagicAtkEle,Ele_Dark,3*.@r;
+      if (.@r>=10)
+         bonus2 bMagicAtkEle,Ele_Dark,50;
+  - Id: 22229
+    AegisName: Triad_God_Shoes_J
+    Name: Old Footwear
+    Type: Armor
+    Buy: 20
+    Weight: 300
+    Defense: 5
+    Locations:
+      Shoes: true
+    EquipLevelMin: 100
+    Refineable: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoMail: true
+      NoAuction: true
+      NoGuildStorage: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bMagicAddClass,Class_Boss,5+.@r;
   - Id: 28302
     AegisName: Vesper_Core01_
     Name: Vesper Core 01 [1]
@@ -32456,6 +32539,334 @@ Body:
       if (.@r>=9) {
          bonus bAspdRate,10;
       }
+  - Id: 400308
+    AegisName: Exotic_traditional_Hat
+    Name: Exotic Traditional Hat [1]
+    Type: Armor
+    Weight: 600
+    Defense: 8
+    Slots: 1
+    Locations:
+      Head_Top: true
+    EquipLevelMin: 100
+    Refineable: true
+    View: 2269
+    Script: |
+      .@r = getrefine();
+      bonus bMdef,15;
+      bonus bHealPower,10;
+      bonus2 bSubClass,Class_Normal,20;
+      bonus2 bSubClass,Class_Boss,20;
+      if (.@r >= 7) {
+         bonus bFlee2,10;
+         bonus bHealPower,15;
+      }
+      if (.@r >= 9) {
+         bonus bHealPower,15;
+         bonus2 bSubRace,RC_Player_Human,13;
+         bonus2 bSubRace,RC_Player_Doram,13;
+      }
+  - Id: 400902
+    AegisName: Evil_Druid_Hat_Blue
+    Name: Navy Evil Druid Hat [1]
+    Type: Armor
+    Weight: 500
+    Defense: 8
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Top: true
+    EquipLevelMin: 200
+    Refineable: true
+    View: 2689
+    Script: |
+      .@r = getrefine();
+      bonus bSpl,3+.@r;
+      bonus2 bSubRace,RC_Player_Human,13;
+      bonus2 bSubRace,RC_Player_Doram,13;
+      bonus2 bSubClass,Class_Normal,20;
+      bonus2 bSubClass,Class_Boss,20;
+      bonus bMatkRate,40;
+      if (.@r >= 10) {
+         bonus bDelayrate,-20;
+         bonus2 bIgnoreMdefRaceRate,RC_All,50;
+      }
+  - Id: 401121
+    AegisName: Pigeon_Magic_Hat
+    Name: Pigeon Magic Hat [1]
+    Type: Armor
+    Weight: 500
+    Defense: 8
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Top: true
+    EquipLevelMin: 200
+    Refineable: true
+    View: 2784
+    Script: |
+      .@r = getrefine();
+      bonus bSpl,3+.@r;
+      bonus2 bSubRace,RC_Player_Human,13;
+      bonus2 bSubRace,RC_Player_Doram,13;
+      bonus2 bSubClass,Class_Normal,20;
+      bonus2 bSubClass,Class_Boss,20;
+      bonus bMatkRate,40;
+      if (.@r >= 10) {
+         bonus bDelayrate,-20;
+         bonus2 bIgnoreMdefRaceRate,RC_All,50;
+      }
+  - Id: 401122
+    AegisName: Blue_Fox_Ear_Ribbon
+    Name: Blue Fox Ear Bell Ribbon [1]
+    Type: Armor
+    Weight: 500
+    Defense: 8
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Top: true
+    EquipLevelMin: 200
+    Refineable: true
+    View: 2787
+    Script: |
+      .@r = getrefine();
+      bonus bSpl,3+.@r;
+      bonus2 bSubRace,RC_Player_Human,13;
+      bonus2 bSubRace,RC_Player_Doram,13;
+      bonus2 bSubClass,Class_Normal,20;
+      bonus2 bSubClass,Class_Boss,20;
+      bonus bMatkRate,40;
+      if (.@r >= 10) {
+         bonus bDelayrate,-20;
+         bonus2 bIgnoreMdefRaceRate,RC_All,50;
+      }
+  - Id: 410509
+    AegisName: Asha_Vahishta_JP
+    Name: Asha Vahishta
+    Type: Armor
+    Weight: 100
+    Locations:
+      Head_Mid: true
+    EquipLevelMin: 100
+    View: 2754
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,5;
+      bonus2 bSubRace,RC_Player_Doram,5;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus2 bAddSize,Size_All,10;
+      bonus2 bMagicAddSize,Size_All,10;
+      bonus bBaseAtk,BaseLevel;
+      bonus bMatk,BaseLevel;
+  - Id: 410510
+    AegisName: Asha_Vahishta_JP_
+    Name: Asha Vahishta [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Head_Mid: true
+    EquipLevelMin: 100
+    View: 2754
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,5;
+      bonus2 bSubRace,RC_Player_Doram,5;
+      bonus2 bSubEle,Ele_Holy,10;
+      bonus2 bAddSize,Size_All,10;
+      bonus2 bMagicAddSize,Size_All,10;
+      bonus bBaseAtk,BaseLevel;
+      bonus bMatk,BaseLevel;
+  - Id: 420450
+    AegisName: Vampire_Stall
+    Name: Vampire Stole
+    Type: Armor
+    Weight: 100
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 100
+    View: 2674
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 420507
+    AegisName: Midgard_Insignia
+    Name: Celestial Virtue
+    Type: Armor
+    Weight: 100
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 100
+    View: 2691
+    Script: |
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bMagicAddSize,Size_All,15;
+  - Id: 420526
+    AegisName: Happy_Cat_JP_BL
+    Name: Pampered Black Cat
+    Type: Armor
+    Weight: 100
+    Jobs:
+      Spirit_Handler: true
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 200
+    View: 2710
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 420567
+    AegisName: Eremes_Scarf_WH
+    Name: Eremes Guile's Scarf (White)
+    Type: Armor
+    Weight: 100
+    Jobs:
+      Assassin: true
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 200
+    View: 2731
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 420591
+    AegisName: Brown_Tabby_Muffler
+    Name: Warm Brown Tabby Muffler
+    Type: Armor
+    Weight: 100
+    Jobs:
+      Spirit_Handler: true
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 200
+    View: 2741
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 420592
+    AegisName: Majestic_Fox
+    Name: Majestic Fox
+    Type: Armor
+    Weight: 100
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 100
+    View: 2742
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 420695
+    AegisName: Angel_Valletta
+    Name: Angel Barrette
+    Type: Armor
+    Weight: 100
+    Jobs:
+      Priest: true
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 200
+    View: 2785
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 420732
+    AegisName: Book_Of_elementalors
+    Name: Book of Elementalers
+    Type: Armor
+    Weight: 100
+    Jobs:
+      Sage: true
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 200
+    View: 2807
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 420733
+    AegisName: Chatty_Cockatiel
+    Name: Chatty Cockatiel
+    Type: Armor
+    Weight: 100
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 200
+    View: 2808
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 420746
+    AegisName: Ruin_Tempest
+    Name: Ruin Tempest
+    Type: Armor
+    Weight: 100
+    Jobs:
+      KagerouOboro: true
+    Classes:
+      Third: true
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 200
+    View: 2813
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
+  - Id: 450120
+    AegisName: Magic_Armor
+    Name: Demonish Armor [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bSPGainValue,5+2*.@r;
+      bonus2 bSubRace,RC_Undead,5+.@r;
+      bonus2 bSubEle,Ele_Dark,20+3*.@r;
+      if (.@r>=8) {
+         bonus bUnbreakableArmor;
+         skill "CR_AUTOGUARD",5;
+      }
+      if (.@r>=10) {
+         bonus bNoKnockback;
+         bonus2 bSubSkill,"NC_SELFDESTRUCTION",80;
+         bonus2 bSubSkill,"NPC_SELFDESTRUCTION",80;
+      }
   - Id: 450144
     AegisName: Saint_Robe_IL
     Name: Illusion Saint Robe [1]
@@ -32550,6 +32961,29 @@ Body:
       if (getallrefine() >= 22) {
          bonus bAspdRate,10;
       }
+  - Id: 450158
+    AegisName: Triad_God_Mail_J__
+    Name: Awakening Triad God Mail [1]
+    Type: Armor
+    Weight: 900
+    Defense: 12
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMdef,10;
+      bonus bUnbreakableArmor;
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      bonus bAspdRate,10;
+      if (.@r>=7)
+         bonus2 bAddSize,Size_All,20;
+      if (.@r>=9)
+         bonus2 bAddSize,Size_All,20;
   - Id: 450179
     AegisName: Celine_Dress
     Name: Celine's Dress [1]
@@ -32602,6 +33036,427 @@ Body:
             }
          }
       }
+  - Id: 450288
+    AegisName: Robe_of_Devotee_
+    Name: Old Robe of Worshiper [1]
+    Type: Armor
+    Weight: 900
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 1
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bAspdRate,5;
+      bonus bAtkRate,5*(.@r/3);
+      bonus bMatkRate,5*(.@r/3);
+  - Id: 450437
+    AegisName: Gluttony_Orleans_Gown
+    Name: Gluttony Orleans's Gown [1]
+    Type: Armor
+    Weight: 300
+    Defense: 2
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bAddRace,RC_All,4*.@r;
+      bonus2 bMagicAddRace,RC_All,4*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus bNoCastCancel;
+      }
+  - Id: 450461
+    AegisName: Abyss_Saber_Garb
+    Name: Abyss Saber Garb [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableArmor;
+      bonus2 bSubClass,Class_Normal,5;
+      bonus2 bSubClass,Class_Boss,5;
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus bMaxHPrate,5*.@r;
+      bonus bMaxSPrate,5*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bAddSize,Size_All,15;
+         bonus2 bMagicAddSize,Size_All,15;
+      }
+      if (.@r>=9) {
+         bonus2 bAddSize,Size_All,25;
+         bonus2 bMagicAddSize,Size_All,25;
+         bonus2 bSubRace,RC_Dragon,15;
+         bonus2 bSubRace,RC_DemiHuman,7;
+      }
+  - Id: 450462
+    AegisName: Midgard_Armor_JP
+    Name: Celestial Armor
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Classes:
+      Fourth: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableArmor;
+      bonus bCritical,25;
+      bonus bMaxHPrate,50;
+      bonus bPerfectHitAddRate,25;
+      bonus2 bSubClass,Class_Normal,5;
+      bonus2 bSubClass,Class_Boss,5;
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bAddRace,RC_All,4*.@r;
+      bonus2 bMagicAddRace,RC_All,4*.@r;
+      if (.@r>=7) {
+         bonus bBaseAtk,100;
+         bonus bMatk,100;
+         bonus bAspdRate,10;
+      }
+      if (.@r>=9) {
+         bonus bBaseAtk,100;
+         bonus bMatk,100;
+         bonus bFlee,50;
+      }
+  - Id: 450463
+    AegisName: Midgard_Suit_JP
+    Name: Celestial Suit
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Jobs:
+      Spirit_Handler: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableArmor;
+      bonus bCritical,25;
+      bonus bMaxHPrate,50;
+      bonus bPerfectHitAddRate,25;
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus bNoKnockback;
+      bonus2 bAddRace,RC_All,4*.@r;
+      bonus2 bMagicAddRace,RC_All,4*.@r;
+      if (.@r>=7) {
+         bonus bBaseAtk,100;
+         bonus bMatk,100;
+         bonus bAspdRate,10;
+      }
+      if (.@r>=9) {
+         bonus bBaseAtk,100;
+         bonus bMatk,100;
+         bonus bFlee,50;
+      }
+  - Id: 450465
+    AegisName: Dragon_Full_Plate
+    Name: Dragon Full Plate [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bAddSize,Size_All,7*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bSubClass,Class_Normal,5;
+         bonus2 bSubClass,Class_Boss,5;
+      }
+      if (.@r>=9) {
+         bonus bUnbreakableArmor;
+         bonus2 bSkillCooldown,"RK_SONICWAVE",-200;
+      }
+      if (.@r>=10)
+         bonus2 bAddEle,Ele_All,15;
+  - Id: 450467
+    AegisName: Cherry_Blossom_Kimono
+    Name: Cherry Blossom Kimono [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Jobs:
+      KagerouOboro: true
+    Classes:
+      Third: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bMagicAddSize,Size_All,7*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bSubClass,Class_Normal,5;
+         bonus2 bSubClass,Class_Boss,5;
+      }
+      if (.@r>=9) {
+         bonus bUnbreakableArmor;
+         bonus2 bSkillCooldown,"KO_IZAYOI",-30000;
+      }
+      if (.@r>=10)
+         bonus2 bMagicAddEle,Ele_All,15;
+  - Id: 450469
+    AegisName: Leviathan_Scale
+    Name: Leviathan Scale [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bAddSize,Size_All,7*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bSubClass,Class_Normal,5;
+         bonus2 bSubClass,Class_Boss,5;
+      }
+      if (.@r>=9) {
+         bonus bUnbreakableArmor;
+         bonus2 bSkillAtk,"RK_DRAGONBREATH",BaseLevel;
+         bonus2 bSkillAtk,"RK_DRAGONBREATH_WATER",BaseLevel;
+      }
+      if (.@r>=10)
+         bonus2 bAddEle,Ele_All,15;
+  - Id: 450471
+    AegisName: Prima_Hyadum
+    Name: Prima Hyadum [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Jobs:
+      Alchemist: true
+    Classes:
+      Fourth: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bAddSize,Size_All,7*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bSubClass,Class_Normal,5;
+         bonus2 bSubClass,Class_Boss,5;
+      }
+      if (.@r>=9) {
+         bonus bUnbreakableArmor;
+         bonus2 bSkillCooldown,"GN_MANDRAGORA",-16000;
+      }
+      if (.@r>=10)
+         bonus2 bAddEle,Ele_All,15;
+  - Id: 450483
+    AegisName: Theophilus
+    Name: Theophilus [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bAddSize,Size_All,7*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bSubClass,Class_Normal,5;
+         bonus2 bSubClass,Class_Boss,5;
+      }
+      if (.@r>=9) {
+         bonus bUnbreakableArmor;
+         autobonus3 "{}",1000,20000,"WM_SEVERE_RAINSTORM","{ sc_start SC_UNLIMIT,20000,5; }";
+      }
+      if (.@r>=10)
+         bonus2 bAddEle,Ele_All,15;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
+  - Id: 450484
+    AegisName: Groznyi
+    Name: Groznyi [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Jobs:
+      SuperNovice: true
+    Classes:
+      Fourth: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bMagicAddSize,Size_All,7*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bSubClass,Class_Normal,5;
+         bonus2 bSubClass,Class_Boss,5;
+      }
+      if (.@r>=9) {
+         bonus bUnbreakableArmor;
+         skill "SA_VIOLENTGALE",5;
+      }
+      if (.@r>=10)
+         bonus2 bMagicAddEle,Ele_All,15;
+  - Id: 450521
+    AegisName: White_Fox_Kimono
+    Name: White Fox Kimono [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Jobs:
+      KagerouOboro: true
+    Classes:
+      Third: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bAddSize,Size_All,7*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bSubClass,Class_Normal,5;
+         bonus2 bSubClass,Class_Boss,5;
+      }
+      if (.@r>=9) {
+         bonus bUnbreakableArmor;
+         bonus2 bSkillCooldown,"KO_IZAYOI",-30000;
+      }
+      if (.@r>=10)
+         bonus2 bAddEle,Ele_All,15;
+  - Id: 450527
+    AegisName: Judith_Rachel
+    Name: Judith Rachel [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 12
+    Slots: 1
+    Jobs:
+      Wizard: true
+    Classes:
+      Fourth: true
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,7;
+      bonus2 bSubRace,RC_Player_Doram,7;
+      bonus2 bMagicAddSize,Size_All,7*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus2 bSubClass,Class_Normal,5;
+         bonus2 bSubClass,Class_Boss,5;
+      }
+      if (.@r>=9)
+         bonus bUnbreakableArmor;
+      if (.@r>=10)
+         bonus2 bMagicAddEle,Ele_All,15;
+  - Id: 460000
+    AegisName: Magic_Shield
+    Name: Demonish Shield [1]
+    Type: Armor
+    Weight: 1200
+    Defense: 8
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 99
+    Refineable: true
+    View: 1
+    Script: |
+      .@r = getrefine();
+      bonus bHealPower,15+2*.@r;
+      if (.@r>=8) {
+         bonus bDelayrate,-10;
+         skill "AL_HEAL",10;
+      }
+      if (.@r>=10) {
+         bonus bDelayrate,-10;
+         bonus2 bResEff,Eff_Bleeding,10000;
+         bonus2 bResEff,Eff_Stone,10000;
+      }
   - Id: 460017
     AegisName: Guard_IL
     Name: Illusion Guard [1]
@@ -32634,6 +33489,95 @@ Body:
     Script: |
       bonus bVariableCastrate,-7;
       bonus bDelayrate,-(min(getrefine(),12)/2);
+  - Id: 460098
+    AegisName: Auto_Shield_C
+    Name: Automatic Shield III [1]
+    Type: Armor
+    Weight: 800
+    Defense: 8
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Refineable: true
+    View: 1
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      if (BaseLevel>=175) {
+         bonus bMaxHPrate,15;
+         bonus bMaxSPrate,15;
+      }
+      bonus2 bAddClass,Class_All,.@r;
+      bonus2 bMagicAddClass,Class_All,.@r;
+      if (.@r>=10) {
+         bonus2 bAddClass,Class_All,10;
+         bonus2 bMagicAddClass,Class_All,10;
+      }
+  - Id: 460099
+    AegisName: Illusion_Shield_C
+    Name: Illusion Shield III [1]
+    Type: Armor
+    Weight: 800
+    Defense: 8
+    Slots: 1
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Refineable: true
+    View: 3
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,10;
+      bonus bMaxHP,500*(.@r/3);
+      bonus bMaxSP,50*(.@r/3);
+      if (BaseLevel>=170)
+         bonus2 bSubEle,Ele_Neutral,5;
+  - Id: 460134
+    AegisName: Valkyrie_Curse_Shield
+    Name: Valkyrie Curse Shield
+    Type: Armor
+    Weight: 300
+    Defense: 8
+    Locations:
+      Left_Hand: true
+    ArmorLevel: 1
+    EquipLevelMin: 100
+    Refineable: true
+    View: 1
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableShield;
+      bonus2 bSubClass,Class_Normal,40;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus bMaxHPrate,3*.@r;
+      bonus bMaxSPrate,3*.@r;
+      if (.@r>=5)
+         bonus2 bSubEle,Ele_Dark,25;
+      if (.@r>=7)
+         bonus2 bSubEle,Ele_Neutral,15;
+  - Id: 460140
+    AegisName: Draco_Eques
+    Name: Draco Eques
+    Type: Armor
+    Weight: 100
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Low: true
+    EquipLevelMin: 200
+    View: 2786
+    Script: |
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,BaseLevel/10;
+      bonus2 bMagicAddSize,Size_All,BaseLevel/10;
   - Id: 470066
     AegisName: Sprint_Shoes_IL
     Name: Illusion Sprint Shoes [1]
@@ -32659,6 +33603,126 @@ Body:
                bonus2 bAddSize,Size_All,15;
             }
          }
+      }
+  - Id: 470331
+    AegisName: Gluttony_Variant_Shoes
+    Name: Gluttony Variant Shoes [1]
+    Type: Armor
+    Weight: 500
+    Defense: 6
+    Slots: 1
+    Locations:
+      Shoes: true
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddClass,Class_All,4*.@r;
+      bonus2 bMagicAddClass,Class_All,4*.@r;
+      if (.@r>=7) {
+         bonus bMaxHPrate,20;
+         bonus bDelayrate,-15;
+      }
+      if (.@r>=9) {
+         bonus bMaxHPrate,20;
+         bonus bDelayrate,-25;
+      }
+  - Id: 470332
+    AegisName: Gluttony_Tidal_Shoes
+    Name: Gluttony Tidal Shoes [1]
+    Type: Armor
+    Weight: 300
+    Defense: 6
+    Slots: 1
+    Locations:
+      Shoes: true
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddClass,Class_All,4*.@r;
+      bonus2 bMagicAddClass,Class_All,4*.@r;
+      if (.@r>=7) {
+         bonus bMaxHPrate,20;
+         bonus bDelayrate,-15;
+      }
+      if (.@r>=9) {
+         bonus bMaxHPrate,20;
+         bonus bDelayrate,-25;
+      }
+  - Id: 470351
+    AegisName: Midgard_Boots_JP
+    Name: Celestial Boots
+    Type: Armor
+    Weight: 600
+    Defense: 6
+    Classes:
+      Fourth: true
+    Locations:
+      Shoes: true
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMdef,15;
+      bonus bCritical,25;
+      bonus bMaxHPrate,15;
+      bonus bDelayrate,-40;
+      bonus bPerfectHitAddRate,25;
+      bonus2 bSubClass,Class_Normal,5;
+      bonus2 bSubClass,Class_Boss,5;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddClass,Class_All,4*.@r;
+      bonus2 bMagicAddClass,Class_All,4*.@r;
+      if (.@r>=7) {
+         bonus bAllStats,10;
+         bonus bMaxHPrate,15;
+      }
+      if (.@r>=9) {
+         bonus bFlee,50;
+         bonus bMaxHPrate,25;
+      }
+  - Id: 470390
+    AegisName: EarlySky_RoyalFavor
+    Name: Early Sky Royal Favor [1]
+    Type: Armor
+    Weight: 600
+    Defense: 6
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Shoes: true
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMdef,15;
+      bonus2 bSubClass,Class_Normal,5;
+      bonus2 bSubClass,Class_Boss,5;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus bAllStats,3*.@r;
+      if (.@r>=7) {
+         bonus bDelayrate,-15;
+         bonus2 bAddClass,Class_All,15;
+         bonus2 bMagicAddClass,Class_All,15;
+      }
+      if (.@r>=9) {
+         bonus bDelayrate,-25;
+         bonus2 bAddClass,Class_All,25;
+         bonus2 bMagicAddClass,Class_All,25;
+      }
+      if (.@r>=10) {
+         bonus bPerfectHitAddRate,25;
+         bonus2 bAddSize,Size_All,15;
+         bonus2 bMagicAddSize,Size_All,15;
+         bonus bDefRatioAtkClass,Class_All;
       }
   - Id: 480054
     AegisName: Morrigane_Manyeau_IL
@@ -32691,6 +33755,165 @@ Body:
          bonus2 bAddRace,RC_Demon,10;
          bonus2 bAddRace,RC_DemiHuman,10;
       }
+  - Id: 480072
+    AegisName: Ice_Scale_Shawl
+    Name: Frozen Scale Shawl
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Locations:
+      Garment: true
+    EquipLevelMin: 100
+    Refineable: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoMail: true
+      NoAuction: true
+      NoGuildStorage: true
+    Script: |
+      bonus bMdef,5;
+      bonus2 bSubEle,Ele_Water,75;
+      bonus2 bAddRace2,RC2_Illusion_Frozen,30;
+      bonus2 bMagicAddRace2,RC2_Illusion_Frozen,30;
+      bonus2 bSubRace2,RC2_Illusion_Frozen,60;
+  - Id: 480128
+    AegisName: Costume_Beardall
+    Name: Bear Doll Suit
+    Type: Armor
+    Buy: 20
+    Weight: 400
+    Defense: 6
+    Locations:
+      Garment: true
+    EquipLevelMin: 100
+    Refineable: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoMail: true
+      NoAuction: true
+      NoGuildStorage: true
+    Script: |
+      bonus bMdef,5;
+      bonus2 bSubEle,Ele_Neutral,30;
+  - Id: 480538
+    AegisName: Gluttony_Wool_Scarf
+    Name: Gluttony Wool Scarf [1]
+    Type: Armor
+    Weight: 500
+    Defense: 6
+    Slots: 1
+    Locations:
+      Garment: true
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,5;
+      bonus2 bSubRace,RC_Player_Doram,5;
+      bonus bMaxHPrate,2*.@r;
+      bonus bMaxSPrate,2*.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus bAllStats,10;
+      }
+      if (.@r>=9) {
+         bonus bAspdRate,10;
+         bonus bDelayrate,-25;
+      }
+  - Id: 480561
+    AegisName: Illusion_Engine_C
+    Name: Illusion Engine Wing Type C
+    Type: Armor
+    Weight: 650
+    Defense: 6
+    Locations:
+      Garment: true
+    EquipLevelMin: 150
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubEle,Ele_Neutral,15;
+      if (BaseLevel>=170)
+         bonus2 bSubEle,Ele_Neutral,5;
+      bonus2 bAddClass,Class_All,3*.@r;
+      bonus2 bMagicAddClass,Class_All,3*.@r;
+  - Id: 480562
+    AegisName: Auto_Engine_C
+    Name: Automatic Engine Wing Type C
+    Type: Armor
+    Weight: 650
+    Defense: 6
+    Locations:
+      Garment: true
+    EquipLevelMin: 165
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,15;
+      bonus bMaxSPrate,15;
+      if (BaseLevel>=175) {
+         bonus bMaxHPrate,15;
+         bonus bMaxSPrate,15;
+      }
+      bonus2 bAddEle,Ele_All,3*.@r;
+      bonus2 bMagicAddEle,Ele_All,3*.@r;
+  - Id: 480592
+    AegisName: Midgard_Manteau_JP
+    Name: Celestial Manteau
+    Type: Armor
+    Weight: 400
+    Defense: 6
+    Classes:
+      Fourth: true
+    Locations:
+      Garment: true
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bCritical,25;
+      bonus bMaxHPrate,15;
+      bonus bDelayrate,-25;
+      bonus bPerfectHitAddRate,25;
+      bonus2 bSubClass,Class_Normal,5;
+      bonus2 bSubClass,Class_Boss,5;
+      bonus2 bSubRace,RC_Player_Human,5;
+      bonus2 bSubRace,RC_Player_Doram,5;
+      bonus2 bAddEle,Ele_All,.@r;
+      bonus2 bMagicAddEle,Ele_All,.@r;
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         bonus bMaxHPrate,10;
+         bonus bMaxSPrate,10;
+      }
+      if (.@r>=9) {
+         bonus bFlee,50;
+         bonus bAspdRate,10;
+      }
+  - Id: 490021
+    AegisName: Magic_Gauntlet
+    Name: Demonic Gauntlet [1]
+    Type: Armor
+    Buy: 20
+    Weight: 800
+    Defense: 2
+    Slots: 1
+    Locations:
+      Both_Accessory: true
+    EquipLevelMin: 100
+    Script: |
+      bonus bMdef,15;
+      bonus bAspdRate,5;
+      bonus2 bAddClass,Class_All,5;
+      bonus2 bMagicAddClass,Class_All,5;
+      bonus bVariableCastrate,-5;
+      bonus bDelayrate,-10;
+      skill "WZ_VERMILION",5;
   - Id: 490069
     AegisName: Morrigane_Belt_IL
     Name: Illusion Morrigane's Belt [1]
@@ -32723,6 +33946,25 @@ Body:
     Script: |
       bonus bCritical,5;
       bonus bBaseAtk,20;
+  - Id: 490071
+    AegisName: Necklace_Of_Hawkeye
+    Name: Hawkeye Necklace
+    Type: Armor
+    Buy: 200000
+    Weight: 100
+    Defense: 1
+    Locations:
+      Right_Accessory: true
+    EquipLevelMin: 150
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoMail: true
+      NoAuction: true
+      NoGuildStorage: true
+    Script: |
+      bonus bLongAtkRate,15;
   - Id: 490120
     AegisName: Sprint_Ring_IL
     Name: Illusion Sprint Ring [1]
@@ -37253,6 +38495,46 @@ Body:
          }
          bonus bNearAtkDef,2; bonus bLongAtkDef,2;
       }
+  - Id: 490225
+    AegisName: Amulet_Of_Groza
+    Name: Amulet of Groza [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Left_Accessory: true
+    EquipLevelMin: 100
+    Script: |
+      bonus bAspdRate,15;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus bBaseAtk,BaseLevel;
+      bonus bMatk,BaseLevel;
+      bonus bMaxHP,50*BaseLevel;
+      bonus bMaxSP,5*BaseLevel;
+      bonus2 bAddClass,Class_All,BaseLevel/5;
+      bonus2 bMagicAddClass,Class_All,BaseLevel/5;
+  - Id: 490250
+    AegisName: Transcendence_Ring
+    Name: Transcendence Ring [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Left_Accessory: true
+    EquipLevelMin: 100
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoMail: true
+      NoAuction: true
+      NoGuildStorage: true
+    Script: |
+      bonus bAllStats,15;
+      if (BaseLevel>=200)
+         bonus bAllStats,15;
   - Id: 490327
     AegisName: Glacier_Ring
     Name: Glacier Ring [1]
@@ -38371,3 +39653,289 @@ Body:
          bonus2 bAddEle,Ele_Earth,10;
          bonus2 bAddEle,Ele_Wind,10;
       }
+  - Id: 490687
+    AegisName: Gluttony_Bison_Horn
+    Name: Gluttony Bison Horn [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    EquipLevelMin: 250
+    Script: |
+      bonus bAspdRate,10;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddClass,Class_All,BaseLevel/10;
+      bonus2 bMagicAddClass,Class_All,BaseLevel/10;
+      if (BaseLevel>=260) {
+         bonus2 bAddEle,Ele_All,25;
+         bonus2 bMagicAddEle,Ele_All,25;
+      }
+  - Id: 490688
+    AegisName: Gluttony_Expert_Ring
+    Name: Gluttony Expert Ring [1]
+    Type: Armor
+    Weight: 150
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    EquipLevelMin: 250
+    Script: |
+      bonus bDelayrate,-10;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddClass,Class_All,BaseLevel/10;
+      bonus2 bMagicAddClass,Class_All,BaseLevel/10;
+      if (BaseLevel>=260) {
+         bonus2 bAddEle,Ele_All,25;
+         bonus2 bMagicAddEle,Ele_All,25;
+      }
+  - Id: 490689
+    AegisName: Gluttony_Spiritual_Ring
+    Name: Gluttony Spiritual Ring [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    EquipLevelMin: 250
+    Script: |
+      bonus bHealPower,15;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bMagicAddClass,Class_All,BaseLevel/10;
+      if (BaseLevel>=260)
+         bonus2 bMagicAddEle,Ele_All,25;
+  - Id: 490706
+    AegisName: Overdrive_Rampage__
+    Name: Overdrive Rampage Echoes [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Left_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bAspdRate,15;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddSize,Size_All,15;
+      bonus2 bMagicAddSize,Size_All,15;
+      bonus bBaseAtk,BaseLevel;
+      bonus bMatk,BaseLevel;
+      bonus bMaxHP,50*BaseLevel;
+      bonus bMaxSP,5*BaseLevel;
+      bonus2 bAddClass,Class_All,BaseLevel/5;
+      bonus2 bMagicAddClass,Class_All,BaseLevel/5;
+  - Id: 490708
+    AegisName: Consecrate_F_Monile_
+    Name: Consecrate Fides Monile [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Left_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bAspdRate,15;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus bBaseAtk,BaseLevel;
+      bonus bMatk,BaseLevel;
+      bonus bMaxHP,50*BaseLevel;
+      bonus bMaxSP,5*BaseLevel;
+      bonus2 bAddClass,Class_All,BaseLevel/5;
+      bonus2 bMagicAddClass,Class_All,BaseLevel/5;
+  - Id: 490745
+    AegisName: Midgard_Ring_JP
+    Name: Celestial Ring
+    Type: Armor
+    Weight: 100
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bCritical,25;
+      bonus bAspdRate,15;
+      bonus bMaxHPrate,15;
+      bonus bDelayrate,-15;
+      bonus2 bAddClass,Class_All,10;
+      bonus2 bMagicAddClass,Class_All,10;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+  - Id: 490746
+    AegisName: Midgard_Ring_JP_
+    Name: Celestial Ring [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bCritical,25;
+      bonus bAspdRate,15;
+      bonus bMaxHPrate,15;
+      bonus bDelayrate,-15;
+      bonus2 bAddClass,Class_All,10;
+      bonus2 bMagicAddClass,Class_All,10;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+  - Id: 490762
+    AegisName: Shadow_Ritual
+    Name: Shadow Ritual [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bPow,3;
+      bonus2 bAddClass,Class_All,40;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bSkillCooldown,"GC_DARKCROW",-30000;
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",BaseLevel/10;
+  - Id: 490764
+    AegisName: Apotheosis
+    Name: Apotheosis [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Jobs:
+      Priest: true
+    Classes:
+      Fourth: true
+    Locations:
+      Left_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bHplus,15;
+      bonus bAspdRate,15;
+      bonus bDelayrate,-15;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus bDef,BaseLevel;
+      bonus bMaxHP,50*BaseLevel;
+      bonus bMdef,BaseLevel/10;
+      bonus bMaxSP,50*(BaseLevel/10);
+  - Id: 490781
+    AegisName: Charm_of_Coral_Leef
+    Name: Sparkling Coral Clear Charm [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Jobs:
+      Spirit_Handler: true
+    Locations:
+      Left_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bRes,15;
+      bonus bMres,15;
+      bonus bAspdRate,15;
+      bonus bDelayrate,-15;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus bDef,BaseLevel;
+      bonus bMaxHP,50*BaseLevel;
+      bonus bMdef,BaseLevel/10;
+      bonus bMaxSP,50*(BaseLevel/10);
+  - Id: 490827
+    AegisName: Global_License
+    Name: Global License
+    Type: Armor
+    Weight: 100
+    Locations:
+      Right_Accessory: true
+    EquipLevelMin: 100
+    Script: |
+      bonus bAspdRate,10;
+      bonus2 bAddClass,Class_All,10;
+      bonus2 bMagicAddClass,Class_All,10;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddEle,Ele_All,BaseLevel/10;
+      bonus2 bMagicAddEle,Ele_All,BaseLevel/10;
+  - Id: 490828
+    AegisName: Global_License_
+    Name: Global License [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    EquipLevelMin: 100
+    Script: |
+      bonus bAspdRate,10;
+      bonus2 bAddClass,Class_All,10;
+      bonus2 bMagicAddClass,Class_All,10;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+      bonus2 bAddEle,Ele_All,BaseLevel/10;
+      bonus2 bMagicAddEle,Ele_All,BaseLevel/10;
+  - Id: 490855
+    AegisName: Fire_HolySpirit_Stone
+    Name: Fire Holy Spirit Stone [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bPow,3;
+      bonus2 bAddClass,Class_All,40;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+  - Id: 490902
+    AegisName: Orange_Wrist_Charm
+    Name: Vermilion Ribbon Charm [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bSpl,3;
+      bonus bAspdRate,15;
+      bonus bDelayrate,-15;
+      bonus2 bMagicAddClass,Class_All,40;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;
+  - Id: 490903
+    AegisName: Fierce_Tiger_Socks
+    Name: Fierce Tiger Socks [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Accessory: true
+    EquipLevelMin: 200
+    Script: |
+      bonus bPow,3;
+      bonus bCritical,50;
+      bonus bAspdRate,15;
+      bonus bDelayrate,-15;
+      bonus2 bAddClass,Class_All,40;
+      bonus2 bSubRace,RC_Player_Human,3;
+      bonus2 bSubRace,RC_Player_Doram,3;

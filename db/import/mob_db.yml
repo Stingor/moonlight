@@ -53697,3 +53697,4 @@ Footer:
   - Path: db/import/mobs/hall_of_life.yml
   - Path: db/import/mobs/garden_of_time_instances.yml
   - Path: db/import/mobs/pets.yml
+  - Path: db/import/mobs/jro.yml

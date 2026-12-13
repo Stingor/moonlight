@@ -3104,6 +3104,41 @@ Body:
       NoAuction: true
     Script: |
       itemheal 1800,0; /* average value */
+  - Id: 103553
+    AegisName: Anniversary_Popcorn_1
+    Name: Anniversary Popcorn (Royal Caramel)
+    Type: Healing
+    Weight: 30
+    Script: |
+      percentheal 3,3;
+  - Id: 103554
+    AegisName: Anniversary_Popcorn_2
+    Name: Anniversary Popcorn (Beautiful Spice)
+    Type: Healing
+    Weight: 70
+    Script: |
+      percentheal 5,5;
+  - Id: 103555
+    AegisName: Anniversary_Popcorn_3
+    Name: Anniversary Popcorn (Mellow Salt)
+    Type: Healing
+    Weight: 200
+    Script: |
+      percentheal 10,10;
+  - Id: 103556
+    AegisName: Anniversary_Popcorn_4
+    Name: Anniversary Popcorn (Fluffy Magical)
+    Type: Healing
+    Weight: 200
+    Script: |
+      percentheal 20,0;
+  - Id: 103557
+    AegisName: Anniversary_Popcorn_5
+    Name: Anniversary Popcorn (Spicy Horror)
+    Type: Healing
+    Weight: 200
+    Script: |
+      percentheal 0,20;
   - Id: 1100006
     AegisName: Ep19_Dry_Icegangu
     Name: Dried Ice Gangu
@@ -3113,3 +3148,15 @@ Body:
     EquipLevelMin: 200
     Script: |
       itemheal 1925,0;
+  - Id: 1100030
+    AegisName: JP_EV20
+    Name: Kumamoto Watermelon
+    Type: Healing
+    Script: |
+      itemheal 15,0;
+  - Id: 1100031
+    AegisName: JP_EV21
+    Name: Kumamoto Tomato
+    Type: Healing
+    Script: |
+      itemheal 15,0;

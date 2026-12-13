@@ -18092,6 +18092,13 @@ Body:
     Locations:
       Costume_Head: true
     View: 2661
+  - Id: 400786
+    AegisName: C_Crown_of_Gluttony
+    Name: Costume Crown of Gluttony
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2662
   - Id: 400788
     AegisName: aegis_400788
     Name: Costume Queen Scaraba Helmet (Upper)
@@ -18572,6 +18579,13 @@ Body:
     Locations:
       Costume_Head: true
     View: 2663
+  - Id: 401521
+    AegisName: C_Exotic_traditional_Ha
+    Name: Costume Exotic Traditional Hat
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2269
   - Id: 410005
     AegisName: C_Magic_Heir_TW
     Name: Costume Magic Heir
@@ -20319,6 +20333,13 @@ Body:
       NoAuction: true
       NoGuildStorage: true
     View: 2677
+  - Id: 410398
+    AegisName: C_Eye_Mask_2
+    Name: Costume Eye Mask (Thick Eyebrows)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2678
   - Id: 410399
     AegisName: C_Capybara
     Name: Costume Capybara
@@ -22510,6 +22531,13 @@ Body:
       NoAuction: true
       NoGuildStorage: true
     View: 2684
+  - Id: 420508
+    AegisName: C_Midgard_Insignia
+    Name: Costume Celestial Virtue
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2691
   - Id: 420511
     AegisName: C_Over_Cloud
     Name: Costume Over the Clouds
@@ -22771,6 +22799,104 @@ Body:
       NoMail: true
       NoAuction: true
     View: 2759
+  - Id: 420652
+    AegisName: C_Skia_Two_Side_Up_BD
+    Name: Costume Skia Two Side Up (Blonde)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2761
+  - Id: 420657
+    AegisName: C_Skia_Two_Side_Up_WH
+    Name: Costume Skia Two Side Up (White)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2766
+  - Id: 420658
+    AegisName: C_Skia_Two_Side_Up_OM
+    Name: Costume Skia Two Side Up (Crimson)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2767
+  - Id: 420659
+    AegisName: C_Fairy_Long_BG
+    Name: Costume Fairy Long (Blue Green)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2768
+  - Id: 420660
+    AegisName: C_Fairy_Long_YL
+    Name: Costume Fairy Long (Yellow)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2769
+  - Id: 420661
+    AegisName: C_Fairy_Long_RD
+    Name: Costume Fairy Long (Red)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2770
+  - Id: 420662
+    AegisName: C_Fairy_Long_LB
+    Name: Costume Fairy Long (Light Blue)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2771
+  - Id: 420663
+    AegisName: C_Fairy_Long_LPP
+    Name: Costume Fairy Long (Light Purple)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2772
+  - Id: 420664
+    AegisName: C_Fairy_Long_BL
+    Name: Costume Fairy Long (Black)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2773
+  - Id: 420665
+    AegisName: C_Fairy_Long_WH
+    Name: Costume Fairy Long (White)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2774
+  - Id: 420666
+    AegisName: C_Fairy_Long_OM
+    Name: Costume Fairy Long (Crimson)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2775
+  - Id: 420667
+    AegisName: C_Rocking_Short_BG
+    Name: Costume Rocking Short (Blue Green)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2776
+  - Id: 420671
+    AegisName: C_Rocking_Short_SV
+    Name: Costume Rocking Short (Silver)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2780
+  - Id: 420674
+    AegisName: C_Rocking_Short_OM
+    Name: Costume Rocking Short (Crimson)
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2783
   - Id: 420702
     AegisName: C_Eclipse_Muffler
     Name: Costume Eclipse Muffler
@@ -22910,6 +23036,13 @@ Body:
     Locations:
       Costume_Head: true
     View: 2821
+  - Id: 420790
+    AegisName: C_Majestic_Fox
+    Name: Costume Majestic Fox
+    Type: Armor
+    Locations:
+      Costume_Head: true
+    View: 2742
   - Id: 430001
     AegisName: C_Helm_Of_Ra
     Name: Costume Hat of the Sun God

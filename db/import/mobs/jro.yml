@@ -1,0 +1,80 @@
+Header:
+  Type: MOB_DB
+  Version: 5
+
+# Monstres que Gravity a numérotés pour le Japon. Numéro, nom Aegis, niveau,
+# race, taille, élément, vitesses et attaque relevés sur divine-pride.net
+# (serveur jRO) ; le sprite de chacun est dans data.moon depuis l'extraction jRO.
+
+Body:
+  - Id: 3732
+    AegisName: JP_ABYSS_BOSS_1
+    Name: Abyss Boss I
+    Level: 1
+    Hp: 1
+    Attack: 2
+    Attack2: 3
+    Defense: 1
+    MagicDefense: 1
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    Class: Boss
+    WalkSpeed: 400
+    AttackDelay: 672
+  - Id: 3733
+    AegisName: JP_ABYSS_BOSS_2
+    Name: Abyss Boss II
+    Level: 1
+    Hp: 1
+    Attack: 2
+    Attack2: 3
+    Defense: 1
+    MagicDefense: 1
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    Size: Small
+    Race: Formless
+    Element: Neutral
+    ElementLevel: 1
+    Class: Boss
+    WalkSpeed: 400
+    AttackDelay: 672
+  - Id: 3786
+    AegisName: E_TURPECO
+    Name: Turpeco
+    Level: 25
+    Hp: 10
+    Attack: 86
+    Attack2: 117
+    Str: 1
+    Agi: 1
+    Vit: 1
+    Int: 1
+    Dex: 1
+    Luk: 1
+    AttackRange: 1
+    Size: Large
+    Race: Brute
+    Element: Neutral
+    ElementLevel: 1
+    WalkSpeed: 200
+    AttackDelay: 862
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true

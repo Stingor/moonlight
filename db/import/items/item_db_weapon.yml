@@ -25978,6 +25978,57 @@ Body:
             }
          }
       }
+  - Id: 500052
+    AegisName: G_Angel_Blade_1
+    Name: Asmodel Blade [1]
+    Type: Weapon
+    SubType: 1hSword
+    Weight: 1200
+    Attack: 150
+    MagicAttack: 130
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 500123
+    AegisName: Sepulchrum_H_Sword
+    Name: Sepulchrum Honoris Sword [1]
+    Type: Weapon
+    SubType: 1hSword
+    Weight: 1200
+    Attack: 150
+    MagicAttack: 130
+    Range: 1
+    Slots: 1
+    Jobs:
+      Alchemist: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
   - Id: 510034
     AegisName: Ancient_Dagger_IL
     Name: Illusion Ancient Dagger [2]
@@ -26010,6 +26061,133 @@ Body:
             }
          }
       }
+  - Id: 510074
+    AegisName: G_Angel_Dagger_1
+    Name: Hanael Dagger [1]
+    Type: Weapon
+    SubType: Dagger
+    Weight: 600
+    Attack: 120
+    MagicAttack: 120
+    Range: 3
+    Slots: 1
+    Jobs:
+      Rogue: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 510195
+    AegisName: Sepulchrum_H_Knife
+    Name: Sepulchrum Honoris Knife [1]
+    Type: Weapon
+    SubType: Dagger
+    Weight: 600
+    Attack: 120
+    MagicAttack: 120
+    Range: 1
+    Slots: 1
+    Jobs:
+      Assassin: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+  - Id: 510196
+    AegisName: Sepulchrum_H_Blade
+    Name: Sepulchrum Honoris Blade [1]
+    Type: Weapon
+    SubType: 1hSword
+    Weight: 1200
+    Attack: 150
+    MagicAttack: 130
+    Range: 1
+    Slots: 1
+    Jobs:
+      Rogue: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 510197
+    AegisName: Sepulchrum_H_Auger
+    Name: Sepulchrum Honoris Auger [1]
+    Type: Weapon
+    SubType: Dagger
+    Weight: 600
+    Attack: 120
+    MagicAttack: 120
+    Range: 1
+    Slots: 1
+    Jobs:
+      KagerouOboro: true
+    Classes:
+      Third: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+  - Id: 520020
+    AegisName: G_Angel_Axe_1
+    Name: Muriel Axe [1]
+    Type: Weapon
+    SubType: 1hAxe
+    Weight: 1800
+    Attack: 180
+    MagicAttack: 110
+    Range: 1
+    Slots: 1
+    Jobs:
+      Blacksmith: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
   - Id: 530015
     AegisName: Gelerdria_IL
     Name: Illusion Gelerdria [2]
@@ -26044,6 +26222,182 @@ Body:
             }
          }
       }
+  - Id: 530033
+    AegisName: G_Angel_Spear_1
+    Name: Malchidael Spear [1]
+    Type: Weapon
+    SubType: 1hSpear
+    Weight: 1800
+    Attack: 150
+    MagicAttack: 110
+    Range: 3
+    Slots: 1
+    Jobs:
+      Crusader: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 530066
+    AegisName: Gluttony_H_Spear
+    Name: Gluttonous Hunting Spear [1]
+    Type: Weapon
+    SubType: 1hSpear
+    Weight: 4200
+    Attack: 150
+    MagicAttack: 110
+    Range: 3
+    Slots: 1
+    Jobs:
+      Crusader: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,6*.@r;
+  - Id: 530075
+    AegisName: Sepulchrum_H_Spear
+    Name: Sepulchrum Honoris Spear [1]
+    Type: Weapon
+    SubType: 1hSpear
+    Weight: 1800
+    Attack: 150
+    MagicAttack: 110
+    Range: 3
+    Slots: 1
+    Jobs:
+      Crusader: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+  - Id: 540052
+    AegisName: G_Angel_Book_1
+    Name: Barchiel Book [1]
+    Type: Weapon
+    SubType: Book
+    Weight: 800
+    Attack: 120
+    MagicAttack: 140
+    Range: 1
+    Slots: 1
+    Jobs:
+      Sage: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 540097
+    AegisName: Gluttony_Death_Note
+    Name: Gluttonous Ledger of Death [1]
+    Type: Weapon
+    SubType: Book
+    Weight: 1000
+    Attack: 120
+    MagicAttack: 140
+    Range: 3
+    Slots: 1
+    Jobs:
+      Sage: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,3*.@r;
+  - Id: 540116
+    AegisName: Sepulchrum_H_M_Book
+    Name: Sepulchrum Honoris Magic Book [1]
+    Type: Weapon
+    SubType: Book
+    Weight: 800
+    Attack: 120
+    MagicAttack: 140
+    Range: 1
+    Slots: 1
+    Jobs:
+      Sage: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 540117
+    AegisName: Sepulchrum_H_Book
+    Name: Sepulchrum Honoris Stardust Book [1]
+    Type: Weapon
+    SubType: Book
+    Weight: 800
+    Attack: 120
+    MagicAttack: 140
+    Range: 1
+    Slots: 1
+    Jobs:
+      StarGladiator: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
   - Id: 550030
     AegisName: Thorn_Staff_IL
     Name: Illusion Thorn Staff of Darkness [2]
@@ -26126,6 +26480,253 @@ Body:
             }
          }
       }
+  - Id: 550084
+    AegisName: G_Angel_Wand_1
+    Name: Hamaliel Wand [1]
+    Type: Weapon
+    SubType: Staff
+    Weight: 300
+    Attack: 60
+    MagicAttack: 180
+    Range: 1
+    Slots: 1
+    Jobs:
+      Priest: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 550086
+    AegisName: G_Angel_Foxtail_1
+    Name: Satan Foxtail [1]
+    Type: Weapon
+    SubType: Staff
+    Weight: 400
+    Attack: 150
+    MagicAttack: 180
+    Range: 1
+    Slots: 1
+    Jobs:
+      Spirit_Handler: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 550182
+    AegisName: Sepulchrum_H_Rod
+    Name: Sepulchrum Honoris Rod [1]
+    Type: Weapon
+    SubType: Staff
+    Weight: 300
+    Attack: 60
+    MagicAttack: 180
+    Range: 1
+    Slots: 1
+    Jobs:
+      Wizard: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 550183
+    AegisName: Sepulchrum_H_Wand
+    Name: Sepulchrum Honoris Wand [1]
+    Type: Weapon
+    SubType: Staff
+    Weight: 300
+    Attack: 60
+    MagicAttack: 180
+    Range: 1
+    Slots: 1
+    Jobs:
+      SuperNovice: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 550184
+    AegisName: Sepulchrum_H_D_Wand
+    Name: Sepulchrum Honoris Dark Wand [1]
+    Type: Weapon
+    SubType: Staff
+    Weight: 300
+    Attack: 60
+    MagicAttack: 180
+    Range: 1
+    Slots: 1
+    Jobs:
+      SoulLinker: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 550185
+    AegisName: Sepulchrum_H_Stick
+    Name: Sepulchrum Honoris Stick [1]
+    Type: Weapon
+    SubType: Staff
+    Weight: 300
+    Attack: 60
+    MagicAttack: 180
+    Range: 1
+    Slots: 1
+    Jobs:
+      Priest: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 550186
+    AegisName: Sepulchrum_H_Foxtail
+    Name: Sepulchrum Honoris Foxtail [1]
+    Type: Weapon
+    SubType: Staff
+    Weight: 400
+    Attack: 150
+    MagicAttack: 180
+    Range: 1
+    Slots: 1
+    Jobs:
+      Spirit_Handler: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+  - Id: 550191
+    AegisName: Turtle_Foxtail
+    Name: Turtle Foxtail [1]
+    Type: Weapon
+    SubType: Staff
+    Weight: 400
+    Attack: 150
+    MagicAttack: 180
+    Range: 1
+    Slots: 1
+    Jobs:
+      Spirit_Handler: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus bHealPower,6*.@r;
+  - Id: 560035
+    AegisName: G_Angel_Claw_1
+    Name: Verchiel Claw [1]
+    Type: Weapon
+    SubType: Knuckle
+    Weight: 400
+    Attack: 140
+    MagicAttack: 100
+    Range: 1
+    Slots: 1
+    Jobs:
+      Monk: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 560083
+    AegisName: Sepulchrum_H_Fist
+    Name: Sepulchrum Honoris Fist [1]
+    Type: Weapon
+    SubType: Knuckle
+    Weight: 400
+    Attack: 140
+    MagicAttack: 100
+    Range: 1
+    Slots: 1
+    Jobs:
+      Monk: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
   - Id: 570008
     AegisName: Electronic_Guitar_IL
     Name: Illusion Electric Guitar [2]
@@ -26160,6 +26761,57 @@ Body:
          bonus2 bMagicAddEle,Ele_Water,10;
          bonus bDelayrate,-5;
       }
+  - Id: 570031
+    AegisName: G_Angel_Viollin_1
+    Name: Ambriel Violin [1]
+    Type: Weapon
+    SubType: Musical
+    Weight: 250
+    Attack: 180
+    MagicAttack: 120
+    Range: 1
+    Slots: 1
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 570089
+    AegisName: Sepulchrum_H_Guitar
+    Name: Sepulchrum Honoris Guitar [1]
+    Type: Weapon
+    SubType: Musical
+    Weight: 250
+    Attack: 180
+    MagicAttack: 120
+    Range: 1
+    Slots: 1
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
   - Id: 580008
     AegisName: Electric_Eel_IL
     Name: Illusion Electric Eel [2]
@@ -26194,6 +26846,57 @@ Body:
          bonus2 bMagicAddEle,Ele_Water,10;
          bonus bDelayrate,-5;
       }
+  - Id: 580032
+    AegisName: G_Angel_Blade_Whip_1
+    Name: Ambriel Blade Whip [1]
+    Type: Weapon
+    SubType: Whip
+    Weight: 500
+    Attack: 150
+    MagicAttack: 120
+    Range: 2
+    Slots: 1
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 580089
+    AegisName: Sepulchrum_H_Whip
+    Name: Sepulchrum Honoris Whip [1]
+    Type: Weapon
+    SubType: Whip
+    Weight: 500
+    Attack: 150
+    MagicAttack: 120
+    Range: 2
+    Slots: 1
+    Jobs:
+      BardDancer: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
   - Id: 600011
     AegisName: Death_Guidance_IL
     Name: Illusion Death Guidance [2]
@@ -26230,6 +26933,33 @@ Body:
          bonus bCritAtkRate,15;
          bonus bCritical,15;
       }
+  - Id: 600029
+    AegisName: G_Angel_Claymore_1
+    Name: Zuriel Claymore [1]
+    Type: Weapon
+    SubType: 2hSword
+    Weight: 20000
+    Attack: 280
+    MagicAttack: 230
+    Range: 1
+    Slots: 1
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
   - Id: 610012
     AegisName: KatarOfCold_Icicle_IL
     Name: Illusion Katar of Frozen Icicle [2]
@@ -26260,6 +26990,33 @@ Body:
          bonus2 bAddEle,Ele_Fire,10;
          bonus bCritical,15;
       }
+  - Id: 610040
+    AegisName: G_Angel_Katar_1
+    Name: Barbiel Katar [1]
+    Type: Weapon
+    SubType: Katar
+    Weight: 2800
+    Attack: 150
+    MagicAttack: 250
+    Range: 1
+    Slots: 1
+    Jobs:
+      Assassin: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
   - Id: 620010
     AegisName: Doom_Slayer_IL
     Name: Illusion Doom Slayer [2]
@@ -26296,6 +27053,33 @@ Body:
          }
       }
       bonus bVariableCastrate,-5;
+  - Id: 620061
+    AegisName: Sepulchrum_H_2h_Axe
+    Name: Sepulchrum Honoris Two-Handed Axe [1]
+    Type: Weapon
+    SubType: 2hAxe
+    Weight: 4000
+    Attack: 320
+    MagicAttack: 200
+    Range: 1
+    Slots: 1
+    Jobs:
+      Blacksmith: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Normal,40;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
   - Id: 630006
     AegisName: Brionac_IL
     Name: Illusion Brionac [2]
@@ -27283,6 +28067,85 @@ Body:
       bonus bUnbreakableWeapon;
       bonus2 bSkillAtk,"MC_CARTREVOLUTION",5*(.@r/2);
       bonus bShortAtkRate,2*(.@r/4);
+  - Id: 630061
+    AegisName: Sepulchrum_H_Lance
+    Name: Sepulchrum Honoris Lance [1]
+    Type: Weapon
+    SubType: 2hSpear
+    Weight: 20000
+    Attack: 200
+    MagicAttack: 230
+    Range: 3
+    Slots: 1
+    Jobs:
+      Knight: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Normal,40;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
+  - Id: 640058
+    AegisName: Gluttony_D_Rod
+    Name: Gluttonous Staff of Destruction [1]
+    Type: Weapon
+    SubType: 2hStaff
+    Weight: 2500
+    Attack: 120
+    MagicAttack: 270
+    Range: 1
+    Slots: 1
+    Jobs:
+      Wizard: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bMagicAddRace,RC_All,3*.@r;
+  - Id: 640069
+    AegisName: G_Angel_Staff_1
+    Name: Gambiel Staff [1]
+    Type: Weapon
+    SubType: 2hStaff
+    Weight: 2400
+    Attack: 120
+    MagicAttack: 270
+    Range: 1
+    Slots: 1
+    Jobs:
+      Wizard: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
   - Id: 650020
     AegisName: Fourth_Bh_Fuuma
     Name: Scrap Slasher [2]
@@ -27304,6 +28167,33 @@ Body:
       bonus bUnbreakableWeapon;
       bonus2 bSkillAtk,"NJ_HUUMA",5*(.@r/2);
       bonus bLongAtkRate,3*(.@r/4);
+  - Id: 650027
+    AegisName: G_Angel_Huuma_1
+    Name: Agaliarept Huuma Shuriken [1]
+    Type: Weapon
+    SubType: Huuma
+    Weight: 1500
+    Attack: 150
+    MagicAttack: 160
+    Range: 3
+    Slots: 1
+    Jobs:
+      KagerouOboro: true
+    Classes:
+      Third: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
   - Id: 700021
     AegisName: Fourth_Bh_Bow
     Name: Scrap Bow [2]
@@ -27324,6 +28214,60 @@ Body:
       .@r = getrefine();
       bonus2 bSkillAtk,"AC_SHOWER",5*(.@r/2);
       bonus bLongAtkRate,2*(.@r/4);
+  - Id: 700058
+    AegisName: G_Angel_Wing_1
+    Name: Adnachiel Wing [1]
+    Type: Weapon
+    SubType: Bow
+    Weight: 900
+    Attack: 160
+    MagicAttack: 170
+    Range: 5
+    Slots: 1
+    Jobs:
+      Hunter: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+  - Id: 700122
+    AegisName: Sepulchrum_H_H_Bow
+    Name: Sepulchrum Honoris Hunter Bow [1]
+    Type: Weapon
+    SubType: Bow
+    Weight: 900
+    Attack: 160
+    MagicAttack: 170
+    Range: 5
+    Slots: 1
+    Jobs:
+      Hunter: true
+    Classes:
+      Fourth: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Normal,40;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
   - Id: 800010
     AegisName: Fourth_Revolver
     Name: Scrap Pistol [2]
@@ -27364,6 +28308,63 @@ Body:
       .@r = getrefine();
       bonus2 bSkillAtk,"GS_PIERCINGSHOT",6*(.@r/2);
       bonus bLongAtkRate,3*(.@r/4);
+  - Id: 810014
+    AegisName: G_Angel_Rifle_1
+    Name: Nebiros Rifle [1]
+    Type: Weapon
+    SubType: Rifle
+    Weight: 850
+    Attack: 170
+    Range: 9
+    Slots: 1
+    Jobs:
+      Rebellion: true
+    Classes:
+      Third: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;
+      bonus2 bMagicAddRace,RC_All,10*.@r;
+      .@int = readparam(bInt);
+      bonus2 bSkillAtk,"RL_HAMMER_OF_GOD",7*(.@int/10);
+      if (.@int>=110) {
+         bonus2 bSkillAtk,"RL_HAMMER_OF_GOD",30;
+      }
+  - Id: 810047
+    AegisName: Midgard_Rifle_JP
+    Name: Celestial Rifle
+    Type: Weapon
+    SubType: Rifle
+    Weight: 850
+    Attack: 170
+    Range: 9
+    Jobs:
+      Rebellion: true
+    Classes:
+      Third: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus bVariableCastrate,-100;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,6*.@r;
+      bonus2 bMagicAddRace,RC_All,3*.@r;
   - Id: 820005
     AegisName: Fourth_Shotgun
     Name: Scrap Shatter [2]
@@ -33956,3 +34957,29 @@ Body:
       DropEffect: CLIENT
     Script: |
       bonus bMatk,200;
+  - Id: 840040
+    AegisName: Sepulchrum_H_Grenade
+    Name: Sepulchrum Honoris Grenade Gun [1]
+    Type: Weapon
+    SubType: Grenade
+    Weight: 1400
+    Attack: 210
+    Range: 9
+    Slots: 1
+    Jobs:
+      Rebellion: true
+    Classes:
+      Third: true
+    Locations:
+      Both_Hand: true
+    WeaponLevel: 4
+    EquipLevelMin: 200
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus2 bSubRace,RC_Player_Human,45;
+      bonus2 bSubRace,RC_Player_Doram,45;
+      bonus2 bSubClass,Class_Normal,40;
+      bonus2 bSubClass,Class_Boss,40;
+      bonus2 bAddRace,RC_All,13*.@r;

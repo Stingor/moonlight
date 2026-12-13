@@ -8885,6 +8885,64 @@ Body:
     Locations:
       Both_Accessory: true
     Script: "bonus bDelayrate,-4;\n"
+  - Id: 29608
+    AegisName: Aries_JP
+    Name: Aries Crystal Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bVit,3;
+      if (eaclass()&EAJL_THIRD && BaseJob == Job_Crusader)
+         bonus bMaxHP,500*getrefine();
+  - Id: 29609
+    AegisName: Capricon_JP
+    Name: Capricorn Crystal Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bDex,2;
+      bonus2 bResEff,Eff_Confusion,10000;
+      if (eaclass()&EAJL_THIRD && BaseJob == Job_Rogue)
+         bonus bFlee,5*getrefine();
+  - Id: 29610
+    AegisName: Pisces_JP
+    Name: Pisces Crystal Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Fire,5;
+      bonus2 bMagicAtkEle,Ele_Water,5;
+      bonus2 bMagicAtkEle,Ele_Wind,5;
+      bonus2 bMagicAtkEle,Ele_Earth,5;
+      if (eaclass()&EAJL_THIRD && BaseJob == Job_Sage) {
+         .@r = getrefine();
+         bonus bInt,.@r;
+         bonus bMdef,.@r;
+      }
   - Id: 31006
     AegisName: LoVA_Hades_Card
     Name: LoVA Hades Card
@@ -9768,6 +9826,170 @@ Body:
       autobonus "{ bonus bSpeedRate,25; }",25,10000,BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
       bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,35,BF_WEAPON,0;
       bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,80,BF_MAGIC,0;
+  - Id: 300131
+    AegisName: Card_Of_Justice_R
+    Name: The Justice Reversed
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+      Shoes: true
+      Both_Hand: true
+      Armor: true
+      Garment: true
+      Both_Accessory: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"RK_SONICWAVE",5+.@r;
+      if (.@r>=10)
+         bonus2 bSkillAtk,"RK_SONICWAVE",5;
+  - Id: 300132
+    AegisName: Card_Of_Star_R
+    Name: The Star Reversed
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+      Shoes: true
+      Both_Hand: true
+      Armor: true
+      Garment: true
+      Both_Accessory: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"WL_HELLINFERNO",5+.@r;
+      if (.@r>=10)
+         bonus2 bSkillAtk,"WL_HELLINFERNO",5;
+  - Id: 300133
+    AegisName: Card_Of_Temperance_R
+    Name: The Temperance Reversed
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+      Shoes: true
+      Both_Hand: true
+      Armor: true
+      Garment: true
+      Both_Accessory: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"RA_AIMEDBOLT",5+.@r;
+      if (.@r>=10)
+         bonus2 bSkillAtk,"RA_AIMEDBOLT",5;
+  - Id: 300134
+    AegisName: Card_Of_Tram_R
+    Name: The Chariot Reversed
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+      Shoes: true
+      Both_Hand: true
+      Armor: true
+      Garment: true
+      Both_Accessory: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"NC_POWERSWING",5+.@r;
+      if (.@r>=10)
+         bonus2 bSkillAtk,"NC_POWERSWING",5;
+  - Id: 300135
+    AegisName: Card_Of_Reaper_R
+    Name: The Death Reversed
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+      Shoes: true
+      Both_Hand: true
+      Armor: true
+      Garment: true
+      Both_Accessory: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"GC_COUNTERSLASH",5+.@r;
+      if (.@r>=10)
+         bonus2 bSkillAtk,"GC_COUNTERSLASH",5;
+  - Id: 300136
+    AegisName: Card_Of_Lover_R
+    Name: The Lovers Reversed
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Low: true
+      Head_Mid: true
+      Head_Top: true
+      Shoes: true
+      Both_Hand: true
+      Armor: true
+      Garment: true
+      Both_Accessory: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"WM_GREAT_ECHO",5+.@r;
+      if (.@r>=10)
+         bonus2 bSkillAtk,"WM_GREAT_ECHO",5;
+  - Id: 300137
+    AegisName: Princess_Meer_Card
+    Name: Princess Meer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      bonus bMatkRate,10;
+      bonus2 bMagicAtkEle,Ele_Fire,50;
+      bonus2 bMagicAtkEle,Ele_Wind,50;
+      bonus2 bMagicAtkEle,Ele_Water,50;
+      bonus2 bMagicAtkEle,Ele_Earth,50;
+  - Id: 300138
+    AegisName: H_B_Princess_Meer_Card
+    Name: Half Blood Princess Meer Card
+    Type: Card
+    Buy: 20
+    Weight: 10
+    Locations:
+      Head_Top: true
+      Head_Mid: true
+      Head_Low: true
+    Flags:
+      DropEffect: CLIENT
+    Script: |
+      .@r = getrefine();
+      bonus bAtkRate,.@r;
+      bonus bMatkRate,.@r;
   - Id: 300140
     AegisName: ILL_Sropho_Card
     Name: Abysmal Sropho Card
@@ -12528,3 +12750,283 @@ Body:
       DropEffect: CLIENT
     Script: |
       bonus2 bAddEle,Ele_Fire,40;
+  - Id: 300685
+    AegisName: MD_S_B_Seyren_Card
+    Name: Furious Rune Knight Seyren Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus2 bAddClass,Class_All,10;
+      bonus2 bSubEle,Ele_Fire,50;
+  - Id: 300686
+    AegisName: MD_S_B_Randel_Card
+    Name: Furious Royal Guard Randel Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bShortAtkRate,10;
+      bonus2 bSubEle,Ele_Fire,70;
+  - Id: 300687
+    AegisName: MD_S_B_Katrinn_Card
+    Name: Furious Warlock Kathryne Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Dark,100;
+      bonus2 bSubEle,Ele_Dark,50;
+      bonus2 bResEff,Eff_Blind,10000;
+  - Id: 300688
+    AegisName: MD_S_B_Ceila_Card
+    Name: Furious Sorcerer Celia Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Poison,100;
+      bonus2 bSubEle,Ele_Poison,50;
+      bonus2 bResEff,Eff_DPoison,10000;
+  - Id: 300689
+    AegisName: MD_S_B_Shecil_Card
+    Name: Furious Ranger Cecil Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bFlee,50;
+      bonus bLongAtkRate,10;
+      bonus2 bSubEle,Ele_Wind,70;
+  - Id: 300690
+    AegisName: MD_S_B_Alphoccio_Card
+    Name: Furious Minstrel Alphoccio Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bFlee,50;
+      bonus bLongAtkRate,10;
+      bonus2 bSubEle,Ele_Earth,70;
+  - Id: 300691
+    AegisName: MD_S_B_Trentini_Card
+    Name: Furious Wanderer Trentini Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Neutral,50;
+      bonus2 bSubEle,Ele_Neutral,35;
+  - Id: 300692
+    AegisName: MD_S_B_Eremes_Card
+    Name: Furious Guillotine Cross Eremes Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bPerfectHitAddRate,10;
+      bonus bShortAtkRate,10;
+      bonus2 bSubEle,Ele_Wind,70;
+  - Id: 300693
+    AegisName: MD_S_B_Gertie_Card
+    Name: Furious Shadow Chaser Gertie Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bPerfectHitAddRate,10;
+      bonus bShortAtkRate,10;
+      bonus2 bSubEle,Ele_Water,70;
+  - Id: 300694
+    AegisName: MD_S_B_Magaleta_Card
+    Name: Furious Arch Bishop Margaretha Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bMagicAtkEle,Ele_Holy,50;
+      bonus2 bSubEle,Ele_Holy,70;
+  - Id: 300695
+    AegisName: MD_S_B_Chen_Card
+    Name: Furious Sura Chen Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bBaseAtk,50;
+      bonus bLongAtkRate,10;
+      bonus2 bSubEle,Ele_Water,70;
+  - Id: 300696
+    AegisName: MD_S_B_Harword_Card
+    Name: Furious Mechanic Howard Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bCritical,25;
+      bonus bShortAtkRate,10;
+      bonus2 bSubEle,Ele_Earth,70;
+  - Id: 300697
+    AegisName: MD_S_B_Flamel_Card
+    Name: Furious Genetic Flamel Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bCritical,25;
+      bonus bLongAtkRate,10;
+      bonus2 bSubEle,Ele_Fire,70;
+  - Id: 300738
+    AegisName: L_Worsev_Card
+    Name: Signed Worsev Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bResEff,SC_TOXIN,10000;
+      bonus2 bResEff,SC_PARALYSE,10000;
+      bonus2 bResEff,SC_VENOMBLEED,10000;
+      bonus2 bResEff,SC_MAGICMUSHROOM,10000;
+      bonus2 bResEff,SC_DEATHHURT,10000;
+      bonus2 bResEff,SC_PYREXIA,10000;
+      bonus2 bResEff,SC_OBLIVIONCURSE,10000;
+      bonus2 bResEff,SC_LEECHESEND,10000;
+      skill "GC_VENOMIMPRESS",3;
+  - Id: 300739
+    AegisName: L_Eisen_Card
+    Name: Signed Eisen Werner Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bResEff,Eff_Deepsleep,10000;
+      skill "GN_CRAZYWEED",10;
+  - Id: 300743
+    AegisName: L_Tatio_Card
+    Name: Signed Tatio Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bSkillCooldown,"ALL_FULL_THROTTLE",-600000;
+      autobonus "{}",100,1,BF_WEAPON|BF_MAGIC,"{ sc_end SC_REBOUND; }";
+  - Id: 300748
+    AegisName: SS_Knight_WS_Card_J
+    Name: Subspace Stormy Knight Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bAddClass,Class_All,10;
+      bonus2 bSubEle,Ele_Wind,50;
+  - Id: 300749
+    AegisName: SS_Garm_Card_J
+    Name: Subspace Hatii Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus2 bAddClass,Class_All,10;
+      bonus2 bSubEle,Ele_Water,50;
+  - Id: 300750
+    AegisName: SS_M_Flower_Card_J
+    Name: Subspace Moonlight Flower Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Shoes: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,10;
+      bonus2 bSkillAtk,"MG_FIREBOLT",100;
+      bonus2 bSkillAtk,"MG_COLDBOLT",100;
+      bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",100;
+  - Id: 300751
+    AegisName: Labyrinth_Dark_L_Card_J
+    Name: Labyrinth Dark Lord Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Both_Accessory: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      bonus bAllStats,3;

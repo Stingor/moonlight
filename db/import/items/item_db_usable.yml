@@ -12639,3 +12639,24 @@ Body:
       DropEffect: CLIENT
     Script: |
       getgroupitem(IG_SCHMIDT_ANTIQUITY2,true);
+  - Id: 103558
+    AegisName: Anniversary_Ice_Cream
+    Name: Anniversary Ice Cream
+    Type: Usable
+    Weight: 10
+    Delay:
+      Duration: 5000
+    Script: |
+      itemskill "NPC_WIDEFREEZE",2;
+  - Id: 103661
+    AegisName: Peco_Stewed_JP_
+    Name: Peco Peco Morroc-Style Stew (Sample)
+    Type: Usable
+    Weight: 500
+    Script: |
+      sc_start SC_STRFOOD,1200000,5;
+      sc_start SC_AGIFOOD,1200000,5;
+      sc_start SC_VITFOOD,1200000,5;
+      sc_start SC_INTFOOD,1200000,5;
+      sc_start SC_DEXFOOD,1200000,5;
+      sc_start SC_LUKFOOD,1200000,5;

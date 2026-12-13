@@ -673,6 +673,26 @@ Body:
     Name: Child Admin Alpha Egg
     Type: Petegg
     Buy: 20
+  - Id: 9160
+    AegisName: Thanatos_Egg
+    Name: Thanatos Phantom Egg
+    Type: Etc
+  - Id: 9163
+    AegisName: Morocc_Egg
+    Name: Satan Morocc Egg
+    Type: Etc
+  - Id: 9165
+    AegisName: Mm_Morocc_Adt_Egg
+    Name: Despair God Morocc Egg
+    Type: Etc
+  - Id: 9172
+    AegisName: Knight_Of_Windstorm_Egg
+    Name: Stormy Knight Egg
+    Type: Etc
+  - Id: 9173
+    AegisName: Pitaya_Boss_Egg
+    Name: Boss Pitaya Egg
+    Type: Etc
   - Id: 10001
     AegisName: Skull_Helm
     Name: Skull Helm
@@ -1003,3 +1023,11 @@ Body:
     Name: Kiel Egg
     Type: PetEgg
     Buy: 20
+  - Id: 10046
+    AegisName: Cat_Crown
+    Name: Cat Crown
+    Type: Etc
+  - Id: 10047
+    AegisName: BowTie
+    Name: Bow Tie
+    Type: Etc

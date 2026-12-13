@@ -9781,3 +9781,97 @@ Body:
          bonus2 bIgnoreMdefRaceRate,RC_Demon,30;
          bonus2 bIgnoreMdefRaceRate,RC_Brute,30;
       }
+  - Combos:
+      - Combo:
+          - Exotic_traditional_Hat
+          - Bacsojin_Card
+    Script: |
+      bonus2 bSkillUseSP,"AB_CHEAL",50;
+      bonus bHealPower,6*getequiprefinerycnt(EQI_HEAD_TOP);
+  - Combos:
+      - Combo:
+          - Exotic_traditional_Hat
+          - Sealed_Bacsojin_Card
+    Script: |
+      bonus2 bSkillUseSP,"AB_CHEAL",25;
+      bonus bHealPower,2*getequiprefinerycnt(EQI_HEAD_TOP);
+  - Combos:
+      - Combo:
+          - Triad_God_Mail_J_
+          - Ktullanux_Card
+    Script: |
+      .@r = getequiprefinerycnt(EQI_ARMOR);
+      bonus2 bResEff,Eff_Freeze,10000;
+      autobonus2 "{ bonus2 bResEff,Eff_Crystalize,10000; bonus2 bResEff,Eff_Freezing,10000; bonus2 bSubEle,Ele_Water,100; }",100,3000,BF_WEAPON|BF_MAGIC;
+      bonus2 bAddEle,Ele_Fire,5*.@r;
+  - Combos:
+      - Combo:
+          - Triad_God_Mail_J_
+          - Sealed_Ktullanux_Card
+    Script: |
+      .@r = getequiprefinerycnt(EQI_ARMOR);
+      bonus2 bResEff,Eff_Freeze,10000;
+      autobonus2 "{ bonus2 bResEff,Eff_Crystalize,10000; bonus2 bResEff,Eff_Freezing,10000; bonus2 bSubEle,Ele_Water,100; }",100,3000,BF_WEAPON|BF_MAGIC;
+      bonus2 bAddEle,Ele_Fire,3*.@r;
+  - Combos:
+      - Combo:
+          - Triad_God_Mail_J__
+          - Ktullanux_Card
+    Script: |
+      .@r = getequiprefinerycnt(EQI_ARMOR);
+      bonus2 bResEff,Eff_Freeze,10000;
+      autobonus2 "{ bonus2 bResEff,Eff_Crystalize,10000; bonus2 bResEff,Eff_Freezing,10000; bonus2 bSubEle,Ele_Water,100; }",100,3000,BF_WEAPON|BF_MAGIC;
+      bonus2 bAddEle,Ele_Fire,8*.@r;
+  - Combos:
+      - Combo:
+          - Triad_God_Mail_J__
+          - Sealed_Ktullanux_Card
+    Script: |
+      .@r = getequiprefinerycnt(EQI_ARMOR);
+      bonus2 bResEff,Eff_Freeze,10000;
+      autobonus2 "{ bonus2 bResEff,Eff_Crystalize,10000; bonus2 bResEff,Eff_Freezing,10000; bonus2 bSubEle,Ele_Water,100; }",100,3000,BF_WEAPON|BF_MAGIC;
+      bonus2 bAddEle,Ele_Fire,5*.@r;
+  - Combos:
+      - Combo:
+          - Gluttony_Tidal_Shoes
+          - Gluttony_Wool_Scarf
+    Script: |
+      bonus2 bSubEle,Ele_Water,50;
+      bonus2 bSubEle,Ele_Poison,50;
+  - Combos:
+      - Combo:
+          - Necklace_Of_Hawkeye
+          - Laser_Of_Eagle
+    Script: |
+      bonus bAspdRate,10;
+      bonus bDelayrate,-15;
+  - Combos:
+      - Combo:
+          - Triad_God_Shoes_J_
+          - Runaway_Magic
+    Script: |
+      bonus bInt,40;
+      bonus bAspdRate,10;
+  - Combos:
+      - Combo:
+          - Aries_Diadem
+          - Aries_JP
+    Script: |
+      bonus bAspdRate,10;
+      bonus bLongAtkRate,10;
+  - Combos:
+      - Combo:
+          - Capricorn_Crown
+          - Capricon_JP
+    Script: |
+      bonus bDex,8;
+      bonus bSPGainValue,20;
+      bonus bLongSPGainValue,20;
+      bonus bMagicSPGainValue,20;
+  - Combos:
+      - Combo:
+          - Pisces_Crown
+          - Pisces_JP
+    Script: |
+      bonus2 bMagicAddClass,Class_All,5;
+      bonus bVariableCastrate,-20;
