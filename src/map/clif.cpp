@@ -34977,7 +34977,9 @@ void clif_enchantwindow_result( map_session_data& sd, bool success, t_itemid enc
 
 	clif_send( &p, sizeof( p ), &sd, SELF );
 
-	sd.state.item_enchant_index = 0;
+	/// [Stingor] La seance survit a sa reponse : la fenetre reste ouverte et
+	/// enchaine les tentatives sans repasser par le PNJ. Elle se clot quand le
+	/// client ferme la fenetre (clif_parse_enchantwindow_close) ou a la deconnexion.
 #endif
 }
 
