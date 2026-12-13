@@ -20,6 +20,7 @@ import subprocess
 import threading
 from tkinter import messagebox, ttk
 
+from collapsible import CollapsibleSection
 from tables_panel import NO_WINDOW
 
 DEBUG_SCRIPT = "tools/server_debug.py"
@@ -44,9 +45,13 @@ class DebugSection:
         self._results = queue.Queue()
         self._listing = False
         self._cores = {}  # libellé -> chemin du core
+        self._listed = None  # None : jamais relevé ; False : relevé échoué
 
-        frame = ttk.LabelFrame(parent, text="Débogage (gdb)  — gdb interactif : Terminal…")
-        frame.pack(fill="x", padx=8, pady=4)
+        # Repliée : on n'y vient que sur incident. Le résumé compte les cores,
+        # pour qu'un plantage se voie sans ouvrir.
+        self.section = CollapsibleSection(parent, "Débogage (gdb)  — gdb interactif : Terminal…",
+                                          summary=self._summary)
+        frame = self.section.body
         crash = ttk.Frame(frame)
         crash.pack(fill="x", padx=4, pady=(4, 2))
         ttk.Label(crash, text="Plantages").pack(side="left", padx=(0, 4))
@@ -99,14 +104,27 @@ class DebugSection:
         widget.after(DRAIN_MS, lambda: self._drain(widget))
 
     def _apply(self, found):
+        self._listed = found is not None
         if found is None:
+            self._cores = {}
             self.core_box.config(values=())
             self.core_box.set("relevé impossible")
-            return
-        self._cores = {core_label(c): c["file"] for c in found}
-        labels = list(self._cores)
-        self.core_box.config(values=labels)
-        self.core_box.set(labels[0] if labels else "aucun plantage enregistré")
+        else:
+            self._cores = {core_label(c): c["file"] for c in found}
+            labels = list(self._cores)
+            self.core_box.config(values=labels)
+            self.core_box.set(labels[0] if labels else "aucun plantage enregistré")
+        self.section.refresh_header()
+
+    def _summary(self):
+        if self._listed is None:
+            return ""
+        if not self._listed:
+            return "relevé impossible"
+        count = len(self._cores)
+        if count == 0:
+            return "aucun plantage enregistré"
+        return f"{count} plantage{'s' if count > 1 else ''} enregistré{'s' if count > 1 else ''}"
 
     def _selected_core(self):
         return self._cores.get(self.core_box.get())

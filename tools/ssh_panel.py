@@ -10,8 +10,10 @@ connexion elle-même. `sudo` est appelé en `sudo -n` : sans règle NOPASSWD sur
 le serveur, il refuse au lieu de rester bloqué.
 
 Les commandes tournent avec un terminal distant (remote_console.py) : une
-question qu'elles posent s'affiche, et le champ « Réponse » lui répond ;
-« Ctrl+C » l'interrompt. Pour un éditeur ou un programme plein écran
+question qu'elles posent s'affiche, et la ligne du bas de la sortie lui
+répond ; « Ctrl+C » l'interrompt. Cette ligne a deux rôles, comme l'invite
+d'un terminal : sans commande en cours, elle en lance une ; pendant une
+commande, elle écrit dans son entrée. Pour un éditeur ou un programme plein écran
 (nano, htop, screen -r), « Terminal… » ouvre un vrai shell ssh dans une
 console Windows, déjà dans le dossier du dépôt.
 
@@ -22,6 +24,7 @@ commande.
 Le compte, le dossier du dépôt et l'emploi de sudo se retiennent dans la
 section [ssh] de MoonlightAdmin.ini.
 """
+import math
 import queue
 import re
 import shlex
@@ -30,9 +33,11 @@ import time
 import tkinter as tk
 from dataclasses import dataclass
 from datetime import datetime
+from tkinter import font as tkfont
 from tkinter import messagebox, scrolledtext, ttk
 
 from remote_console import REMOTE_ENV, InteractiveRunner, visible
+from collapsible import CollapsibleSection
 from debug_section import DebugSection
 from repo_state import RepoStateBar
 from tables_panel import CONSOLE_COLORS, DRAIN_MS
@@ -59,6 +64,10 @@ PANEL_COLORS = dict(CONSOLE_COLORS, warn="#db5", step="#c8f", reply="#8cf")
 # Un dossier que le shell distant lit tel quel, `~` développé : sinon cité.
 PLAIN_PATH_RE = re.compile(r"[~\w./-]+")
 MASK_CHAR = "•"
+# Les deux rôles de l'invite : l'étiquette et le bouton gardent la largeur du
+# plus long des deux mots, pour que rien ne bouge quand le rôle change.
+PROMPT_LABELS = ("Commande", "Réponse")
+PROMPT_BUTTONS = ("Lancer", "Envoyer")
 
 # Un script tiré par git pull, dans sa sortie : une ligne du diffstat
 # (« moon/x.npc | 12 ++-- ») ou un résumé (« create mode 100644 moon/x.npc »).
@@ -183,6 +192,13 @@ def start_command(action, target, confirm=""):
                          confirm=confirm.format(cible=target, effet=STOP_EFFECTS.get(target, KICKS_PLAYERS)))
 
 
+def chars_for(words):
+    """La largeur `width` d'un widget ttk, comptée en « 0 » de la police par
+    défaut, qui contient le plus large de `words` : un « m » déborde un « 0 »."""
+    font = tkfont.nametofont("TkDefaultFont")
+    return math.ceil(max(font.measure(w) for w in words) / font.measure("0")) + 1
+
+
 def remote_dir(path):
     """Le dossier du dépôt, cité pour le shell distant. `~/` y reste développé :
     entre apostrophes, le shell ne le remplacerait pas par le dossier personnel."""
@@ -269,8 +285,12 @@ class SshWindow:
         body.pack(fill="both", expand=True)
         self.action_widgets = []
 
-        conn = ttk.LabelFrame(body, text="Connexion")
-        conn.pack(fill="x", padx=8, pady=(8, 4))
+        # Repliée : réglée une fois, la connexion ne se retouche guère.
+        self.conn_section = CollapsibleSection(body, "Connexion", summary=self._connection_summary,
+                                               pady=(8, 4))
+        conn = self.conn_section.body
+        for var in (self.target_var, self.repo_var):
+            var.trace_add("write", lambda *_: self.conn_section.refresh_header())
         conn.columnconfigure(1, weight=1)
         conn.columnconfigure(3, weight=1)
         ttk.Label(conn, text="Compte").grid(row=0, column=0, padx=4, pady=4, sticky="w")
@@ -336,17 +356,8 @@ class SshWindow:
 
         self.debug = DebugSection(body, self, RemoteCommand)
 
-        free = ttk.LabelFrame(body, text="Commande libre  (dans le dossier du dépôt ; ↑ ↓ : historique)")
-        free.pack(fill="x", padx=8, pady=4)
-        self.free_var = tk.StringVar()
-        self.free_entry = ttk.Entry(free, textvariable=self.free_var)
-        self.free_entry.pack(side="left", fill="x", expand=True, padx=4, pady=4)
-        self.free_entry.bind("<Return>", lambda _e: self._run_free())
-        self.free_entry.bind("<Up>", lambda _e: self._history_step(-1))
-        self.free_entry.bind("<Down>", lambda _e: self._history_step(1))
-        self._action(ttk.Button(free, text="Lancer", command=self._run_free)).pack(side="left", padx=4)
-
-        out = ttk.LabelFrame(body, text="Sortie")
+        out = ttk.LabelFrame(body, text="Sortie  (ligne du bas : une commande dans le dossier du dépôt, "
+                                        "ou la réponse à celle qui tourne ; ↑ ↓ : historique)")
         out.pack(fill="both", expand=True, padx=8, pady=(4, 8))
         bar = ttk.Frame(out)
         bar.pack(fill="x", padx=4, pady=(4, 0))
@@ -355,6 +366,10 @@ class SshWindow:
         ttk.Button(bar, text="Effacer", command=self._clear).pack(side="right", padx=(4, 0))
         self.stop_btn = ttk.Button(bar, text="Arrêter", state="disabled", command=self._stop)
         self.stop_btn.pack(side="right")
+        # L'invite s'empaquette AVANT la console : quand la place manque, pack
+        # rogne le dernier venu, et ce doit être la console.
+        prompt = ttk.Frame(out)
+        prompt.pack(side="bottom", fill="x", padx=4, pady=(0, 4))
         self.console = scrolledtext.ScrolledText(out, height=16, state="disabled", wrap="word",
                                                  background="#111", foreground="#ccc",
                                                  insertbackground="#ccc")
@@ -368,23 +383,30 @@ class SshWindow:
         self.console.tag_config(SCRIPT_TAG, foreground=SCRIPT_TAG_COLOR, underline=True)
         self._bind_copy_menu(self.console, extra=self._script_menu)
 
-        reply = ttk.Frame(out)
-        reply.pack(fill="x", padx=4, pady=(0, 4))
-        ttk.Label(reply, text="Réponse").pack(side="left", padx=(0, 4))
-        self.reply_var = tk.StringVar()
-        self.reply_entry = ttk.Entry(reply, textvariable=self.reply_var)
-        self.reply_entry.pack(side="left", fill="x", expand=True, padx=2)
-        self.reply_entry.bind("<Return>", lambda _e: self._send_reply())
+        self.prompt_lbl = ttk.Label(prompt, width=chars_for(PROMPT_LABELS))
+        self.prompt_lbl.pack(side="left", padx=(0, 4))
+        self.line_var = tk.StringVar()
+        self.line_var.trace_add("write", lambda *_: self._note_typing())
+        self.line_entry = ttk.Entry(prompt, textvariable=self.line_var)
+        self.line_entry.pack(side="left", fill="x", expand=True, padx=2)
+        self.line_entry.bind("<Return>", lambda _e: self._submit_line())
+        self.line_entry.bind("<Up>", lambda _e: self._history_step(-1))
+        self.line_entry.bind("<Down>", lambda _e: self._history_step(1))
         self.mask_var = tk.BooleanVar(value=False)
-        ttk.Checkbutton(reply, text="masquer", variable=self.mask_var,
-                        command=lambda: self.reply_entry.config(
-                            show=MASK_CHAR if self.mask_var.get() else "")).pack(side="left", padx=4)
-        self.reply_btns = [ttk.Button(reply, text="Envoyer", command=self._send_reply),
-                           ttk.Button(reply, text="Ctrl+C", command=self._interrupt)]
-        for button in self.reply_btns:
-            button.pack(side="left", padx=2)
+        self.mask_box = ttk.Checkbutton(prompt, text="masquer", variable=self.mask_var,
+                                        command=self._apply_mask)
+        self.mask_box.pack(side="left", padx=4)
+        self.line_btn = ttk.Button(prompt, width=chars_for(PROMPT_BUTTONS), command=self._submit_line)
+        self.line_btn.pack(side="left", padx=2)
+        self.interrupt_btn = ttk.Button(prompt, text="Ctrl+C", command=self._interrupt)
+        self.interrupt_btn.pack(side="left", padx=2)
+        self._typed_replying = None  # rôle de l'invite à la première touche ; None : ligne vide
+        self._update_prompt()
 
         self.win.after(DRAIN_MS, self._drain)
+
+    def _connection_summary(self):
+        return f"{self.target_var.get().strip()}  ·  {self.repo_var.get().strip() or DEFAULT_REPO}"
 
     def _action(self, widget):
         """Un bouton qui lance une commande : grisé tant qu'une autre tourne."""
@@ -483,8 +505,36 @@ class SshWindow:
             return False
         return True
 
-    def _run_free(self):
-        line = self.free_var.get().strip()
+    # ---- invite : commande ou réponse --------------------------------------
+    def _replying(self):
+        """Vrai pendant une chaîne : l'invite écrit alors dans son entrée."""
+        return bool(self.busy())
+
+    def _note_typing(self):
+        if not self.line_var.get():
+            self._typed_replying = None
+        elif self._typed_replying is None:
+            self._typed_replying = self._replying()
+
+    def _submit_line(self):
+        replying = self._replying()
+        text = self.line_var.get()
+        if text and self._typed_replying is not None and self._typed_replying != replying:
+            # Le rôle a changé pendant la frappe : un « y » tapé pour la commande
+            # finie ne doit pas partir en commande, ni une commande dans l'entrée
+            # d'un programme. Une seconde Entrée confirme.
+            self._typed_replying = replying
+            self._write("Une commande a démarré pendant la saisie : Entrée de nouveau pour lui envoyer "
+                        "cette ligne." if replying else
+                        "La commande s'est terminée pendant la saisie : Entrée de nouveau pour lancer "
+                        "cette ligne.", "fail")
+            return
+        if replying:
+            self._send_reply(text)
+        else:
+            self._run_free(text.strip())
+
+    def _run_free(self, line):
         if not line:
             return
         if self._run([RemoteCommand(line, line)], commits=False):
@@ -492,16 +542,33 @@ class SshWindow:
                 self._history.append(line)
                 del self._history[:-HISTORY_LIMIT]
             self._history_pos = len(self._history)
-            self.free_var.set("")
+            self.line_var.set("")
 
     def _history_step(self, delta):
-        if not self._history:
+        # Une réponse ne rappelle pas l'historique : elle peut être un mot de passe.
+        if not self._history or self._replying():
             return "break"
         self._history_pos = max(0, min(len(self._history), self._history_pos + delta))
         text = self._history[self._history_pos] if self._history_pos < len(self._history) else ""
-        self.free_var.set(text)
-        self.free_entry.icursor("end")
+        self.line_var.set(text)
+        self.line_entry.icursor("end")
         return "break"
+
+    def _apply_mask(self):
+        self.line_entry.config(show=MASK_CHAR if self.mask_var.get() else "")
+
+    def _update_prompt(self):
+        replying = self._replying()
+        if not replying and self.mask_var.get():
+            # Un mot de passe resté dans la ligne ne doit pas devenir une
+            # commande, ni s'afficher en clair.
+            self.mask_var.set(False)
+            self.line_var.set("")
+            self._apply_mask()
+        self.prompt_lbl.config(text=PROMPT_LABELS[replying])
+        self.line_btn.config(text=PROMPT_BUTTONS[replying])
+        self.mask_box.config(state="normal" if replying else "disabled")
+        self.interrupt_btn.config(state="normal" if replying else "disabled")
 
     def _run(self, steps, commits=False):
         """Lance la chaîne `steps` ; False si elle n'a pas démarré."""
@@ -588,16 +655,14 @@ class SshWindow:
         for w in self.action_widgets:
             w.config(state=state)
         self.stop_btn.config(state="normal" if self.busy() else "disabled")
-        for button in self.reply_btns:
-            button.config(state="normal" if self.busy() else "disabled")
+        self._update_prompt()
 
     # ---- réponses -----------------------------------------------------------
-    def _send_reply(self):
-        text = self.reply_var.get()
+    def _send_reply(self, text):
         if not self.runner.send(text + "\n"):
             self._write("Aucune commande n'attend de réponse.", "fail")
             return
-        self.reply_var.set("")
+        self.line_var.set("")
         # Le terminal distant renvoie lui-même ce qu'on tape, sauf pour un mot
         # de passe : l'écho manquant se signale ici, sans le texte.
         if self.mask_var.get():
