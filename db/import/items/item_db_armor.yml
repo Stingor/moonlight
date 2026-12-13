@@ -969,6 +969,9 @@ Body:
     EquipLevelMin: 65
     Refineable: true
     View: 3
+    Script: |
+      bonus2 bSubEle,Ele_Fire,5;
+      bonus2 bSubRace,RC_Demon,-5;
   - Id: 2160
     AegisName: Giant_Shield
     Name: Giant Shield [1]
@@ -1028,6 +1031,9 @@ Body:
     EquipLevelMin: 65
     Refineable: true
     View: 3
+    Script: |
+      bonus2 bSubEle,Ele_Water,5;
+      bonus2 bSubRace,RC_Brute,-5;
   - Id: 2164
     AegisName: Sombre_Shield
     Name: Bull Son Shield [1]
@@ -1053,6 +1059,9 @@ Body:
     EquipLevelMin: 65
     Refineable: true
     View: 3
+    Script: |
+      bonus2 bSubEle,Ele_Earth,5;
+      bonus2 bSubRace,RC_Plant,-5;
   - Id: 2166
     AegisName: Exorcism_Bible_
     Name: Devil's Bible Drive [1]
@@ -1173,6 +1182,9 @@ Body:
     EquipLevelMin: 65
     Refineable: true
     View: 3
+    Script: |
+      bonus2 bSubEle,Ele_Holy,5;
+      bonus2 bSubRace,RC_Dragon,-5;
   - Id: 2175
     AegisName: Esprit_Shield
     Name: Spirit Shield [1]
@@ -1185,6 +1197,9 @@ Body:
     EquipLevelMin: 65
     Refineable: true
     View: 3
+    Script: |
+      bonus2 bSubEle,Ele_Ghost,5;
+      bonus2 bSubRace,RC_Angel,-5;
   - Id: 2176
     AegisName: Dark_Book
     Name: Black Book [1]
@@ -3210,6 +3225,8 @@ Body:
     Refineable: true
     EquipScript: "setoption Option_Wedding,1;\n"
     UnEquipScript: "setoption Option_Wedding,0;\n"
+    Script: |
+      bonus bMdef,15;
   - Id: 2339
     AegisName: G_Strings
     Name: Pantie
@@ -5381,7 +5398,9 @@ Body:
       Shoes: true
     EquipLevelMin: 75
     Refineable: true
-    Script: "bonus bMdef,10;\n"
+    Script: |
+      bonus bMdef,10;
+      bonus5 bAutoSpellWhenHit,"AS_CLOAKING",max(2,getskilllv("AS_CLOAKING")),100,BF_MAGIC,0;
   - Id: 2487
     AegisName: Vital_Tree_Shoes_
     Name: Vital Tree Shoes [1]
@@ -6830,6 +6849,9 @@ Body:
       Garment: true
     EquipLevelMin: 50
     Refineable: true
+    Script: |
+      skill "AS_CLOAKING",1;
+      bonus2 bSubRace,RC_DemiHuman,5;
   - Id: 2593
     AegisName: Flow_Manteau
     Name: Flow Manteau [1]
@@ -6841,6 +6863,9 @@ Body:
       Garment: true
     EquipLevelMin: 65
     Refineable: true
+    Script: |
+      bonus2 bSubRace,RC_Brute,-5;
+      bonus2 bSubEle,Ele_Water,5;
   - Id: 2594
     AegisName: Wrapping_Manteau
     Name: Wrapping Manteau [1]
@@ -9712,6 +9737,9 @@ Body:
     Type: Armor
     Locations:
       Both_Accessory: true
+    Script: |
+      skill "AL_HEAL",1;
+      skill "AL_TELEPORT",1;
   - Id: 2833
     AegisName: Odins_Recall
     Name: Odin's Recall
@@ -17760,6 +17788,8 @@ Body:
       Head_Top: true
     Refineable: true
     View: 537
+    Script: |
+      bonus3 bAutoSpellWhenHit,"AL_HEAL",1,20;
   - Id: 5552
     AegisName: Fest_Lord_Circlet
     Name: Festival Grand Circlet
@@ -18491,6 +18521,8 @@ Body:
       Head_Mid: true
     EquipLevelMin: 45
     View: 169
+    Script: |
+      bonus bFlee,5;
   - Id: 5616
     AegisName: F_Fish_On_Head_
     Name: F Fish On Head
@@ -18642,6 +18674,10 @@ Body:
     Locations:
       Head_Top: true
     View: 314
+    Script: |
+      bonus bSpeedRate,25;
+      bonus bAspdRate,10;
+      bonus bVariableCastrate,-25;
   - Id: 5629
     AegisName: F_Vacation_Hat
     Name: F Vacation Hat [1]
@@ -18666,6 +18702,9 @@ Body:
     EquipLevelMin: 10
     Refineable: true
     View: 211
+    Script: |
+      bonus2 bSubRace,RC_Demon,5;
+      bonus2 bSubRace,RC_Undead,5;
   - Id: 5631
     AegisName: F_Water_Lily_Crown
     Name: F Water Lily Crown [1]
@@ -18709,6 +18748,9 @@ Body:
     EquipLevelMin: 30
     Refineable: true
     View: 318
+    Script: |
+      bonus4 bAutoSpell,"SA_DELUGE",2,30,0;
+      bonus4 bAutoSpell,"WZ_WATERBALL",3,30,1;
   - Id: 5635
     AegisName: F_Dragon_Skull
     Name: F Dragon Skull
@@ -18720,6 +18762,8 @@ Body:
     EquipLevelMin: 50
     Refineable: true
     View: 319
+    Script: |
+      bonus2 bSubRace,RC_Dragon,5;
   - Id: 5636
     AegisName: F_Ramen_Hat
     Name: F Ramen Hat
@@ -20799,6 +20843,14 @@ Body:
       Head_Top: true
     EquipLevelMin: 20
     View: 303
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubEle,Ele_Fire,5;
+      bonus2 bSubEle,Ele_Water,5;
+      bonus2 bSubEle,Ele_Wind,5;
+      bonus2 bSubEle,Ele_Ghost,10;
+      bonus2 bAddEle,Ele_Ghost,50;
+      bonus2 bAddRace,RC_DemiHuman,50;
   - Id: 5815
     AegisName: Classic_Hat_J
     Name: Classic Hat
@@ -20957,6 +21009,10 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     View: 67
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
   - Id: 5831
     AegisName: Woe_Big_Sis_Ribbon
     Name: Woe Big Sis Ribbon
@@ -20967,6 +21023,10 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     View: 28
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
   - Id: 5832
     AegisName: Woe_Vane_Hairpin
     Name: Woe Vane Hairpin
@@ -20977,6 +21037,10 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     View: 313
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
   - Id: 5833
     AegisName: Woe_Picnic_Hat
     Name: Woe Picnic Hat
@@ -20987,6 +21051,10 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     View: 117
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
   - Id: 5834
     AegisName: Woe_Crown
     Name: Woe Crown
@@ -20997,6 +21065,10 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     View: 45
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
   - Id: 5835
     AegisName: Woe_Tiara
     Name: Woe Tiara
@@ -21007,6 +21079,10 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     View: 19
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
   - Id: 5836
     AegisName: Woe_Boys_Cap
     Name: Woe Boys Cap
@@ -21017,6 +21093,10 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     View: 102
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus2 bSubRace,RC_Player_Doram,10;
   - Id: 5837
     AegisName: Woe_Sunglass
     Name: Woe Sunglass
@@ -21026,6 +21106,10 @@ Body:
       Head_Mid: true
     EquipLevelMin: 70
     View: 12
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,2;
+      bonus2 bSubRace,RC_Player_Human,2;
+      bonus2 bSubRace,RC_Player_Doram,2;
   - Id: 5838
     AegisName: Woe_Fin_Helm
     Name: Woe Fin Helm
@@ -21035,6 +21119,10 @@ Body:
       Head_Mid: true
     EquipLevelMin: 70
     View: 100
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,2;
+      bonus2 bSubRace,RC_Player_Human,2;
+      bonus2 bSubRace,RC_Player_Doram,2;
   - Id: 5839
     AegisName: Woe_Blush
     Name: Woe Blush
@@ -21044,6 +21132,10 @@ Body:
       Head_Mid: true
     EquipLevelMin: 70
     View: 125
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,2;
+      bonus2 bSubRace,RC_Player_Human,2;
+      bonus2 bSubRace,RC_Player_Doram,2;
   - Id: 5840
     AegisName: Woe_Elven_Ears
     Name: Woe Elven Ears
@@ -21053,6 +21145,10 @@ Body:
       Head_Mid: true
     EquipLevelMin: 70
     View: 73
+    Script: |
+      bonus2 bSubRace,RC_DemiHuman,2;
+      bonus2 bSubRace,RC_Player_Human,2;
+      bonus2 bSubRace,RC_Player_Doram,2;
   - Id: 5841
     AegisName: Shaman_Hat_
     Name: Shaman Hat [1]
@@ -22559,6 +22655,17 @@ Body:
     Locations:
       Armor: true
     Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bHealPower,2;
+      bonus bHealPower2,.@r/2;
+      bonus bAddItemHealRate,.@r/2;
+      if (.@r>=5)
+         bonus bHealPower,2;
+      if (.@r>=7)
+         bonus bHealPower,3;
+      if (.@r>=9)
+         bonus bHealPower,3;
   - Id: 15058
     AegisName: Rider_Suit
     Name: Rider Suit [1]
@@ -22704,6 +22811,12 @@ Body:
     Locations:
       Armor: true
     Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bHPGainValue,100;
+      bonus2 bAddEle,Ele_Water,5;
+      if (.@r>=8)
+         bonus bMaxHP,300;
   - Id: 15070
     AegisName: Clothes_of_Happiness
     Name: Clothes of Happiness [1]
@@ -25163,6 +25276,8 @@ Body:
       Head_Mid: true
     Refineable: true
     View: 802
+    Script: |
+      bonus3 bAutoSpellWhenHit,"MC_LOUD",1,5;
   - Id: 18650
     AegisName: RWC_Shouting_Mouth
     Name: RWC Shouting Mouth
@@ -25184,6 +25299,9 @@ Body:
     EquipLevelMin: 40
     Refineable: true
     View: 803
+    Script: |
+      bonus bBaseAtk,10;
+      autobonus "{ bonus bIgnoreDefClass,Class_Normal; }",30,7000,BF_WEAPON;
   - Id: 18652
     AegisName: Vanargand_Helm
     Name: Vanargandr Helm [1]
@@ -26543,6 +26661,15 @@ Body:
     Locations:
       Head_Top: true
     View: 908
+    Script: |
+      bonus bInt,1;
+      bonus bVit,2;
+      .@r = getrefine();
+      bonus2 bVariableCastrate,"PR_MAGNUS",-100;
+      bonus5 bAutoSpellWhenHit,"AL_HEAL",max(getskilllv("AL_HEAL"),1),50,BF_WEAPON|BF_MAGIC,0;
+      if (.@r>8) {
+         bonus2 bSkillAtk,"PR_MAGNUS",120;
+      }
   - Id: 18792
     AegisName: Idn_Sakkat
     Name: Indonesian Independence Sakkat
@@ -27591,7 +27718,13 @@ Body:
       Head_Top: true
     Refineable: true
     View: 1073
-    Script: "bonus bInt,1; .@r = getrefine(); .@t = (.@r > 6 ? (.@r*2) : -((.@r/3*5))); bonus2 bSubSkill,\"WZ_METEOR\",20+.@t; \n"
+    Script: |
+      bonus bInt,1;
+      .@r = getrefine();
+      .@t = (.@r > 6 ? (.@r*2) : -((.@r/3*5)));
+      bonus2 bSubSkill,"WZ_METEOR",20+.@t;
+      bonus2 bSubSkill,"WZ_METEOR",5;
+      bonus2 bSkillAtk,"WZ_METEOR",(.@r/3)*5;
   - Id: 18940
     AegisName: 10_Gallon_Hat_Of_Flame
     Name: 10 Gallon Hat Of Flame
@@ -27673,7 +27806,16 @@ Body:
     EquipLevelMin: 170
     Refineable: true
     View: 623
-    Script: "bonus bAllStats,1; bonus bMdef,5; .@r = getrefine(); bonus bBaseAtk,4*.@r; bonus bAspd,.@r/5; bonus bMaxHPrate,.@r/2; bonus bMaxSPrate,.@r/2;\n"
+    Script: |
+      bonus bAllStats,1;
+      bonus bMdef,5;
+      .@r = getrefine();
+      bonus bBaseAtk,4*.@r;
+      bonus bAspd,.@r/5;
+      bonus bMaxHPrate,.@r/2;
+      bonus bMaxSPrate,.@r/2;
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",20*.@r/2;
+      bonus2 bSkillAtk,"KN_PIERCE",15*.@r/2;
   - Id: 18972
     AegisName: Old_Mitra
     Name: Old Mitra [1]
@@ -31148,7 +31290,20 @@ Body:
     Locations:
       Both_Accessory: true
     EquipLevelMin: 50
-    Script: "bonus bDex,5; bonus bAgi,5; bonus bInt,5; bonus2 bSkillAtk,\"CG_ARROWVULCAN\",BaseLevel; bonus2 bSkillAtk,\"BA_MUSICALSTRIKE\",BaseLevel; bonus2 bSkillAtk,\"DC_THROWARROW\",BaseLevel; .@n = getskilllv(\"BA_MUSICALSTRIKE\"); bonus2 bVariableCastrate,\"BA_MUSICALSTRIKE\",.@n/2; bonus bDex,.@n/2; bonus bAgi,.@n/2; bonus bInt,.@n/2; bonus bMatk,(.@n/2)*20;\n"
+    Script: |
+      bonus bDex,5;
+      bonus bAgi,5;
+      bonus bInt,5;
+      bonus2 bSkillAtk,"CG_ARROWVULCAN",BaseLevel;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",BaseLevel;
+      bonus2 bSkillAtk,"DC_THROWARROW",BaseLevel;
+      .@n = getskilllv("BA_MUSICALSTRIKE");
+      bonus2 bVariableCastrate,"BA_MUSICALSTRIKE",.@n/2;
+      bonus bDex,.@n/2;
+      bonus bAgi,.@n/2;
+      bonus bInt,.@n/2;
+      bonus bMatk,(.@n/2)*20;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",2*(BaseLevel/5);
   - Id: 28413
     AegisName: Lesser_Mackerel_Talisman
     Name: Lesser Mackerel Talisman [1]
@@ -34790,6 +34945,7 @@ Body:
       bonus bDelayrate,-9;
       bonus2 bSkillUseSP,"KN_BOWLINGBASH",16;
       if (getrefine()>=9) {
+         bonus2 bSkillAtk,"KN_BOWLINGBASH",30;
          bonus2 bSkillAtk,"LK_SPIRALPIERCE",50;
          bonus2 bSkillAtk,"KN_BOWLINGBASH",50;
       }
@@ -36875,6 +37031,7 @@ Body:
     EquipLevelMin: 230
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bBaseAtk,120+15*(.@r/2);
       if (.@r>=7) {
@@ -36890,6 +37047,13 @@ Body:
             }
          }
       }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bAddClass,Class_All,2;
+         }
+         bonus bStr,3;
+         bonus bDex,3;
+      }
   - Id: 450265
     AegisName: Glacier_Robe
     Name: Glacier Robe [1]
@@ -36903,6 +37067,7 @@ Body:
     EquipLevelMin: 230
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMatk,120+15*(.@r/2);
       if (.@r>=7) {
@@ -36917,6 +37082,13 @@ Body:
             }
          }
       }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bMagicAddClass,Class_All,2;
+         }
+         bonus bInt,3;
+         bonus bDex,3;
+      }
   - Id: 450266
     AegisName: Glacier_Manteau
     Name: Glacier Manteau [1]
@@ -36930,6 +37102,7 @@ Body:
     EquipLevelMin: 230
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMaxHP,2500+200*(.@r/2);
       bonus bMaxSP,500+50*(.@r/2);
@@ -36941,6 +37114,9 @@ Body:
                bonus bVariableCastrate,-5;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         bonus2 bAddClass,Class_All,2;
       }
   - Id: 450267
     AegisName: Glacier_Muffler
@@ -36955,6 +37131,7 @@ Body:
     EquipLevelMin: 230
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMaxHP,2000+150*(.@r/2);
       bonus bMaxSP,1000+100*(.@r/2);
@@ -36966,6 +37143,9 @@ Body:
                bonus bAspdRate,5;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         bonus2 bMagicAddClass,Class_All,2;
       }
   - Id: 450268
     AegisName: Glacier_Shoes
@@ -36980,6 +37160,7 @@ Body:
     EquipLevelMin: 230
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMaxHPrate,6;
       bonus bMaxSPrate,6+(.@r/2);
@@ -36992,6 +37173,14 @@ Body:
                bonus bDef,2;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bMagicAddClass,Class_All,2;
+            bonus bInt,2;
+            bonus bDex,2;
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
       }
   - Id: 470196
     AegisName: Glacier_Boots
@@ -37006,6 +37195,7 @@ Body:
     EquipLevelMin: 230
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMaxHPrate,8;
       bonus bMaxSPrate,4+(.@r/2);
@@ -37019,6 +37209,14 @@ Body:
                bonus bDef,2;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bAddClass,Class_All,2;
+            bonus bStr,2;
+            bonus bDex,2;
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
       }
   - Id: 460040
     AegisName: Glacier_Guard
@@ -37034,6 +37232,7 @@ Body:
     Refineable: true
     View: 1
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMagicAtkDef,3;
       bonus bNearAtkDef,3; bonus bLongAtkDef,3;
@@ -37046,6 +37245,13 @@ Body:
                bonus bDef,1;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bAddClass,Class_All,2;
+            bonus2 bMagicAddClass,Class_All,2;
+         }
+         bonus bNearAtkDef,2; bonus bLongAtkDef,2;
       }
   - Id: 490327
     AegisName: Glacier_Ring
@@ -37115,6 +37321,7 @@ Body:
     Flags:
       DropEffect: CLIENT
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bBaseAtk,140;
       bonus bStr,(.@r/2);
@@ -37131,6 +37338,10 @@ Body:
             }
          }
       }
+      if (.@g>=ENCHANTGRADE_D) {
+         bonus bStr,5;
+         bonus bDex,5;
+      }
   - Id: 450271
     AegisName: D_Glacier_Robe
     Name: Dim Glacier Robe [1]
@@ -37146,6 +37357,7 @@ Body:
     Flags:
       DropEffect: CLIENT
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMatk,140;
       bonus bInt,(.@r/2);
@@ -37160,6 +37372,10 @@ Body:
                bonus2 bMagicAtkEle,Ele_All,10;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         bonus bInt,5;
+         bonus bDex,5;
       }
   - Id: 470197
     AegisName: D_Glacier_Boots
@@ -37176,6 +37392,7 @@ Body:
     Flags:
       DropEffect: CLIENT
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bStr,2;
       bonus bDex,2;
@@ -37187,6 +37404,13 @@ Body:
             if (getallrefine() >= 22) {
                bonus bLongAtkRate,10;
                bonus bShortAtkRate,10;
+            }
+         }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               bonus2 bAddClass,Class_All,2;
             }
          }
       }
@@ -37205,6 +37429,7 @@ Body:
     Flags:
       DropEffect: CLIENT
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bInt,2;
       bonus bDex,2;
@@ -37215,6 +37440,13 @@ Body:
             bonus bVariableCastrate,-10;
             if (getallrefine() >= 22) {
                bonus2 bMagicAtkEle,Ele_All,10;
+            }
+         }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               bonus2 bMagicAddClass,Class_All,2;
             }
          }
       }
@@ -37233,6 +37465,7 @@ Body:
     Flags:
       DropEffect: CLIENT
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bStr,1;
       bonus bDex,1;
@@ -37245,6 +37478,16 @@ Body:
                bonus bDelayrate,-10;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               bonus2 bAddClass,Class_All,1;
+            }
+            bonus2 bAddClass,Class_All,2;
+         }
+         bonus bStr,5;
+         bonus bDex,5;
       }
   - Id: 480284
     AegisName: D_Glacier_Muffler
@@ -37261,6 +37504,7 @@ Body:
     Flags:
       DropEffect: CLIENT
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bInt,1;
       bonus bDex,1;
@@ -37272,6 +37516,16 @@ Body:
                bonus bDelayrate,-10;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               bonus2 bMagicAddClass,Class_All,1;
+            }
+            bonus2 bMagicAddClass,Class_All,2;
+         }
+         bonus bInt,5;
+         bonus bDex,5;
       }
   # Hall of Life (episode 20) : Signets et Capuches des saisons, Protection Constellation. Cape DEF 7, accessoires sans DEF, ArmorLevel 1, grade retire, traits convertis.
   - Id: 420231
@@ -37302,6 +37556,7 @@ Body:
     EquipLevelMin: 250
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bCritical,-20;
       bonus bStr,2;
@@ -37318,6 +37573,19 @@ Body:
             }
          }
       }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus2 bAddClass,Class_All,5;
+               }
+               bonus2 bAddClass,Class_All,3;
+               bonus bStr,5;
+               bonus bDex,5;
+            }
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+      }
   - Id: 480346
     AegisName: Season_Hood_Summer
     Name: 'Manteau of Mystical Beast: Summer [1]'
@@ -37331,6 +37599,7 @@ Body:
     EquipLevelMin: 250
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bCritical,-20;
       bonus bStr,2;
@@ -37347,6 +37616,19 @@ Body:
             }
          }
       }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus2 bAddClass,Class_All,5;
+               }
+               bonus2 bAddClass,Class_All,3;
+               bonus bStr,5;
+               bonus bDex,5;
+            }
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+      }
   - Id: 480347
     AegisName: Season_Hood_Autumn
     Name: 'Manteau of Mystical Beast: Autumn [1]'
@@ -37360,6 +37642,7 @@ Body:
     EquipLevelMin: 250
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bInt,2;
       bonus bDex,2;
@@ -37377,6 +37660,19 @@ Body:
             }
          }
       }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus2 bMagicAddClass,Class_All,5;
+               }
+               bonus2 bMagicAddClass,Class_All,3;
+               bonus bInt,5;
+               bonus bDex,5;
+            }
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+      }
   - Id: 480348
     AegisName: Season_Hood_Winter
     Name: 'Manteau of Mystical Beast: Winter [1]'
@@ -37390,6 +37686,7 @@ Body:
     EquipLevelMin: 250
     Refineable: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bCritical,4;
       bonus bStr,1;
@@ -37407,6 +37704,20 @@ Body:
                bonus2 bAddClass,Class_All,2;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus bCritAtkRate,3;
+               }
+               bonus bCritAtkRate,1;
+               bonus bStr,5;
+               bonus bDex,5;
+               bonus bLuk,3;
+            }
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
       }
   - Id: 490483
     AegisName: Signet_Of_Spring
@@ -37509,6 +37820,7 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bCritical,-20;
       bonus bStr,4;
@@ -37524,6 +37836,19 @@ Body:
                bonus2 bAddClass,Class_All,7;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus2 bAddClass,Class_All,9;
+               }
+               bonus2 bAddClass,Class_All,7;
+               bonus bStr,5;
+               bonus bDex,5;
+            }
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
       }
   - Id: 480350
     AegisName: Circul_Of_Life_Summer
@@ -37545,6 +37870,7 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bCritical,-20;
       bonus bStr,4;
@@ -37560,6 +37886,19 @@ Body:
                bonus2 bAddClass,Class_All,7;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus2 bAddClass,Class_All,9;
+               }
+               bonus2 bAddClass,Class_All,7;
+               bonus bStr,5;
+               bonus bDex,5;
+            }
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
       }
   - Id: 480351
     AegisName: Circul_Of_Life_Autumn
@@ -37581,6 +37920,7 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bInt,4;
       bonus bDex,4;
@@ -37597,6 +37937,19 @@ Body:
                bonus2 bMagicAddClass,Class_All,7;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus2 bMagicAddClass,Class_All,9;
+               }
+               bonus2 bMagicAddClass,Class_All,7;
+               bonus bInt,5;
+               bonus bDex,5;
+            }
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
       }
   - Id: 480352
     AegisName: Circul_Of_Life_Winter
@@ -37618,6 +37971,7 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bCritical,4+(.@r/2);
       bonus bStr,2;
@@ -37635,6 +37989,20 @@ Body:
                bonus2 bAddClass,Class_All,7;
             }
          }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            if (.@g>=ENCHANTGRADE_B) {
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus bCritAtkRate,7;
+               }
+               bonus bCritAtkRate,5;
+               bonus bStr,5;
+               bonus bDex,5;
+               bonus bLuk,5;
+            }
+         }
+         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
       }
   # EDDA La Chute de Glast Heim : contenu des boites Antiquity (102550 / 102551).
   - Id: 20963

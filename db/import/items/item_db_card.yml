@@ -7824,7 +7824,14 @@ Body:
     Weight: 10
     Locations:
       Shoes: true
-    Script: "bonus bMaxHPrate,10; bonus bStr,2;\n"
+    Script: |
+      .@val = 10;
+      bonus bMaxHPrate,10;
+      bonus bStr,2;
+      if (.@val) {
+         bonus2 bSkillAtk,"KN_PIERCE",.@val;
+         bonus2 bSkillAtk,"KN_BRANDISHSPEAR",.@val;
+      }
   - Id: 27119
     AegisName: OminousTurtleG_Card
     Name: Ominous Turtle General Card
@@ -9335,6 +9342,8 @@ Body:
       bonus bVit,1;
       bonus bDex,2;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"MC_CARTREVOLUTION",10;
+      bonus2 bSkillAtk,"WS_CARTTERMINATION",10;
   - Id: 300076 # Balanced
     AegisName: Beta_Guards_Ng_Card
     Name: Broken Beta Guards Card
@@ -9348,6 +9357,8 @@ Body:
     Script: |
       bonus bVit,3;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"CR_HOLYCROSS",10;
+      bonus2 bSkillAtk,"PA_SHIELDCHAIN",10;
   - Id: 300103 # Balanced
     AegisName: Bath_Mermaid_Card
     Name: Elder of Chung-Geum Card
@@ -9382,6 +9393,8 @@ Body:
       bonus bVit,1;
       bonus bInt,2;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"MG_COLDBOLT",10;
+      bonus2 bSkillAtk,"PF_SOULBURN",10;
   - Id: 300105 # Balanced
     AegisName: Roaming_Splbook_Card
     Name: Roaming Spellbook Card
@@ -9396,6 +9409,8 @@ Body:
       bonus bInt,3;
       bonus bMaxHPrate,5;
       bonus bMaxSPrate,5;
+      bonus2 bSkillAtk,"WZ_METEOR",10;
+      bonus2 bSkillAtk,"WZ_METEOR",10;
   - Id: 300101 # Balanced
     AegisName: Beta_Cleaner_Card
     Name: Broken Cleaner Card
@@ -9409,6 +9424,8 @@ Body:
     Script: |
       bonus bStr,3;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",10;
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",10;
   - Id: 300108 # Balanced
     AegisName: Venenum3_Card
     Name: Sewage Venenum Card
@@ -9423,6 +9440,8 @@ Body:
       bonus bAgi,2;
       bonus bDex,1;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"RG_BACKSTAP",10;
+      bonus2 bSkillAtk,"AC_DOUBLE",10;
   - Id: 300109 # Balanced
     AegisName: EP17_2_Cramp_Card
     Name: Sewage Cramp Card
@@ -9437,6 +9456,8 @@ Body:
       bonus bStr,1;
       bonus bDex,2;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"AS_SONICBLOW",10;
+      bonus2 bSkillAtk,"AS_GRIMTOOTH",10;
   - Id: 300110 # Balanced
     AegisName: Waterfall_Card
     Name: Sewage Waterfall Card
@@ -9451,6 +9472,8 @@ Body:
       bonus bAgi,2;
       bonus bInt,1;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"NJ_BAKUENRYU",10;
+      bonus2 bSkillAtk,"NJ_ISSEN",10;
   - Id: 300111 # Balanced
     AegisName: Bellare3_Card
     Name: Elite Bellare Card
@@ -9479,6 +9502,8 @@ Body:
       bonus bVit,1;
       bonus bInt,2;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"SL_SMA",10;
+      bonus2 bSkillAtk,"SL_STUN",10;
   - Id: 300113 # Balanced
     AegisName: Plasma_Y_Card
     Name: Released Spell Card
@@ -9493,6 +9518,8 @@ Body:
       bonus bVit,1;
       bonus bInt,2;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"CG_ARROWVULCAN",10;
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",10;
   - Id: 300114 # Balanced
     AegisName: Plaga3_Card
     Name: Spell Addicted Plaga Card
@@ -9528,6 +9555,8 @@ Body:
       bonus bInt,2;
       bonus bDex,1;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"PR_MAGNUS",10;
+      bonus2 bSkillAtk,"AL_HOLYLIGHT",10;
   - Id: 300116 # Balanced
     AegisName: Plasma_R_Card
     Name: Powerful Spell Card
@@ -9542,6 +9571,8 @@ Body:
       bonus bStr,2;
       bonus bInt,1;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",10;
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",10;
   - Id: 300117 # Balanced
     AegisName: Plasma_R2_Card
     Name: Sharp Spell Card
@@ -9556,6 +9587,8 @@ Body:
       bonus bAgi,1;
       bonus bDex,2;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"AC_SHOWER",10;
+      bonus2 bSkillAtk,"HT_BLASTMINE",10;
   - Id: 300118 # Balanced
     AegisName: EP17_2_Phen_Card
     Name: Boiling Phen Card
@@ -9570,6 +9603,9 @@ Body:
       bonus bStr,2;
       bonus bVit,1;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"TK_COUNTER",10;
+      bonus2 bSkillAtk,"TK_JUMPKICK",10;
+      bonus2 bSkillAtk,"TK_TURNKICK",10;
   - Id: 300119 # Balanced
     AegisName: EP17_2_Sword_Fish_Card
     Name: Boiling Swordfish Card
@@ -9584,6 +9620,8 @@ Body:
       bonus bAgi,1;
       bonus bDex,2;
       bonus bMaxHPrate,10;
+      bonus2 bSkillAtk,"GS_DUST",10;
+      bonus2 bSkillAtk,"GS_FULLBUSTER",10;
   - Id: 300120 # Balanced
     AegisName: EP17_2_Piranha_Card
     Name: Boiling Piranha Card
@@ -9728,6 +9766,8 @@ Body:
     Script: |
       autobonus "{ bonus bFlee,200; }",30,10000,BF_WEAPON,"{ specialeffect2 EF_TEIHIT1; }";
       autobonus "{ bonus bSpeedRate,25; }",25,10000,BF_MAGIC,"{ specialeffect2 EF_POTION_BERSERK; }";
+      bonus5 bAutoSpellWhenHit,"MG_FIREWALL",5,35,BF_WEAPON,0;
+      bonus5 bAutoSpellWhenHit,"WZ_JUPITEL",5,80,BF_MAGIC,0;
   - Id: 300140
     AegisName: ILL_Sropho_Card
     Name: Abysmal Sropho Card
@@ -11966,6 +12006,9 @@ Body:
       if (getequipid(EQI_ARMOR) == 450270 || getequipid(EQI_ARMOR) == 450271) {
         bonus bNearAtkDef,9; bonus bLongAtkDef,9;
       }
+      if (getequiparmorlv() == 2) {
+         bonus bNearAtkDef,9; bonus bLongAtkDef,9;
+      }
   - Id: 300377
     AegisName: Ultra_Limacina_Card
     Name: Ultra Limacina Card
@@ -12017,6 +12060,9 @@ Body:
       bonus2 bSubRace,RC_Player_Doram,-15;
       .@rate = (getallrefine() < 24) ? -25 : 25;
       bonus2 bSubSize,Size_All,.@rate;
+      if (getequiparmorlv() == 2) {
+         bonus bNearAtkDef,9; bonus bLongAtkDef,9;
+      }
   - Id: 300380
     AegisName: E_Inter_Rgan_Card
     Name: Entangled Intermediate Rgan Card

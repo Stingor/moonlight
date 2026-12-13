@@ -9414,7 +9414,21 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 95
     Refineable: true
-    Script: "bonus bMatk,125; if(BaseLevel>104) { bonus bHealPower,(min(175,BaseLevel)/5)-20; if(getrefine()>=6) { bonus bDelayrate,-25; bonus2 bSkillUseSP,\"PR_STRECOVERY\",-60; bonus2 bSkillUseSP,\"PR_SLOWPOISON\",-60; bonus2 bSkillUseSP,\"PR_LEXAETERNA\",-60; } }\n"
+    Script: |
+      bonus bMatk,125;
+      if(BaseLevel>104) {
+         bonus bHealPower,(min(175,BaseLevel)/5)-20;
+         if(getrefine()>=6) {
+            bonus bDelayrate,-25;
+            bonus2 bSkillUseSP,"PR_STRECOVERY",-60;
+            bonus2 bSkillUseSP,"PR_SLOWPOISON",-60;
+            bonus2 bSkillUseSP,"PR_LEXAETERNA",-60;
+         }
+      }
+      if (getrefine()>=6) {
+         bonus2 bSkillDelay,"PR_GLORIA",-3000;
+         bonus2 bSkillDelay,"PR_STRECOVERY",-10000;
+      }
   - Id: 1587
     AegisName: Velum_Encyclopedia
     Name: Vellum Great Encyclopedia
@@ -16730,6 +16744,22 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bBaseAtk,(.@r/3)*40;
+      bonus bMatk,(.@r/3)*40;
+      if (.@r>=6) {
+         bonus2 bAddSize,Size_Medium,8;
+         bonus2 bMagicAddSize,Size_Medium,8;
+         autobonus "{ bonus bNoSizeFix; }",10,5000;
+      }
+      if (.@r>=9) {
+         bonus2 bAddSize,Size_Medium,20;
+         bonus2 bMagicAddSize,Size_Medium,20;
+      }
+      if (getallrefine() >= 24) {
+         bonus bNoSizeFix;
+      }
   - Id: 13050
     AegisName: P_Dagger1
     Name: Eden Dagger I
@@ -16864,6 +16894,9 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 4
+    Script: |
+      bonus bSPDrainValue,3;
+      bonus bMaxSPrate,10;
   - Id: 13054
     AegisName: F_Combat_Knife_C
     Name: Combat Knife
@@ -16892,6 +16925,13 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 4
+    Script: |
+      bonus bIgnoreDefRace,RC_DemiHuman;
+      bonus bIgnoreDefRace,RC_Player_Human;
+      bonus2 bSubRace,RC_DemiHuman,10;
+      bonus2 bSubRace,RC_Player_Human,10;
+      bonus bSPDrainValue,3;
+      bonus bMaxSPrate,10;
   - Id: 13055
     AegisName: F_Asura_C
     Name: Asura
@@ -16904,6 +16944,8 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 1
+    Script: |
+      bonus bMatkRate,15;
   - Id: 13056
     AegisName: F_Counter_Dagger_C
     Name: Counter Dagger
@@ -16919,6 +16961,8 @@ Body:
     Locations:
       Right_Hand: true
     WeaponLevel: 4
+    Script: |
+      bonus bCritical,90;
   - Id: 13057
     AegisName: E_Moonlight_Sword_C
     Name: Moonlight Sword
@@ -17018,7 +17062,13 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 102
     Refineable: true
-    Script: ".@r = getrefine(); bonus2 bSkillAtk,\"RG_BACKSTAP\",30+(.@r*2); bonus bMatkRate,(.@r*3);\n"
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"RG_BACKSTAP",30+(.@r*2);
+      bonus bMatkRate,(.@r*3);
+      if (.@r>=6) {
+         bonus2 bSkillAtk,"RG_BACKSTAP",(.@r-5)*2;
+      }
   - Id: 13062
     AegisName: Ancient_Dagger
     Name: Ancient Dagger
@@ -17336,6 +17386,8 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 55
     Refineable: true
+    Script: |
+      bonus bCritical,90;
   - Id: 13074
     AegisName: Ninja_Cutter
     Name: Ninja Sword Prototype
@@ -20288,6 +20340,12 @@ Body:
       Right_Hand: true
     WeaponLevel: 1
     Refineable: true
+    Script: |
+      bonus bMaxHP,200;
+      bonus bMaxSP,100;
+      .@b = BaseLevel/10;
+      bonus bMaxHP,-40*.@b;
+      bonus bMaxSP,-20*.@b;
   - Id: 13434
     AegisName: P_Saber3
     Name: Eden Saber III
@@ -20803,7 +20861,21 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 130
     Refineable: true
-    Script: "bonus bMatk,150; .@r = getrefine(); bonus3 bAutoSpell,\"MG_FIREBALL\",min(.@r,10),1; /* unknown rate */ if (.@r >= 7) { bonus bAspdRate,7; if (.@r >= 9) { bonus2 bSkillAtk,\"MG_FIREBALL\",30; if (getallrefine() >= 22) { bonus3 bAutoSpell,\"WZ_FIREPILLAR\",3,1; /* unknown rate */ } } }\n"
+    Script: |
+      bonus bMatk,150;
+      .@r = getrefine();
+      bonus3 bAutoSpell,"MG_FIREBALL",min(.@r,10),1;
+      /* unknown rate */ if (.@r >= 7) {
+         bonus bAspdRate,7;
+         if (.@r >= 9) {
+            bonus2 bSkillAtk,"MG_FIREBALL",30;
+            if (getallrefine() >= 22) {
+               bonus3 bAutoSpell,"WZ_FIREPILLAR",3,40;
+               bonus3 bAutoSpell,"WZ_FIREPILLAR",3,1;
+               /* unknown rate */
+            }
+         }
+      }
   - Id: 16000
     AegisName: Erde
     Name: Erde [2]
@@ -21841,7 +21913,11 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 120
     Refineable: true
-    Script: ".@r = getrefine(); bonus bAspd,(.@r/2); bonus2 bAddRace,RC_Undead,(3*.@r);\n"
+    Script: |
+      .@r = getrefine();
+      bonus bAspd,(.@r/2);
+      bonus2 bAddRace,RC_Undead,(3*.@r);
+      bonus2 bSkillAtk,"PR_MAGNUS",(3*.@r);
   - Id: 16088
     AegisName: Saphir_Hall_OS
     Name: Sapphire Mace-OS [2]
@@ -21892,7 +21968,17 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 170
     Refineable: true
-    Script: ".@r = getrefine(); bonus bUnbreakableWeapon; bonus bAspdRate,.@r; if (.@r>=9) { bonus2 bSkillAtk,\"WS_CARTTERMINATION\",15; } if (getallrefine() >= 22) {}\n"
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus bAspdRate,.@r;
+      if (.@r>=9) {
+         bonus2 bSkillAtk,"WS_CARTTERMINATION",15;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"WS_CARTTERMINATION",15;
+      }
+      bonus2 bSkillAtk,"WS_CARTTERMINATION",10;
   - Id: 16093
     AegisName: Coolant_Injection
     Name: Coolant Injection
@@ -21943,7 +22029,17 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 170
     Refineable: true
-    Script: ".@r = getrefine(); bonus bUnbreakableWeapon; bonus bAspd,1; bonus bMatk,160+4*.@r; if (.@r>=9) { bonus2 bAddRace,RC_Undead,40; } if (getallrefine() >= 22) bonus3 bAutoSpell,\"AL_HOLYLIGHT\",max(2,getskilllv(\"AL_HOLYLIGHT\")),50; /* Unknow Rates */\n"
+    Script: |
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus bAspd,1;
+      bonus bMatk,160+4*.@r;
+      if (.@r>=9) {
+         bonus2 bSkillAtk,"AL_HOLYLIGHT",40;
+         bonus2 bAddRace,RC_Undead,40;
+      }
+      if (getallrefine() >= 22) bonus3 bAutoSpell,"AL_HOLYLIGHT",max(2,getskilllv("AL_HOLYLIGHT")),50;
+      /* Unknow Rates */
   - Id: 16096
     AegisName: Bright_Pendulum
     Name: Bright Pendulum
@@ -23964,7 +24060,17 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 170
     Refineable: true
-    Script: ".@r = getrefine(); bonus bBaseAtk,4*.@r; bonus bUnbreakableWeapon; bonus2 bSubSize,Size_Small,10; bonus2 bSubSize,Size_Medium,10; if (.@r>=9) { bonus bDelayrate,-5; } if (getallrefine() >= 22) bonus2 bSkillAtk,\"MC_MAMMONITE\",15;\n"
+    Script: |
+      .@r = getrefine();
+      bonus bBaseAtk,4*.@r;
+      bonus bUnbreakableWeapon;
+      bonus2 bSubSize,Size_Small,10;
+      bonus2 bSubSize,Size_Medium,10;
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"WS_CARTTERMINATION",-1000;
+         bonus bDelayrate,-5;
+      }
+      if (getallrefine() >= 22) bonus2 bSkillAtk,"MC_MAMMONITE",15;
   - Id: 28200
     AegisName: END_OF_HORIZO
     Name: End Of The Horizon [1]
@@ -24111,7 +24217,8 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 120
     Refineable: true
-    Script: "bonus bLongAtkRate,20; if (.@r >= 7) { bonus2 bSkillAtk,\"GS_DESPERADO\",15; if (.@r >= 9) { bonus bDelayrate,-5; } }\n"
+    Script: |
+      bonus bLongAtkRate,20; if (.@r >= 7) { bonus2 bSkillAtk,"GS_SPREADATTACK",15; if (.@r >= 9) { bonus bDelayrate,-5; } }
   - Id: 28240
     AegisName: Calf_Kingcobra
     Name: Calf Kingcobra
@@ -24179,7 +24286,8 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 150
     Refineable: true
-    Script: "bonus bDex,2; bonus2 bAddClass,Class_All,2; bonus bLongAtkRate,(.@r/2)*5; if(.@r > 6){ bonus bAspdRate,5; } if(.@r > 8){ bonus2 bSkillAtk,\"GS_DESPERADO\",15 + (.@r > 11 ? 15 : 0); }\n"
+    Script: |
+      bonus bDex,2; bonus2 bAddClass,Class_All,2; bonus bLongAtkRate,(.@r/2)*5; if(.@r > 6){ bonus bAspdRate,5; } if(.@r > 8){ bonus2 bSkillAtk,"GS_SPREADATTACK",15 + (.@r > 11 ? 15 : 0); }
   - Id: 28244
     AegisName: Gate_KeeperDD_IL
     Name: Illusion Gate Keeper DD [2]
@@ -24281,7 +24389,8 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 100
     Refineable: true
-    Script: ".@r = getrefine(); bonus bLongAtkRate,3*(.@r/2); bonus bBaseAtk,15*(.@r/3); if (.@r >= 7) { .@val = 15; if (.@r >= 9) { bonus bDelayrate,-5; if (getallrefine() >= 22) { .@val += 15; } } bonus2 bSkillAtk,\"GS_DESPERADO\",.@val; }\n"
+    Script: |
+      .@r = getrefine(); bonus bLongAtkRate,3*(.@r/2); bonus bBaseAtk,15*(.@r/3); if (.@r >= 7) { .@val = 15; if (.@r >= 9) { bonus bDelayrate,-5; if (getallrefine() >= 22) { .@val += 15; } } bonus2 bSkillAtk,"GS_SPREADATTACK",.@val; }
   - Id: 28258
     AegisName: The_Black
     Name: The Black [2]
@@ -24298,7 +24407,21 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 100
     Refineable: true
-    Script: ".@r = getrefine(); bonus bLongAtkRate,2*(.@r/3); bonus bBaseAtk,10*(.@r/2); if (.@r >= 7) { .@val = 15; if (.@r >= 9) { autobonus3 \"{ bonus bBaseAtk,50; bonus bLongAtkRate,10; }\",1000,90000,\"GS_ADJUSTMENT\"; if (getallrefine() >= 22) { .@val += 15; } } bonus bLongAtkRate,.@val; }\n"
+    Script: |
+      .@r = getrefine();
+      bonus bLongAtkRate,2*(.@r/3);
+      bonus bBaseAtk,10*(.@r/2);
+      if (.@r >= 7) {
+         bonus2 bSkillAtk,"GS_ADJUSTMENT",.@val;
+         .@val = 15;
+         if (.@r >= 9) {
+            autobonus3 "{ bonus bBaseAtk,50; bonus bLongAtkRate,10; }",1000,90000,"GS_ADJUSTMENT";
+            if (getallrefine() >= 22) {
+               .@val += 15;
+            }
+         }
+         bonus bLongAtkRate,.@val;
+      }
   - Id: 28600
     AegisName: Ru_Blue_Book
     Name: Blue Book [1]
@@ -25124,6 +25247,9 @@ Body:
       if (.@r>=10) {
          bonus bDelayrate,-10;
       }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"KN_BOWLINGBASH",15;
+      }
   - Id: 700007 # Balanced
     AegisName: Ep172_Bh_Bow
     Name: Superbia String
@@ -25142,6 +25268,15 @@ Body:
     Script: |
       .@r = getrefine();
       bonus bBaseAtk,30*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"AC_SHOWER",10;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"AC_SHOWER",-1000;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"AC_SHOWER",15;
+      }
   - Id: 700008 # Balanced
     AegisName: Ep172_Bh_Bow2
     Name: Gula Gun
@@ -25166,6 +25301,9 @@ Body:
       if (.@r>=10) {
          bonus bDelayrate,-10;
       }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"AC_DOUBLE",20;
+      }
   - Id: 630003 # Balanced
     AegisName: Ep172_Bh_Spear
     Name: Luxuria Pierce
@@ -25184,6 +25322,15 @@ Body:
     Script: |
       .@r = getrefine();
       bonus bBaseAtk,30*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"KN_PIERCE",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"KN_PIERCE",-1500;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"KN_PIERCE",20;
+      }
   - Id: 640005 # Balanced
     AegisName: Ep172_Bh_Staff
     Name: Pride Stone
@@ -25206,6 +25353,18 @@ Body:
       bonus2 bMagicAtkEle,Ele_Water,15;
       bonus bVariableCastrate,-3*(.@r/3);
       bonus bMatkRate,30+6*(.@r/3);
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"WZ_FROSTNOVA",10;
+         bonus2 bSkillAtk,"WZ_METEOR",10;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"WZ_FROSTNOVA",-1500;
+         bonus2 bSkillDelay,"WZ_METEOR",-10000;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"WZ_FROSTNOVA",20;
+         bonus2 bSkillAtk,"WZ_METEOR",20;
+      }
   - Id: 560004 # Balanced
     AegisName: Ep172_Bh_Knuck
     Name: Ira Fist
@@ -25224,6 +25383,16 @@ Body:
     Script: |
       .@r = getrefine();
       bonus bBaseAtk,30*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"MC_LOUD",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"MC_LOUD",-2000;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"MC_LOUD",10;
+         bonus2 bSkillAtk,"MO_BODYRELOCATION",10;
+      }
   - Id: 610006 # Balanced
     AegisName: Ep172_Bh_Katar
     Name: Avaritia Metal
@@ -25242,6 +25411,13 @@ Body:
     Script: |
       .@r = getrefine();
       bonus bBaseAtk,30*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"ASC_METEORASSAULT",10;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"ASC_METEORASSAULT",15;
+         bonus2 bSkillAtk,"AS_GRIMTOOTH",15;
+      }
   - Id: 650003 # Balanced
     AegisName: Ep172_Bh_Huuma
     Name: Wrath Wheel
@@ -25263,6 +25439,17 @@ Body:
       bonus bUnbreakableWeapon;
       bonus bVariableCastrate,-2*(.@r/3);
       bonus bBaseAtk,30*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"NJ_ISSEN",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"NJ_ISSEN",-1000;
+         bonus2 bSkillDelay,"NJ_HUUMA",-2000;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"NJ_HUUMA",20;
+         bonus2 bSkillAtk,"NJ_ISSEN",20;
+      }
   - Id: 700009 # Balanced
     AegisName: Ep172_Bh_Bow3
     Name: Pigritia Rhythm
@@ -25281,6 +25468,15 @@ Body:
     Script: |
       .@r = getrefine();
       bonus bBaseAtk,30*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"AC_SHOWER",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"AC_SHOWER",-2500;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"AC_SHOWER",20;
+      }
   - Id: 580005 # Balanced
     AegisName: Ep172_1h_Whip
     Name: Pigritia Spark
@@ -25303,6 +25499,14 @@ Body:
       bonus bMatkRate,10*(.@r/3);
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillAtk,"DC_THROWARROW",15;
+         bonus2 bSkillAtk,"DC_THROWARROW",15;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillUseSPrate,"DC_THROWARROW",20;
+         bonus2 bSkillDelay,"DC_THROWARROW",-2000;
       }
   - Id: 550008 # Balanced
     AegisName: Ep172_1h_Wand
@@ -25327,6 +25531,12 @@ Body:
       if (.@r>=9) {
          bonus bVariableCastrate,-10;
       }
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"SL_STIN",15;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"SL_STUN",25;
+      }
   - Id: 500008 # Balanced
     AegisName: Ep172_1h_Sword2
     Name: Invidia Bundle
@@ -25347,6 +25557,12 @@ Body:
       bonus bBaseAtk,30*.@r;
       if (.@r>=9) {
          bonus bAspdRate,10;
+      }
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"WS_CARTTERMINATION",15;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"WS_CARTTERMINATION",25;
       }
   - Id: 500007 # Balanced
     AegisName: Ep172_1h_Sword
@@ -25399,6 +25615,12 @@ Body:
       if (.@r>=9) {
          bonus bVariableCastrate,-10;
       }
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"CR_GRANDCROSS",10;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"CR_GRANDCROSS",15;
+      }
   - Id: 820000 # Balanced
     AegisName: Ep172_1h_Shotgun
     Name: Lust Shatter
@@ -25420,6 +25642,18 @@ Body:
       bonus bSplashRange,1;
       bonus bAspdRate,3*.@r;
       bonus bBaseAtk,15*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"GS_SPREADATTACK",10;
+         bonus2 bSkillAtk,"GS_TRACKING",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"GS_SPREADATTACK",-1000;
+         bonus2 bSkillDelay,"GS_TRACKING",-2000;
+      }
+      if (getallrefine() >= 22) {
+         autobonus3 "{ bonus2 bSkillAtk,\"GS_SPREADATTACK\",25; }",1000,10000,"GS_TRACKING";
+         bonus2 bSkillAtk,"GS_TRACKING",25;
+      }
   - Id: 810000 # Balanced
     AegisName: Ep172_1h_Rifle
     Name: Lust Pointer
@@ -25440,6 +25674,16 @@ Body:
       .@r = getrefine();
       bonus bAspdRate,3*.@r;
       bonus bBaseAtk,20*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"GS_TRACKING",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"GS_TRACKING",-3000;
+      }
+      if (getallrefine() >= 22) {
+         autobonus3 "{ bonus2 bSkillAtk,\"GS_TRACKING\",25; }",1000,10000,"GS_DISARM";
+         bonus2 bSkillDelay,"GS_TRACKING",-4000;
+      }
   - Id: 570005 # Balanced
     AegisName: Ep172_1h_Inst
     Name: Pigritia Wave
@@ -25462,6 +25706,14 @@ Body:
       bonus bMatkRate,10*(.@r/3);
       if (.@r>=7) {
          bonus bVariableCastrate,-10;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillAtk,"BA_MUSICALSTRIKE",15;
+         bonus2 bSkillAtk,"BA_MUSICALSTRIKE",15;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillUseSPrate,"BA_MUSICALSTRIKE",20;
+         bonus2 bSkillDelay,"BA_MUSICALSTRIKE",-2000;
       }
   - Id: 590006 # Balanced
     AegisName: Ep172_1h_Hammer
@@ -25486,6 +25738,15 @@ Body:
       if (.@r>=9) {
          bonus bAspdRate,20;
       }
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"AL_HOLYLIGHT",20;
+         bonus2 bSkillAtk,"PR_MAGNUS",20;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillVariableCast,"PR_MAGNUS",-500;
+         bonus2 bSkillAtk,"AL_HOLYLIGHT",35;
+         bonus2 bSkillAtk,"PR_MAGNUS",35;
+      }
   - Id: 840000 # Balanced
     AegisName: Ep172_1h_Grenade
     Name: Lust Boom
@@ -25506,6 +25767,18 @@ Body:
       .@r = getrefine();
       bonus bAspdRate,3*.@r;
       bonus bBaseAtk,20*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"GS_SPREADATTACK",10;
+         bonus2 bSkillAtk,"GS_GROUNDDRIFT",10;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"GS_SPREADATTACK",-1000;
+         bonus2 bSkillDelay,"GS_GROUNDDRIFT",-1000;
+      }
+      if (getallrefine() >= 22) {
+         autobonus3 "{ bonus2 bSkillAtk,\"GS_SPREADATTACK\",25; }",1000,10000,"GS_GROUNDDRIFT";
+         bonus2 bSkillAtk,"GS_GROUNDDRIFT",25;
+      }
   - Id: 830001 # Balanced
     AegisName: Ep172_1h_Gatling
     Name: Lust Crusher
@@ -25526,6 +25799,13 @@ Body:
       .@r = getrefine();
       bonus bAspdRate,6*.@r;
       bonus bBaseAtk,15*.@r;
+      if (.@r>=7) {
+         bonus bLongAtkRate,10;
+         bonus bLongAtkRate,15;
+      }
+      if (getallrefine() >= 22) {
+         bonus bLongAtkRate,25;
+      }
   - Id: 510009 # Balanced
     AegisName: Ep172_1h_Dagger2
     Name: Gula Teeth
@@ -25550,6 +25830,9 @@ Body:
       }
       if (.@r>=10) {
          bonus bDelayrate,-10;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"RG_BACKSTAP",15;
       }
   - Id: 510008 # Balanced
     AegisName: Ep172_1h_Dagger
@@ -25628,6 +25911,12 @@ Body:
       if (.@r>=9) {
          bonus bAspdRate,20;
       }
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"TK_TURNKICK",15;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"TK_TURNKICK",25;
+      }
   - Id: 520002 # Balanced
     AegisName: Ep172_1h_Axe
     Name: Pride Steel
@@ -25647,6 +25936,15 @@ Body:
       .@r = getrefine();
       bonus bUnbreakableWeapon;
       bonus bBaseAtk,40*.@r;
+      if (.@r>=7) {
+         bonus2 bSkillAtk,"MC_MAMMONITE",15;
+      }
+      if (.@r>=9) {
+         bonus2 bSkillDelay,"MC_MAMMONITE",-1000;
+      }
+      if (getallrefine() >= 22) {
+         bonus2 bSkillAtk,"MC_CARTREVOLUTION",25;
+      }
   - Id: 500030
     AegisName: Excalibur_IL
     Name: Illusion Excalibur [2]
@@ -28004,14 +28302,14 @@ Body:
     Refineable: true
     Script: |
       .@r = getrefine();
-      bonus2 bSkillAtk,"GS_DESPERADO",10;
+      bonus2 bSkillAtk,"GS_SPREADATTACK",10;
       bonus bBaseAtk,18*(.@r/3);
       if (.@r>=7) {
-         bonus2 bSkillAtk,"GS_DESPERADO",20;
+         bonus2 bSkillAtk,"GS_SPREADATTACK",20;
          if (.@r>=9) {
             bonus bDelayrate,-10;
             if (getallrefine() >= 22) {
-               bonus2 bSkillAtk,"GS_DESPERADO",25;
+               bonus2 bSkillAtk,"GS_SPREADATTACK",25;
                if (getallrefine() >= 24) {
                   bonus bLongAtkRate,15;
                }
@@ -28563,6 +28861,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"SN_SHARPSHOOTING",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -28612,6 +28911,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"MC_CARTREVOLUTION",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -28661,6 +28961,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"AC_SHOWER",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -28766,6 +29067,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"AC_DOUBLE",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -28815,6 +29117,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"NJ_ISSEN",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -28864,6 +29167,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"CG_ARROWVULCAN",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -28912,6 +29216,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"AS_GRIMTOOTH",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -28960,6 +29265,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"MO_EXTREMITYFIST",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29010,6 +29316,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"SL_SMA",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29058,6 +29365,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"RG_BACKSTAP",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29106,6 +29414,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"KN_BRANDISHSPEAR",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29156,6 +29465,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"CR_GRANDCROSS",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29204,6 +29514,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus bLongAtkRate,15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29253,6 +29564,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"WS_CARTTERMINATION",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29303,6 +29615,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"BA_MUSICALSTRIKE",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29352,6 +29665,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"NJ_HUUMA",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29400,6 +29714,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"AS_SONICBLOW",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29448,6 +29763,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"MO_EXTREMITYFIST",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29496,6 +29812,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"KN_PIERCE",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29544,6 +29861,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"AM_ACIDTERROR",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29572,14 +29890,14 @@ Body:
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
-      bonus2 bSkillAtk,"GS_DESPERADO",10;
+      bonus2 bSkillAtk,"GS_SPREADATTACK",10;
       bonus bBaseAtk,18*(.@r/3);
       if (.@r>=7) {
-         bonus2 bSkillAtk,"GS_DESPERADO",20;
+         bonus2 bSkillAtk,"GS_SPREADATTACK",20;
          if (.@r>=9) {
             bonus bDelayrate,-10;
             if (getallrefine() >= 22) {
-               bonus2 bSkillAtk,"GS_DESPERADO",25;
+               bonus2 bSkillAtk,"GS_SPREADATTACK",25;
                if (getallrefine() >= 24) {
                   bonus bLongAtkRate,15;
                }
@@ -29592,7 +29910,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
-         bonus2 bSkillAtk,"GS_DESPERADO",15;
+         bonus2 bSkillAtk,"GS_SPREADATTACK",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29642,6 +29960,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"PF_SOULBURN",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29691,6 +30010,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"WS_CARTTERMINATION",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29739,6 +30059,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"TK_TURNKICK",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29788,6 +30109,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"WZ_HEAVENDRIVE",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29839,6 +30161,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"GS_RAPIDSHOWER",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29889,6 +30212,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"DC_THROWARROW",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29938,6 +30262,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"GS_TRACKING",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -29988,6 +30313,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"MG_SOULSTRIKE",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -30044,6 +30370,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"SL_STUN",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -30093,6 +30420,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"GS_SPREADATTACK",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -30141,6 +30469,8 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"TK_COUNTER",15;
+         bonus2 bSkillAtk,"TK_COUNTER",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -30191,6 +30521,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"WZ_METEOR",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -30239,6 +30570,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"KN_BOWLINGBASH",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -30288,6 +30620,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"CG_ARROWVULCAN",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus2 bAddClass,Class_All,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -30338,6 +30671,7 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_C) {
+         bonus2 bSkillAtk,"PR_MAGNUS",15;
          if (.@g >= ENCHANTGRADE_B) {
             bonus bMatkRate,7;
             if (.@g >= ENCHANTGRADE_A) {
@@ -30905,8 +31239,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"KN_BOWLINGBASH",10;
          bonus2 bAddClass,Class_All,2;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"KN_BOWLINGBASH",10;
+            }
             bonus2 bAddClass,Class_All,1;
             bonus2 bAddClass,Class_All,3;
          }
@@ -30954,8 +31292,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"AL_HOLYLIGHT",10;
          bonus2 bAddClass,Class_All,3;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"AL_HOLYLIGHT",10;
+            }
             bonus bLongAtkRate,15;
             bonus2 bAddClass,Class_All,1;
          }
@@ -31000,8 +31342,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"RG_BACKSTAP",10;
          bonus bMatkRate,2;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"RG_BACKSTAP",10;
+            }
             bonus2 bMagicAddClass,Class_All,1;
             bonus bMatkRate,3;
          }
@@ -31045,8 +31391,14 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"WZ_METEOR",10;
+         bonus2 bSkillAtk,"WZ_METEOR",10;
          bonus bMatkRate,2;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"WZ_METEOR",10;
+               bonus2 bSkillAtk,"WZ_METEOR",10;
+            }
             bonus2 bMagicAddClass,Class_All,1;
             bonus bMatkRate,3;
          }
@@ -31088,8 +31440,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"CG_ARROWVULCAN",10;
          bonus2 bAddClass,Class_All,2;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"CG_ARROWVULCAN",10;
+            }
             bonus2 bAddClass,Class_All,1;
             bonus2 bAddClass,Class_All,3;
          }
@@ -31131,8 +31487,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"CG_ARROWVULCAN",10;
          bonus2 bAddClass,Class_All,2;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"CG_ARROWVULCAN",10;
+            }
             bonus2 bAddClass,Class_All,1;
             bonus2 bAddClass,Class_All,3;
          }
@@ -31175,8 +31535,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"MG_THUNDERSTORM",10;
          bonus bMatkRate,2;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"MG_THUNDERSTORM",10;
+            }
             bonus2 bMagicAddClass,Class_All,1;
             bonus bMatkRate,3;
          }
@@ -31217,8 +31581,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"KN_BRANDISHSPEAR",10;
          bonus2 bAddClass,Class_All,2;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"KN_BRANDISHSPEAR",10;
+            }
             bonus2 bAddClass,Class_All,1;
             bonus2 bAddClass,Class_All,3;
          }
@@ -31352,8 +31720,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"SN_SHARPSHOOTING",10;
          bonus2 bAddClass,Class_All,3;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"SN_SHARPSHOOTING",10;
+            }
             bonus bDelayrate,-5;
             bonus2 bAddClass,Class_All,1;
          }
@@ -31394,8 +31766,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"MO_EXTREMITYFIST",10;
          bonus2 bAddClass,Class_All,2;
          if (.@g >= ENCHANTGRADE_C) {
+            if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"MO_EXTREMITYFIST",10;
+            }
             bonus2 bAddClass,Class_All,1;
             bonus2 bAddClass,Class_All,3;
          }
@@ -31612,6 +31988,7 @@ Body:
          if (.@r>=9) {
             bonus2 bSkillAtk,"GS_TRACKING",30;
             if (getallrefine() >= 22) {
+               bonus2 bSkillDelay,"GS_TRACKING",-5000;
                bonus2 bSkillAtk,"GS_TRACKING",20;
             }
          }
@@ -31937,6 +32314,7 @@ Body:
             }
          }
       }
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",3*(.@r/2);
   - Id: 630009
     AegisName: Poenitentia_Catapulta
     Name: Poenitentia Catapulta [2]
@@ -31969,13 +32347,17 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"KN_PIERCE",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"KN_PIERCE",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"KN_PIERCE",12;
                bonus bStr,2;
             }
          }
       }
+      bonus2 bSkillAtk,"KN_PIERCE",10;
   - Id: 620006
     AegisName: Poenitentia_Ascia
     Name: Poenitentia Ascia [2]
@@ -32096,15 +32478,22 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"WS_CARTTERMINATION",5;
          bonus2 bSkillAtk,"AM_ACIDTERROR",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"WS_CARTTERMINATION",8;
+            bonus2 bSkillAtk,"AM_ACIDTERROR",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"WS_CARTTERMINATION",10;
+               bonus2 bSkillAtk,"WS_CARTTERMINATION",10;
                bonus bStr,2;
                bonus2 bSkillAtk,"AM_ACIDTERROR",10;
             }
          }
       }
+      bonus2 bSkillAtk,"WS_CARTTERMINATION",10;
+      bonus2 bSkillAtk,"AM_ACIDTERROR",3*(.@r/2);
   - Id: 500020
     AegisName: Poenitentia_Ligula
     Name: Poenitentia Ligula [2]
@@ -32139,6 +32528,8 @@ Body:
       if (.@g >= ENCHANTGRADE_D) {
          bonus2 bSkillAtk,"AM_ACIDTERROR",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"AM_ACIDTERROR",8;
+            bonus2 bSkillAtk,"AM_ACIDTERROR",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
                bonus bStr,2;
@@ -32146,6 +32537,9 @@ Body:
             }
          }
       }
+      bonus2 bSkillAtk,"AM_ACIDTERROR",10;
+      bonus2 bSkillAtk,"AM_ACIDTERROR",10;
+      bonus2 bSkillAtk,"AM_ACIDTERROR",3*(.@r/2);
   - Id: 640014
     AegisName: Poenitentia_Termes
     Name: Poenitentia Termes [2]
@@ -32184,16 +32578,23 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"WZ_STORMGUST",5;
+         bonus2 bSkillAtk,"WZ_METEOR",5;
          bonus2 bSkillAtk,"WZ_FROSTNOVA",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"WZ_STORMGUST",8;
+            bonus2 bSkillAtk,"WZ_METEOR",8;
             bonus2 bMagicAddClass,Class_All,1;
             bonus2 bSkillAtk,"WZ_FROSTNOVA",8;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"WZ_STORMGUST",12;
+               bonus2 bSkillAtk,"WZ_METEOR",12;
                bonus bInt,2;
                bonus2 bSkillAtk,"WZ_FROSTNOVA",12;
             }
          }
       }
+      bonus2 bSkillAtk,"WZ_METEOR",10;
   - Id: 640015
     AegisName: Poenitentia_Virga
     Name: Poenitentia Virga [2]
@@ -32231,13 +32632,20 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"WZ_HEAVENDRIVE",5;
+         bonus2 bSkillAtk,"WZ_VERMILION",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"WZ_HEAVENDRIVE",8;
+            bonus2 bSkillAtk,"WZ_VERMILION",8;
             bonus2 bMagicAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"WZ_HEAVENDRIVE",12;
+               bonus2 bSkillAtk,"WZ_VERMILION",12;
                bonus bInt,2;
             }
          }
       }
+      bonus2 bSkillAtk,"WZ_VERMILION",10;
   - Id: 550019
     AegisName: Poenitentia_Scipio
     Name: Poenitentia Scipio [2]
@@ -32276,11 +32684,14 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"MG_THUNDERSTORM",5;
          bonus2 bSkillAtk,"MG_FIREBALL",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"MG_THUNDERSTORM",8;
             bonus2 bMagicAddClass,Class_All,1;
             bonus2 bSkillAtk,"MG_FIREBALL",8;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"MG_THUNDERSTORM",12;
                bonus bInt,1;
                bonus2 bSkillAtk,"MG_FIREBALL",12;
             }
@@ -32323,13 +32734,20 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"MG_COLDBOLT",5;
+         bonus2 bSkillAtk,"WZ_EARTHSPIKE",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"MG_COLDBOLT",8;
+            bonus2 bSkillAtk,"WZ_EARTHSPIKE",8;
             bonus2 bMagicAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"MG_COLDBOLT",12;
+               bonus2 bSkillAtk,"WZ_EARTHSPIKE",12;
                bonus bInt,1;
             }
          }
       }
+      bonus2 bSkillAtk,"WZ_EARTHSPIKE",10;
   - Id: 540015
     AegisName: Poenitentia_Liber
     Name: Poenitentia Liber [2]
@@ -32367,9 +32785,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"AL_HOLYLIGHT",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"AL_HOLYLIGHT",8;
             bonus2 bMagicAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"AL_HOLYLIGHT",12;
                bonus bInt,1;
             }
          }
@@ -32495,13 +32916,17 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"MO_EXTREMITYFIST",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"MO_EXTREMITYFIST",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"MO_EXTREMITYFIST",12;
                bonus bStr,1;
             }
          }
       }
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",10;
   - Id: 610016
     AegisName: Poenitentia_Manus
     Name: Poenitentia Manus [2]
@@ -32577,13 +33002,17 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"ASC_BREAKER",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"ASC_BREAKER",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"ASC_BREAKER",12;
                bonus bStr,1;
             }
          }
       }
+      bonus2 bSkillAtk,"ASC_BREAKER",10;
   - Id: 700022
     AegisName: Poenitentia_Tenon
     Name: Poenitentia Tenon [2]
@@ -32616,13 +33045,17 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"AC_DOUBLE",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"AC_DOUBLE",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"AC_DOUBLE",12;
                bonus bDex,1;
             }
          }
       }
+      bonus2 bSkillAtk,"AC_DOUBLE",10;
   - Id: 510028
     AegisName: Poenetentia_Dilacero
     Name: Poenitentia Dilacero [2]
@@ -32655,13 +33088,17 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"RG_BACKSTAP",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"RG_BACKSTAP",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"RG_BACKSTAP",12;
                bonus bStr,1;
             }
          }
       }
+      bonus2 bSkillAtk,"RG_BACKSTAP",10;
   - Id: 700023
     AegisName: Poenitentia_Nervus
     Name: Poenitentia Nervus [2]
@@ -32694,13 +33131,17 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"SN_SHARPSHOOTING",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"SN_SHARPSHOOTING",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"SN_SHARPSHOOTING",12;
                bonus bDex,1;
             }
          }
       }
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",10;
   - Id: 700024
     AegisName: Poenetentia_Attendo
     Name: Poenitentia Attendo [2]
@@ -32743,6 +33184,7 @@ Body:
             }
          }
       }
+      bonus2 bSkillAtk,"AC_SHOWER",3*(.@r/2);
   - Id: 570013
     AegisName: Poenitentia_Chorda
     Name: Poenitentia Chorda [2]
@@ -32777,9 +33219,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"BA_MUSICALSTRIKE",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"BA_MUSICALSTRIKE",8;
             bonus2 bMagicAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"BA_MUSICALSTRIKE",12;
                bonus bInt,1;
             }
          }
@@ -32818,9 +33263,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"DC_THROWARROW",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"DC_THROWARROW",8;
             bonus2 bMagicAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"DC_THROWARROW",12;
                bonus bInt,1;
             }
          }
@@ -32857,13 +33305,17 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"AC_SHOWER",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"AC_SHOWER",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"AC_SHOWER",12;
                bonus bDex,1;
             }
          }
       }
+      bonus2 bSkillAtk,"AC_SHOWER",10;
   - Id: 500019
     AegisName: Poenitentia_Gladius
     Name: Poenitentia Gladius [2]
@@ -32897,9 +33349,12 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"CR_GRANDCROSS",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"CR_GRANDCROSS",8;
             bonus2 bMagicAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"CR_GRANDCROSS",12;
                bonus bInt,1;
             }
          }
@@ -32936,13 +33391,17 @@ Body:
          }
       }
       if (.@g >= ENCHANTGRADE_D) {
+         bonus2 bSkillAtk,"KN_BRANDISHSPEAR",5;
          if (.@g >= ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"KN_BRANDISHSPEAR",8;
             bonus2 bAddClass,Class_All,1;
             if (.@g >= ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"KN_BRANDISHSPEAR",12;
                bonus bStr,1;
             }
          }
       }
+      bonus2 bSkillAtk,"KN_BRANDISHSPEAR",10;
   # Dim Glacier : armes (EP20, sous-lot D2a). WeaponLevel 4, MagicAttack en bMatk, Jobs des armes Glacier.
   - Id: 500054
     AegisName: D_Glacier_Sword

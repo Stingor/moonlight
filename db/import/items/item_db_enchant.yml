@@ -711,7 +711,8 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 10
-    Script: "\n"
+    Script: |
+      bonus2 bSkillDelay,"AL_HEAL",-3000;
   - Id: 4804
     AegisName: Coluceo_Heal30
     Name: Catholic1Lv.
@@ -3635,6 +3636,8 @@ Body:
     SubType: Enchant
     Buy: 20
     Weight: 100
+    Script: |
+      bonus bAspd,1;
   - Id: 6943
     AegisName: ATKStone_Top
     Name: Attack Stone(Upper)
@@ -4743,6 +4746,7 @@ Body:
       bonus2 bSkillAtk,"KN_BOWLINGBASH",15;
       bonus2 bSkillAtk,"LK_SPIRALPIERCE",15;
       if (.@r>=9) {
+         bonus2 bSkillAtk,"LK_SPIRALPIERCE",3;
          bonus2 bSkillAtk,"KN_BOWLINGBASH",3;
          bonus2 bSkillAtk,"LK_SPIRALPIERCE",7;
       }
@@ -5919,6 +5923,9 @@ Body:
         if (.@r>=9) {
           bonus bDelayrate,-10;
           if (getallrefine() >= 22) {
+             bonus2 bSkillAtk,"AM_ACIDTERROR",15;
+             bonus2 bSkillAtk,"AM_ACIDTERROR",15;
+             bonus2 bSkillAtk,"AM_ACIDTERROR",15;
             bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",20;
             bonus2 bSkillAtk,"AM_ACIDTERROR",20;
           }
@@ -5937,6 +5944,7 @@ Body:
         if (.@r>=9) {
           bonus2 bSkillAtk,"AS_SONICBLOW",15;
           if (getallrefine() >= 22) {
+             bonus2 bSkillAtk,"ASC_BREAKER",15;
             bonus2 bSkillAtk,"AS_SONICBLOW",15;
           }
         }
@@ -6098,6 +6106,7 @@ Body:
         bonus2 bSkillAtk,"WZ_METEOR",15;
         bonus2 bSkillAtk,"MG_SOULSTRIKE",15;
         if (.@r>=9) {
+           bonus2 bSkillDelay,"HW_MAGICPOWER",-30000;
           bonus2 bSkillAtk,"WZ_METEOR",15;
           bonus2 bSkillAtk,"MG_SOULSTRIKE",15;
           if (getallrefine() >= 22) {
@@ -6117,6 +6126,7 @@ Body:
       if (.@r>=7) {
         bonus2 bSkillAtk,"WZ_HEAVENDRIVE",15;
         if (.@r>=9) {
+           bonus2 bSkillDelay,"WZ_HEAVENDRIVE",-500;
           bonus2 bSkillAtk,"WZ_HEAVENDRIVE",15;
           bonus bDelayrate,-2;
           if (getallrefine() >= 22) {
@@ -6180,6 +6190,7 @@ Body:
         if (.@r>=9) {
           bonus2 bSkillAtk,"PR_MAGNUS",15;
           if (getallrefine() >= 22) {
+             bonus2 bSkillAtk,"AL_HOLYLIGHT",15;
             bonus2 bSkillAtk,"PR_MAGNUS",15;
           }
         }
@@ -6228,6 +6239,7 @@ Body:
           bonus bLongAtkRate,10;
           bonus bShortAtkRate,10;
           if (getallrefine() >= 22) {
+             bonus2 bSkillAtk,"AL_HOLYLIGHT",15;
             bonus2 bAddRace,RC_Undead,15;
             bonus2 bMagicAddRace,RC_Undead,15;
             bonus bLongAtkRate,15;
@@ -6400,6 +6412,7 @@ Body:
         if (.@r>=9) {
           bonus2 bSkillAtk,"CG_ARROWVULCAN",20;
           if (getallrefine() >= 22) {
+             bonus2 bSkillAtk,"CG_ARROWVULCAN",15;
             bonus2 bSkillAtk,"CG_ARROWVULCAN",20;
           }
         }
@@ -6659,6 +6672,8 @@ Body:
           bonus2 bSkillAtk,"NJ_HYOUSYOURAKU",15;
           bonus2 bSkillAtk,"NJ_KAMAITACHI",15;
           if (getallrefine() >= 22) {
+             bonus2 bSkillAtk,"NJ_HYOUSENSOU",15;
+             bonus2 bSkillAtk,"NJ_HYOUSENSOU",15;
             bonus2 bSkillAtk,"NJ_BAKUENRYU",15;
             bonus2 bSkillAtk,"NJ_HYOUSYOURAKU",15;
             bonus2 bSkillAtk,"NJ_KAMAITACHI",15;
@@ -6700,6 +6715,8 @@ Body:
         if (.@r>=9) {
           bonus2 bSkillAtk,"CR_SHIELDBOOMERANG",15;
           if (getallrefine() >= 22) {
+             bonus2 bSkillAtk,"PA_SHIELDCHAIN",15;
+             bonus2 bSkillAtk,"LK_SPIRALPIERCE",15;
             bonus2 bSkillAtk,"CR_SHIELDBOOMERANG",15;
           }
         }
@@ -7869,6 +7886,7 @@ Body:
       .@r = getrefine();
       bonus2 bSkillAtk,"MG_SOULSTRIKE",20+10*(.@r/3);
       if (.@r>=9) {
+         bonus2 bSkillDelay,"HW_MAGICPOWER",-30000;
         if (getallrefine() >= 22) {
           bonus2 bSkillAtk,"MG_SOULSTRIKE",20;
         }
@@ -8269,6 +8287,7 @@ Body:
       .@r = getrefine();
       bonus2 bSkillAtk,"GS_DUST",20+10*(.@r/3);
       if (.@r>=9) {
+         bonus2 bSkillDelay,"GS_DUST",-8000;
         if (getallrefine() >= 22) {
           bonus2 bSkillAtk,"GS_DUST",20;
         }
@@ -13518,6 +13537,7 @@ Body:
     Type: Card
     SubType: Enchant
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bStr,3;
       bonus bVit,3;
@@ -13525,12 +13545,21 @@ Body:
          bonus bStr,1;
          bonus bVit,1;
       }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus bStr,(.@r/3);
+            bonus bVit,(.@r/3);
+         }
+         bonus bStr,2;
+         bonus bVit,2;
+      }
   - Id: 312059
     AegisName: Ice_C_Orb_Spl_W
     Name: Glacier Flower Meow Power (SPL & WIS)
     Type: Card
     SubType: Enchant
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bInt,3;
       bonus bInt,3;
@@ -13538,18 +13567,35 @@ Body:
          bonus bInt,1;
          bonus bInt,1;
       }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus bInt,(.@r/3);
+            bonus bInt,(.@r/3);
+         }
+         bonus bInt,2;
+         bonus bInt,2;
+      }
   - Id: 312060
     AegisName: Ice_C_Orb_Con_C
     Name: Glacier Flower Meow Power (CON & CRT)
     Type: Card
     SubType: Enchant
     Script: |
+      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bDex,3;
       bonus bLuk,3;
       if (.@r>=9) {
          bonus bDex,1;
          bonus bLuk,1;
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus bDex,(.@r/3);
+            bonus bLuk,(.@r/3);
+         }
+         bonus bDex,2;
+         bonus bLuk,2;
       }
   - Id: 312061
     AegisName: Ice_C_Orb_War
@@ -16328,6 +16374,7 @@ Body:
     Script: |
       bonus2 bMagicAtkEle,Ele_All,10;
       bonus bMatkRate,10;
+      bonus2 bMagicAddClass,Class_All,10;
   - Id: 312996
     AegisName: Signet_Of_Spl5
     Name: Signet of Spell 5Lv
@@ -16336,6 +16383,7 @@ Body:
     Script: |
       bonus2 bMagicAtkEle,Ele_All,15;
       bonus bMatkRate,15;
+      bonus2 bMagicAddClass,Class_All,15;
   - Id: 312997
     AegisName: Signet_Of_Sta1
     Name: Signet of Stamina 1Lv
