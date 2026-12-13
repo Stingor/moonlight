@@ -183,8 +183,6 @@ Body:
       - Item: Costume_Sweets_Party  # Id: 31731 | ViewID = 1896
       - Item: Costume_Baby_Panda  # Id: 31798 | ViewID = 1922
       - Item: Costume_Master_Of_Wind  # Id: 31803 | ViewID = 1924
-  - Tab: New
-    Items:
       - Item: C_Sprout_Hat  # Id: 19569 | ViewID = 758
         Price: 5
       - Item: Donation_Ribbon  # Id: 19523 | ViewID = 244
@@ -2755,7 +2753,6 @@ Body:
       - Item: C_Glory_Symbol_TW  # Id: 400144 | ViewID = 2101
       - Item: Drooping_Betelgeuse  # Id: 400147 | ViewID = 2114
       - Item: C_Black_Dragon_Style  # Id: 400148 | ViewID = 2115
-      # - Item: C_Black_Thunder  # Id: 400149 ne fonctionne pas
       - Item: C_Astrologer_T_Hat  # Id: 400157 | ViewID = 2125
       - Item: C_Demon_Crown  # Id: 400158 | ViewID = 2135
       - Item: C_Wave_Noodle  # Id: 400160 | ViewID = 2138
@@ -3630,42 +3627,368 @@ Body:
       - Item: C_Detective_Mag_Glass  # Id: 480631 | ViewID = 285
       - Item: C_N_Mad_Bunny  # Id: 480632 | ViewID = 286
       - Item: C_Arcanum_Corvus_Corax  # Id: 480658 | ViewID = 289
-      # - Item: C_Cursed_Serpent  # Id: 480664 | ViewID = 291
       - Item: C_Tan_Spear  # Id: 480665 | ViewID = 292
       - Item: C_Giant_Chained_Bear  # Id: 480717 | ViewID = 297
       - Item: C_Sweet_Folk  # Id: 480718 | ViewID = 298
-
+  - Tab: New
+    Items:
+      - Item: C_Skarlet_Band_EXE  # Id: 15836 | ViewID = 679
+      - Item: C_Artist_Silk_Hat  # Id: 15846 | ViewID = 2057
+      - Item: C_EXE_Wing_Cap_TH  # Id: 15847 | ViewID = 1597
+      - Item: C_Phigasia_Scarf_EXE  # Id: 15854 | ViewID = 2079 | HatEffect = 152
+      - Item: C_Rebirth_Circlet  # Id: 15894 | ViewID = 2120
+      - Item: C_Kings_Crown_A  # Id: 15899 | ViewID = 2121
+      - Item: C_Domovoi_RU  # Id: 15919 | ViewID = 2172
+      - Item: C_711_Headphone  # Id: 19933 | ViewID = 1131
+      - Item: C_Orc_Hero_Helm  # Id: 20385 | ViewID = 178
+      - Item: C_New_Year_Shine  # Id: 20439 | HatEffect = 20
+      - Item: C_2018_RTC_Cape_TW  # Id: 20523 | ViewID = 28
+      - Item: C_PinkButterfly_Wing_T  # Id: 20533 | ViewID = 38
+      # - Item: C_CherryFesRibbon_TW  # Id: 20539 | ViewID = 40 -- affiche des ailes pas un ribbon, de plus pas de ressources client
+      # - Item: C_BlackBearBackpack_TW  # Id: 20542 | ViewID = 43 -- affiche le mauvais sprite, il affiche un backpack poring et n'as pas de ressource client
+      - Item: C_99LV_Royal_Guard_Blue  # Id: 20549 | HatEffect = 61
+      - Item: C_99LV_Warlock_Violet  # Id: 20550 | HatEffect = 101
+      - Item: C_99LV_Sorcerer_LBlue  # Id: 20551 | HatEffect = 102
+      - Item: C_99LV_Ranger_Green  # Id: 20552 | HatEffect = 103
+      - Item: C_99LV_Minstrel_Pink  # Id: 20553 | HatEffect = 104
+      - Item: C_99LV_Archbishop_White  # Id: 20554 | HatEffect = 105
+      - Item: C_99LV_Guill_Silver  # Id: 20555 | HatEffect = 106
+      - Item: C_99LV_ShadowC_Black  # Id: 20556 | HatEffect = 107
+      - Item: C_99LV_Mechanic_Gold  # Id: 20557 | HatEffect = 108
+      - Item: C_99LV_Genetic_YGreen  # Id: 20558 | HatEffect = 109
+      - Item: C_160LV_Rune_Red  # Id: 20559 | HatEffect = 110
+      - Item: C_160LV_Royal_G_Blue  # Id: 20560 | HatEffect = 111
+      - Item: C_160LV_Warlock_Violet  # Id: 20561 | HatEffect = 112
+      - Item: C_160LV_Sorcerer_LBlue  # Id: 20562 | HatEffect = 113
+      - Item: C_160LV_Ranger_Green  # Id: 20563 | HatEffect = 114
+      - Item: C_160LV_Minstrel_Pink  # Id: 20564 | HatEffect = 115
+      - Item: C_160LV_Archb_White  # Id: 20565 | HatEffect = 116
+      - Item: C_160LV_Guill_Silver  # Id: 20566 | HatEffect = 117
+      - Item: C_160LV_ShadowC_Black  # Id: 20567 | HatEffect = 118
+      - Item: C_160LV_Mechanic_Gold  # Id: 20568 | HatEffect = 119
+      - Item: C_160LV_Genetic_YGreen  # Id: 20569 | HatEffect = 120
+      - Item: C_Big_Foxtail  # Id: 20584 | ViewID = 62
+      - Item: C_99LV_Rune_Red  # Id: 20601 | HatEffect = 99
+      - Item: C_99LV_Star_E_MBlue  # Id: 20608 | HatEffect = 144
+      - Item: C_160LV_Star_E_MBlue  # Id: 20609 | HatEffect = 145
+      - Item: C_99LV_Soul_R_Gray  # Id: 20610 | HatEffect = 146
+      - Item: C_160LV_Soul_R_Gray  # Id: 20611 | HatEffect = 147
+      # - Item: C_Free_Hug_BR  # Id: 31108 | ViewID = 1542 -- ne s'affiche pas : coiffe 1542 : fichiers _프리허그모자 absents
+      # - Item: C_Guildsman_Recruit_BR  # Id: 31109 | ViewID = 1543 -- ne s'affiche pas : coiffe 1543 : fichiers _브라질길원모집모자 absents
+      # - Item: C_Party_Seeker_BR  # Id: 31110 | ViewID = 1544 -- ne s'affiche pas : coiffe 1544 : fichiers _브라질파티모집모자 absents
+      # - Item: C_Party_Mem_Recruit_BR  # Id: 31111 | ViewID = 1545 -- ne s'affiche pas : coiffe 1545 : fichiers _브라질파티원모집모자 absents
+      # - Item: C_Begging_Board_BR  # Id: 31112 | ViewID = 1546 -- ne s'affiche pas : coiffe 1546 : fichiers _브라질구걸모자 absents
+      - Item: C_Truemoney_TH7  # Id: 31116 | ViewID = 1547
+      - Item: C_Krathong_Crown_TH  # Id: 31143 | ViewID = 1560
+      - Item: C_Spinning_Eyes  # Id: 31155 | ViewID = 27
+      - Item: C_Fruit_Shell  # Id: 31156 | ViewID = 122
+      - Item: C_Spirit_Chain  # Id: 31157 | ViewID = 69
+      - Item: C_Kings_Crown_Purple  # Id: 31293 | ViewID = 1651
+      - Item: C_Jirant_Circlet_Red  # Id: 31294 | ViewID = 1652
+      - Item: C_15th_Anniversary_Wing  # Id: 31317 | ViewID = 1660
+      - Item: C_Ancient_Dragon_Coronet_Purple  # Id: 31376 | ViewID = 1680
+      - Item: C_Baby_Leopard_Cat  # Id: 31456 | ViewID = 1719
+      - Item: C_JP_EV13  # Id: 31484 | ViewID = 1736
+      - Item: C_JP_EV14  # Id: 31485 | ViewID = 1737
+      - Item: C_Lolita_Two_Side_Up_  # Id: 31495 | ViewID = 1910
+      # - Item: C_Aches_Love_Cobra_TH  # Id: 31502 | ViewID = 1749 -- ne s'affiche pas : coiffe 1749 : fichiers _Aches_Love_Cobra absents
+      - Item: C_JP_EV15  # Id: 31517 | ViewID = 1762
+      - Item: C_Bento_Hat  # Id: 31524 | ViewID = 1766
+      - Item: C_Return_TW_2th_Hat  # Id: 31537 | ViewID = 1772
+      - Item: C_Jirant_Circlet  # Id: 31582 | ViewID = 1644
+      # - Item: C_ROEXE2_TH  # Id: 31592 | ViewID = 1801 -- ne s'affiche pas : coiffe 1801 : fichiers _C_Morning_Poring absents
+      # - Item: C_Midgarts_Glory  # Id: 31602 | ViewID = 1807 -- ne s'affiche pas : coiffe 1807 : fichiers _C_Midgarts_Glory absents
+      - Item: C_Fairy_Long_SVK  # Id: 31680 | ViewID = 1912
+      - Item: C_Fairy_Long_BDK  # Id: 31681 | ViewID = 1911
+      # - Item: Costume_Bird_Nest  # Id: 31697 | ViewID = 201 - s'affiche mais les ressource client ne sont pas bonne, image de collection affiche un requin
+      - Item: Costume_Moon_Cat_Hat  # Id: 31702 | ViewID = 1308
+      - Item: C_TW_3rd_Balloon  # Id: 31767 | ViewID = 1909
+      - Item: C_2019RTC_CeleAura_TW  # Id: 31768 | ViewID = 1908 | HatEffect = 124
+      - Item: C_Solo_Play_Box1  # Id: 31782 | ViewID = 449
+      - Item: Costume_Sunglass_Bear_Cap  # Id: 31826 | ViewID = 1935
+      - Item: C_Surpentarius_Crown  # Id: 31891 | ViewID = 1765
+      - Item: C_711_Knit_Hat  # Id: 31909 | ViewID = 1130
+      - Item: C_Diabolus_Wing  # Id: 31949 | ViewID = 680
+      # - Item: C_Cons_Of_Poison  # Id: 31957 | ViewID = 2061 -- s'affiche mais l'animation ne se fait qu'en marchant, pas sur que ce soit fixable
+      - Item: C_RusRoulette_Hat_JP  # Id: 400108 | ViewID = 1735
+      # - Item: C_Puriku_Cap  # Id: 400129 | ViewID = 2076 -- ne s'affiche pas : coiffe 2076 : fichiers _C_Puriku_Cap absents
+      # - Item: C_RTC2021_Reward_1_TH  # Id: 400250 | ViewID = 2213 -- ne s'affiche pas : coiffe 2213 : fichiers _RTC2021_Reward_1_TH absents
+      # - Item: C_RTC2021_Reward_2_TH  # Id: 400251 | ViewID = 2214 -- ne s'affiche pas : coiffe 2214 : fichiers _RTC2021_Reward_2_TH absents
+      # - Item: C_RTC2021_Reward_3_TH  # Id: 400252 | ViewID = 2215 -- ne s'affiche pas : coiffe 2215 : fichiers _RTC2021_Reward_3_TH absents
+      - Item: aegis_400369  # Id: 400369 | ViewID = 1000
+      # - Item: C_5th_Anniversary_Hat  # Id: 400372 | ViewID = 2326 -- ne s'affiche pas : coiffe 2326 : fichiers _5th_Anniversary absents
+      - Item: C_1st_Evt_Hat_MSP  # Id: 400402 | ViewID = 2344 | HatEffect = 181
+      # - Item: aegis_400600  # Id: 400600 | ViewID = 2502 -- ne s'affiche pas : coiffe 2502 : fichiers _C_GGH_Numbawan_MSP absents
+      - Item: C_Yellow_Head_Dress  # Id: 400669 | ViewID = 2537
+      - Item: C_Fenrir_Afv_Hat  # Id: 400707 | ViewID = 2571
+      - Item: C_Drops_Mascot_Costume  # Id: 400729 | ViewID = 2600
+      - Item: C_Red_Head_Dress  # Id: 400762 | ViewID = 2657
+      - Item: C_Crown_of_Gluttony  # Id: 400786 | ViewID = 2662
+      - Item: C_Satanic_Crown  # Id: 400793 | ViewID = 2523
+      - Item: C_Many_Flowers_Love  # Id: 400794 | ViewID = 2575
+      - Item: C_JP_EV18  # Id: 400799 | ViewID = 2675
+      # - Item: C_FumiHausu_Doll  # Id: 400801 | ViewID = 2676 -- ne s'affiche pas : coiffe 2676 : fichiers _C_FumiHausu_Doll absents
+      - Item: C_Frog_Cap_BW  # Id: 400901 | ViewID = 2687
+      - Item: C_Variant_Devils_Horn_V  # Id: 400909 | ViewID = 2690
+      - Item: aegis_400918  # Id: 400918 | ViewID = 2509
+      - Item: C_Warm_PoongCha  # Id: 401046 | ViewID = 2755
+      - Item: C_Success_CN  # Id: 401149 | ViewID = 2791
+      - Item: aegis_401194  # Id: 401194 | ViewID = 2484
+      # - Item: C_Jaow_Pirun  # Id: 401213 | ViewID = 2810 | HatEffect = 290 -- ne s'affiche pas : coiffe 2810 : fichiers _C_Jaow_Pirun absents; effet HAT_EF_C_JAOW_PIRUN inconnu du client
+      - Item: C_Apprentice_Witch_Hat  # Id: 401248 | ViewID = 2814
+      # - Item: C_Nymph_Ear  # Id: 401295 | ViewID = 2818 -- ne s'affiche pas : coiffe 2818 : fichiers _C_Nymph_Ear absents
+      # - Item: C_LG_Feather_Hat  # Id: 401300 | ViewID = 2819 -- ne s'affiche pas : coiffe 2819 : fichiers _C_LG_Feather_Hat absents
+      # - Item: C_Ruck_Keeper  # Id: 401303 | ViewID = 2822 -- ne s'affiche pas : coiffe 2822 : fichiers _C_Ruck_Keeper absents
+      - Item: C_Fox_Ear_Beret  # Id: 401315 | ViewID = 2825
+      - Item: C_CLB_BS_head  # Id: 401367 | ViewID = 2833
+      - Item: C_CLB_BS_Hood_B  # Id: 401372 | ViewID = 2834
+      - Item: C_CLB_BS_Hood_M  # Id: 401373 | ViewID = 2835
+      - Item: C_CLB_BS_Hood_F  # Id: 401374 | ViewID = 2836
+      - Item: C_CLB_BS_Hood_GM  # Id: 401375 | ViewID = 2837
+      - Item: C_CLB_BS_Hood_GF  # Id: 401376 | ViewID = 2838
+      - Item: C_Sirena_Hairband  # Id: 401456 | ViewID = 2861
+      - Item: C_Exotic_traditional_Ha  # Id: 401521 | ViewID = 2269
+      # - Item: C_Puriku_Pcha  # Id: 410050 | ViewID = 2075 -- ne s'affiche pas : coiffe 2075 : fichiers _C_Puriku_Pcha absents
+      - Item: C_Happy_Balloon  # Id: 410077 | ViewID = 1183
+      - Item: C_Princess_Headphone  # Id: 410178 | ViewID = 2275
+      - Item: C_Queen_Headphone  # Id: 410179 | ViewID = 2276
+      - Item: aegis_410255  # Id: 410255 | ViewID = 342
+      # - Item: C_Dragon_Red_Aura  # Id: 410330 | HatEffect = 234 -- doublon : sa coiffe 1823 est celle de 19433 C_Resonate_Taego (en vente) ; le fichier de son effet, efst_C_Dragon_Red_Aura\redyoumei.str, manque à l'installation
+      - Item: C_Helm_Of_Ra_KR  # Id: 410338 | ViewID = 2555
+      - Item: aegis_410392  # Id: 410392 | ViewID = 2665
+      - Item: aegis_410393  # Id: 410393 | ViewID = 2667
+      # - Item: C_Doughkun  # Id: 410397 | ViewID = 2677 -- ne s'affiche pas : coiffe 2677 : fichiers _C_Doughkun absents
+      - Item: C_Eye_Mask_2  # Id: 410398 | ViewID = 2678
+      - Item: C_Spot_Mike  # Id: 410485 | HatEffect = 275
+      # - Item: C_Spot_Flower  # Id: 410487 | HatEffect = 276 -- doublon : sa coiffe 1893 est celle de 31729 (en vente) ; le fichier de son effet, C_Spot_Flower\Spotlight1.str, manque à l'installation
+      # - Item: C_Eye_of_Necromancer  # Id: 410576 | ViewID = 2809 | HatEffect = 289 -- ne s'affiche pas : coiffe 2809 : fichiers _C_Eye_of_Necromancer absents; effet HAT_EF_C_EYE_OF_NECROMANCER inconnu du client
+      - Item: C_Nursing_Poring  # Id: 410582 | ViewID = 2817
+      - Item: C_CLB_BS_Pilot_Fish  # Id: 410636 | ViewID = 2839
+      - Item: C_CLB_BS_Mini  # Id: 410637 | ViewID = 2840
+      - Item: C_Nf_Stamp  # Id: 410665 | ViewID = 2852
+      - Item: C_Blink_Eyes_Hanom  # Id: 410675 | ViewID = 2862
+      - Item: C_Diosa_Rod  # Id: 410676 | ViewID = 2863
+      - Item: C_Mintgum_In_Mouth  # Id: 420023 | ViewID = 1096
+      - Item: C_ZilantNecklace  # Id: 420051 | ViewID = 1831
+      - Item: C_Long_Wave_LBW  # Id: 420086 | ViewID = 2168
+      # - Item: C_1st_Evt_Balloon_MSP  # Id: 420195 | ViewID = 2345 -- doublon : même effet que 410282 (en vente) ; sa coiffe 2345 n'a pas de sprite
+      - Item: aegis_420205  # Id: 420205 | ViewID = 2310 | HatEffect = 178
+      - Item: aegis_420230  # Id: 420230 | ViewID = 2396
+      - Item: aegis_420272  # Id: 420272 | ViewID = 2450
+      - Item: C_Auspicloud  # Id: 420351 | HatEffect = 241
+      - Item: aegis_420418  # Id: 420418 | ViewID = 2635
+      - Item: C_Knit_Ribbon_Lowtwin_N  # Id: 420434 | ViewID = 2655
+      - Item: C_Midgard_Insignia  # Id: 420508 | ViewID = 2691
+      - Item: C_Come_On_Soda  # Id: 420547 | ViewID = 2721
+      - Item: C_Nightmare_Chain  # Id: 420576 | HatEffect = 274
+      - Item: C_Halloween_Candy_Hair  # Id: 420593 | ViewID = 2743
+      - Item: C_HalloCandy_Hair_N  # Id: 420594 | ViewID = 2744
+      - Item: C_Medjed_Cloth  # Id: 420595 | ViewID = 2745
+      - Item: C_Blink_Eyes_Halloween  # Id: 420596 | ViewID = 2746
+      - Item: C_SS_Recognition  # Id: 420618 | ViewID = 2751
+      - Item: C_L_Knitting_Wave_BD  # Id: 420647 | ViewID = 2756
+      - Item: C_L_Knitting_Wave_RBD  # Id: 420648 | ViewID = 2757
+      - Item: C_L_Knitting_Wave_SV  # Id: 420649 | ViewID = 2758
+      - Item: C_L_Knitting_Wave_RSV  # Id: 420650 | ViewID = 2759
+      - Item: C_Skia_Two_Side_Up_BG  # Id: 420651 | ViewID = 2760
+      - Item: C_Skia_Two_Side_Up_BD  # Id: 420652 | ViewID = 2761
+      - Item: C_Skia_Two_Side_Up_CB  # Id: 420653 | ViewID = 2762
+      - Item: C_Skia_Two_Side_Up_LB  # Id: 420654 | ViewID = 2763
+      - Item: C_Skia_Two_Side_Up_SV  # Id: 420655 | ViewID = 2764
+      - Item: C_Skia_Two_Side_Up_BL  # Id: 420656 | ViewID = 2765
+      - Item: C_Skia_Two_Side_Up_WH  # Id: 420657 | ViewID = 2766
+      - Item: C_Skia_Two_Side_Up_OM  # Id: 420658 | ViewID = 2767
+      - Item: C_Fairy_Long_BG  # Id: 420659 | ViewID = 2768
+      - Item: C_Fairy_Long_YL  # Id: 420660 | ViewID = 2769
+      - Item: C_Fairy_Long_RD  # Id: 420661 | ViewID = 2770
+      - Item: C_Fairy_Long_LB  # Id: 420662 | ViewID = 2771
+      - Item: C_Fairy_Long_LPP  # Id: 420663 | ViewID = 2772
+      - Item: C_Fairy_Long_BL  # Id: 420664 | ViewID = 2773
+      - Item: C_Fairy_Long_WH  # Id: 420665 | ViewID = 2774
+      - Item: C_Fairy_Long_OM  # Id: 420666 | ViewID = 2775
+      - Item: C_Rocking_Short_BG  # Id: 420667 | ViewID = 2776
+      - Item: C_Rocking_Short_BD  # Id: 420668 | ViewID = 2777
+      - Item: C_Rocking_Short_RD  # Id: 420669 | ViewID = 2778
+      - Item: C_Rocking_Short_LB  # Id: 420670 | ViewID = 2779
+      - Item: C_Rocking_Short_SV  # Id: 420671 | ViewID = 2780
+      - Item: C_Rocking_Short_JBL  # Id: 420672 | ViewID = 2781
+      - Item: C_Rocking_Short_WH  # Id: 420673 | ViewID = 2782
+      - Item: C_Rocking_Short_OM  # Id: 420674 | ViewID = 2783
+      - Item: C_Lots_Braided_Hair  # Id: 420727 | ViewID = 2794
+      - Item: C_Love_Piece_BL  # Id: 420728 | ViewID = 2796
+      # - Item: C_Spirit_Cat_TH  # Id: 420743 | ViewID = 2811 -- ne s'affiche pas : coiffe 2811 : fichiers _C_Spirit_Cat_TH absents
+      - Item: C_Seyren_Hair  # Id: 420750 | ViewID = 2815
+      - Item: C_Magaleta_Hair  # Id: 420751 | ViewID = 2816
+      - Item: C_Imperial_Guardian  # Id: 420761 | ViewID = 2715
+      - Item: aegis_420774  # Id: 420774 | ViewID = 2753
+      # - Item: C_Petal_Twin  # Id: 420775 | ViewID = 2820 -- ne s'affiche pas : coiffe 2820 : fichiers _C_Petal_Twin absents
+      # - Item: C_Petal_Twin_N  # Id: 420776 | ViewID = 2821 -- ne s'affiche pas : coiffe 2821 : fichiers _C_Petal_Twin_N absents
+      - Item: C_Majestic_Fox  # Id: 420790 | ViewID = 2742
+      - Item: C_Hanom_Hair  # Id: 420897 | ViewID = 2859
+      - Item: C_Halloween_Candy_Hair_B  # Id: 420985 | ViewID = 2895
+      - Item: C_Malangmalang  # Id: 440035 | ViewID = 2806
+      - Item: C_Wing_Of_Angel_Move_RB  # Id: 480057 | ViewID = 74
+      - Item: C_Wing_Of_Angel_Move_DG  # Id: 480059 | ViewID = 77
+      # - Item: C_Sudden_Wealth_J  # Id: 480092 | ViewID = 96 -- ne s'affiche pas : cape 96 : dossier C_Sudden_Wealth_TW absent
+      - Item: C_Angelic_Long_BD  # Id: 480271 | ViewID = 2328
+      - Item: C_Angelic_Long_RBD  # Id: 480272 | ViewID = 2329
+      - Item: C_Angelic_Long_SV  # Id: 480273 | ViewID = 2330
+      - Item: C_Angelic_Long_RSV  # Id: 480274 | ViewID = 2331
+      - Item: C_Ancient_Dragon_Spear  # Id: 480282 | ViewID = 163
+      # - Item: aegis_480443  # Id: 480443 | ViewID = 220 -- ne s'affiche pas : cape 220 : dossier Guardian_Of_Abyss absent
+      - Item: aegis_480444  # Id: 480444 | ViewID = 2529 | HatEffect = 236
+      - Item: C_JP_EV19  # Id: 480559 | ViewID = 262
+      - Item: C_Resurrection_Bow  # Id: 480560 | ViewID = 263
+      - Item: C_Glutton_Cerberus  # Id: 480591 | ViewID = 267
+      - Item: C_S_Beelzebub_Wing  # Id: 480608 | ViewID = 271
+      - Item: C_Herald_Of_GOD  # Id: 480642 | ViewID = 287
+      - Item: C_Nifl_Bloom_RD  # Id: 480648 | ViewID = 288
+      - Item: C_Popcorn_Bucket2  # Id: 480659 | ViewID = 290
+      - Item: C_Cursed_Serpent  # Id: 480664 | ViewID = 291 | HatEffect = 282 (sans fiche cliente : la cape s'affiche, pas l'effet)
+      - Item: C_Tris_Sword  # Id: 480666 | ViewID = 293
+      - Item: C_Scepter_SV  # Id: 480699 | ViewID = 296
+      # - Item: C_Sixth_Sense_Satan  # Id: 480725 | ViewID = 299 -- ne s'affiche pas : cape 299 : dossier C_Sixth_Sense_Satan absent
+      - Item: C_Knights_Sword_Shield  # Id: 480747 | ViewID = 300
+      - Item: C_Doram_Paw_Hammer  # Id: 480748 | ViewID = 301
+      # - Item: C_Angel_Gift  # Id: 480772 | ViewID = 302 | HatEffect = 292 -- ne s'affiche pas : cape 302 : dossier C_Angel_Gift absent; effet HAT_EF_C_ANGEL_GIFT inconnu du client
+      # - Item: C_Sakura_Rod_PK  # Id: 480773 | ViewID = 303 -- ne s'affiche pas : cape 303 : dossier C_Sakura_Rod_PK absent
+      - Item: C_CLB_BS_Bag_B  # Id: 480818 | ViewID = 308
+      - Item: C_CLB_BS_Bag_M  # Id: 480819 | ViewID = 309
+      - Item: C_CLB_BS_Bag_F  # Id: 480820 | ViewID = 310
+      - Item: C_CLB_BS_Bag_GM  # Id: 480821 | ViewID = 311
+      - Item: C_CLB_BS_Bag_GF  # Id: 480822 | ViewID = 312
+      - Item: C_Eddga_Rest  # Id: 480850 | ViewID = 316
+      - Item: C_ML_ANNIVERSARY_RAG_10TH  # Id: 2000950 | ViewID = 950
+      - Item: C_ML_LIMITED_RAG_10TH  # Id: 2000951 | ViewID = 951
+      - Item: C_ML_RWC13_CROWNOFGLORY_1ST  # Id: 2001151 | ViewID = 1151
+      - Item: C_ML_RWC13_CROWNOFGLORY_2ND  # Id: 2001152 | ViewID = 1152
+      - Item: C_ML_RWC13_CROWNOFGLORY_3RD  # Id: 2001153 | ViewID = 1153
+      - Item: C_ML_RWC13_CROWNOFGLORY_AW  # Id: 2001154 | ViewID = 1154
+      - Item: C_ML_Cat_Magical_Hat  # Id: 2001164 | ViewID = 1164
+      - Item: C_ML_Love_Dad_2014  # Id: 2001307 | ViewID = 1307
+      - Item: C_ML_Play_Crown_TH  # Id: 2001559 | ViewID = 1559
+      - Item: C_ML_SB_Headwear  # Id: 2001630 | ViewID = 1630
+      - Item: C_ML_2017RTCChamp  # Id: 2001647 | ViewID = 1647
+      - Item: C_ML_2017RTC2nd  # Id: 2001648 | ViewID = 1648
+      - Item: C_ML_2017RTC3rd  # Id: 2001649 | ViewID = 1649
+      - Item: C_ML_C_Qixi_Hairband  # Id: 2001780 | ViewID = 1780
+      - Item: C_ML_HeartAngel  # Id: 2001824 | ViewID = 1824
+      # - Item: C_ML_2019RTC1ST_TW  # Id: 2001902 | ViewID = 1902 - n'affiche rien
+      # - Item: C_ML_2019RTC2ST_TW  # Id: 2001903 | ViewID = 1903 - n'affiche rien
+      # - Item: C_ML_2019RTC3ST_TW  # Id: 2001904 | ViewID = 1904 - n'affiche rien
+      - Item: C_ML_C_Volume_Low_TwinK  # Id: 2001914 | ViewID = 1914
+      - Item: C_ML_C_Cat_Ear_ShortK  # Id: 2001929 | ViewID = 1929
+      - Item: C_ML_Eleanor_WigB  # Id: 2001986 | ViewID = 1986
+      # - Item: C_ML_Metal_Pick  # Id: 2002117 | ViewID = 2117 -- n'affiche pas le bon sprite je pense, c'est un simple chapeau pas le metal pick
+      - Item: C_ML_SLEEPYCAT_HAT  # Id: 2002266 | ViewID = 2266
+      - Item: C_ML_Shine_Circlet  # Id: 2002287 | ViewID = 2287
+      - Item: C_ML_C_Angelic_Long_BD  # Id: 2002328 | ViewID = 2328
+      - Item: C_ML_C_Angelic_Long_RBD  # Id: 2002329 | ViewID = 2329
+      - Item: C_ML_C_Angelic_Long_SV  # Id: 2002330 | ViewID = 2330
+      - Item: C_ML_C_Angelic_Long_RSV  # Id: 2002331 | ViewID = 2331
+      - Item: C_ML_C_Cinnamon2  # Id: 2002428 | ViewID = 2428
+      - Item: C_ML_C_Kanahei_Fam  # Id: 2002479 | ViewID = 2479
+      - Item: C_ML_Poenetentia_M_Crown  # Id: 2002511 | ViewID = 2511
+      # - Item: C_ML_C_CLB_SS_LL  # Id: 2002533 | ViewID = 2533 -- rien ne s'affiche
+      - Item: C_ML_Bar_Fire_Circlet  # Id: 2002602 | ViewID = 2602
+      # - Item: C_ML_Bar_Ice_Circlet  # Id: 2002603 | ViewID = 2603 -- s'affiche mais n'est pas d'image de colection ou de sprite item sol/sac
+      - Item: C_ML_Bar_Death_Circlet  # Id: 2002604 | ViewID = 2604
+      - Item: C_ML_Bar_Plain_Circlet  # Id: 2002605 | ViewID = 2605
+      - Item: C_ML_Snow_Aura_LT  # Id: 2002705 | ViewID = 2705
+      - Item: C_ML_C_Halloween_Pumpkin  # Id: 2002747 | ViewID = 2747
+      - Item: C_ML_Toy_Syringe_LT_TW  # Id: 2002749 | ViewID = 2749
+      - Item: C_ML_Umbala_Utan_Helmet  # Id: 2002812 | ViewID = 2812
+      - Item: C_ML_C_Gerero_Hair  # Id: 2002858 | ViewID = 2858
+      - Item: C_ML_C_Gerero_Hairpin  # Id: 2002860 | ViewID = 2860
+      - Item: C_ML_C_Bluehole_Bubble  # Id: 2002864 | ViewID = 2864
+      - Item: C_ML_C_Tassie_Helm  # Id: 2002865 | ViewID = 2865
+      - Item: C_ML_C_Black_Dragon_Style2  # Id: 2002872 | ViewID = 2872
+      - Item: C_ML_C_Black_Dragon_Style3  # Id: 2002873 | ViewID = 2873
+      - Item: C_ML_C_K_Shaman_Hat  # Id: 2002880 | ViewID = 2880
+      - Item: C_ML_C_Gat  # Id: 2002881 | ViewID = 2881
+      - Item: C_ML_C_Neo_Ul_Hat  # Id: 2002882 | ViewID = 2882
+      - Item: C_ML_C_HalloCandy_Hair_N_B  # Id: 2002896 | ViewID = 2896
+      - Item: C_ML_ANGEL_WINGS  # Id: 2020003 | ViewID = 20003
+      - Item: C_ML_BLUE_VALKYRIE_HELM  # Id: 2020004 | ViewID = 20004
+      - Item: C_ML_BUTTERFLY_WINGS  # Id: 2020005 | ViewID = 20005
+      - Item: C_ML_DEMON_WINGS  # Id: 2020007 | ViewID = 20007
+      - Item: C_ML_FALLEN_WINGS  # Id: 2020008 | ViewID = 20008
+      - Item: C_ML_NIFLHEIM_WINGS  # Id: 2020009 | ViewID = 20009
+      - Item: C_ML_SATAN_WINGS  # Id: 2020010 | ViewID = 20010
+      - Item: C_ML_SHAMAN_WINGS  # Id: 2020011 | ViewID = 20011
+      - Item: C_ML_VENGEANCE_WING  # Id: 2020012 | ViewID = 20012
+      - Item: C_ML_VINDICATED_WING  # Id: 2020013 | ViewID = 20013
+      - Item: C_ML_CAT_MOUTH  # Id: 2020015 | ViewID = 20015
+      # - Item: C_ML_SCREW_IN_HEAD  # Id: 2020016 | ViewID = 20016 -- s'affiche mais pas de ressource client
+      # - Item: C_ML_BATTLE_ONLINE_1  # Id: 2020018 | ViewID = 20018 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_2  # Id: 2020019 | ViewID = 20019 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_3  # Id: 2020020 | ViewID = 20020 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_4  # Id: 2020021 | ViewID = 20021 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_5  # Id: 2020022 | ViewID = 20022 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_6  # Id: 2020023 | ViewID = 20023 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_7  # Id: 2020024 | ViewID = 20024 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_8  # Id: 2020025 | ViewID = 20025 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_9  # Id: 2020026 | ViewID = 20026 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_10  # Id: 2020027 | ViewID = 20027 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_11  # Id: 2020028 | ViewID = 20028 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_12  # Id: 2020029 | ViewID = 20029 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_13  # Id: 2020030 | ViewID = 20030 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_14  # Id: 2020031 | ViewID = 20031 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_15  # Id: 2020032 | ViewID = 20032 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_16  # Id: 2020033 | ViewID = 20033 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_17  # Id: 2020034 | ViewID = 20034 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_18  # Id: 2020035 | ViewID = 20035 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_19  # Id: 2020036 | ViewID = 20036 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_20  # Id: 2020037 | ViewID = 20037 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_21  # Id: 2020038 | ViewID = 20038 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_22  # Id: 2020039 | ViewID = 20039 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_23  # Id: 2020040 | ViewID = 20040 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_24  # Id: 2020041 | ViewID = 20041 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_25  # Id: 2020042 | ViewID = 20042 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_26  # Id: 2020043 | ViewID = 20043 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_27  # Id: 2020044 | ViewID = 20044 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_28  # Id: 2020045 | ViewID = 20045 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_29  # Id: 2020046 | ViewID = 20046 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_30  # Id: 2020047 | ViewID = 20047 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_31  # Id: 2020048 | ViewID = 20048 - inutiles
+      # - Item: C_ML_BATTLE_ONLINE_32  # Id: 2020049 | ViewID = 20049 - inutiles
+      - Item: C_ML_MYSTIC_ANIMAL_EARS  # Id: 2020051 | ViewID = 20051 - inutiles
+      - Item: C_ML_FAFNIR_MASK  # Id: 2020053 | ViewID = 20053
+      - Item: C_ML_FAFNIR_SKIN  # Id: 2020054 | ViewID = 20054
+      # - Item: C_ML_MASK_OF_FAFNIR  # Id: 2020055 | ViewID = 20055 - pareil que 20053
+      - Item: C_ML_FRENCH_PIGTAIL_SANTA_HAT  # Id: 2020056 | ViewID = 20056
+      - Item: C_ML_WHITE_CAT_EAR_HAT  # Id: 2020057 | ViewID = 20057
+      # - Item: C_ML_ARROW_OF_LOVE  # Id: 2020058 | ViewID = 20058 - s'affiche au pied du sprite joueur
+      # - Item: C_ML_TICKET  # Id: 2020059 | ViewID = 20059 -- s'affiche mais l'image de collection est pas bonne, et le sprite bouge dans la bouche quand on se déplace, il devrait être fixe
+      # - Item: C_ML_KA_AW  # Id: 2020000 | ViewID = 20000 - s'affiche mais n'est pas d'image de colection ou de sprite item sol/sac
+      # - Item: C_ML_KA_EW  # Id: 2020001 | ViewID = 20001 - s'affiche mais n'est pas d'image de colection ou de sprite item sol/sac
+      # - Item: C_ML_Archangel_Wing  # Id: 2100049 | ViewID = 49 - s'affiche mais n'est pas d'image de colection ou de sprite item sol/sac
+      - Item: C_ML_C_Rotating_Gears  # Id: 2100094 | ViewID = 94
+      - Item: C_ML_C_Snow_Powder  # Id: 2100100 | ViewID = 100
+      - Item: C_ML_2022RTC_V_Coat3  # Id: 2100141 | ViewID = 141
+      - Item: C_ML_2022RTC_V_Coat2  # Id: 2100142 | ViewID = 142
+      - Item: C_ML_2022RTC_V_Coat1  # Id: 2100143 | ViewID = 143
+      # - Item: C_ML_Whale_Shark_Float  # Id: 2100144 | ViewID = 144 -- n'affiche pas le sprite, il affiche un sac avec un poring pas un requin flottant
+      # - Item: C_ML_Day_of_the_Dead  # Id: 2100159 | ViewID = 159 -- rien ne s'affiche
+      - Item: C_ML_C_Big_Usagi_Bag  # Id: 2100200 | ViewID = 200
+      - Item: C_ML_C_Big_Piske_Bag  # Id: 2100201 | ViewID = 201
+      - Item: C_ML_Giant_Mad_Bunny_TW_LT  # Id: 2100269 | ViewID = 269
+      - Item: C_ML_C_Pitaya_V_Bag  # Id: 2100272 | ViewID = 272
+      - Item: C_ML_Huse_Luk_R_Wing_LT  # Id: 2100281 | ViewID = 281
+      - Item: C_ML_C_Tassie_Anchor  # Id: 2100321 | ViewID = 321
+      - Item: C_ML_C_Gerero_Spear  # Id: 2100322 | ViewID = 322
+      - Item: C_ML_C_Han_Do  # Id: 2100329 | ViewID = 329
+      # - Item: C_Black_Thunder  # Id: 400149 ne fonctionne pas
       # - Item: Fantastic_Aura
-      # - Item: C_Kings_Crown_Purple
-      # - Item: C_Jirant_Circlet_Red
-      # - Item: C_15th_Anniversary_Wing
-      # - Item: C_Ancient_Dragon_Coronet_Purple
-      # - Item: C_Baby_Leopard_Cat
-      # - Item: C_JP_EV13
-      # - Item: C_JP_EV14
       # - Item: C_Easter_Egg_Shell
-      # - Item: C_JP_EV15
-      # - Item: C_Bento_Hat
-      # - Item: C_Jirant_Circlet
-      # - Item: C_Midgarts_Glory
-      # - Item: Costume_Moon_Cat_Hat
-      # - Item: Costume_Sunglass_Bear_Cap
-      # - Item: C_Skarlet_Band_EXE
       # - Item: C_Cow_Hat1_J
-      # - Item: C_Artist_Silk_Hat
-      # - Item: C_EXE_Wing_Cap_TH
-      # - Item: C_Phigasia_Scarf_EXE
       # - Item: C_Helm_Of_Sun_V
-      # - Item: C_Rebirth_Circlet
-      # - Item: C_Kings_Crown_A
       # - Item: C_Beer_Server_TH
       # - Item: C_Cat_Poring_Balloon
-      # - Item: C_711_Headphone
       # - Item: C_Deviruchi_Cap_
       # - Item: C_Koneko_Hat
       # - Item: C_Dip_Schmitz
       # - Item: C_Cute_Parrot
-      # - Item: C_Orc_Hero_Helm
       # - Item: C_Costume01_L
       # - Item: C_Costume02_L
       # - Item: C_Costume03_L
@@ -3674,130 +3997,17 @@ Body:
       # - Item: C_Mechanic_Wing
       # - Item: C_Bag_Of_Antonio
       # - Item: C_Costume07_L
-      # - Item: C_2018_RTC_Cape_TW
       # - Item: C_2018_RTC_Cape_ROS
       # - Item: C_Invisible_Manteau_TW
       # - Item: C_Exploding_Wave_Sca_V
-      # - Item: C_PinkButterfly_Wing_T
       # - Item: C_GiantCatBag_JP
-      # - Item: C_CherryFesRibbon_TW
       # - Item: C_SnackParty_TW
       # - Item: C_AngelRibbonWing_TW
-      # - Item: C_BlackBearBackpack_TW
       # - Item: C_Gold_Shower_J
       # - Item: C_Chrismas_Tree
-      # - Item: C_99LV_Royal_Guard_Blue  # Id: 20549
-      # - Item: C_99LV_Warlock_Violet  # Id: 20550
-      # - Item: C_99LV_Sorcerer_LBlue  # Id: 20551
-      # - Item: C_99LV_Ranger_Green  # Id: 20552
-      # - Item: C_99LV_Minstrel_Pink  # Id: 20553
-      # - Item: C_99LV_Archbishop_White  # Id: 20554
-      # - Item: C_99LV_Guill_Silver  # Id: 20555
-      # - Item: C_99LV_ShadowC_Black  # Id: 20556
-      # - Item: C_99LV_Mechanic_Gold  # Id: 20557
-      # - Item: C_99LV_Genetic_YGreen  # Id: 20558
-      # - Item: C_160LV_Rune_Red  # Id: 20559
-      # - Item: C_160LV_Royal_G_Blue  # Id: 20560
-      # - Item: C_160LV_Warlock_Violet  # Id: 20561
-      # - Item: C_160LV_Sorcerer_LBlue  # Id: 20562
-      # - Item: C_160LV_Ranger_Green  # Id: 20563
-      # - Item: C_160LV_Minstrel_Pink  # Id: 20564
-      # - Item: C_160LV_Archb_White  # Id: 20565
-      # - Item: C_160LV_Guill_Silver  # Id: 20566
-      # - Item: C_160LV_ShadowC_Black  # Id: 20567
-      # - Item: C_160LV_Mechanic_Gold  # Id: 20568
-      # - Item: C_160LV_Genetic_YGreen  # Id: 20569
-      # - Item: C_99LV_Rune_Red  # Id: 20601
-      # - Item: C_99LV_Star_E_MBlue  # Id: 20608
-      # - Item: C_160LV_Star_E_MBlue  # Id: 20609
-      # - Item: C_99LV_Soul_R_Gray  # Id: 20610
-      # - Item: C_160LV_Soul_R_Gray  # Id: 20611
-      # - Item: C_Free_Hug_BR  # Id: 31108 | ViewID = 1542
-      # - Item: C_Guildsman_Recruit_BR  # Id: 31109 | ViewID = 1543
-      # - Item: C_Party_Seeker_BR  # Id: 31110 | ViewID = 1544
-      # - Item: C_Party_Mem_Recruit_BR  # Id: 31111 | ViewID = 1545
-      # - Item: C_Begging_Board_BR  # Id: 31112 | ViewID = 1546
       # - Item: C_Truemoney_TH  # Id: 31115 | ViewID = 1547
-      # - Item: C_Krathong_Crown_TH  # Id: 31143 | ViewID = 1560
       # - Item: C_Invisible_Mask_TW  # Id: 31292
-      # - Item: C_Aches_Love_Cobra_TH  # Id: 31502 | ViewID = 1749
-      # - Item: C_Return_TW_2th_Hat  # Id: 31537 | ViewID = 1772
-      # - Item: C_ROEXE2_TH  # Id: 31592 | ViewID = 1801
-      # - Item: C_Surpentarius_Crown  # Id: 31891 | ViewID = 1765
-      # - Item: C_711_Knit_Hat  # Id: 31909 | ViewID = 1130
-      # - Item: C_Cons_Of_Poison  # Id: 31957
-      # - Item: C_Puriku_Cap  # Id: 400129 | ViewID = 2076
-      # - Item: C_RTC2021_Reward_1_TH  # Id: 400250 | ViewID = 2213
-      # - Item: C_RTC2021_Reward_2_TH  # Id: 400251 | ViewID = 2214
-      # - Item: C_RTC2021_Reward_3_TH  # Id: 400252 | ViewID = 2215
-      # - Item: C_5th_Anniversary_Hat  # Id: 400372 | ViewID = 2326
-      # - Item: C_1st_Evt_Hat_MSP  # Id: 400402 | ViewID = 2344
       # - Item: C_GGH_Numbawan_MSP  # Id: 400600 | ViewID = 2502
-      # - Item: C_Drops_Mascot_Costume  # Id: 400729 | ViewID = 2600
-      # - Item: C_Red_Head_Dress  # Id: 400762 | ViewID = 2657
-      # - Item: C_Satanic_Crown  # Id: 400793 | ViewID = 2523
-      # - Item: C_Many_Flowers_Love  # Id: 400794 | ViewID = 2575
-      # - Item: C_JP_EV18  # Id: 400799 | ViewID = 2675
-      # - Item: C_FumiHausu_Doll  # Id: 400801 | ViewID = 2676
-      # - Item: C_Frog_Cap_BW  # Id: 400901 | ViewID = 2687
-      # - Item: aegis_400918  # Id: 400918 | ViewID = 2509
-      # - Item: C_Warm_PoongCha  # Id: 401046 | ViewID = 2755
-      # - Item: aegis_401194  # Id: 401194 | ViewID = 2484
-      # - Item: C_Jaow_Pirun  # Id: 401213 | ViewID = 2810
-      # - Item: C_Apprentice_Witch_Hat  # Id: 401248 | ViewID = 2814
-      # - Item: C_Nymph_Ear  # Id: 401295 | ViewID = 2818
-      # - Item: C_LG_Feather_Hat  # Id: 401300 | ViewID = 2819
-      # - Item: C_Ruck_Keeper  # Id: 401303 | ViewID = 2822
-      # - Item: C_Puriku_Pcha  # Id: 410050 | ViewID = 2075
-      # - Item: C_Happy_Balloon  # Id: 410077 | ViewID = 1183
-      # - Item: C_Princess_Headphone  # Id: 410178 | ViewID = 2275
-      # - Item: C_Queen_Headphone  # Id: 410179 | ViewID = 2276
-      # - Item: aegis_410255  # Id: 410255 | ViewID = 342
       # - Item: aegis_410325  # Id: 410325 | ViewID = 2529
-      # - Item: C_Dragon_Red_Aura  # Id: 410330 | ViewID = 2540
-      # - Item: aegis_410392  # Id: 410392 | ViewID = 2665
-      # - Item: aegis_410393  # Id: 410393 | ViewID = 2667
-      # - Item: C_Doughkun  # Id: 410397 | ViewID = 2677
-      # - Item: C_Eye_of_Necromancer  # Id: 410576 | ViewID = 2809
-      # - Item: C_Nursing_Poring  # Id: 410582 | ViewID = 2817
-      # - Item: C_Mintgum_In_Mouth  # Id: 420023 | ViewID = 1096
-      # - Item: C_ZilantNecklace  # Id: 420051 | ViewID = 1831
-      # - Item: C_Long_Wave_LBW  # Id: 420086 | ViewID = 2168
-      # - Item: aegis_420205  # Id: 420205 | ViewID = 2310
-      # - Item: aegis_420418  # Id: 420418 | ViewID = 2635
-      # - Item: C_Come_On_Soda  # Id: 420547 | ViewID = 2721
-      # - Item: C_Nightmare_Chain  # Id: 420576
-      # - Item: C_Halloween_Candy_Hair  # Id: 420593 | ViewID = 2743
-      # - Item: C_HalloCandy_Hair_N  # Id: 420594 | ViewID = 2744
-      # - Item: C_Medjed_Cloth  # Id: 420595 | ViewID = 2745
-      # - Item: C_Blink_Eyes_Halloween  # Id: 420596 | ViewID = 2746
-      # - Item: C_SS_Recognition  # Id: 420618 | ViewID = 2751
-      # - Item: C_L_Knitting_Wave_BD  # Id: 420647 | ViewID = 2756
-      # - Item: C_L_Knitting_Wave_RBD  # Id: 420648 | ViewID = 2757
-      # - Item: C_L_Knitting_Wave_SV  # Id: 420649 | ViewID = 2758
-      # - Item: C_L_Knitting_Wave_RSV  # Id: 420650 | ViewID = 2759
-      # - Item: C_Lots_Braided_Hair  # Id: 420727 | ViewID = 2794
-      # - Item: C_Love_Piece_BL  # Id: 420728 | ViewID = 2796
-      # - Item: C_Spirit_Cat_TH  # Id: 420743 | ViewID = 2811
-      # - Item: C_Seyren_Hair  # Id: 420750 | ViewID = 2815
-      # - Item: C_Magaleta_Hair  # Id: 420751 | ViewID = 2816
-      # - Item: aegis_420774  # Id: 420774 | ViewID = 2753
-      # - Item: C_Petal_Twin  # Id: 420775 | ViewID = 2820
-      # - Item: C_Petal_Twin_N  # Id: 420776 | ViewID = 2821
-      # - Item: C_Malangmalang  # Id: 440035 | ViewID = 2806
       # - Item: C_Cupid_Wing_Pink_ROC  # Id: 480239
-      # - Item: C_Angelic_Long_BD  # Id: 480271 | ViewID = 2328
-      # - Item: C_Angelic_Long_RBD  # Id: 480272 | ViewID = 2329
-      # - Item: C_Angelic_Long_SV  # Id: 480273 | ViewID = 2330
-      # - Item: C_Angelic_Long_RSV  # Id: 480274 | ViewID = 2331
-      # - Item: aegis_480443  # Id: 480443 | ViewID = 220
-      # - Item: C_JP_EV19  # Id: 480559 | ViewID = 262
       # - Item: aegis_480515  # Id: 480515
-      # - Item: C_Nifl_Bloom_RD  # Id: 480648 | ViewID = 288
-      # - Item: C_Tris_Sword  # Id: 480666 | ViewID = 293
-      # - Item: C_Scepter_SV  # Id: 480699 | ViewID = 296
-      # - Item: C_Sixth_Sense_Satan  # Id: 480725 | ViewID = 299
-      # - Item: C_Knights_Sword_Shield  # Id: 480747 | ViewID = 300
-      # - Item: C_Doram_Paw_Hammer  # Id: 480748 | ViewID = 301
-      # - Item: C_Angel_Gift  # Id: 480772 | ViewID = 302
-      # - Item: C_Sakura_Rod_PK  # Id: 480773 | ViewID = 303
