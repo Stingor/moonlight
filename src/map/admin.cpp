@@ -71,9 +71,12 @@ static std::string admin_field( const char* text ){
 /// PLAYERS: every online character, hidden GMs included, one line each.
 /// Fields, in order: char_id, account_id, name, base_level, job_level, job
 /// name, group_id, map, x, y, party name, guild name, vending (0/1),
-/// autotrade (0/1), idle seconds, source map. The source map is the map an
-/// instance map was copied from ("0979#000040" names nothing to a reader),
-/// empty outside an instance. A field may be empty, never absent.
+/// autotrade (0/1), idle seconds, source map, Moonlight account (login.user_id,
+/// 0 when the game account is not linked), client verified (0/1: an integrity
+/// handshake was accepted), client revision (git commit moonclient declared,
+/// empty when not declared), client tree modified (0/1). The source map is the
+/// map an instance map was copied from ("0979#000040" names nothing to a
+/// reader), empty outside an instance. A field may be empty, never absent.
 static void admin_players( int32 fd ){
 	int32 count = 0;
 	s_mapiterator* iter = mapit_getallusers();
@@ -99,6 +102,10 @@ static void admin_players( int32 fd ){
 			pl_sd->state.autotrade ? "1" : "0",
 			std::to_string( static_cast<int64>( last_tick - pl_sd->idletime ) ),
 			admin_field( source != nullptr ? source->name : "" ),
+			std::to_string( pl_sd->status.user_id ),
+			pl_sd->state.client_verified ? "1" : "0",
+			admin_field( pl_sd->client_commit ),
+			pl_sd->client_tree_modified ? "1" : "0",
 		};
 		std::string line = ": ";
 		for( size_t i = 0; i < ARRAYLENGTH( fields ); ++i ){

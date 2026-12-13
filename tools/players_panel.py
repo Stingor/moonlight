@@ -6,14 +6,15 @@ admin du map-server (src/map/admin.cpp), tant que la fenêtre est ouverte.
 Le relevé passe en silence : il n'écrit rien au journal principal.
 
 Un clic sur un en-tête trie ; le filtre cherche dans le nom, la carte et son
-nom lisible, la guilde, le groupe et le métier. Une carte d'instance se montre
+nom lisible, la guilde, le groupe, le métier, le compte Moonlight et la
+révision du client. Une carte d'instance se montre
 par la carte qu'elle copie ; le survol d'une carte en donne le nom lisible
 (map_titles.py). Un clic droit sur une ligne ouvre les actions sur ce joueur
 (player_actions.py), qui elles passent au journal.
 """
 import tkinter as tk
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from tkinter import ttk
 
@@ -53,21 +54,49 @@ class Player:
     idle_s: int
     # La carte dont une carte d'instance est la copie ; vide hors instance.
     source_map: str = ""
+    # Le compte Moonlight (login.user_id) ; 0 : compte de jeu non rattaché,
+    # None : map-server trop ancien pour le dire.
+    moonlight_id: int | None = None
+    # Une poignée de main d'intégrité a été acceptée : la session est moonclient.
+    client_verified: bool = False
+    # La révision git que moonclient a déclarée ; vide si elle ne l'a pas dite.
+    client_commit: str = ""
+    client_tree_modified: bool = False
 
     @classmethod
     def parse(cls, line):
         """Une ligne de PLAYERS, ou None si elle n'en a pas la forme : les champs
-        dans l'ordre d'admin_players. Un map-server qui ne donne pas encore la
-        carte source s'arrête un champ plus tôt."""
+        dans l'ordre d'admin_players. Un map-server plus ancien s'arrête avant
+        le compte Moonlight, ou même avant la carte source."""
         f = line.split(FIELD_SEPARATOR)
-        if len(f) not in (len(PLAYER_FIELDS), len(PLAYER_FIELDS) - 1):
+        if len(f) not in ACCEPTED_FIELD_COUNTS:
             return None
         try:
-            return cls(int(f[0]), int(f[1]), f[2], int(f[3]), int(f[4]), f[5], int(f[6]), f[7],
-                       int(f[8]), int(f[9]), f[10], f[11], f[12] == "1", f[13] == "1", int(f[14]),
-                       f[15] if len(f) > SOURCE_MAP_FIELD else "")
+            player = cls(int(f[0]), int(f[1]), f[2], int(f[3]), int(f[4]), f[5], int(f[6]), f[7],
+                         int(f[8]), int(f[9]), f[10], f[11], f[12] == "1", f[13] == "1", int(f[14]),
+                         f[15] if len(f) > SOURCE_MAP_FIELD else "")
+            if len(f) == len(PLAYER_FIELDS):
+                player = replace(player, moonlight_id=int(f[16]), client_verified=f[17] == "1",
+                                 client_commit=f[18], client_tree_modified=f[19] == "1")
+            return player
         except ValueError:
             return None
+
+    def shown_moonlight_id(self):
+        if self.moonlight_id is None:
+            return "?"
+        return str(self.moonlight_id) if self.moonlight_id > 0 else "non rattaché"
+
+    def client_version(self):
+        """La version du client telle qu'on la lit : la révision de moonclient,
+        marquée d'un astérisque si son arbre portait des retouches."""
+        if self.moonlight_id is None:
+            return "?"
+        if not self.client_verified:
+            return "sans poignée de main"
+        if not self.client_commit:
+            return "non déclarée"
+        return self.client_commit + (MODIFIED_TREE_MARK if self.client_tree_modified else "")
 
     def shown_map(self):
         """La carte telle qu'on la lit : une carte d'instance (« 0979#000040 »)
@@ -93,8 +122,12 @@ class Player:
 
 
 PLAYER_FIELDS = ("char_id", "account_id", "name", "base_level", "job_level", "job", "group_id", "map",
-                 "x", "y", "party", "guild", "vending", "autotrade", "idle_s", "source_map")
+                 "x", "y", "party", "guild", "vending", "autotrade", "idle_s", "source_map",
+                 "moonlight_id", "client_verified", "client_commit", "client_tree_modified")
 SOURCE_MAP_FIELD = PLAYER_FIELDS.index("source_map")
+# Les formes de ligne connues : avant la carte source, avant le compte Moonlight, complète.
+ACCEPTED_FIELD_COUNTS = (SOURCE_MAP_FIELD, PLAYER_FIELDS.index("moonlight_id"), len(PLAYER_FIELDS))
+MODIFIED_TREE_MARK = " *"
 # Une carte d'instance se nomme « <numéro de carte>#<numéro d'instance> ».
 INSTANCE_MAP_SEPARATOR = "#"
 
@@ -116,6 +149,8 @@ COLUMNS = (
     ("state", "État", 150, lambda p: (p.autotrade, p.vending, p.idle_s)),
     ("group", "GM", 40, lambda p: p.group_id),
     ("ids", "CID / AID", 115, lambda p: p.char_id),
+    ("moonlight", "Moonlight ID", 90, lambda p: p.moonlight_id or 0),
+    ("client", "Client", 110, lambda p: (p.client_verified, p.client_commit, p.client_tree_modified)),
 )
 ROW_COLORS = {"gm": "#c8f", "away": "#888"}
 # Treeview.identify_column numérote les colonnes « #1 », « #2 »…
@@ -247,7 +282,8 @@ class PlayersWindow:
             if self.hide_shops_var.get() and p.autotrade:
                 continue
             haystack = text_key(" ".join((p.name, p.map, p.source_map, self.map_titles.title(p.real_map()),
-                                          p.guild, p.party, p.job)))
+                                          p.guild, p.party, p.job, p.client_commit,
+                                          str(p.moonlight_id or ""))))
             if needle and text_key(needle) not in haystack:
                 continue
             shown.append(p)
@@ -262,7 +298,8 @@ class PlayersWindow:
         self.tree.delete(*self.tree.get_children())
         for p in self._visible():
             values = (p.name, f"{p.base_level} / {p.job_level}", p.job, f"{p.shown_map()} {p.x},{p.y}",
-                      p.party, p.guild, p.state(), p.group_id or "", f"{p.char_id} / {p.account_id}")
+                      p.party, p.guild, p.state(), p.group_id or "", f"{p.char_id} / {p.account_id}",
+                      p.shown_moonlight_id(), p.client_version())
             tags = ("gm",) if p.group_id > 0 else ("away",) if p.autotrade else ()
             self.tree.insert("", "end", iid=str(p.char_id), values=values, tags=tags)
         keep = [i for i in selected if self.tree.exists(i)]
