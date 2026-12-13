@@ -155,11 +155,18 @@ et dans les fiches client :
 | `bPow`, `bSta`, `bSpl`, `bWis`, `bCon`, `bCrt` | `bStr`, `bVit`, `bInt`, `bInt`, `bDex`, `bLuk`, même valeur ; `bAllTraitStats` → `bAllStats`. Vaut aussi pour une condition : `readparam(bSta)` devient `readparam(bVit)`, et la fiche dit « base VIT » |
 | `bPAtk n` | `bonus2 bAddClass,Class_All,n` (1 P.ATK = +1 % de dégâts) |
 | `bSMatk n` | `bonus2 bMagicAddClass,Class_All,n` |
-| `bRes n` | `bNearAtkDef` et `bLongAtkDef` de round(80n/(n+400)), au moins 1 (formule de RES) |
-| `bMRes n` | `bMagicAtkDef`, même formule |
+| `bRes n` | `bonus3 bSubRace,RC_All,d,BF_WEAPON`, d = round(80n/(n+400)), au moins 1 (formule de RES) |
+| `bMRes n` | `bonus3 bSubRace,RC_All,d,BF_MAGIC`, même formule |
+| `bIgnoreResRaceRate`, `bIgnoreMResRaceRate` | retirés : les monstres n'ont plus de RES ni de MRES à ignorer |
 | `bCRate n`, `bHPlus n` | `bCritAtkRate n`, `bHealPower n` |
 
-Les fiches disent « Physical damage +n% », « Physical damage taken -n% »… La règle
+La RES ne passe pas par `bNearAtkDef`/`bLongAtkDef` : en pré-re, ces deux bonus réduisent
+AUSSI les dégâts magiques (`battle_calc_cardfix`, sous `#ifndef RENEWAL`), alors que la RES
+ne réduit que le coup physique. `bonus3 bSubRace,…,BF_WEAPON` (ou `BF_MAGIC`) borne la
+réduction à la nature du coup.
+
+Les fiches disent « Physical damage +n% », « Decreases physical damage taken from enemies
+of every race by n% »… La règle
 précédente (épisodes 18 et 19 : « les traits restent ») est abandonnée.
 
 ### 2 bis. Où vivent réellement les données de Moonlight

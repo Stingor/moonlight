@@ -44740,7 +44740,7 @@ Body:
             bonus bVit,2;
             if (.@g >= ENCHANTGRADE_B) {
                bonus2 bAddClass,Class_All,2;
-               bonus bNearAtkDef,4; bonus bLongAtkDef,4;
+               bonus3 bSubRace,RC_All,4,BF_WEAPON;
                if (.@g >= ENCHANTGRADE_A) {
                   bonus2 bAddClass,Class_All,7;
                }
@@ -44788,7 +44788,7 @@ Body:
             bonus bInt,2;
             if (.@g >= ENCHANTGRADE_B) {
                bonus2 bMagicAddClass,Class_All,3;
-               bonus bMagicAtkDef,4;
+               bonus3 bSubRace,RC_All,4,BF_MAGIC;
                if (.@g >= ENCHANTGRADE_A) {
                   bonus2 bMagicAddClass,Class_All,7;
                }
@@ -45302,17 +45302,17 @@ Body:
       if (.@g >= ENCHANTGRADE_D) {
          bonus bDef,5*(.@r/2);
          bonus bHealPower2,2*(.@r/2);
-         bonus bNearAtkDef,80*((.@r/4))/(((.@r/4))+400); bonus bLongAtkDef,80*((.@r/4))/(((.@r/4))+400);
+         bonus3 bSubRace,RC_All,80*((.@r/4))/(((.@r/4))+400),BF_WEAPON;
          if (.@g >= ENCHANTGRADE_C) {
             bonus bDef,7*(.@r/2);
             bonus bHealPower2,3*(.@r/2);
-            bonus bNearAtkDef,80*(2*(.@r/4))/((2*(.@r/4))+400); bonus bLongAtkDef,80*(2*(.@r/4))/((2*(.@r/4))+400);
+            bonus3 bSubRace,RC_All,80*(2*(.@r/4))/((2*(.@r/4))+400),BF_WEAPON;
             if (.@g >= ENCHANTGRADE_B) {
                bonus bMaxHPrate,(.@r/3);
-               bonus bNearAtkDef,80*(3*(.@r/4))/((3*(.@r/4))+400); bonus bLongAtkDef,80*(3*(.@r/4))/((3*(.@r/4))+400);
+               bonus3 bSubRace,RC_All,80*(3*(.@r/4))/((3*(.@r/4))+400),BF_WEAPON;
                if (.@g >= ENCHANTGRADE_A) {
                   bonus bMaxHPrate,2*(.@r/3);
-                  bonus bNearAtkDef,80*(4*(.@r/4))/((4*(.@r/4))+400); bonus bLongAtkDef,80*(4*(.@r/4))/((4*(.@r/4))+400);
+                  bonus3 bSubRace,RC_All,80*(4*(.@r/4))/((4*(.@r/4))+400),BF_WEAPON;
                }
             }
          }
@@ -45506,18 +45506,18 @@ Body:
       if (.@g >= ENCHANTGRADE_D) {
          bonus bSPrecovRate,2*(.@r/2);
          bonus bHealPower,(.@r/2);
-         bonus bMagicAtkDef,80*((.@r/3))/(((.@r/3))+400);
+         bonus3 bSubRace,RC_All,80*((.@r/3))/(((.@r/3))+400),BF_MAGIC;
          if (.@g >= ENCHANTGRADE_C) {
             bonus bSPrecovRate,3*(.@r/2);
             bonus bHealPower,2*(.@r/2);
-            bonus bMagicAtkDef,80*(2*(.@r/3))/((2*(.@r/3))+400);
+            bonus3 bSubRace,RC_All,80*(2*(.@r/3))/((2*(.@r/3))+400),BF_MAGIC;
             if (.@g >= ENCHANTGRADE_B) {
                bonus bMaxSPrate,(.@r/2);
-               bonus bMagicAtkDef,80*(2*(.@r/3))/((2*(.@r/3))+400);
+               bonus3 bSubRace,RC_All,80*(2*(.@r/3))/((2*(.@r/3))+400),BF_MAGIC;
                bonus bHealPower,2*(.@r/4);
                if (.@g >= ENCHANTGRADE_A) {
                   bonus bMaxSPrate,2*(.@r/2);
-                  bonus bMagicAtkDef,80*(3*(.@r/3))/((3*(.@r/3))+400);
+                  bonus3 bSubRace,RC_All,80*(3*(.@r/3))/((3*(.@r/3))+400),BF_MAGIC;
                   bonus bHealPower,3*(.@r/4);
                }
             }
@@ -45574,7 +45574,7 @@ Body:
       NoAuction: true
     Script: |
       bonus bMaxHPrate,7;
-      bonus bNearAtkDef,1; bonus bLongAtkDef,1;
+      bonus3 bSubRace,RC_All,1,BF_WEAPON;
   - Id: 490134
     AegisName: Signet_Of_Con_Star
     Name: Concentration Signet of Star [1]
@@ -46229,7 +46229,8 @@ Body:
             bonus bInt,2;
             bonus bDex,2;
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 470196
     AegisName: Glacier_Boots
@@ -46265,7 +46266,8 @@ Body:
             bonus bStr,2;
             bonus bDex,2;
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 460040
     AegisName: Glacier_Guard
@@ -46283,8 +46285,8 @@ Body:
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
-      bonus bMagicAtkDef,3;
-      bonus bNearAtkDef,3; bonus bLongAtkDef,3;
+      bonus3 bSubRace,RC_All,3,BF_MAGIC;
+      bonus3 bSubRace,RC_All,3,BF_WEAPON;
       if (.@r>=7) {
          bonus bAspdRate,15;
          if (.@r>=9) {
@@ -46300,7 +46302,8 @@ Body:
             bonus2 bAddClass,Class_All,2;
             bonus2 bMagicAddClass,Class_All,2;
          }
-         bonus bNearAtkDef,2; bonus bLongAtkDef,2;
+         bonus3 bSubRace,RC_All,2,BF_WEAPON;
+         bonus3 bSubRace,RC_All,2,BF_MAGIC;
       }
   - Id: 490225
     AegisName: Amulet_Of_Groza
@@ -46673,7 +46676,8 @@ Body:
                bonus bDex,5;
             }
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 480346
     AegisName: Season_Hood_Summer
@@ -46716,7 +46720,8 @@ Body:
                bonus bDex,5;
             }
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 480347
     AegisName: Season_Hood_Autumn
@@ -46760,7 +46765,8 @@ Body:
                bonus bDex,5;
             }
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 480348
     AegisName: Season_Hood_Winter
@@ -46806,7 +46812,8 @@ Body:
                bonus bLuk,3;
             }
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 490483
     AegisName: Signet_Of_Spring
@@ -46937,7 +46944,8 @@ Body:
                bonus bDex,5;
             }
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 480350
     AegisName: Circul_Of_Life_Summer
@@ -46987,7 +46995,8 @@ Body:
                bonus bDex,5;
             }
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 480351
     AegisName: Circul_Of_Life_Autumn
@@ -47038,7 +47047,8 @@ Body:
                bonus bDex,5;
             }
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   - Id: 480352
     AegisName: Circul_Of_Life_Winter
@@ -47091,7 +47101,8 @@ Body:
                bonus bLuk,5;
             }
          }
-         bonus bNearAtkDef,5; bonus bLongAtkDef,5;
+         bonus3 bSubRace,RC_All,5,BF_WEAPON;
+         bonus3 bSubRace,RC_All,5,BF_MAGIC;
       }
   # EDDA La Chute de Glast Heim : contenu des boites Antiquity (102550 / 102551).
   - Id: 20963

@@ -12162,7 +12162,7 @@ Body:
       DropEffect: CLIENT
     Script: |
       bonus bDef,-1;
-      bonus bNearAtkDef,3; bonus bLongAtkDef,3;
+      bonus3 bSubRace,RC_All,3,BF_WEAPON;
       bonus2 bSubEle,Ele_Earth,15;
       bonus2 bSubRace,RC_Insect,15;
       bonus2 bSubSize,Size_Small,15;
@@ -12214,7 +12214,7 @@ Body:
       DropEffect: CLIENT
     Script: |
       bonus bDef,2;
-      bonus bNearAtkDef,9; bonus bLongAtkDef,9;
+      bonus3 bSubRace,RC_All,9,BF_WEAPON;
       if (getallrefine() < 24) {
         bonus bMaxHPrate,-30;
         bonus2 bAddClass,Class_All,-10;
@@ -12226,10 +12226,10 @@ Body:
         bonus bMatkRate,10;
       }
       if (getequipid(EQI_ARMOR) == 450270 || getequipid(EQI_ARMOR) == 450271) {
-        bonus bNearAtkDef,9; bonus bLongAtkDef,9;
+        bonus3 bSubRace,RC_All,9,BF_WEAPON;
       }
       if (getequiparmorlv() == 2) {
-         bonus bNearAtkDef,9; bonus bLongAtkDef,9;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
       }
   - Id: 300377
     AegisName: Ultra_Limacina_Card
@@ -12283,7 +12283,8 @@ Body:
       .@rate = (getallrefine() < 24) ? -25 : 25;
       bonus2 bSubSize,Size_All,.@rate;
       if (getequiparmorlv() == 2) {
-         bonus bNearAtkDef,9; bonus bLongAtkDef,9;
+         bonus3 bSubRace,RC_All,9,BF_WEAPON;
+         bonus3 bSubRace,RC_All,9,BF_MAGIC;
       }
   - Id: 300380
     AegisName: E_Inter_Rgan_Card
@@ -12556,7 +12557,7 @@ Body:
       bonus2 bMagicAddEle,Ele_Ghost,-25;
       bonus2 bMagicAddEle,Ele_Holy,-25;
       bonus2 bMagicAddEle,Ele_Dark,-25;
-      bonus bNearAtkDef,80*(5*.@r)/((5*.@r)+400); bonus bLongAtkDef,80*(5*.@r)/((5*.@r)+400);
+      bonus3 bSubRace,RC_All,80*(5*.@r)/((5*.@r)+400),BF_WEAPON;
       if (.@r>=7) {
          bonus2 bAddEle,Ele_Water,25;
          bonus2 bAddEle,Ele_Wind,25;

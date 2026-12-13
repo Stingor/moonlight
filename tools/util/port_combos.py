@@ -193,17 +193,19 @@ def traits(script, notes):
         if n:
             notes.append(f"{a} -> {b},Class_All")
 
-    def res(m, kinds):
+    # bNearAtkDef/bLongAtkDef reduisent AUSSI la magie en pre-re : la RES devient
+    # une reduction limitee au coup physique (BF_WEAPON), la MRES au magique.
+    def res(m, attack):
         v = m.group(1)
         if not v.isdigit():
             notes.append(f"{m.group(0)} : valeur calculee, a convertir a la main")
             return m.group(0)
         n = int(v)
         d = max(1, round(80 * n / (n + 400)))
-        notes.append(f"{m.group(0)[:-1]} -> {'/'.join(kinds)} {d}")
-        return " ".join(f"bonus {k},{d};" for k in kinds)
-    script = re.sub(r"\bbonus bRes,([^;]+);", lambda m: res(m, ["bNearAtkDef", "bLongAtkDef"]), script)
-    script = re.sub(r"\bbonus bMRes,([^;]+);", lambda m: res(m, ["bMagicAtkDef"]), script)
+        notes.append(f"{m.group(0)[:-1]} -> bSubRace,RC_All,{d},{attack}")
+        return f"bonus3 bSubRace,RC_All,{d},{attack};"
+    script = re.sub(r"\bbonus bRes,([^;]+);", lambda m: res(m, "BF_WEAPON"), script, flags=re.I)
+    script = re.sub(r"\bbonus bMRes,([^;]+);", lambda m: res(m, "BF_MAGIC"), script, flags=re.I)
     return script
 
 

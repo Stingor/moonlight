@@ -9281,7 +9281,7 @@ Body:
           - Star_Armor_Of_Sta
     Script: |
       bonus bMaxHPrate,5;
-      bonus bNearAtkDef,1; bonus bLongAtkDef,1;
+      bonus3 bSubRace,RC_All,1,BF_WEAPON;
   - Combos:
       - Combo:
           - Signet_Of_Con_Star
