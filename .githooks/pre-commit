@@ -3,6 +3,18 @@
 # une erreur refuse le commit, d'où qu'il parte (VSCode, terminal,
 # MoonlightAdmin). Actif là où `git config core.hooksPath .githooks` est posé.
 # Passer outre : git commit --no-verify.
+
+# npc/ est gelé : le serveur charge la copie sous moon/. Écrit en shell pour
+# ne pas dépendre de python3. Levée du joueur : MOONLIGHT_NPC_DEGEL=1.
+frozen=$(git diff --cached --name-only --no-renames -- npc/)
+if [ -n "$frozen" ] && [ "$MOONLIGHT_NPC_DEGEL" != "1" ]; then
+	echo "pre-commit : npc/ est gelé, ce commit y touche :" >&2
+	echo "$frozen" | sed 's/^/  /' >&2
+	echo "Le serveur charge la copie sous moon/ : c'est elle qu'on modifie." >&2
+	echo "Retirer de l'index : git restore --staged -- npc/" >&2
+	exit 1
+fi
+
 check=tools/npc_check.py
 [ -f "$check" ] || exit 0
 if ! command -v python3 >/dev/null 2>&1; then
