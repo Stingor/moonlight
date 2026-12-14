@@ -2545,12 +2545,12 @@ Body:
       - Item: C_Blue_Strong_Hair  # Id: 31613 | ViewID = 1858
       - Item: C_Lady_Tanee_TW  # Id: 31617 | ViewID = 1815
       - Item: C_DancingButterfly_TW  # Id: 31618 | ViewID = 1816
-      - Item: C_Magic_Inheritor_TW  # Id: 31619 | ViewID = 1817
+      # - Item: C_Magic_Inheritor_TW  # Id: 31619 | ViewID = 1817 -- retiré : même dessin que 20325 Little Aquarium : son sprite n'existe dans aucun GRF, celui livré en est une copie
       - Item: C_Snow_Fox_TW  # Id: 31620 | ViewID = 1818
-      - Item: C_HappyMargay_TW  # Id: 31621 | ViewID = 1819
+      # - Item: C_HappyMargay_TW  # Id: 31621 | ViewID = 1819 -- retiré : même dessin que 31300 Warm Cat Muffler : son sprite n'existe dans aucun GRF, celui livré en est une copie
         Price: 10
-      - Item: C_LostTime_TW  # Id: 31622 | ViewID = 1820
-      - Item: C_RomanticRose_TW  # Id: 31623 | ViewID = 1821
+      # - Item: C_LostTime_TW  # Id: 31622 | ViewID = 1820 -- retiré : même dessin que 31596 Spider Seduction : son sprite n'existe dans aucun GRF, celui livré en est une copie
+      # - Item: C_RomanticRose_TW  # Id: 31623 | ViewID = 1821 -- retiré : même dessin que 20285 Dancing Fallen Sakura : son sprite n'existe dans aucun GRF, celui livré en est une copie
       - Item: C_FluffyWing_TW  # Id: 31626 | ViewID = 1826
       - Item: C_Red_Hood  # Id: 31662 | ViewID = 839
       - Item: C_Pig_Girl_TW  # Id: 31678 | ViewID = 1871
@@ -3642,7 +3642,7 @@ Body:
       - Item: C_711_Headphone  # Id: 19933 | ViewID = 1131
       - Item: C_Orc_Hero_Helm  # Id: 20385 | ViewID = 178
       - Item: C_New_Year_Shine  # Id: 20439 | HatEffect = 20
-      - Item: C_2018_RTC_Cape_TW  # Id: 20523 | ViewID = 28
+      # - Item: C_2018_RTC_Cape_TW  # Id: 20523 | ViewID = 28 -- retiré : même dessin que 31917 Glory Flag (Red), gardé à sa place
       - Item: C_PinkButterfly_Wing_T  # Id: 20533 | ViewID = 38
       # - Item: C_CherryFesRibbon_TW  # Id: 20539 | ViewID = 40 -- affiche des ailes pas un ribbon, de plus pas de ressources client
       # - Item: C_BlackBearBackpack_TW  # Id: 20542 | ViewID = 43 -- affiche le mauvais sprite, il affiche un backpack poring et n'as pas de ressource client
@@ -3872,7 +3872,7 @@ Body:
       - Item: C_ML_2017RTC2nd  # Id: 2001648 | ViewID = 1648
       - Item: C_ML_2017RTC3rd  # Id: 2001649 | ViewID = 1649
       - Item: C_ML_C_Qixi_Hairband  # Id: 2001780 | ViewID = 1780
-      - Item: C_ML_HeartAngel  # Id: 2001824 | ViewID = 1824
+      # - Item: C_ML_HeartAngel  # Id: 2001824 | ViewID = 1824 -- retiré : même dessin que 20349 Flying Galapago : son sprite n'existe dans aucun GRF, celui livré en est une copie
       # - Item: C_ML_2019RTC1ST_TW  # Id: 2001902 | ViewID = 1902 - n'affiche rien
       # - Item: C_ML_2019RTC2ST_TW  # Id: 2001903 | ViewID = 1903 - n'affiche rien
       # - Item: C_ML_2019RTC3ST_TW  # Id: 2001904 | ViewID = 1904 - n'affiche rien
