@@ -8,7 +8,8 @@
 //= docs/episodes/ogh_mode_defi.md.
 //=
 //= Entree : Oscar a glast_01 143,288, niveau 170, Old Glast Heim
-//= Advanced fini (quete 12339). Cooldown : quete 12494 (23 h).
+//= Advanced fini par un personnage du COMPTE (quete 12339,
+//= #OGH_HARD_CLEAR). Cooldown : quete 12494 (23 h).
 //= Niveau de contamination 1 a 10, debloque par le nombre de
 //= victoires du COMPTE (#OGHCM_CLEARS), toutes ses victoires
 //= additionnees ; l'officiel compte par personnage.
@@ -131,8 +132,14 @@ function	script	F_OGHCM_Scale	{
 // s'ajoutent a celui du compte a la premiere connexion du
 // personnage, puis sa variable est videe pour ne compter qu'une fois.
 // L'achievement 129021 reste par personnage.
+// De meme, un personnage qui a fini Old Glast Heim (12321) ou sa
+// version Hard (12339) debloque l'etape suivante pour tout le compte.
 -	script	#oghcm_clears	FAKE_NPC,{
 OnPCLoginEvent:
+	if( !#OGH_NORMAL_CLEAR && isbegin_quest(12321) == 2 )
+		#OGH_NORMAL_CLEAR = 1;
+	if( !#OGH_HARD_CLEAR && isbegin_quest(12339) == 2 )
+		#OGH_HARD_CLEAR = 1;
 	if( OGHCM_CLEARS > 0 ) {
 		#OGHCM_CLEARS += OGHCM_CLEARS;
 		OGHCM_CLEARS = 0;
@@ -163,7 +170,7 @@ glast_01,143,288,5	script	Oscar#oghcm	4_ED_OSCAR,{
 		mes "This place is too dangerous. Come back when you reach ^0000FFlevel 170^000000.";
 		close3;
 	}
-	if( !.@staff && isbegin_quest(12339) != 2 ) {
+	if( !.@staff && isbegin_quest(12339) != 2 && !#OGH_HARD_CLEAR ) {
 		mes "[Oscar]";
 		mes "You should first prove yourself in ^0000FFOld Glast Heim Advanced^000000, with the other Hugin.";
 		close3;
@@ -238,7 +245,7 @@ glast_01,143,288,5	script	Oscar#oghcm	4_ED_OSCAR,{
 	close3;
 
 OnInit:
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 170 && isbegin_quest(12339) == 2 && checkquest(12494,PLAYTIME) == -1" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "BaseLevel >= 170 && (isbegin_quest(12339) == 2 || #OGH_HARD_CLEAR) && checkquest(12494,PLAYTIME) == -1" );
 	end;
 }
 

@@ -560,8 +560,8 @@ L_InstMenu:
 				.@md_name$ = "Old Glast Heim Hard";
 				.@questid1 = 12334; // Trace of Time Travel (Hard)
 				.@questid2 = 12336; // Corrupted Soul Hunt (Hard)
-				// Mêmes conditions qu'Another Hugin : niveau 160 et Time Conqueror (12321) achevée.
-				if( BaseLevel < 160 || isbegin_quest(12321) != 2 ) {
+				// Mêmes conditions qu'Another Hugin : niveau 160 et Time Conqueror (12321) achevée par un personnage du compte.
+				if( BaseLevel < 160 || (isbegin_quest(12321) != 2 && !#OGH_NORMAL_CLEAR) ) {
 					clear;
 					mes .@npc_name$;
 					mes "^0000ff" + .@md_name$ + "^000000 demande le niveau 160 et la fin d'Old Glast Heim (quête Time Conqueror).";

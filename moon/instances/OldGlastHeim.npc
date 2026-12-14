@@ -1631,6 +1631,7 @@ OnTimer10000:
 		if (isbegin_quest(12321) == 0) {
 			setquest 12321;// Time Conqueror
 			completequest 12321;
+			#OGH_NORMAL_CLEAR = 1;// debloque Old Glast Heim Hard pour tout le compte
 			getitem 6607,5;// Temporal_Crystal
 			getitem 6608,5;// Coagulated_Spell
 			getexp 350000,350000;

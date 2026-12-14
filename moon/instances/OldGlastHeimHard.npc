@@ -21,7 +21,8 @@ glast_01,179,283,5	script	Another Hugin#ogh_hard	4_M_SAGE_C,{
 		mes "Maybe, level 160.";
 		close;
 	}
-	if(isbegin_quest(12321) != 2){
+	// Old Glast Heim fini par un personnage du compte (Time Conqueror, 12321).
+	if(isbegin_quest(12321) != 2 && !#OGH_NORMAL_CLEAR){
 		mes "[ Another Hugin ]";
 		mes "...";
 		next;
@@ -1698,6 +1699,7 @@ OnTimer10000:
 		if (isbegin_quest(12339) == 0) {
 			setquest 12339;// Time Conqueror
 			completequest 12339;
+			#OGH_HARD_CLEAR = 1;// debloque le mode defi pour tout le compte
 			getitem 6607,5;// Temporal_Crystal
 			getitem 6755,1;// Contaminated_Magic
 			getexp 700000,700000;
