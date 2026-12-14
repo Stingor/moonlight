@@ -10,7 +10,8 @@
 //= Entree : Oscar a glast_01 143,288, niveau 170, Old Glast Heim
 //= Advanced fini (quete 12339). Cooldown : quete 12494 (23 h).
 //= Niveau de contamination 1 a 10, debloque par le nombre de
-//= victoires du personnage (OGHCM_CLEARS), comme l'officiel.
+//= victoires du COMPTE (#OGHCM_CLEARS), toutes ses victoires
+//= additionnees ; l'officiel compte par personnage.
 //= Le niveau multiplie PV et degats des monstres (x1 a x3,33) ;
 //= il remplace le mode HM pour cette instance.
 //============================================================
@@ -124,6 +125,22 @@ function	script	F_OGHCM_Scale	{
 }
 
 //------------------------------------------------------------
+// Report des victoires de personnage sur le compteur du compte
+//------------------------------------------------------------
+// Les victoires gagnees quand le compteur etait par personnage
+// s'ajoutent a celui du compte a la premiere connexion du
+// personnage, puis sa variable est videe pour ne compter qu'une fois.
+// L'achievement 129021 reste par personnage.
+-	script	#oghcm_clears	FAKE_NPC,{
+OnPCLoginEvent:
+	if( OGHCM_CLEARS > 0 ) {
+		#OGHCM_CLEARS += OGHCM_CLEARS;
+		OGHCM_CLEARS = 0;
+	}
+	end;
+}
+
+//------------------------------------------------------------
 // Entree : Oscar a Glast Heim
 //------------------------------------------------------------
 glast_01,143,288,5	script	Oscar#oghcm	4_ED_OSCAR,{
@@ -163,12 +180,12 @@ glast_01,143,288,5	script	Oscar#oghcm	4_ED_OSCAR,{
 		erasequest 12494;
 		break;
 	}
-	.@clears = OGHCM_CLEARS;
+	.@clears = #OGHCM_CLEARS;
 	.@max = callfunc("F_OGHCM_MaxLevel",.@clears);
 	if( .@staff )
 		.@max = 10;
 	mes "[Oscar]";
-	mes "Challenges cleared: ^0000FF" + .@clears + "^000000.";
+	mes "Challenges cleared on this account: ^0000FF" + .@clears + "^000000.";
 	mes "Highest contamination level you can face: ^0000FF" + .@max + "^000000.";
 	next;
 	.@party_id = getcharid(1);
@@ -292,7 +309,7 @@ OnSplit:
 		mes "Your party leader decides how deep we go.";
 		close3;
 	}
-	.@max = callfunc("F_OGHCM_MaxLevel",OGHCM_CLEARS);
+	.@max = callfunc("F_OGHCM_MaxLevel",#OGHCM_CLEARS);
 	if( getgroupid() >= 99 )
 		.@max = 10;
 	// Dialogue officiel (video kRO/iRO, releve le 2026-11-10).
@@ -954,7 +971,7 @@ S_Drop:
 	getitem 25864, .@n;
 	if( .@l >= 8 )
 		getitem 25866, 1;
-	OGHCM_CLEARS++;
+	#OGHCM_CLEARS++;
 	achievementupdate(129021, ACHIEVEINFO_COUNT1, achievementinfo(129021, ACHIEVEINFO_COUNT1) + 1);
 	mes "[Oscar]";
 	mes "You purified contamination level ^0000FF" + .@l + "^000000. Take these ^0000FF" + .@n + " Sealed Temporal Circlet^000000.";
@@ -962,6 +979,6 @@ S_Drop:
 		mes "No root was allowed to explode: well done.";
 	if( !'resets )
 		mes "And you never let the phantom escape.";
-	mes "Challenges cleared: ^0000FF" + OGHCM_CLEARS + "^000000.";
+	mes "Challenges cleared on this account: ^0000FF" + #OGHCM_CLEARS + "^000000.";
 	close3;
 }

@@ -59,6 +59,12 @@ régénération (300 000 × niveau toutes les 2 s), les PV des épines, le nombr
 Corruption Root, les mécaniques supplémentaires (niveau 3+ : Max Pain, Grim Reaper ;
 niveau 9+ : Gradual Gravity, Circle Arena), et les récompenses.
 
+**Écart Moonlight (décision du 2026‑12‑14, demande d'un joueur)** : le compteur qui débloque
+les niveaux est **par compte** (`#OGHCM_CLEARS`) : toutes les victoires des personnages du
+compte s'additionnent, chacun gardant son propre cooldown de 23 h. Les victoires gagnées avant
+ce changement sont reportées à la première connexion de chaque personnage (`#oghcm_clears`).
+L'achievement 129021 reste par personnage.
+
 ## 3. Déroulé (annonce officielle, complété par les wikis)
 
 1. **Entrée.** Le chef choisit le niveau auprès d'Oscar.
