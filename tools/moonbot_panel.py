@@ -26,6 +26,7 @@ import json
 import queue
 import shlex
 import subprocess
+import sys
 import threading
 import time
 import tkinter as tk
@@ -60,6 +61,13 @@ NPC_LABEL_BY_STATE = {state: label for label, state in NPC_CHOICES}
 LOG_TAIL_LINES = 300
 SECONDS_PER_MINUTE = 60
 SECONDS_PER_HOUR = 3600
+# Zones de texte et toile, que le thème ttk de la console ne colore pas ;
+# les teintes sombres sont celles de DARK dans admin_gui.py.
+THEME_COLORS = {
+    False: {"bg": "SystemButtonFace" if sys.platform == "win32" else "#d9d9d9", "field": "white",
+            "fg": "black", "select": "#cce4f7"},
+    True: {"bg": "#2b2b2b", "field": "#1e1e1e", "fg": "#ddd", "select": "#2f5d8a"},
+}
 STATUS_COLORS = {"ok": "#2a2", "fail": "#c33", "warn": "#c80", "idle": "#888"}
 
 
@@ -105,6 +113,7 @@ class MoonbotWindow:
         self.ssh = ssh_window
         self._bind_copy_menu = bind_copy_menu
         self._results = queue.Queue()
+        self._dark = False
         self._config = None          # dernière réponse de « config »
         self._figures = {}           # notes d'identité éditées
         self._poll_job = None
@@ -208,14 +217,31 @@ class MoonbotWindow:
             self.tabs.select(int(self.settings.get(SETTINGS_SECTION, "onglet", "0")))
         except (ValueError, tk.TclError):
             pass
+        self._paint_theme()
         self.win.after(DRAIN_MS, self._drain)
+
+    # ---- thème ----------------------------------------------------------------
+    def set_theme(self, dark):
+        """Appelé par la console à chaque bascule clair/sombre : le thème ttk ne
+        touche pas les zones de texte ni la toile des Réglages."""
+        self._dark = dark
+        self._paint_theme()
+
+    def _paint_theme(self):
+        if self.win is None:
+            return
+        colors = THEME_COLORS[self._dark]
+        for widget in (self.prompt_text, self.detail, self.sandbox.context):
+            widget.configure(background=colors["field"], foreground=colors["fg"],
+                             insertbackground=colors["fg"], selectbackground=colors["select"])
+        self.tunables_canvas.configure(background=colors["bg"])
 
     def _build_header(self):
         head = ttk.LabelFrame(self.win, text="Sting-Bot")
         head.pack(fill="x", padx=6, pady=(6, 2))
         row = ttk.Frame(head)
         row.pack(fill="x", padx=4, pady=(4, 2))
-        self.service_lbl = tk.Label(row, text="● service : ?", foreground=STATUS_COLORS["idle"])
+        self.service_lbl = ttk.Label(row, text="● service : ?", foreground=STATUS_COLORS["idle"])
         self.service_lbl.pack(side="left")
         for action, confirm in START_ACTIONS:
             if action == "status":
@@ -230,7 +256,7 @@ class MoonbotWindow:
         spin.bind("<FocusOut>", lambda _e: self._poll_changed())
         spin.pack(side="left")
         ttk.Label(row, text="s").pack(side="left", padx=(2, 0))
-        self.facts_lbl = ttk.Label(head, text="", foreground="#666")
+        self.facts_lbl = ttk.Label(head, text="", foreground="#888")
         self.facts_lbl.pack(fill="x", padx=4)
 
         npc = ttk.Frame(head)
@@ -251,7 +277,7 @@ class MoonbotWindow:
         self.queue_lbl = ttk.Label(npc, text="file : ?")
         self.queue_lbl.pack(side="left", padx=(10, 2))
         ttk.Button(npc, text="Purger les erreurs", command=self._purge_errors).pack(side="left", padx=2)
-        self.message_lbl = tk.Label(head, text="", anchor="w")
+        self.message_lbl = ttk.Label(head, text="", anchor="w")
         self.message_lbl.pack(fill="x", padx=4, pady=(0, 2))
 
     def _poll_changed(self):
@@ -399,7 +425,7 @@ class MoonbotWindow:
         self.prompt_text.pack(fill="both", expand=True, padx=6, pady=2)
         self.prompt_text.bind("<<Modified>>", self._on_prompt_modified)
         self._bind_copy_menu(self.prompt_text)
-        self.prompt_info_lbl = tk.Label(tab, text="", anchor="w")
+        self.prompt_info_lbl = ttk.Label(tab, text="", anchor="w")
         self.prompt_info_lbl.pack(fill="x", padx=6, pady=(0, 4))
         self._saved_prompt = ""
         self._force_prompt = False
@@ -561,7 +587,7 @@ class MoonbotWindow:
     def _build_tunables_tab(self):
         outer = ttk.Frame(self.tabs)
         self.tabs.add(outer, text="Réglages")
-        canvas = tk.Canvas(outer, highlightthickness=0)
+        canvas = self.tunables_canvas = tk.Canvas(outer, highlightthickness=0)
         scroll = ttk.Scrollbar(outer, orient="vertical", command=canvas.yview)
         inner = ttk.Frame(canvas)
         inner.bind("<Configure>", lambda _e: canvas.configure(scrollregion=canvas.bbox("all")))
@@ -575,7 +601,7 @@ class MoonbotWindow:
         ttk.Button(bar, text="Enregistrer (pris à chaud)", command=self._save_tunables).pack(side="right")
         ttk.Button(bar, text="Annuler les modifications", command=self._revert_tunables).pack(side="right", padx=4)
         ttk.Button(bar, text="Tout aux défauts", command=self._defaults_tunables).pack(side="right")
-        self.tunables_lbl = tk.Label(bar, text="", anchor="w")
+        self.tunables_lbl = ttk.Label(bar, text="", anchor="w")
         self.tunables_lbl.pack(side="left", fill="x", expand=True)
 
         self.tunable_vars = {}

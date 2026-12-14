@@ -790,6 +790,7 @@ class AdminGUI:
                                 insertbackground="black")
         style.configure("Reload.TButton", font=self._small_font, padding=(2, 1))
         self.search_entry.configure(**entry_colors)
+        self.moonbot.set_theme(dark)
         self._update_search()  # re-apply the red "bad regex" background if needed
 
         c = LOG_COLORS[dark]
