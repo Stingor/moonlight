@@ -6,7 +6,7 @@
 | Date kRO | **2023‑03‑02** |
 | Arc | fin de la traque de Bagot — le labyrinthe du serpent |
 | Niveau kRO visé | **215+** |
-| État Moonlight | **mobs, C++, terrain, objets, quêtes et instances portés** depuis brHades (Capuche) (2026‑11‑18, non validés en jeu) ; tables client, Dim Glacier (D2a), cartes EP19/EP20 (D2b) et familiers Icewind (D2c) faits ; zone du Hall of Life (Jardin du Temps, donjons de terrain `for_dun01`/`for_dun02`) portée, **mais pas ses deux instances** (Lake of Fire, Hall of Life), voir § 5 |
+| État Moonlight | **mobs, C++, terrain, objets, quêtes et instances portés** depuis brHades (Capuche) (2026‑11‑18, non validés en jeu) ; tables client, Dim Glacier (D2a), cartes EP19/EP20 (D2b) et familiers Icewind (D2c) faits ; zone du Hall of Life (Jardin du Temps, donjons de terrain `for_dun01`/`for_dun02`) portée, et ses deux instances (Lake of Fire, Hall of Life) depuis le 2026‑11‑30, voir § 5 ; Immortal et Sticky Sea en hard mode Moonlight (2026‑12‑14) |
 
 Suite directe d'Issgard : on descend dans le canyon de glace ancien, on démasque les
 infiltrés (les faux soldats Iwin), on cherche l'entrée du repaire du serpent avant qu'un
@@ -93,7 +93,7 @@ issu. Aucune PR amont pour le 20 au 2026‑11‑17. Le même dépôt a aussi l'�
 | Quêtes | **lot E fait** (2026‑11‑18) : voir ci-dessous |
 | Instances | **lot F fait** (2026‑11‑18) : voir ci-dessous |
 | C++ | **lot B fait** (2026‑11‑17) : voir ci-dessous |
-| Hall of Life | zone de terrain **faite** (2026‑11‑18) ; instances Lake of Fire et Hall of Life **non portées** : voir § 5 |
+| Hall of Life | zone de terrain **faite** (2026‑11‑18) ; instances Lake of Fire et Hall of Life **faites** (2026‑11‑30, Lake of Fire refait le 2026‑12‑02) : voir § 5 |
 
 ### Lot A — mobs et compétences (porté le 2026‑11‑17, non validé en jeu)
 
@@ -225,7 +225,7 @@ changent pas, les scripts les citent. Constantes `INST_*` régénérées.
 | Lasgand (Immortal) | brHades retouche ses stats par `setunitdata` : `UMOB_MATK`, que le pre-re n'a pas (le `setunitdata` échouerait et couperait le script d'apparition), DEF 527/700 et MDEF 286/400, qui en pre-re annuleraient tout dégât physique, `UMOB_RES` et `UMOB_MRES` (traits renewal). **Facile** : les stats de `re_to_prere_mob.py` (DEF 65, MDEF 44, MATK naturelle 3 296–6 156, l'ordre des 4 000 de brHades). **Difficile** : DEF 77 (plafond du convertisseur) et MATK ×1,75 (5 768–10 773), le rapport 7 000/4 000 de brHades. **Vision** : MATK ×7,5 (24 720–46 170), le rapport 30 000/4 000 |
 | Mapflags | ceux de brHades **sans `nobranch`** (inversé sur Moonlight) : `nomemo`, `nosave`, `nowarp`, `nowarpto`, `noteleport`, `monster_noteleport`, `noicewall`, `partylock`, `restricted 6` sur les sept cartes, `nomobloot` sur `1@twig` |
 | `map_drops` | Fallen Angel (`1@slug`), Lasgand et ses deux coffres (`1@twbs`) : minerais, cristaux et extrait EP19/EP20, `Ep20_Angels_Tail`, `C_Serpent_Shadow`. Retirés : `EP19_S_F_1_Extract` et `EP19_Gla_Extract` (déjà écartés des coffres du 19) et les six `D_Glacier_*` (D2) |
-| `NPC_SEEDTRAP` | non implémentée chez brHades non plus : le piège de la Vision ne fait rien |
+| `NPC_SEEDTRAP` | absente de brHades, qui laissait le cinquième des tirages de la Vision sans effet ; implémentée chez nous pour Rigel (Hall of Life, 2026‑11‑30). Depuis le 2026‑12‑14 (non validé en jeu), la Vision la lance au niveau 3 sous un joueur vivant tiré au hasard : la graine éclate une seconde plus tard, dégâts fixes et recul. Tirage toutes les 2 s : Ground Drive 55 %, Storm Gust 25 %, Seed Trap 20 % |
 | Warp agent | Instance > Immortal et Sticky Sea, qui envoient près de leur PNJ d'entrée ; les quatre autres ne se jouent que dans la chaîne |
 | Hard mode | Immortal et Sticky Sea (2026‑12‑14, non validé en jeu), comme Simulation Battle. Le PNJ d'entrée fait choisir la difficulté Moonlight au chef de groupe à la création, par `hardmode_menu` de `moon/func.npc` ; pour Immortal elle s'ajoute au mode normal ou difficile de l'instance. Lasgand, les Delicious Snail et le Fallen Angel apparaissent par `mobhm`. Les stats que le mode d'Immortal impose à Lasgand et à sa Vision passent par `HardStat`, qui leur applique la loi de `mobhm` (MATK × 3N plafonnée à 65 535, DEF et MDEF + N) ; la Vision, invulnérable, ne passe pas par `mobhm` et seule sa MATK suit la difficulté. Les 80 Cocopo d'ambiance de `1@slug` (1 PV, passifs) et les deux coffres de Lasgand restent hors difficulté. Expérience de base × N sur les deux cartes. Dès 2, la remise du jour donne en plus N millions de zeny, de quoi porter ses objets à N fois (moustaches de Cocopo, cristaux de Nyar) et, dès 7, un Mystical Card Album ; la remise pose elle-même le délai ou efface la chasse, donc la récompense ne se touche qu'une fois |
 
@@ -317,13 +317,13 @@ lot se valide au boot du serveur avant le suivant.
 | **F — Instances** | 7 entrées `instance_db`, 6 scripts | Id libres côté Moonlight ; Warp Agent (enum généré depuis `instance_db.yml`) ; hard mode |
 | **G — Client** | tables moonclient (quêtes, réputation, objets) | fait le 2026‑11‑18 ; cutins à vérifier dans les GRF |
 
-## 5. Hall of Life (zone de terrain portée le 2026‑11‑18, non validée en jeu ; instances non portées)
+## 5. Hall of Life (zone de terrain portée le 2026‑11‑18, instances le 2026‑11‑30)
 
 Le donjon de terrain (`for_dun01`, `for_dun02`) et le **Jardin du Temps** (`t_garden`), qui y donne
 accès par la barrière dimensionnelle de `xmas_fild01` (niveau 250). Source : `npc/re`
 (Atemo), `db/re`.
 
-**Les deux instances du Jardin ne sont pas portées.** Il s'agit de **Lake of Fire**
+**Les deux instances du Jardin** n'ont pas de source dans rAthena. Il s'agit de **Lake of Fire**
 (`1@f_lake`, une bête divine de saison, entrée quotidienne) et de **Hall of Life** en
 instance (`1@ba_go`, Rigel, clé `MD_Hol_Key`, barrière à 20 niveaux, récompense
 hebdomadaire). rAthena amont n'a ni entrée `instance_db` ni script pour elles. Les
@@ -376,9 +376,9 @@ Branches (§12), écrites le 2026‑11‑18 : les 32 `SPIRIT_*` de terrain dans
 | | |
 |---|---|
 | Intérêt | **élevé** — la suite directe d'Issgard, complète, du même auteur que la conversion du 19 |
-| Porté | lots A à G, sous-lots D2a à D2c, zone de terrain du Hall of Life (2026‑11‑17 et 18) ; chargement sans erreur ni avertissement, 74 cutin présentes dans les GRF |
+| Porté | lots A à G, sous-lots D2a à D2c, zone de terrain du Hall of Life (2026‑11‑17 et 18) ; chargement sans erreur ni avertissement, 74 cutin présentes dans les GRF. Instances Lake of Fire et Hall of Life (2026‑11‑30), hard mode d'Immortal et de Sticky Sea (2026‑12‑14) |
 | Choix Moonlight | `Aquila_Card`, `Snow_Angel_Card`, `Rgan_Chief_Clean_Card` n'ont aucun drop amont (ni db/re, ni brHades) : 0,01 % protégé du vol sur Aquila (`EP19_MD_AQUILA`, Crash d'aéronef), le Chef Nettoyeur (`jor_root3`) et Snowstorm Angel (`jor_back4`), et rangées aux albums magique et MVP (2026‑11‑18) |
-| Reste à faire | validation en jeu (rien n'est testé) ; taux des matériaux du Hall of Life ; instances Lake of Fire et Hall of Life (§ 5) |
+| Reste à faire | validation en jeu de bout en bout (chaîne principale, instances de la chaîne, hard mode) ; taux des matériaux du Hall of Life ; licence des parties de Lake of Fire reprises de crazyarashi (« don't redistribute ») |
 
 ## Sources
 

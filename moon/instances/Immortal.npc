@@ -12,7 +12,6 @@
 //--- Instance Immortal from Episode 20 (daily quest)
 // Todo:
 // - The icon must indicate a boss type but not an mvp type on Vision unlike on Lasgand
-// - The skill NPC_SEEDTRAP need to be implemented
 //===== Changelogs: ==========================================
 //= 1.0 First version. [Capuche]
 //============================================================
@@ -314,7 +313,7 @@ OnInstanceInit:
 	// easy mode
 	'heaven_vision_rate[1] = 55;	// NPC_GROUNDDRIVE
 	'storm_vision_rate[1] = 25;		// WZ_STORMGUST
-	'trap_vision_rate[1] = 20;		// (for now since NPC_SEEDTRAP not implemented nothing happen)
+	'trap_vision_rate[1] = 20;		// NPC_SEEDTRAP
 	'empty_vision_rate[1] = 0;
 
 	// hard mode
@@ -911,10 +910,21 @@ S_Skills:
 	}
 	else if (.@r < 'storm_vision_rate['game_mode]) {	// WZ_STORMGUST
 		getunitdata 'vision_gid, .@data_A;
-		unitskillusepos 'vision_gid,"WZ_STORMGUST", 'storm_vision_level['game_mode], (.@data_A[UMOB_X] + .@x), (.@data_A[UMOB_Y] + .@y), -50, false, 0, true;
+		unitskillusepos 'vision_gid,"WZ_STORMGUST", 'storm_vision_level['game_mode], .@data_A[UMOB_X], .@data_A[UMOB_Y], -50, false, 0, true;
 	}
-	// else if (.@r < 100) {	// should be NPC_SEEDTRAP (not implemented, unknown effect)
-		// unknown skill effect
-	// }
+	else if (.@r < 'trap_vision_rate['game_mode]) {	// NPC_SEEDTRAP
+		// La graine tombe sous un joueur vivant tiré au hasard et éclate une seconde plus tard :
+		// qui reste dessus prend les dégâts et le recul.
+		.@pc_count = getmapunits(BL_PC, 'map_twbs$, .@pc_gids);
+		for ( .@i = 0; .@i < .@pc_count; .@i++ ) {
+			if (!isdead(.@pc_gids[.@i]))
+				.@alive_gids[getarraysize(.@alive_gids)] = .@pc_gids[.@i];
+		}
+		.@alive_count = getarraysize(.@alive_gids);
+		if (.@alive_count > 0) {
+			getmapxy .@target_map$, .@target_x, .@target_y, BL_PC, .@alive_gids[rand(.@alive_count)];
+			unitskillusepos 'vision_gid,"NPC_SEEDTRAP", 'trap_vision_level['game_mode], .@target_x, .@target_y, -50, false, 0, true;
+		}
+	}
 	return;
 }
