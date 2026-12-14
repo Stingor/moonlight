@@ -91,7 +91,7 @@ L_VillesCmd:
 		"• Morocc",                "• Moscovia",     "• Niflheim",    "• Payon",
 		"• Prontera",              "• Rachel",       "• Rock Ridge",  "• Splendide",
 		"• Umbala",                "• Veins",        "• Juno",
-		"• Gray Wolf Village", "• Issgard";
+		"• Gray Wolf Village", "• Issgard", "• Lunaforma";
 	setarray .@vm$[0],
 		"gonryun",    "alberta",    "aldebaran", "amatsu",
 		"ayothaya",   "brasilis",   "comodo",    "dewata",
@@ -102,19 +102,19 @@ L_VillesCmd:
 		"morocc",     "moscovia",   "niflheim",  "payon",
 		"prontera",   "rachel",     "harboro1",  "splendide",
 		"umbala",     "veins",      "yuno",
-		"wolfvill", "icecastle";
+		"wolfvill", "icecastle", "jor_mbase";
 	setarray .@vx[0],
 		156,  50, 140, 200, 207, 195, 166, 200,
 		197, 167, 170,  65, 120,  96, 128, 135,
 		193, 158, 218, 148, 167, 144, 286, 136,
 		158, 224, 194, 177, 155, 128, 283, 200,
-		122, 196, 153, 152, 27;
+		122, 196, 153, 152, 27, 210;
 	setarray .@vy[0],
 		120, 240, 117, 110, 192, 215, 161, 174,
 		223, 194, 125, 200,  68, 145, 111, 202,
 		182,  92, 115, 131, 136, 240, 230,  91,
 		 93, 192, 186, 104, 182, 111, 212, 149,
-		138, 230, 123, 113, 123;
+		138, 230, 123, 113, 123, 190;
 	.@n = getarraysize(.@vn$);
 	.@sel$ = "";
 	// Un cafard en vadrouille se signale a cote du nom de sa ville : l'annonce
@@ -127,19 +127,23 @@ L_VillesCmd:
 	//   Gray Wolf Village : episode 18, etape 35, niveau 170, Est.
 	//   Issgard : episode 19, etape 7 (l'arrivee par l'aeronef), niveau 200,
 	//   le villageois du Loup Gris qui ouvre la chaine.
+	//   Lunaforma : episode 21, la fin du 20 (quete 18233), niveau 230, Diver Fapa
+	//   (jor_tail), qui y mene par l'ile aux ecailles et la barque.
 	if (ep18_main >= 35 && !##dun_open_wolfvill)
 		##dun_open_wolfvill = 1;
 	if (ep19_main >= 7 && !##dun_open_issgard)
 		##dun_open_issgard = 1;
-	setarray .@lock_map$[0], "wolfvill", "icecastle";
-	setarray .@lock_name$[0], "Gray Wolf Village", "Issgard";
-	setarray .@lock_lv[0], 170, 200;
-	setarray .@lock_open[0], ##dun_open_wolfvill, ##dun_open_issgard;
-	setarray .@lock_ep[0], 18, 19;
-	setarray .@lock_npc$[0], "Est", "Grey Wolf Villager";
-	setarray .@lock_npc_map$[0], "ba_in01", "wolfvill";
-	setarray .@lock_npc_x[0], 22, 221;
-	setarray .@lock_npc_y[0], 260, 81;
+	if (isbegin_quest(18233) == 2 && !##dun_open_lunaforma)
+		##dun_open_lunaforma = 1;
+	setarray .@lock_map$[0], "wolfvill", "icecastle", "jor_mbase";
+	setarray .@lock_name$[0], "Gray Wolf Village", "Issgard", "Lunaforma";
+	setarray .@lock_lv[0], 170, 200, 230;
+	setarray .@lock_open[0], ##dun_open_wolfvill, ##dun_open_issgard, ##dun_open_lunaforma;
+	setarray .@lock_ep[0], 18, 19, 21;
+	setarray .@lock_npc$[0], "Est", "Grey Wolf Villager", "Diver Fapa";
+	setarray .@lock_npc_map$[0], "ba_in01", "wolfvill", "jor_tail";
+	setarray .@lock_npc_x[0], 22, 221, 233;
+	setarray .@lock_npc_y[0], 260, 81, 41;
 	for (.@k = 0; .@k < getarraysize(.@lock_map$); .@k++)
 		.@lock_shut[.@k] = (getgroupid() < 99 && (BaseLevel < .@lock_lv[.@k] || !.@lock_open[.@k]));
 	for (.@i = 0; .@i < .@n; .@i++) {
@@ -2479,8 +2483,8 @@ OnInit:
 	setarray .wm_rud$[0], "sp_rudus", "sp_rudus2", "sp_rudus3", "sp_rudus4", "sp_os";
 	setarray .wm_nfd$[0], "nif_dun01", "nif_dun02";
 	setarray .wm_gwo$[0], "oz_dun01", "oz_dun02";
-	// Episode 21 : ordre lu par QuestDunMenu(5). Lunaforma et Alberta, les villes, n'y sont pas :
-	// on n'en sort encore que par les passages de la chaine.
+	// Episode 21 : ordre lu par QuestDunMenu(5). Lunaforma, la ville, est au menu des villes ;
+	// Alberta (jor_albe) se rejoint de Lunaforma en barque.
 	setarray .wm_lun$[0], "jor_raise1", "jor_raise2", "jor_base", "jor_tmple1", "jor_tmple2",
 		"jor_sklf1", "jor_sklf2";
 	setarray .wm_gwf$[0], "gw_fild01", "gw_fild02";
@@ -2951,6 +2955,10 @@ OnInit:
 	setarray .@navm$[479], "jor_raise1", "jor_raise2", "jor_base", "jor_tmple1", "jor_tmple2", "jor_sklf1", "jor_sklf2";
 	setarray .@navx[479], 276, 118, 240, 170, 24, 298, 24;
 	setarray .@navy[479], 386, 410, 46, 62, 173, 170, 173;
+	// Lunaforma, au menu des villes (episode 21).
+	setarray .@navm$[486], "jor_mbase";
+	setarray .@navx[486], 210;
+	setarray .@navy[486], 190;
 	// Les destinations que SEUL le menu des instances atteint, au bout de
 	// plusieurs sous-menus ("Se rendre sur place", puis l'entree) : declarees,
 	// elles faisaient passer le guidage par une salle d'instance au lieu des
@@ -3068,3 +3076,4 @@ lasagna,195,192,6	duplicate(warp_agent)	Warp Agent::warpa_lasa	4_F_01
 ggpro,28,35,6	duplicate(warp_agent)	Warp Agent::warpa_ggpro	4_F_01
 wolfvill,156,116,3	duplicate(warp_agent)	Warp Agent::warpa_wolfvill	4_F_01
 icecastle,30,121,1	duplicate(warp_agent)	Warp Agent::warpa_icecastle	4_F_01
+jor_mbase,213,192,3	duplicate(warp_agent)	Warp Agent::warpa_lunaforma	4_F_01

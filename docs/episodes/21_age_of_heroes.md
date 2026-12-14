@@ -6,7 +6,7 @@
 | Date kRO | **2024‑04‑03** (presse coréenne ; aucune annonce kRO retrouvée, année déduite) |
 | Arc | dans le passé, avant Rune-Midgard : la Résistance Gaebolg face au Serpent et à Tan |
 | Niveau kRO visé | **230+**, MVP de terrain au niveau 265 |
-| État Moonlight | **lots A, C et D portés** (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
+| État Moonlight | **lots A, C, D et E portés** (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges, quêtes et Lunaforma ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
 
 Suite directe du 20 : après la quête 18233 de *The Undying*, Diver Fapa (`jor_tail`
 233,41) envoie le joueur dans le passé. Lunaforma, la base de la Résistance Gaebolg,
@@ -223,6 +223,22 @@ ouvrent et ceux qu'ils tirent. `NPC_LOCKON_LASER` (son entrée `skill_db`) reste
 | Cartes de héros | `item_db_card.yml`, `item_db_etc.yml`, `item_db_usable.yml`, `item_group_db/ep21.yml`, `moon/barters.yml` | 17 cartes (300585 à 300601) aux noms de la source : leurs compétences de 4ᵉ classe passent par la table de `skills_classes_fermees.md`, étendue et validée le 2026‑12‑14 (une paire par carte dans la classe de base, **chaque remplacement acceptant l'arme de la compétence d'origine**, consigne du joueur : `LK_HEADCRUSH`, `ASC_METEORASSAULT`, `GS_TRACKING`, Rose Blossom en luth et fouet). 17 fragments (30 contre une carte, échange `EP21_STORE5`), noms de `db/re` corrigés ; boîte Past Heroes (`Yor_Card_P_Box`, `IG_YOR_CARD_P_BOX` de l'amont, taux égaux). Nadoyo (Spirit Handler, Doram) écartée avec son fragment et son échange |
 | Écartées | | récompenses des tablettes de runes `Rt_Ep21_*` (système absent ; celles du 19 et du 20 non plus) |
 | Contrôle | | chargement : 748 erreurs et 6 avertissements, comme avant |
+
+### Lot E — quêtes (porté le 2026‑12‑14, non validé en jeu)
+
+| Élément | Fichier | Détail |
+|---|---|---|
+| Quêtes | `db/import/quest_db.yml` | les **207** de `21_QUEST.yml` (195) et `Quest_DB_yorscalp.yml` (12), Id 8882 à 24049, aucune collision avec `db/pre-re` ni l'import ; trois titres « Wait: … » mis entre guillemets (YAML invalide) ; champs tous lus par notre serveur (`Targets`, `Location`, `MapName`, `TimeLimit`) |
+| Script | `moon/rathena/quests/quests_21.npc` | `21_Heroes_Age.c` de hayakawakaki (18 800 lignes, 575 PNJ), en cp1252 et CRLF, chargé après les quêtes du 20. Retiré : le terrain statique déjà porté au lot C (81 portails, 51 spawns et MVP, 2 mapflags) et le second `#ep21_raise1_to_sklf1` (en double). Corrigé : `Vellelopy` → `Ep21_Vellelopy` (objet 1001643), `ET_PROFUSELY_SWAT` → `ET_PROFUSELY_SWEAT` (sinon lu comme une variable à 0), symboles hors cp1252 (☆ ★ ※ ♬) en `*` et `~` |
+| Fonctions | `moon/rathena/other/hayakawakaki_functions.npc` | `pctalk`, `pcblock` et `npc_resize`, de la version actuelle de `Function.c`, que la chaîne, Final Battle et Gimli Infiltration appellent |
+| Objets de quête | `item_db_etc.yml` | les neuf de `db/re` (1001619 à 1001627) : produits de Lunaforma, herbes, papier froissé, tablette de Heine |
+| Entrée | | Diver Fapa (`jor_tail`) ouvre la chaîne à la fin du 20 (quête 18233) et au niveau 230. Notre chaîne du 20 termine bien 18233, et l'Episode Clear Ticket du 20 la marque aussi (`.q200_done`) |
+| Navigation | `quests_21.npc` | 25 téléportations de script déclarées au générateur (`naviregisterwarp` dans l'`OnInit`, sans effet en jeu) sur 24 PNJ : portails de l'église et de Yorscalp, barques Lunaforma ↔ Alberta, Rising Land, Scale Island, Diver Fapa, portes vers les abords de Lunaforma. Les PNJ masqués (`CLOAKED`, scènes d'un seul passage) n'en reçoivent pas |
+| Warp Agent | `moon/warp_agent.npc` | **Lunaforma** au menu des villes, verrouillée comme Diver Fapa (fin du 20, niveau 230 ; fermée, elle renvoie vers lui), agent sur place (`jor_mbase` 213,192), arrivée 210,190, case déclarée à la navigation (`.@navm$[486]`). Le menu des donjons garde ses sept cartes ouvertes dès 230 sans quête |
+| Ville | `moon/mapflag/town.npc` | drapeau `town` sur `jor_mbase`, comme Issgard |
+| Combos inertes | `tools/util/audit_episode.py` | les 17 combos amont « carte de héros + couronne Yorscalp » ne sont pas portés : grade A et raffinage au-delà de +10 exigés, pour un bonus de (raffinage − 10) × 12, nul à notre plafond et sans grade. Déclarés en exception motivée (`EXCEPTIONS["combo"]`, nouvelle catégorie du contrôle 8) |
+| Contrôle | | chargement : 23 330 PNJ (+576 avec l'agent de Lunaforma), 748 erreurs et 6 avertissements, comme avant ; aucune constante inconnue (relevé de tous les identifiants en majuscules face aux constantes, objets, mobs et compétences). `audit_episode.py --carte` sur les 15 cartes du 21, après une génération complète de la navigation : plus aucune carte injoignable (Lunaforma, Alberta, Scale Island et les abords l'étaient avant les déclarations) ; restent 19 combos amont antérieurs au 21 |
+| Commit | | le script, les quêtes, les objets et les fonctions ont été commités en cours de route par une autre session (`ce823ee46`, 2026‑12‑14 21 h 42), dans leur état final ; son message dit les quêtes « reprises de db/re », elles viennent de hayakawakaki |
 
 ## 4. Points d'attention pour un portage
 

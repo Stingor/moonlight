@@ -58,6 +58,19 @@ EXCEPTIONS = {
         "mob_db.yml": "mobs equilibres a la main (champions C1_..C5_, copies d'evenement ou"
                       " de quete E_/Q_, boss retouches comme IMMORTAL_CO_CMDER) : ils restent sans carte",
     },
+    # combos amont volontairement absents (controle 8), cle : objets tries joints par " + "
+    "combo": {
+        " + ".join(sorted([carte + "_Card", couronne])):
+            "carte de heros + couronne Yorscalp (episode 21) : grade A et raffinage au-dela de +10"
+            " exiges, bonus (raffinage - 10) x 12, nul a notre plafond de +10 et sans grade"
+        for carte, couronne in [
+            ("Tris", "Yorscalp_P_Circlet"), ("Tan", "Yorscalp_P_Circlet"), ("W_Lugenburg", "Yorscalp_P_Circlet"),
+            ("Ivan", "Yorscalp_P_Circlet"), ("Lalaila", "Yorscalp_P_Circlet"), ("Richard", "Yorscalp_P_Circlet"),
+            ("Epesto", "Yorscalp_P_Circlet"), ("Maristella", "Yorscalp_P_Circlet"), ("Yohan", "Yorscalp_P_Circlet"),
+            ("Gunter", "Yorscalp_P_Circlet"), ("R_Lugenburg", "Yorscalp_M_Circlet"), ("Valdaris", "Yorscalp_M_Circlet"),
+            ("Aurelie", "Yorscalp_M_Circlet"), ("Heine", "Yorscalp_M_Circlet"), ("Galaxia", "Yorscalp_M_Circlet"),
+            ("Iana", "Yorscalp_M_Circlet"), ("Lee", "Yorscalp_M_Circlet")]
+    },
 }
 
 
@@ -288,8 +301,15 @@ def main():
             combo = [alias(x) for x in cb["Combo"]]
             if all(x in items for x in combo) and tuple(sorted(combo)) not in have_cb:
                 miss_cb[" + ".join(combo)] += 1
+    voulus = 0
     for k in sorted(miss_cb):
+        if " + ".join(sorted(k.split(" + "))) in EXCEPTIONS["combo"]:
+            voulus += 1
+            continue
         ko["8. combos"].append(f"{k} : objets charges, combo amont absent de db/import/item_combos.yml")
+    if voulus:
+        raisons = sorted(set(EXCEPTIONS["combo"].values()))
+        print(f"(info) {voulus} combo(s) amont absents, exception voulue : " + " ; ".join(raisons))
 
     total = 0
     for k in sorted(ko):
