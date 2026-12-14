@@ -2540,8 +2540,8 @@ Body:
       - Item: C_Drops_Muffler  # Id: 31585 | ViewID = 1796
         Price: 10
       - Item: C_NationalDay_helmet_TW  # Id: 31587 | ViewID = 1798
-      - Item: C_Cat_Ear_LongK  # Id: 31604 | ViewID = 1928
-      - Item: C_Volume_Low_Twin_WHK  # Id: 31605 | ViewID = 1913
+      # - Item: C_Cat_Ear_LongK  # Id: 31604 | ViewID = 1928 -- retiré : doublon de 31511, même sprite _C_Cat_Ear_Long ; la vue 1928 n'en change que l'ordre de dessin parmi les coiffes
+      # - Item: C_Volume_Low_Twin_WHK  # Id: 31605 | ViewID = 1913 -- retiré : doublon de 31493, même sprite _C_Volume_Low_Twin_WH ; la vue 1913 se dessine au même rang
       - Item: C_Blue_Strong_Hair  # Id: 31613 | ViewID = 1858
       - Item: C_Lady_Tanee_TW  # Id: 31617 | ViewID = 1815
       - Item: C_DancingButterfly_TW  # Id: 31618 | ViewID = 1816
@@ -3690,7 +3690,7 @@ Body:
       - Item: C_Baby_Leopard_Cat  # Id: 31456 | ViewID = 1719
       - Item: C_JP_EV13  # Id: 31484 | ViewID = 1736
       - Item: C_JP_EV14  # Id: 31485 | ViewID = 1737
-      - Item: C_Lolita_Two_Side_Up_  # Id: 31495 | ViewID = 1910
+      # - Item: C_Lolita_Two_Side_Up_  # Id: 31495 | ViewID = 1910 -- retiré : doublon de 31450, même sprite _Lolita_Two_Side_Up ; la vue 1910 n'en change que l'ordre de dessin parmi les coiffes
       # - Item: C_Aches_Love_Cobra_TH  # Id: 31502 | ViewID = 1749 -- ne s'affiche pas : coiffe 1749 : fichiers _Aches_Love_Cobra absents
       - Item: C_JP_EV15  # Id: 31517 | ViewID = 1762
       - Item: C_Bento_Hat  # Id: 31524 | ViewID = 1766
@@ -3698,8 +3698,8 @@ Body:
       - Item: C_Jirant_Circlet  # Id: 31582 | ViewID = 1644
       # - Item: C_ROEXE2_TH  # Id: 31592 | ViewID = 1801 -- ne s'affiche pas : coiffe 1801 : fichiers _C_Morning_Poring absents
       # - Item: C_Midgarts_Glory  # Id: 31602 | ViewID = 1807 -- ne s'affiche pas : coiffe 1807 : fichiers _C_Midgarts_Glory absents
-      - Item: C_Fairy_Long_SVK  # Id: 31680 | ViewID = 1912
-      - Item: C_Fairy_Long_BDK  # Id: 31681 | ViewID = 1911
+      # - Item: C_Fairy_Long_SVK  # Id: 31680 | ViewID = 1912 -- retiré : doublon de 31636, même sprite _C_Fairy_Long_SV ; la vue 1912 n'en change que l'ordre de dessin parmi les coiffes
+      # - Item: C_Fairy_Long_BDK  # Id: 31681 | ViewID = 1911 -- retiré : doublon de 31635, même sprite _C_Fairy_Long_BD ; la vue 1911 n'en change que l'ordre de dessin parmi les coiffes
       # - Item: Costume_Bird_Nest  # Id: 31697 | ViewID = 201 - s'affiche mais les ressource client ne sont pas bonne, image de collection affiche un requin
       - Item: Costume_Moon_Cat_Hat  # Id: 31702 | ViewID = 1308
       - Item: C_TW_3rd_Balloon  # Id: 31767 | ViewID = 1909
@@ -3825,7 +3825,7 @@ Body:
       # - Item: C_Petal_Twin_N  # Id: 420776 | ViewID = 2821 -- ne s'affiche pas : coiffe 2821 : fichiers _C_Petal_Twin_N absents
       - Item: C_Majestic_Fox  # Id: 420790 | ViewID = 2742
       - Item: C_Hanom_Hair  # Id: 420897 | ViewID = 2859
-      - Item: C_Halloween_Candy_Hair_B  # Id: 420985 | ViewID = 2895
+      # - Item: C_Halloween_Candy_Hair_B  # Id: 420985 | ViewID = 2895 -- retiré : doublon de 420593, même sprite _C_Halloween_Candy_Hair ; la vue 2895 n'en change que l'ordre de dessin parmi les coiffes
       - Item: C_Malangmalang  # Id: 440035 | ViewID = 2806
       - Item: C_Wing_Of_Angel_Move_RB  # Id: 480057 | ViewID = 74
       - Item: C_Wing_Of_Angel_Move_DG  # Id: 480059 | ViewID = 77
@@ -3876,9 +3876,9 @@ Body:
       # - Item: C_ML_2019RTC1ST_TW  # Id: 2001902 | ViewID = 1902 - n'affiche rien
       # - Item: C_ML_2019RTC2ST_TW  # Id: 2001903 | ViewID = 1903 - n'affiche rien
       # - Item: C_ML_2019RTC3ST_TW  # Id: 2001904 | ViewID = 1904 - n'affiche rien
-      - Item: C_ML_C_Volume_Low_TwinK  # Id: 2001914 | ViewID = 1914
-      - Item: C_ML_C_Cat_Ear_ShortK  # Id: 2001929 | ViewID = 1929
-      - Item: C_ML_Eleanor_WigB  # Id: 2001986 | ViewID = 1986
+      # - Item: C_ML_C_Volume_Low_TwinK  # Id: 2001914 | ViewID = 1914 -- retiré : doublon de 31383, même sprite _Volume_Low_Twin ; la vue 1914 se dessine au même rang
+      # - Item: C_ML_C_Cat_Ear_ShortK  # Id: 2001929 | ViewID = 1929 -- retiré : doublon de 31510, même sprite _C_Cat_Ear_Short ; la vue 1929 n'en change que l'ordre de dessin parmi les coiffes
+      # - Item: C_ML_Eleanor_WigB  # Id: 2001986 | ViewID = 1986 -- retiré : doublon de 31062, même sprite _엘레노아가발 ; la vue 1986 n'en change que l'ordre de dessin parmi les coiffes
       # - Item: C_ML_Metal_Pick  # Id: 2002117 | ViewID = 2117 -- n'affiche pas le bon sprite je pense, c'est un simple chapeau pas le metal pick
       - Item: C_ML_SLEEPYCAT_HAT  # Id: 2002266 | ViewID = 2266
       - Item: C_ML_Shine_Circlet  # Id: 2002287 | ViewID = 2287
@@ -3907,7 +3907,7 @@ Body:
       - Item: C_ML_C_K_Shaman_Hat  # Id: 2002880 | ViewID = 2880
       - Item: C_ML_C_Gat  # Id: 2002881 | ViewID = 2881
       - Item: C_ML_C_Neo_Ul_Hat  # Id: 2002882 | ViewID = 2882
-      - Item: C_ML_C_HalloCandy_Hair_N_B  # Id: 2002896 | ViewID = 2896
+      # - Item: C_ML_C_HalloCandy_Hair_N_B  # Id: 2002896 | ViewID = 2896 -- retiré : doublon de 420594, même sprite _C_HalloCandy_Hair_N ; la vue 2896 n'en change que l'ordre de dessin parmi les coiffes
       - Item: C_ML_ANGEL_WINGS  # Id: 2020003 | ViewID = 20003
       - Item: C_ML_BLUE_VALKYRIE_HELM  # Id: 2020004 | ViewID = 20004
       - Item: C_ML_BUTTERFLY_WINGS  # Id: 2020005 | ViewID = 20005
