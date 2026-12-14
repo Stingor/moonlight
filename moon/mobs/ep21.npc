@@ -1,0 +1,147 @@
+//===== Moonlight Script =====================================
+//= Episode 21 : Age of Heroes, monstres et portails du passe
+//= de Jormungand (Lunaforma, Alberta, Rising Land, Jornville,
+//= eglise de Jormungand, Yorscalp)
+//===== Description: =========================================
+//= Source : hayakawakaki/rathena-script-collection b76eb85
+//= (crazyarashi), Episode 21/Script/21_Heroes_Age.c.
+//= Densites et delai de 5 s de la source.
+//= Ice Horn et les Yortus (MVP) sont dans mvps.npc.
+//= Les passages scriptes que la chaine verrouille (vers l'eglise,
+//= vers Yorscalp, vers les abords de Lunaforma) arrivent avec
+//= les quetes.
+//============================================================
+
+// jor_raise1
+jor_raise1,0,0,0,0	monster	Seawind	EP21_SEAWIND,50,5000
+jor_raise1,0,0,0,0	monster	Scalleg	EP21_SCALLEG,60,5000
+jor_raise1,0,0,0,0	monster	Velelling	EP21_VELELLING,50,5000
+jor_raise1,0,0,0,0	monster	Letterster	EP21_LETTERSTER,60,5000
+jor_raise1,0,0,0,0	monster	Rockstriker	EP21_ROCKSTRIKER,50,5000
+jor_raise1,0,0,0,0	monster	Joster Cleaner	EP21_YOSTER_A,20,5000
+jor_raise1,0,0,0,0	monster	Joster Collector	EP21_YOSTER_C,20,5000
+jor_raise1,0,0,0,0	monster	Joster Cook	EP21_YOSTER_E,20,5000
+
+// jor_raise2
+jor_raise2,0,0,0,0	monster	Seawind	EP21_SEAWIND,70,5000
+jor_raise2,0,0,0,0	monster	Ice Seahorse	EP21_ICESEAHORSE,60,5000
+jor_raise2,0,0,0,0	monster	Skipskipper	EP21_SKIPSKIPPER,80,5000
+jor_raise2,0,0,0,0	monster	Cliolima	EP21_CLIOLIMA,70,5000
+
+// jor_tmple1
+jor_tmple1,0,0,0,0	monster	Joster Cleaner	EP21_YOSTER_A,40,5000
+jor_tmple1,0,0,0,0	monster	Joster Mechanic	EP21_YOSTER_B,40,5000
+jor_tmple1,0,0,0,0	monster	Joster Collector	EP21_YOSTER_C,40,5000
+jor_tmple1,0,0,0,0	monster	Joster Mediator	EP21_YOSTER_D,40,5000
+jor_tmple1,0,0,0,0	monster	Joster Cook	EP21_YOSTER_E,40,5000
+jor_tmple1,0,0,0,0	monster	Jormi	EP21_YORMI_A,45,5000
+jor_tmple1,0,0,0,0	monster	Jormi Evangelist	EP21_YORMI_B,45,5000
+jor_tmple1,0,0,0,0	monster	Jordos Inquisitor	EP21_YORDOS_A,20,5000
+jor_tmple1,0,0,0,0	monster	Jordos Judge	EP21_YORDOS_B,20,5000
+jor_tmple1,0,0,0,0	monster	Jordos Executioner	EP21_YORDOS_C,20,5000
+
+// jor_tmple2
+jor_tmple2,0,0,0,0	monster	Jordos Inquisitor	EP21_YORDOS_A,60,5000
+jor_tmple2,0,0,0,0	monster	Jordos Judge	EP21_YORDOS_B,60,5000
+jor_tmple2,0,0,0,0	monster	Jordos Executioner	EP21_YORDOS_C,60,5000
+jor_tmple2,0,0,0,0	monster	Jorcopus Guardian	EP21_YOSCOPUS_A,40,5000
+jor_tmple2,0,0,0,0	monster	Jorcopus Shaman	EP21_YOSCOPUS_B,40,5000
+jor_tmple2,0,0,0,0	monster	Jortus Bishop	EP21_YORTUS_A,40,5000
+jor_tmple2,0,0,0,0	monster	Jortus Warlock	EP21_YORTUS_B,40,5000
+
+// jor_base
+jor_base,0,0,0,0	monster	Jorker Resident	EP21_YORKER_A,160,5000
+jor_base,0,0,0,0	monster	Jorker Merchant	EP21_YORKER_B,160,5000
+jor_base,0,0,0,0	monster	Seawind	EP21_SEAWIND,40,5000
+jor_base,0,0,0,0	monster	Joster Mediator	EP21_YOSTER_D,30,5000
+jor_base,0,0,0,0	monster	Joster Mechanic	EP21_YOSTER_B,30,5000
+
+// jor_sklf1
+jor_sklf1,0,0,0,0	monster	Awakened Jordos Inquisitor	EP21_YORDOS_A_H,60,5000
+jor_sklf1,0,0,0,0	monster	Awakened Jordos Judge	EP21_YORDOS_B_H,60,5000
+jor_sklf1,0,0,0,0	monster	Awakened Jordos Executioner	EP21_YORDOS_C_H,60,5000
+jor_sklf1,0,0,0,0	monster	Awaked Jormi	EP21_YORMI_A_H,40,5000
+jor_sklf1,0,0,0,0	monster	Awaked Jormi Evangelist	EP21_YORMI_B_H,40,5000
+
+// jor_sklf2
+jor_sklf2,0,0,0,0	monster	Awakened Jortus Bishop	EP21_YORTUS_A_H,40,5000
+jor_sklf2,0,0,0,0	monster	Awakened Jortus Warlock	EP21_YORTUS_B_H,40,5000
+jor_sklf2,0,0,0,0	monster	Awakened Jordos Inquisitor	EP21_YORDOS_A_H,60,5000
+jor_sklf2,0,0,0,0	monster	Awakened Jordos Judge	EP21_YORDOS_B_H,60,5000
+jor_sklf2,0,0,0,0	monster	Awakened Jordos Executioner	EP21_YORDOS_C_H,60,5000
+jor_sklf2,0,0,0,0	monster	Awakened Jorcopus Guardian	EP21_YOSCOPUS_A_H,40,5000
+jor_sklf2,0,0,0,0	monster	Awakened Jorcopus Shaman	EP21_YOSCOPUS_B_H,40,5000
+
+// Portails statiques
+jor_base,240,42,0	warp	ep21_jorbase_to_raise1	1,1,jor_raise1,276,386
+jor_mbase,204,196,0	warp	ep21_mbase_center_in	1,1,mbase_in,89,101
+jor_mbase,222,264,0	warp	ep21_mbase_store_in	1,1,mbase_in,221,112
+jor_mbase,321,115,0	warp	ep21_mbase_lichard_in	1,1,mbase_in,285,124
+jor_mbase,170,248,0	warp	ep21_mbase_house_in	1,1,mbase_in,375,134
+jor_raise2,118,414,0	warp	ep21_raise2_to_raise1	1,1,jor_raise1,301,10
+jor_raise1,301,6,0	warp	ep21_raise1_to_raise2	1,1,jor_raise2,118,410
+jor_raise1,276,394,0	warp	ep21_raise1_to_jorbase	1,1,jor_base,240,46
+jor_tmple1,170,55,0	warp	ep21_tmple1_to_raise1	1,1,jor_raise1,152,319
+jor_tmple1,40,205,0	warp	ep21_tmple1_to_tmple2_wu	1,1,jor_tmple2,24,173
+jor_tmple1,40,134,0	warp	ep21_tmple1_to_tmple2_wd	1,1,jor_tmple2,25,128
+jor_tmple1,299,205,0	warp	ep21_tmple1_to_tmple2_wu2	1,1,jor_tmple2,276,173
+jor_tmple1,299,134,0	warp	ep21_tmple1_to_tmple2_wu3	1,1,jor_tmple2,276,128
+jor_tmple2,20,173,0	warp	ep21_tmple2_to_tmple1_wu	1,1,jor_tmple1,44,205
+jor_tmple2,20,128,0	warp	ep21_tmple2_to_tmple1_wd	1,1,jor_tmple1,44,134
+jor_tmple2,280,173,0	warp	ep21_tmple1_to_tmple2_wu4	1,1,jor_tmple1,294,205
+jor_tmple2,280,128,0	warp	ep21_tmple1_to_tmple2_wu5	1,1,jor_tmple1,294,134
+jor_sklf1,299,134,0	warp	#ep21_sklf1_to_sklf2_wu	1,1,jor_sklf2,276,128
+jor_sklf2,280,128,0	warp	#ep21_sklf2_to_sklf1_wu	1,1,jor_sklf1,294,134
+mbase_in,89,98,0	warp	ep21_mbase_center_out	1,1,jor_mbase,204,192
+mbase_in,111,128,0	warp	ep21_mbase_room2_in	1,1,mbase_in,165,169
+mbase_in,162,169,0	warp	ep21_mbase_room2_out	1,1,mbase_in,108,127
+mbase_in,66,114,0	warp	ep21_mbase_room8_in	1,1,mbase_in,22,79
+mbase_in,25,80,0	warp	ep21_mbase_room8_out	1,1,mbase_in,70,114
+mbase_in,66,120,0	warp	ep21_mbase_room9_in	1,1,mbase_in,22,123
+mbase_in,25,124,0	warp	ep21_mbase_room9_out	1,1,mbase_in,70,120
+mbase_in,68,128,0	warp	ep21_mbase_room10_in	1,1,mbase_in,22,167
+mbase_in,25,168,0	warp	ep21_mbase_room10_out	1,1,mbase_in,71,128
+mbase_in,221,109,0	warp	ep21_mbase_store_out	1,1,jor_mbase,222,260
+mbase_in,282,124,0	warp	ep21_mbase_lichard_out	1,1,jor_mbase,317,115
+mbase_in,375,137,0	warp	ep21_mbase_house_out	1,1,jor_mbase,170,253
+mbase_in,117,178,0	warp	#21ms51	1,1,mbase_in,94,138
+mbase_in,162,126,0	warp	out_richard	1,1,mbase_in,109,120
+mbase_in,162,82,0	warp	out_galaxia	1,1,mbase_in,109,114
+mbase_in,65,178,0	warp	ep21_mbase_room11_out	1,1,mbase_in,85,137
+jor_albe,86,219,0	warp	ep21_albe_to_wh01	1,1,jalbe_in,65,133
+jor_albe,93,237,0	warp	ep21_albe_to_wh02	1,1,jalbe_in,70,141
+jor_albe,114,145,0	warp	ep21_albe_to_market	1,1,jalbe_in,76,43
+jor_albe,72,138,0	warp	ep21_albe_to_inn	1,1,jalbe_in,17,141
+jor_albe,197,101,0	warp	ep21_albe_to_house1	1,1,jalbe_in,23,30
+jor_albe,66,237,0	warp	ep21_albe_to_house2	1,1,jalbe_in,117,50
+jor_albe,113,87,0	warp	ep21_albe_to_house3	1,1,jalbe_in,117,98
+jalbe_in,65,130,0	warp	ep21_wh01_to_albe	1,1,jor_albe,87,216
+jalbe_in,73,141,0	warp	ep21_wh02_to_albe	1,1,jor_albe,96,237
+jalbe_in,65,153,0	warp	ep21_wh_to_room	1,1,jalbe_in,65,173
+jalbe_in,65,170,0	warp	ep21_room_to_wh	1,1,jalbe_in,65,150
+jalbe_in,79,43,0	warp	ep21_market_to_albe	1,1,jor_albe,118,145
+jalbe_in,63,57,0	warp	ep21_market_to_wroom1	1,1,jalbe_in,23,57
+jalbe_in,23,54,0	warp	ep21_wroom1_to_market	1,1,jalbe_in,63,54
+jalbe_in,63,30,0	warp	ep21_market_to_wroom2	1,1,jalbe_in,65,110
+jalbe_in,65,113,0	warp	ep21_wroom2_to_market	1,1,jalbe_in,63,33
+jalbe_in,14,141,0	warp	ep21_inn_to_albe	1,1,jor_albe,69,138
+jalbe_in,21,153,0	warp	ep21_inn_to_room1	1,1,jalbe_in,21,173
+jalbe_in,21,170,0	warp	ep21_room1_to_inn	1,1,jalbe_in,21,150
+jalbe_in,21,130,0	warp	ep21_inn_to_room2	1,1,jalbe_in,21,110
+jalbe_in,21,113,0	warp	ep21_room2_to_inn	1,1,jalbe_in,21,133
+jalbe_in,23,33,0	warp	ep21_house1_to_albe	1,1,jor_albe,200,104
+jalbe_in,114,50,0	warp	ep21_house2_to_albe	1,1,jor_albe,63,237
+jalbe_in,114,98,0	warp	ep21_house3_to_albe	1,1,jor_albe,110,88
+jor_sklf1,303,170,0	warp	#ep21_sklf1_to_raise1	1,1,jor_raise1,117,334
+jor_sklf1,299,205,0	warp	#ep21_jor_sklf1_to_jor_sklf2_wu2	1,1,jor_sklf2,276,173
+jor_sklf1,40,205,0	warp	#ep21_jor_sklf1_to_jor_sklf2_wu	1,1,jor_sklf2,24,173
+jor_sklf1,40,134,0	warp	#ep21_jor_sklf1_to_jor_sklf2_wd	1,1,jor_sklf2,25,128
+jor_sklf2,20,173,0	warp	#ep21_jor_sklf2_to_jor_sklf1_wu	1,1,jor_sklf1,44,205
+jor_sklf2,20,128,0	warp	#ep21_jor_sklf2_to_jor_sklf1_wd	1,1,jor_sklf1,44,134
+jor_sklf2,280,173,0	warp	#ep21_jor_sklf2_to_jor_sklf1_wu4	1,1,jor_sklf1,294,205
+luna_sf1,30,267,0	warp	#21ms02w	2,2,jor_raise1,318,66
+luna_sf2,55,141,0	warp	#21ms14w	2,2,jor_tmple1,104,190
+luna_sf1,249,249,0	warp	#outsf1pt1	2,2,jor_raise1,196,188
+luna_sf2,252,136,0	warp	#out_lastbattleready	2,2,jor_raise1,128,323
+luna_sf2,270,257,0	warp	#ep21_md2enter_out	2,2,jor_tmple1,170,307
+luna_sf2,260,29,0	warp	#out_lastbattle	2,2,luna_sf2,252,160

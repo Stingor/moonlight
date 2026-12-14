@@ -138,3 +138,33 @@ Body:
     Name: "Garden of Time - Forgotten Time Zone 1"
   - Map: for_dun02
     Name: "Garden of Time - Forgotten Time Zone 2"
+  - Map: jor_mbase
+    Name: "Geoborg Base Lunaforma"
+  - Map: mbase_in
+    Name: "Inside Lunaforma"
+  - Map: jor_albe
+    Name: "Fishing Village Alberta"
+  - Map: jalbe_in
+    Name: "Inside the Fishing Village Alberta"
+  - Map: jor_crk
+    Name: "Scale Island"
+  - Map: jor_crk_p
+    Name: "Scale Island"
+  - Map: luna_sf1
+    Name: "Safe Place"
+  - Map: luna_sf2
+    Name: "Safe Place"
+  - Map: jor_base
+    Name: "Jormgand Cult Village Jornville"
+  - Map: jor_raise1
+    Name: "Northern Rising Land"
+  - Map: jor_raise2
+    Name: "Southern Rising Land"
+  - Map: jor_tmple1
+    Name: "Jormungand Cult Temple Gimleh F1"
+  - Map: jor_tmple2
+    Name: "Jormungand Cult Temple Gimleh F2"
+  - Map: jor_sklf1
+    Name: "Jormungand Cult Temple F1"
+  - Map: jor_sklf2
+    Name: "Jormungand Cult Temple F2"

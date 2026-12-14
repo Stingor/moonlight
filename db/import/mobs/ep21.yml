@@ -2049,7 +2049,7 @@ Body:
         Rate: 800
   - Id: 22421
     AegisName: EP21_B_YORTUS_A_H
-    Name: Jortus Judge
+    Name: Awakened Jortus Judge
     Level: 265
     Hp: 95804810
     BaseExp: 153287700
@@ -2102,7 +2102,7 @@ Body:
         Rate: 5000
   - Id: 22422
     AegisName: EP21_B_YORTUS_B_H
-    Name: Jortus Executioner
+    Name: Awakened Jortus Executioner
     Level: 265
     Hp: 95804810
     BaseExp: 153287700

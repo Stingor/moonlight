@@ -752,6 +752,16 @@ jor_safty2	mapflag	noteleport
 icas_in	mapflag	noteleport
 icas_in2	mapflag	noteleport
 
+// Episode 21 (hayakawakaki) : ile aux ecailles, interieurs, abords de Lunaforma, Yorscalp
+jor_crk	mapflag	noteleport
+jor_crk_p	mapflag	noteleport
+mbase_in	mapflag	noteleport
+jalbe_in	mapflag	noteleport
+luna_sf1	mapflag	noteleport
+luna_sf2	mapflag	noteleport
+jor_sklf1	mapflag	noteleport
+jor_sklf2	mapflag	noteleport
+
 // Episode 20 : instances de brHades (sans nobranch, inverse sur Moonlight)
 1@slug	mapflag	noteleport
 1@slug	mapflag	monster_noteleport

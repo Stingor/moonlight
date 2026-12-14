@@ -97,7 +97,10 @@ OnInit:
 						// Episode 19 : Ultra Limacina (Frozen Scale Glacier)
 						21537,6,
 						// Episode 20 : Snowstorm Angel (Frozen Scale Beach), Chef Nettoyeur (Deep Root Cave)
-						21996,6,21980,8;
+						21996,6,21980,8,
+						// Episode 21 : Ice Horn, les Yortus de l'eglise ; leurs versions eveillees de Yorscalp,
+						// a dix fois les PV, valent davantage
+						22362,8,22363,8,22364,8,22421,15,22422,15;
 	end;
 }
 
@@ -179,6 +182,13 @@ jor_back3	boss_monster	Ultra Limacina			EP19_LIMACINA_BOSS,1,21600000,600000,"cl
 // Episode 20 : 6 h, le delai de Divine Pride (kROM)
 jor_back4	boss_monster	Snowstorm Angel			EP20_SNOW_ANGEL,1,21600000,600000,"classement::OnMvpDead"
 jor_root3	boss_monster	Jormund Chief Cleaner	EP20_BOSS_CLANER,1,21600000,600000,"classement::OnMvpDead"
+// Episode 21 : 6 h, le delai de Divine Pride (dpRO) pour Ice Horn et les Yortus ; leurs versions
+// eveillees de Yorscalp (jor_sklf1/2) prennent le meme
+jor_raise2	boss_monster	Ice Horn				EP21_ICEHORN,1,21600000,600000,"classement::OnMvpDead"
+jor_tmple1	boss_monster	Jortus Judge			EP21_B_YORTUS_A,1,21600000,600000,"classement::OnMvpDead"
+jor_tmple2	boss_monster	Jortus Executioner		EP21_B_YORTUS_B,1,21600000,600000,"classement::OnMvpDead"
+jor_sklf1	boss_monster	Awakened Jortus Judge	EP21_B_YORTUS_A_H,1,21600000,600000,"classement::OnMvpDead"
+jor_sklf2	boss_monster	Awakened Jortus Executioner	EP21_B_YORTUS_B_H,1,21600000,600000,"classement::OnMvpDead"
 
 // PAR SCRIPT  1h40 - 2h10
 lhz_dun03,0,0,0	script	mvp_lhz_dun03	-1,{

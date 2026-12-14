@@ -6,7 +6,7 @@
 | Date kRO | **2024‑04‑03** (presse coréenne ; aucune annonce kRO retrouvée, année déduite) |
 | Arc | dans le passé, avant Rune-Midgard : la Résistance Gaebolg face au Serpent et à Tan |
 | Niveau kRO visé | **230+**, MVP de terrain au niveau 265 |
-| État Moonlight | **lot A porté** (mobs et compétences, 2026‑12‑14, non validé en jeu), depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
+| État Moonlight | **lots A et C portés** (mobs, compétences, terrain, Warp Agent au niveau 230 ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
 
 Suite directe du 20 : après la quête 18233 de *The Undying*, Diver Fapa (`jor_tail`
 233,41) envoie le joueur dans le passé. Lunaforma, la base de la Résistance Gaebolg,
@@ -166,7 +166,23 @@ constante de script comprises, déjà présentes dans notre `itemdb.hpp` et
 | `IG_YOR_CARD` | `IG_YOR_CARD_P_BOX` : les 18 fragments de cartes de héros (1001837 à 1001854) à taux égaux, ≈ 5,6 % | `Yor_Card_P_Box` (103512) |
 | `IG_TAN_BOX` | `IG_AEGIS_103537` : diamants dorés, fruits, monnaies Yorscalp, avec des quantités que la source n'a pas | l'antiquité de Tan dévorant difficile (103537), `Tan_Antiquity` chez hayakawakaki |
 
-Le patch n'est donc pas porté. Restent pour le lot D : les définitions de ces deux groupes
+Le patch n'est donc pas porté.
+
+### Lot C — terrain (porté le 2026‑12‑14, non validé en jeu)
+
+| Élément | Détail |
+|---|---|
+| Spawns | `moon/mobs/ep21.npc`, chargé après `ep20.npc` : les 46 lignes de hayakawakaki sur `jor_raise1`, `jor_raise2`, `jor_tmple1`, `jor_tmple2`, `jor_base`, `jor_sklf1`, `jor_sklf2` ; densités et délai de 5 s de la source |
+| MVP | `moon/mobs/mvps.npc`, 6 h (Divine Pride, dpRO, pour Ice Horn et les Yortus ; leurs versions éveillées prennent le même). Ice Horn (`jor_raise2`), Jortus Judge (`jor_tmple1`), Jortus Executioner (`jor_tmple2`) : 8 points de classement ; Awakened Jortus Judge (`jor_sklf1`) et Awakened Jortus Executioner (`jor_sklf2`), à dix fois les PV : 15 |
+| Noms des MVP éveillés | la source donnait aux deux `EP21_B_YORTUS_*_H` le nom des normaux : « Awakened » ajouté, comme les autres `*_H` et comme Divine Pride (« 각성 ») |
+| Portails | fin de `moon/mobs/ep21.npc` : les 72 portails statiques de la source (Lunaforma et Alberta avec leurs intérieurs, Rising Land, Jornville, les étages de l'église et de Yorscalp, les abords de Lunaforma) ; 9 doublons exacts écartés (même case, même destination) |
+| Passages scriptés | non portés : ils lisent la chaîne et arrivent avec les quêtes (lot E). Diver Fapa (`jor_tail`) → Scale Island → barque vers Lunaforma ; Rising Land → église (quête 17752), → Yorscalp (quête 18360, défini deux fois dans la source), → abords de Lunaforma ; barques Lunaforma ↔ Alberta |
+| Mapflags | `nomemo` sur `jor_crk`, `jor_crk_p`, `mbase_in`, `jalbe_in`, `luna_sf1`, `luna_sf2`, `jor_raise1`, `jor_raise2`, `jor_tmple1`, `jor_tmple2`, `jor_sklf1`, `jor_sklf2` ; `noteleport` sur l'île, les intérieurs, les abords de Lunaforma et Yorscalp |
+| Écartés | `nobranch` (inversé sur ce fork) ; le `nowarp` provisoire de la source sur `jor_sklf1`/`jor_sklf2` (« à changer après le changement de zone d'aleos »), comme le `nowarp` de `jor_sanct` au 20 ; mapflags des instances, au lot F |
+| Noms de carte | 15 noms dans `db/import/map_index.yml`, repris de `map_names.yml` de moonclient (coquille « Jormgand » du client gardée) |
+| Warp Agent | menu des donjons, entrée **Lunaforma** (`QuestDunMenu(5)`) : `jor_raise1`, `jor_raise2`, `jor_base`, `jor_tmple1`, `jor_tmple2`, `jor_sklf1`, `jor_sklf2`, ouverts **dès le niveau 230 sans quête**, choix du joueur du 2026‑12‑14. Lunaforma et Alberta n'y sont pas : on n'en sort encore que par la chaîne. Les sept cases déclarées à la navigation (`.@navm$[479]`) |
+| Contrôle | 151 coordonnées (positions et destinations des portails, arrivées du Warp Agent) toutes sur une cellule praticable du `map_cache` ; chargement : 22 754 PNJ (+72), aucune erreur ni aucun avertissement nouveau |
+| Reste | branches mortes (`Branch_Of_Dead_Tree`), à valider par le joueur comme au 20 | Restent pour le lot D : les définitions de ces deux groupes
 dans nos bases (`db/re/item_group_db.yml`, aux `aegis_*` à renommer), les objets qui les
 ouvrent et ceux qu'ils tirent. `NPC_LOCKON_LASER` (son entrée `skill_db`) reste du C++ à
 écrire, avec Final Battle (lot F).

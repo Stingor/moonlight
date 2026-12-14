@@ -388,6 +388,20 @@ jor_safty1	mapflag	noicewall
 jor_safty2	mapflag	noicewall
 icas_in2	mapflag	noicewall
 
+// Episode 21 (hayakawakaki) : cartes de terrain, sans nobranch (inverse sur Moonlight)
+jor_crk	mapflag	nomemo
+jor_crk_p	mapflag	nomemo
+mbase_in	mapflag	nomemo
+jalbe_in	mapflag	nomemo
+luna_sf1	mapflag	nomemo
+luna_sf2	mapflag	nomemo
+jor_raise1	mapflag	nomemo
+jor_raise2	mapflag	nomemo
+jor_tmple1	mapflag	nomemo
+jor_tmple2	mapflag	nomemo
+jor_sklf1	mapflag	nomemo
+jor_sklf2	mapflag	nomemo
+
 // Episode 20 : instances de brHades (sans nobranch, inverse sur Moonlight)
 1@slug	mapflag	nomemo
 1@slug	mapflag	noicewall

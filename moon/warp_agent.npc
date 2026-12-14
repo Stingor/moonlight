@@ -1596,6 +1596,15 @@ function QuestDunMenu {
 				.@qy[.@i] = 126;
 			}
 		}
+	} else if (.@set == 5) {
+		copyarray .@mname$[0], .wm_lun$[0], getarraysize(.wm_lun$); // ordre : OnInit
+		setarray .@mxcoord[0], 276, 118, 240, 170, 24, 298, 24;
+		setarray .@mycoord[0], 386, 410, 46, 62, 173, 170, 173;
+		// Episode 21 : ouvert des le niveau 230, sans quete. La chaine (Diver Fapa, jor_tail) et
+		// ses passages verrouilles (vers l'eglise, vers Yorscalp) ne sont pas encore portes.
+		setarray .@minlv[0], 230, 230, 230, 230, 230, 230, 230;
+		setarray .@open[0], 1, 1, 1, 1, 1, 1, 1;
+		setarray .@prog[0], 0, 0, 0, 0, 0, 0, 0;
 	} else {
 		copyarray .@mname$[0], .wm_nfd$[0], getarraysize(.wm_nfd$); // ordre : OnInit
 		setarray .@mxcoord[0], 145, 149;
@@ -2070,6 +2079,7 @@ L_Donjons:
 		 "• Kiel Hire" + LvRange(.wm_kie$),L_kie,
 		 "• Lasagna Donjon" + LvRange(.wm_las$),L_las,
 		 "• Louyang Donjon" + LvRange(.wm_lou$),L_lou,
+		 "• Lunaforma" + LvRange(.wm_lun$),L_lun,
 		 "• Magma Donjon" + LvRange(.wm_mag$),L_mag,
 		 "• Malaya" + LvRange(.wm_mly$),L_mly,
 		 "• Malangdo" + LvRange(.wm_mln$),L_mln,
@@ -2136,6 +2146,7 @@ L_ill: IllusionMenu(); goto L_Donjons;
 L_jor: QuestDunMenu(3); goto L_Donjons;
 L_las: WarpMenu(.wm_las$); goto L_Donjons;
 L_lou: WarpMenu(.wm_lou$); goto L_Donjons;
+L_lun: QuestDunMenu(5); goto L_Donjons;
 L_mag: WarpMenu(.wm_mag$); goto L_Donjons;
 L_mly: WarpMenu(.wm_mly$); goto L_Donjons;
 L_mln: WarpMenu(.wm_mln$); goto L_Donjons;
@@ -2468,6 +2479,10 @@ OnInit:
 	setarray .wm_rud$[0], "sp_rudus", "sp_rudus2", "sp_rudus3", "sp_rudus4", "sp_os";
 	setarray .wm_nfd$[0], "nif_dun01", "nif_dun02";
 	setarray .wm_gwo$[0], "oz_dun01", "oz_dun02";
+	// Episode 21 : ordre lu par QuestDunMenu(5). Lunaforma et Alberta, les villes, n'y sont pas :
+	// on n'en sort encore que par les passages de la chaine.
+	setarray .wm_lun$[0], "jor_raise1", "jor_raise2", "jor_base", "jor_tmple1", "jor_tmple2",
+		"jor_sklf1", "jor_sklf2";
 	setarray .wm_gwf$[0], "gw_fild01", "gw_fild02";
 
 	// [navi] destinations du Warp Agent ---------------------------------------
@@ -2932,6 +2947,10 @@ OnInit:
 	setarray .@navm$[478], "t_garden";
 	setarray .@navx[478], 166;
 	setarray .@navy[478], 222;
+	// Episode 21, ajoute le 2026-12-14 : les cases du menu Lunaforma.
+	setarray .@navm$[479], "jor_raise1", "jor_raise2", "jor_base", "jor_tmple1", "jor_tmple2", "jor_sklf1", "jor_sklf2";
+	setarray .@navx[479], 276, 118, 240, 170, 24, 298, 24;
+	setarray .@navy[479], 386, 410, 46, 62, 173, 170, 173;
 	// Les destinations que SEUL le menu des instances atteint, au bout de
 	// plusieurs sous-menus ("Se rendre sur place", puis l'entree) : declarees,
 	// elles faisaient passer le guidage par une salle d'instance au lieu des
