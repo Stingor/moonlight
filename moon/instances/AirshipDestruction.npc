@@ -18,7 +18,10 @@ jor_nest,22,255,6	script	Rope#whl	4_ROPEPILE,{
 		mes "^0000ffThere is a rope that appears to have been used to secure the aircraft.^000000";
 		close;
 	}
-	if (isbegin_quest(17637) == 0) {
+	// La note de Reiji se lit une fois, et sa lecture acheve 17637.
+	// L'histoire pose la quete a ep19_main 33 ; un Episode Clear Ticket ne
+	// la pose pas.
+	if (isbegin_quest(17637) < 2) {
 		select( "Near the rope, open the note that Reiji gave you" );
 		mes "^0000ffThere is a lot of messy graffiti and billing, etc. ^000000";
 		next;
@@ -77,7 +80,8 @@ jor_nest,22,255,6	script	Rope#whl	4_ROPEPILE,{
 		mes "Then I'll wish you good luck! I'll see you again if I'm alive!";
 		close2;
 		cutin "",255;
-		setquest 17637;
+		if (isbegin_quest(17637) == 0)
+			setquest 17637;
 		completequest 17637;
 		end;
 	}
