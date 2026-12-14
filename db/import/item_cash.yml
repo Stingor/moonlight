@@ -3643,7 +3643,7 @@ Body:
       - Item: C_Orc_Hero_Helm  # Id: 20385 | ViewID = 178
       - Item: C_New_Year_Shine  # Id: 20439 | HatEffect = 20
       # - Item: C_2018_RTC_Cape_TW  # Id: 20523 | ViewID = 28 -- retiré : même dessin que 31917 Glory Flag (Red), gardé à sa place
-      - Item: C_PinkButterfly_Wing_T  # Id: 20533 | ViewID = 38
+      # - Item: C_PinkButterfly_Wing_T  # Id: 20533 | ViewID = 38 -- retiré : doublon de 20527, même sprite C_PinkButterfly_Wing et même ordre de dessin
       # - Item: C_CherryFesRibbon_TW  # Id: 20539 | ViewID = 40 -- affiche des ailes pas un ribbon, de plus pas de ressources client
       # - Item: C_BlackBearBackpack_TW  # Id: 20542 | ViewID = 43 -- affiche le mauvais sprite, il affiche un backpack poring et n'as pas de ressource client
       - Item: C_99LV_Royal_Guard_Blue  # Id: 20549 | HatEffect = 61
