@@ -112,3 +112,26 @@ OnInstanceInit:
 	instance_enable(strnpcinfo(0),false);
 	end;
 }
+// Episode 21 (quetes, Final Battle, Gimli Infiltration) : trois fonctions plus recentes de Function.c.
+
+function	script	pctalk	{
+	unittalk getcharid(3),strcharinfo(0) + ": " + getarg(0),bc_self;
+	return;
+}
+
+function	script	pcblock	{
+	if(getargcount() < 2)
+		setpcblock PCBLOCK_NPC,getarg(0);
+	else
+		setpcblock PCBLOCK_NPC,getarg(0),getarg(1);
+	return;
+}
+
+function	script	npc_resize	{
+	.@npc$ = .@name$ = strnpcinfo(0);
+	if(instance_live_info(ILI_NAME) != "")
+		.@npc$ = instance_npcname(.@npc$);
+	getunitdata getnpcid(0,.@npc$),.@npc;
+	setnpcdisplay(.@npc$,.@name$,.@npc[UNPC_CLASS],getarg(0));
+	return;
+}
