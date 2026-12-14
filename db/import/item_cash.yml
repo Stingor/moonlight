@@ -3882,10 +3882,10 @@ Body:
       # - Item: C_ML_Metal_Pick  # Id: 2002117 | ViewID = 2117 -- n'affiche pas le bon sprite je pense, c'est un simple chapeau pas le metal pick
       - Item: C_ML_SLEEPYCAT_HAT  # Id: 2002266 | ViewID = 2266
       - Item: C_ML_Shine_Circlet  # Id: 2002287 | ViewID = 2287
-      - Item: C_ML_C_Angelic_Long_BD  # Id: 2002328 | ViewID = 2328
-      - Item: C_ML_C_Angelic_Long_RBD  # Id: 2002329 | ViewID = 2329
-      - Item: C_ML_C_Angelic_Long_SV  # Id: 2002330 | ViewID = 2330
-      - Item: C_ML_C_Angelic_Long_RSV  # Id: 2002331 | ViewID = 2331
+      # - Item: C_ML_C_Angelic_Long_BD  # Id: 2002328 | ViewID = 2328 -- retiré : doublon de 480271, cape-coiffe officielle qui dessine la même apparence
+      # - Item: C_ML_C_Angelic_Long_RBD  # Id: 2002329 | ViewID = 2329 -- retiré : doublon de 480272, cape-coiffe officielle qui dessine la même apparence
+      # - Item: C_ML_C_Angelic_Long_SV  # Id: 2002330 | ViewID = 2330 -- retiré : doublon de 480273, cape-coiffe officielle qui dessine la même apparence
+      # - Item: C_ML_C_Angelic_Long_RSV  # Id: 2002331 | ViewID = 2331 -- retiré : doublon de 480274, cape-coiffe officielle qui dessine la même apparence
       - Item: C_ML_C_Cinnamon2  # Id: 2002428 | ViewID = 2428
       - Item: C_ML_C_Kanahei_Fam  # Id: 2002479 | ViewID = 2479
       - Item: C_ML_Poenetentia_M_Crown  # Id: 2002511 | ViewID = 2511
