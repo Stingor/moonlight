@@ -986,12 +986,6 @@ bool pet_return_egg( map_session_data *sd, pet_data *pd ){
 }
 
 /**
- * Load initial pet data when hatching/creating.
- * @param sd : player requesting
- * @param pet : pet requesting
- * @return True on success or false otherwise
- */
-/**
  * Vrai quand le pet occupe la cellule de son maître.
  */
 static bool pet_on_master_cell(const pet_data& pd, const map_session_data& sd)
@@ -1025,6 +1019,12 @@ static bool pet_calc_pos_beside_master(pet_data& pd, const map_session_data& sd)
 	return false;
 }
 
+/**
+ * Load initial pet data when hatching/creating.
+ * @param sd : player requesting
+ * @param pet : pet requesting
+ * @return True on success or false otherwise
+ */
 bool pet_data_init(map_session_data *sd, struct s_pet *pet)
 {
 	pet_data *pd;
