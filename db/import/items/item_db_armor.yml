@@ -38004,10 +38004,9 @@ Body:
     Slots: 1
     Locations:
       Head_Top: true
-    ArmorLevel: 2
+    ArmorLevel: 1
     EquipLevelMin: 250
     Refineable: true
-    Gradable: true
     View: 2591
     Trade:
       NoDrop: true
@@ -38017,7 +38016,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
-      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMaxHP,300*(.@r/2);
       bonus bMaxSP,50*(.@r/2);
@@ -38030,21 +38028,9 @@ Body:
             bonus2 bAddClass,Class_All,8;
             if (.@r>=10) {
                bonus bAspdRate,10;
-               if (.@r>=11) {
+               if (getallrefine() >= 22) {
                   bonus bVariableCast,-500;
                   bonus bCritical,10;
-               }
-            }
-         }
-      }
-      if (.@g>=ENCHANTGRADE_D) {
-         bonus2 bAddClass,Class_All,7;
-         if (.@g>=ENCHANTGRADE_C) {
-            if (.@g>=ENCHANTGRADE_B) {
-               bonus2 bAddRace,RC_All,15;
-               bonus2 bAddRace,RC_Player_Human,-15;
-               bonus2 bAddRace,RC_Player_Doram,-15;
-               if (.@g>=ENCHANTGRADE_A) {
                }
             }
          }
@@ -38057,10 +38043,9 @@ Body:
     Slots: 1
     Locations:
       Head_Top: true
-    ArmorLevel: 2
+    ArmorLevel: 1
     EquipLevelMin: 250
     Refineable: true
-    Gradable: true
     View: 2592
     Trade:
       NoDrop: true
@@ -38070,7 +38055,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
-      .@g = getenchantgrade();
       .@r = getrefine();
       bonus bMaxHP,300*(.@r/2);
       bonus bMaxSP,50*(.@r/2);
@@ -38082,21 +38066,9 @@ Body:
             bonus2 bMagicAddClass,Class_All,8;
             if (.@r>=10) {
                bonus bAspdRate,10;
-               if (.@r>=11) {
+               if (getallrefine() >= 22) {
                   bonus bVariableCast,-500;
                   bonus bVariableCastrate,-10;
-               }
-            }
-         }
-      }
-      if (.@g>=ENCHANTGRADE_D) {
-         bonus2 bMagicAddClass,Class_All,7;
-         if (.@g>=ENCHANTGRADE_C) {
-            if (.@g>=ENCHANTGRADE_B) {
-               bonus2 bMagicAddRace,RC_All,15;
-               bonus2 bMagicAddRace,RC_Player_Human,-15;
-               bonus2 bMagicAddRace,RC_Player_Doram,-15;
-               if (.@g>=ENCHANTGRADE_A) {
                }
             }
          }
@@ -47739,3 +47711,484 @@ Body:
       bonus2 bAddClass,Class_All,40;
       bonus2 bSubRace,RC_Player_Human,3;
       bonus2 bSubRace,RC_Player_Doram,3;
+  # Episode 21 : Gaebolg (niveau 245) et Yorscalp (250), de db/re. DEF Gaebolg 15/8, Yorscalp 16/8 (choix
+  # du joueur), ArmorLevel 1, grade retire, traits convertis, DEF par raffinage retiree, +11/+12 en
+  # raffinage total (2N), bFixedCast et bIgnoreRes* retires (inertes en pre-re), bDef litteral /10.
+  - Id: 450350
+    AegisName: Gaebolg_Armor
+    Name: Gaebolg Armor [1]
+    Type: Armor
+    Weight: 2400
+    Defense: 15
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bBaseAtk,130+15*(.@r/2);
+      if (.@r>=7) {
+         bonus bLongAtkRate,3;
+         bonus bShortAtkRate,3;
+         if (.@r>=9) {
+            bonus bVariableCastrate,-10;
+            bonus2 bAddClass,Class_All,5;
+            if (.@r>=10) {
+               bonus bLongAtkRate,5;
+               bonus bShortAtkRate,5;
+               if (getallrefine() >= 24) {
+                  bonus bDelayrate,-5;
+               }
+            }
+         }
+      }
+  - Id: 450351
+    AegisName: Gaebolg_Robe
+    Name: Gaebolg Robe [1]
+    Type: Armor
+    Weight: 1200
+    Defense: 15
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMatk,130+15*(.@r/2);
+      if (.@r>=7) {
+         bonus2 bMagicAtkEle,Ele_All,3;
+         if (.@r>=9) {
+            bonus bVariableCastrate,-10;
+            bonus2 bMagicAddClass,Class_All,5;
+            if (.@r>=10) {
+               bonus2 bMagicAtkEle,Ele_All,5;
+               if (getallrefine() >= 24) {
+                  bonus bDelayrate,-5;
+               }
+            }
+         }
+      }
+  - Id: 470260
+    AegisName: Gaebolg_Boots
+    Name: Gaebolg Boots [1]
+    Type: Armor
+    Weight: 2000
+    Defense: 8
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,4+(.@r/2);
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         if (.@r>=9) {
+            bonus bLongAtkRate,5;
+            bonus bShortAtkRate,5;
+            bonus2 bAddClass,Class_All,5;
+            if (.@r>=10) {
+               bonus bBaseAtk,20;
+               bonus bDef,10;
+               if (getallrefine() >= 24) {
+                  bonus bLongAtkRate,5;
+                  bonus bShortAtkRate,5;
+               }
+            }
+         }
+      }
+  - Id: 470261
+    AegisName: Gaebolg_Shoes
+    Name: Gaebolg Shoes [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 8
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,4+(.@r/2);
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         if (.@r>=9) {
+            bonus2 bMagicAtkEle,Ele_All,5;
+            bonus2 bMagicAddClass,Class_All,5;
+            if (.@r>=10) {
+               bonus bMatk,20;
+               bonus bDef,10;
+               if (getallrefine() >= 24) {
+                  bonus2 bMagicAtkEle,Ele_All,5;
+               }
+            }
+         }
+      }
+  - Id: 480415
+    AegisName: Gaebolg_Manteau
+    Name: Gaebolg Manteau [1]
+    Type: Armor
+    Weight: 1600
+    Defense: 8
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bStr,3;
+      bonus bDex,3;
+      bonus2 bAddClass,Class_All,(.@r/2);
+      if (.@r>=7) {
+         bonus bDelayrate,-5;
+         if (.@r>=9) {
+            bonus bLongAtkRate,5;
+            bonus bShortAtkRate,5;
+            if (.@r>=10) {
+               bonus2 bAddClass,Class_All,3;
+               bonus bBaseAtk,20;
+               if (getallrefine() >= 24) {
+                  bonus bDelayrate,-5;
+               }
+            }
+         }
+      }
+  - Id: 480416
+    AegisName: Gaebolg_Muffler
+    Name: Gaebolg Muffler [1]
+    Type: Armor
+    Weight: 800
+    Defense: 8
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bInt,3;
+      bonus bDex,3;
+      bonus bMatkRate,(.@r/2);
+      if (.@r>=7) {
+         bonus bDelayrate,-5;
+         if (.@r>=9) {
+            bonus2 bMagicAtkEle,Ele_All,5;
+            if (.@r>=10) {
+               bonus2 bMagicAddClass,Class_All,3;
+               bonus bMatk,20;
+               if (getallrefine() >= 24) {
+                  bonus bDelayrate,-5;
+               }
+            }
+         }
+      }
+  - Id: 490507
+    AegisName: Gaebolg_Ring
+    Name: Gaebolg Ring [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Script: |
+      bonus bAspdRate,10;
+      bonus2 bAddClass,Class_All,3;
+      bonus2 bAddClass,Class_All,8;
+  - Id: 490508
+    AegisName: Gaebolg_Glove
+    Name: Gaebolg Glove [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Script: |
+      bonus bAspdRate,5;
+      bonus bVariableCastrate,-5;
+      bonus2 bAddClass,Class_All,3;
+      bonus2 bAddClass,Class_All,8;
+  - Id: 490509
+    AegisName: Gaebolg_Earring
+    Name: Gaebolg Earring [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Script: |
+      bonus bAspdRate,10;
+      bonus2 bMagicAddClass,Class_All,3;
+      bonus bMatkRate,8;
+  - Id: 490510
+    AegisName: Gaebolg_Necklace
+    Name: Gaebolg Necklace [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 245
+    Script: |
+      bonus bAspdRate,5;
+      bonus bVariableCastrate,-5;
+      bonus2 bMagicAddClass,Class_All,3;
+      bonus bMatkRate,8;
+  - Id: 450412
+    AegisName: Yorscalp_Armor
+    Name: Yorscalp Armor [1]
+    Type: Armor
+    Weight: 2400
+    Defense: 16
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bBaseAtk,130+20*(.@r/2);
+      if (.@r>=7) {
+         bonus bLongAtkRate,5;
+         bonus bShortAtkRate,5;
+         if (.@r>=9) {
+            bonus bVariableCastrate,-10;
+            bonus2 bAddClass,Class_All,5;
+            if (.@r>=10) {
+               bonus bLongAtkRate,10;
+               bonus bShortAtkRate,10;
+               if (getallrefine() >= 24) {
+                  bonus bDelayrate,-5;
+               }
+            }
+         }
+      }
+  - Id: 450413
+    AegisName: Yorscalp_Robe
+    Name: Yorscalp Robe [1]
+    Type: Armor
+    Weight: 1200
+    Defense: 16
+    Slots: 1
+    Locations:
+      Armor: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMatk,130+20*(.@r/2);
+      if (.@r>=7) {
+         bonus2 bMagicAtkEle,Ele_All,5;
+         if (.@r>=9) {
+            bonus bVariableCastrate,-10;
+            bonus2 bMagicAddClass,Class_All,5;
+            if (.@r>=10) {
+               bonus2 bMagicAtkEle,Ele_All,10;
+               if (getallrefine() >= 24) {
+                  bonus bDelayrate,-5;
+               }
+            }
+         }
+      }
+  - Id: 470303
+    AegisName: Yorscalp_Boots
+    Name: Yorscalp Boots [1]
+    Type: Armor
+    Weight: 2000
+    Defense: 8
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,4+(.@r/2);
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         if (.@r>=9) {
+            bonus bLongAtkRate,5;
+            bonus bShortAtkRate,5;
+            bonus2 bAddClass,Class_All,5;
+            if (.@r>=10) {
+               bonus bBaseAtk,20;
+               bonus bDef,10;
+               if (getallrefine() >= 24) {
+                  bonus bLongAtkRate,8;
+                  bonus bShortAtkRate,8;
+               }
+            }
+         }
+      }
+  - Id: 470304
+    AegisName: Yorscalp_Shoes
+    Name: Yorscalp Shoes [1]
+    Type: Armor
+    Weight: 1000
+    Defense: 8
+    Slots: 1
+    Locations:
+      Shoes: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bMaxHPrate,10;
+      bonus bMaxSPrate,4+(.@r/2);
+      if (.@r>=7) {
+         bonus bAspdRate,10;
+         if (.@r>=9) {
+            bonus2 bMagicAtkEle,Ele_All,5;
+            bonus2 bMagicAddClass,Class_All,5;
+            if (.@r>=10) {
+               bonus bMatk,20;
+               bonus bDef,10;
+               if (getallrefine() >= 24) {
+                  bonus2 bMagicAtkEle,Ele_All,8;
+               }
+            }
+         }
+      }
+  - Id: 480495
+    AegisName: Yorscalp_Manteau
+    Name: Yorscalp Manteau [1]
+    Type: Armor
+    Weight: 1600
+    Defense: 8
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bStr,5;
+      bonus bDex,5;
+      bonus2 bAddClass,Class_All,(.@r/2);
+      if (.@r>=7) {
+         bonus bDelayrate,-5;
+         if (.@r>=9) {
+            bonus bLongAtkRate,10;
+            bonus bShortAtkRate,10;
+            if (.@r>=10) {
+               bonus2 bAddClass,Class_All,3;
+               bonus bBaseAtk,50;
+               if (getallrefine() >= 24) {
+                  bonus bDelayrate,-5;
+               }
+            }
+         }
+      }
+  - Id: 480496
+    AegisName: Yorscalp_Muffler
+    Name: Yorscalp Muffler [1]
+    Type: Armor
+    Weight: 800
+    Defense: 8
+    Slots: 1
+    Locations:
+      Garment: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Refineable: true
+    Script: |
+      .@r = getrefine();
+      bonus bInt,5;
+      bonus bDex,5;
+      bonus bMatkRate,(.@r/2);
+      if (.@r>=7) {
+         bonus bDelayrate,-5;
+         if (.@r>=9) {
+            bonus2 bMagicAtkEle,Ele_All,10;
+            if (.@r>=10) {
+               bonus2 bMagicAddClass,Class_All,3;
+               bonus bMatk,50;
+               if (getallrefine() >= 24) {
+                  bonus bDelayrate,-5;
+               }
+            }
+         }
+      }
+  - Id: 490620
+    AegisName: Yorscalp_Ring
+    Name: Yorscalp Ring [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Script: |
+      bonus bAspdRate,10;
+      bonus2 bAddClass,Class_All,5;
+      bonus2 bAddClass,Class_All,10;
+  - Id: 490621
+    AegisName: Yorscalp_Glove
+    Name: Yorscalp Glove [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Script: |
+      bonus bAspdRate,5;
+      bonus bVariableCastrate,-5;
+      bonus2 bAddClass,Class_All,10;
+      bonus2 bAddClass,Class_All,10;
+  - Id: 490622
+    AegisName: Yorscalp_Earring
+    Name: Yorscalp Earring [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Left_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Script: |
+      bonus bAspdRate,10;
+      bonus2 bMagicAddClass,Class_All,5;
+      bonus bMatkRate,10;
+  - Id: 490623
+    AegisName: Yorscalp_Necklace
+    Name: Yorscalp Necklace [1]
+    Type: Armor
+    Weight: 100
+    Slots: 1
+    Locations:
+      Right_Accessory: true
+    ArmorLevel: 1
+    EquipLevelMin: 250
+    Script: |
+      bonus bAspdRate,5;
+      bonus bVariableCastrate,-5;
+      bonus2 bMagicAddClass,Class_All,10;
+      bonus bMatkRate,10;

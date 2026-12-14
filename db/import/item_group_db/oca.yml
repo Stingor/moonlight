@@ -2543,3 +2543,75 @@ Body:
           - Index: 831
             Item: MD_Airboat_Card5
             Rate: 1
+          - Index: 832
+            Item: Sea_Wind_Card
+            Rate: 1
+          - Index: 833
+            Item: Scalleg_Card
+            Rate: 1
+          - Index: 834
+            Item: Velelling_Card
+            Rate: 1
+          - Index: 835
+            Item: Skipskipper_Card
+            Rate: 1
+          - Index: 836
+            Item: Letterster_Card
+            Rate: 1
+          - Index: 837
+            Item: Cliolima_Card
+            Rate: 1
+          - Index: 838
+            Item: Rock_Striker_Card
+            Rate: 1
+          - Index: 839
+            Item: Ice_Seahorse_Card
+            Rate: 1
+          - Index: 840
+            Item: Yoster_Cleaner_Card
+            Rate: 1
+          - Index: 841
+            Item: Yoster_Fixer_Card
+            Rate: 1
+          - Index: 842
+            Item: Yoster_Collect_Card
+            Rate: 1
+          - Index: 843
+            Item: Yoster_Nego_Card
+            Rate: 1
+          - Index: 844
+            Item: Yoster_Cooker_Card
+            Rate: 1
+          - Index: 845
+            Item: Yormi_Card
+            Rate: 1
+          - Index: 846
+            Item: Yormi_M_Card
+            Rate: 1
+          - Index: 847
+            Item: Yordos_Inve_Card
+            Rate: 1
+          - Index: 848
+            Item: Yordos_Judge_Card
+            Rate: 1
+          - Index: 849
+            Item: Yordos_Execute_Card
+            Rate: 1
+          - Index: 850
+            Item: Yoscopus_G_Cards
+            Rate: 1
+          - Index: 851
+            Item: Yoscopus_S_Card
+            Rate: 1
+          - Index: 852
+            Item: Yorker_Worker_Card
+            Rate: 1
+          - Index: 853
+            Item: Yorker_R_Worker_Card
+            Rate: 1
+          - Index: 854
+            Item: Yortus_Bishop_Card
+            Rate: 1
+          - Index: 855
+            Item: Yortus_Conjur_Card
+            Rate: 1

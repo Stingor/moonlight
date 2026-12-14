@@ -488,3 +488,18 @@ Body:
           - Index: 144
             Item: Schmidt_Card
             Rate: 1
+          - Index: 145
+            Item: Ice_Horn_Card
+            Rate: 1
+          - Index: 146
+            Item: Yortus_Arbiter_Card
+            Rate: 1
+          - Index: 147
+            Item: Yortus_Bailiff_Card
+            Rate: 1
+          - Index: 148
+            Item: Cap_Of_G_Ship_Card
+            Rate: 1
+          - Index: 149
+            Item: Encroached_Tan_Card
+            Rate: 1

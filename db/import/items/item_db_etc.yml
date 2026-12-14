@@ -17278,3 +17278,98 @@ Body:
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
+  # Episode 21 : ticket Wigner, monnaies Yorscalp, pierres magiques de Lobelia 1 et 2 (db/re)
+  - Id: 1001618
+    AegisName: Ep21_Wigner_Ticket
+    Name: Wigner Premium Exchange Ticket
+    Type: Etc
+    Flags:
+      BuyingStore: true
+  - Id: 1001834
+    AegisName: Yorscalp_Serpent
+    Name: Shape of Fallen Serpent
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001835
+    AegisName: Yorscalp_Symbol
+    Name: Symbol of Curse
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001836
+    AegisName: Yorscalp_Spirit
+    Name: Spirit of Yorscalp
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001653
+    AegisName: Ep21_Armor_E_Stone1
+    Name: Turquoise Magic Stone
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001654
+    AegisName: Ep21_Armor_E_Stone2
+    Name: Shining Turquoise Magic Stone
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001656
+    AegisName: Ep21_Robe_E_Stone1
+    Name: Sunset Magic Stone
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001657
+    AegisName: Ep21_Robe_E_Stone2
+    Name: Shining Sunset Magic Stone
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001659
+    AegisName: Ep21_Shoes_E_Stone1
+    Name: Crimson Magic Stone
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001660
+    AegisName: Ep21_Shoes_E_Stone2
+    Name: Shining Crimson Magic Stone
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001662
+    AegisName: Ep21_Acc_E_Stone1
+    Name: Livid Magic Stone
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001663
+    AegisName: Ep21_Acc_E_Stone2
+    Name: Shining Livid Magic Stone
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT

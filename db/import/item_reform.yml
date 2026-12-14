@@ -2126,3 +2126,329 @@ Body:
       - Material: Pow_Meteorite_Fragment
         Amount: 50
       ResultItem: Circul_Of_Life_Winter
+  # Episode 21 : marteau Gaebolg +9 -> +10 ; marteau Yorscalp ramene de +10 -> +11 a +9 -> +10 (MAX_REFINE 10) ;
+  # transformation Gaebolg -> Yorscalp. Marteaux Gaebolg +10 et +11 non portes (pieces +10/+11 hors d'atteinte).
+  - Item: Gaebolg_A_Hammer_1
+    BaseItems:
+    - BaseItem: Gaebolg_Armor
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 150
+      - Material: Ep21_Armor_E_Stone1
+        Amount: 20
+      - Material: Ep21_Robe_E_Stone1
+        Amount: 20
+      - Material: Ep21_Shoes_E_Stone1
+        Amount: 20
+      - Material: Ep21_Acc_E_Stone1
+        Amount: 20
+      ResultItem: Gaebolg_Armor
+      ChangeRefine: 1
+    - BaseItem: Gaebolg_Robe
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 150
+      - Material: Ep21_Armor_E_Stone1
+        Amount: 20
+      - Material: Ep21_Robe_E_Stone1
+        Amount: 20
+      - Material: Ep21_Shoes_E_Stone1
+        Amount: 20
+      - Material: Ep21_Acc_E_Stone1
+        Amount: 20
+      ResultItem: Gaebolg_Robe
+      ChangeRefine: 1
+    - BaseItem: Gaebolg_Manteau
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 150
+      - Material: Ep21_Armor_E_Stone1
+        Amount: 20
+      - Material: Ep21_Robe_E_Stone1
+        Amount: 20
+      - Material: Ep21_Shoes_E_Stone1
+        Amount: 20
+      - Material: Ep21_Acc_E_Stone1
+        Amount: 20
+      ResultItem: Gaebolg_Manteau
+      ChangeRefine: 1
+    - BaseItem: Gaebolg_Muffler
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 150
+      - Material: Ep21_Armor_E_Stone1
+        Amount: 20
+      - Material: Ep21_Robe_E_Stone1
+        Amount: 20
+      - Material: Ep21_Shoes_E_Stone1
+        Amount: 20
+      - Material: Ep21_Acc_E_Stone1
+        Amount: 20
+      ResultItem: Gaebolg_Muffler
+      ChangeRefine: 1
+    - BaseItem: Gaebolg_Boots
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 150
+      - Material: Ep21_Armor_E_Stone1
+        Amount: 20
+      - Material: Ep21_Robe_E_Stone1
+        Amount: 20
+      - Material: Ep21_Shoes_E_Stone1
+        Amount: 20
+      - Material: Ep21_Acc_E_Stone1
+        Amount: 20
+      ResultItem: Gaebolg_Boots
+      ChangeRefine: 1
+    - BaseItem: Gaebolg_Shoes
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 150
+      - Material: Ep21_Armor_E_Stone1
+        Amount: 20
+      - Material: Ep21_Robe_E_Stone1
+        Amount: 20
+      - Material: Ep21_Shoes_E_Stone1
+        Amount: 20
+      - Material: Ep21_Acc_E_Stone1
+        Amount: 20
+      ResultItem: Gaebolg_Shoes
+      ChangeRefine: 1
+  - Item: Yorscalp_Refin_Hammer
+    BaseItems:
+    - BaseItem: Yorscalp_Armor
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 100
+      ResultItem: Yorscalp_Armor
+      ChangeRefine: 1
+    - BaseItem: Yorscalp_Robe
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 100
+      ResultItem: Yorscalp_Robe
+      ChangeRefine: 1
+    - BaseItem: Yorscalp_Manteau
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 100
+      ResultItem: Yorscalp_Manteau
+      ChangeRefine: 1
+    - BaseItem: Yorscalp_Muffler
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 100
+      ResultItem: Yorscalp_Muffler
+      ChangeRefine: 1
+    - BaseItem: Yorscalp_Boots
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 100
+      ResultItem: Yorscalp_Boots
+      ChangeRefine: 1
+    - BaseItem: Yorscalp_Shoes
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 100
+      ResultItem: Yorscalp_Shoes
+      ChangeRefine: 1
+    - BaseItem: Yorscalp_P_Circlet
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 100
+      ResultItem: Yorscalp_P_Circlet
+      ChangeRefine: 1
+    - BaseItem: Yorscalp_M_Circlet
+      MinimumRefine: 9
+      MaximumRefine: 9
+      Materials:
+      - Material: Zelunium
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 100
+      ResultItem: Yorscalp_M_Circlet
+      ChangeRefine: 1
+  - Item: Yorscalp_Scroll_A
+    BaseItems:
+    - BaseItem: Gaebolg_Armor
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Armor
+    - BaseItem: Gaebolg_Robe
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Robe
+    - BaseItem: Gaebolg_Manteau
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Manteau
+    - BaseItem: Gaebolg_Muffler
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Muffler
+    - BaseItem: Gaebolg_Boots
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Boots
+    - BaseItem: Gaebolg_Shoes
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Shoes
+    - BaseItem: Gaebolg_Earring
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Earring
+    - BaseItem: Gaebolg_Glove
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Glove
+    - BaseItem: Gaebolg_Ring
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Ring
+    - BaseItem: Gaebolg_Necklace
+      Materials:
+      - Material: Ep21_Wigner_Ticket
+        Amount: 200
+      - Material: Yorscalp_Serpent
+        Amount: 10
+      - Material: Yorscalp_Symbol
+        Amount: 50
+      - Material: Yorscalp_Spirit
+        Amount: 200
+      ResultItem: Yorscalp_Necklace

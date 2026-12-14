@@ -409,6 +409,9 @@ Body:
         Rate: 1500
       - Item: Ep21_Guano
         Rate: 800
+      - Item: Sea_Wind_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22314
     AegisName: EP21_SCALLEG
     Name: Scalleg
@@ -443,6 +446,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Daribitsal
         Rate: 800
+      - Item: Scalleg_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22315
     AegisName: EP21_VELELLING
     Name: Velelling
@@ -479,6 +485,9 @@ Body:
         Rate: 800
       - Item: EP19_CaCalapy
         Rate: 1000
+      - Item: Velelling_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22316
     AegisName: EP21_LETTERSTER
     Name: Letterster
@@ -513,6 +522,9 @@ Body:
         Rate: 800
       - Item: Ep21_Stiff_Limb
         Rate: 800
+      - Item: Letterster_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22317
     AegisName: EP21_ROCKSTRIKER
     Name: Rockstriker
@@ -547,6 +559,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Thick_Flesh
         Rate: 800
+      - Item: Rock_Striker_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22318
     AegisName: EP21_ICESEAHORSE
     Name: Ice Seahorse
@@ -580,6 +595,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Star_Candy
         Rate: 800
+      - Item: Ice_Seahorse_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22319
     AegisName: EP21_SKIPSKIPPER
     Name: Skipskipper
@@ -614,6 +632,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Bright_Eye
         Rate: 800
+      - Item: Skipskipper_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22320
     AegisName: EP21_CLIOLIMA
     Name: Cliolima
@@ -648,6 +669,9 @@ Body:
         Rate: 800
       - Item: EP19_Unknown_Cell
         Rate: 1000
+      - Item: Cliolima_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22321
     AegisName: EP21_YORKER_A
     Name: Jorker Resident
@@ -682,6 +706,9 @@ Body:
         Rate: 800
       - Item: Ep21_Old_Homi
         Rate: 800
+      - Item: Yorker_Worker_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22322
     AegisName: EP21_YORKER_B
     Name: Jorker Merchant
@@ -716,6 +743,9 @@ Body:
         Rate: 800
       - Item: Ep21_Old_Bandana
         Rate: 800
+      - Item: Yorker_R_Worker_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22323
     AegisName: EP21_YOSTER_A
     Name: Joster Cleaner
@@ -752,6 +782,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Jor_Bible
         Rate: 300
+      - Item: Yoster_Cleaner_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22324
     AegisName: EP21_YOSTER_B
     Name: Joster Mechanic
@@ -788,6 +821,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Fanatic_Cap
         Rate: 1000
+      - Item: Yoster_Fixer_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22325
     AegisName: EP21_YOSTER_C
     Name: Joster Collector
@@ -824,6 +860,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Fanatic_Cap
         Rate: 1000
+      - Item: Yoster_Collect_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22326
     AegisName: EP21_YOSTER_D
     Name: Joster Mediator
@@ -860,6 +899,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Fanatic_Cap
         Rate: 1000
+      - Item: Yoster_Nego_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22327
     AegisName: EP21_YOSTER_E
     Name: Joster Cook
@@ -896,6 +938,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Fanatic_Cap
         Rate: 1000
+      - Item: Yoster_Cooker_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22353
     AegisName: EP21_YORMI_A
     Name: Jormi
@@ -932,6 +977,9 @@ Body:
         Rate: 800
       - Item: Ep21_Jor_Bible
         Rate: 800
+      - Item: Yormi_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22354
     AegisName: EP21_YORMI_B
     Name: Jormi Evangelist
@@ -968,6 +1016,9 @@ Body:
         Rate: 800
       - Item: Ep21_Jor_Dagger_Pcs
         Rate: 800
+      - Item: Yormi_M_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22355
     AegisName: EP21_YORDOS_A
     Name: Jordos Inquisitor
@@ -1008,6 +1059,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Fanatic_Cap
         Rate: 1000
+      - Item: Yordos_Inve_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22356
     AegisName: EP21_YORDOS_B
     Name: Jordos Judge
@@ -1050,6 +1104,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Jor_Dagger_Pcs
         Rate: 500
+      - Item: Yordos_Judge_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22357
     AegisName: EP21_YORDOS_C
     Name: Jordos Executioner
@@ -1090,6 +1147,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Jor_Dagger_Pcs
         Rate: 500
+      - Item: Yordos_Execute_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22358
     AegisName: EP21_YOSCOPUS_A
     Name: Jorcopus Guardian
@@ -1126,6 +1186,9 @@ Body:
         Rate: 500
       - Item: Ep21_Jor_Stick
         Rate: 800
+      - Item: Yoscopus_G_Cards
+        Rate: 1
+        StealProtected: true
   - Id: 22359
     AegisName: EP21_YOSCOPUS_B
     Name: Jorcopus Shaman
@@ -1162,6 +1225,9 @@ Body:
         Rate: 800
       - Item: Ep21_Jor_Wand_Acc
         Rate: 800
+      - Item: Yoscopus_S_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22360
     AegisName: EP21_YORTUS_A
     Name: Jortus Bishop
@@ -1202,6 +1268,9 @@ Body:
         Rate: 500
       - Item: Shining_Crystal
         Rate: 500
+      - Item: Yortus_Bishop_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22361
     AegisName: EP21_YORTUS_B
     Name: Jortus Warlock
@@ -1242,6 +1311,9 @@ Body:
         Rate: 500
       - Item: Shining_Crystal
         Rate: 500
+      - Item: Yortus_Conjur_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22362
     AegisName: EP21_ICEHORN
     Name: Icehorn
@@ -1298,6 +1370,9 @@ Body:
       - Item: Ep21_Acc_E_Stone3
         Rate: 2000
         StealProtected: true
+      - Item: Ice_Horn_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22363
     AegisName: EP21_B_YORTUS_A
     Name: Jortus Judge
@@ -1351,6 +1426,9 @@ Body:
         Rate: 5000
       - Item: Ep21_Acc_E_Stone3
         Rate: 5000
+      - Item: Yortus_Arbiter_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22364
     AegisName: EP21_B_YORTUS_B
     Name: Jortus Executioner
@@ -1404,6 +1482,9 @@ Body:
         Rate: 5000
       - Item: Ep21_Armor_E_Stone3
         Rate: 5000
+      - Item: Yortus_Bailiff_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22365
     AegisName: G_EP21_ICESEAHORSE
     Name: Ice Seahorse
@@ -1643,6 +1724,10 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    Drops:
+      - Item: Cap_Of_G_Ship_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22373
     AegisName: EP21_YOR_TAN_B
     Name: Corruped Tan
@@ -1675,6 +1760,10 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    Drops:
+      - Item: Encroached_Tan_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22374
     AegisName: EP21_MD_BOX1
     Name: Giant Serpent Crystal
@@ -1741,6 +1830,9 @@ Body:
         Rate: 500
       - Item: Shining_Crystal
         Rate: 500
+      - Item: Yortus_Bishop_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22413
     AegisName: EP21_YORTUS_B_H
     Name: Awakened Jortus Warlock
@@ -1781,6 +1873,9 @@ Body:
         Rate: 500
       - Item: Shining_Crystal
         Rate: 500
+      - Item: Yortus_Conjur_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22414
     AegisName: EP21_YORDOS_A_H
     Name: Awakened Jordos Inquisitor
@@ -1821,6 +1916,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Fanatic_Cap
         Rate: 1000
+      - Item: Yordos_Inve_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22415
     AegisName: EP21_YORDOS_B_H
     Name: Awakened Jordos Judge
@@ -1863,6 +1961,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Jor_Dagger_Pcs
         Rate: 500
+      - Item: Yordos_Judge_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22416
     AegisName: EP21_YORDOS_C_H
     Name: Awakened Jordos Executioner
@@ -1903,6 +2004,9 @@ Body:
         Rate: 1000
       - Item: Ep21_Jor_Dagger_Pcs
         Rate: 500
+      - Item: Yordos_Execute_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22417
     AegisName: EP21_YORMI_A_H
     Name: Awaked Jormi
@@ -1939,6 +2043,9 @@ Body:
         Rate: 800
       - Item: Ep21_Jor_Bible
         Rate: 800
+      - Item: Yormi_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22418
     AegisName: EP21_YORMI_B_H
     Name: Awaked Jormi Evangelist
@@ -1975,6 +2082,9 @@ Body:
         Rate: 800
       - Item: Ep21_Jor_Dagger_Pcs
         Rate: 800
+      - Item: Yormi_M_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22419
     AegisName: EP21_YOSCOPUS_A_H
     Name: Awakened Jorcopus Guardian
@@ -2011,6 +2121,9 @@ Body:
         Rate: 500
       - Item: Ep21_Jor_Stick
         Rate: 800
+      - Item: Yoscopus_G_Cards
+        Rate: 1
+        StealProtected: true
   - Id: 22420
     AegisName: EP21_YOSCOPUS_B_H
     Name: Awakened Jorcopus Shaman
@@ -2047,6 +2160,9 @@ Body:
         Rate: 800
       - Item: Ep21_Jor_Wand_Acc
         Rate: 800
+      - Item: Yoscopus_S_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22421
     AegisName: EP21_B_YORTUS_A_H
     Name: Awakened Jortus Judge
@@ -2100,6 +2216,9 @@ Body:
         Rate: 5000
       - Item: Ep21_Acc_E_Stone3
         Rate: 5000
+      - Item: Yortus_Arbiter_Card
+        Rate: 1
+        StealProtected: true
   - Id: 22422
     AegisName: EP21_B_YORTUS_B_H
     Name: Awakened Jortus Executioner
@@ -2153,3 +2272,6 @@ Body:
         Rate: 5000
       - Item: Ep21_Armor_E_Stone3
         Rate: 5000
+      - Item: Yortus_Bailiff_Card
+        Rate: 1
+        StealProtected: true

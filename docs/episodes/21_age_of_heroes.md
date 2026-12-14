@@ -166,7 +166,10 @@ constante de script comprises, déjà présentes dans notre `itemdb.hpp` et
 | `IG_YOR_CARD` | `IG_YOR_CARD_P_BOX` : les 18 fragments de cartes de héros (1001837 à 1001854) à taux égaux, ≈ 5,6 % | `Yor_Card_P_Box` (103512) |
 | `IG_TAN_BOX` | `IG_AEGIS_103537` : diamants dorés, fruits, monnaies Yorscalp, avec des quantités que la source n'a pas | l'antiquité de Tan dévorant difficile (103537), `Tan_Antiquity` chez hayakawakaki |
 
-Le patch n'est donc pas porté.
+Le patch n'est donc pas porté. Restent pour le lot D : les définitions de ces deux groupes
+dans nos bases (`db/re/item_group_db.yml`, aux `aegis_*` à renommer), les objets qui les
+ouvrent et ceux qu'ils tirent. `NPC_LOCKON_LASER` (son entrée `skill_db`) reste du C++ à
+écrire, avec Final Battle (lot F).
 
 ### Lot C — terrain (porté le 2026‑12‑14, non validé en jeu)
 
@@ -182,10 +185,29 @@ Le patch n'est donc pas porté.
 | Noms de carte | 15 noms dans `db/import/map_index.yml`, repris de `map_names.yml` de moonclient (coquille « Jormgand » du client gardée) |
 | Warp Agent | menu des donjons, entrée **Lunaforma** (`QuestDunMenu(5)`) : `jor_raise1`, `jor_raise2`, `jor_base`, `jor_tmple1`, `jor_tmple2`, `jor_sklf1`, `jor_sklf2`, ouverts **dès le niveau 230 sans quête**, choix du joueur du 2026‑12‑14. Lunaforma et Alberta n'y sont pas : on n'en sort encore que par la chaîne. Les sept cases déclarées à la navigation (`.@navm$[479]`) |
 | Contrôle | 151 coordonnées (positions et destinations des portails, arrivées du Warp Agent) toutes sur une cellule praticable du `map_cache` ; chargement : 22 754 PNJ (+72), aucune erreur ni aucun avertissement nouveau |
-| Reste | branches mortes (`Branch_Of_Dead_Tree`), à valider par le joueur comme au 20 | Restent pour le lot D : les définitions de ces deux groupes
-dans nos bases (`db/re/item_group_db.yml`, aux `aegis_*` à renommer), les objets qui les
-ouvrent et ceux qu'ils tirent. `NPC_LOCKON_LASER` (son entrée `skill_db`) reste du C++ à
-écrire, avec Final Battle (lot F).
+| Reste | branches mortes (`Branch_Of_Dead_Tree`), à valider par le joueur comme au 20 |
+
+### Sous-lot D1 — équipements et enchantements (porté le 2026‑12‑14, non validé en jeu)
+
+| Élément | Fichier | Détail |
+|---|---|---|
+| Pièces | `item_db_armor.yml` | les 20 pièces Gaebolg (niveau 245) et Yorscalp (250) de `db/re`. DEF **Gaebolg 15/8, Yorscalp 16/8** (armure-robe / cape-bottes, choix du joueur ; Glacier 12/6, Dim Glacier 14/7) ; accessoires sans DEF ; `ArmorLevel` 1 ; grade retiré, blocs de grade compris (code mort sans grade) ; traits convertis (README §2) ; DEF par raffinage retirée (règle Glacier) ; `bDef,100` littéral des bottes en 10 (règle des équipements, ÷10) ; paliers +12 en `getallrefine() >= 24` ; `bFixedCast` et `bIgnoreRes*RaceRate` retirés (inertes en pré-re) ; `[1]` au nom |
+| Couronnes Yorscalp | `item_db_armor.yml` | déjà portées le 2026‑12‑13 (`7b0013331`) avec un palier `.@r >= 11`, `ArmorLevel` 2 et leurs blocs de grade : mises au même régime (`getallrefine() >= 22`), deux erreurs de chargement en moins |
+| Marteaux | `item_db_usable.yml`, `item_reform.yml` | ce sont des réformes d'un cran : le marteau Gaebolg « +9 » garde son effet, +9 → +10 ; le marteau Yorscalp, +10 → +11 en kRO, est **ramené à +9 → +10** pour les pièces Yorscalp (couronnes comprises) ; les marteaux Gaebolg +10 et +11 ne sont pas portés, leur pièce de départ n'existant pas (choix du joueur : « le +11 pose +10 ») |
+| Transformation | `item_db_usable.yml`, `item_reform.yml` | `Yorscalp_Scroll_A` : chaque pièce Gaebolg devient la pièce Yorscalp correspondante (ticket Wigner, monnaies Yorscalp) |
+| Matériaux | `item_db_etc.yml` | `Ep21_Wigner_Ticket`, `Yorscalp_Serpent`, `_Symbol`, `_Spirit`, pierres magiques `Ep21_*_E_Stone1` et `2` (8) ; les `_Stone3` sont venues au lot A |
+| Enchantements | `item_enchant.yml` | **143 à 146** (Gaebolg) et **152 à 155** (Yorscalp) de `db/re`, Id libres chez nous : Lobelia, enchantements parfaits, coûts de l'amont (1 M de zeny, pierres magiques, extraits des épisodes 19 et 20, tous chargés) |
+| Orbes | `item_db_enchant.yml` | les 40 orbes de forêt `Ep21_*` : traits convertis, +11 en `getallrefine() >= 22`, `bFixedCast` retiré ; orbe de DEF ÷50 et de MDEF ÷5 (règle des orbes du 19) ; aucune compétence de classe |
+
+### Sous-lot D2 — cartes et combos (porté le 2026‑12‑14, non validé en jeu)
+
+| Élément | Fichier | Détail |
+|---|---|---|
+| Cartes | `item_db_card.yml` | les 29 cartes des mobs (300505 à 300533) : traits convertis, +11 en `getallrefine() >= 22`, arme de niveau 5 en niveau 4 (Scalleg, Velelling, Yormi, Yormi Missionary, Ghost Ship Captain) |
+| Drops | `mobs/ep21.yml` | 0,01 %, protégés du vol, sur 29 mobs et les 11 versions éveillées de Yorscalp (carte de leur modèle, comme la source). Chaque carte suit le nom de son mob : la source donnait à Seawind la carte Yoster Fixer, à Jordos Judge celle de Yortus Bailiff, et aucune à Jordos Inquisitor |
+| Combos | `item_combos.yml` | 39 combos amont en 25 blocs (sets Gaebolg et Yorscalp, couronnes, paires de cartes), par les conversions de `port_combos.py` ; aucun cas manuel |
+| Albums | `item_group_db/oca.yml`, `mca.yml`, `mvpenchant.yml` | validés par le joueur le 2026‑12‑14 : les 24 cartes de mobs normaux à l'album commun (`Rate: 1`, 830 → 854), les 5 de boss et de MVP (Icehorn, Yortus Arbiter, Yortus Bailiff, Ghost Ship Captain, Devouring Tan) à l'album magique (269 → 274) et à l'enchanteur MVP (`Rate: 1`, 145 → 150) |
+| Contrôle | | 75 objets ajoutés au D1, 29 au D2, aucune collision d'Id ; `audit_refine_tiers.py` : plus aucun palier du 21 hors d'atteinte ; chargement : 748 erreurs (752 avant, toutes de niveaux d'arme et d'armure antérieurs) |
 
 ## 4. Points d'attention pour un portage
 
