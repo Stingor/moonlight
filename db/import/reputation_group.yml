@@ -43,3 +43,15 @@ Body:
     ReputeList:
       - 4
       - 5
+  # Episode 21 : Lunaforma et ses sept factions
+  - Id: 4
+    ScriptName: Lunaforma
+    Name: Lunaforma
+    ReputeList:
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19

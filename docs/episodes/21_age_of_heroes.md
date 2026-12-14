@@ -6,7 +6,7 @@
 | Date kRO | **2024‑04‑03** (presse coréenne ; aucune annonce kRO retrouvée, année déduite) |
 | Arc | dans le passé, avant Rune-Midgard : la Résistance Gaebolg face au Serpent et à Tan |
 | Niveau kRO visé | **230+**, MVP de terrain au niveau 265 |
-| État Moonlight | **lots A et C portés** (mobs, compétences, terrain, Warp Agent au niveau 230 ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
+| État Moonlight | **lots A, C et D portés** (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
 
 Suite directe du 20 : après la quête 18233 de *The Undying*, Diver Fapa (`jor_tail`
 233,41) envoie le joueur dans le passé. Lunaforma, la base de la Résistance Gaebolg,
@@ -208,6 +208,21 @@ ouvrent et ceux qu'ils tirent. `NPC_LOCKON_LASER` (son entrée `skill_db`) reste
 | Combos | `item_combos.yml` | 39 combos amont en 25 blocs (sets Gaebolg et Yorscalp, couronnes, paires de cartes), par les conversions de `port_combos.py` ; aucun cas manuel |
 | Albums | `item_group_db/oca.yml`, `mca.yml`, `mvpenchant.yml` | validés par le joueur le 2026‑12‑14 : les 24 cartes de mobs normaux à l'album commun (`Rate: 1`, 830 → 854), les 5 de boss et de MVP (Icehorn, Yortus Arbiter, Yortus Bailiff, Ghost Ship Captain, Devouring Tan) à l'album magique (269 → 274) et à l'enchanteur MVP (`Rate: 1`, 145 → 150) |
 | Contrôle | | 75 objets ajoutés au D1, 29 au D2, aucune collision d'Id ; `audit_refine_tiers.py` : plus aucun palier du 21 hors d'atteinte ; chargement : 748 erreurs (752 avant, toutes de niveaux d'arme et d'armure antérieurs) |
+
+### Sous-lot D3 — objets divers, familier, réputation, échanges (porté le 2026‑12‑14, non validé en jeu)
+
+| Élément | Fichier | Détail |
+|---|---|---|
+| Objets | `item_db_usable.yml` | aile de Lunaforma (`Teleport_Ep21`, vers `jor_mbase` 338,148, l'arrivée de la barque d'Alberta), crevette d'apprivoisement, ailes des deux étages de Yorscalp (`Jorscalp_Fly_Wing_1`/`2`, utilisables seulement sur leur étage), `Corruped_Fruit` (soin complet), antiquité de Tan dévorant (`Tan_Antiquity`, 103537), boîtes de costumes I et II. Les `aegis_*` de `db/re` y prennent les noms de hayakawakaki ; les scripts absents de `db/re` viennent de la source, celui des ailes corrigé (un `if` sans accolades suivi d'un `else` ne se chargeait pas) |
+| Familier | `pet_db.yml`, `item_db_pet.yml` | Ice Seahorse, bloc commenté de `db/re` (valeurs « unknown » gardées, capture 2000) ; RES et MRES 10/5 en `bSubRace` 2/1 `BF_WEAPON` et `BF_MAGIC` ; œuf `Ice_Seahorse_Egg` (9157) |
+| Groupes | `item_group_db/ep21.yml` (nouveau) | `AEGIS_103537` (antiquité : diamants dorés, fruits, ailes, monnaies Yorscalp, quantités de l'amont) et `EP21_COSTUME_BOX1`/`2` (costumes déjà chez nous), de `db/re` |
+| Butin | `mobs/ep21.yml` | Tan dévorant (`EP21_YOR_TAN_B`) lâche l'antiquité à 15 % et 50 %, comme la source |
+| Réputation | `reputation.yml`, `reputation_group.yml` | les sept factions de la source, **Id 13 à 19** (libres, et cités en dur par ses scripts), -1000 à 1000 : Résistance Gaebolg, Nerius, Heine, frères Lugenburg, flotte Walter, marchands Wigner, mercenaires Richard ; groupe 4 « Lunaforma » |
+| Drops de carte | `map_drops.yml` | minerais de `21_MAP_DROP` sur `jor_raise1`, `jor_raise2`, `jor_tmple1`, `jor_tmple2`, `jor_base` (Shadowdecon, Zelunium et leurs minerais, poussière d'Etel) ; ceux des instances au lot F |
+| Échanges | `moon/barters.yml` | `EP21_Store` (aile, marteau, pièces Gaebolg contre tickets Wigner), `EP21_Exchange` (pierres magiques), `EP21_Store2` (pierres de fleur de neige, cristaux, crevette), `EP21_STORE6` (couronnes Yorscalp). Noms de la source, ses PNJ arrivent au lot E. Marteaux +10 et +11 retirés ; `EP21_Store3` (marteau +11 seul) absente. `EP21_STORE4` (ailes de Yorscalp) est une `marketshop` de script, lot E |
+| Cartes de héros | `item_db_card.yml`, `item_db_etc.yml`, `item_db_usable.yml`, `item_group_db/ep21.yml`, `moon/barters.yml` | 17 cartes (300585 à 300601) aux noms de la source : leurs compétences de 4ᵉ classe passent par la table de `skills_classes_fermees.md`, étendue et validée le 2026‑12‑14 (une paire par carte dans la classe de base, **chaque remplacement acceptant l'arme de la compétence d'origine**, consigne du joueur : `LK_HEADCRUSH`, `ASC_METEORASSAULT`, `GS_TRACKING`, Rose Blossom en luth et fouet). 17 fragments (30 contre une carte, échange `EP21_STORE5`), noms de `db/re` corrigés ; boîte Past Heroes (`Yor_Card_P_Box`, `IG_YOR_CARD_P_BOX` de l'amont, taux égaux). Nadoyo (Spirit Handler, Doram) écartée avec son fragment et son échange |
+| Écartées | | récompenses des tablettes de runes `Rt_Ep21_*` (système absent ; celles du 19 et du 20 non plus) |
+| Contrôle | | chargement : 748 erreurs et 6 avertissements, comme avant |
 
 ## 4. Points d'attention pour un portage
 

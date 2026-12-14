@@ -3470,3 +3470,89 @@ Body:
       - Index: 24
         Item: D_Glacier_Launcher
         Rate: 500
+  # Episode 21 : minerais des cartes de terrain (hayakawakaki, 21_MAP_DROP) ; les instances viennent au lot F
+  - Map: jor_raise1
+    GlobalDrops:
+      - Index: 0
+        Item: Shadowdecon_Ore
+        Rate: 1500
+      - Index: 1
+        Item: Shadowdecon
+        Rate: 200
+      - Index: 2
+        Item: Zelunium_Ore
+        Rate: 1500
+      - Index: 3
+        Item: Zelunium
+        Rate: 200
+      - Index: 4
+        Item: Etel_Dust
+        Rate: 875
+  - Map: jor_raise2
+    GlobalDrops:
+      - Index: 0
+        Item: Shadowdecon_Ore
+        Rate: 1500
+      - Index: 1
+        Item: Shadowdecon
+        Rate: 200
+      - Index: 2
+        Item: Zelunium_Ore
+        Rate: 1500
+      - Index: 3
+        Item: Zelunium
+        Rate: 200
+      - Index: 4
+        Item: Etel_Dust
+        Rate: 875
+  - Map: jor_tmple1
+    GlobalDrops:
+      - Index: 0
+        Item: Shadowdecon_Ore
+        Rate: 1500
+      - Index: 1
+        Item: Shadowdecon
+        Rate: 200
+      - Index: 2
+        Item: Zelunium_Ore
+        Rate: 1500
+      - Index: 3
+        Item: Zelunium
+        Rate: 200
+      - Index: 4
+        Item: Etel_Dust
+        Rate: 875
+  - Map: jor_tmple2
+    GlobalDrops:
+      - Index: 0
+        Item: Shadowdecon_Ore
+        Rate: 1500
+      - Index: 1
+        Item: Shadowdecon
+        Rate: 200
+      - Index: 2
+        Item: Zelunium_Ore
+        Rate: 1500
+      - Index: 3
+        Item: Zelunium
+        Rate: 200
+      - Index: 4
+        Item: Etel_Dust
+        Rate: 875
+  - Map: jor_base
+    GlobalDrops:
+      - Index: 0
+        Item: Shadowdecon_Ore
+        Rate: 1500
+      - Index: 1
+        Item: Shadowdecon
+        Rate: 200
+      - Index: 2
+        Item: Zelunium_Ore
+        Rate: 1500
+      - Index: 3
+        Item: Zelunium
+        Rate: 200
+      - Index: 4
+        Item: Etel_Dust
+        Rate: 875

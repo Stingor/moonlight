@@ -3056,3 +3056,24 @@ Body:
          bonus bAspdRate,4;
          bonus bHit,9;
       }
+  # Episode 21 : l'Ice Seahorse, bloc commente de db/re (valeurs « unknown » gardees). RES et MRES en
+  # bSubRace BF_WEAPON / BF_MAGIC (README §2).
+  - Mob: EP21_ICESEAHORSE
+    TameItem: Ep21_Fatty_Shrimp
+    EggItem: Ice_Seahorse_Egg
+    FoodItem: Pet_Food
+    Fullness: 2
+    HungryDelay: 120
+    IntimacyFed: 15
+    CaptureRate: 2000
+    SpecialPerformance: false
+    Script: >
+      .@i = getpetinfo(PETINFO_INTIMATE);
+      if (.@i >= PET_INTIMATE_LOYAL) {
+         bonus3 bSubRace,RC_All,2,BF_MAGIC;
+         bonus3 bSubRace,RC_All,2,BF_WEAPON;
+      }
+      else if (.@i >= PET_INTIMATE_CORDIAL) {
+         bonus3 bSubRace,RC_All,1,BF_MAGIC;
+         bonus3 bSubRace,RC_All,1,BF_WEAPON;
+      }

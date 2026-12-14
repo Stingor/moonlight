@@ -1,0 +1,246 @@
+# Episode 21 : antiquite de Tan devorant difficile (AEGIS_103537, ouverte par Tan_Antiquity) et boites de
+# costumes, de db/re. Les aegis_* y prennent les noms de nos objets : ailes de Yorscalp, Corruped_Fruit.
+Header:
+  Type: ITEM_GROUP_DB
+  Version: 5
+
+Body:
+  - Group: AEGIS_103537
+    SubGroups:
+    - SubGroup: 6
+      Algorithm: Random
+      List:
+      - Index: 0
+        Item: Brown_Dia
+        Rate: 1000
+        Amount: 12
+      - Index: 1
+        Item: Brown_Dia
+        Rate: 1000
+        Amount: 13
+      - Index: 2
+        Item: Brown_Dia
+        Rate: 1000
+        Amount: 14
+      - Index: 3
+        Item: Brown_Dia
+        Rate: 1000
+        Amount: 15
+      - Index: 4
+        Item: Brown_Dia
+        Rate: 1000
+        Amount: 16
+      - Index: 5
+        Item: Corruped_Fruit
+        Rate: 50
+        Amount: 3
+      - Index: 6
+        Item: Corruped_Fruit
+        Rate: 100
+        Amount: 2
+      - Index: 7
+        Item: Corruped_Fruit
+        Rate: 200
+      - Index: 8
+        Item: Yorscalp_Serpent
+        Rate: 90
+        Amount: 3
+      - Index: 9
+        Item: Yorscalp_Serpent
+        Rate: 80
+        Amount: 4
+      - Index: 10
+        Item: Yorscalp_Serpent
+        Rate: 70
+        Amount: 5
+      - Index: 11
+        Item: Yorscalp_Serpent
+        Rate: 60
+        Amount: 6
+      - Index: 12
+        Item: Yorscalp_Serpent
+        Rate: 50
+        Amount: 7
+      - Index: 13
+        Item: Yorscalp_Symbol
+        Rate: 200
+        Amount: 11
+      - Index: 14
+        Item: Yorscalp_Symbol
+        Rate: 200
+        Amount: 12
+      - Index: 15
+        Item: Yorscalp_Symbol
+        Rate: 200
+        Amount: 13
+      - Index: 16
+        Item: Yorscalp_Symbol
+        Rate: 180
+        Amount: 14
+      - Index: 17
+        Item: Yorscalp_Symbol
+        Rate: 180
+        Amount: 15
+      - Index: 18
+        Item: Yorscalp_Symbol
+        Rate: 160
+        Amount: 16
+      - Index: 19
+        Item: Yorscalp_Symbol
+        Rate: 160
+        Amount: 17
+      - Index: 20
+        Item: Yorscalp_Spirit
+        Rate: 200
+        Amount: 33
+      - Index: 21
+        Item: Yorscalp_Spirit
+        Rate: 200
+        Amount: 34
+      - Index: 22
+        Item: Yorscalp_Spirit
+        Rate: 200
+        Amount: 35
+      - Index: 23
+        Item: Yorscalp_Spirit
+        Rate: 180
+        Amount: 36
+      - Index: 24
+        Item: Yorscalp_Spirit
+        Rate: 180
+        Amount: 37
+      - Index: 25
+        Item: Yorscalp_Spirit
+        Rate: 180
+        Amount: 38
+      - Index: 26
+        Item: Yorscalp_Spirit
+        Rate: 160
+        Amount: 39
+      - Index: 27
+        Item: Yorscalp_Spirit
+        Rate: 160
+        Amount: 40
+      - Index: 28
+        Item: Yorscalp_Spirit
+        Rate: 100
+        Amount: 41
+      - Index: 29
+        Item: Yorscalp_Spirit
+        Rate: 100
+        Amount: 42
+      - Index: 30
+        Item: Jorscalp_Fly_Wing_1
+        Rate: 150
+        Amount: 100
+      - Index: 31
+        Item: Jorscalp_Fly_Wing_1
+        Rate: 100
+        Amount: 200
+      - Index: 32
+        Item: Jorscalp_Fly_Wing_2
+        Rate: 150
+        Amount: 100
+      - Index: 33
+        Item: Jorscalp_Fly_Wing_2
+        Rate: 100
+        Amount: 200
+      - Index: 34
+        Item: Ep21_Wigner_Ticket
+        Rate: 200
+        Amount: 41
+      - Index: 35
+        Item: Ep21_Wigner_Ticket
+        Rate: 180
+        Amount: 42
+      - Index: 36
+        Item: Ep21_Wigner_Ticket
+        Rate: 160
+        Amount: 43
+      - Index: 37
+        Item: Ep21_Wigner_Ticket
+        Rate: 160
+        Amount: 44
+      - Index: 38
+        Item: Ep21_Wigner_Ticket
+        Rate: 160
+        Amount: 45
+  - Group: EP21_COSTUME_BOX1
+    SubGroups:
+    - SubGroup: 0
+      Algorithm: All
+      List:
+      - Index: 0
+        Item: C_Traditors_Low_Tail
+      - Index: 1
+        Item: C_G_S_Captain_Hat
+      - Index: 2
+        Item: C_Yorker_Hood
+  - Group: EP21_COSTUME_BOX2
+    SubGroups:
+    - SubGroup: 0
+      Algorithm: All
+      List:
+      - Index: 0
+        Item: C_Braids_Wave
+      - Index: 1
+        Item: C_Jormun_Cape
+      - Index: 2
+        Item: C_Helm_Of_Galaxia
+  # Boite Past Heroes : les 17 fragments a taux egaux de l'amont, celui de Nadoyo (Doram) retire.
+  - Group: YOR_CARD_P_BOX
+    SubGroups:
+    - SubGroup: 6
+      Algorithm: Random
+      List:
+      - Index: 0
+        Item: Tris_Card_Fragment
+        Rate: 556
+      - Index: 1
+        Item: Tan_Card_Fragment
+        Rate: 556
+      - Index: 2
+        Item: W_Lugenburg_Card_Fragment
+        Rate: 556
+      - Index: 3
+        Item: R_Lugenburg_Card_Fragment
+        Rate: 556
+      - Index: 4
+        Item: Ivan_Card_Fragment
+        Rate: 556
+      - Index: 5
+        Item: Lalaila_Card_Fragment
+        Rate: 556
+      - Index: 6
+        Item: Richard_Card_Fragment
+        Rate: 556
+      - Index: 7
+        Item: Valdaris_Card_Fragment
+        Rate: 556
+      - Index: 8
+        Item: Aurelie_Card_Fragment
+        Rate: 556
+      - Index: 9
+        Item: Heine_Card_Fragment
+        Rate: 556
+      - Index: 10
+        Item: Epesto_Card_Fragment
+        Rate: 555
+      - Index: 11
+        Item: Maristella_Card_Fragment
+        Rate: 555
+      - Index: 12
+        Item: Yohan_Card_Fragment
+        Rate: 555
+      - Index: 13
+        Item: Gunter_Card_Fragment
+        Rate: 555
+      - Index: 14
+        Item: Galaxia_Card_Fragment
+        Rate: 555
+      - Index: 15
+        Item: Iana_Card_Fragment
+        Rate: 555
+      - Index: 16
+        Item: Lee_Card_Fragment
+        Rate: 555

@@ -17373,3 +17373,141 @@ Body:
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
+  # Episode 21 : fragments des cartes de heros, 30 contre une carte (EP21_STORE5). Noms de db/re
+  # corriges (Wilheim, deux « Card » sans « Fragment ») ; celui de Nadoyo ecarte.
+  - Id: 1001837
+    AegisName: Tris_Card_Fragment
+    Name: Tris Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001838
+    AegisName: Tan_Card_Fragment
+    Name: Tan Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001839
+    AegisName: W_Lugenburg_Card_Fragment
+    Name: Wilhelm Lugenburg Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001840
+    AegisName: R_Lugenburg_Card_Fragment
+    Name: Reinhardt Lugenburg Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001841
+    AegisName: Ivan_Card_Fragment
+    Name: Ivan Wigner Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001842
+    AegisName: Lalaila_Card_Fragment
+    Name: Lalaila Nazar Wigner Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001843
+    AegisName: Richard_Card_Fragment
+    Name: Richard Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001844
+    AegisName: Valdaris_Card_Fragment
+    Name: Laura Valdaris Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001845
+    AegisName: Aurelie_Card_Fragment
+    Name: Aurelie Petit Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001846
+    AegisName: Heine_Card_Fragment
+    Name: Ilse El Heine Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001847
+    AegisName: Epesto_Card_Fragment
+    Name: Epesto Walther Megas Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001848
+    AegisName: Maristella_Card_Fragment
+    Name: Maristella Walther Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001849
+    AegisName: Yohan_Card_Fragment
+    Name: Yohan Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001850
+    AegisName: Gunter_Card_Fragment
+    Name: Gunter Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001851
+    AegisName: Galaxia_Card_Fragment
+    Name: Galaxia Nerius Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001852
+    AegisName: Iana_Card_Fragment
+    Name: Iana Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 1001853
+    AegisName: Lee_Card_Fragment
+    Name: Lee Card Fragment
+    Type: Etc
+    Weight: 10
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT

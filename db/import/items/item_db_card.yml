@@ -13528,3 +13528,245 @@ Body:
       bonus bMaxHPrate,-15;
       bonus2 bAddClass,Class_All,.@r;
       bonus2 bAddClass,Class_All,.@r;
+  # Episode 21 : cartes de heros de Yorscalp (db/re, noms de hayakawakaki). Competences de 4e classe
+  # remplacees par la table de docs/episodes/skills_classes_fermees.md (2026-12-14), arme d'origine
+  # comprise ; Nadoyo (Doram) ecartee.
+  - Id: 300585
+    AegisName: Tris_Card
+    Name: Tris Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"LK_HEADCRUSH",.@r;
+      bonus2 bSkillAtk,"KN_BOWLINGBASH",.@r;
+  - Id: 300586
+    AegisName: Tan_Card
+    Name: Tan Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"CR_GRANDCROSS",.@r;
+      bonus2 bSkillAtk,"CR_HOLYCROSS",.@r;
+  - Id: 300587
+    AegisName: W_Lugenburg_Card
+    Name: Wilhelm Lugenburg Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"MO_EXTREMITYFIST",.@r;
+      bonus2 bSkillAtk,"CH_CHAINCRUSH",.@r;
+  - Id: 300588
+    AegisName: R_Lugenburg_Card
+    Name: Reinhardt Lugenburg Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"PR_MAGNUS",.@r;
+      bonus2 bSkillAtk,"AL_HOLYLIGHT",.@r;
+  - Id: 300589
+    AegisName: Ivan_Card
+    Name: Ivan Wigner Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WS_CARTTERMINATION",.@r;
+      bonus2 bSkillAtk,"MC_MAMMONITE",.@r;
+  - Id: 300590
+    AegisName: Lalaila_Card
+    Name: Lalaila Nazar Wigner Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",.@r;
+      bonus2 bSkillAtk,"AM_ACIDTERROR",.@r;
+  - Id: 300591
+    AegisName: Richard_Card
+    Name: Richard Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"ASC_METEORASSAULT",.@r;
+      bonus2 bSkillAtk,"ASC_BREAKER",.@r;
+  - Id: 300592
+    AegisName: Valdaris_Card
+    Name: Laura Valdaris Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"RG_RAID",.@r;
+      bonus2 bSkillAtk,"RG_BACKSTAP",.@r;
+  - Id: 300593
+    AegisName: Aurelie_Card
+    Name: Aurelie Petit Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"WZ_VERMILION",.@r;
+      bonus2 bSkillAtk,"WZ_METEOR",.@r;
+  - Id: 300594
+    AegisName: Heine_Card
+    Name: Ilse El Heine Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",.@r;
+      bonus2 bSkillAtk,"WZ_HEAVENDRIVE",.@r;
+  - Id: 300595
+    AegisName: Epesto_Card
+    Name: Epesto Walther Megas Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SN_SHARPSHOOTING",.@r;
+      bonus2 bSkillAtk,"HT_BLITZBEAT",.@r;
+  - Id: 300596
+    AegisName: Maristella_Card
+    Name: Maristella Walther Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"BA_MUSICALSTRIKE",.@r;
+      bonus2 bSkillAtk,"DC_THROWARROW",.@r;
+      bonus2 bSkillAtk,"CG_ARROWVULCAN",.@r;
+  - Id: 300597
+    AegisName: Yohan_Card
+    Name: Yohan Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"TK_STORMKICK",.@r;
+      bonus2 bSkillAtk,"TK_DOWNKICK",.@r;
+  - Id: 300598
+    AegisName: Gunter_Card
+    Name: Gunter Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"GS_RAPIDSHOWER",.@r;
+      bonus2 bSkillAtk,"GS_TRACKING",.@r;
+  - Id: 300599
+    AegisName: Galaxia_Card
+    Name: Galaxia Nerius Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"NJ_KAMAITACHI",.@r;
+      bonus2 bSkillAtk,"NJ_BAKUENRYU",.@r;
+  - Id: 300600
+    AegisName: Iana_Card
+    Name: Iana Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"SL_SMA",.@r;
+      bonus2 bSkillAtk,"SL_STUN",.@r;
+  - Id: 300601
+    AegisName: Lee_Card
+    Name: Lee Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Right_Hand: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+    Script: |
+      .@r = getequiprefinerycnt(EQI_HAND_R);
+      bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",.@r;
+      bonus2 bSkillAtk,"MG_FROSTDIVER",.@r;

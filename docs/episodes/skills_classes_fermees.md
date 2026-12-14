@@ -373,6 +373,54 @@ Orbes Glacier (épisode 19) et Gray Wolf (épisode 18), validées le 2026‑11�
 Orbes de DEF et de MDEF à paliers renewal : DEF ÷50 et MDEF ÷5, au moins 1 (Snowflower 5/1/2/2,
 Automatic 3/1/1).
 
+## Ajouts du 2026‑12‑14 (cartes de héros de l'épisode 21), validés
+
+Les 18 cartes de héros de Yorscalp (300585 à 300602, échangées contre 30 fragments) donnent
+`bSkillAtk` de +1 % par raffinage de l'arme à deux ou trois compétences d'une 4ᵉ classe. Une
+paire par carte, dans la classe de base ; plusieurs lignes d'une même compétence (`_ATK`,
+`_ATK2`) tombent sur une seule. Les lignes déjà tabulées ci-dessus s'appliquent (`DK_STORMSLASH`,
+`ABC_ABYSS_SQUARE`, `SKE_NOON_BLAST`, `NW_MAGAZINE_FOR_ONE`, `SOA_TALISMAN_OF_FOUR_BEARING_GOD`,
+`HN_JUPITEL_THUNDER_STORM`). **Arme requise** (consigne de l'utilisateur) : la carte se sertit
+sur l'arme de la compétence d'origine, donc chaque remplacement doit accepter les armes de
+celle-ci (`Requires.Weapon` de `db/re` face à `db/pre-re`). D'où `LK_HEADCRUSH` plutôt que
+`LK_SPIRALPIERCE` (lance seule) pour Hack and Slasher, à l'épée à deux mains ; `ASC_METEORASSAULT`
+plutôt que `AS_SONICBLOW` (katar seul) ; `GS_TRACKING` plutôt que `GS_DESPERADO` (revolver
+seul) ; et les deux lignes luth et fouet pour Rose Blossom. Pertes sans équivalent : l'arc de
+Maristella (aucune compétence de barde à l'arc), la gatling de Günter. Validées par
+l'utilisateur le 2026‑12‑14 :
+
+| Compétence | Remplacement | Classe | Carte |
+|---|---|---|---|
+| `DK_HACKANDSLASHER` (épée et lance à deux mains) | `LK_HEADCRUSH` (toute arme) | Chevalier | Tris |
+| `IG_IMPERIAL_CROSS` | `CR_GRANDCROSS` | Croisé | Tan |
+| `IG_OVERSLASH` | `CR_HOLYCROSS` | Croisé | Tan |
+| `IQ_EXPOSION_BLASTER` | `MO_EXTREMITYFIST` | Moine | Wilhelm Lugenburg |
+| `IQ_BLAZING_FLAME_BLAST` | `CH_CHAINCRUSH` | Moine | Wilhelm Lugenburg |
+| `CD_DIVINUS_FLOS` | `PR_MAGNUS` (comme `CD_FRAMEN`) | Prêtre | Reinhardt Lugenburg |
+| `CD_ARBITRIUM`, `CD_ARBITRIUM_ATK` | `AL_HOLYLIGHT` (une seule ligne) | Prêtre | Reinhardt Lugenburg |
+| `MT_ENERGY_CANNONADE` | `WS_CARTTERMINATION` | Forgeron | Ivan Wigner |
+| `MT_SPARK_BLASTER` | `MC_MAMMONITE` | Forgeron | Ivan Wigner |
+| `BO_DUST_EXPLOSION` | `CR_ACIDDEMONSTRATION` | Alchimiste | Lalaila Nazar Wigner |
+| `BO_MYSTERY_POWDER` | `AM_ACIDTERROR` | Alchimiste | Lalaila Nazar Wigner |
+| `SHC_ETERNAL_SLASH` (toute arme) | `ASC_METEORASSAULT` (toute arme) | Assassin | Richard |
+| `SHC_CROSS_SLASH` | `ASC_BREAKER` | Assassin | Richard |
+| `ABC_ABYSS_FLAME`, `ABC_ABYSS_FLAME_ATK` | `RG_BACKSTAP` (une seule ligne) | Rogue | Laura Valdaris |
+| `AG_DESTRUCTIVE_HURRICANE` | `WZ_VERMILION` | Sorcier | Aurelie |
+| `AG_ALL_BLOOM`, `AG_ALL_BLOOM_ATK`, `AG_ALL_BLOOM_ATK2` | `WZ_METEOR` (une seule ligne) | Sorcier | Aurelie |
+| `EM_LIGHTNING_LAND` | `MG_LIGHTNINGBOLT` | Sage | Ilse El Heine |
+| `EM_TERRA_DRIVE` | `WZ_HEAVENDRIVE` | Sage | Ilse El Heine |
+| `WH_CRESCIVE_BOLT` | `SN_SHARPSHOOTING` | Chasseur | Epesto |
+| `WH_WILD_WALK` | `HT_BLITZBEAT` | Chasseur | Epesto |
+| `TR_ROSEBLOSSOM`, `TR_ROSEBLOSSOM_ATK` (arc, instrument, fouet) | `BA_MUSICALSTRIKE` et `DC_THROWARROW`, une ligne chacun (instrument, fouet) | Barde, Danseuse | Maristella |
+| `TR_RHYTHMSHOOTING` (arc, instrument, fouet) | `CG_ARROWVULCAN` (instrument, fouet) | Barde, Danseuse | Maristella |
+| `SKE_ALL_IN_THE_SKY` | `TK_DOWNKICK` | Star Gladiator | Yohan |
+| `NW_WILD_SHOT` (revolver, fusil) | `GS_TRACKING` (revolver, fusil) | Gunslinger | Günter |
+| `SS_ANKOKURYUUAKUMU` | `NJ_KAMAITACHI` | Ninja | Galaxia Nerius |
+| `SS_ANTENPOU` | `NJ_BAKUENRYU` | Ninja | Galaxia Nerius |
+| `SOA_TALISMAN_OF_RED_PHOENIX` | `SL_STUN` | Soul Linker | Iana |
+| `HN_JACK_FROST_NOVA` | `MG_FROSTDIVER` | Super Novice | Lee |
+| `SH_HYUN_ROK_SPIRIT_POWER`, `SH_HYUN_ROK_CANNON` | carte écartée (Doram), avec son fragment et son échange | — | Nadoyo |
+
 ## Objets touchés par la règle des doublons
 
 `GodOfWinds_Fan`, `Astro_Circle`, `Emerald_Earring`, `Chilly_Spell_Book`, `Recovery_Light`, `Staff_of_Miracle`, `Red_Ether_Bag`, `Engine_Pilebuncker`, `Volar`, `Vernan`, `Master_Soul_Rifle`, `Jack_The_Knife`.

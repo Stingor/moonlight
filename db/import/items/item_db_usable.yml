@@ -12701,3 +12701,128 @@ Body:
       NoAuction: true
     Script: |
       item_reform();
+  # Episode 21 : aile de Lunaforma, crevette d'apprivoisement, ailes des etages de Yorscalp, fruit, antiquite
+  # de Tan devorant, boites de costumes (db/re ; scripts absents de db/re repris de hayakawakaki, corriges)
+  - Id: 102964
+    AegisName: Teleport_Ep21
+    Name: Lunaforma Travel Wing
+    Type: Usable
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoStorage: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      warp "jor_mbase",338,148;
+  - Id: 102869
+    AegisName: Ep21_Fatty_Shrimp
+    Name: Fatty Lunaforma Shrimp
+    Type: Usable
+    Weight: 50
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      pet 22318;
+  - Id: 103501
+    AegisName: Jorscalp_Fly_Wing_1
+    Name: Yorscalp 1st Floor Travel Scale
+    Type: Usable
+    Weight: 30
+    Flags:
+      BuyingStore: true
+    Script: |
+      if (strcharinfo(3) != "jor_sklf1") {
+         specialeffect2 EF_FREEZING;
+         showscript "It seems that I can't use this one in this place.",getcharid(3),SELF;
+      } else
+         warp "jor_sklf1",0,0;
+  - Id: 103502
+    AegisName: Jorscalp_Fly_Wing_2
+    Name: Yorscalp 2nd Floor Travel Scale
+    Type: Usable
+    Weight: 30
+    Flags:
+      BuyingStore: true
+    Script: |
+      if (strcharinfo(3) != "jor_sklf2") {
+         specialeffect2 EF_FREEZING;
+         showscript "It seems that I can't use this one in this place.",getcharid(3),SELF;
+      } else
+         warp "jor_sklf2",0,0;
+  - Id: 103523
+    AegisName: Corruped_Fruit
+    Name: Encroached Fruit
+    Type: Usable
+    Delay:
+      Duration: 3000
+    Weight: 30
+    Flags:
+      BuyingStore: true
+    Script: |
+      percentheal 100,100;
+  - Id: 103537
+    AegisName: Tan_Antiquity
+    Name: Antiquity of Giant Snake (Encroached Tan Hard)
+    Type: Usable
+    Weight: 200
+    Flags:
+      Container: true
+      DropEffect: CLIENT
+    Script: |
+      getgroupitem(IG_AEGIS_103537);
+  - Id: 103524
+    AegisName: EP21_Costume_Box1
+    Name: Costume Gift Box I
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_EP21_COSTUME_BOX1);
+  - Id: 103525
+    AegisName: EP21_Costume_Box2
+    Name: Costume Gift Box II
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_EP21_COSTUME_BOX2);
+  # Episode 21 : la boite des fragments de heros (IG_YOR_CARD_P_BOX)
+  - Id: 103512
+    AegisName: Yor_Card_P_Box
+    Name: Past Heroes Fragment Box
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_YOR_CARD_P_BOX);

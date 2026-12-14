@@ -1031,3 +1031,8 @@ Body:
     AegisName: BowTie
     Name: Bow Tie
     Type: Etc
+  # Episode 21 : l'oeuf de l'Ice Seahorse
+  - Id: 9157
+    AegisName: Ice_Seahorse_Egg
+    Name: Ice Seahorse Egg
+    Type: PetEgg

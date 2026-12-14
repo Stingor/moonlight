@@ -2,8 +2,9 @@
 # b76eb85 (crazyarashi), « Episode 21/DB/21_MOB.yml » et « DB_Yorscalp/mob_db_yorscalp.yml » ; EP21_YOR_TAN_B
 # dans sa version Yorscalp. Converti par tools/util/re_to_prere_mob.py, sans Resistance, MagicResistance ni
 # DamageTaken. Les versions difficiles de Yorscalp (*_H, 22412 à 22422) ne différaient des normales que par
-# DamageTaken 10 : elles ont à la place dix fois leurs PV convertis, et l'EXP qui en découle. Cartes EP21 et Tan_Antiquity hors butin jusqu'aux lots D et B. EP21_YOSTER_E : PV de Divine Pride,
-# absents de la source. EXP dérivée des PV pour tout mob qui combat (la source n'en donne qu'à huit).
+# DamageTaken 10 : elles ont à la place dix fois leurs PV convertis, et l'EXP qui en découle. Cartes EP21 à
+# 0,01 %, protégées du vol, chacune sur le mob de son nom (la source se trompe pour Seawind et les Jordos).
+# EP21_YOSTER_E : PV de Divine Pride, absents de la source. EXP dérivée des PV pour tout mob qui combat (la source n'en donne qu'à huit).
 # EP21_NPC_* : PNJ des scènes et des instances.
 Header:
   Type: MOB_DB
@@ -1761,6 +1762,10 @@ Body:
     Modes:
       Mvp: true
     Drops:
+      - Item: Tan_Antiquity
+        Rate: 1500
+      - Item: Tan_Antiquity
+        Rate: 5000
       - Item: Encroached_Tan_Card
         Rate: 1
         StealProtected: true
