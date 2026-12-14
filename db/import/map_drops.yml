@@ -1344,14 +1344,14 @@ Body:
             Item: Labyrinth_Box_IL
             Rate: 500
   # Episode 17.2 : Rudus 4F et Niflheim renewal (db/re/map_drops.yml). Mobs normaux a
-  # l'echelle du 2026-11-07 (Fourth_* 1 a 2,5 %, Etel 2 %), MVP inchanges, Relapse Plant ecartee.
+  # l'echelle du 2026-11-07 (Fourth_* 1 a 2,5 %, Etel Dust 10 %), MVP inchanges, Relapse Plant ecartee.
   - Map: sp_rudus4
     SpecificDrops:
       - Monster: GIANT_CAPUT
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Grenade
             Rate: 1000
@@ -1386,7 +1386,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Grenade
             Rate: 1000
@@ -1421,7 +1421,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Grenade
             Rate: 1000
@@ -1456,7 +1456,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Grenade
             Rate: 1000
@@ -1491,7 +1491,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Grenade
             Rate: 1000
@@ -1566,7 +1566,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Axe
             Rate: 2500
@@ -1586,7 +1586,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Axe
             Rate: 2500
@@ -1606,7 +1606,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Axe
             Rate: 2500
@@ -1626,7 +1626,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Axe
             Rate: 2500
@@ -1648,7 +1648,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Axe
             Rate: 1000
@@ -1674,7 +1674,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Axe
             Rate: 1000
@@ -1700,7 +1700,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Axe
             Rate: 1000
@@ -1726,7 +1726,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Axe
             Rate: 1000
@@ -1784,7 +1784,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Sword
             Rate: 2500
@@ -1801,7 +1801,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Sword
             Rate: 2500
@@ -1818,7 +1818,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Sword
             Rate: 2500
@@ -1835,7 +1835,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Sword
             Rate: 2500
@@ -1854,7 +1854,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Sword
             Rate: 1000
@@ -1883,7 +1883,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Sword
             Rate: 1000
@@ -1912,7 +1912,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Sword
             Rate: 1000
@@ -1941,7 +1941,7 @@ Body:
         Drops:
           - Index: 0
             Item: Etel_Dust
-            Rate: 2000
+            Rate: 10000
           - Index: 1
             Item: Fourth_Bh_Sword
             Rate: 1000
@@ -2558,98 +2558,98 @@ Body:
       Drops:
       - Index: 0
         Item: Etel_Stone
-        Rate: 25
+        Rate: 1250
     - Monster: SPIRIT_G_LAND_L
       Drops:
       - Index: 0
         Item: Etel_Skyblue_Jewel
-        Rate: 15
+        Rate: 750
       - Index: 1
         Item: Etel_Stone
-        Rate: 35
+        Rate: 1750
     - Monster: SPIRIT_G_LAND_SL
       Drops:
       - Index: 0
         Item: Etel_Skyblue_Jewel
-        Rate: 20
+        Rate: 1000
       - Index: 1
         Item: Etel_Stone
-        Rate: 45
+        Rate: 2250
       - Index: 2
         Item: Etel_Topaz
-        Rate: 10
+        Rate: 500
     - Monster: SPIRIT_B_FLAME_M
       Drops:
       - Index: 0
         Item: Etel_Stone
-        Rate: 25
+        Rate: 1250
     - Monster: SPIRIT_B_FLAME_L
       Drops:
       - Index: 0
         Item: Etel_Skyblue_Jewel
-        Rate: 15
+        Rate: 750
       - Index: 1
         Item: Etel_Stone
-        Rate: 35
+        Rate: 1750
     - Monster: SPIRIT_B_FLAME_SL
       Drops:
       - Index: 0
         Item: Etel_Skyblue_Jewel
-        Rate: 20
+        Rate: 1000
       - Index: 1
         Item: Etel_Stone
-        Rate: 45
+        Rate: 2250
       - Index: 2
         Item: Etel_Topaz
-        Rate: 10
+        Rate: 500
     - Monster: SPIRIT_S_WIND_M
       Drops:
       - Index: 0
         Item: Etel_Stone
-        Rate: 25
+        Rate: 1250
     - Monster: SPIRIT_S_WIND_L
       Drops:
       - Index: 0
         Item: Etel_Skyblue_Jewel
-        Rate: 15
+        Rate: 750
       - Index: 1
         Item: Etel_Stone
-        Rate: 35
+        Rate: 1750
     - Monster: SPIRIT_S_WIND_SL
       Drops:
       - Index: 0
         Item: Etel_Skyblue_Jewel
-        Rate: 20
+        Rate: 1000
       - Index: 1
         Item: Etel_Stone
-        Rate: 45
+        Rate: 2250
       - Index: 2
         Item: Etel_Topaz
-        Rate: 10
+        Rate: 500
     - Monster: SPIRIT_I_WATER_M
       Drops:
       - Index: 0
         Item: Etel_Stone
-        Rate: 25
+        Rate: 1250
     - Monster: SPIRIT_I_WATER_L
       Drops:
       - Index: 0
         Item: Etel_Skyblue_Jewel
-        Rate: 15
+        Rate: 750
       - Index: 1
         Item: Etel_Stone
-        Rate: 35
+        Rate: 1750
     - Monster: SPIRIT_I_WATER_SL
       Drops:
       - Index: 0
         Item: Etel_Skyblue_Jewel
-        Rate: 20
+        Rate: 1000
       - Index: 1
         Item: Etel_Stone
-        Rate: 45
+        Rate: 2250
       - Index: 2
         Item: Etel_Topaz
-        Rate: 10
+        Rate: 500
     - Monster: SPIRIT_C_LAND_S
       Drops:
       - Index: 0
@@ -2657,10 +2657,10 @@ Body:
         Rate: 300
       - Index: 1
         Item: Etel_Skyblue_Jewel
-        Rate: 15
+        Rate: 750
       - Index: 2
         Item: Etel_Stone
-        Rate: 30
+        Rate: 1500
     - Monster: SPIRIT_C_LAND_M
       Drops:
       - Index: 0
@@ -2668,13 +2668,13 @@ Body:
         Rate: 350
       - Index: 1
         Item: Etel_Skyblue_Jewel
-        Rate: 25
+        Rate: 1250
       - Index: 2
         Item: Etel_Stone
-        Rate: 40
+        Rate: 2000
       - Index: 3
         Item: Etel_Topaz
-        Rate: 10
+        Rate: 500
     - Monster: SPIRIT_C_LAND_L
       Drops:
       - Index: 0
@@ -2682,16 +2682,16 @@ Body:
         Rate: 400
       - Index: 1
         Item: Etel_Violet_Jewel
-        Rate: 10
+        Rate: 1000
       - Index: 2
         Item: Etel_Skyblue_Jewel
-        Rate: 35
+        Rate: 1500
       - Index: 3
         Item: Etel_Stone
-        Rate: 50
+        Rate: 2500
       - Index: 4
         Item: Etel_Topaz
-        Rate: 20
+        Rate: 1000
     - Monster: SPIRIT_C_LAND_SL
       Drops:
       - Index: 0
@@ -2699,19 +2699,19 @@ Body:
         Rate: 450
       - Index: 1
         Item: Etel_Amber
-        Rate: 7
+        Rate: 700
       - Index: 2
         Item: Etel_Violet_Jewel
-        Rate: 15
+        Rate: 1500
       - Index: 3
         Item: Etel_Skyblue_Jewel
-        Rate: 45
+        Rate: 1750
       - Index: 4
         Item: Etel_Stone
-        Rate: 60
+        Rate: 3000
       - Index: 5
         Item: Etel_Topaz
-        Rate: 30
+        Rate: 1500
     - Monster: SPIRIT_C_FLAME_S
       Drops:
       - Index: 0
@@ -2719,10 +2719,10 @@ Body:
         Rate: 300
       - Index: 1
         Item: Etel_Skyblue_Jewel
-        Rate: 15
+        Rate: 750
       - Index: 2
         Item: Etel_Stone
-        Rate: 30
+        Rate: 1500
     - Monster: SPIRIT_C_FLAME_M
       Drops:
       - Index: 0
@@ -2730,13 +2730,13 @@ Body:
         Rate: 350
       - Index: 1
         Item: Etel_Skyblue_Jewel
-        Rate: 25
+        Rate: 1250
       - Index: 2
         Item: Etel_Stone
-        Rate: 40
+        Rate: 2000
       - Index: 3
         Item: Etel_Topaz
-        Rate: 10
+        Rate: 500
     - Monster: SPIRIT_C_FLAME_L
       Drops:
       - Index: 0
@@ -2744,16 +2744,16 @@ Body:
         Rate: 400
       - Index: 1
         Item: Etel_Violet_Jewel
-        Rate: 10
+        Rate: 1000
       - Index: 2
         Item: Etel_Skyblue_Jewel
-        Rate: 35
+        Rate: 1500
       - Index: 3
         Item: Etel_Stone
-        Rate: 50
+        Rate: 2500
       - Index: 4
         Item: Etel_Topaz
-        Rate: 20
+        Rate: 1000
     - Monster: SPIRIT_C_FLAME_SL
       Drops:
       - Index: 0
@@ -2761,19 +2761,19 @@ Body:
         Rate: 450
       - Index: 1
         Item: Etel_Amber
-        Rate: 7
+        Rate: 700
       - Index: 2
         Item: Etel_Violet_Jewel
-        Rate: 15
+        Rate: 1500
       - Index: 3
         Item: Etel_Skyblue_Jewel
-        Rate: 45
+        Rate: 1750
       - Index: 4
         Item: Etel_Stone
-        Rate: 60
+        Rate: 3000
       - Index: 5
         Item: Etel_Topaz
-        Rate: 30
+        Rate: 1500
   # Episode 20 : les 25 armes Dim Glacier tombent de tout monstre des cartes de terrain du 20,
   # a 0,5 % chacune (choix Moonlight : Divine Pride ne leur donne aucun monstre, seulement
   # l'Antiquity Issgard (Aquila (First Class)) et le Laphine).
