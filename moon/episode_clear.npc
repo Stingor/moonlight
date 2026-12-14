@@ -942,19 +942,21 @@ S_Init:
 		17517, 17518, 17519, 17520, 17521, 17525, 18083, 18084, 18085;
 	setarray .q180_done[0], 8681, 11720, 11724, 18085;
 	// Episode 19 (quests_19.npc, instances IwinPatrol, BaggotLaboratory et
-	// ConfusedSnakesNest) : ep19_main 1 a 100. Le lanceur d'Airship
+	// ConfusedSnakesNest) : ep19_main 1 a 100. L'histoire s'ouvre par
+	// 18145-18147 : 18119-18121 sont a Moscovia (Gusli, Shafka). Les
+	// instances posent 5972, 16660 et 17648. Le lanceur d'Airship
 	// Destruction (17637), les quotidiennes et les histoires secondaires
 	// (Purification Saint, Frozen Sea, 17650-17662, 18130-18144) ne sont
 	// pas touches.
 	setarray .q190[0],
-		18119, 18120, 18121, 18122, 18123, 18129, 18124, 18125, 18126,
-		18127, 5983, 5984, 17639,
+		18145, 18146, 18147, 18122, 18123, 18129, 18124, 18125, 18126,
+		18127, 5972, 5983, 5984, 17639,
 		17619, 17620, 17621, 17622, 17623, 17624, 17625, 17626, 17627,
 		17628, 17629, 17630, 17631, 17632, 17633, 17634, 17635, 17636,
 		17638, 16636, 16637, 16638, 16645,
 		16646, 16647, 16648, 16649, 16650, 16651, 16652, 16653, 16654,
-		16655, 16656, 16657, 16658, 16659, 16661,
-		17640, 17641, 17642, 17643, 17644, 17645, 17646, 17647;
+		16655, 16656, 16657, 16658, 16659, 16660, 16661,
+		17640, 17641, 17642, 17643, 17644, 17645, 17646, 17647, 17648;
 	setarray .q190_done[0], 16639, 16640, 16641, 16642, 16643, 16644, 17649;
 	// Episode 20 (quests_20_main.npc, quests_20_daily.npc, instance
 	// SeparateSanctuary) : ep20_main 1 a 100. Toutes les quetes que la
