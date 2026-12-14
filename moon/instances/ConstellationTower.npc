@@ -1394,13 +1394,65 @@ function	script	ctower_apply_damagetaken	{
 	return;
 }
 
+// Renfort d'attaque de Betelguese : getarg(1) crans, comptes depuis ses valeurs de base
+// (BOSS_BASE_*). Chaque cran ajoute 60 % de la valeur de base, la part que prend aussi le
+// renfort de PV (5001679 sur 8336132) ; pour l'ATK, 60 % de l'ATK minimale, ajoutes aux deux
+// bornes pour garder l'ecart entre elles.
+// Le serveur est pre-renewal : la MATK d'un monstre ne se pose pas, elle se deduit de son INT
+// (INT + (INT/5)^2 au plus fort). Ajouter des points d'INT la ferait croitre au carre ; on pose
+// donc l'INT qui donne la MATK visee.
+function	script	ctower_apply_attack_steps	{
+	.@gid = getarg(0);
+	.@steps = getarg(1);
+	if( !unitexists(.@gid) ) return;
+	.@gain_pct_per_step = 60;
+	.@stat_points_per_step = 60;
+	.@atk_cap = 65000;
+	.@matk_int_divisor = 5;
+
+	.@scale_pct = 100 + .@gain_pct_per_step * .@steps;
+	.@atk_gain = get_instance_var("BOSS_BASE_ATK") * .@gain_pct_per_step * .@steps / 100;
+	.@MOB_ATK = min(.@atk_cap, get_instance_var("BOSS_BASE_ATK") + .@atk_gain);
+	.@MOB_ATK2 = min(.@atk_cap, get_instance_var("BOSS_BASE_ATK2") + .@atk_gain);
+
+	// INT + INT^2/d^2 = MATK visee  =>  INT = (sqrt(d^4 + 4 * d^2 * MATK) - d^2) / 2
+	.@base_int = get_instance_var("BOSS_BASE_INT");
+	.@matk_base = .@base_int + (.@base_int / .@matk_int_divisor) * (.@base_int / .@matk_int_divisor);
+	.@matk_target = .@matk_base * .@scale_pct / 100;
+	.@d2 = .@matk_int_divisor * .@matk_int_divisor;
+	.@INT = max(.@base_int, (sqrt(.@d2 * .@d2 + 4 * .@d2 * .@matk_target) - .@d2) / 2);
+
+	.@stat_gain = .@stat_points_per_step * .@steps;
+	setunitdata .@gid, UMOB_ATKMIN, .@MOB_ATK;
+	setunitdata .@gid, UMOB_ATKMAX, .@MOB_ATK2;
+	setunitdata .@gid, UMOB_STR, get_instance_var("BOSS_BASE_STR") + .@stat_gain;
+	setunitdata .@gid, UMOB_AGI, get_instance_var("BOSS_BASE_AGI") + .@stat_gain;
+	setunitdata .@gid, UMOB_VIT, get_instance_var("BOSS_BASE_VIT") + .@stat_gain;
+	setunitdata .@gid, UMOB_INT, .@INT;
+	setunitdata .@gid, UMOB_DEX, get_instance_var("BOSS_BASE_DEX") + .@stat_gain;
+	setunitdata .@gid, UMOB_LUK, get_instance_var("BOSS_BASE_LUK") + .@stat_gain;
+	return;
+}
+
+// Rend a Betelguese le renfort d'attaque de sa phase en cours.
+function	script	ctower_revert_stats	{
+	ctower_apply_attack_steps(getarg(0), get_instance_var("ATK") + get_instance_var("phase_attack_steps"));
+	return;
+}
+
+// Pose getarg(1) crans de renfort d'attaque en plus de ceux des etoiles, a la place de ceux de
+// la phase, jusqu'au prochain ctower_revert_stats.
+function	script	ctower_recalc_stats	{
+	ctower_apply_attack_steps(getarg(0), get_instance_var("ATK") + getarg(1));
+	return;
+}
+
 //= Calculate Stats
 function	script	ctower_calc_stats	{
 	.@gid = getarg(0);
 	if( unitexists(.@gid) ){   
 		getunitdata .@gid,.@data;
 		.@HP = get_instance_var("HP");
-		.@ATK = get_instance_var("ATK");
 		if( .@HP ){
 			.@MOB_HP = min(33344528, .@data[UMOB_MAXHP] + (5001679 * .@HP));
 			setunitdata .@gid,UMOB_MAXHP,.@MOB_HP;
@@ -1409,93 +1461,20 @@ function	script	ctower_calc_stats	{
 		}
 		// Les valeurs de base se relevent meme sans etoile d'attaque : les phases suivantes
 		// et le retour a l'arene repartent d'elles.
-		{
-			.@MOB_ATK = min(65000, .@data[UMOB_ATKMIN] + (5000 * .@ATK));
-			.@MOB_ATK2 = min(65000, .@data[UMOB_ATKMAX] + (5000 * .@ATK));
-			
-			.@MOB_MATK = min(65000, .@data[UMOB_MATKMIN] + (5000 * .@ATK));
-			.@MOB_MATK2 = min(65000, .@data[UMOB_MATKMAX] + (5000 * .@ATK));
-			
-			.@STR = .@data[UMOB_STR] + (60 * .@ATK);
-			.@AGI = .@data[UMOB_AGI] + (60 * .@ATK);
-			.@INT = .@data[UMOB_INT] + (60 * .@ATK);
-			.@VIT = .@data[UMOB_VIT] + (60 * .@ATK);
-			.@DEX = .@data[UMOB_DEX] + (60 * .@ATK);
-			.@LUK = .@data[UMOB_LUK] + (60 * .@ATK);
-			
-			setunitdata .@gid, UMOB_ATKMIN, .@MOB_ATK;
-			setunitdata .@gid, UMOB_ATKMAX, .@MOB_ATK2;
-			setunitdata .@gid, UMOB_MATKMIN, .@MOB_MATK;
-			setunitdata .@gid, UMOB_MATKMAX, .@MOB_MATK2;
-			setunitdata .@gid, UMOB_STR, .@STR;
-			setunitdata .@gid, UMOB_AGI, .@AGI;
-			setunitdata .@gid, UMOB_VIT, .@VIT;
-			setunitdata .@gid, UMOB_INT, .@INT;
-			setunitdata .@gid, UMOB_DEX, .@DEX;
-			setunitdata .@gid, UMOB_LUK, .@LUK;
-			
-			set_instance_var("BOSS_ATK", .@MOB_ATK);
-			set_instance_var("BOSS_ATK2", .@MOB_ATK2);
-			set_instance_var("BOSS_MATK", .@MOB_MATK);
-			set_instance_var("BOSS_MATK2", .@MOB_MATK2);
-			set_instance_var("BOSS_STR", .@STR);
-			set_instance_var("BOSS_AGI", .@AGI);
-			set_instance_var("BOSS_INT", .@INT);
-			set_instance_var("BOSS_VIT", .@VIT);
-			set_instance_var("BOSS_DEX", .@DEX);
-			set_instance_var("BOSS_LUK", .@LUK);
-		}
+		set_instance_var("BOSS_BASE_ATK", .@data[UMOB_ATKMIN]);
+		set_instance_var("BOSS_BASE_ATK2", .@data[UMOB_ATKMAX]);
+		set_instance_var("BOSS_BASE_STR", .@data[UMOB_STR]);
+		set_instance_var("BOSS_BASE_AGI", .@data[UMOB_AGI]);
+		set_instance_var("BOSS_BASE_VIT", .@data[UMOB_VIT]);
+		set_instance_var("BOSS_BASE_INT", .@data[UMOB_INT]);
+		set_instance_var("BOSS_BASE_DEX", .@data[UMOB_DEX]);
+		set_instance_var("BOSS_BASE_LUK", .@data[UMOB_LUK]);
+		// getarg(1) : crans que la phase ajoute a ceux des etoiles ; le retour a l'arene les rend.
+		set_instance_var("phase_attack_steps", getarg(1, 0));
+		ctower_revert_stats(.@gid);
 		ctower_apply_damagetaken(.@gid);
 	}
 	return;
-}
-
-function	script	ctower_revert_stats	{
-	.@gid = getarg(0);
-	if( unitexists(.@gid) ) {
-		setunitdata .@gid, UMOB_ATKMIN, get_instance_var("BOSS_ATK");
-		setunitdata .@gid, UMOB_ATKMAX, get_instance_var("BOSS_ATK2");
-		setunitdata .@gid, UMOB_MATKMIN, get_instance_var("BOSS_MATK");
-		setunitdata .@gid, UMOB_MATKMAX, get_instance_var("BOSS_MATK2");
-		setunitdata .@gid, UMOB_STR, get_instance_var("BOSS_STR");
-		setunitdata .@gid, UMOB_AGI, get_instance_var("BOSS_AGI");
-		setunitdata .@gid, UMOB_VIT, get_instance_var("BOSS_VIT");
-		setunitdata .@gid, UMOB_INT, get_instance_var("BOSS_INT");
-		setunitdata .@gid, UMOB_DEX, get_instance_var("BOSS_DEX");
-		setunitdata .@gid, UMOB_LUK, get_instance_var("BOSS_LUK");
-	}
-	return;
-}
-
-function	script	ctower_recalc_stats	{
-    .@gid = getarg(0);
-    .@value = getarg(1);
-    ctower_revert_stats(.@gid);
-    if(unitexists(.@gid)){
-        .@MOB_ATK = get_instance_var("BOSS_ATK") + (5000 * .@value);
-        .@MOB_ATK2 = get_instance_var("BOSS_ATK2") + (5000 * .@value);
-		.@MOB_MATK = get_instance_var("BOSS_MATK") + (5000 * .@value);
-		.@MOB_MATK2 = get_instance_var("BOSS_MATK2") + (5000 * .@value);
-
-        .@STR = get_instance_var("BOSS_STR") + (60 * .@value);
-        .@AGI = get_instance_var("BOSS_AGI") + (60 * .@value);
-        .@VIT = get_instance_var("BOSS_VIT") + (60 * .@value);
-        .@INT = get_instance_var("BOSS_INT") + (60 * .@value);
-        .@DEX = get_instance_var("BOSS_DEX") + (60 * .@value);
-        .@LUK = get_instance_var("BOSS_LUK") + (60 * .@value);
-
-		setunitdata .@gid, UMOB_ATKMIN, .@MOB_ATK;
-		setunitdata .@gid, UMOB_ATKMAX, .@MOB_ATK2;
-		setunitdata .@gid, UMOB_MATKMIN, .@MOB_MATK;
-		setunitdata .@gid, UMOB_MATKMAX, .@MOB_MATK2;
-		setunitdata .@gid, UMOB_STR, .@STR;
-		setunitdata .@gid, UMOB_AGI, .@AGI;
-		setunitdata .@gid, UMOB_VIT, .@VIT;
-		setunitdata .@gid, UMOB_INT, .@INT;
-		setunitdata .@gid, UMOB_DEX, .@DEX;
-		setunitdata .@gid, UMOB_LUK, .@LUK;
-    }
-    return;
 }
 
 3@ch_t,1,1,0	script	#ctower_boss_hard	HIDDEN_WARP_NPC,{
@@ -1582,8 +1561,7 @@ OnSecondPhaseTalk:
 	monster .@map$, 156, 80,"Betelguese", 20994, 1, .@event$;
 	set_instance_var("gid",$@mobid[0]);
     unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",9;
-    ctower_calc_stats($@mobid[0]);
-	ctower_recalc_stats($@mobid[0],1);
+    ctower_calc_stats($@mobid[0],1);
 	instance_event(strnpcinfo(0),"OnSecondPhaseCheck",false);
 	instance_event("#ctower_skill_soul","OnSkill",false);
 	sleep 1000;
@@ -1646,8 +1624,7 @@ OnThirdPhaseTalk:
 	monster .@map$,156,80,"Betelguese",20994,1,.@event$;
 	set_instance_var("gid",$@mobid[0]);
     unitskilluseid $@mobid[0],"NPC_RELIEVE_ON",9;
-    ctower_calc_stats($@mobid[0]);
-	ctower_recalc_stats($@mobid[0],2);
+    ctower_calc_stats($@mobid[0],2);
 end;
 
 OnBossKill:
@@ -1927,6 +1904,14 @@ OnTimer1000:
 	.@y = .@data[UMOB_Y];
 	if (.@x < 148 || .@x > 163 || .@y < 74 || .@y > 101) {
 		sleep 3000;
+		// La punition ne tombe que si Betelguese est encore hors de l'arene apres l'attente.
+		if ( !unitexists(.@gid) ) {
+			initnpctimer;
+			end;
+		}
+		getunitdata .@gid,.@data;
+		.@x = .@data[UMOB_X];
+		.@y = .@data[UMOB_Y];
 		if(.@x < 148 || .@x > 163 || .@y < 74 || .@y > 101){
 			ctower_recalc_stats(.@gid,10);
 			unitwarp .@gid,.@map$,156,81;
