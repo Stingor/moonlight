@@ -13475,7 +13475,10 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 		if ( p )
 			clif_party_info( *p );
 	}
-	
+
+	// [Stingor] Caché sous les yeux d'un ennemi : il le perd de vue.
+	clif_concealment_started(*bl, type);
+
 	return true;
 }
 
@@ -14223,6 +14226,8 @@ int32 status_change_end( block_list* bl, enum sc_type type, int32 tid ){
 			clif_changelook( bl, LOOK_BODY2, sd->status.body );
 		}
 	}
+	// [Stingor] Ceux à qui il était tu le revoient.
+	clif_concealment_ended(*bl, type);
 	if (calc_flag.any()) {
 #ifndef RENEWAL
 		if (type == SC_MAGICPOWER) {

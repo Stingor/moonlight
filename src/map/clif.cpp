@@ -295,6 +295,30 @@ int32 map_fd;
 // Chase Walk et l'invisibilité de MJ.
 static constexpr uint32 CLIF_HIDDEN_UNIT_OPTIONS = OPTION_HIDE | OPTION_CLOAK | OPTION_CHASEWALK | OPTION_INVISIBLE;
 
+// [Stingor] Les états qui dérobent une unité au regard SANS poser d'option :
+// Camouflage, Stealth Field et Shadow Hide. status_check_visibility les tient
+// pour cachés aux coups ; le regard suit la même règle, sans quoi l'apparition
+// et les pas de leur porteur partent à toute la zone.
+static constexpr sc_type CLIF_HIDDEN_UNIT_STATUSES[] = { SC_CAMOUFLAGE, SC_STEALTHFIELD, SC_SUHIDE };
+
+// [Stingor] Vrai si `bl` est dérobée au regard, par une option ou par un état.
+// Seule définition d'une unité cachée pour tout ce qui part sur le fil.
+static bool clif_unit_concealed( const block_list& bl ){
+	const status_change* sc = status_get_sc( &bl );
+	if( sc == nullptr ){
+		return false;
+	}
+	if( sc->option & CLIF_HIDDEN_UNIT_OPTIONS ){
+		return true;
+	}
+	for( const sc_type hiding : CLIF_HIDDEN_UNIT_STATUSES ){
+		if( sc->getSCE( hiding ) != nullptr ){
+			return true;
+		}
+	}
+	return false;
+}
+
 // [Stingor] Le staff à qui le serveur envoie quand même les unités cachées et
 // leurs mouvements : niveau de groupe au moins `hidden_units_view_level`. C'est
 // le serveur qui en décide ; un client modifié sans ce niveau ne reçoit rien de
@@ -311,11 +335,20 @@ bool clif_hidden_unit_withheld( const block_list& bl, const map_session_data& sd
 	if( !( battle_config.hide_cloaked_units & bl.type ) ){
 		return false;
 	}
-	const status_change* sc = status_get_sc( &bl );
-	if( sc == nullptr || !( sc->option & CLIF_HIDDEN_UNIT_OPTIONS ) ){
+	if( !clif_unit_concealed( bl ) ){
 		return false;
 	}
 	return !clif_sees_hidden_units( sd );
+}
+
+// [Stingor] Vrai si ce que fait une unité cachée se tait à `sd` : un ennemi, sans
+// Intravision ni rang de staff, quand update_enemy_position est coupé. C'est la
+// garde des envois marqués clif_ally_only (ses pas, sa réapparition) et la liste
+// de ceux qui la perdent de vue quand elle se dérobe sous leurs yeux.
+static bool clif_concealed_unit_withheld_from_enemy( const block_list& bl, const map_session_data& sd ){
+	return !battle_config.update_enemy_position && !sd.special_state.intravision &&
+		sd.sc.getSCE( SC_INTRAVISION ) == nullptr && !clif_sees_hidden_units( sd ) &&
+		battle_check_target( &bl, &sd, BCT_ENEMY ) > 0;
 }
 
 // [Stingor] Règle de cadence d'une famille de demandes custom : une demande
@@ -613,9 +646,7 @@ static int32 clif_send_sub(block_list *bl, va_list ap)
 
 	/* unless visible, hold it here */
 	// [Stingor] Le staff autorisé reçoit aussi les mouvements d'un ennemi caché.
-	if (!battle_config.update_enemy_position && clif_ally_only && !sd->special_state.intravision &&
-		!sd->sc.getSCE(SC_INTRAVISION) && !clif_sees_hidden_units(*sd) &&
-		battle_check_target(src_bl,sd,BCT_ENEMY) > 0)
+	if (clif_ally_only && clif_concealed_unit_withheld_from_enemy(*src_bl, *sd))
 		return 0;
 
 	WFIFOHEAD(fd, len);
@@ -1985,6 +2016,12 @@ int32 clif_spawn( const block_list* bl, bool walking ){
 	// Always use clif_set_unit_idle for NPCs: packet_idle_unit has the 'state' field
 	// (dead_sit) while packet_spawn_unit does not. Without this, sitting NPCs always
 	// appear standing after clif_spawn because the sitting state is never transmitted.
+	// [Stingor] Une unité cachée qui reparaît sur place (même carte, @refresh) ne
+	// se montre pas aux ennemis, pas plus que ses pas : même garde que clif_move,
+	// levée en fin de fonction.
+	if( clif_unit_concealed( *bl ) ){
+		clif_ally_only = true;
+	}
 	if( bl->type == BL_NPC ){
 		clif_set_unit_idle( bl, walking, AREA_WOS, bl );
 	}else{
@@ -2081,6 +2118,7 @@ int32 clif_spawn( const block_list* bl, bool walking ){
 
 	clif_hat_effects( *bl, AREA, *bl );
 
+	clif_ally_only = false;
 	return 0;
 }
 
@@ -2400,14 +2438,12 @@ void clif_move( const struct unit_data& ud )
 		return;
 	}
 
-	const status_change* sc = nullptr;
-
 	if( bl->type == BL_PC) { // [Stingor]
 		if( disguised(bl) && map_getmapflag(bl->m, MF_NODISGUISE) )
 			pc_disguise(((TBL_PC*)bl), 0);
 	}
 
-	if ((sc = status_get_sc(bl)) && sc->option & CLIF_HIDDEN_UNIT_OPTIONS)
+	if (clif_unit_concealed(*bl))
 		clif_ally_only = true;
 
 	clif_set_unit_walking( *bl, nullptr, ud, AREA_WOS );
@@ -8510,16 +8546,17 @@ void clif_parse_moonlight_req_entity_props(int32 fd, map_session_data* sd) {
 // serveur, et pas dans une heuristique cliente qui divergerait. Une cible
 // cachée que le demandeur ne verrait pas en jeu est hors de vue elle aussi.
 
-// [Stingor] Vrai si `bl` est cachée aux yeux de `sd` : Hiding, Cloaking et
-// Chase Walk se voient du staff autorisé (hidden_units_view_level) et, pour un
-// type que hide_cloaked_units ne retient pas, sous Intravision ; l'invisibilité
-// d'un MJ (@hide) ne se voit que du staff autorisé.
+// [Stingor] Vrai si `bl` est cachée aux yeux de `sd` : Hiding, Cloaking, Chase
+// Walk, Camouflage, Stealth Field et Shadow Hide se voient du staff autorisé
+// (hidden_units_view_level) et, pour un type que hide_cloaked_units ne retient
+// pas, sous Intravision ; l'invisibilité d'un MJ (@hide) ne se voit que du staff
+// autorisé.
 static bool clif_moonlight_target_concealed(const block_list& bl, const map_session_data& sd) {
 	if (&bl == &sd || clif_sees_hidden_units(sd))
 		return false;
-	const status_change* sc = status_get_sc(&bl);
-	if (sc == nullptr || !(sc->option & CLIF_HIDDEN_UNIT_OPTIONS))
+	if (!clif_unit_concealed(bl))
 		return false;
+	const status_change* sc = status_get_sc(&bl);
 	if (sc->option & OPTION_INVISIBLE)
 		return true;
 	if (battle_config.hide_cloaked_units & bl.type)
@@ -14980,6 +15017,83 @@ void clif_insight_area(block_list& unit)
 {
 	map_foreachinallrange(clif_insight_ordinary, &unit, AREA_SIZE, BL_PC, &unit);
 	map_foreachmoonclientinview(clif_insight_by_viewer, &unit, &unit);
+}
+
+// [Stingor] L'UNITÉ QUI SE DÉROBE SOUS LES YEUX DE QUELQU'UN.
+//
+// Les gardes d'entrée (hide_cloaked_units) et de pas (clif_ally_only) taisent une
+// unité déjà cachée ; celle qui se cache devant un ennemi lui resterait connue,
+// avec sa guilde et sa dernière case. Elle sort donc de la vue de chaque ennemi
+// que ses pas ne regardent plus, et y rentre quand elle se montre.
+
+// Ceux qui voient `unit`, chacun à sa portée : un client d'origine dans le carré
+// d'area_size, un client moonclient dans sa propre vue. Le deuxième argument dit
+// quel parcours appelle, pour que nul ne soit servi deux fois ; le troisième, si
+// l'unité se montre ou se dérobe.
+static int32 clif_concealment_sub(block_list* bl, va_list ap)
+{
+	block_list* unit = va_arg(ap, block_list*);
+	const bool moonclient_pass = va_arg(ap, int32) != 0;
+	const bool showing = va_arg(ap, int32) != 0;
+	map_session_data* viewer = BL_CAST(BL_PC, bl);
+	if (bl == unit || !clif_session_isValid(viewer) || (viewer->state.client_verified != 0) != moonclient_pass)
+		return 0;
+	if (!showing) {
+		if (clif_concealed_unit_withheld_from_enemy(*unit, *viewer))
+			clif_outsight_mover(*viewer, unit);
+		return 0;
+	}
+	// Elle reparaît pour qui l'une ou l'autre garde la taisait. Qui la tenait
+	// déjà reçoit une apparition de plus, comme après un @refresh.
+	if (clif_sees_hidden_units(*viewer))
+		return 0;
+	if ((battle_config.hide_cloaked_units & unit->type) || clif_concealed_unit_withheld_from_enemy(*unit, *viewer))
+		clif_insight_mover(*viewer, unit);
+	return 0;
+}
+
+static void clif_concealment_area(block_list& unit, bool showing)
+{
+	map_foreachinallrange(clif_concealment_sub, &unit, AREA_SIZE, BL_PC, &unit, 0, showing ? 1 : 0);
+	map_foreachmoonclientinview(clif_concealment_sub, &unit, &unit, 1, showing ? 1 : 0);
+}
+
+// Vrai si l'état `type` dérobe son porteur au regard : voir clif_unit_concealed.
+static bool clif_status_conceals(sc_type type)
+{
+	for (const sc_type hiding : CLIF_HIDDEN_UNIT_STATUSES) {
+		if (type == hiding)
+			return true;
+	}
+	const std::shared_ptr<s_status_change_db> scdb = status_db.find(type);
+	return scdb != nullptr && (scdb->look & CLIF_HIDDEN_UNIT_OPTIONS) != 0;
+}
+
+void clif_concealment_started(block_list& bl, sc_type type)
+{
+	if (bl.prev == nullptr || !clif_status_conceals(type) || !clif_unit_concealed(bl))
+		return;
+	clif_concealment_area(bl, false);
+}
+
+// ⚠ LA RÉAPPARITION ATTEND LE TOUR SUIVANT : un état qui tombe parce que l'unité
+// quitte la carte ou le jeu (map_quit, pc_setpos) tombe AVANT qu'elle en soit
+// retirée, et la montrerait un instant à ceux qui ne l'ont jamais vue. Au tour
+// suivant, elle est partie, ou toujours là et visible.
+static TIMER_FUNC(clif_concealment_show_timer)
+{
+	block_list* bl = map_id2bl(id);
+	if (bl == nullptr || bl->prev == nullptr || clif_unit_concealed(*bl))
+		return 0;
+	clif_concealment_area(*bl, true);
+	return 0;
+}
+
+void clif_concealment_ended(block_list& bl, sc_type type)
+{
+	if (bl.prev == nullptr || !clif_status_conceals(type) || clif_unit_concealed(bl))
+		return;
+	add_timer(gettick(), clif_concealment_show_timer, bl.id, 0);
 }
 
 // [Stingor] clif_getareachar, pour ce qui est au-delà du carré de area_size.
@@ -36356,6 +36470,7 @@ void do_init_clif(void) {
 
 	add_timer_func_list(clif_clearunit_delayed_sub, "clif_clearunit_delayed_sub");
 	add_timer_func_list(clif_delayquit, "clif_delayquit");
+	add_timer_func_list(clif_concealment_show_timer, "clif_concealment_show_timer");
 	add_timer_func_list(clif_moonlight_armory_waiting_timer, "clif_moonlight_armory_waiting_timer");
 	add_timer_func_list(clif_moonclient_check_handshake_timer, "clif_moonclient_check_handshake_timer");
 	add_timer_func_list(spectator_session_ttl_timer, "spectator_session_ttl_timer");

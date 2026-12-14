@@ -1010,6 +1010,11 @@ void clif_outsight_movearea(block_list& mover, int16 dx, int16 dy);
 void clif_insight_movearea(block_list& mover, int16 dx, int16 dy);
 void clif_outsight_area(block_list& unit);
 void clif_insight_area(block_list& unit);
+// [Stingor] L'état `type` vient de cacher `bl`, ou de cesser de la cacher :
+// les ennemis qui l'avaient en vue la perdent, puis la retrouvent (voir clif.cpp).
+// Sans effet pour un état qui ne dérobe pas au regard.
+void clif_concealment_started(block_list& bl, sc_type type);
+void clif_concealment_ended(block_list& bl, sc_type type);
 void clif_moonclient_accepted(map_session_data& sd);
 
 void clif_class_change( const block_list& bl, int32 class_, enum send_target target = AREA, const map_session_data* sd = nullptr );
