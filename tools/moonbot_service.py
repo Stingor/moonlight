@@ -47,23 +47,30 @@ if os.path.exists(_env_file):
                 _k, _v = _line.split("=", 1)
                 os.environ[_k.strip()] = _v.strip()
 
+# Les réglages retouchables à chaud (onglet « Moonbot » de MoonlightAdmin) :
+# leur liste, leurs défauts et leurs bornes sont dans moonbot_settings.py. Le
+# service les relit quand moonbot.env change (voir _hot_reload).
+import moonbot_settings
+_TUNED = moonbot_settings.tunable_values(
+    os.environ, on_error=lambda m: print(f"[MoonBot] moonbot.env : {m}", file=sys.stderr))
+
 # ── Config LLM (serveur local OpenAI-compatible : LM Studio, Ollama…) ─────────
 # À renseigner dans moonbot.env :
 #   LLM_URL=http://192.168.1.XX:1234/v1/chat/completions   (LM Studio = 1234, Ollama = 11434)
 #   LLM_MODEL=                    (VIDE ou « auto » : on suit le modèle chargé)
 #   LLM_API_KEY=                  (vide en local : aucun en-tête d'auth envoyé)
 #   LLM_TIMEOUT=60                (modèle local en démarrage à froid = plus lent)
-LLM_URL     = os.environ.get("LLM_URL",   "http://localhost:1234/v1/chat/completions")
+LLM_URL     = _TUNED["LLM_URL"]
 # LLM_MODEL vide (ou « auto ») = on ne nomme AUCUN modèle : le service demande au
 # serveur local lequel est chargé (voir _current_model()). Changer de modèle dans
 # LM Studio suffit alors, sans retoucher moonbot.env ni relancer le service.
-LLM_MODEL   = os.environ.get("LLM_MODEL", "").strip()
+LLM_MODEL   = _TUNED["LLM_MODEL"]
 # Fraîcheur du nom auto-détecté : au-delà, on redemande au serveur. 60 s = un
 # aller-retour HTTP local par minute au pire, et un changement de modèle en cours
 # de route est pris en compte sans redémarrage.
-LLM_MODEL_TTL = float(os.environ.get("LLM_MODEL_TTL", "60"))
+LLM_MODEL_TTL = _TUNED["LLM_MODEL_TTL"]
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
-LLM_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "60"))
+LLM_TIMEOUT = _TUNED["LLM_TIMEOUT"]
 
 # ── Sampling ─────────────────────────────────────────────────────────────────
 # On était à presence_penalty 0.6 + frequency_penalty 0.6, montés pour casser les
@@ -78,12 +85,12 @@ LLM_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "60"))
 #    (tools/bench_llm.py --stress-lang : 0 dérapage sur 36 générations, pénalités
 #    poussées jusqu'à 1.0). Cette baisse est donc une précaution, pas un correctif
 #    démontré. Le vrai filet est le second tirage dans moonbot_chat().
-LLM_TEMPERATURE       = float(os.environ.get("LLM_TEMPERATURE",       "0.85"))
-LLM_TOP_P             = float(os.environ.get("LLM_TOP_P",             "0.9"))
-LLM_TOP_K             = int(os.environ.get("LLM_TOP_K",               "40"))
-LLM_MIN_P             = float(os.environ.get("LLM_MIN_P",             "0.05"))
-LLM_REPEAT_PENALTY    = float(os.environ.get("LLM_REPEAT_PENALTY",    "1.05"))
-LLM_PRESENCE_PENALTY  = float(os.environ.get("LLM_PRESENCE_PENALTY",  "0.0"))
+LLM_TEMPERATURE       = _TUNED["LLM_TEMPERATURE"]
+LLM_TOP_P             = _TUNED["LLM_TOP_P"]
+LLM_TOP_K             = _TUNED["LLM_TOP_K"]
+LLM_MIN_P             = _TUNED["LLM_MIN_P"]
+LLM_REPEAT_PENALTY    = _TUNED["LLM_REPEAT_PENALTY"]
+LLM_PRESENCE_PENALTY  = _TUNED["LLM_PRESENCE_PENALTY"]
 # frequency_penalty REMONTÉ à 0.6, la valeur d'origine du service. Il avait été
 # mis à 0 sur une comparaison bancale (le profil « legacy » changeait TROIS choses
 # à la fois : frequency 0.6, presence 0.6 et max_tokens 600). Isolé et mesuré sur
@@ -93,16 +100,16 @@ LLM_PRESENCE_PENALTY  = float(os.environ.get("LLM_PRESENCE_PENALTY",  "0.0"))
 # pénalise un token dès sa première apparition, « frequency » proportionnellement
 # au nombre d'occurrences, donc bien plus doucement. Et c'est nommément
 # presence_penalty que Qwen incrimine pour le mélange de langues.
-LLM_FREQUENCY_PENALTY = float(os.environ.get("LLM_FREQUENCY_PENALTY", "0.6"))
+LLM_FREQUENCY_PENALTY = _TUNED["LLM_FREQUENCY_PENALTY"]
 # 600 était un filet à 10x le besoin : le bot vise ~200 caractères (~60 tokens) et
 # en sort déjà 70-110. Quand il partait en pavé on payait 600 tokens pour en jeter
 # 540 — soit plusieurs secondes de latence pure perte.
-LLM_MAX_TOKENS        = int(os.environ.get("LLM_MAX_TOKENS",          "180"))
+LLM_MAX_TOKENS        = _TUNED["LLM_MAX_TOKENS"]
 # Modèles à raisonnement (Qwen3.x, Gemma 4) : « none » coupe le monologue interne.
 # Indispensable ici — un NPC de chat doit répondre en une seconde, pas réfléchir
 # 400 tokens d'abord, et ces 400 tokens passeraient sous le plafond ci-dessus.
 # Vide = paramètre non transmis (les modèles sans raisonnement l'ignoreraient).
-LLM_REASONING         = os.environ.get("LLM_REASONING", "").strip()
+LLM_REASONING         = _TUNED["LLM_REASONING"]
 
 DB_CONFIG = {
     "host":        os.environ.get("DB_HOST",     "localhost"),
@@ -126,9 +133,11 @@ DISCORD_BUGREPORT_WEBHOOK = os.environ.get("DISCORD_BUGREPORT_WEBHOOK", "")  # w
 DISCORD_NO_MENTIONS = {"parse": []}
 DISCORD_BOT_TOKEN    = os.environ.get("DISCORD_BOT_TOKEN",    "")  # token du bot pour lire le channel
 DISCORD_READ_CHANNEL = os.environ.get("DISCORD_READ_CHANNEL", "")  # ID du channel à scruter
-DISCORD_POLL_SEC     = float(os.environ.get("DISCORD_POLL_SEC", "2.0"))  # intervalle de poll (s)
+DISCORD_POLL_SEC     = _TUNED["DISCORD_POLL_SEC"]  # intervalle de poll (s)
 
-SYSTEM_PROMPT = (
+# Le prompt maître du code. tools/moonbot_prompt.txt, s'il existe, le remplace
+# (voir _load_prompt) : c'est lui que l'onglet « Moonbot » édite.
+DEFAULT_SYSTEM_PROMPT = (
     "(id:SBK7F3A) "
     "Tu es Sting-Bot, un vieux de la vieille de 40 ans qui traîne à Gonryun, sur Moonlight-Destiny. "
     "C'est un serveur privé Ragnarok Online, basé sur rAthena, avec des customisations uniques (maps, mobs, items, scripts) : "
@@ -225,23 +234,50 @@ SYSTEM_PROMPT = (
     "N'émets ces tokens QUE quand tu veux réellement lancer le sort, jamais sinon."
 )
 
+_TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def _tools_path(name):
+    return os.path.join(_TOOLS_DIR, name)
+
+
+def _load_prompt():
+    """(prompt maître, origine) : tools/moonbot_prompt.txt s'il existe et n'est
+    pas vide, sinon celui du code. Un fichier illisible ne coupe pas la parole
+    au bot : il garde celui du code, et le dit."""
+    name = moonbot_settings.PROMPT_FILE
+    try:
+        with open(_tools_path(name), encoding="utf-8") as f:
+            text = f.read().strip()
+    except FileNotFoundError:
+        return DEFAULT_SYSTEM_PROMPT, "code"
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"[MoonBot] {name} illisible, prompt du code gardé : {e}", file=sys.stderr)
+        return DEFAULT_SYSTEM_PROMPT, "code"
+    if not text:
+        return DEFAULT_SYSTEM_PROMPT, "code"
+    return text, name
+
+
+SYSTEM_PROMPT, SYSTEM_PROMPT_SOURCE = _load_prompt()
+
 POLL_INTERVAL  = 0.3
-HISTORY_MAX    = 12
-CLEANUP_HOURS  = 1
+HISTORY_MAX    = _TUNED["HISTORY_MAX"]
+CLEANUP_HOURS  = _TUNED["CLEANUP_HOURS"]
 # Seuil calibré sur 435 paires de répliques réelles (tools/bench_llm.py) : à 0.62
 # la détection n'attrapait qu'une paire sur 435, à 0.35 elle reroulait 40 % des
 # tours pour rien. À 0.42 on prend les vrais doublons — trois blagues bâties sur
 # le même moule, « Alors écoute-moi bien… » resservi à deux joueurs — pour ~13 %
 # de seconds tirages. Un faux positif ne coûte qu'une réplique différente : le
 # risque est asymétrique, mieux vaut pencher vers la détection.
-ECHO_RATIO     = float(os.environ.get("ECHO_RATIO", "0.42"))
+ECHO_RATIO     = _TUNED["ECHO_RATIO"]
 ECHO_MIN_LEN   = 25     # en deçà (« lol », « mdr »), un doublon n'a rien d'anormal
 # Profondeur de mémoire et nombre d'amorces rappelées : réglables parce que les
 # modèles ne radotent pas au même rythme. Sur 30 tours, qwen2.5-14b sort 3 paires
 # de doublons, gemma-4-26b-a4b en sort 26 — une mémoire de 12 ne voit même pas
 # qu'il resert la même vanne quinze tours plus loin.
-ECHO_MEMORY    = int(os.environ.get("ECHO_MEMORY", "12"))
-VARIETY_RECALL = int(os.environ.get("VARIETY_RECALL", "3"))
+ECHO_MEMORY    = _TUNED["ECHO_MEMORY"]
+VARIETY_RECALL = _TUNED["VARIETY_RECALL"]
 # Longueur de l'amorce comparée. Était à 6, et c'est précisément la longueur où
 # les formules fétiches divergent : qwen2.5-14b ouvre 4 répliques sur 30 par
 # « ah ouais t'as », qwen3-14b en ouvre SIX par « t'as même pas » — servies à
@@ -249,7 +285,7 @@ VARIETY_RECALL = int(os.environ.get("VARIETY_RECALL", "3"))
 # FORCE » contre « t'as même pas L'AIR »), à 4 on les prend toutes. C'est le
 # radotage le plus visible pour un joueur : ce n'est pas la fin de la phrase
 # qu'on remarque, c'est le fait qu'elle commence toujours pareil.
-ECHO_OPENING   = int(os.environ.get("ECHO_OPENING", "6"))
+ECHO_OPENING   = _TUNED["ECHO_OPENING"]
 # ──────────────────────────────────────────────────────────────────────────────
 
 SSL_CTX   = ssl.create_default_context(cafile=certifi.where())
@@ -772,7 +808,7 @@ def _is_admin(player: str) -> bool:
 # stuff ? va le farm toi-même » — parce que le prompt dit « envoie-les demander à
 # Atheist, le spécialiste stuff ». Il a renvoyé Atheist vers Atheist, sur un sujet
 # que personne n'avait abordé. Indépendant du modèle : Qwen faisait pareil.
-_FIGURE_NOTES = {
+DEFAULT_FIGURE_NOTES = {
     "stingor": "C'est Stingor EN PERSONNE qui t'écrit, là, maintenant : ton mentor et "
                "l'admin du serveur. Tu réponds À LUI, Stingor, en le tutoyant, avec un minimum "
                "de respect (à ta façon).",
@@ -787,6 +823,23 @@ _FIGURE_NOTES = {
     "blissey": "C'est Blissey ELLE-MÊME qui t'écrit, la GM.",
     "spooky":  "C'est Spooky ELLE-MÊME qui t'écrit, la GM en chef.",
 }
+
+
+def _load_figures():
+    """(notes d'identité, origine) : tools/moonbot_figures.json s'il existe,
+    sinon celles du code."""
+    name = moonbot_settings.FIGURES_FILE
+    try:
+        with open(_tools_path(name), encoding="utf-8") as f:
+            return moonbot_settings.parse_figures(f.read()), name
+    except FileNotFoundError:
+        return dict(DEFAULT_FIGURE_NOTES), "code"
+    except (OSError, ValueError) as e:   # JSON et UTF-8 fautifs sont des ValueError
+        print(f"[MoonBot] {name} illisible, notes du code gardées : {e}", file=sys.stderr)
+        return dict(DEFAULT_FIGURE_NOTES), "code"
+
+
+_FIGURE_NOTES, _FIGURE_NOTES_SOURCE = _load_figures()
 
 
 def _figure_note(player: str) -> str:
@@ -1104,7 +1157,7 @@ _MARKDOWN_EMPHASIS_RE = re.compile(r"\*\*(.+?)\*\*|__(.+?)__")
 
 # Plafond de phrases d'une réplique, 0 = sans plafond. Un petit modèle (1-3 B)
 # déroule un pavé là où la consigne demande deux phrases.
-LLM_MAX_SENTENCES = int(os.environ.get("LLM_MAX_SENTENCES", "0"))
+LLM_MAX_SENTENCES = _TUNED["LLM_MAX_SENTENCES"]
 _SENTENCE_END_RE = re.compile(r"[.!?…]+(?=\s|\||$)")
 
 
@@ -1244,7 +1297,7 @@ def _looks_like_echo(text: str):
 #    Huit mots consécutifs identiques ne sortent pas du hasard. Une liste de mots
 #    interdits ne marcherait pas : le bot a le droit de parler de Gonryun, des GM
 #    ou de ses skills, c'est son univers.
-PROMPT_CANARIES = ("SBK7F3A", "SBK2E9B", "SBK5D1C")
+PROMPT_CANARIES = moonbot_settings.PROMPT_CANARIES
 PROMPT_LEAK_NGRAM = 8
 _PROMPT_NGRAMS = None
 
@@ -3404,6 +3457,7 @@ def process_pending(conn):
                         _age = f" [lat {(datetime.datetime.now() - row['created_at']).total_seconds():.1f}s]"
                     except Exception:
                         pass
+                _note_reply(row.get("created_at"))
                 print(f"[MoonBot] {row['player']}: {row['message'][:60]!r}{_age}")
                 print(f"       -> {response!r}")
                 _discord_post(row["player"], row["message"], response)
@@ -3413,6 +3467,7 @@ def process_pending(conn):
                     "UPDATE chatbot_queue SET status='error' WHERE id=%s",
                     (row["id"],)
                 )
+                _note_error(f"{row['player']} : {exc}")
                 print(f"[MoonBot] ERREUR pour {row['player']}: {exc}", file=sys.stderr)
                 traceback.print_exc(file=sys.stderr)
 
@@ -3882,6 +3937,175 @@ def replace_chat_links(msg):
     msg = replace_mvpl(msg)
     return msg
 
+# ── Rechargement à chaud et état publié ──────────────────────────────────────
+# L'onglet « Moonbot » de MoonlightAdmin écrit, par moonbot_ctl.py, moonbot.env,
+# le prompt maître et les notes d'identité : le service les relit dès qu'ils
+# changent, sans redémarrer ni oublier les conversations en cours. En retour il
+# publie son état dans moonbot_state.json, que l'onglet affiche.
+HOT_RELOAD_SEC = 2.0
+STATE_WRITE_SEC = 5.0
+LATENCY_WINDOW = 20
+_watched_mtimes = {}
+_last_reload_check = 0.0
+_last_state_write = 0.0
+_started_at = time.time()
+_stats = {"replies": 0, "errors": 0, "last_error": "", "last_error_at": 0.0, "last_reply_at": 0.0}
+_latencies = collections.deque(maxlen=LATENCY_WINDOW)
+
+
+def _note_reply(created_at):
+    _stats["replies"] += 1
+    _stats["last_reply_at"] = time.time()
+    if isinstance(created_at, datetime.datetime):
+        _latencies.append((datetime.datetime.now() - created_at).total_seconds())
+
+
+def _note_error(text):
+    _stats["errors"] += 1
+    _stats["last_error"] = text[:300]
+    _stats["last_error_at"] = time.time()
+
+
+def _file_changed(path):
+    """Vrai si `path` a changé, paru ou disparu depuis l'appel précédent ; le
+    premier appel ne fait que relever."""
+    try:
+        now = os.stat(path).st_mtime_ns
+    except OSError:
+        now = None
+    known = path in _watched_mtimes
+    before = _watched_mtimes.get(path)
+    _watched_mtimes[path] = now
+    return known and now != before
+
+
+def _log_env_error(message):
+    print(f"[MoonBot] moonbot.env : {message}", file=sys.stderr)
+
+
+def _reload_env():
+    global _RECENT_REPLIES, _model_name, _model_at
+    try:
+        with open(_env_file, encoding="utf-8") as f:
+            env = moonbot_settings.parse_env_text(f.read())
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"[MoonBot] moonbot.env illisible, réglages inchangés : {e}", file=sys.stderr)
+        return
+    values = moonbot_settings.tunable_values(env, on_error=_log_env_error)
+    changed = {k: v for k, v in values.items() if globals()[k] != v}
+    for key, value in changed.items():
+        globals()[key] = value
+    if "ECHO_MEMORY" in changed:
+        _RECENT_REPLIES = collections.deque(_RECENT_REPLIES, maxlen=ECHO_MEMORY)
+    if "LLM_URL" in changed or "LLM_MODEL" in changed:
+        with _MODEL_LOCK:   # autre serveur ou autre nom : on redemande
+            _model_name, _model_at = "", 0.0
+    if changed:
+        print("[MoonBot] réglages rechargés : " + ", ".join(f"{k}={v!r}" for k, v in changed.items()))
+    # Les autres lignes (base, Discord, clés) ne se prennent qu'au démarrage :
+    # on nomme celles qui ont changé, sans en montrer la valeur.
+    static = sorted(k for k, v in env.items()
+                    if k not in moonbot_settings.TUNABLE_BY_KEY and os.environ.get(k) != v)
+    if static:
+        print(f"[MoonBot] moonbot.env : {', '.join(static)} pris au prochain redémarrage")
+
+
+def _reload_prompt():
+    global SYSTEM_PROMPT, SYSTEM_PROMPT_SOURCE, _PROMPT_NGRAMS
+    SYSTEM_PROMPT, SYSTEM_PROMPT_SOURCE = _load_prompt()
+    _PROMPT_NGRAMS = None
+    print(f"[MoonBot] prompt maître rechargé : {SYSTEM_PROMPT_SOURCE}, {len(SYSTEM_PROMPT)} caractères")
+    missing = moonbot_settings.missing_canaries(SYSTEM_PROMPT)
+    if missing:
+        print(f"[MoonBot] le prompt n'a plus ses canaris {', '.join(missing)} : "
+              "une fuite du prompt ne se détectera plus", file=sys.stderr)
+
+
+def _reload_figures():
+    global _FIGURE_NOTES, _FIGURE_NOTES_SOURCE
+    _FIGURE_NOTES, _FIGURE_NOTES_SOURCE = _load_figures()
+    print(f"[MoonBot] notes d'identité rechargées : {_FIGURE_NOTES_SOURCE}, {len(_FIGURE_NOTES)} pseudos")
+
+
+def _consume_forget():
+    """Oublie les conversations que nomme moonbot_forget.txt, puis l'efface."""
+    path = _tools_path(moonbot_settings.FORGET_FILE)
+    try:
+        with open(path, encoding="utf-8") as f:
+            names = [line.strip() for line in f if line.strip()]
+        os.remove(path)
+    except FileNotFoundError:
+        return
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"[MoonBot] {moonbot_settings.FORGET_FILE} illisible : {e}", file=sys.stderr)
+        return
+    if moonbot_settings.FORGET_ALL in names:
+        count = len(histories)
+        histories.clear()
+        last_item.clear()
+        _RECENT_REPLIES.clear()
+        print(f"[MoonBot] mémoire vidée : {count} conversations oubliées")
+        return
+    wanted = {moonbot_settings.normalize_name(n) for n in names}
+    gone = [p for p in list(histories) if moonbot_settings.normalize_name(p) in wanted]
+    for player in gone:
+        histories.pop(player, None)
+        last_item.pop(player, None)
+    print(f"[MoonBot] conversations oubliées : {', '.join(gone) or 'aucune ne correspondait'}")
+
+
+def _write_state():
+    """moonbot_state.json : ce que le service fait en ce moment. Sa date dit
+    à l'onglet si le service vit encore."""
+    state = {
+        "pid": os.getpid(),
+        "started_at": _started_at,
+        "written_at": time.time(),
+        "model": _model_name if _model_is_auto() else LLM_MODEL,
+        "model_auto": _model_is_auto(),
+        "prompt_source": SYSTEM_PROMPT_SOURCE,
+        "prompt_chars": len(SYSTEM_PROMPT),
+        "figures_source": _FIGURE_NOTES_SOURCE,
+        "conversations": {p: len(h) for p, h in histories.items()},
+        "latency_avg_s": (sum(_latencies) / len(_latencies)) if _latencies else None,
+        "tunables": {t.key: globals()[t.key] for t in moonbot_settings.TUNABLES},
+        **_stats,
+    }
+    path = _tools_path(moonbot_settings.STATE_FILE)
+    try:
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(state, f, ensure_ascii=False)
+        os.replace(path + ".tmp", path)
+    except OSError as e:
+        print(f"[MoonBot] état non publié : {e}", file=sys.stderr)
+
+
+def _hot_reload():
+    global _last_reload_check, _last_state_write
+    now = time.monotonic()
+    if now - _last_reload_check >= HOT_RELOAD_SEC:
+        _last_reload_check = now
+        for path, reload in ((_env_file, _reload_env),
+                             (_tools_path(moonbot_settings.PROMPT_FILE), _reload_prompt),
+                             (_tools_path(moonbot_settings.FIGURES_FILE), _reload_figures)):
+            # Un rechargement raté laisse le bot parler avec ce qu'il avait.
+            try:
+                if _file_changed(path):
+                    reload()
+            except Exception as e:
+                print(f"[MoonBot] rechargement de {os.path.basename(path)} raté : {e}", file=sys.stderr)
+        try:
+            _consume_forget()
+        except Exception as e:
+            print(f"[MoonBot] oubli raté : {e}", file=sys.stderr)
+    if now - _last_state_write >= STATE_WRITE_SEC:
+        _last_state_write = now
+        try:
+            _write_state()
+        except Exception as e:
+            print(f"[MoonBot] état non publié : {e}", file=sys.stderr)
+
+
 def main():
     # Mode auto : on demande TOUT DE SUITE quel modèle est chargé, pour que la
     # bannière dise le vrai nom et qu'un serveur éteint se voie au démarrage et
@@ -3918,9 +4142,13 @@ def main():
         print(f"Discord bug-rep : canal dédié activé ({DISCORD_BUGREPORT_WEBHOOK[:40]}…)")
     else:
         print("Discord bug-rep : repli sur l'outbound général (DISCORD_BUGREPORT_WEBHOOK absent de moonbot.env)")
+    print(f"Prompt maître   : {SYSTEM_PROMPT_SOURCE} ({len(SYSTEM_PROMPT)} caractères), "
+          f"notes d'identité : {_FIGURE_NOTES_SOURCE}")
+    _hot_reload()   # relève les dates des fichiers surveillés
     conn = None
     names_loaded = False
     while True:
+        _hot_reload()
         try:
             if conn is None or not conn.open:
                 conn = pymysql.connect(**DB_CONFIG)

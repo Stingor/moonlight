@@ -31,6 +31,7 @@ from atcmd_catalog import COMMAND_SYMBOLS, AtcommandCatalog, clean_char_name
 import build_panel
 import log_panel
 import maintenance_panel
+import moonbot_panel
 import npc_panel
 import players_panel
 import ssh_panel
@@ -38,6 +39,7 @@ import tables_panel
 from build_panel import SETTINGS_SECTION as BUILD_SECTION, BuildWindow
 from log_panel import SETTINGS_SECTION as LOGS_SECTION, LogWindow
 from maintenance_panel import SETTINGS_SECTION as MAINTENANCE_SECTION, MaintenanceWindow
+from moonbot_panel import SETTINGS_SECTION as MOONBOT_SECTION, MoonbotWindow
 from npc_panel import NOT_CONNECTED_REPLY, SETTINGS_SECTION as NPC_SECTION, NpcWindow
 from player_actions import add_player_menu
 from players_panel import SETTINGS_SECTION as PLAYERS_SECTION, PlayersWindow
@@ -53,7 +55,7 @@ DEFAULT_NAME = "Admin Console"
 CONSOLE_PAGE = PageSpec("console", "Console", "Moonlight - Console admin", 680, 520)
 # L'ordre des onglets ; --panneau prend l'une de ces clés.
 PAGE_SPECS = (CONSOLE_PAGE, ssh_panel.PAGE, log_panel.PAGE, npc_panel.PAGE, players_panel.PAGE,
-              maintenance_panel.PAGE, tables_panel.PAGE, build_panel.PAGE)
+              maintenance_panel.PAGE, moonbot_panel.PAGE, tables_panel.PAGE, build_panel.PAGE)
 PAGE_KEYS = tuple(spec.key for spec in PAGE_SPECS)
 
 SETTINGS_PATH = os.path.join(app_dir(), "MoonlightAdmin.ini")
@@ -333,8 +335,10 @@ class AdminGUI:
                                      lambda: self.tables.vars["repo"].get().strip())
         self.maintenance = MaintenanceWindow(root, h, self.settings, self.ssh, self.send_admin,
                                              lambda text, urgent: self._alert("maintenance", text, urgent))
+        self.moonbot = MoonbotWindow(root, h, self.settings, self._bind_copy_menu, self.ssh)
         panels = {"ssh": self.ssh, "logs": self.logs, "npc": self.npc, "players": self.players,
-                  "maintenance": self.maintenance, "tables": self.tables, "build": self.builder}
+                  "maintenance": self.maintenance, "moonbot": self.moonbot,
+                  "tables": self.tables, "build": self.builder}
         for spec in PAGE_SPECS[1:]:
             h.add(spec, panels[spec.key])
         # Le bandeau d'état reste dans la fenêtre à onglets, sous eux.
@@ -437,6 +441,7 @@ class AdminGUI:
             STATUS_SECTION: self.status_bar.settings_data(),
             MAINTENANCE_SECTION: self.maintenance.settings_data(),
             PLAYERS_SECTION: self.players.settings_data(),
+            MOONBOT_SECTION: self.moonbot.settings_data(),
             TABS_SECTION: self.host.settings_data(),
         }
         try:
@@ -1504,6 +1509,7 @@ class AdminGUI:
                 return
             self.ssh.runner.stop()
         self.logs.stop_all()
+        self.moonbot.close()
         self._want_connected = False  # stop any pending reconnect
         self._save_settings()
         if self.conn.connected:

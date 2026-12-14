@@ -122,6 +122,12 @@ Thumbs.db
 /tools/convert
 /tools/adduser
 /tools/moonbot.env
+# Écrits sur pc-serv par l'onglet Moonbot (moonbot_ctl.py) et par le service.
+/tools/moonbot_prompt.txt
+/tools/moonbot_figures.json
+/tools/moonbot_forget.txt
+/tools/moonbot_state.json
+/tools/moonbot_state.json.tmp
 /tools/groq.env
 /tools/sting_voice.env
 # Admin GUI: secret, user settings and saved console logs
