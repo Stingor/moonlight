@@ -59,7 +59,7 @@ Body:
         Rate: 5000
       - Item: Old_Violet_Box
         Rate: 5000
-      - Item: Silver_Paper
+      - Item: M_Dimension_Essence
         Rate: 5
       - Item: C_Himel_Card
         Rate: 1
@@ -115,7 +115,7 @@ Body:
         Rate: 3000
       - Item: S_Circlet_Of_Time
         Rate: 500
-      - Item: Silver_Paper
+      - Item: M_Dimension_Essence
         Rate: 3
       - Item: C_Amdarais_Card
         Rate: 1
