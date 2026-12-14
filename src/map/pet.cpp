@@ -991,6 +991,40 @@ bool pet_return_egg( map_session_data *sd, pet_data *pd ){
  * @param pet : pet requesting
  * @return True on success or false otherwise
  */
+/**
+ * Vrai quand le pet occupe la cellule de son maître.
+ */
+static bool pet_on_master_cell(const pet_data& pd, const map_session_data& sd)
+{
+	return pd.m == sd.m && pd.x == sd.x && pd.y == sd.y;
+}
+
+/**
+ * Pose dans pd->ud.to_x / to_y une destination proche du maître qui n'est
+ * JAMAIS la cellule du maître : un joueur et son pet ne partagent pas de cellule.
+ * La place habituelle est deux cellules derrière le maître ; à défaut, une
+ * des huit cellules qui l'entourent.
+ * @return false si aucune cellule voisine n'est atteignable
+ */
+static bool pet_calc_pos_beside_master(pet_data& pd, const map_session_data& sd)
+{
+	if (unit_calc_pos(&pd, sd.x, sd.y, sd.ud.dir) == 0 && (pd.ud.to_x != sd.x || pd.ud.to_y != sd.y))
+		return true;
+
+	for (int32 dir = DIR_NORTH; dir < DIR_MAX; dir++) {
+		const int16 x = sd.x + dirx[dir];
+		const int16 y = sd.y + diry[dir];
+
+		if (unit_can_reach_pos(&pd, x, y, 0)) {
+			pd.ud.to_x = x;
+			pd.ud.to_y = y;
+			return true;
+		}
+	}
+
+	return false;
+}
+
 bool pet_data_init(map_session_data *sd, struct s_pet *pet)
 {
 	pet_data *pd;
@@ -1044,9 +1078,10 @@ bool pet_data_init(map_session_data *sd, struct s_pet *pet)
 	pd->m = sd->m;
 	pd->x = sd->x;
 	pd->y = sd->y;
-	unit_calc_pos(pd, sd->x, sd->y, sd->ud.dir);
-	pd->x = pd->ud.to_x;
-	pd->y = pd->ud.to_y;
+	if (pet_calc_pos_beside_master(*pd, *sd)) {
+		pd->x = pd->ud.to_x;
+		pd->y = pd->ud.to_y;
+	}
 
 	map_addiddb(pd);
 	status_calc_pet(pd,SCO_FIRST);
@@ -1849,15 +1884,16 @@ static int32 pet_ai_sub_hard(pet_data *pd, map_session_data *sd, t_tick tick)
 	}
 
 	if (!target) { // Just walk around.
-		if (check_distance_bl(sd, pd, 3))
+		// Le pet ne reste jamais sur la cellule de son maître : il en sort,
+		// même quand c'est le maître qui a marché sur lui.
+		if (check_distance_bl(sd, pd, 3) && !pet_on_master_cell(*pd, *sd))
 			return 0; // Already next to master.
 
-		if(pd->ud.walktimer != INVALID_TIMER && check_distance_blxy(sd, pd->ud.to_x,pd->ud.to_y, 3))
+		if(pd->ud.walktimer != INVALID_TIMER && check_distance_blxy(sd, pd->ud.to_x,pd->ud.to_y, 3)
+			&& (pd->ud.to_x != sd->x || pd->ud.to_y != sd->y))
 			return 0; // Already walking to him
 
-		unit_calc_pos(pd, sd->x, sd->y, sd->ud.dir);
-
-		if(!unit_walktoxy(pd,pd->ud.to_x,pd->ud.to_y,0))
+		if(!pet_calc_pos_beside_master(*pd, *sd) || !unit_walktoxy(pd,pd->ud.to_x,pd->ud.to_y,0))
 			pet_randomwalk(pd,tick);
 
 		return 0;
