@@ -6,7 +6,7 @@
 | Date kRO | **2024‑04‑03** (presse coréenne ; aucune annonce kRO retrouvée, année déduite) |
 | Arc | dans le passé, avant Rune-Midgard : la Résistance Gaebolg face au Serpent et à Tan |
 | Niveau kRO visé | **230+**, MVP de terrain au niveau 265 |
-| État Moonlight | **rien de porté** (relevé du 2026‑11‑22) ; cartes déclarées et dans les caches |
+| État Moonlight | **lot A porté** (mobs et compétences, 2026‑12‑14, non validé en jeu), depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
 
 Suite directe du 20 : après la quête 18233 de *The Undying*, Diver Fapa (`jor_tail`
 233,41) envoie le joueur dans le passé. Lunaforma, la base de la Résistance Gaebolg,
@@ -131,9 +131,29 @@ verrous, pas les dialogues officiels. Redistribution sans réserve.
 | Élément | État |
 |---|---|
 | Cartes | les 20 dans `conf/maps_athena.conf` et dans `db/pre-re/map_cache.dat` / `db/import/map_cache.dat` |
-| Client | ROenglishRE a 108 objets EP21 dans `ItemDBNameTbl.lub`, les musiques des cartes et les intérieurs ; présence des `.gat`/`.rsw` dans nos GRF **non vérifiée** |
-| Objets, mobs, quêtes, instances, scripts | aucun ; `hall_of_life.yml` ne garde que les 63 noms commentés de l'amont |
-| Déjà en place | `EP17_2_EP21` (objet de transition du 17.2), `Function.c` de hayakawakaki |
+| Client | ROenglishRE a 108 objets EP21 dans `ItemDBNameTbl.lub`, les musiques des cartes et les intérieurs. Relevé du 2026‑12‑14 (`roc-cli map reads` sur l'installation) : **les 22 cartes se chargent entières**, 1 713 fichiers (sol, modèles, textures, eau, sons) tous trouvés, 286 sprites EP21, nom et musique pour chacune. Les fichiers qui semblent manquer sont des clones de `resnametable` : `jor_tmple2.gat` et `jor_sklf2.gat` → `1@mdtem.gat`, `1@twbs2.gat` → `1@twbs.gat`, `1@ep21c` → `1@ep21b` (gat et rsw, dont le sol est `1@ep21b.gnd`). Pas de minimap pour 11 cartes (intérieurs, `luna_sf1`/`luna_sf2`, instances), comme pour plusieurs instances du 20 |
+| Mobs | **lot A fait** (2026‑12‑14), voir ci-dessous |
+| Objets, quêtes, instances, scripts | aucun, sauf les 26 matériaux du lot A ; `hall_of_life.yml` garde les 63 noms commentés de l'amont |
+| Déjà en place | `EP17_2_EP21` (objet de transition du 17.2), `Function.c` de hayakawakaki ; en C++, `NPC_GROGGY_ON` et son statut, `IG_YOR_CARD_P_BOX` (portés avec le Hall of Life), l'énumération de `NPC_LOCKON_LASER` sans son entrée `skill_db` |
+| `jor_sklf1`, `jor_sklf2` | le **Yorscalp difficile** : hayakawakaki y pose les mobs `*_H` (22412 à 22422) et un MVP, `EP21_B_YORTUS_A_H` |
+
+**Source choisie** (2026‑12‑14) : hayakawakaki, commit `b76eb85` du 2026‑10‑22.
+
+### Lot A — mobs et compétences (porté le 2026‑12‑14, non validé en jeu)
+
+| Élément | Détail |
+|---|---|
+| Fichier | `db/import/mobs/ep21.yml`, **61 mobs** (22300 à 22374 et 22412 à 22422), dans le Footer de `db/import/mob_db.yml` |
+| Base | `21_MOB.yml` (50) et `mob_db_yorscalp.yml` (12) ; `EP21_YOR_TAN_B`, défini dans les deux, pris dans sa version Yorscalp (plus de butin) |
+| Conversion | `re_to_prere_mob.py` sans retouche, ATK inchangée ; `Resistance` et `MagicResistance` retirés. Mobs normaux 564 000 à 601 000 PV, MVP de terrain 9,0 à 9,6 M, boss d'instance 4,7 à 12,1 M |
+| `DamageTaken` | retiré partout : il frustre le joueur, qui voit ses coups réduits. Les 11 `*_H` de Yorscalp ne différaient des mobs normaux que par lui (10 %) : ils prennent à la place **dix fois leurs PV convertis**, et l'EXP qui en découle (5,8 M PV ; 95,8 M pour les deux MVP `EP21_B_YORTUS_*_H`), choix du joueur du 2026‑12‑14. Les boss d'instance (capitaine, Tan) le reçoivent aussi du script de Final Battle par `setunitdata` : à traduire en PV au lot F |
+| EXP | la source n'en donne qu'à 8 mobs : dérivée des PV finaux pour les 36 autres qui combattent (1,6 × PV, métier 0,65 ×), comme le fait le convertisseur. Sans EXP : PNJ `EP21_NPC_*`, invocations `G_*`, `EP21_MD_BOX1` |
+| Complément | PV de `EP21_YOSTER_E` (Joster Cook), absents de la source : 30 105 830 (Divine Pride, dpRO), soit 565 809 après conversion |
+| Butin | cartes EP21 (300506 à 300532) retirées jusqu'au lot D, `Tan_Antiquity` jusqu'au lot B (coffre `IG_TAN_BOX`). Deux objets que la source nomme par leur Id rendus à leur nom : `Ep20_Fluor_Cell_Sour` (1001231), `Brown_Dia` (1001480) |
+| Matériaux | 26 objets en fin de `item_db_etc.yml` (1001628 à 1001664) : 22 `Ep21_*` de `21_ITEM.yml` et les 4 pierres magiques `Ep21_*_E_Stone3` de `db/re` que lâchent les MVP |
+| Compétences | 437 lignes en fin de `db/import/mob_skill_db.txt`. Trois lignes à 18 colonnes complétées, une à 20 ramenée à 19, un doublon d'Icehorn retiré. `NPC_LOCKON_LASER` (773) de `EP21_YOR_TAN_B` commentée : aucune entrée `skill_db`, ni chez nous ni en amont (rathena#9524) |
+| Audits | `audit_mob_skills.py` et `audit_status.py` : 0 problème ; chargement : les 61 mobs, aucune erreur nouvelle |
+| Absents de la source | `EP21_YOR_TAN_H` et `EP21_MD_BOX2`, que l'amont nomme : à revoir avec les instances |
 
 ## 4. Points d'attention pour un portage
 
@@ -157,4 +177,4 @@ verrous, pas les dialogues officiels. Redistribution sans réserve.
 |---|---|
 | Intérêt | **élevé** — suite directe du 20, nouvelle ville, cinq instances, trois MVP |
 | Coût | **le plus lourd depuis le 17.2** : aucun mob jouable ni script en amont, tout à rééquilibrer |
-| Non vérifié | stats des mobs de brHades et de patnawa face à kRO, changement éventuel du plafond de niveau, fichiers des cartes dans nos GRF, rôle de `jor_sklf1` / `jor_sklf2` |
+| Non vérifié | stats des mobs de hayakawakaki face à kRO, changement éventuel du plafond de niveau |
