@@ -1109,6 +1109,33 @@ void clif_charselectok(int32 id, uint8 ok)
 	clif_send( &packet, sizeof( packet ), sd, SELF );
 }
 
+static void clif_addcards( struct EQUIPSLOTINFO* buf, const item* item );
+
+// [Stingor] ZC_MOONLIGHT_FLOOR_ITEM (0x0F89), prête à précéder la trame qui
+// montre `fitem` (cf. clif_sidecar). Rend faux quand l'objet n'a ni affinage,
+// ni grade, ni carte : la trame ne part pas.
+static bool clif_floor_item_build( PACKET_ZC_MOONLIGHT_FLOOR_ITEM& out, const flooritem_data& fitem ){
+	const item& it = fitem.item;
+	bool carded = false;
+
+	for( t_itemid card : it.card ){
+		carded = carded || card != 0;
+	}
+	if( it.refine <= 0 && it.enchantgrade == 0 && !carded ){
+		return false;
+	}
+
+	out = {};
+	out.packetType = HEADER_ZC_MOONLIGHT_FLOOR_ITEM;
+	out.packetLength = static_cast<int16>( sizeof( out ) );
+	out.itemAid = fitem.id;
+	out.itemType = static_cast<uint16>( itemtype( it.nameid ) );
+	out.refine = static_cast<uint8>( it.refine );
+	out.grade = it.enchantgrade;
+	clif_addcards( &out.slot, &it );
+	return true;
+}
+
 /// Makes an item appear on the ground.
 /// 009E <id>.L <name id>.W <identified>.B <x>.W <y>.W <subX>.B <subY>.B <amount>.W (ZC_ITEM_FALL_ENTRY)
 /// 084B <id>.L <name id>.W <type>.W <identified>.B <x>.W <y>.W <subX>.B <subY>.B <amount>.W (ZC_ITEM_FALL_ENTRY4)
@@ -1171,7 +1198,11 @@ void clif_dropflooritem( const flooritem_data* fitem, bool canShowEffect ){
 		p.dropeffectmode = DROPEFFECT_NONE;
 	}
 #endif
-	clif_send( &p, sizeof(p), fitem, AREA );
+	// [Stingor] L'affinage, le grade et les cartes, aux seuls clients vérifiés.
+	PACKET_ZC_MOONLIGHT_FLOOR_ITEM decor;
+	const clif_sidecar sidecar = { &decor, static_cast<int32>( sizeof( decor ) ) };
+
+	clif_send( &p, sizeof(p), fitem, AREA, 0, clif_floor_item_build( decor, *fitem ) ? &sidecar : nullptr );
 }
 
 
@@ -14565,7 +14596,11 @@ void clif_getareachar_item( map_session_data& sd, flooritem_data& fitem ){
 	p.subX = fitem.subx;
 	p.subY = fitem.suby;
 
-	clif_send( &p, sizeof( p ), &sd, SELF );
+	// [Stingor] L'affinage, le grade et les cartes, aux seuls clients vérifiés.
+	PACKET_ZC_MOONLIGHT_FLOOR_ITEM decor;
+	const clif_sidecar sidecar = { &decor, static_cast<int32>( sizeof( decor ) ) };
+
+	clif_send( &p, sizeof( p ), &sd, SELF, 0, clif_floor_item_build( decor, fitem ) ? &sidecar : nullptr );
 }
 
 /// Notifes client about Graffiti

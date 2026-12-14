@@ -10065,12 +10065,38 @@ struct PACKET_ZC_MOONLIGHT_HATEFFECT_MAP {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_HATEFFECT_MAP, 0x0f17);
 
+// [Stingor] ZC_MOONLIGHT_FLOOR_ITEM (0x0F89) — ce qui décore le nom d'un objet
+// au sol : son affinage, son grade et ses cartes, que ni ZC_ITEM_FALL_ENTRY ni
+// ZC_ITEM_ENTRY ne portent. Elle PRÉCÈDE l'une de ces deux trames, en sidecar
+// (cf. clif_sidecar), et décrit l'objet `itemAid` qu'elle annonce ; le client
+// l'abandonne si la trame suivante n'est pas celle de cet objet.
+//
+// Ne part que pour un objet qui a quelque chose à montrer : affinage, grade ou
+// carte. `itemType` répète celui de la chute, parce que ZC_ITEM_ENTRY ne le
+// porte pas et que c'est lui qui décide si le nom se décore.
+//
+// 🔴 NE PART QU'AUX SESSIONS VÉRIFIÉES : un client qui ne connaît pas l'opcode
+// vide son tampon.
+//
+// Layout : [packetType:2][packetLength:2][itemAid:4][itemType:2][refine:1]
+//          [grade:1][card:4 × 4], 28 octets.
+struct PACKET_ZC_MOONLIGHT_FLOOR_ITEM {
+	int16 packetType;
+	int16 packetLength;
+	uint32 itemAid;
+	uint16 itemType;
+	uint8 refine;
+	uint8 grade;
+	struct EQUIPSLOTINFO slot;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_FLOOR_ITEM, 0x0f89);
+
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F89 au 2026-12-08).
+// dans ce fichier (0x0F8A au 2026-12-14).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)
