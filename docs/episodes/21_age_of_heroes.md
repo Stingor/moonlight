@@ -149,11 +149,27 @@ verrous, pas les dialogues officiels. Redistribution sans réserve.
 | `DamageTaken` | retiré partout : il frustre le joueur, qui voit ses coups réduits. Les 11 `*_H` de Yorscalp ne différaient des mobs normaux que par lui (10 %) : ils prennent à la place **dix fois leurs PV convertis**, et l'EXP qui en découle (5,8 M PV ; 95,8 M pour les deux MVP `EP21_B_YORTUS_*_H`), choix du joueur du 2026‑12‑14. Les boss d'instance (capitaine, Tan) le reçoivent aussi du script de Final Battle par `setunitdata` : à traduire en PV au lot F |
 | EXP | la source n'en donne qu'à 8 mobs : dérivée des PV finaux pour les 36 autres qui combattent (1,6 × PV, métier 0,65 ×), comme le fait le convertisseur. Sans EXP : PNJ `EP21_NPC_*`, invocations `G_*`, `EP21_MD_BOX1` |
 | Complément | PV de `EP21_YOSTER_E` (Joster Cook), absents de la source : 30 105 830 (Divine Pride, dpRO), soit 565 809 après conversion |
-| Butin | cartes EP21 (300506 à 300532) retirées jusqu'au lot D, `Tan_Antiquity` jusqu'au lot B (coffre `IG_TAN_BOX`). Deux objets que la source nomme par leur Id rendus à leur nom : `Ep20_Fluor_Cell_Sour` (1001231), `Brown_Dia` (1001480) |
+| Butin | cartes EP21 (300506 à 300532) retirées jusqu'au lot D, `Tan_Antiquity` jusqu'au lot D (l'antiquité 103537 de l'amont, voir lot B). Deux objets que la source nomme par leur Id rendus à leur nom : `Ep20_Fluor_Cell_Sour` (1001231), `Brown_Dia` (1001480) |
 | Matériaux | 26 objets en fin de `item_db_etc.yml` (1001628 à 1001664) : 22 `Ep21_*` de `21_ITEM.yml` et les 4 pierres magiques `Ep21_*_E_Stone3` de `db/re` que lâchent les MVP |
 | Compétences | 437 lignes en fin de `db/import/mob_skill_db.txt`. Trois lignes à 18 colonnes complétées, une à 20 ramenée à 19, un doublon d'Icehorn retiré. `NPC_LOCKON_LASER` (773) de `EP21_YOR_TAN_B` commentée : aucune entrée `skill_db`, ni chez nous ni en amont (rathena#9524) |
 | Audits | `audit_mob_skills.py` et `audit_status.py` : 0 problème ; chargement : les 61 mobs, aucune erreur nouvelle |
 | Absents de la source | `EP21_YOR_TAN_H` et `EP21_MD_BOX2`, que l'amont nomme : à revoir avec les instances |
+
+### Lot B — C++ (clos le 2026‑12‑14 sans code)
+
+Les deux groupes du patch de hayakawakaki ont leur équivalent dans l'amont, énumération et
+constante de script comprises, déjà présentes dans notre `itemdb.hpp` et
+`script_constants.hpp` :
+
+| hayakawakaki | Amont (`upstream/master` du 2026‑12‑02) | Objet qui l'ouvre |
+|---|---|---|
+| `IG_YOR_CARD` | `IG_YOR_CARD_P_BOX` : les 18 fragments de cartes de héros (1001837 à 1001854) à taux égaux, ≈ 5,6 % | `Yor_Card_P_Box` (103512) |
+| `IG_TAN_BOX` | `IG_AEGIS_103537` : diamants dorés, fruits, monnaies Yorscalp, avec des quantités que la source n'a pas | l'antiquité de Tan dévorant difficile (103537), `Tan_Antiquity` chez hayakawakaki |
+
+Le patch n'est donc pas porté. Restent pour le lot D : les définitions de ces deux groupes
+dans nos bases (`db/re/item_group_db.yml`, aux `aegis_*` à renommer), les objets qui les
+ouvrent et ceux qu'ils tirent. `NPC_LOCKON_LASER` (son entrée `skill_db`) reste du C++ à
+écrire, avec Final Battle (lot F).
 
 ## 4. Points d'attention pour un portage
 
@@ -166,7 +182,8 @@ verrous, pas les dialogues officiels. Redistribution sans réserve.
 - **Id** : `instance_db` de brHades (100 à 106) et de hayakawakaki (147 à 152) à reloger
   dans nos plages libres ; constante `REPU_*` (redémarrage complet).
 - **Noms de cartes** : garder ceux de l'amont (`Sea_Wind_Card`), pas ceux de brHades.
-- **C++** : `IG_YOR_CARD`, `IG_TAN_BOX`, `SC_GROGGY_ON`, `NPC_GROGGY_ON` ;
+- **C++** : `NPC_GROGGY_ON` et son statut sont en place ; `IG_YOR_CARD` et `IG_TAN_BOX`
+  sont remplacés par les groupes amont (lot B) ; reste `NPC_LOCKON_LASER` (lot F).
   `git diff upstream/master` avant chaque patch.
 - **Choix de source** : patnawa pour la licence nette, hayakawakaki pour les dialogues
   et les mobs (réserve « don't redistribute », comme pour l'EDDA). brHades écarté.
