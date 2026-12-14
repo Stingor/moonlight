@@ -42,6 +42,7 @@ import socket
 import sys
 import threading
 import time
+import unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import numpy as np
@@ -217,6 +218,47 @@ def opus_frames(wav_48k: np.ndarray) -> list[bytes]:
     return packets[OGG_OPUS_HEADER_PACKETS:]
 
 
+def _build_mysql_latin1_table() -> list[str]:
+    """Octet -> caractère comme le « latin1 » de MySQL : CP1252, et les cinq
+    positions qu'il laisse vides (0x81, 0x8D, 0x8F, 0x90, 0x9D) gardées telles quelles."""
+    table = []
+    for byte in range(256):
+        try:
+            table.append(bytes([byte]).decode("cp1252"))
+        except UnicodeDecodeError:
+            table.append(chr(byte))
+    return table
+
+
+_MYSQL_LATIN1_ORD = {char: byte for byte, char in enumerate(_build_mysql_latin1_table())}
+
+
+def line_from_wire(line: str) -> str:
+    """La réplique telle que le PNJ l'a affichée.
+
+    Une réplique qui porte un emoji sort en UTF-8, que la connexion latin1 de
+    rAthena dépose dans la table octet par octet ; on recompose ces octets. Une
+    réplique en CP1252 ne se relit pas en UTF-8 et reste telle quelle.
+    """
+    if all(ord(char) < 0x80 for char in line):
+        return line
+    try:
+        raw = bytes(_MYSQL_LATIN1_ORD[char] for char in line)
+        return raw.decode("utf-8")
+    except (KeyError, UnicodeDecodeError):
+        return line
+
+
+def unspeakable_removed(line: str) -> str:
+    """Sans les emoji ni les symboles, que XTTS lirait en bruit."""
+    kept = "".join(
+        char for char in line
+        if unicodedata.category(char) not in ("So", "Sk", "Cf", "Cs", "Co")
+        and not 0xFE00 <= ord(char) <= 0xFE0F
+    )
+    return " ".join(kept.split())
+
+
 def speech_chunks(line: str) -> list[str]:
     """Coupe une réplique en passes que XTTS dit sans les tronquer, en fin de phrase si possible."""
     chunks = []
@@ -337,7 +379,7 @@ class BotSpeaker:
                 time.sleep(5)
                 continue
             for _, line, map_name, x, y, age_s in rows:
-                line = (line or "").strip()
+                line = unspeakable_removed(line_from_wire(line or ""))
                 if not line or not map_name or age_s > LINE_STALE_S:
                     continue
                 try:

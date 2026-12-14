@@ -1644,20 +1644,6 @@ _discord_last_poll   = 0.0             # timestamp du dernier poll Discord
 _discord_outbound_last_post = 0.0      # timestamp du dernier webhook outbound
 
 
-_EMOJI_RE = re.compile(
-    "[\U0001F300-\U0001F9FF"   # symboles, pictogrammes, emoticons, transport
-    "\U00002600-\U000027BF"    # symboles divers (☀ ★ etc.)
-    "\U0001FA00-\U0001FAFF"    # symboles étendus 2019+
-    "\U00002702-\U000027B0"
-    "\U000024C2-\U0001F251]+",
-    flags=re.UNICODE,
-)
-
-def _strip_emoji(text: str) -> str:
-    """Retire les emojis Unicode (client RO ne peut pas les afficher)."""
-    return _EMOJI_RE.sub("", text).strip()
-
-
 def _strip_skill_tokens(text: str) -> str:
     """Retire les tokens de sort [[HEAL]]/[[RES]]/[[BUFF]] (et tout [[...]] résiduel).
     À utiliser sur les répliques d'event scripté : elles n'ont pas de cible à soigner et
@@ -1894,8 +1880,8 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
         ev = _event_prompt(m.group(1), player, m.group(2).strip()) if m else None
         if ev:
             print(f"[MoonBot] EVENT {m.group(1)} | player={player!r} rest={m.group(2)!r}", file=sys.stderr)
-            return _strip_skill_tokens(_strip_emoji(moonbot_chat([{"role": "system", "content": SYSTEM_PROMPT},
-                                                                {"role": "user", "content": ev}])))
+            return _strip_skill_tokens(moonbot_chat([{"role": "system", "content": SYSTEM_PROMPT},
+                                                     {"role": "user", "content": ev}]))
         # Tag d'event non reconnu (ou regex KO) : surtout NE PAS retomber dans le chemin chat
         # normal, sinon le modèle reçoit le tag brut "[EVENT_XXX]" et le récite tel quel
         # ("Trip go ? ..."). Retour vide -> le NPC affiche sa réplique hardcodée (getarg(1)).
@@ -1954,7 +1940,7 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
         histories[player] = histories[player][-HISTORY_MAX:]
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}] + histories[player]
-    reply = _strip_emoji(moonbot_chat(messages)).lstrip('²').strip()
+    reply = moonbot_chat(messages).lstrip('²').strip()
     # Action décidée par le modèle : [[HEAL]] / [[RES]] -> vrai sort côté NPC.
     # On retire le token du texte affiché et on préfixe un segment d'action "@ACT@|..."
     # que le NPC parse (pas de migration SQL). Désactivé pour l'event auto low-HP.
@@ -2640,6 +2626,25 @@ def _to_wire(s):
     if not s:
         return s
     return "".join(_MYSQL_LATIN1_CHR[b] for b in s.encode("utf-8"))
+
+
+def _segments_to_wire(response):
+    """La réponse du PNJ telle qu'elle doit sortir en jeu, segment « | » par segment.
+
+    Chaque segment devient une réplique à part, que le client décode seule : il
+    part en CP1252 tant qu'il le peut, et en UTF-8 dès qu'il porte un emoji —
+    la même règle que celle du client pour ses propres phrases.
+    """
+    if not response:
+        return response
+    segments = []
+    for segment in response.split("|"):
+        try:
+            segment.encode("cp1252")
+            segments.append(segment)
+        except UnicodeEncodeError:
+            segments.append(_to_wire(segment))
+    return "|".join(segments)
 
 
 # ── Mentions Discord -> texte lisible ───────────────────────────────────────
@@ -3389,7 +3394,7 @@ def process_pending(conn):
                 response = get_response(row["player"], row["message"], conn, row.get("player_ctx", ""))
                 cursor.execute(
                     "UPDATE chatbot_queue SET response=%s, status='done' WHERE id=%s",
-                    (response, row["id"])
+                    (_segments_to_wire(response), row["id"])
                 )
                 # Latence file d'attente : age de la requete (insert NPC -> reponse prete).
                 # Si > la fenetre de poll du NPC (events=21s, chat=30s), le NPC a deja repli.
