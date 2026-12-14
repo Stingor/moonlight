@@ -160,12 +160,21 @@ jor_back4,101,265,3	script	Cocopo#ep20_5	EP20_NPC_COCOPO,{
 
 		switch( select( "Look at the entrance to the pit.", "Enter the pit.", "Quit." ) ) {
 		case 1:
+			// La difficulté se choisit à la création et l'instance la garde ('hm) : un groupe
+			// qui a déjà son instance n'a plus rien à choisir.
+			.@hardmode = 1;
+			if (is_party_leader() == true && instance_id(IM_PARTY) == 0) {
+				.@hardmode = callfunc("hardmode_menu", "[Copo]");
+				clear;
+			}
 			mes "[Copo]";
 			mes "Beep";
 			mes "- Let's wait until the entrance opens. -";
 
-			if (is_party_leader() == true)	// note: members can see this menu?
-				instance_create(.@md_name$);
+			if (is_party_leader() == true) {	// note: members can see this menu?
+				if (instance_create(.@md_name$, IM_PARTY, getcharid(1), .@hardmode) > 0 && .@hardmode > 1)
+					logmes "Création de l'instance: " + .@md_name$ + " niveau " + .@hardmode;
+			}
 
 			// note: the quest is given back in this menu for each instance creation
 			if (ep20_sidequest_1 == 18 && isbegin_quest(11946) == 1) {
@@ -232,6 +241,7 @@ OnMobDead:
 OnInstanceInit:
 	'map_slug$ = instance_mapname("1@slug");
 	'step = 0;
+	setmapflag 'map_slug$,mf_bexp,('hm * 100);	// difficulté N : expérience de base x N
 
 	// Spawn the mini monsters Cocopo
 	monster 'map_slug$,0,0,"--ja--","EP20_NPC_COCOPO",80, instance_npcname("#slugout") + "::OnMobDead";
@@ -443,14 +453,14 @@ OnTouch:
 	end;
 OnStart:
 	.@event$ = instance_npcname("slug_mob_1") + "::OnMobDead";
-	monster 'map_slug$,66,69,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,60,73,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,61,74,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,65,68,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,73,82,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,81,100,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,86,121,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,88,124,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
+	mobhm('hm,0,'map_slug$,66,69,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,60,73,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,61,74,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,65,68,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,73,82,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,81,100,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,86,121,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,88,124,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
 	end;
 OnMobDead:
 	if (mobcount( 'map_slug$, instance_npcname("slug_mob_1") + "::OnMobDead" ) > 0)
@@ -568,14 +578,14 @@ OnMobDead:
 	end;
 OnStart:
 	.@event$ = instance_npcname("slug_mob_2") + "::OnMobDead";
-	monster 'map_slug$,68,141,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,68,141,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,68,141,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,69,145,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,62,147,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,47,182,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,44,181,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,47,167,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
+	mobhm('hm,0,'map_slug$,68,141,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,68,141,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,68,141,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,69,145,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,62,147,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,47,182,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,44,181,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,47,167,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
 	end;
 OnMobDead:
 	if (mobcount( 'map_slug$, instance_npcname("slug_mob_2") + "::OnMobDead" ) > 0)
@@ -693,18 +703,18 @@ OnMobDead:
 	end;
 OnStart:
 	.@event$ = instance_npcname("slug_mob_3") + "::OnMobDead";
-	monster 'map_slug$,63,205,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,68,207,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,76,227,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,76,234,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,82,229,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,81,240,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,110,271,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,138,282,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,148,303,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,152,305,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,155,305,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,155,307,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
+	mobhm('hm,0,'map_slug$,63,205,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,68,207,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,76,227,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,76,234,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,82,229,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,81,240,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,110,271,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,138,282,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,148,303,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,152,305,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,155,305,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,155,307,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
 	end;
 OnMobDead:
 	if (mobcount( 'map_slug$, instance_npcname("slug_mob_3") + "::OnMobDead" ) > 0)
@@ -856,12 +866,12 @@ OnMobDead:
 	end;
 OnStart:
 	.@event$ = instance_npcname("slug_mob_4") + "::OnMobDead";
-	monster 'map_slug$,76,339,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,83,339,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,62,330,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,58,331,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,58,340,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
-	monster 'map_slug$,55,336,"--ja--","G_EP20_ANGEL_ICESLUG",1, .@event$;
+	mobhm('hm,0,'map_slug$,76,339,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,83,339,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,62,330,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,58,331,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,58,340,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
+	mobhm('hm,0,'map_slug$,55,336,"--ja--",22000,1, .@event$);	// G_EP20_ANGEL_ICESLUG
 	end;
 OnMobDead:
 	if (mobcount( 'map_slug$, instance_npcname("slug_mob_4") + "::OnMobDead" ) > 0)
@@ -992,12 +1002,22 @@ OnMobDead:
 				erasequest 11948;
 				erasequest 11949;
 				setquest 11950;
-				getitem 1001217,3;	// Ep20_Cat_Whiskers
+				.@whiskers = 3;
 				if (get_reputation_points( REPU_EP20 ) >= 3000)
-					getitem 1001217,1;	// Ep20_Cat_Whiskers
+					.@whiskers++;
+				getitem 1001217,.@whiskers;	// Ep20_Cat_Whiskers
 				getexp2 34152989,0;
 				getexp 0,4283013;
 				add_reputation_points( REPU_EP20, 5 );
+				if ('hm > 1) {
+					// La difficulté N porte à N fois les moustaches de la remise et y ajoute N
+					// millions de zeny et, dès 7, un Mystical Card Album. Le délai du jour se pose
+					// à cette même remise : la récompense ne se touche qu'une fois par jour.
+					setarray .@item$[0], 1001217, 12246;	// Ep20_Cat_Whiskers, Magic_Card_Album
+					setarray .@amount$[0], .@whiskers*('hm-1), ('hm >= 7?1:0);
+					logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
+					callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
+				}
 				close2;
 				cloakonnpcself( instance_npcname("ep20_1slug_68_337") );
 				warp "jor_back4",100,253;
@@ -1031,7 +1051,7 @@ OnInstanceInit:
 	end;
 OnStart:
 	.@event$ = instance_npcname("slug_mob_5") + "::OnMobDead";
-	monster 'map_slug$,50,338,"--ja--","MD_EP20_FALLENANGEL",1, .@event$;	// 21982
+	mobhm('hm,0,'map_slug$,50,338,"--ja--",21982,1, .@event$);	// MD_EP20_FALLENANGEL
 	end;
 OnMobDead:
 	if (mobcount( 'map_slug$, instance_npcname("slug_mob_5") + "::OnMobDead" ) > 0)

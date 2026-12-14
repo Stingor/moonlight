@@ -287,7 +287,7 @@ L_Instance:
 					"Hey! Sweety",
 					"Hidden Flower Garden",
 					"Horror Toy Factory (HM)",
-					"Immortal",
+					"Immortal (HM sur place)",
 					"Infinite Space (HM sur place)",
 					"Isle Of Bios",
 					"Iwin Patrol",
@@ -309,7 +309,7 @@ L_Instance:
 					"Sealed Shrine",
 					"Simulation Battle (HM sur place)",
 					"Sky Fortress Invasion",
-					"Sticky Sea",
+					"Sticky Sea (HM sur place)",
 					"Temple of Demon God",
 					"Thanatos Tower",
 					"Tomb of Remorse",
@@ -529,10 +529,10 @@ L_InstMenu:
 		// EPISODE 20 : les deux instances rejouables. Leur PNJ d'entree pose lui-meme ses quetes
 		// et son delai ; Canyon, Drift Ice Zone, Nest of Twigs et Separated Sanctuary ne se jouent
 		// que dans la chaine.
-		case INST_STICKY_SEA: { // Mer Gluante : Cocopo, jor_back4 (ep20_sidequest_1 18, rejouable a 20)
+		case INST_STICKY_SEA: { // Mer Gluante : Cocopo, jor_back4 (ep20_sidequest_1 18, rejouable a 20), qui fait choisir la difficulté
 			warp_fct("jor_back4", 101, 262);
 		}
-		case INST_IMMORTAL: { // Immortel, normal et difficile : les Branches de l'Arbre-Monde (ep20_main 100)
+		case INST_IMMORTAL: { // Immortel, normal et difficile : les Branches de l'Arbre-Monde (ep20_main 100), qui font choisir la difficulté
 			warp_fct("jor_twig", 114, 144);
 		}
 		// Instances rejouables dont l'entree etait restee native (2026-11-20). Le warp agent envoie

@@ -94,13 +94,21 @@ jor_twig,114,147,4	script	Branches of the World Tree#ls	CLEAR_NPC,{
 		case 1:
 			end;
 		case 2:
-			instance_create(.@md_name_easy$);
-			end;
+			.@md_name$ = .@md_name_easy$;
+			break;
 		case 3:
-			instance_create(.@md_name_hard$);
-			end;
+			.@md_name$ = .@md_name_hard$;
+			break;
 		}
-		end;
+		// La difficulté Moonlight N s'ajoute au mode de l'instance, normal ou difficile. Elle se
+		// choisit à la création et l'instance la garde ('hm) : un groupe qui a déjà son instance
+		// n'a plus rien à choisir.
+		.@hardmode = callfunc("hardmode_menu", "[Branches of the World Tree]");
+		clear;
+		mes "^0000ffThe Branches of the World Tree begin to stir. The way will open shortly.^000000";
+		if (instance_create(.@md_name$, IM_PARTY, getcharid(1), .@hardmode) > 0 && .@hardmode > 1)
+			logmes "Création de l'instance: " + .@md_name$ + " niveau " + .@hardmode;
+		close;
 	}
 	if (.@md_name$ != "")
 		.@menu$ = "Enter " + .@md_name$ + "";
@@ -172,10 +180,20 @@ OnTouch:
 		cutin "ep20_nyar02.png",1;
 		close2;
 		cutin "",255;
-		getitem 1001249, rand(1,2);	// EP20_D_P_Crystal
+		.@crystals = rand(1,2);
+		getitem 1001249, .@crystals;	// EP20_D_P_Crystal
 		getexp2 34152989,5567916;
 		erasequest 12591;
 		add_reputation_points( REPU_EP20, 20 );
+		if ('hm > 1) {
+			// La difficulté N porte à N fois les cristaux de la remise et y ajoute N millions de
+			// zeny et, dès 7, un Mystical Card Album. La quête de chasse s'efface à cette même
+			// remise : la récompense ne se touche qu'une fois par victoire.
+			setarray .@item$[0], 1001249, 12246;	// EP20_D_P_Crystal, Magic_Card_Album
+			setarray .@amount$[0], .@crystals*('hm-1), ('hm >= 7?1:0);
+			logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
+			callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
+		}
 		end;
 	}
 	mes "[Nyar]";
@@ -229,6 +247,7 @@ OnStart:
 1@twbs,1,1,0	script	md_immortal	-1,{
 function LasgandStats;
 function VisionStats;
+function HardStat;
 	end;
 OnInstanceInit:
 	'step = 0;
@@ -237,6 +256,7 @@ OnInstanceInit:
 	'previous_relieve_lv = 1;
 
 	'map_twbs$ = instance_mapname("1@twbs");
+	setmapflag 'map_twbs$,mf_bexp,('hm * 100);	// difficulté N : expérience de base x N
 
 	// ----------------
 	// (custom: unknown stats changed and values)
@@ -337,8 +357,7 @@ OnStart:
 	//---------------------------
 
 	// lasgand spawn and data
-	monster 'map_twbs$,93,76,"--ja--","MD_EP20_BOSS_LASGAND",1, instance_npcname("md_immortal") + "::OnBossDead";	// Ultimate Lasgand
-	'lasgand_gid = $@mobid[0];
+	'lasgand_gid = mobhm('hm,0,'map_twbs$,93,76,"--ja--",21981,1, instance_npcname("md_immortal") + "::OnBossDead");	// MD_EP20_BOSS_LASGAND, Ultimate Lasgand
 	unitskilluseid 'lasgand_gid, 771, 9;	// NPC_RELIEVE_ON
 
 	for ( .@i = 0; .@i < 'u_lasgand_size['game_mode]; ++.@i ) {
@@ -347,7 +366,7 @@ OnStart:
 		.@string_value$ = "'u_lasgand_" + 'game_mode + "_value[" + .@param + "]";
 		.@value = getd( .@string_value$ );
 
-		setunitdata 'lasgand_gid, .@param, .@value;
+		setunitdata 'lasgand_gid, .@param, HardStat( .@param, .@value );
 	}
 
 
@@ -403,7 +422,7 @@ S_Vision:
 		.@string_value$ = "'u_vision_" + 'game_mode + "_value[" + .@param + "]";
 		.@value = getd( .@string_value$ );
 
-		setunitdata 'vision_gid, .@param, .@value;
+		setunitdata 'vision_gid, .@param, HardStat( .@param, .@value );
 	}
 	return;
 
@@ -465,6 +484,25 @@ function VisionStats {
 	setd( .@string_param$, .@param );
 	setd( .@string_value$, .@value );
 	return;
+}
+// Une stat que le mode de l'instance impose à Lasgand ou à sa Vision suit, dès la difficulté 2,
+// la loi de mobhm : MATK x 3N plafonnée à 65 535, DEF et MDEF + N. Imposée telle quelle, elle
+// écraserait ce que mobhm vient de multiplier. La Vision, invulnérable, ne passe pas par mobhm :
+// seule sa MATK suit la difficulté.
+function HardStat {
+	.@param = getarg(0);
+	.@value = getarg(1);
+	if ('hm < 2)
+		return .@value;
+	switch( .@param ) {
+	case UMOB_MATKMIN:
+	case UMOB_MATKMAX:
+		return cap_value(.@value * 'hm * 3, 0, 65535);
+	case UMOB_DEF:
+	case UMOB_MDEF:
+		return .@value + cap_value('hm, 1, 15);
+	}
+	return .@value;
 }
 }
 
