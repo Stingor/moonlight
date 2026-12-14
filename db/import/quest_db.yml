@@ -2939,22 +2939,6 @@ Body:
           EP19_CAVE_FLOWER: true
           EP19_HALLUCIGENIA_BABY: true
           EP19_RE_RGAN_E: true
-    Drops:
-      - Mob: EP19_WASTED_RGAN_A
-        Item: Ep19_Ice_Meat
-        Rate: 5000
-      - Mob: EP19_CAVE_CALMARING
-        Item: Ep19_Ice_Meat
-        Rate: 5000
-      - Mob: EP19_CAVE_FLOWER
-        Item: Ep19_Ice_Meat
-        Rate: 5000
-      - Mob: EP19_HALLUCIGENIA_BABY
-        Item: Ep19_Ice_Meat
-        Rate: 5000
-      - Mob: EP19_RE_RGAN_E
-        Item: Ep19_Ice_Meat
-        Rate: 5000
   - Id: 11826
     Title: Frozen Sea
     Targets:
@@ -2967,22 +2951,6 @@ Body:
           EP19_CAVE_FLOWER: true
           EP19_HALLUCIGENIA_BABY: true
           EP19_RE_RGAN_E: true
-    Drops:
-      - Mob: EP19_WASTED_RGAN_A
-        Item: Ep19_Ice_Meat
-        Rate: 5000
-      - Mob: EP19_CAVE_CALMARING
-        Item: Ep19_Ice_Meat
-        Rate: 5000
-      - Mob: EP19_CAVE_FLOWER
-        Item: Ep19_Ice_Meat
-        Rate: 5000
-      - Mob: EP19_HALLUCIGENIA_BABY
-        Item: Ep19_Ice_Meat
-        Rate: 5000
-      - Mob: EP19_RE_RGAN_E
-        Item: Ep19_Ice_Meat
-        Rate: 5000
   - Id: 11827
     Title: Frozen Sea
     Targets:
