@@ -17865,7 +17865,8 @@ jor_mbase,217,263,5	script	Brave Dog#21ms00	4_DOG01,{
 		if(get_reputation_points(.@i) < 1000)
 			end;
 	}
-	callshop "EP21_Store3",1;
+	// EP21_Store3, la boutique de la source, ne vend que le marteau Gaebolg +11, retiré chez nous.
+	npctalk "Woof! Woof!","",bc_self;
 	end;
 }
 

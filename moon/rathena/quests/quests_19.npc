@@ -16812,7 +16812,7 @@ icecastle,59,123,6	script	Koraryo#icecastle	EP19_NPC_IWIN,{
 	mes "A castle of ice full of snow and ice";
 	mes "Welcome to strangers!";
 	mes "This ^B47096 by Silky Well-Balanced Thomas Joy^000000";
-	mes "I'm in charge of the sex service, so let me ask you a question.";
+	mes "I'm in charge of guiding visitors, so feel free to ask me anything.";
 	next;
 	mes "[Koraryo]";
 	mes "If you click ^000000 on ^B9062F [base name] you are curious about, we will kindly guide you to ^B9062F navigation^000000.";

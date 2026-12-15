@@ -60,16 +60,6 @@ EXCEPTIONS = {
     },
     # combos amont volontairement absents (controle 8), cle : objets tries joints par " + "
     "combo": {
-        " + ".join(sorted([carte + "_Card", couronne])):
-            "carte de heros + couronne Yorscalp (episode 21) : grade A et raffinage au-dela de +10"
-            " exiges, bonus (raffinage - 10) x 12, nul a notre plafond de +10 et sans grade"
-        for carte, couronne in [
-            ("Tris", "Yorscalp_P_Circlet"), ("Tan", "Yorscalp_P_Circlet"), ("W_Lugenburg", "Yorscalp_P_Circlet"),
-            ("Ivan", "Yorscalp_P_Circlet"), ("Lalaila", "Yorscalp_P_Circlet"), ("Richard", "Yorscalp_P_Circlet"),
-            ("Epesto", "Yorscalp_P_Circlet"), ("Maristella", "Yorscalp_P_Circlet"), ("Yohan", "Yorscalp_P_Circlet"),
-            ("Gunter", "Yorscalp_P_Circlet"), ("R_Lugenburg", "Yorscalp_M_Circlet"), ("Valdaris", "Yorscalp_M_Circlet"),
-            ("Aurelie", "Yorscalp_M_Circlet"), ("Heine", "Yorscalp_M_Circlet"), ("Galaxia", "Yorscalp_M_Circlet"),
-            ("Iana", "Yorscalp_M_Circlet"), ("Lee", "Yorscalp_M_Circlet")]
     },
 }
 

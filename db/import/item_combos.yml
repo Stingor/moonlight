@@ -11389,3 +11389,177 @@ Body:
     Script: |
       bonus bDelayrate,-10;
       bonus bVariableCastrate,-10;
+  # Episode 21 : carte de heros + couronne Yorscalp. En amont : grade A et (raffinage - 10) x 12 %.
+  # Ici, sans grade et plafonnes a +10 : couronne +10, 12 % a 22 de raffinage total, 24 % a 30
+  # (choix du joueur, 2026-12-15), sur les competences converties de la carte.
+  - Combos:
+      - Combo:
+          - Tris_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"LK_HEADCRUSH",.@b;
+         bonus2 bSkillAtk,"KN_BOWLINGBASH",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Tan_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"CR_GRANDCROSS",.@b;
+         bonus2 bSkillAtk,"CR_HOLYCROSS",.@b;
+      }
+  - Combos:
+      - Combo:
+          - W_Lugenburg_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"MO_EXTREMITYFIST",.@b;
+         bonus2 bSkillAtk,"CH_CHAINCRUSH",.@b;
+      }
+  - Combos:
+      - Combo:
+          - R_Lugenburg_Card
+          - Yorscalp_M_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"PR_MAGNUS",.@b;
+         bonus2 bSkillAtk,"AL_HOLYLIGHT",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Ivan_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"WS_CARTTERMINATION",.@b;
+         bonus2 bSkillAtk,"MC_MAMMONITE",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Lalaila_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"CR_ACIDDEMONSTRATION",.@b;
+         bonus2 bSkillAtk,"AM_ACIDTERROR",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Richard_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"ASC_METEORASSAULT",.@b;
+         bonus2 bSkillAtk,"ASC_BREAKER",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Valdaris_Card
+          - Yorscalp_M_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"RG_RAID",.@b;
+         bonus2 bSkillAtk,"RG_BACKSTAP",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Aurelie_Card
+          - Yorscalp_M_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"WZ_VERMILION",.@b;
+         bonus2 bSkillAtk,"WZ_METEOR",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Heine_Card
+          - Yorscalp_M_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",.@b;
+         bonus2 bSkillAtk,"WZ_HEAVENDRIVE",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Epesto_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"SN_SHARPSHOOTING",.@b;
+         bonus2 bSkillAtk,"HT_BLITZBEAT",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Maristella_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"BA_MUSICALSTRIKE",.@b;
+         bonus2 bSkillAtk,"DC_THROWARROW",.@b;
+         bonus2 bSkillAtk,"CG_ARROWVULCAN",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Yohan_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"TK_STORMKICK",.@b;
+         bonus2 bSkillAtk,"TK_DOWNKICK",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Gunter_Card
+          - Yorscalp_P_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"GS_RAPIDSHOWER",.@b;
+         bonus2 bSkillAtk,"GS_TRACKING",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Galaxia_Card
+          - Yorscalp_M_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"NJ_KAMAITACHI",.@b;
+         bonus2 bSkillAtk,"NJ_BAKUENRYU",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Iana_Card
+          - Yorscalp_M_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"SL_SMA",.@b;
+         bonus2 bSkillAtk,"SL_STUN",.@b;
+      }
+  - Combos:
+      - Combo:
+          - Lee_Card
+          - Yorscalp_M_Circlet
+    Script: |
+      if (getequiprefinerycnt(EQI_HEAD_TOP)>=10 && getallrefine()>=22) {
+         .@b = (getallrefine()>=30?24:12);
+         bonus2 bSkillAtk,"MG_LIGHTNINGBOLT",.@b;
+         bonus2 bSkillAtk,"MG_FROSTDIVER",.@b;
+      }

@@ -5,7 +5,7 @@
 //= UTF-8 converti en cp1252 (symboles hors cp1252 en *).
 //= Tan devorant sans DamageTaken : invulnerable (modes Ignore*)
 //= hors des fenetres d'etourdissement, pleins degats dedans,
-//= PV kRO divises par sa part de degats (choix du joueur,
+//= PV à l'échelle du serveur, 3, 5 et 10 M (choix du joueur,
 //= 2026-12-15) ; sans UMOB_RES ni UMOB_MRES.
 //= Hard mode Moonlight ('hm) dans les combats à refaire.
 //============================================================
@@ -1063,17 +1063,15 @@ OnSummon:
 	getunitdata .@gid,.@data;
 	set_instance_var("fbd",2);
 	// Moonlight : sans DamageTaken, Tan devorant est invulnerable hors des fenetres d'etourdissement
-	// (modes Ignore*, 1 degat par coup) et prend tous les degats dedans. Ses PV valent ceux de kRO divises
-	// par sa part de degats en fenetre : x10 en facile, x37,54 en normal, le double en difficile.
-	.@base = .@data[UMOB_MAXHP] / 100;
+	// (modes Ignore*, 1 degat par coup) et prend tous les degats dedans. Ses PV, à l'échelle
+	// des boss du serveur, dépendent du mode, puis de la difficulté (x 3N dès 2, la loi de mobhm).
 	switch(get_instance_var("dmode")){
-		case 1: .@hp = .@base * 1000; break;
-		case 2: .@hp = .@base * 3754; break;
-		default: .@hp = .@base * 7508; break;
+		case 1: .@hp = 3000000; break;
+		case 2: .@hp = 5000000; break;
+		default: .@hp = 10000000; break;
 	}
-	// Le serveur tient les PV sur 32 bits non signés : au-delà ils repartiraient de zéro.
-	// Borne atteinte dès la difficulté 5 en normal, 3 en difficile.
-	.@hp = min(.@hp,4000000000);
+	if ('hm > 1)
+		.@hp *= 'hm * 3;
 	setunitdata .@gid,UMOB_MAXHP,.@hp;
 	setunitdata .@gid,UMOB_HP,.@hp;
 	set_instance_var("tan_mode",.@data[UMOB_MODE]);
