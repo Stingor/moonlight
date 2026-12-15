@@ -4883,7 +4883,7 @@ alberta,48,30,7	script	Butler for the Walthers#ep16wal	4_M_MANAGER,{
 prt_pri00,57,119,1	script	Bigfoot#ep16wal	1_M_JOBGUIDER,{
 	if (ep16_wal < 3) {
 		mes "[Bigfoot]";
-		mes "Fried chicken, baked potato, beer, fresh cheese... Ha.... I crave those ordinary dishes now that I am locked in a place like this.";
+		mes "Fried chicken, " + mesitemcell(Sweet_Potato) + ", beer, " + mesitemcell(Cheese) + "... Ha.... I crave those ordinary dishes now that I am locked in a place like this.";
 		mes "I would marry anyone who brings them to me.";
 		next;
 		emotion ET_HUK;
@@ -4894,13 +4894,13 @@ prt_pri00,57,119,1	script	Bigfoot#ep16wal	1_M_JOBGUIDER,{
 	}
 	.@name$ = strcharinfo(0);
 	// [Stingor] succes 110000 : lui apporter a manger (fromage et patate douce, le poulet et la biere n'existent pas en pre-re)
-	if (!achievementinfo(110000, ACHIEVEINFO_COMPLETE) && countitem(548) > 0 && countitem(516) > 0) {
+	if (!achievementinfo(110000, ACHIEVEINFO_COMPLETE) && countitem(Cheese) > 0 && countitem(Sweet_Potato) > 0) {
 		mes "[Bigfoot]";
 		mes "Wait... is that cheese I smell? And a potato?";
 		next;
 		if (select("Give Bigfoot the cheese and the potato.:Keep them.") == 1) {
-			delitem 548,1;
-			delitem 516,1;
+			delitem Cheese,1;
+			delitem Sweet_Potato,1;
 			emotion ET_DELIGHT;
 			mes "[Bigfoot]";
 			mes "Real food! At one in the morning, nothing tastes better. You have my gratitude, adventurer.";
@@ -4910,7 +4910,7 @@ prt_pri00,57,119,1	script	Bigfoot#ep16wal	1_M_JOBGUIDER,{
 	}
 	if (ep16_wal == 3) {
 		mes "[Bigfoot]";
-		mes "Fried chicken, baked potato, beer, fresh cheese... Ha.... I crave those ordinary dishes now that I am locked in a place like this.";
+		mes "Fried chicken, " + mesitemcell(Sweet_Potato) + ", beer, " + mesitemcell(Cheese) + "... Ha.... I crave those ordinary dishes now that I am locked in a place like this.";
 		next;
 		mes "[Bigfoot]";
 		mes "I would marry anyone who brings them to me.";
