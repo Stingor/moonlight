@@ -4157,7 +4157,7 @@ Body:
             Item: Winter_Material_3
             Amount: 3
   # Episode 21 (hayakawakaki) : boutiques de Lunaforma, ouvertes par les PNJ de la chaine (lot E). Noms de la
-  # source. Marteaux +10 et +11 retires (non portes), donc EP21_Store3 (marteau +11 seul) absente ;
+  # source. Marteau +10 retire (non porte) ; EP21_Store3 vend le +11 d'origine, devenu un +8 (+8 -> +10) ;
   # EP21_STORE5 (fragments -> cartes de heros) attend la table des competences.
   - Name: EP21_Store
     Items:
@@ -4392,6 +4392,15 @@ Body:
           - Index: 0
             Item: Ep21_Wigner_Ticket
             Amount: 1
+  - Name: EP21_Store3
+    Items:
+      - Index: 0
+        Item: Gaebolg_A_Hammer_3
+        Zeny: 7000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
   - Name: EP21_STORE6
     Items:
       - Index: 0

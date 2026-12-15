@@ -12661,10 +12661,26 @@ Body:
       sc_start SC_DEXFOOD,1200000,5;
       sc_start SC_LUKFOOD,1200000,5;
   # Episode 21 : marteau Gaebolg +9 (+9 -> +10), marteau Yorscalp ramene a +9 -> +10 (MAX_REFINE 10),
-  # parchemin de transformation Gaebolg -> Yorscalp (db/re). Marteaux +10 et +11 non portes.
+  # parchemin de transformation Gaebolg -> Yorscalp (db/re). Marteau +10 non porte ; le +11 devient
+  # un +8 (+8 -> +10), choix du joueur.
   - Id: 102881
     AegisName: Gaebolg_A_Hammer_1
     Name: +9 Gaebolg Equipment Refine Hammer
+    Type: DelayConsume
+    Weight: 100
+    EquipLevelMin: 245
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      item_reform();
+  - Id: 102883
+    AegisName: Gaebolg_A_Hammer_3
+    Name: +8 Gaebolg Equipment Refine Hammer
     Type: DelayConsume
     Weight: 100
     EquipLevelMin: 245

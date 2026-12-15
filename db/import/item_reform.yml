@@ -2127,7 +2127,106 @@ Body:
         Amount: 50
       ResultItem: Circul_Of_Life_Winter
   # Episode 21 : marteau Gaebolg +9 -> +10 ; marteau Yorscalp ramene de +10 -> +11 a +9 -> +10 (MAX_REFINE 10) ;
-  # transformation Gaebolg -> Yorscalp. Marteaux Gaebolg +10 et +11 non portes (pieces +10/+11 hors d'atteinte).
+  # transformation Gaebolg -> Yorscalp. Marteau Gaebolg +10 non porte (piece +10 -> +11 hors d'atteinte) ;
+  # le +11 (Gaebolg_A_Hammer_3) devient un +8, +8 -> +10 (choix du joueur), avec ses materiaux d'origine.
+  - Item: Gaebolg_A_Hammer_3
+    BaseItems:
+    - BaseItem: Gaebolg_Armor
+      MinimumRefine: 8
+      MaximumRefine: 8
+      Materials:
+      - Material: Zelunium
+        Amount: 250
+      - Material: Ep21_Armor_E_Stone3
+        Amount: 5
+      - Material: Ep21_Robe_E_Stone3
+        Amount: 5
+      - Material: Ep21_Shoes_E_Stone3
+        Amount: 5
+      - Material: Ep21_Acc_E_Stone3
+        Amount: 5
+      ResultItem: Gaebolg_Armor
+      ChangeRefine: 2
+    - BaseItem: Gaebolg_Robe
+      MinimumRefine: 8
+      MaximumRefine: 8
+      Materials:
+      - Material: Zelunium
+        Amount: 250
+      - Material: Ep21_Armor_E_Stone3
+        Amount: 5
+      - Material: Ep21_Robe_E_Stone3
+        Amount: 5
+      - Material: Ep21_Shoes_E_Stone3
+        Amount: 5
+      - Material: Ep21_Acc_E_Stone3
+        Amount: 5
+      ResultItem: Gaebolg_Robe
+      ChangeRefine: 2
+    - BaseItem: Gaebolg_Manteau
+      MinimumRefine: 8
+      MaximumRefine: 8
+      Materials:
+      - Material: Zelunium
+        Amount: 250
+      - Material: Ep21_Armor_E_Stone3
+        Amount: 5
+      - Material: Ep21_Robe_E_Stone3
+        Amount: 5
+      - Material: Ep21_Shoes_E_Stone3
+        Amount: 5
+      - Material: Ep21_Acc_E_Stone3
+        Amount: 5
+      ResultItem: Gaebolg_Manteau
+      ChangeRefine: 2
+    - BaseItem: Gaebolg_Muffler
+      MinimumRefine: 8
+      MaximumRefine: 8
+      Materials:
+      - Material: Zelunium
+        Amount: 250
+      - Material: Ep21_Armor_E_Stone3
+        Amount: 5
+      - Material: Ep21_Robe_E_Stone3
+        Amount: 5
+      - Material: Ep21_Shoes_E_Stone3
+        Amount: 5
+      - Material: Ep21_Acc_E_Stone3
+        Amount: 5
+      ResultItem: Gaebolg_Muffler
+      ChangeRefine: 2
+    - BaseItem: Gaebolg_Boots
+      MinimumRefine: 8
+      MaximumRefine: 8
+      Materials:
+      - Material: Zelunium
+        Amount: 250
+      - Material: Ep21_Armor_E_Stone3
+        Amount: 5
+      - Material: Ep21_Robe_E_Stone3
+        Amount: 5
+      - Material: Ep21_Shoes_E_Stone3
+        Amount: 5
+      - Material: Ep21_Acc_E_Stone3
+        Amount: 5
+      ResultItem: Gaebolg_Boots
+      ChangeRefine: 2
+    - BaseItem: Gaebolg_Shoes
+      MinimumRefine: 8
+      MaximumRefine: 8
+      Materials:
+      - Material: Zelunium
+        Amount: 250
+      - Material: Ep21_Armor_E_Stone3
+        Amount: 5
+      - Material: Ep21_Robe_E_Stone3
+        Amount: 5
+      - Material: Ep21_Shoes_E_Stone3
+        Amount: 5
+      - Material: Ep21_Acc_E_Stone3
+        Amount: 5
+      ResultItem: Gaebolg_Shoes
+      ChangeRefine: 2
   - Item: Gaebolg_A_Hammer_1
     BaseItems:
     - BaseItem: Gaebolg_Armor
