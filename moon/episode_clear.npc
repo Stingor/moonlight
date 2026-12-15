@@ -20,7 +20,10 @@
 //= - fonction F_EpisodeClear au lieu d'un PNJ a Prontera, verrou
 //=   Renewal (checkre) et F_SNPC_Off retires ;
 //= - episode 20 ecrit ici, sur notre ep20_main (rAthena / brHades) et
-//=   non le mod World Sync Extras ; episode 21 absent (pas d'histoire) ;
+//=   non le mod World Sync Extras ;
+//= - episode 21 ecrit ici, sur les quetes de notre quests_21.npc
+//=   (hayakawakaki) : l'histoire n'a pas de variable, elle se sait
+//=   finie a sa derniere quete achevee (18360) ;
 //= - deblocages au compte de l'histoire (##dun_open_issgard,
 //=   ##dun_open_jor_root, ##dun_open_jor_twice) ;
 //= - textes en francais.
@@ -152,7 +155,7 @@ L_Menu:
 		mes "14.2 (niveau 99), puis 14.3 (niveau 140).";
 		mes "15.1 (niveau 140, Eden Group Mark dans l'inventaire), puis 15.2.";
 		mes "16.1 (niveau 100, route du Nouveau Monde ouverte).";
-		mes "16.2 (Room of Consciousness atteinte dans 16.1), puis 17.1, 17.2, 18 (niveau 170), 19 (niveau 200) et 20 (niveau 215).";
+		mes "16.2 (Room of Consciousness atteinte dans 16.1), puis 17.1, 17.2, 18 (niveau 170), 19 (niveau 200), 20 (niveau 215) et 21 (niveau 230).";
 		next;
 		goto L_Menu;
 	}
@@ -372,6 +375,9 @@ S_LogState:
 	case 20:
 		.@s$ += "ep19=" + ep19_main + " ep20=" + ep20_main;
 		break;
+	case 21:
+		.@s$ += "ep20=" + ep20_main + " q18360=" + isbegin_quest(18360);
+		break;
 	}
 	.@n = getarraysize(.ready);
 	for (.@i = 0; .@i < .@n; .@i++) {
@@ -466,6 +472,11 @@ S_Need:
 		// Horuru a l'Ice Castle (quests_20_main.npc).
 		if (BaseLevel < 215)
 			return "L'épisode 20 demande le niveau de base 215 : ce personnage est niveau " + BaseLevel + ".";
+		break;
+	case 210:
+		// Le plongeur Fapa a la Frozen Tail (quests_21.npc).
+		if (BaseLevel < 230)
+			return "L'épisode 21 demande le niveau de base 230 : ce personnage est niveau " + BaseLevel + ".";
 		break;
 	}
 	return "";
@@ -582,6 +593,10 @@ S_Done:
 	case 200:
 		// Derniere valeur de ep20_main (quests_20_main.npc).
 		return (ep20_main >= 100);
+	case 210:
+		// Nyar referme la faille sur Scale Island (quests_21.npc) : la
+		// derniere quete de l'histoire, achevee.
+		return (isbegin_quest(18360) == 2);
 	}
 	return 0;
 
@@ -757,6 +772,16 @@ S_Skip:
 				delitem .@item[.@i], countitem(.@item[.@i]);
 		}
 		break;
+	case 210:
+		// L'histoire n'efface aucune de ses quetes : toutes finissent
+		// achevees, et ce qui la suit se teste sur elles (23247, 17768,
+		// 16819, 18360). Rien a fermer, tout a terminer.
+		copyarray .@done[0], .q210_done[0], getarraysize(.q210_done);
+		// Objet de l'histoire, repris par l'histoire : la tablette de
+		// Heine (Ep21_Tab), que les buissons echangent contre un costume.
+		if (countitem(1001627))
+			delitem 1001627, countitem(1001627);
+		break;
 	}
 	// Les quetes principales encore ouvertes sont fermees.
 	.@n = getarraysize(.@open);
@@ -776,14 +801,14 @@ S_Skip:
 
 S_Init:
 	// Parties avec un vrai passage, dans l'ordre du menu.
-	setarray .ready[0], 131, 132, 133, 141, 142, 143, 151, 152, 161, 162, 171, 172, 180, 190, 200;
+	setarray .ready[0], 131, 132, 133, 141, 142, 143, 151, 152, 161, 162, 171, 172, 180, 190, 200, 210;
 	// Ordre de l'histoire. 14.1, 14.2, 15.1 et 16.1 ne demandent pas la
 	// partie d'avant dans le jeu : un 0 commence une nouvelle chaine.
 	// 16.2 non plus : elle ne veut que la Room of Consciousness de 16.1
 	// (ep16_royal 17, voir S_Need). L'exiger finie bloquait 16.2 a 20 sur
 	// les personnages qui ont fait 16.2 sans finir 16.1.
-	setarray .order[0], 131, 132, 133, 0, 141, 0, 142, 143, 0, 151, 152, 0, 161, 0, 162, 171, 172, 180, 190, 200;
-	// Episode Clear Tickets (EpisodClear13 - EpisodClear20).
+	setarray .order[0], 131, 132, 133, 0, 141, 0, 142, 143, 0, 151, 152, 0, 161, 0, 162, 171, 172, 180, 190, 200, 210;
+	// Episode Clear Tickets (EpisodClear13 - EpisodClear21).
 	.ticket[13] = 1000284;
 	.ticket[14] = 1000285;
 	.ticket[15] = 1000286;
@@ -792,6 +817,7 @@ S_Init:
 	.ticket[18] = 1000288;
 	.ticket[19] = 1000988;
 	.ticket[20] = 1001214;
+	.ticket[21] = 1001215;
 	// Prix des tickets en zenys.
 	.price[13] = 1000000;
 	.price[14] = 2000000;
@@ -801,6 +827,7 @@ S_Init:
 	.price[18] = 6000000;
 	.price[19] = 7000000;
 	.price[20] = 8000000;
+	.price[21] = 9000000;
 	// Episodes dont les tickets sont vendus : ceux des parties pretes.
 	deletearray .sell;
 	.@n = getarraysize(.ready);
@@ -979,6 +1006,28 @@ S_Init:
 	setarray .q200_done[0],
 		8841, 8842, 8843, 8846, 8854, 17709, 18240, 18223, 18224, 18225,
 		18233;
+	// Episode 21 (quests_21.npc, instances GimliInfiltration,
+	// MysteriousGhostShip, FinalBattle, SecretAltar et SilentSanctuary) :
+	// la chaine principale, de 18334 a 18360, dans l'ordre de l'histoire.
+	// Toutes ses quetes restent achevees, l'attente de dix minutes
+	// (18357) et la quete de l'instance Final Battle (12656) comprises.
+	// Les histoires secondaires (17770-17776, 16821-16825, 8914-8916,
+	// 24019-24023, 18361), les quotidiennes et leurs delais ne sont pas
+	// touches : ils s'ouvrent d'eux-memes sur la chaine terminee.
+	setarray .q210_done[0],
+		18334, 18335, 18336, 18337, 23240, 23241, 23242, 23243, 24000,
+		24001, 24002, 24003, 24004, 24005, 24006, 24007, 24008, 24009,
+		24010, 24011, 24012, 24013, 24014, 24015, 24016, 24017, 24018,
+		23244, 23245, 23246, 23247, 23248, 16820, 16802, 16803, 16804,
+		16805, 16806, 16807, 16808, 16809, 16810, 16811, 16812, 16813,
+		16814, 16815, 8882, 8883, 8884, 8885, 8886, 8887, 8888,
+		8889, 8890, 8891, 8894, 8892, 8893, 17752, 17753, 17754,
+		17755, 17756, 17757, 17758, 17759, 17760, 17761, 17762, 17763,
+		17764, 17765, 17766, 17767, 17768, 17769, 16816, 16817, 16819,
+		16818, 23249, 23250, 23251, 23252, 23253, 23254, 23255, 18338,
+		18339, 18340, 18341, 18342, 18343, 18344, 18345, 18346, 18347,
+		18348, 12656, 18349, 18350, 18351, 18352, 18353, 18354, 18355,
+		18356, 18357, 18358, 18359, 18360;
 	.init = 1;
 	return;
 }

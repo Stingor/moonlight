@@ -17063,6 +17063,18 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  - Id: 1001215
+    AegisName: EpisodClear21
+    Name: Episode 21 Clear Ticket
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   # Lake of Fire et Hall of Life : recompenses du Hall of Life (table du serveur de reference), de db/re.
   - Id: 1001593
     AegisName: R_Outside_Rune

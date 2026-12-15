@@ -283,7 +283,9 @@ lots A à F (procédure du §11 de la feuille de route).
 | `quests` | les 207 quêtes du 21 y étaient déjà (table native) ; 21 quêtes d'attente marquées `cooldown: true`, restreint à l'épisode comme au 20 |
 | `item_info` | **faits** : `--retirer-faits`, 1 302 faits redits par le serveur retirés dans 286 fiches (dont la DEF renewal des pièces du 21). **Texte** : 101 des 109 fiches du 21 changent (faits et texte), alignées sur les scripts convertis : traits en statistiques classiques, P.ATK et S.MATK en « Physical/Magical damage », RES et MRES en réduction de dégâts, C.RATE en dégâts critiques, DEF par raffinage retirée, paliers +11/+12 en « Refine Level +N and Refine Total Stuff +2N », sections de grade et incantation fixe retirées, DEF des orbes ÷50 et MDEF ÷5, `DEF +100` des bottes en 10, niveau d'arme 4 ; cartes de héros réécrites avec leurs compétences de remplacement, sans leur combo inerte avec la couronne |
 | `navigation` | génération complète après le lot F (avec `--generate-navi`, « no SQL connection is opened ») : Lunaforma, Alberta, Scale Island et les abords raccordés ; `--fraicheur` ne relève que des écarts antérieurs |
-| `quest_atlas` | **non régénéré** : le garde `npc_guard` bloque `quest_atlas.py` (il cite `npc/` et écrit), à lancer par le joueur : `python scripts/yaml_tables/quest_atlas.py --serveur G:\GitHub\moonlight` |
+| `quest_atlas` | régénéré le 2026‑12‑15 (moonclient `1a3f947a7`), une fois le garde `npc_guard` ouvert par le joueur aux générateurs de `scripts/yaml_tables/` : **126 quêtes** du 21 ajoutées, aucune autre ne bouge. 111 sous une région neuve, « Geoborg Base Lunaforma » (`jor_mbase`, déclarée pivot de région dans le générateur avec `icas_in`, pour que le 19 et le 20 gardent la leur), 8 en instances, 7 sous Issgard (celles qui se prennent dans le présent) |
+| `quest_wiki` | régénéré (moonclient `b06f6b2b5`) : aucun lien pour le 21, iRO Wiki n'en a aucune page ; son script est au périmètre du générateur pour le jour où une page paraîtra |
+| Textes | 34 lignes d'`item_info` et de `quests` montraient une ponctuation Windows‑1252 lue en CP949 (« It뭩 » pour « It's »), dont neuf objets du 21 : réparées (moonclient `845ec59bd`) |
 | `recommended_quests` | l'affiche **70** de l'onglet « Recommandées » (table native : `reco_70.bmp`, départ chez le plongeur Fapa) et son parcours : **34 étapes sur sept lignes**, 19 d'histoire et 15 annexes (5 histoires, 8 tâches quotidiennes, 2 instances à refaire). L'épisode n'a pas de variable : chaque étape se juge sur ses quêtes et finit avec la dernière. Relevé sur `quests_21.npc` et les cinq instances, recoupé avec la page de MuhRO (218 pas, annexes, quotidiennes) ; iRO Wiki n'a aucune page du 21. Les emplacements propres à MuhRO (Mandel, par exemple) cèdent à ceux du serveur |
 | `quests` | 19200 : la fiche native disait « RPS with Troy » ; le serveur en fait la pêche de Vallen Wok, « Food Procurement(Fishing) » |
 | Commit | moonclient `2a9a8e2e7` |
@@ -296,6 +298,23 @@ Le relevé du parcours a fait corriger trois défauts de la source, tous dans
 | Routes d'évasion de Wilhelm (17777, 17778) | les deux `Location` étaient croisées : la chasse « Northern Raised Land » comptait sur `jor_raise2`, la terre du sud. `jor_raise1` est bien celle du nord (on y entre par le haut de `jor_raise2`, et la table des cartes du client la nomme ainsi) |
 | Délai de Final Battle normal | `erasequest 12674`, deux chiffres inversés, au lieu de `12647` : le délai échu n'était jamais effacé, donc jamais reposé (`setquest` refuse une quête déjà au journal), et le mode normal se rejouait sans limite dès le lendemain de la première entrée |
 | Entrée de Final Battle (Hard) | elle exigeait la quête 12650 achevée, que l'instance ne fait qu'effacer : le mode difficile ne s'ouvrait à personne. Choix du joueur, le 2026‑12‑15 : chaque joueur qui entre doit avoir la réputation (`hasUnlockedHard`, 1 000 points auprès des sept familles), comme le chef qui crée l'instance |
+
+### Episode Clear Ticket (ajouté le 2026‑12‑15)
+
+`moon/episode_clear.npc` s'arrêtait à l'épisode 20, faute d'histoire pour le 21. Il reçoit la
+partie **210** :
+
+| Élément | Choix |
+|---|---|
+| Ticket | `EpisodClear21` (1001215), repris de `db/re` dans `db/import/items/item_db_etc.yml`, nommé « Episode 21 Clear Ticket » comme les autres ; **9 000 000 z**, dans la suite d'un million par épisode (validé par le joueur) |
+| Conditions | niveau de base 230 et épisode 20 fini ou reçu (`.order` : 200 puis 210), comme chez le plongeur Fapa |
+| Histoire finie | `isbegin_quest(18360) == 2` : l'épisode n'a pas de variable, sa dernière quête achevée le dit |
+| Ce que le ticket pose | les **113 quêtes** de la chaîne principale, toutes achevées (`.q210_done`), attente de dix minutes (18357) et quête de l'instance Final Battle (12656) comprises. Aucune n'est effacée : l'histoire les laisse toutes achevées, et ce qui la suit se teste sur elles (23247, 17768, 16819, 18360) |
+| Non touché | histoires secondaires, quotidiennes et délais, qui s'ouvrent d'eux-mêmes ; ni EXP, ni tickets Wigner, ni réputation, ni costume de la tablette. La tablette de Heine (`Ep21_Tab`), objet de l'histoire, est reprise |
+| Client | fiche 1001215 dans `item_info.yml`, `item_db.yml` régénéré |
+
+Aucun déblocage de compte n'est à poser : celui de Lunaforma (`##dun_open_lunaforma`) tient
+à la fin du 20 (quête 18233), que le ticket du 20 pose déjà.
 
 ## 4. Points d'attention pour un portage
 
