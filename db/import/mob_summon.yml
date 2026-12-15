@@ -354,6 +354,12 @@ Body:
         Rate: 25000
       - Mob: EP20_BOSS_CLANER
         Rate: 25000
+      - Mob: EP21_ICEHORN
+        Rate: 25000
+      - Mob: EP21_B_YORTUS_A
+        Rate: 25000
+      - Mob: EP21_B_YORTUS_B
+        Rate: 25000
   - Group: Branch_Of_Dead_Tree
     Default: SCORPION
     Summon:
@@ -1727,6 +1733,54 @@ Body:
       - Mob: EP20_JORGAN_CLEANER
         Rate: 32000
       - Mob: EP20_ARMOERDCOPO
+        Rate: 32000
+      - Mob: EP21_SEAWIND
+        Rate: 32000
+      - Mob: EP21_SCALLEG
+        Rate: 32000
+      - Mob: EP21_VELELLING
+        Rate: 32000
+      - Mob: EP21_LETTERSTER
+        Rate: 32000
+      - Mob: EP21_ROCKSTRIKER
+        Rate: 32000
+      - Mob: EP21_ICESEAHORSE
+        Rate: 32000
+      - Mob: EP21_SKIPSKIPPER
+        Rate: 32000
+      - Mob: EP21_CLIOLIMA
+        Rate: 32000
+      - Mob: EP21_YORKER_A
+        Rate: 32000
+      - Mob: EP21_YORKER_B
+        Rate: 32000
+      - Mob: EP21_YOSTER_A
+        Rate: 32000
+      - Mob: EP21_YOSTER_B
+        Rate: 32000
+      - Mob: EP21_YOSTER_C
+        Rate: 32000
+      - Mob: EP21_YOSTER_D
+        Rate: 32000
+      - Mob: EP21_YOSTER_E
+        Rate: 32000
+      - Mob: EP21_YORMI_A
+        Rate: 32000
+      - Mob: EP21_YORMI_B
+        Rate: 32000
+      - Mob: EP21_YORDOS_A
+        Rate: 32000
+      - Mob: EP21_YORDOS_B
+        Rate: 32000
+      - Mob: EP21_YORDOS_C
+        Rate: 32000
+      - Mob: EP21_YOSCOPUS_A
+        Rate: 32000
+      - Mob: EP21_YOSCOPUS_B
+        Rate: 32000
+      - Mob: EP21_YORTUS_A
+        Rate: 32000
+      - Mob: EP21_YORTUS_B
         Rate: 32000
       - Mob: SPIRIT_G_LAND_S
         Rate: 32000

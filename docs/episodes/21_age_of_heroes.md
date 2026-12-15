@@ -185,7 +185,7 @@ ouvrent et ceux qu'ils tirent. `NPC_LOCKON_LASER` (son entrée `skill_db`) reste
 | Noms de carte | 15 noms dans `db/import/map_index.yml`, repris de `map_names.yml` de moonclient (coquille « Jormgand » du client gardée) |
 | Warp Agent | menu des donjons, entrée **Lunaforma** (`QuestDunMenu(5)`) : `jor_raise1`, `jor_raise2`, `jor_base`, `jor_tmple1`, `jor_tmple2`, `jor_sklf1`, `jor_sklf2`, ouverts **dès le niveau 230 sans quête**, choix du joueur du 2026‑12‑14. Lunaforma et Alberta n'y sont pas : on n'en sort encore que par la chaîne. Les sept cases déclarées à la navigation (`.@navm$[479]`) |
 | Contrôle | 151 coordonnées (positions et destinations des portails, arrivées du Warp Agent) toutes sur une cellule praticable du `map_cache` ; chargement : 22 754 PNJ (+72), aucune erreur ni aucun avertissement nouveau |
-| Reste | branches mortes (`Branch_Of_Dead_Tree`), à valider par le joueur comme au 20 |
+| Branches | `db/import/mob_summon.yml`, validé par le joueur le 2026‑12‑15 : les **24 mobs de terrain normaux** dans `Branch_Of_Dead_Tree` (32000) et les **3 MVP normaux** (Ice Horn, Jortus Judge, Jortus Executioner) dans `Bloody_Dead_Branch` (25000). Écartées : les versions éveillées de Yorscalp (`*_H`, dix fois les PV), les invocations `G_*`, les PNJ, les mobs d'instance et le coffre |
 
 ### Sous-lot D1 — équipements et enchantements (porté le 2026‑12‑14, non validé en jeu)
 
