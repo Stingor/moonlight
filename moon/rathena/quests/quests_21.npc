@@ -17452,7 +17452,7 @@ jor_mbase,217,172,3	script	Mandel#21ms00	4_M_HUOLDARMY,{
 			next;
 			setarray .@sc,SC_CONTENTS_4,SC_CONTENTS_5,SC_CONTENTS_6,SC_CONTENTS_7,SC_CONTENTS_8,SC_CONTENTS_9,SC_CONTENTS_10;
 			setarray .@name$,"Gaebolg","Nerius","Heine","Lugenburg","Walter","Wigner","Richard";
-			setarray .@effect$,"ATK + 10%, MATK + 10%","Attack Speed + 10%, Walking Speed + 10%","Increase Damage to Dragon and Plant Enemies + 15%","Increase Damage to Demon and Undead Enemies + 15%","Increase Damage to Formless and Fish Enemies + 15%","Increase Damage to Brute and Angel Enemies + 15%","Increase Damage to Demihuman and Insect Enemies + 15%";
+			setarray .@effect$,"ATK + 10%, MATK + 10%","Attack Speed + 10%, Variable Cast Time - 10%","Increase Damage to Dragon and Plant Enemies + 15%","Increase Damage to Demon and Undead Enemies + 15%","Increase Damage to Formless and Fish Enemies + 15%","Increase Damage to Brute and Angel Enemies + 15%","Increase Damage to Demihuman and Insect Enemies + 15%";
 			for(.@i = 0; .@i < getarraysize(.@name$); .@i++){
 				if(get_reputation_points(13 + .@i) >= 1000)
 					.@buff$ += .@name$[.@i] + " Blessing" + ":";
@@ -17485,7 +17485,8 @@ jor_mbase,217,172,3	script	Mandel#21ms00	4_M_HUOLDARMY,{
 					specialeffect2 EF_HASTEUP;
 					mes "[Mandel]";
 					mes "May the power of Odin be with you.";
-					sc_start .@sc[.@idx],3600000,0;
+					// Le statut lit son bonus dans cette valeur : à 0, comme dans la source, il ne donne rien.
+					sc_start .@sc[.@idx],3600000,(.@idx < 2 ? 10 : 15);
 					close;
 
 				case 8:
