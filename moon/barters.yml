@@ -4233,6 +4233,18 @@ Body:
           - Index: 0
             Item: Ep21_Wigner_Ticket
             Amount: 100
+      - Index: 12
+        Item: EP21_Costume_Box1
+        RequiredItems:
+          - Index: 0
+            Item: Ep21_Wigner_Ticket
+            Amount: 100
+      - Index: 13
+        Item: EP21_Costume_Box2
+        RequiredItems:
+          - Index: 0
+            Item: Ep21_Wigner_Ticket
+            Amount: 100
   - Name: EP21_Exchange
     Items:
       - Index: 0
@@ -4396,6 +4408,13 @@ Body:
     Items:
       - Index: 0
         Item: Gaebolg_A_Hammer_3
+        Zeny: 7000000
+        RequiredItems:
+          - Index: 0
+            Item: Ep21_Wigner_Ticket
+            Amount: 200
+      - Index: 1
+        Item: Yorscalp_Refin_Hammer
         Zeny: 7000000
         RequiredItems:
           - Index: 0

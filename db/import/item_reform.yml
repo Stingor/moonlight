@@ -2450,7 +2450,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Armor
     - BaseItem: Gaebolg_Robe
       Materials:
@@ -2461,7 +2461,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Robe
     - BaseItem: Gaebolg_Manteau
       Materials:
@@ -2472,7 +2472,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Manteau
     - BaseItem: Gaebolg_Muffler
       Materials:
@@ -2483,7 +2483,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Muffler
     - BaseItem: Gaebolg_Boots
       Materials:
@@ -2494,7 +2494,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Boots
     - BaseItem: Gaebolg_Shoes
       Materials:
@@ -2505,7 +2505,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Shoes
     - BaseItem: Gaebolg_Earring
       Materials:
@@ -2516,7 +2516,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Earring
     - BaseItem: Gaebolg_Glove
       Materials:
@@ -2527,7 +2527,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Glove
     - BaseItem: Gaebolg_Ring
       Materials:
@@ -2538,7 +2538,7 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Ring
     - BaseItem: Gaebolg_Necklace
       Materials:
@@ -2549,5 +2549,5 @@ Body:
       - Material: Yorscalp_Symbol
         Amount: 50
       - Material: Yorscalp_Spirit
-        Amount: 200
+        Amount: 100
       ResultItem: Yorscalp_Necklace
