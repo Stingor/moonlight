@@ -908,6 +908,10 @@ def _get_player_info(player: str, conn=None, player_ctx: str = "") -> str:
 
 def _word_match(key: str, text: str) -> bool:
     """Vérifie que key apparaît comme mot (ou groupe de mots) entier dans text."""
+    # Test d'abord sans expression régulière : on passe ici pour chacun des ~20 000
+    # noms d'objets et de mobs, et en compiler une par nom prend des secondes.
+    if key not in text:
+        return False
     # Délimiteurs acceptés : début/fin de chaîne, espace, ponctuation, crochets, apostrophe
     return bool(re.search(r'(?:^|[\s,!?\'"\[\]()])' + re.escape(key) + r'(?:$|[\s,!?\'"\[\]()])', text))
 
@@ -1416,7 +1420,7 @@ def _variety_hint():
             opens.append(" ".join(words[:4]))
     if not opens:
         return None
-    return "[INTERDIT] Ne commence pas par : " + " ; ".join(opens) + "."
+    return "[INTERDIT] Ne commence pas par : " + " ; ".join(dict.fromkeys(opens)) + "."
 
 
 # ── Quel modèle ? ────────────────────────────────────────────────────────────
@@ -1975,6 +1979,35 @@ def _remember(player: str, message: str, reply: str):
     del turns[:max(0, len(turns) - HISTORY_MAX // 2 * 2)]
 
 
+# Deux répliques qui partagent au moins ce nombre de mots d'ouverture partagent
+# une amorce, et plus seulement un « T'es » ou un « Ah ».
+_SHARED_OPENING_MIN = 2
+
+
+def _shared_opening(a: list, b: list) -> int:
+    """Nombre de mots que deux répliques ont en commun à leur début."""
+    count = 0
+    for x, y in zip(a, b):
+        if _normalize_for_echo(x) != _normalize_for_echo(y):
+            break
+        count += 1
+    return count
+
+
+def _without_repeated_openings(turns: list) -> list:
+    """L'historique à montrer au modèle, sans l'amorce que ses répliques se
+    partagent. Il imite ce qu'il relit : deux « Oh Untel ! T'es… » de suite, et
+    toutes les suivantes s'ouvrent pareil, quoi qu'en dise la consigne."""
+    replies = [(i, t["content"].split()) for i, t in enumerate(turns) if t["role"] == "assistant"]
+    shown = list(turns)
+    for i, words in replies:
+        shared = max((_shared_opening(words, other) for j, other in replies if j != i), default=0)
+        rest = " ".join(words[shared:]).lstrip(" !?.,;:")
+        if shared >= _SHARED_OPENING_MIN and rest:
+            shown[i] = {**turns[i], "content": rest[0].upper() + rest[1:]}
+    return shown
+
+
 def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> str:
     player = player.strip()
     if player not in histories:
@@ -2020,7 +2053,7 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
         system, past = SYSTEM_PROMPT, []
     else:
         notes = _context_notes(player, message, conn, player_ctx, mem_info)
-        system, past = f"{SYSTEM_PROMPT}\n\n{notes}", histories[player]
+        system, past = f"{SYSTEM_PROMPT}\n\n{notes}", _without_repeated_openings(histories[player])
 
     messages = [{"role": "system", "content": system}] + past + [{"role": "user", "content": message}]
     reply = moonbot_chat(messages).lstrip('²').strip()
