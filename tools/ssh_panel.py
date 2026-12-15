@@ -115,11 +115,13 @@ class RemoteCommand:
     confirm: str = ""     # question posée avant de lancer, vide : aucune
 
 
+GIT_FETCH = RemoteCommand("git fetch", "git fetch --prune")
 # --autostash : les scripts s'éditent sur pc-serv même, et un arbre modifié
 # ferait refuser le pull ; les éditions en cours sont mises de côté puis
 # reposées par-dessus ce qui arrive.
 # --stat : sans lui, un rebase ne liste pas les fichiers tirés, que le clic
 # droit de la sortie propose de recharger.
+GIT_PULL = RemoteCommand("git pull", "git pull --autostash --stat")
 PULL_REBASE = RemoteCommand("git pull --rebase", "git pull --rebase --autostash --stat")
 GIT_PUSH = RemoteCommand("git push", "git push",
                          confirm="Pousser les commits de pc-serv vers le dépôt distant ?")
@@ -127,11 +129,14 @@ GIT_COMMANDS = (
     RemoteCommand("git status", "git status"),
     RemoteCommand("git log -10", "git log --oneline --decorate -10"),
     RemoteCommand("git diff --stat", "git diff --stat"),
-    RemoteCommand("git fetch", "git fetch --prune"),
-    RemoteCommand("git pull", "git pull --autostash --stat"),
+    GIT_FETCH,
+    GIT_PULL,
     PULL_REBASE,
     GIT_PUSH,
 )
+# Deux fetchs simultanés se disputent les mêmes références : ces commandes
+# attendent la fin du relevé de l'état du dépôt.
+FETCHING_COMMANDS = (GIT_FETCH, GIT_PULL, PULL_REBASE)
 MAKE_CLEAN = RemoteCommand("make clean", "make clean", sudo=True,
                            confirm="Effacer les objets compilés ? Le prochain make server recompile tout.")
 MAKE_SERVER = RemoteCommand("make server", "make server", sudo=True)
@@ -290,6 +295,7 @@ class SshWindow:
         body = ttk.Frame(self.win)
         body.pack(fill="both", expand=True)
         self.action_widgets = []
+        self.fetching_widgets = []
 
         # Repliée : réglée une fois, la connexion ne se retouche guère.
         self.conn_section = CollapsibleSection(body, "Connexion", summary=self._connection_summary,
@@ -312,11 +318,12 @@ class SshWindow:
 
         git = ttk.LabelFrame(body, text="git")
         git.pack(fill="x", padx=8, pady=4)
-        self.repo_state = RepoStateBar(git, self, RemoteCommand)
+        self.repo_state = RepoStateBar(git, self, RemoteCommand, self._update_buttons)
         row = ttk.Frame(git)
         row.pack(fill="x", padx=4, pady=(4, 2))
         for cmd in GIT_COMMANDS:
-            self._action(ttk.Button(row, text=cmd.label, command=lambda c=cmd: self._run([c]))).pack(
+            register = self._fetching_action if cmd in FETCHING_COMMANDS else self._action
+            register(ttk.Button(row, text=cmd.label, command=lambda c=cmd: self._run([c]))).pack(
                 side="left", padx=2)
         if self._open_npc is not None:
             ttk.Button(row, text="Atelier NPC…", command=self._open_npc).pack(side="right", padx=2)
@@ -331,8 +338,8 @@ class SshWindow:
                                 command=lambda: self._commit(push=False))).pack(side="left", padx=2)
         self._action(ttk.Button(commit, text="commit -a + push",
                                 command=lambda: self._commit(push=True))).pack(side="left", padx=2)
-        self._action(ttk.Button(commit, text="commit -a + pull --rebase + push",
-                                command=lambda: self._commit(push=True, rebase=True))).pack(
+        self._fetching_action(ttk.Button(commit, text="commit -a + pull --rebase + push",
+                                         command=lambda: self._commit(push=True, rebase=True))).pack(
             side="left", padx=2)
 
         make = ttk.LabelFrame(body, text="make")
@@ -340,8 +347,8 @@ class SshWindow:
         for cmd in MAKE_COMMANDS:
             self._action(ttk.Button(make, text=cmd.label, command=lambda c=cmd: self._run([c]))).pack(
                 side="left", padx=(4, 2), pady=4)
-        self._action(ttk.Button(make, text="pull --rebase + make server",
-                                command=lambda: self._run([PULL_REBASE, MAKE_SERVER]))).pack(
+        self._fetching_action(ttk.Button(make, text="pull --rebase + make server",
+                                         command=lambda: self._run([PULL_REBASE, MAKE_SERVER]))).pack(
             side="left", padx=2)
         self._action(ttk.Button(make, text="make server + ./start restart",
                                 command=self._make_and_restart)).pack(side="left", padx=2)
@@ -420,6 +427,12 @@ class SshWindow:
     def _action(self, widget):
         """Un bouton qui lance une commande : grisé tant qu'une autre tourne."""
         self.action_widgets.append(widget)
+        return widget
+
+    def _fetching_action(self, widget):
+        """Un bouton dont la commande fait un fetch : grisé aussi pendant le
+        relevé de l'état du dépôt, qui en fait un."""
+        self.fetching_widgets.append(widget)
         return widget
 
     # ---- composition des commandes -----------------------------------------
@@ -663,6 +676,9 @@ class SshWindow:
         state = "disabled" if self.busy() else "normal"
         for w in self.action_widgets:
             w.config(state=state)
+        fetching_state = "disabled" if self.busy() or self.repo_state.querying else "normal"
+        for w in self.fetching_widgets:
+            w.config(state=fetching_state)
         self.stop_btn.config(state="normal" if self.busy() else "disabled")
         self._update_prompt()
 

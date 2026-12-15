@@ -21,9 +21,12 @@ STATE_TIMEOUT_S = 25
 DRAIN_MS = 200
 SHOWN_CONFLICTS = 6
 FIELD_SEPARATOR = "|"
+# --no-write-fetch-head : un `git pull` lancé au même moment lit FETCH_HEAD, et
+# une ligne de trop lui fait annoncer des branches divergentes.
+QUIET_FETCH = "git fetch -q --no-write-fetch-head 2>/dev/null; "
 # Un relevé sur une seule ligne par champ, `clé=valeur`.
 STATE_SHELL = (
-    "git fetch -q 2>/dev/null; "
+    QUIET_FETCH +
     "echo \"branch=$(git branch --show-current)\"; "
     "c=$(git rev-list --left-right --count @{u}...HEAD 2>/dev/null) && echo \"counts=$c\" || echo counts=; "
     "echo \"changed=$(git status --porcelain | wc -l)\"; "
@@ -70,13 +73,15 @@ def describe(state):
 
 class RepoStateBar:
     """Les deux lignes, posées dans `parent` ; les commandes passent par la
-    chaîne du panneau SSH (`ssh_window.run_chain`)."""
+    chaîne du panneau SSH (`ssh_window.run_chain`). `on_querying` est rappelé
+    au début et à la fin de chaque relevé."""
 
-    def __init__(self, parent, ssh_window, make_command):
+    def __init__(self, parent, ssh_window, make_command, on_querying):
         self.ssh = ssh_window
         self._command = make_command  # RemoteCommand, passé pour éviter l'import circulaire
         self._results = queue.Queue()
         self._querying = False
+        self._on_querying = on_querying
 
         line = ttk.Frame(parent)
         line.pack(fill="x", padx=4, pady=(4, 0))
@@ -96,10 +101,15 @@ class RepoStateBar:
         parent.after(DRAIN_MS, lambda: self._drain(parent))
 
     # ---- relevé -------------------------------------------------------------
+    @property
+    def querying(self):
+        return self._querying
+
     def refresh(self):
         if self._querying:
             return
         self._querying = True
+        self._on_querying()
         self.state_lbl.config(text="état du dépôt : relevé…")
         argv = self.ssh.ssh_argv(STATE_SHELL)
 
@@ -121,6 +131,7 @@ class RepoStateBar:
             pass
         else:
             self._querying = False
+            self._on_querying()
             self._apply(code, text)
         widget.after(DRAIN_MS, lambda: self._drain(widget))
 

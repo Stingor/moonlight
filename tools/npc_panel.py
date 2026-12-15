@@ -25,6 +25,7 @@ import threading
 import tkinter as tk
 from tkinter import messagebox, scrolledtext, ttk
 
+from repo_state import QUIET_FETCH
 from ssh_panel import (GIT_PUSH, NOT_CONNECTED_REPLY, NPC_CHECK, PULL_REBASE, RELOAD_FAILURE_MARKERS,
                        RemoteCommand, npc_check_command)
 from tables_panel import DRAIN_MS, NO_WINDOW
@@ -221,7 +222,7 @@ class NpcWindow:
         self.summary_lbl.config(text="relevé en cours…")
         # Le fetch donne l'avance et le retard du moment ; hors réseau, il
         # échoue sans rien empêcher.
-        self._capture(f"git fetch --quiet 2>/dev/null; if [ -f {NPC_CHECK} ]; then "
+        self._capture(f"{QUIET_FETCH}if [ -f {NPC_CHECK} ]; then "
                       f"python3 {NPC_CHECK} --status --json; else exit {STATUS_MISSING_CODE}; fi",
                       self._on_status)
 
