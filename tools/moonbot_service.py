@@ -1378,21 +1378,16 @@ _LEAK_FALLBACKS = (
 
 
 def _with_directive(messages: list, directive: str) -> list:
-    """Accole une consigne au dernier tour 'user' et renvoie une nouvelle liste.
+    """Accole une consigne à la fin du message système et renvoie une nouvelle liste.
 
-    Un message 'system' supplémentaire en fin de liste serait plus lisible, mais
-    tous les modèles n'en veulent pas : le template Gemma fusionne le system dans
-    le premier tour user et laisse tomber les suivants. Accoler au dernier 'user'
-    fonctionne quel que soit le backend.
-    La copie du dict n'est pas de la coquetterie : ce sont ceux de
-    histories[player], les muter polluerait la mémoire du joueur.
+    Jamais dans le tour du joueur : elle cite des répliques du bot, et le modèle
+    les prendrait pour des paroles du joueur. Jamais non plus en second message
+    système : le gabarit de Gemma ne garde que le premier.
     """
-    for i in range(len(messages) - 1, -1, -1):
-        if messages[i].get("role") == "user":
-            patched = dict(messages[i])
-            patched["content"] = "%s\n%s" % (patched["content"], directive)
-            return messages[:i] + [patched] + messages[i + 1:]
-    return messages + [{"role": "user", "content": directive}]
+    if messages and messages[0].get("role") == "system":
+        patched = {**messages[0], "content": f"{messages[0]['content']}\n{directive}"}
+        return [patched] + messages[1:]
+    return [{"role": "system", "content": directive}] + messages
 
 
 def _variety_hint():
@@ -1599,9 +1594,9 @@ def moonbot_chat(messages: list) -> str:
     _usr = next((m["content"] for m in reversed(messages) if m.get("role") == "user"), "")
     # print(f"[MoonBot]   -> LLM ({len(messages)} msg) user[:200]={_usr[:200]!r}", file=sys.stderr)
 
-    # Rappel préventif des amorces déjà servies. En queue de liste pour laisser
-    # intact le préfixe system+historique, que LM Studio garde en cache (mesuré :
-    # 1,65 s → 1,40 s sur un préfixe chaud — le casser reviendrait cher).
+    # Rappel préventif des amorces déjà servies. Après le prompt maître, dont
+    # LM Studio garde le préfixe en cache : seules les notes et l'historique,
+    # bien plus courts, se relisent à chaque tour.
     hint = None if BLANK_MODE else _variety_hint()
     raw, finish, thought = _llm_request(_with_directive(messages, hint) if hint else messages)
 
@@ -1923,9 +1918,13 @@ def _get_player_memory(player: str, conn, is_auto: bool = False) -> str:
         return ""
 
 
-def _message_with_context(player: str, message: str, conn, player_ctx: str, mem_info: str) -> str:
-    """Le message du joueur précédé de ce que le serveur sait : sa fiche, son
-    ancienneté, les données de jeu citées, un calcul déjà fait."""
+def _context_notes(player: str, message: str, conn, player_ctx: str, mem_info: str) -> str:
+    """Ce que le serveur sait pour CE tour : la fiche du joueur, son ancienneté,
+    les données de jeu citées, un calcul déjà fait.
+
+    Va à la fin du message système, pas dans le tour du joueur : collées à ses
+    mots, ces notes font perdre au modèle le fil de qui a dit quoi (attributions
+    justes sur Mistral Small : 60/72 collées, 65 à 70/72 ici)."""
     player_info = _get_player_info(player, conn, player_ctx)
     ctx = find_context(message, conn, player)
     print(f"[MoonBot] {'CTX' if ctx else 'CTX vide'} | joueur={'OK' if player_info else 'VIDE'} | {player}: {message[:50]!r}", file=sys.stderr)
@@ -1959,7 +1958,21 @@ def _message_with_context(player: str, message: str, conn, player_ctx: str, mem_
         parts.insert(0, f"[CALCUL: {expr} = {res} — résultat, tu peux l'énoncer si tu veux ou envoyer chier le joueur et lui dire d'utiliser une calculatrice.]")
         print(f"[MoonBot] MATH détecté : {expr!r} = {res}", file=sys.stderr)
 
-    return ("\n".join(parts) + "\n" + message).strip() if parts else message
+    return (f"NOTES POUR TA PROCHAINE RÉPONSE (techniques, personne ne les a dites ; "
+            f"ton interlocuteur est {player}) :\n" + "\n".join(parts))
+
+
+def _remember(player: str, message: str, reply: str):
+    """Ajoute un échange à l'historique : les mots de chacun, sans le contexte,
+    qui ne vaut que pour le tour où il est donné. Les deux tours entrent
+    ensemble ou pas du tout, et l'historique s'ouvre toujours sur le joueur :
+    les gabarits de chat attendent une alternance stricte."""
+    reply = " ".join(part.strip() for part in reply.split("|") if part.strip())
+    if not message or not reply:
+        return
+    turns = histories.setdefault(player, [])
+    turns += [{"role": "user", "content": message}, {"role": "assistant", "content": reply}]
+    del turns[:max(0, len(turns) - HISTORY_MAX // 2 * 2)]
 
 
 def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> str:
@@ -1986,10 +1999,12 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
         return ""
 
     # Événement auto : joueur arrivé à proximité avec peu de HP
+    remembered = message
     is_auto = message.startswith("[AUTO_LOWHP]")
     if is_auto:
         toks = message.split()
         pct = toks[1] if len(toks) > 1 else "?"
+        remembered = f"(arrive près de toi avec {pct}% de HP, sans rien dire)"
         message = (
             f"(ÉVÈNEMENT — réagis à voix haute, ne réponds à personne : {player} vient de débarquer "
             f"près de toi à Gonryun en titubant, à seulement {pct}% de HP. "
@@ -2002,15 +2017,12 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
     if blank:
         # L'historique garde ce qu'il avait : il reprend à la sortie du mode.
         print(f"[MoonBot] MODE BLANK | {player}: {message[:50]!r}", file=sys.stderr)
-        turns = [{"role": "user", "content": message}]
+        system, past = SYSTEM_PROMPT, []
     else:
-        full_message = _message_with_context(player, message, conn, player_ctx, mem_info)
-        histories[player].append({"role": "user", "content": full_message})
-        if len(histories[player]) > HISTORY_MAX:
-            histories[player] = histories[player][-HISTORY_MAX:]
-        turns = histories[player]
+        notes = _context_notes(player, message, conn, player_ctx, mem_info)
+        system, past = f"{SYSTEM_PROMPT}\n\n{notes}", histories[player]
 
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}] + turns
+    messages = [{"role": "system", "content": system}] + past + [{"role": "user", "content": message}]
     reply = moonbot_chat(messages).lstrip('²').strip()
     # Action décidée par le modèle : [[HEAL]] / [[RES]] -> vrai sort côté NPC.
     # On retire le token du texte affiché et on préfixe un segment d'action "@ACT@|..."
@@ -2022,7 +2034,7 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
             reply = reply.replace(tok, "")
     reply = reply.strip().strip("|").strip()
     if not blank:
-        histories[player].append({"role": "assistant", "content": reply})
+        _remember(player, remembered, reply)
     if action and not is_auto:
         reply = "@%s@|%s" % (action, reply)
     return reply
