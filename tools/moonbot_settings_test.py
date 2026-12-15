@@ -67,6 +67,18 @@ class TunableTest(unittest.TestCase):
         self.assertEqual(sorted(e.split(" :")[0] for e in errors),
                          ["INCONNU", "LLM_REASONING", "LLM_TEMPERATURE"])
 
+    def test_interrupteur(self):
+        self.assertIs(ms.tunable_values({})["BLANK_MODE"], False)
+        self.assertIs(ms.tunable_values({"BLANK_MODE": "1"})["BLANK_MODE"], True)
+        self.assertIs(ms.tunable_values({"BLANK_MODE": "0"})["BLANK_MODE"], False)
+        self.assertTrue(ms.validate_changes({"BLANK_MODE": "oui"}))
+        self.assertNotIn("BLANK_MODE", [t.key for t in ms.FORM_TUNABLES])
+
+    def test_basculer_ne_gonfle_pas_le_fichier(self):
+        once = ms.update_env_text(ENV, {"BLANK_MODE": "1"})
+        twice = ms.update_env_text(ms.update_env_text(once, {"BLANK_MODE": "0"}), {"BLANK_MODE": "1"})
+        self.assertEqual(twice, once)
+
     def test_une_seule_ligne(self):
         self.assertTrue(ms.validate_changes({"LLM_URL": "http://a\nDB_PASSWORD=x"}))
 

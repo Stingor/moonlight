@@ -152,7 +152,9 @@ def db_connect(gs):
 def cmd_status(args):
     gs = service_module()
     limit = max(1, min(args.limit, RECENT_LIMIT_MAX))
+    env = ms.parse_env_text(read_text(tools_path(ms.ENV_FILE)) or "")
     result = {"pids": service_pids(), "state": read_state(), "npc": None,
+              "blank_mode": ms.tunable_values(env)["BLANK_MODE"],
               "queue": {}, "recent": [], "regulars": [], "db_error": ""}
     try:
         conn = db_connect(gs)

@@ -110,6 +110,10 @@ LLM_MAX_TOKENS        = _TUNED["LLM_MAX_TOKENS"]
 # 400 tokens d'abord, et ces 400 tokens passeraient sous le plafond ci-dessus.
 # Vide = paramètre non transmis (les modèles sans raisonnement l'ignoreraient).
 LLM_REASONING         = _TUNED["LLM_REASONING"]
+# Mode blank : le modèle ne reçoit que le prompt maître et le message. Ni fiche
+# du joueur, ni données serveur, ni calcul, ni historique, ni consigne ajoutée.
+# Les filtres de SORTIE (fuite du prompt, langue, longueur) restent en place.
+BLANK_MODE            = _TUNED["BLANK_MODE"]
 
 DB_CONFIG = {
     "host":        os.environ.get("DB_HOST",     "localhost"),
@@ -1598,7 +1602,7 @@ def moonbot_chat(messages: list) -> str:
     # Rappel préventif des amorces déjà servies. En queue de liste pour laisser
     # intact le préfixe system+historique, que LM Studio garde en cache (mesuré :
     # 1,65 s → 1,40 s sur un préfixe chaud — le casser reviendrait cher).
-    hint = _variety_hint()
+    hint = None if BLANK_MODE else _variety_hint()
     raw, finish, thought = _llm_request(_with_directive(messages, hint) if hint else messages)
 
     # Second verrou : le modèle local sort parfois le balisage en TEXTE, donc le
@@ -1656,7 +1660,8 @@ def moonbot_chat(messages: list) -> str:
             reply, finish = retry_txt, retry_finish
 
     # Radotage : la consigne préventive n'a pas suffi, on redemande explicitement.
-    echo = _looks_like_echo(reply)
+    # Pas en mode blank : la relance ajoute une consigne et cite une réplique.
+    echo = None if BLANK_MODE else _looks_like_echo(reply)
     if echo:
         print(f"[MoonBot] radotage détecté, nouveau tirage : {reply[:100]!r}", file=sys.stderr)
         nudge = _with_directive(messages, (
@@ -1918,6 +1923,45 @@ def _get_player_memory(player: str, conn, is_auto: bool = False) -> str:
         return ""
 
 
+def _message_with_context(player: str, message: str, conn, player_ctx: str, mem_info: str) -> str:
+    """Le message du joueur précédé de ce que le serveur sait : sa fiche, son
+    ancienneté, les données de jeu citées, un calcul déjà fait."""
+    player_info = _get_player_info(player, conn, player_ctx)
+    ctx = find_context(message, conn, player)
+    print(f"[MoonBot] {'CTX' if ctx else 'CTX vide'} | joueur={'OK' if player_info else 'VIDE'} | {player}: {message[:50]!r}", file=sys.stderr)
+    if ctx:
+        print(f"       ctx: {ctx[:120]!r}", file=sys.stderr)
+    if player_info:
+        print(f"       joueur: {player_info!r}", file=sys.stderr)
+
+    # Pas de données serveur :
+    #  - rappel anti-invention TOUJOURS présent (n'invente aucun nom/chiffre), SANS pousser au renvoi database ;
+    #  - le renvoi vers la database n'est suggéré QUE si le message est vraiment une question jeu
+    #    (sinon, sur du chat social, il renvoyait à la database à tort).
+    _GAME_ROOTS = ("exp", "xp", "level", "lvl", "niveau", "farm", "farming", "spot", "map", "spot"
+                   "mob", "monstre", "drop", "item", "objet", "card", "carte", "instance", "donjon",
+                   "skill", "classe", "build", "stuff", "zeny", "spawn", "où", "rentable")
+    if not ctx:
+        ctx = ("[PAS DE DONNÉE SERVEUR] N'invente AUCUN nom de mob, monstre, map, donjon, instance, item, carte ou spot de farm, ni aucun chiffre "
+               "(drop, prix, spawn). Réponds normalement à la discussion.")
+        msg_norm = re.sub(r"[²,!?.]", " ", message).lower()
+        if any(root in msg_norm for root in _GAME_ROOTS):
+            ctx += (" Ici on te demande une info jeu que tu n'as pas : admets-le franchement et renvoie vers la "
+                    "database du site, avec ton sarcasme.")
+
+    parts = [p for p in [player_info, mem_info, ctx] if p]
+
+    # Calcul mathématique : pré-calculé en Python pour garantir l'exactitude et
+    # contourner l'instruction "n'invente pas de chiffre" du prompt.
+    math_res = _eval_math(message)
+    if math_res:
+        expr, res = math_res
+        parts.insert(0, f"[CALCUL: {expr} = {res} — résultat, tu peux l'énoncer si tu veux ou envoyer chier le joueur et lui dire d'utiliser une calculatrice.]")
+        print(f"[MoonBot] MATH détecté : {expr!r} = {res}", file=sys.stderr)
+
+    return ("\n".join(parts) + "\n" + message).strip() if parts else message
+
+
 def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> str:
     player = player.strip()
     if player not in histories:
@@ -1952,47 +1996,21 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
             f"Charrie-le méchamment sur sa faiblesse en 1 phrase courte et cinglante.)"
         )
 
-    player_info = _get_player_info(player, conn, player_ctx)
+    # Lue aussi en mode blank : elle tient le compte des habitués.
     mem_info = _get_player_memory(player, conn, is_auto)
-    ctx = find_context(message, conn, player)
-    print(f"[MoonBot] {'CTX' if ctx else 'CTX vide'} | joueur={'OK' if player_info else 'VIDE'} | {player}: {message[:50]!r}", file=sys.stderr)
-    if ctx:
-        print(f"       ctx: {ctx[:120]!r}", file=sys.stderr)
-    if player_info:
-        print(f"       joueur: {player_info!r}", file=sys.stderr)
+    blank = BLANK_MODE
+    if blank:
+        # L'historique garde ce qu'il avait : il reprend à la sortie du mode.
+        print(f"[MoonBot] MODE BLANK | {player}: {message[:50]!r}", file=sys.stderr)
+        turns = [{"role": "user", "content": message}]
+    else:
+        full_message = _message_with_context(player, message, conn, player_ctx, mem_info)
+        histories[player].append({"role": "user", "content": full_message})
+        if len(histories[player]) > HISTORY_MAX:
+            histories[player] = histories[player][-HISTORY_MAX:]
+        turns = histories[player]
 
-    # Pas de données serveur :
-    #  - rappel anti-invention TOUJOURS présent (n'invente aucun nom/chiffre), SANS pousser au renvoi database ;
-    #  - le renvoi vers la database n'est suggéré QUE si le message est vraiment une question jeu
-    #    (sinon, sur du chat social, il renvoyait à la database à tort).
-    _GAME_ROOTS = ("exp", "xp", "level", "lvl", "niveau", "farm", "farming", "spot", "map", "spot"
-                   "mob", "monstre", "drop", "item", "objet", "card", "carte", "instance", "donjon",
-                   "skill", "classe", "build", "stuff", "zeny", "spawn", "où", "rentable")
-    if not ctx:
-        ctx = ("[PAS DE DONNÉE SERVEUR] N'invente AUCUN nom de mob, monstre, map, donjon, instance, item, carte ou spot de farm, ni aucun chiffre "
-               "(drop, prix, spawn). Réponds normalement à la discussion.")
-        msg_norm = re.sub(r"[²,!?.]", " ", message).lower()
-        if any(root in msg_norm for root in _GAME_ROOTS):
-            ctx += (" Ici on te demande une info jeu que tu n'as pas : admets-le franchement et renvoie vers la "
-                    "database du site, avec ton sarcasme.")
-
-    parts = [p for p in [player_info, mem_info, ctx] if p]
-
-    # Calcul mathématique : pré-calculé en Python pour garantir l'exactitude et
-    # contourner l'instruction "n'invente pas de chiffre" du prompt.
-    math_res = _eval_math(message)
-    if math_res:
-        expr, res = math_res
-        parts.insert(0, f"[CALCUL: {expr} = {res} — résultat, tu peux l'énoncer si tu veux ou envoyer chier le joueur et lui dire d'utiliser une calculatrice.]")
-        print(f"[MoonBot] MATH détecté : {expr!r} = {res}", file=sys.stderr)
-
-    full_message = ("\n".join(parts) + "\n" + message).strip() if parts else message
-
-    histories[player].append({"role": "user", "content": full_message})
-    if len(histories[player]) > HISTORY_MAX:
-        histories[player] = histories[player][-HISTORY_MAX:]
-
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}] + histories[player]
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}] + turns
     reply = moonbot_chat(messages).lstrip('²').strip()
     # Action décidée par le modèle : [[HEAL]] / [[RES]] -> vrai sort côté NPC.
     # On retire le token du texte affiché et on préfixe un segment d'action "@ACT@|..."
@@ -2003,7 +2021,8 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
             action = act
             reply = reply.replace(tok, "")
     reply = reply.strip().strip("|").strip()
-    histories[player].append({"role": "assistant", "content": reply})
+    if not blank:
+        histories[player].append({"role": "assistant", "content": reply})
     if action and not is_auto:
         reply = "@%s@|%s" % (action, reply)
     return reply

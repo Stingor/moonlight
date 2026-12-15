@@ -41,6 +41,8 @@ KIND_FLOAT = "float"
 KIND_INT = "int"
 KIND_TEXT = "text"
 KIND_CHOICE = "choice"
+KIND_SWITCH = "switch"
+SWITCH_TEXT = {"1": True, "0": False}
 
 
 @dataclass(frozen=True)
@@ -64,6 +66,10 @@ class Tunable:
             if text not in self.choices:
                 raise ValueError(f"« {text} » n'est pas parmi {', '.join(map(repr, self.choices))}")
             return text
+        if self.kind == KIND_SWITCH:
+            if text not in SWITCH_TEXT:
+                raise ValueError(f"« {text} » : 1 (oui) ou 0 (non)")
+            return SWITCH_TEXT[text]
         value = int(text) if self.kind == KIND_INT else float(text)
         if self.minimum is not None and value < self.minimum:
             raise ValueError(f"{value} sous le minimum {self.minimum}")
@@ -73,6 +79,8 @@ class Tunable:
 
     def format(self, value):
         """Le texte qu'on écrit dans moonbot.env pour `value`."""
+        if self.kind == KIND_SWITCH:
+            return "1" if value else "0"
         return str(value)
 
 
@@ -81,7 +89,8 @@ GROUP_SAMPLING = "Échantillonnage"
 GROUP_LENGTH = "Longueur et raisonnement"
 GROUP_ECHO = "Anti-radotage"
 GROUP_MEMORY = "Mémoire et cadence"
-GROUPS = (GROUP_LLM, GROUP_SAMPLING, GROUP_LENGTH, GROUP_ECHO, GROUP_MEMORY)
+GROUP_CONTEXT = "Contexte"
+GROUPS = (GROUP_LLM, GROUP_SAMPLING, GROUP_LENGTH, GROUP_ECHO, GROUP_MEMORY, GROUP_CONTEXT)
 
 REASONING_CHOICES = ("", "none", "low", "medium", "high")
 
@@ -133,8 +142,13 @@ TUNABLES = (
             "Rétention de la file (h)", "Les requêtes plus vieilles s'effacent de chatbot_queue.", 1, 720),
     Tunable("DISCORD_POLL_SEC", KIND_FLOAT, 2.0, GROUP_MEMORY,
             "Relève Discord (s)", "Intervalle de lecture du salon Discord.", 0.5, 60),
+    Tunable("BLANK_MODE", KIND_SWITCH, False, GROUP_CONTEXT,
+            "Mode blank", "Le modèle ne reçoit que le prompt maître et le message du joueur."),
 )
 TUNABLE_BY_KEY = {t.key: t for t in TUNABLES}
+# Le formulaire « Réglages » : les interrupteurs sont en tête de l'onglet et
+# s'appliquent au clic, sans passer par « Enregistrer ».
+FORM_TUNABLES = tuple(t for t in TUNABLES if t.kind != KIND_SWITCH)
 
 
 def parse_env_text(text):

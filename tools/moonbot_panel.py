@@ -2,7 +2,9 @@
 
 En tête, l'état d'un coup d'œil : le service sur pc-serv (et ses boutons
 ./start), ce qu'il publie de lui-même (modèle, prompt en vigueur, réponses,
-erreurs, latence), le statut du PNJ en jeu et la file chatbot_queue.
+erreurs, latence), le statut du PNJ en jeu et la file chatbot_queue. Le « Mode
+blank » s'y bascule d'un clic : le bot ne reçoit plus que le prompt maître et
+le message du joueur.
 
 Puis des sous-onglets :
 
@@ -277,6 +279,16 @@ class MoonbotWindow:
         self.queue_lbl = ttk.Label(npc, text="file : ?")
         self.queue_lbl.pack(side="left", padx=(10, 2))
         ttk.Button(npc, text="Purger les erreurs", command=self._purge_errors).pack(side="left", padx=2)
+        blank = ttk.Frame(head)
+        blank.pack(fill="x", padx=4, pady=(0, 2))
+        self.blank_var = tk.BooleanVar(value=False)
+        self._blank_writing = False
+        # Grisé tant que pc-serv n'a pas dit où il en est.
+        self.blank_check = ttk.Checkbutton(blank, text="Mode blank", variable=self.blank_var,
+                                           command=self._toggle_blank, state="disabled")
+        self.blank_check.pack(side="left")
+        self.blank_lbl = ttk.Label(blank, text="", foreground=STATUS_COLORS["idle"])
+        self.blank_lbl.pack(side="left", padx=(8, 0))
         self.message_lbl = ttk.Label(head, text="", anchor="w")
         self.message_lbl.pack(fill="x", padx=4, pady=(0, 2))
 
@@ -321,6 +333,7 @@ class MoonbotWindow:
             text, level = "● arrêté", "fail"
         self.service_lbl.config(text=text, foreground=STATUS_COLORS[level])
         self._show_facts(state if running else None)
+        self._show_blank(result.get("blank_mode"), state if running else None)
         npc = result.get("npc")
         # Un statut en cours de saisie n'est pas écrasé par le relevé.
         if npc and not self._npc_edited:
@@ -353,6 +366,42 @@ class MoonbotWindow:
             parts.append(f"dernière erreur il y a {duration_label(time.time() - state['last_error_at'])} : "
                          f"{state['last_error'][:120]}")
         self.facts_lbl.config(text="  ·  ".join(parts))
+
+    def _show_blank(self, wanted, state):
+        """`wanted` : ce que porte moonbot.env, ou None si pc-serv ne connaît pas
+        ce réglage. `state` : ce que le service publie, ou None s'il est arrêté."""
+        if self._blank_writing:
+            return
+        if wanted is None:
+            self.blank_check.config(state="disabled")
+            self.blank_lbl.config(text="pc-serv n'a pas encore ce réglage : git pull dans la page "
+                                       "Serveur (SSH)", foreground=STATUS_COLORS["idle"])
+            return
+        self.blank_check.config(state="normal")
+        self.blank_var.set(wanted)
+        if state and "BLANK_MODE" not in state.get("tunables", {}):
+            text, level = "sans effet tant que le service n'est pas relancé", "warn"
+        elif wanted:
+            text, level = ("actif : prompt maître et message du joueur seuls, sans fiche, données serveur "
+                           "ni historique", "warn")
+        else:
+            text, level = "coupé : le bot reçoit tout son contexte", "idle"
+        self.blank_lbl.config(text=text, foreground=STATUS_COLORS[level])
+
+    def _toggle_blank(self):
+        wanted = self.blank_var.get()
+        self._blank_writing = True
+        self.blank_check.config(state="disabled")
+
+        def done(result):
+            self._blank_writing = False
+            self.blank_check.config(state="normal")
+            if not self._after_write(result, "mode blank " + ("activé" if wanted else "coupé")
+                                     + ", repris par le bot sous deux secondes"):
+                self.blank_var.set(not wanted)
+
+        tunable = ms.TUNABLE_BY_KEY["BLANK_MODE"]
+        self._ctl("set-env", done, json.dumps({tunable.key: tunable.format(wanted)}))
 
     def _apply_npc(self):
         label = self.npc_var.get()
@@ -606,11 +655,12 @@ class MoonbotWindow:
 
         self.tunable_vars = {}
         self._tunable_marks = {}
-        for group in ms.GROUPS:
+        form_groups = {t.group for t in ms.FORM_TUNABLES}
+        for group in (g for g in ms.GROUPS if g in form_groups):
             box = ttk.LabelFrame(inner, text=group)
             box.pack(fill="x", padx=6, pady=4)
             box.columnconfigure(3, weight=1)
-            for row, tunable in enumerate(t for t in ms.TUNABLES if t.group == group):
+            for row, tunable in enumerate(t for t in ms.FORM_TUNABLES if t.group == group):
                 var = tk.StringVar()
                 var.trace_add("write", lambda *_: self._check_tunables())
                 self.tunable_vars[tunable.key] = var
@@ -632,7 +682,7 @@ class MoonbotWindow:
         self._server_values = {}
 
     def _fill_tunables(self, values, explicit):
-        self._server_values = {key: ms.TUNABLE_BY_KEY[key].format(value) for key, value in values.items()}
+        self._server_values = {t.key: t.format(values[t.key]) for t in ms.FORM_TUNABLES if t.key in values}
         self._explicit = set(explicit)
         self._revert_tunables()
 
@@ -642,7 +692,7 @@ class MoonbotWindow:
         self._check_tunables()
 
     def _defaults_tunables(self):
-        for tunable in ms.TUNABLES:
+        for tunable in ms.FORM_TUNABLES:
             self.tunable_vars[tunable.key].set(tunable.format(tunable.default))
         self._check_tunables()
 
@@ -650,7 +700,7 @@ class MoonbotWindow:
         """{clé: texte ou None} de ce qui diffère de pc-serv ; None : retour au
         défaut, l'affectation sort de moonbot.env."""
         changes = {}
-        for tunable in ms.TUNABLES:
+        for tunable in ms.FORM_TUNABLES:
             text = self.tunable_vars[tunable.key].get().strip()
             if text == self._server_values.get(tunable.key):
                 continue
@@ -681,7 +731,7 @@ class MoonbotWindow:
     def form_tunables(self):
         """{clé: valeur} du formulaire, ou None si l'un des champs ne se lit pas."""
         values = {}
-        for tunable in ms.TUNABLES:
+        for tunable in ms.FORM_TUNABLES:
             try:
                 values[tunable.key] = tunable.parse(self.tunable_vars[tunable.key].get())
             except ValueError:
