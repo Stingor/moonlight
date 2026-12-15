@@ -422,3 +422,20 @@ jor_sklf2	mapflag	nomemo
 // Lake of Fire et Hall of Life (Jardin du Temps)
 1@f_lake	mapflag	nomemo
 1@ba_go	mapflag	nomemo
+
+// Episode 21 : instances de hayakawakaki (jeu standard des instances du 20, sans nobranch)
+1@mdtem	mapflag	nomemo
+1@mdtem	mapflag	noicewall
+2@mdtem	mapflag	nomemo
+2@mdtem	mapflag	noicewall
+1@wtgs	mapflag	nomemo
+1@wtgs	mapflag	noicewall
+1@ep21a	mapflag	nomemo
+1@ep21a	mapflag	noicewall
+1@ep21b	mapflag	nomemo
+1@ep21b	mapflag	noicewall
+1@ep21c	mapflag	nomemo
+1@ep21c	mapflag	noicewall
+1@twbs2	mapflag	nomemo
+1@twbs2	mapflag	noicewall
+1@ep21a	mapflag	nodrop

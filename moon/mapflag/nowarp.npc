@@ -147,3 +147,12 @@ icas_in2	mapflag	nowarp
 1@twas	mapflag	nowarp
 1@twbs	mapflag	nowarp
 1@twsd	mapflag	nowarp
+
+// Episode 21 : instances de hayakawakaki (jeu standard des instances du 20, sans nobranch)
+1@mdtem	mapflag	nowarp
+2@mdtem	mapflag	nowarp
+1@wtgs	mapflag	nowarp
+1@ep21a	mapflag	nowarp
+1@ep21b	mapflag	nowarp
+1@ep21c	mapflag	nowarp
+1@twbs2	mapflag	nowarp

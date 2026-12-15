@@ -455,3 +455,12 @@ jor_sanct	mapflag	nowarpto
 // Lake of Fire et Hall of Life (Jardin du Temps)
 1@f_lake	mapflag	nowarpto
 1@ba_go	mapflag	nowarpto
+
+// Episode 21 : instances de hayakawakaki (jeu standard des instances du 20, sans nobranch)
+1@mdtem	mapflag	nowarpto
+2@mdtem	mapflag	nowarpto
+1@wtgs	mapflag	nowarpto
+1@ep21a	mapflag	nowarpto
+1@ep21b	mapflag	nowarpto
+1@ep21c	mapflag	nowarpto
+1@twbs2	mapflag	nowarpto

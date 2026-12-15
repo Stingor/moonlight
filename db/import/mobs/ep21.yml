@@ -4,7 +4,8 @@
 # DamageTaken. Les versions difficiles de Yorscalp (*_H, 22412 à 22422) ne différaient des normales que par
 # DamageTaken 10 : elles ont à la place dix fois leurs PV convertis, et l'EXP qui en découle. Cartes EP21 à
 # 0,01 %, protégées du vol, chacune sur le mob de son nom (la source se trompe pour Seawind et les Jordos).
-# EP21_YOSTER_E : PV de Divine Pride, absents de la source. EXP dérivée des PV pour tout mob qui combat (la source n'en donne qu'à huit).
+# EP21_YOSTER_E : PV de Divine Pride, absents de la source. Les capitaines du navire fantome
+# (EP21_MD_CAPTAIN, _B), a DamageTaken 10 en kRO, ont aussi dix fois leurs PV convertis. EXP dérivée des PV pour tout mob qui combat (la source n'en donne qu'à huit).
 # EP21_NPC_* : PNJ des scènes et des instances.
 Header:
   Type: MOB_DB
@@ -1633,9 +1634,9 @@ Body:
     AegisName: EP21_MD_CAPTAIN
     Name: Ghost Ship Captain
     Level: 268
-    Hp: 4658069
-    BaseExp: 7452910
-    JobExp: 4844392
+    Hp: 46580690
+    BaseExp: 74529100
+    JobExp: 48443920
     Attack: 9840
     Attack2: 12000
     Defense: 74
@@ -1697,9 +1698,9 @@ Body:
     AegisName: EP21_MD_CAPTAIN_B
     Name: Ghost Ship Captain
     Level: 268
-    Hp: 12077379
-    BaseExp: 19323806
-    JobExp: 12560474
+    Hp: 120773790
+    BaseExp: 193238060
+    JobExp: 125604740
     Attack: 19840
     Attack2: 24555
     Defense: 74

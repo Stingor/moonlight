@@ -288,3 +288,12 @@ wolfvill	mapflag	restricted	7
 // Lake of Fire et Hall of Life (Jardin du Temps)
 1@f_lake	mapflag	restricted	6
 1@ba_go	mapflag	restricted	6
+
+// Episode 21 : instances de hayakawakaki (jeu standard des instances du 20, sans nobranch)
+1@mdtem	mapflag	restricted	6
+2@mdtem	mapflag	restricted	6
+1@wtgs	mapflag	restricted	6
+1@ep21a	mapflag	restricted	6
+1@ep21b	mapflag	restricted	6
+1@ep21c	mapflag	restricted	6
+1@twbs2	mapflag	restricted	6

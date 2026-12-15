@@ -321,3 +321,12 @@ silk_lair	mapflag	partylock
 // Lake of Fire et Hall of Life (Jardin du Temps)
 1@f_lake	mapflag	partylock
 1@ba_go	mapflag	partylock
+
+// Episode 21 : instances de hayakawakaki (jeu standard des instances du 20, sans nobranch)
+1@mdtem	mapflag	partylock
+2@mdtem	mapflag	partylock
+1@wtgs	mapflag	partylock
+1@ep21a	mapflag	partylock
+1@ep21b	mapflag	partylock
+1@ep21c	mapflag	partylock
+1@twbs2	mapflag	partylock

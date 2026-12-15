@@ -787,3 +787,19 @@ for_dun02	mapflag	noteleport
 1@f_lake	mapflag	monster_noteleport
 1@ba_go	mapflag	noteleport
 1@ba_go	mapflag	monster_noteleport
+
+// Episode 21 : instances de hayakawakaki (jeu standard des instances du 20, sans nobranch)
+1@mdtem	mapflag	noteleport
+1@mdtem	mapflag	monster_noteleport
+2@mdtem	mapflag	noteleport
+2@mdtem	mapflag	monster_noteleport
+1@wtgs	mapflag	noteleport
+1@wtgs	mapflag	monster_noteleport
+1@ep21a	mapflag	noteleport
+1@ep21a	mapflag	monster_noteleport
+1@ep21b	mapflag	noteleport
+1@ep21b	mapflag	monster_noteleport
+1@ep21c	mapflag	noteleport
+1@ep21c	mapflag	monster_noteleport
+1@twbs2	mapflag	noteleport
+1@twbs2	mapflag	monster_noteleport

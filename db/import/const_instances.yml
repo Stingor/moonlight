@@ -201,3 +201,17 @@ Body:
     Value: 91
   - Name: INST_HALL_OF_LIFE
     Value: 92
+  - Name: INST_GIMLI_INFILTRATION
+    Value: 93
+  - Name: INST_MYSTERIOUS_GHOST_SHIP
+    Value: 94
+  - Name: INST_FINAL_BATTLE
+    Value: 95
+  - Name: INST_SECRET_ALTAR
+    Value: 96
+  - Name: INST_SILENT_SANCTUARY
+    Value: 97
+  - Name: INST_FINAL_BATTLE_NORMAL
+    Value: 98
+  - Name: INST_FINAL_BATTLE_HARD
+    Value: 99

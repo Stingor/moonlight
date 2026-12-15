@@ -3556,3 +3556,144 @@ Body:
       - Index: 4
         Item: Etel_Dust
         Rate: 875
+  # Episode 21 : butin du capitaine du navire fantome et du coffre de Final Battle (hayakawakaki)
+  - Map: 1@wtgs
+    SpecificDrops:
+      - Monster: EP21_MD_CAPTAIN_B
+        Drops:
+          - Index: 0
+            Item: Ep21_Armor_E_Stone1
+            Rate: 5000
+          - Index: 1
+            Item: Ep21_Armor_E_Stone2
+            Rate: 2000
+          - Index: 2
+            Item: Ep21_Armor_E_Stone3
+            Rate: 1000
+          - Index: 3
+            Item: Ep21_Robe_E_Stone1
+            Rate: 5000
+          - Index: 4
+            Item: Ep21_Robe_E_Stone2
+            Rate: 2000
+          - Index: 5
+            Item: Ep21_Robe_E_Stone3
+            Rate: 1000
+          - Index: 6
+            Item: Ep21_Shoes_E_Stone1
+            Rate: 5000
+          - Index: 7
+            Item: Ep21_Shoes_E_Stone2
+            Rate: 2000
+          - Index: 8
+            Item: Ep21_Shoes_E_Stone3
+            Rate: 1000
+          - Index: 9
+            Item: Ep21_Acc_E_Stone1
+            Rate: 5000
+          - Index: 10
+            Item: Ep21_Acc_E_Stone2
+            Rate: 2000
+          - Index: 11
+            Item: Ep21_Acc_E_Stone3
+            Rate: 1000
+          - Index: 12
+            Item: Brown_Dia
+            Rate: 3000
+          - Index: 13
+            Item: Brown_Dia
+            Rate: 3000
+          - Index: 14
+            Item: Brown_Dia
+            Rate: 3000
+          - Index: 15
+            Item: EP19_S_F_1_Extract
+            Rate: 3000
+          - Index: 16
+            Item: EP19_S_F_2_Extract
+            Rate: 3000
+          - Index: 17
+            Item: EP19_S_F_3_Extract
+            Rate: 3000
+          - Index: 18
+            Item: EP19_Gla_Extract
+            Rate: 3000
+          - Index: 19
+            Item: Snow_F_Stone1
+            Rate: 3000
+          - Index: 20
+            Item: Snow_F_Stone2
+            Rate: 3000
+          - Index: 21
+            Item: Snow_F_Stone3
+            Rate: 3000
+  - Map: 1@ep21b
+    SpecificDrops:
+      - Monster: EP21_MD_BOX1
+        Drops:
+          - Index: 0
+            Item: Ep21_Armor_E_Stone1
+            Rate: 5000
+          - Index: 1
+            Item: Ep21_Armor_E_Stone2
+            Rate: 2000
+          - Index: 2
+            Item: Ep21_Armor_E_Stone3
+            Rate: 1000
+          - Index: 3
+            Item: Ep21_Robe_E_Stone1
+            Rate: 5000
+          - Index: 4
+            Item: Ep21_Robe_E_Stone2
+            Rate: 2000
+          - Index: 5
+            Item: Ep21_Robe_E_Stone3
+            Rate: 1000
+          - Index: 6
+            Item: Ep21_Shoes_E_Stone1
+            Rate: 5000
+          - Index: 7
+            Item: Ep21_Shoes_E_Stone2
+            Rate: 2000
+          - Index: 8
+            Item: Ep21_Shoes_E_Stone3
+            Rate: 1000
+          - Index: 9
+            Item: Ep21_Acc_E_Stone1
+            Rate: 5000
+          - Index: 10
+            Item: Ep21_Acc_E_Stone2
+            Rate: 2000
+          - Index: 11
+            Item: Ep21_Acc_E_Stone3
+            Rate: 1000
+          - Index: 12
+            Item: Brown_Dia
+            Rate: 3000
+          - Index: 13
+            Item: Brown_Dia
+            Rate: 3000
+          - Index: 14
+            Item: Brown_Dia
+            Rate: 3000
+          - Index: 15
+            Item: EP19_S_F_1_Extract
+            Rate: 3000
+          - Index: 16
+            Item: EP19_S_F_2_Extract
+            Rate: 3000
+          - Index: 17
+            Item: EP19_S_F_3_Extract
+            Rate: 3000
+          - Index: 18
+            Item: EP19_Gla_Extract
+            Rate: 3000
+          - Index: 19
+            Item: Snow_F_Stone1
+            Rate: 3000
+          - Index: 20
+            Item: Snow_F_Stone2
+            Rate: 3000
+          - Index: 21
+            Item: Snow_F_Stone3
+            Rate: 3000

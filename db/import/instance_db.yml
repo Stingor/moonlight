@@ -678,3 +678,56 @@ Body:
       Map: 1@ba_go
       X: 53
       Y: 42
+  # Episode 21 (hayakawakaki) : Id 93 a 99 (147 a 152 chez la source, 151 en double). Noms inchanges, cites par
+  # moon/rathena/quests/quests_21.npc.
+  - Id: 93
+    Name: "Gimli Infiltration"
+    TimeLimit: 3600
+    Enter:
+      Map: 1@mdtem
+      X: 266
+      Y: 174
+    AdditionalMaps:
+      2@mdtem: true
+  - Id: 94
+    Name: "Mysterious Ghost Ship"
+    TimeLimit: 3600
+    Enter:
+      Map: 1@wtgs
+      X: 86
+      Y: 306
+  - Id: 95
+    Name: "Final Battle"
+    TimeLimit: 1800
+    Enter:
+      Map: 1@ep21b
+      X: 99
+      Y: 30
+  - Id: 96
+    Name: "Secret Altar"
+    TimeLimit: 1800
+    Enter:
+      Map: 1@ep21a
+      X: 61
+      Y: 33
+  - Id: 97
+    Name: "Silent Sanctuary"
+    TimeLimit: 1800
+    Enter:
+      Map: 1@twbs2
+      X: 96
+      Y: 66
+  - Id: 98
+    Name: "Final Battle(Normal)"
+    TimeLimit: 3600
+    Enter:
+      Map: 1@ep21b
+      X: 73
+      Y: 70
+  - Id: 99
+    Name: "Final Battle(Hard)"
+    TimeLimit: 3600
+    Enter:
+      Map: 1@ep21b
+      X: 73
+      Y: 70

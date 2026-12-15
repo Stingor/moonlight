@@ -4305,7 +4305,7 @@ Body:
     TimeLimit: 4h
   - Id: 12648
     Title: Memory Chaos - Wait
-    TimeLimit: 3d 4h
+    TimeLimit: 4h
   - Id: 12649
     Title: Final Battle(Easy)
   - Id: 12650

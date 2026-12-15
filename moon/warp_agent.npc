@@ -279,6 +279,7 @@ L_Instance:
 					"Endless Tower (HM)",
 					"Faceworms Nest (Solo)",
 					"Farm Lost in Time",
+					"Final Battle (Normal, Hard)",
 					"Friday Dungeon (vendredi)",
 					"Geffen Night Arena",
 					"Gef. Magic Tour. (HM, Solo, Custom)",
@@ -299,6 +300,7 @@ L_Instance:
 					"Last Room",
 					"Malangdo Culvert",
 					"Morse Cave",
+					"Mysterious Ghost Ship",
 					"Nightmarish Jitterbug (HM)",
 					"Nydhoggur's Nest",
 					"Octopus Cave",
@@ -338,6 +340,7 @@ L_Instance:
 					INST_ENDLESS_TOWER,
 					INST_FACEWORMS_NEST,
 					INST_FARM_LOST_IN_TIME,
+					INST_FINAL_BATTLE_NORMAL,
 					INST_FRIDAY_DUNGEON,
 					INST_GEFFEN_NIGHT_ARENA,
 					INST_GEFFEN_MAGIC_TOURNAMENT,
@@ -358,6 +361,7 @@ L_Instance:
 					INST_LAST_ROOM,
 					INST_CULVERT,
 					INST_MORSES_CAVE,
+					INST_MYSTERIOUS_GHOST_SHIP,
 					INST_NIGHTMARISH_JITTERBUG,
 					INST_NIDHOGGURS_NEST,
 					INST_OCTOPUS_CAVE,
@@ -398,6 +402,7 @@ L_Instance:
 					60200, // INST_ENDLESS_TOWER
 					12325, // INST_FACEWORMS_NEST
 					8587,  // INST_FARM_LOST_IN_TIME
+					12648, // INST_FINAL_BATTLE_NORMAL (normal et difficile, Memory Chaos - Wait)
 					12379, // INST_FRIDAY_DUNGEON
 					69990, // INST_GEFFEN_NIGHT_ARENA (acces)
 					9316,  // INST_GEFFEN_MAGIC_TOURNAMENT
@@ -418,6 +423,7 @@ L_Instance:
 					11379, // INST_LAST_ROOM
 					12254, // INST_CULVERT
 					9319,  // INST_MORSES_CAVE
+					16823, // INST_MYSTERIOUS_GHOST_SHIP (Old Walter Memory Fragments -Wait-)
 					13182, // INST_NIGHTMARISH_JITTERBUG
 					3135,  // INST_NIDHOGGURS_NEST
 					4197,  // INST_OCTOPUS_CAVE
@@ -538,6 +544,23 @@ L_InstMenu:
 		}
 		case INST_IMMORTAL: { // Immortel, normal et difficile : les Branches de l'Arbre-Monde (ep20_main 100), qui font choisir la difficulté
 			warp_fct("jor_twig", 114, 144);
+		}
+		// EPISODE 21 : les deux instances rejouables, derriere le verrou de Lunaforma (fin du 20, niveau 230).
+		// Leur PNJ d'entree verifie lui-meme l'etape de la chaine et pose son delai ; Gimli Infiltration,
+		// Secret Altar, Silent Sanctuary et le Final Battle de l'histoire ne se jouent que dans la chaine.
+		case INST_FINAL_BATTLE_NORMAL: // Final Battle, normal et difficile : Heine, abords de Lunaforma (luna_sf2)
+		case INST_MYSTERIOUS_GHOST_SHIP: { // Navire fantome, quotidien : Nillem, Alberta (jor_albe)
+			if (isbegin_quest(18233) == 2 && !##dun_open_lunaforma)
+				##dun_open_lunaforma = 1;
+			if (getgroupid() < 99 && (BaseLevel < 230 || !##dun_open_lunaforma)) {
+				mes .@npc_name$;
+				mes "L'épisode 21 s'ouvre au niveau 230, après l'épisode 20 : Diver Fapa, à jor_tail, y mène.";
+				close;
+			}
+			if (.@choix == INST_FINAL_BATTLE_NORMAL)
+				warp_fct("luna_sf2", 260, 49);
+			else
+				warp_fct("jor_albe", 195, 182);
 		}
 		// Instances rejouables dont l'entree etait restee native (2026-11-20). Le warp agent envoie
 		// pres de leur PNJ d'entree, qui verifie lui-meme l'etape de quete et pose son delai.
@@ -2959,6 +2982,10 @@ OnInit:
 	setarray .@navm$[486], "jor_mbase";
 	setarray .@navx[486], 210;
 	setarray .@navy[486], 190;
+	// Destinations du menu des instances (episode 21) : Final Battle (Heine) et le navire fantome (Nillem).
+	setarray .@navm$[487], "luna_sf2", "jor_albe";
+	setarray .@navx[487], 260, 195;
+	setarray .@navy[487], 49, 182;
 	// Les destinations que SEUL le menu des instances atteint, au bout de
 	// plusieurs sous-menus ("Se rendre sur place", puis l'entree) : declarees,
 	// elles faisaient passer le guidage par une salle d'instance au lieu des
@@ -2969,7 +2996,7 @@ OnInit:
 	// donjons, declares a ses cases) en sont donc absents.
 	setarray .@nav_instance_only$[0],
 		"dali", "dali02", "gef_tower", "geffen_in", "glast_01", "jor_nest",
-		"jor_twig", "ma_scene01", "mal_in01",
+		"jor_albe", "jor_twig", "luna_sf2", "ma_scene01", "mal_in01",
 		"monk_test", "moro_cav", "nyd_dun02", "pay_arche", "prt_cas_q", "prt_lib_q",
 		"prt_q", "sp_cor", "t_garden", "thana_step", "un_myst";
 	for (.@i = 0; .@i < getarraysize(.@navm$); .@i++) {

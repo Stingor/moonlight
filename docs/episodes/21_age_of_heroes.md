@@ -6,7 +6,7 @@
 | Date kRO | **2024‑04‑03** (presse coréenne ; aucune annonce kRO retrouvée, année déduite) |
 | Arc | dans le passé, avant Rune-Midgard : la Résistance Gaebolg face au Serpent et à Tan |
 | Niveau kRO visé | **230+**, MVP de terrain au niveau 265 |
-| État Moonlight | **lots A, C, D et E portés** (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges, quêtes et Lunaforma ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
+| État Moonlight | **lots A, C, D, E et F portés** (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges, quêtes, Lunaforma, instances ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
 
 Suite directe du 20 : après la quête 18233 de *The Undying*, Diver Fapa (`jor_tail`
 233,41) envoie le joueur dans le passé. Lunaforma, la base de la Résistance Gaebolg,
@@ -239,6 +239,34 @@ ouvrent et ceux qu'ils tirent. `NPC_LOCKON_LASER` (son entrée `skill_db`) reste
 | Combos inertes | `tools/util/audit_episode.py` | les 17 combos amont « carte de héros + couronne Yorscalp » ne sont pas portés : grade A et raffinage au-delà de +10 exigés, pour un bonus de (raffinage − 10) × 12, nul à notre plafond et sans grade. Déclarés en exception motivée (`EXCEPTIONS["combo"]`, nouvelle catégorie du contrôle 8) |
 | Contrôle | | chargement : 23 330 PNJ (+576 avec l'agent de Lunaforma), 748 erreurs et 6 avertissements, comme avant ; aucune constante inconnue (relevé de tous les identifiants en majuscules face aux constantes, objets, mobs et compétences). `audit_episode.py --carte` sur les 15 cartes du 21, après une génération complète de la navigation : plus aucune carte injoignable (Lunaforma, Alberta, Scale Island et les abords l'étaient avant les déclarations) ; restent 19 combos amont antérieurs au 21 |
 | Commit | | le script, les quêtes, les objets et les fonctions ont été commités en cours de route par une autre session (`ce823ee46`, 2026‑12‑14 21 h 42), dans leur état final ; son message dit les quêtes « reprises de db/re », elles viennent de hayakawakaki |
+| Bénédictions | `db/import/status.yml` | Mandel donne, à 1 000 de réputation, la bénédiction de chaque faction (`SC_CONTENTS_4` à `10`), statuts que seul `db/re` définissait : chaque `sc_start` aurait échoué en jeu. Portés, `bAtkRate` en `bAddClass` (relevé par `audit_status.py` au lot F) |
+
+### Lot F — instances (porté le 2026‑12‑15, non validé en jeu)
+
+| Instance | Id | Cartes | Entrée | Délai | Au Warp Agent |
+|---|---|---|---|---|---|
+| Gimli Infiltration | 93 | `1@mdtem`, `2@mdtem` | chaîne | — | non |
+| Mysterious Ghost Ship | 94 | `1@wtgs` | Maristella (histoire, `jor_albe`), Nillem (quotidienne, `jor_albe` 195,179) | 16823 | oui |
+| Final Battle | 95 | `1@ep21b` (`1@ep21c`) | Heine (`luna_sf2`, histoire) | 12646 | non |
+| Secret Altar | 96 | `1@ep21a` | chaîne | — | non |
+| Silent Sanctuary | 97 | `1@twbs2` | chaîne | — | non |
+| Final Battle (Normal), (Hard) | 98, 99 | `1@ep21b` | Heine (`luna_sf2` 260,46) | 12648 | oui (une entrée) |
+
+La source les numérotait 147 à 152, avec 151 en double. Noms inchangés : le script de quêtes les crée par leur nom. Constantes `INST_*` régénérées (`tools/gen/gen_instance_constants.py`).
+
+| Élément | Détail |
+|---|---|
+| Scripts | `moon/instances/GimliInfiltration.npc`, `MysteriousGhostShip.npc`, `FinalBattle.npc`, `SecretAltar.npc`, `SilentSanctuary.npc` : copies de hayakawakaki en cp1252 et CRLF (le navire fantôme est en cp949 dans la source) ; symboles hors cp1252 et restes coréens mal encodés en `*`. Chargés après `Immortal.npc` |
+| Tan dévorant (Final Battle) | choix du joueur du 2026‑12‑15. En kRO : 1 % des dégâts, sauf pendant les fenêtres d'étourdissement de 5 s après chaque vague de bombes (10 % en facile, 5 % en normal, aucune fenêtre en difficile), et PV relevés par la difficulté (570 M, 1,07 G, 2 G). Ici : **invulnérable hors fenêtres** (modes `Ignore*`, 1 dégât par coup, sans le +100 % d'ATK que donnerait `SC_INVINCIBLE`), **pleins dégâts dans les fenêtres, dans les trois modes**, PV = PV kRO ÷ part de dégâts en fenêtre, sur la base convertie : **89,5 M en facile, 336 M en normal, 672 M en difficile** (le double du normal : l'équivalent, 3,14 G, dépasse le maximum de 2,1 G). `UMOB_RES` et `UMOB_MRES` retirés |
+| Tan de l'histoire (Final Battle) | invulnérable hors fenêtres (au lieu de `DamageTaken` 1), pleins dégâts dedans ; le script lui retire toujours 20 % de ses PV à chaque cycle |
+| Capitaine du navire | `EP21_MD_CAPTAIN` et `_B` : **PV et EXP × 10** (46,6 M et 120,8 M), au lieu de `DamageTaken` 10, comme les `*_H` de Yorscalp (choix du joueur) |
+| Délai | `Memory Chaos - Wait` (12648, Final Battle normal et difficile) : `3d 4h` ramené à `4h`, règle du reset quotidien des instances |
+| Mapflags | le jeu standard des instances du 20 sur les sept cartes : `nomemo`, `noicewall`, `noteleport`, `monster_noteleport`, `nosave`, `nowarp`, `nowarpto`, `partylock`, `restricted 6` ; `nodrop` sur `1@ep21a` (source). Sans `nobranch` |
+| Drops | `map_drops.yml` : butin du capitaine (`1@wtgs`) et du coffre de Final Battle (`1@ep21b`) : pierres magiques 1 à 3, diamants dorés (`aegis_1001480` → `Brown_Dia`), extraits du 19, pierres de fleur de neige |
+| Warp Agent | menu des instances : **Mysterious Ghost Ship** (vers Nillem) et **Final Battle (Normal, Hard)** (vers Heine), derrière le verrou de Lunaforma (fin du 20, niveau 230), avec leur délai pour la couleur ; destinations déclarées à la navigation et rangées parmi celles du seul menu des instances |
+| `NPC_LOCKON_LASER` | toujours commentée : aucune implémentation, ni chez nous ni en amont, qui la commente aussi sur ses propres mobs (rathena#9524). Tan dévorant garde ses autres compétences |
+| Contrôle | chargement : 96 instances, 23 589 PNJ (+259), 748 erreurs et 6 avertissements, comme avant ; aucune constante inconnue dans les cinq scripts ; les 8 compétences lancées par script existent ; `audit_mob_skills.py` et `audit_status.py` : 0 problème. `audit_instance.py` n'a pas pu tourner : le garde-fou `npc_guard` le bloque (il cite `npc/` et réemballe sa sortie), sans écriture réelle |
+| Reste | le hard mode Moonlight (`hardmode_menu`, `mobhm`), comme Immortal et Sticky Sea ; `EP21_YOR_TAN_H` et `EP21_MD_BOX2`, que l'amont nomme, n'apparaissent dans aucun script |
 
 ## 4. Points d'attention pour un portage
 
