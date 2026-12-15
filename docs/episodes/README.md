@@ -25,7 +25,7 @@ Relevé initial le **2026-08-25**, synthèse remise à jour le **2026-10-07** (1
 | [18_direction_de_la_priere.md](18_direction_de_la_priere.md) | 18 — Direction of Prayer | 2021‑02‑01 | **en production** (terrain, chaîne, réputation, instances, économie, réforme Adulter → Vivatus) |
 | [19_issgard.md](19_issgard.md) | 19 — Issgard, Land of Snow Flowers | 2022‑01‑19 | **porté** (mobs et leurs compétences, terrain, quêtes, économie, instances, enchantements Snowflower et Glacier, coffret d'Ultra Limacina) ; tests en jeu à faire |
 | [20_the_undying.md](20_the_undying.md) | 20 — The Undying | 2023‑03‑02 | **en cours** depuis brHades (Capuche) : mobs, C++, terrain, objets, quêtes, instances et tables client portés (lots A à G, D2, zone de terrain et instances du Hall of Life, hard mode d'Immortal et de Sticky Sea) ; reste la validation en jeu de bout en bout |
-| [21_age_of_heroes.md](21_age_of_heroes.md) | 21 — Age of Heroes (Lunaforma, Gaebolg, Yorscalp) | 2024‑04‑03 | **en cours** depuis hayakawakaki : lots A à G (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges, quêtes, instances, tables du client) les 2026‑12‑14 et 15, non validés en jeu ; cartes complètes côté client |
+| [21_age_of_heroes.md](21_age_of_heroes.md) | 21 — Age of Heroes (Lunaforma, Gaebolg, Yorscalp) | 2024‑04‑03 | **porté** depuis hayakawakaki (mobs, terrain, objets, quêtes, instances et leur hard mode, réputation, ticket de rattrapage, tables du client) les 2026‑12‑14 et 15 ; tests en jeu à faire |
 
 ## Synthèse : ce qui reste à migrer, par coût croissant
 

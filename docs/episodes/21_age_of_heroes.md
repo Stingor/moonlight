@@ -6,7 +6,7 @@
 | Date kRO | **2024‑04‑03** (presse coréenne ; aucune annonce kRO retrouvée, année déduite) |
 | Arc | dans le passé, avant Rune-Midgard : la Résistance Gaebolg face au Serpent et à Tan |
 | Niveau kRO visé | **230+**, MVP de terrain au niveau 265 |
-| État Moonlight | **lots A, C, D, E, F et G portés** (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges, quêtes, Lunaforma, instances ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
+| État Moonlight | **porté** depuis hayakawakaki (2026‑12‑14 et 15), serveur et client, **non validé en jeu** ; ce qui manque est au § 4 |
 
 Suite directe du 20 : après la quête 18233 de *The Undying*, Diver Fapa (`jor_tail`
 233,41) envoie le joueur dans le passé. Lunaforma, la base de la Résistance Gaebolg,
@@ -27,8 +27,7 @@ sert de ville ; Alberta, village de pêcheurs, de port.
 | `luna_sf1`, `luna_sf2` | abords de Lunaforma (entrée de Final Battle sur `luna_sf2`) |
 | `1@mdtem`, `2@mdtem`, `1@wtgs`, `1@ep21a`, `1@ep21b`, `1@ep21c`, `1@twbs2` | instances |
 
-`jor_sklf1` et `jor_sklf2`, cités par une source web, sont déclarés un peu plus bas dans
-`maps_athena.conf` (hors du bloc « Episode 21 ») : leur rôle dans l'épisode reste à vérifier.
+`jor_sklf1` et `jor_sklf2` sont les deux étages de **Yorscalp**, ouverts à la fin de l'histoire (quête 18360).
 
 ### Instances
 
@@ -126,7 +125,9 @@ verrous, pas les dialogues officiels. Redistribution sans réserve.
 - [Episode 21 — Rate My Ragnarok](https://ratemyragnarok.com/episodes/21/) (contredit les autres, peu fiable)
 - [Article coréen de la sortie](https://m.hungryapp.co.kr/news_en/news_view.php?bcode=news&pid=121484)
 
-## 3. État côté Moonlight (mesuré le 2026‑11‑22)
+## 3. Portage
+
+Le tableau qui suit est l'état **d'avant** le portage (2026‑11‑22), gardé pour mémoire ; les lots disent ce qui a été fait.
 
 | Élément | État |
 |---|---|
@@ -317,27 +318,23 @@ partie **210** :
 Aucun déblocage de compte n'est à poser : celui de Lunaforma (`##dun_open_lunaforma`) tient
 à la fin du 20 (quête 18233), que le ticket du 20 pose déjà.
 
-## 4. Points d'attention pour un portage
+### Petits écarts corrigés (2026‑12‑15)
 
-- **Tout est renewal** : niveaux 230 à 265, RES/MRES, POW/SPL dans les orbes, grades,
-  raffinage à +12. Même travail de conversion qu'au 19 et au 20 (`re_to_prere_mob.py`,
-  règles des orbes et des paliers), mais sans conversion de référence propre.
-- **Niveau d'accès** à trancher : l'EDDA est à 170, le Hall of Life à 250.
-- **Raffinage +12** : nos reforms Dim Glacier s'arrêtent à +10 ; les marteaux Gaebolg
-  (+9 → +12) sont à ramener.
-- **Id** : `instance_db` de brHades (100 à 106) et de hayakawakaki (147 à 152) à reloger
-  dans nos plages libres ; constante `REPU_*` (redémarrage complet).
-- **Noms de cartes** : garder ceux de l'amont (`Sea_Wind_Card`), pas ceux de brHades.
-- **C++** : `NPC_GROGGY_ON` et son statut sont en place ; `IG_YOR_CARD` et `IG_TAN_BOX`
-  sont remplacés par les groupes amont (lot B) ; reste `NPC_LOCKON_LASER` (lot F).
-  `git diff upstream/master` avant chaque patch.
-- **Choix de source** : patnawa pour la licence nette, hayakawakaki pour les dialogues
-  et les mobs (réserve « don't redistribute », comme pour l'EDDA). brHades écarté.
-
-## 5. Verdict
-
-| | |
+| Écart | Correction |
 |---|---|
-| Intérêt | **élevé** — suite directe du 20, nouvelle ville, cinq instances, trois MVP |
-| Coût | **le plus lourd depuis le 17.2** : aucun mob jouable ni script en amont, tout à rééquilibrer |
-| Non vérifié | stats des mobs de hayakawakaki face à kRO, changement éventuel du plafond de niveau |
+| Silent Sanctuary | le contrôle de groupe lisait `getcharid(0)`, le personnage, toujours vrai : un joueur seul n'avait aucun message et l'instance ne s'ouvrait pas. `getcharid(1)` |
+| Délai du mode difficile | la fiche 12648 du client annonçait trois jours, le serveur le remet chaque jour |
+| Warp Agent | la ligne de Final Battle lit ses deux délais, comme Glastheim Purification : orange quand l'un court, rouge quand les deux courent ; sans la réputation du mode difficile, le normal décide seul |
+| Titres serveur | les commandes de Mandel (17784 à 17787) étaient décalées d'un cran, et 24048 disait le premier étage de Yorscalp |
+| Noms | une seule graphie pour l'épisode : Lunaforma, Gaebolg, Gimli, Yorscalp, Jormungand (cartes, quêtes, dialogues) ; `jor_sklf1` et `2` s'appellent « Yorscalp F1 » et « F2 ». La famille royale « Geoborg » du 16.1 garde la sienne |
+
+## 4. Ce qui manque
+
+- **Validation en jeu**, de bout en bout : histoire, instances, hard mode, ticket de rattrapage.
+- **`NPC_LOCKON_LASER`** : Tan se bat sans, aucune implémentation en amont (rathena#9524).
+- **`EP21_YOR_TAN_H` et `EP21_MD_BOX2`**, que l'amont nomme : absents de la source, donc d'ici.
+- **Tablettes de runes** (`Rt_Ep21_*`) : le système n'existe pas chez nous.
+- **`audit_instance.py`** n'a pas été passé sur les cinq instances (bloqué par le garde `npc_guard`).
+- **iRO Wiki** n'a aucune page de l'épisode : aucun lien depuis l'atlas.
+- **Licence** : la source demande « don't redistribute », comme pour l'EDDA.
+- **Stats des mobs** de la source non confrontées à kRO ; les PV des boss sont les nôtres.

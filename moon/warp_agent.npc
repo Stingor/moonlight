@@ -402,7 +402,7 @@ L_Instance:
 					60200, // INST_ENDLESS_TOWER
 					12325, // INST_FACEWORMS_NEST
 					8587,  // INST_FARM_LOST_IN_TIME
-					12648, // INST_FINAL_BATTLE_NORMAL (normal et difficile, Memory Chaos - Wait)
+					12648, // INST_FINAL_BATTLE_NORMAL (difficile ; le normal a 12647, voir la couleur plus bas)
 					12379, // INST_FRIDAY_DUNGEON
 					69990, // INST_GEFFEN_NIGHT_ARENA (acces)
 					9316,  // INST_GEFFEN_MAGIC_TOURNAMENT
@@ -468,6 +468,11 @@ L_InstMenu:
 			// la ligne couvre les deux modes, chacun avec son delai :
 			// orange quand l'un court, rouge quand les deux courent
 			.@faits = (GetColor(12460) == "^FF0000") + (GetColor(12461) == "^FF0000");
+			.@col$ = ( .@faits == 2 ? "^FF0000" : ( .@faits == 1 ? "^FF8800" : "^000000" ) );
+		}
+		else if ( .@inst[.@i] == INST_FINAL_BATTLE_NORMAL ) {
+			// meme regle ; le mode difficile ne compte que pour qui l'a ouvert (reputation)
+			.@faits = (GetColor(12647) == "^FF0000") + (callfunc("hasUnlockedHard") ? (GetColor(12648) == "^FF0000") : (GetColor(12647) == "^FF0000"));
 			.@col$ = ( .@faits == 2 ? "^FF0000" : ( .@faits == 1 ? "^FF8800" : "^000000" ) );
 		}
 		else

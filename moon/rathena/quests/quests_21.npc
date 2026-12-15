@@ -3096,7 +3096,7 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 		mes "Well, I might as well tell the truth.";
 		next;
 		mes "[Lee]";
-		mes "We're planning to infiltrate Jorscalp this time.";
+		mes "We're planning to infiltrate Yorscalp this time.";
 		mes "We are looking for people that will go with us…";
 		next;
 		cutin "ep21_lee02.png",2;
@@ -3106,13 +3106,13 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 		npctalk "Galaxia Nerius : It's not because of me!","Galaxia#ep21_addquest",bc_self;
 		npctalk "Gunter : That's… a lie.","Gunter#ep21_addquest",bc_self;
 		next;
-		select("Jorscalp?");
+		select("Yorscalp?");
 		cutin "ep21_lee01.png",2;
 		mes "[Lee]";
-		mes "Jorscalp is like an extension of the Jormungandr's Gimli... The cult priests are all strange, but the priests over there are even stranger.";
+		mes "Yorscalp is like an extension of the Jormungandr's Gimli... The cult priests are all strange, but the priests over there are even stranger.";
 		next;
 		mes "[Lee]";
-		mes "Your task is not complicated, while me and Gunter are investigating Jorscalp, we'll have you take care of nearby cult members.";
+		mes "Your task is not complicated, while me and Gunter are investigating Yorscalp, we'll have you take care of nearby cult members.";
 		next;
 		mes "[Lee]";
 		mes "We could also gather some examples for our training manual while we are there.";
@@ -3131,7 +3131,7 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 		next;
 		cutin "ep21_lee02.png",2;
 		mes "[Lee]";
-		mes "We can risk bringing Galaxia to Jorscalp, if we let her go wild in there, she will attract too much attention. So, we'll bring you instead, " + strcharinfo(0) + ". It will make our investigation easier.";
+		mes "We can risk bringing Galaxia to Yorscalp, if we let her go wild in there, she will attract too much attention. So, we'll bring you instead, " + strcharinfo(0) + ". It will make our investigation easier.";
 		next;
 		mes "[Lee]";
 		mes "Going in groups is too risky.";
@@ -3164,7 +3164,7 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 			.@cid = 24043;
 			callsub(OnCheckCD,.@cid);
 			mes "[Lee]";
-			mes "Then, can you take care of about ^e5555e300 members on the 1st floor of Jorscalp^000000?";
+			mes "Then, can you take care of about ^e5555e300 members on the 1st floor of Yorscalp^000000?";
 			mes "That should give us enough time to investigate the place.";
 			.@qid = 24042;
 			break;
@@ -3174,7 +3174,7 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 			.@cid = 24045;
 			callsub(OnCheckCD,.@cid);
 			mes "[Lee]";
-			mes "Then, can you take care of about ^e5555e1500 members on the 1st floor of Jorscalp^000000?";
+			mes "Then, can you take care of about ^e5555e1500 members on the 1st floor of Yorscalp^000000?";
 			mes "That should give us enough time to investigate the place.";
 			.@qid = 24044;
 			break;
@@ -3184,7 +3184,7 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 			.@cid = 24047;
 			callsub(OnCheckCD,.@cid);
 			mes "[Lee]";
-			mes "Then, can you take care of about ^e5555e300 members on the 2nd floor of Jorscalp^000000?";
+			mes "Then, can you take care of about ^e5555e300 members on the 2nd floor of Yorscalp^000000?";
 			mes "That should give us enough time to investigate the place.";
 			.@qid = 24046;
 			.@cid = 24047;
@@ -3195,7 +3195,7 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 			.@cid = 24049;
 			callsub(OnCheckCD,.@cid);
 			mes "[Lee]";
-			mes "Then, can you take care of about ^e5555e1500 members on the 2nd floor of Jorscalp^000000?";
+			mes "Then, can you take care of about ^e5555e1500 members on the 2nd floor of Yorscalp^000000?";
 			mes "That should give us enough time to investigate the place.";
 			.@qid = 24048;
 			.@cid = 24049;
@@ -3246,16 +3246,16 @@ mbase_in,298,121,3	script	Lee#ep21_addquest	4_EP21_LEE,{
 			mes "[Lee]";
 			switch(.@qid){
 				case 24042:
-					mes "Oh, have you taken care of ^e5555e300 members on the 1st floor of Jorscalp^000000?";
+					mes "Oh, have you taken care of ^e5555e300 members on the 1st floor of Yorscalp^000000?";
 					break;
 				case 24044:
-					mes "Oh, have you taken care of ^e5555e1500 members on the 1st floor of Jorscalp^000000?";
+					mes "Oh, have you taken care of ^e5555e1500 members on the 1st floor of Yorscalp^000000?";
 					break;
 				case 24046:
-					mes "Oh, have you taken care of ^e5555e300 members on the 2nd floor of Jorscalp^000000?";
+					mes "Oh, have you taken care of ^e5555e300 members on the 2nd floor of Yorscalp^000000?";
 					break;
 				case 24048:
-					mes "Oh, have you taken care of ^e5555e1500 members on the 2nd floor of Jorscalp^000000?";
+					mes "Oh, have you taken care of ^e5555e1500 members on the 2nd floor of Yorscalp^000000?";
 					break;
 			}
 			mes "That should give us enough time to investigate the place..";
@@ -15093,7 +15093,7 @@ jor_twig,122,164,3	script	Nyar Clone#ep21	4_EP20_NYAR,5,5,{
 		mes "Once you're prepared, I'll prepare the connection to send you to the sanctuary in Nyar's place.";
 		mes "The actual transfer will happen after I finished preparing it.";
 		next;
-		.@party_id = getcharid(0);
+		.@party_id = getcharid(1);
 		if(!.@party_id){
 			cutin "ep19_aurelie01.png",0;
 			mes "[Aurelie]";
@@ -17908,12 +17908,12 @@ mbase_in,232,122,3	script	Wigner Merchant Operator#ep21	1_F_03,{
 mbase_in,232,125,3	script	Blacksmith Sansan#ep21	4_RAGFES_15,{
 	if(isbegin_quest(18360) < 2) end;
 	mes "[Sansan]";
-	mes "Are you in need of enchanting or upgrading your Jorscalp equipments?";
+	mes "Are you in need of enchanting or upgrading your Yorscalp equipments?";
 	next;
-	switch(select("Enchant Jorscalp Armor/Robe","Enchant Jorscalp Manteau/Muffler","Enchant Jorscalp Boots/Shoes","Enchant Jorscalp Accessories","Enchant Jorscalp Headgears","Jorscalp Equipment Upgrade")){
+	switch(select("Enchant Yorscalp Armor/Robe","Enchant Yorscalp Manteau/Muffler","Enchant Yorscalp Boots/Shoes","Enchant Yorscalp Accessories","Enchant Yorscalp Headgears","Yorscalp Equipment Upgrade")){
 		case 1:
 			mes "[Sansan]";
-			mes "Let me enchant your Jorscalp Armor and Robe.";
+			mes "Let me enchant your Yorscalp Armor and Robe.";
 			mes "Here's the list of enchantable equipments.";
 			mes "^i[450412] ^i[450413]";
 			close2;
@@ -17921,7 +17921,7 @@ mbase_in,232,125,3	script	Blacksmith Sansan#ep21	4_RAGFES_15,{
 			end;
 		case 2:
 			mes "[Sansan]";
-			mes "Let me enchant your Jorscalp Manteau and Muffler.";
+			mes "Let me enchant your Yorscalp Manteau and Muffler.";
 			mes "Here's the list of enchantable equipments.";
 			mes "^i[480495] ^i[480496]";
 			close2;
@@ -17929,7 +17929,7 @@ mbase_in,232,125,3	script	Blacksmith Sansan#ep21	4_RAGFES_15,{
 			end;
 		case 3:
 			mes "[Sansan]";
-			mes "Let me enchant your Jorscalp Boots and Shoes.";
+			mes "Let me enchant your Yorscalp Boots and Shoes.";
 			mes "Here's the list of enchantable equipments.";
 			mes "^i[470303] ^i[470304]";
 			close2;
@@ -17937,7 +17937,7 @@ mbase_in,232,125,3	script	Blacksmith Sansan#ep21	4_RAGFES_15,{
 			end;
 		case 4:
 			mes "[Sansan]";
-			mes "Let me enchant your Jorscalp Accessories.";
+			mes "Let me enchant your Yorscalp Accessories.";
 			mes "Here's the list of enchantable equipments.";
 			mes "^i[490620] ^i[490621] ^i[490622] ^i[490623]";
 			close2;
@@ -17945,7 +17945,7 @@ mbase_in,232,125,3	script	Blacksmith Sansan#ep21	4_RAGFES_15,{
 			end;
 		case 5:
 			mes "[Sansan]";
-			mes "Let me enchant your Jorscalp Headgears.";
+			mes "Let me enchant your Yorscalp Headgears.";
 			mes "Here's the list of enchantable equipments.";
 			mes "^i[400723] ^i[400724]";
 			close2;

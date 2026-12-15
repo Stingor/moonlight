@@ -139,7 +139,7 @@ Body:
   - Map: for_dun02
     Name: "Garden of Time - Forgotten Time Zone 2"
   - Map: jor_mbase
-    Name: "Geoborg Base Lunaforma"
+    Name: "Gaebolg Base Lunaforma"
   - Map: mbase_in
     Name: "Inside Lunaforma"
   - Map: jor_albe
@@ -155,16 +155,16 @@ Body:
   - Map: luna_sf2
     Name: "Safe Place"
   - Map: jor_base
-    Name: "Jormgand Cult Village Jornville"
+    Name: "Jormungand Cult Village Jornville"
   - Map: jor_raise1
     Name: "Northern Rising Land"
   - Map: jor_raise2
     Name: "Southern Rising Land"
   - Map: jor_tmple1
-    Name: "Jormungand Cult Temple Gimleh F1"
+    Name: "Jormungand Cult Temple Gimli F1"
   - Map: jor_tmple2
-    Name: "Jormungand Cult Temple Gimleh F2"
+    Name: "Jormungand Cult Temple Gimli F2"
   - Map: jor_sklf1
-    Name: "Jormungand Cult Temple F1"
+    Name: "Yorscalp F1"
   - Map: jor_sklf2
-    Name: "Jormungand Cult Temple F2"
+    Name: "Yorscalp F2"

@@ -4450,13 +4450,13 @@ Body:
   - Id: 17783
     Title: Nerius Supply Request
   - Id: 17784
-    Title: Nerius Supply Request
-  - Id: 17785
     Title: Heine Supply Request
-  - Id: 17786
+  - Id: 17785
     Title: Lugenburg Supply Request
-  - Id: 17787
+  - Id: 17786
     Title: Walter Supply Request
+  - Id: 17787
+    Title: Wigner Supply Request
   - Id: 17788
     Title: Richard Supply Request
   - Id: 17789
@@ -4747,7 +4747,7 @@ Body:
     Title: Distract Members in Yorscalp's 2nd Floor(Daily) -Wait-
     TimeLimit: 4h
   - Id: 24048
-    Title: Distract Members in Yorscalp's 1st Floor(Weekly)
+    Title: Distract Members in Yorscalp's 2nd Floor(Weekly)
     Targets:
       - Id: 1
         Count: 1500
