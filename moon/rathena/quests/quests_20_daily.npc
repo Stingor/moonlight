@@ -2417,7 +2417,7 @@ jor_nest,171,84,4	script	Tangent Place#Q19168::ep20_jor_nest_171_84	4_POINT_BLUE
 	}
 	unittalk getcharid(3), "" + strcharinfo(0) + " : (I can feel a presence to the place that Ryo told me about.)", bc_self;
 	mes "[Someone]";
-	mes "Stop! Are you working for Iwin? Miming.";
+	mes "Stop! Are you working for Iwin? " + $@ep20_spy_password$ + ".";
 	next;
 	unittalk getcharid(3), "" + strcharinfo(0) + " : (give the answer).", bc_self;
 	input .@string$;
@@ -2882,7 +2882,7 @@ icecastle,66,71,8	script	Suspicious Iwin#SSQ04	4_EP19_IWIN,7,7,{
 	sleep2 1500;
 	if (.@string$ == $@ep20_spy_password$ && (checkquest(19162,PLAYTIME) == 0 || checkquest(19162,PLAYTIME) == 1)) {
 		if (.@saved_spy_id != 4) {	// is not the spy
-			npctalk "Suspicious Iwin: •••? ••• Albab ••?", "", bc_self;
+			npctalk "Suspicious Iwin: •••? ••• " + $@ep20_spy_answer$ + " ••?", "", bc_self;
 			sleep2 500;
 			unittalk getcharid(3), "" + strcharinfo(0) + " : (It was a small voice, but I heard it clearly for some reason.)", bc_self;
 			sleep2 1000;
@@ -2994,7 +2994,7 @@ icecastle,58,223,8	script	Suspicious Iwin#SSQ05	4_EP19_IWIN,7,7,{
 	sleep2 1500;
 	if (.@string$ == $@ep20_spy_password$ && (checkquest(19162,PLAYTIME) == 0 || checkquest(19162,PLAYTIME) == 1)) {
 		if (.@saved_spy_id != 5) {	// is not the spy
-			npctalk "Suspicious Iwin: Pizza.", "", bc_self;
+			npctalk "Suspicious Iwin: " + $@ep20_spy_answer$ + ".", "", bc_self;
 			sleep2 1500;
 			unittalk getcharid(3), "" + strcharinfo(0) + " : yes that's right, verified. Excuse me", bc_self;
 			sleep2 1500;
@@ -3106,7 +3106,7 @@ icecastle,54,209,0	script	Suspicious Iwin#SSQ06	4_EP19_IWIN,7,7,{
 	sleep2 1500;
 	if (.@string$ == $@ep20_spy_password$ && (checkquest(19162,PLAYTIME) == 0 || checkquest(19162,PLAYTIME) == 1)) {
 		if (.@saved_spy_id != 6) {	// is not the spy
-			npctalk "Suspicious Iwin: Pizza! Is this right? I'm not a spy. Be quiet. I'm observing something important.", "", bc_self;
+			npctalk "Suspicious Iwin: " + $@ep20_spy_answer$ + "! Is this right? I'm not a spy. Be quiet. I'm observing something important.", "", bc_self;
 			sleep2 1000;
 			unittalk getcharid(3), "" + strcharinfo(0) + " : yes that's right, verified. Excuse me", bc_self;
 			sleep2 1500;
@@ -3240,7 +3240,7 @@ icecastle,96,245,2	script	Suspicious Iwin#SSQ07	4_EP19_IWIN,7,7,{
 	sleep2 1500;
 	if (.@string$ == $@ep20_spy_password$ && (checkquest(19162,PLAYTIME) == 0 || checkquest(19162,PLAYTIME) == 1)) {
 		if (.@saved_spy_id != 7) {	// is not the spy
-			npctalk "Suspicious Iwin: Answer.. !! Oh, I remembered! Pizza, right?", "", bc_self;
+			npctalk "Suspicious Iwin: Answer.. !! Oh, I remembered! " + $@ep20_spy_answer$ + ", right?", "", bc_self;
 			sleep2 1500;
 			unittalk getcharid(3), "" + strcharinfo(0) + " : yes that's right, verified. Excuse me", bc_self;
 			sleep2 1500;
@@ -3398,7 +3398,7 @@ icecastle,134,268,4	script	Suspicious Iwin#SSQ08	4_EP19_IWIN,7,7,{
 	sleep2 1500;
 	if (.@string$ == $@ep20_spy_password$ && (checkquest(19162,PLAYTIME) == 0 || checkquest(19162,PLAYTIME) == 1)) {
 		if (.@saved_spy_id != 8) {	// is not the spy
-			npctalk "Suspicious Iwin: The answer is six. And hush! Be quiet. I'm investigating the traces left on this cliff...", "", bc_self;
+			npctalk "Suspicious Iwin: The answer is " + $@ep20_spy_answer$ + ". And hush! Be quiet. I'm investigating the traces left on this cliff...", "", bc_self;
 			sleep2 1500;
 			unittalk getcharid(3), "" + strcharinfo(0) + " : yes that's right, verified. Excuse me", bc_self;
 			sleep2 1500;
@@ -3516,7 +3516,7 @@ icecastle,154,247,6	script	Suspicious Iwin#SSQ09	4_EP19_IWIN,7,7,{
 	sleep2 1500;
 	if (.@string$ == $@ep20_spy_password$ && (checkquest(19162,PLAYTIME) == 0 || checkquest(19162,PLAYTIME) == 1)) {
 		if (.@saved_spy_id != 9) {	// is not the spy
-			npctalk "Suspicious Iwin: The answer to the password is pizza! Good job adventurer!", "", bc_self;
+			npctalk "Suspicious Iwin: The answer to the password is " + $@ep20_spy_answer$ + "! Good job adventurer!", "", bc_self;
 			sleep2 1500;
 			unittalk getcharid(3), "" + strcharinfo(0) + " : yes that's right, verified. Excuse me", bc_self;
 			sleep2 1500;
@@ -3654,7 +3654,7 @@ icecastle,228,134,8	script	Suspicious Iwin#SSQ10	4_EP19_IWIN,7,7,{
 	sleep2 1500;
 	if (.@string$ == $@ep20_spy_password$ && (checkquest(19162,PLAYTIME) == 0 || checkquest(19162,PLAYTIME) == 1)) {
 		if (.@saved_spy_id != 10) {	// is not the spy
-			npctalk "Suspicious Iwin: You got six answers, right?", "", bc_self;
+			npctalk "Suspicious Iwin: The answer is " + $@ep20_spy_answer$ + ", right?", "", bc_self;
 			sleep2 1500;
 			unittalk getcharid(3), "" + strcharinfo(0) + " : yes that's right, verified. Excuse me", bc_self;
 			sleep2 1500;
