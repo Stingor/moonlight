@@ -6,7 +6,7 @@
 | Date kRO | **2024‑04‑03** (presse coréenne ; aucune annonce kRO retrouvée, année déduite) |
 | Arc | dans le passé, avant Rune-Midgard : la Résistance Gaebolg face au Serpent et à Tan |
 | Niveau kRO visé | **230+**, MVP de terrain au niveau 265 |
-| État Moonlight | **lots A, C, D, E et F portés** (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges, quêtes, Lunaforma, instances ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
+| État Moonlight | **lots A, C, D, E, F et G portés** (mobs, terrain, Warp Agent au niveau 230, objets, cartes, familier, réputation, échanges, quêtes, Lunaforma, instances ; 2026‑12‑14, non validés en jeu), lot B clos sans code, depuis hayakawakaki ; cartes déclarées, dans les caches et complètes côté client |
 
 Suite directe du 20 : après la quête 18233 de *The Undying*, Diver Fapa (`jor_tail`
 233,41) envoie le joueur dans le passé. Lunaforma, la base de la Résistance Gaebolg,
@@ -267,6 +267,24 @@ La source les numérotait 147 à 152, avec 151 en double. Noms inchangés : le s
 | `NPC_LOCKON_LASER` | toujours commentée : aucune implémentation, ni chez nous ni en amont, qui la commente aussi sur ses propres mobs (rathena#9524). Tan dévorant garde ses autres compétences |
 | Contrôle | chargement : 96 instances, 23 589 PNJ (+259), 748 erreurs et 6 avertissements, comme avant ; aucune constante inconnue dans les cinq scripts ; les 8 compétences lancées par script existent ; `audit_mob_skills.py` et `audit_status.py` : 0 problème. `audit_instance.py` n'a pas pu tourner : le garde-fou `npc_guard` le bloque (il cite `npc/` et réemballe sa sortie), sans écriture réelle |
 | Reste | le hard mode Moonlight (`hardmode_menu`, `mobhm`), comme Immortal et Sticky Sea ; `EP21_YOR_TAN_H` et `EP21_MD_BOX2`, que l'amont nomme, n'apparaissent dans aucun script |
+
+### Lot G — client (porté le 2026‑12‑15)
+
+Tables de `G:\GitHub\moonclient\dist\data\yaml_files`, régénérées depuis le serveur après les
+lots A à F (procédure du §11 de la feuille de route).
+
+| Table | Changement |
+|---|---|
+| `item_db`, `mob_db`, `mob_db_context`, `map_drops`, `status` | `server_db.py` : objets, mobs, drops de carte et d'instance, bénédictions des factions |
+| `monster_list`, `item_groups`, `craft_recipes`, `laphine`, `item_reform`, `item_enchant` | régénérées ; les conteneurs du 21 (boîte Past Heroes, antiquité de Tan, boîtes de costumes) y sont avec leur contenu ; marteaux, transformation Yorscalp et enchantements de Lobelia dans les fenêtres de réforme et d'enchantement |
+| `reputation` | les sept factions de Lunaforma (13 à 19) et leur groupe |
+| `item_properties` | uniquement des ajouts (527 non empilables, 128 en boutique d'achat, 489 poids) : la table rattrape le serveur, 21 compris |
+| `warp_agents`, `pets` | l'agent de Lunaforma (et ceux d'Issgard et du Loup Gris, oubliés jusqu'ici) ; l'Ice Seahorse |
+| `quests` | les 207 quêtes du 21 y étaient déjà (table native) ; 21 quêtes d'attente marquées `cooldown: true`, restreint à l'épisode comme au 20 |
+| `item_info` | **faits** : `--retirer-faits`, 1 302 faits redits par le serveur retirés dans 286 fiches (dont la DEF renewal des pièces du 21). **Texte** : 101 des 109 fiches du 21 changent (faits et texte), alignées sur les scripts convertis : traits en statistiques classiques, P.ATK et S.MATK en « Physical/Magical damage », RES et MRES en réduction de dégâts, C.RATE en dégâts critiques, DEF par raffinage retirée, paliers +11/+12 en « Refine Level +N and Refine Total Stuff +2N », sections de grade et incantation fixe retirées, DEF des orbes ÷50 et MDEF ÷5, `DEF +100` des bottes en 10, niveau d'arme 4 ; cartes de héros réécrites avec leurs compétences de remplacement, sans leur combo inerte avec la couronne |
+| `navigation` | génération complète après le lot F (avec `--generate-navi`, « no SQL connection is opened ») : Lunaforma, Alberta, Scale Island et les abords raccordés ; `--fraicheur` ne relève que des écarts antérieurs |
+| `quest_atlas` | **non régénéré** : le garde `npc_guard` bloque `quest_atlas.py` (il cite `npc/` et écrit), à lancer par le joueur : `python scripts/yaml_tables/quest_atlas.py --serveur G:\GitHub\moonlight` |
+| Commit | moonclient `2a9a8e2e7` |
 
 ## 4. Points d'attention pour un portage
 
