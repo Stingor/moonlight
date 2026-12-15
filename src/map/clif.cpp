@@ -2050,7 +2050,10 @@ int32 clif_spawn( const block_list* bl, bool walking ){
 	// [Stingor] Une unité cachée qui reparaît sur place (même carte, @refresh) ne
 	// se montre pas aux ennemis, pas plus que ses pas : même garde que clif_move,
 	// levée en fin de fonction.
-	if( clif_unit_concealed( *bl ) ){
+	// Les PNJ en sont exclus : enablenpc appelle clif_spawn AVANT de retirer
+	// OPTION_HIDE, et un PNJ passe pour l'ennemi de tout joueur ; filtré, il
+	// resterait invisible à ceux qui sont déjà sur place.
+	if( bl->type != BL_NPC && clif_unit_concealed( *bl ) ){
 		clif_ally_only = true;
 	}
 	if( bl->type == BL_NPC ){
