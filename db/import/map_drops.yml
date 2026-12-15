@@ -3697,3 +3697,69 @@ Body:
           - Index: 21
             Item: Snow_F_Stone3
             Rate: 3000
+          - Index: 22
+            Item: Yor_Card_P_Box
+            Rate: 100000
+          - Index: 23
+            Item: Yorscalp_Serpent
+            Rate: 100000
+  # Episode 21 : les deux etages de Yorscalp (map_drop_yorscalp.yml de la source). Taux des monnaies releves
+  # (choix du joueur, 2026-12-15) : 0,05 a 0,125 % dans la source, soit 100 000 monstres par piece.
+  - Map: jor_sklf1
+    GlobalDrops:
+      - Index: 0
+        Item: Shadowdecon_Ore
+        Rate: 1500
+      - Index: 1
+        Item: Shadowdecon
+        Rate: 200
+      - Index: 2
+        Item: Zelunium_Ore
+        Rate: 1500
+      - Index: 3
+        Item: Zelunium
+        Rate: 200
+      - Index: 4
+        Item: Etel_Dust
+        Rate: 875
+      - Index: 5
+        Item: Yorscalp_Symbol
+        Rate: 1500
+      - Index: 6
+        Item: Yorscalp_Spirit
+        Rate: 3000
+    SpecificDrops:
+      - Monster: EP21_B_YORTUS_A_H
+        Drops:
+          - Index: 0
+            Item: Yorscalp_Serpent
+            Rate: 100000
+  - Map: jor_sklf2
+    GlobalDrops:
+      - Index: 0
+        Item: Shadowdecon_Ore
+        Rate: 1500
+      - Index: 1
+        Item: Shadowdecon
+        Rate: 200
+      - Index: 2
+        Item: Zelunium_Ore
+        Rate: 1500
+      - Index: 3
+        Item: Zelunium
+        Rate: 200
+      - Index: 4
+        Item: Etel_Dust
+        Rate: 875
+      - Index: 5
+        Item: Yorscalp_Symbol
+        Rate: 2250
+      - Index: 6
+        Item: Yorscalp_Spirit
+        Rate: 4000
+    SpecificDrops:
+      - Monster: EP21_B_YORTUS_B_H
+        Drops:
+          - Index: 0
+            Item: Yorscalp_Serpent
+            Rate: 100000

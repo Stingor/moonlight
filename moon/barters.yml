@@ -4427,7 +4427,7 @@ Body:
           - Index: 2
             Item: Yorscalp_Symbol
             Amount: 30
-  # Episode 21 : 30 fragments contre la carte de heros (hayakawakaki), Nadoyo (Doram) retire
+  # Episode 21 : 5 fragments contre la carte de heros (30 dans la source, choix du joueur), Nadoyo (Doram) retire
   - Name: EP21_STORE5
     Items:
       - Index: 0
@@ -4435,100 +4435,100 @@ Body:
         RequiredItems:
           - Index: 0
             Item: Tris_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 1
         Item: Tan_Card
         RequiredItems:
           - Index: 0
             Item: Tan_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 2
         Item: W_Lugenburg_Card
         RequiredItems:
           - Index: 0
             Item: W_Lugenburg_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 3
         Item: R_Lugenburg_Card
         RequiredItems:
           - Index: 0
             Item: R_Lugenburg_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 4
         Item: Ivan_Card
         RequiredItems:
           - Index: 0
             Item: Ivan_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 5
         Item: Lalaila_Card
         RequiredItems:
           - Index: 0
             Item: Lalaila_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 6
         Item: Richard_Card
         RequiredItems:
           - Index: 0
             Item: Richard_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 7
         Item: Valdaris_Card
         RequiredItems:
           - Index: 0
             Item: Valdaris_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 8
         Item: Aurelie_Card
         RequiredItems:
           - Index: 0
             Item: Aurelie_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 9
         Item: Heine_Card
         RequiredItems:
           - Index: 0
             Item: Heine_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 10
         Item: Epesto_Card
         RequiredItems:
           - Index: 0
             Item: Epesto_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 11
         Item: Maristella_Card
         RequiredItems:
           - Index: 0
             Item: Maristella_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 12
         Item: Yohan_Card
         RequiredItems:
           - Index: 0
             Item: Yohan_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 13
         Item: Gunter_Card
         RequiredItems:
           - Index: 0
             Item: Gunter_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 14
         Item: Galaxia_Card
         RequiredItems:
           - Index: 0
             Item: Galaxia_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 15
         Item: Iana_Card
         RequiredItems:
           - Index: 0
             Item: Iana_Card_Fragment
-            Amount: 30
+            Amount: 5
       - Index: 16
         Item: Lee_Card
         RequiredItems:
           - Index: 0
             Item: Lee_Card_Fragment
-            Amount: 30
+            Amount: 5
