@@ -8,7 +8,10 @@
 //= moon/mapflag/ ; le second #ep21_raise1_to_sklf1, en double.
 //= Corrige : Vellelopy -> Ep21_Vellelopy (objet 1001643) ;
 //= ET_PROFUSELY_SWAT -> ET_PROFUSELY_SWEAT ; symboles hors
-//= cp1252 (etoiles, notes) en * et ~.
+//= cp1252 (etoiles, notes) en * et ~ ; erasequest 12674 ->
+//= 12647, le delai de Final Battle normal, que rien n'effacait ;
+//= Final Battle(Hard) s'ouvre a qui a la reputation
+//= (hasUnlockedHard), et non a qui a acheve 12650, jamais achevee.
 //============================================================
 
 //===== rAthena Script ===========================================|
@@ -14276,7 +14279,7 @@ luna_sf2,260,46,4	script(CLOAKED)	Heine#md2	4_EP21_HEINE_TAB,{
 				.@cd += 1;
 			break;
 		case 2:
-			erasequest 12674;
+			erasequest 12647;
 			.@normal = true;
 			break;
 	}
@@ -14339,8 +14342,8 @@ luna_sf2,260,46,4	script(CLOAKED)	Heine#md2	4_EP21_HEINE_TAB,{
 		end;
 	}
 	if(instance_live_info(ILI_NAME,instance_id(IM_PARTY)) == "Final Battle(Hard)"){
-		if(isbegin_quest(12650) < 2){
-			mes "^0000ffPlease speak to me once the party leader has finished the preparation to enter.^000000";
+		if(!.@bool){
+			mes "^0000ffOnly those who earned 1,000 reputation points with each of the seven families can enter the Final Battle(Hard).^000000";
 			close;
 		}
 		select("Begin the Final Battle(Hard)");

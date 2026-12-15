@@ -4428,14 +4428,14 @@ Body:
     Targets:
       - Id: 1
         Count: 300
-        Location: jor_raise2
+        Location: jor_raise1
         MapName: Northern Raised Land
   - Id: 17778
     Title: Safe Escape Route 2
     Targets:
       - Id: 1
         Count: 300
-        Location: jor_raise1
+        Location: jor_raise2
         MapName: Southern Raised Land
   - Id: 17779
     Title: "Wait: Safe Escape Route 1"
