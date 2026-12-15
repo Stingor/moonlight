@@ -6100,11 +6100,21 @@ jor_albe,195,179,3	script	Nillem#ep21_rw04	4_M_NILLEM,{
 		.@md_name$ = "Mysterious Ghost Ship";
 		switch(select("Set Coordinates","Explore the Old Walter","Explore Later")){
 			case 1:
+				// La difficulté se choisit à la création et l'instance la garde ('hm) : un groupe
+				// qui a déjà son instance n'a plus rien à choisir.
+				.@hardmode = 1;
+				if(is_party_leader() == true && instance_id(IM_PARTY) == 0){
+					mes "[Nillem]";
+					.@hardmode = callfunc("hardmode_menu", "[Nillem]");
+					clear;
+				}
 				cutin "ep172_nillem04.png",0;
 				mes "[Nillem]";
 				mes "Okay* I already set the coordinates!";
 				mes "Just wait a moment, tell me to 'Explore the Old Walter' to proceed.";
-				.@id = instance_create(.@md_name$);
+				.@id = instance_create(.@md_name$, IM_PARTY, getcharid(1), .@hardmode);
+				if(.@id > 0 && .@hardmode > 1)
+					logmes "Création de l'instance: " + .@md_name$ + " niveau " + .@hardmode;
 				switch(.@id){
 					case -1:
 					case -2:
@@ -6250,11 +6260,21 @@ jor_albe,195,179,3	script	Nillem#ep21_rw04	4_M_NILLEM,{
 	.@md_name$ = "Mysterious Ghost Ship";
 	switch(select("Set Coordinates","Explore the Old Walter","Explore Later")){
 		case 1:
+			// La difficulté se choisit à la création et l'instance la garde ('hm) : un groupe
+			// qui a déjà son instance n'a plus rien à choisir.
+			.@hardmode = 1;
+			if(is_party_leader() == true && instance_id(IM_PARTY) == 0){
+				mes "[Nillem]";
+				.@hardmode = callfunc("hardmode_menu", "[Nillem]");
+				clear;
+			}
 			cutin "ep172_nillem04.png",0;
 			mes "[Nillem]";
 			mes "Okay* I already set the coordinates!";
 			mes "Just wait a moment, tell me to 'Explore the Old Walter' to proceed.";
-			.@id = instance_create(.@md_name$);
+			.@id = instance_create(.@md_name$, IM_PARTY, getcharid(1), .@hardmode);
+			if(.@id > 0 && .@hardmode > 1)
+				logmes "Création de l'instance: " + .@md_name$ + " niveau " + .@hardmode;
 			switch(.@id){
 				case -1:
 				case -2:
@@ -14322,9 +14342,21 @@ luna_sf2,260,46,4	script(CLOAKED)	Heine#md2	4_EP21_HEINE_TAB,{
 			.@md_name$ = "Final Battle(Normal)";
 		else
 			.@md_name$ = "Final Battle(Hard)";
-		if(instance_create(.@md_name$) == -3)
+		// La difficulté Moonlight N s'ajoute au mode de l'instance. Elle se choisit à la création
+		// et l'instance la garde ('hm).
+		// hardmode_menu commence par un clear, qui exige un dialogue déjà ouvert.
+		mes "[Heine]";
+		.@hardmode = callfunc("hardmode_menu", "[Heine]");
+		clear;
+		.@id = instance_create(.@md_name$, IM_PARTY, getcharid(1), .@hardmode);
+		if(.@id < 1){
 			instance_warning(2,.@md_name$);
-		end;
+			close;
+		}
+		if(.@hardmode > 1)
+			logmes "Création de l'instance: " + .@md_name$ + " niveau " + .@hardmode;
+		mes "^0000ffThe way to the Final Battle will open shortly.^000000";
+		close;
 	}
 	if(instance_live_info(ILI_NAME,instance_id(IM_PARTY)) != "Final Battle(Normal)" && instance_live_info(ILI_NAME,instance_id(IM_PARTY)) != "Final Battle(Hard)"){
 		mes "^0000ffPlease speak to me once the party leader has finished the preparation to enter.^000000";

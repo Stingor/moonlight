@@ -10,6 +10,7 @@
 
 OnInstanceInit:
 	set_instance_var("map$", instance_mapname("1@wtgs"));
+	setmapflag instance_mapname("1@wtgs"),mf_bexp,('hm * 100);	// difficulté N : expérience de base x N
 	set_instance_var("mps", 0);
 	set_instance_var("event_control", 0);
 	set_instance_var("summon", 0);
@@ -161,7 +162,7 @@ OnSummon:
 			break;
 	}
 	for(.@i = 0; .@i < getarraysize(.@mob$); .@i += 4)
-		monster .@map$,atoi(.@mob$[.@i]),atoi(.@mob$[.@i+1]),.@mob$[.@i+3],atoi(.@mob$[.@i+2]),1,.@event$;
+		mobhm('hm,0,.@map$,atoi(.@mob$[.@i]),atoi(.@mob$[.@i+1]),.@mob$[.@i+3],atoi(.@mob$[.@i+2]),1,.@event$);
 end;
 
 OnMobKill:
@@ -194,7 +195,7 @@ OnBossSummon:
 	if(get_instance_var("daily") != true)
 		monster get_instance_var("map$"),170,25,"Ghostship Captain",22370,1,instance_npcname(strnpcinfo(0)) + "::OnBossKill";
 	else
-		monster get_instance_var("map$"),170,25,"Ghostship Captain",22372,1,instance_npcname(strnpcinfo(0)) + "::OnBossKill";
+		mobhm('hm,0,get_instance_var("map$"),170,25,"Ghostship Captain",22372,1,instance_npcname(strnpcinfo(0)) + "::OnBossKill");
 end;
 
 OnBossKill:
@@ -1469,6 +1470,15 @@ end;
 			completequest 16825;
 			getitem "EP21_Wigner_Ticket",10;
 			add_reputation_points(13,5);
+			if ('hm > 1) {
+				// La difficulté N porte à N fois les tickets de la remise et y ajoute N millions
+				// de zeny et, dès 7, un Mystical Card Album. La quête s'efface à cette même remise :
+				// la récompense ne se touche qu'une fois.
+				setarray .@item$[0], 1001618, 12246;	// Ep21_Wigner_Ticket, Magic_Card_Album
+				setarray .@amount$[0], 10*('hm-1), ('hm >= 7?1:0);
+				logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
+				callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
+			}
 		}
 		close2;
 		cutin "",255;
@@ -1493,6 +1503,15 @@ end;
 			erasequest 16826;
 		getitem "EP21_Wigner_Ticket",10;
 		add_reputation_points(13,5);
+		if ('hm > 1) {
+			// La difficulté N porte à N fois les tickets de la remise et y ajoute N millions
+			// de zeny et, dès 7, un Mystical Card Album. La quête s'efface à cette même remise :
+			// la récompense ne se touche qu'une fois.
+			setarray .@item$[0], 1001618, 12246;	// Ep21_Wigner_Ticket, Magic_Card_Album
+			setarray .@amount$[0], 10*('hm-1), ('hm >= 7?1:0);
+			logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
+			callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
+		}
 		close;
 	}
 	cutin "ep21_maristella01.png",1;

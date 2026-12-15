@@ -7,6 +7,7 @@
 //= hors des fenetres d'etourdissement, pleins degats dedans,
 //= PV kRO divises par sa part de degats (choix du joueur,
 //= 2026-12-15) ; sans UMOB_RES ni UMOB_MRES.
+//= Hard mode Moonlight ('hm) dans les combats à refaire.
 //============================================================
 
 //===== rAthena Script ===========================================|
@@ -23,6 +24,7 @@
 
 OnInstanceInit:
 	set_instance_var("map$", instance_mapname("1@ep21b"));
+	setmapflag instance_mapname("1@ep21b"),mf_bexp,('hm * 100);	// difficulté N : expérience de base x N
 	set_instance_var("fb", 0);
 	set_instance_var("event_control", 0);
 	set_instance_var("control$",instance_npcname(strnpcinfo(0)));
@@ -1055,9 +1057,10 @@ OnSummon:
 	sleep 200;
 	mapwarp get_instance_var("map$"),get_instance_var("map$"),98,165;
 	instance_enable("Tan#r_1",false);
-	monster get_instance_var("map$"),169,28,"Devoured Tan",22373,1,instance_npcname(strnpcinfo(0)) + "::OnBossKill";
-	set_instance_var("gid",$@mobid[0]);
-	getunitdata $@mobid[0],.@data;
+	.@gid = mobhm('hm,0,get_instance_var("map$"),169,28,"Devoured Tan",22373,1,instance_npcname(strnpcinfo(0)) + "::OnBossKill");
+	set_instance_var("gid",.@gid);
+	// Lues après mobhm : les PV, les stats et le mode qui suivent partent de la difficulté.
+	getunitdata .@gid,.@data;
 	set_instance_var("fbd",2);
 	// Moonlight : sans DamageTaken, Tan devorant est invulnerable hors des fenetres d'etourdissement
 	// (modes Ignore*, 1 degat par coup) et prend tous les degats dedans. Ses PV valent ceux de kRO divises
@@ -1068,19 +1071,22 @@ OnSummon:
 		case 2: .@hp = .@base * 3754; break;
 		default: .@hp = .@base * 7508; break;
 	}
-	setunitdata $@mobid[0],UMOB_MAXHP,.@hp;
-	setunitdata $@mobid[0],UMOB_HP,.@hp;
+	// Le serveur tient les PV sur 32 bits non signés : au-delà ils repartiraient de zéro.
+	// Borne atteinte dès la difficulté 5 en normal, 3 en difficile.
+	.@hp = min(.@hp,4000000000);
+	setunitdata .@gid,UMOB_MAXHP,.@hp;
+	setunitdata .@gid,UMOB_HP,.@hp;
 	set_instance_var("tan_mode",.@data[UMOB_MODE]);
-	setunitdata $@mobid[0],UMOB_MODE,.@data[UMOB_MODE]|MD_IGNOREMELEE|MD_IGNOREMAGIC|MD_IGNORERANGED|MD_IGNOREMISC;
+	setunitdata .@gid,UMOB_MODE,.@data[UMOB_MODE]|MD_IGNOREMELEE|MD_IGNOREMAGIC|MD_IGNORERANGED|MD_IGNOREMISC;
 	switch(get_instance_var("dmode")){
 		case 2:
 			for(.@i = UMOB_STR; .@i < UMOB_LUK; .@i++)
-				setunitdata $@mobid[0],.@i,.@data[.@i] + 50;
+				setunitdata .@gid,.@i,.@data[.@i] + 50;
 			break;
 			
 		case 3:
 			for(.@i = UMOB_STR; .@i < UMOB_LUK; .@i++)
-				setunitdata $@mobid[0],.@i,.@data[.@i] + 100;
+				setunitdata .@gid,.@i,.@data[.@i] + 100;
 	}
 	sleep 3000;
 	instance_event(strnpcinfo(0),"OnSkill",false);
@@ -1102,8 +1108,8 @@ OnSkill:
 	Safeskill("HP_ASSUMPTIO",5);
 	sleep 100;
 	Safeskill("AB_PRAEFATIO",5);
-	sleep 100;
-	Safeskill("AB_RENOVATIO",5);
+	// Pas d'AB_RENOVATIO, que la source lance ici : il rend 9 % des PV max toutes les 5 s, soit
+	// l'essentiel de la barre entre deux fenêtres, les seules où Tan prend des dégâts.
 end;
 
 OnSummonBomb:
@@ -1259,6 +1265,15 @@ end;
 			if(checkquest(12649) == 1){
 				erasequest 12649;
 				getitem "EP21_Wigner_Ticket",10;
+				if ('hm > 1) {
+					// La difficulté N porte à N fois les tickets de la remise et y ajoute N millions
+					// de zeny et, dès 7, un Mystical Card Album. La quête s'efface à cette même remise :
+					// la récompense ne se touche qu'une fois.
+					setarray .@item$[0], 1001618, 12246;	// Ep21_Wigner_Ticket, Magic_Card_Album
+					setarray .@amount$[0], 10*('hm-1), ('hm >= 7?1:0);
+					logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
+					callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
+				}
 			}
 			break;
 		
@@ -1266,6 +1281,15 @@ end;
 			if(checkquest(12650) == 1){
 				erasequest 12650;
 				getitem "EP21_Wigner_Ticket",10;
+				if ('hm > 1) {
+					// La difficulté N porte à N fois les tickets de la remise et y ajoute N millions
+					// de zeny et, dès 7, un Mystical Card Album. La quête s'efface à cette même remise :
+					// la récompense ne se touche qu'une fois.
+					setarray .@item$[0], 1001618, 12246;	// Ep21_Wigner_Ticket, Magic_Card_Album
+					setarray .@amount$[0], 10*('hm-1), ('hm >= 7?1:0);
+					logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
+					callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
+				}
 			}
 			break;
 			
@@ -1273,6 +1297,15 @@ end;
 			if(checkquest(12651) == 1){
 				erasequest 12651;
 				getitem "EP21_Wigner_Ticket",50;
+				if ('hm > 1) {
+					// La difficulté N porte à N fois les tickets de la remise et y ajoute N millions
+					// de zeny et, dès 7, un Mystical Card Album. La quête s'efface à cette même remise :
+					// la récompense ne se touche qu'une fois.
+					setarray .@item$[0], 1001618, 12246;	// Ep21_Wigner_Ticket, Magic_Card_Album
+					setarray .@amount$[0], 50*('hm-1), ('hm >= 7?1:0);
+					logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
+					callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
+				}
 			}
 			break;			
 	}
