@@ -5240,6 +5240,9 @@ BUILDIN_FUNC(menu)
 	{// Cancel was pressed
 		sd->state.menu_or_input = 0;
 		st->state = END;
+		// [Stingor] Le script s'arrete ici : son `cutin "",255` ne sera jamais
+		// atteint, l'illustration part donc avec le dialogue.
+		clif_cutin( *sd, "", 255 );
 	}
 	else
 	{// goto target label
@@ -5339,6 +5342,9 @@ BUILDIN_FUNC(select)
 	} else if( sd->npc_menu == 0xff ) {// Cancel was pressed
 		sd->state.menu_or_input = 0;
 		st->state = END;
+		// [Stingor] Le script s'arrete ici : son `cutin "",255` ne sera jamais
+		// atteint, l'illustration part donc avec le dialogue.
+		clif_cutin( *sd, "", 255 );
 	} else {// return selected option
 		int32 menu = 0;
 
