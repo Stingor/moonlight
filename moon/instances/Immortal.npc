@@ -102,6 +102,8 @@ jor_twig,114,147,4	script	Branches of the World Tree#ls	CLEAR_NPC,{
 		// La difficulté Moonlight N s'ajoute au mode de l'instance, normal ou difficile. Elle se
 		// choisit à la création et l'instance la garde ('hm) : un groupe qui a déjà son instance
 		// n'a plus rien à choisir.
+		// hardmode_menu commence par un clear, qui exige un dialogue déjà ouvert.
+		mes "[Branches of the World Tree]";
 		.@hardmode = callfunc("hardmode_menu", "[Branches of the World Tree]");
 		clear;
 		mes "^0000ffThe Branches of the World Tree begin to stir. The way will open shortly.^000000";
@@ -922,7 +924,13 @@ S_Skills:
 		}
 		.@alive_count = getarraysize(.@alive_gids);
 		if (.@alive_count > 0) {
-			getmapxy .@target_map$, .@target_x, .@target_y, BL_PC, .@alive_gids[rand(.@alive_count)];
+			// rand(1) est une erreur qui arrête le script, donc le minuteur de la Vision :
+			// un seul joueur vivant se prend directement.
+			if (.@alive_count > 1)
+				.@target = rand(.@alive_count);
+			else
+				.@target = 0;
+			getmapxy .@target_map$, .@target_x, .@target_y, BL_PC, .@alive_gids[.@target];
 			unitskillusepos 'vision_gid,"NPC_SEEDTRAP", 'trap_vision_level['game_mode], .@target_x, .@target_y, -50, false, 0, true;
 		}
 	}

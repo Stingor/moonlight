@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <cinttypes>
 #include <ctime>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -54,6 +55,9 @@ struct s_dps_segment {
 	uint32 base_level = 0;
 	uint32 job_level = 0;
 	uint16 map_index = 0;
+	// Relevé à l'ouverture : la carte d'une instance peut être détruite avant que
+	// le combat soit écrit, et son index n'a alors plus de nom.
+	std::string map_name;
 	bool in_party = false;
 	time_t started_at_utc = 0;
 	t_tick first_hit_tick = 0;
@@ -103,7 +107,7 @@ void dps_log_append_row(StringBuf& buf, const s_dps_segment& segment) {
 		", %u, %u, %u, %u, %u, %" PRId64 ")",
 		static_cast<int64>(segment.started_at_utc), static_cast<int64>(duration_ms), segment.char_id,
 		segment.account_id, static_cast<uint32>(segment.job_id), segment.base_level, segment.job_level,
-		mapindex_id2name(segment.map_index), segment.in_party ? 1u : 0u, segment.damage, segment.hp_removed,
+		segment.map_name.c_str(), segment.in_party ? 1u : 0u, segment.damage, segment.hp_removed,
 		segment.companion_damage, segment.hits, static_cast<uint32>(segment.target_block_ids.size()),
 		main_mob_id, segment.hit_mvp ? 1u : 0u, static_cast<uint32>(top_skill_id),
 		top_skill_damage);
@@ -153,6 +157,7 @@ void dps_log_open(s_dps_segment& segment, const map_session_data& sd, t_tick now
 	segment.base_level = sd.status.base_level;
 	segment.job_level = sd.status.job_level;
 	segment.map_index = sd.mapindex;
+	segment.map_name = mapindex_id2name(sd.mapindex);
 	segment.in_party = sd.status.party_id != 0;
 	segment.started_at_utc = std::time(nullptr);
 	segment.first_hit_tick = now;
