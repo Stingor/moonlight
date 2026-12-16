@@ -1530,11 +1530,11 @@ jor_mbase,56,152,3	script(CLOAKED)	Tris#ep21_pn_tris01	4_EP21_TRIS,{
 		mes "[Freyja Follower]";
 		mes "No! We have nothing more to say. Handle everything yourselves!";
 		next;
-		cloaknpc("Freyja Follower#ep21_pr",true,getcharid(0));
-		cloaknpc("Freyja Follower#ep21_pr",true,getcharid(0));
-		cloaknpc("Freyja Follower#ep21_pr",true,getcharid(0));
-		cloaknpc("Freyja Follower#ep21_pr",true,getcharid(0));
-		cloaknpc("Freyja Follower#ep21_pr",true,getcharid(0));
+		cloaknpc("Freyja Follower#ep21_pr_0",true,getcharid(0));
+		cloaknpc("Freyja Follower#ep21_pr_1",true,getcharid(0));
+		cloaknpc("Freyja Follower#ep21_pr_2",true,getcharid(0));
+		cloaknpc("Freyja Follower#ep21_pr_3",true,getcharid(0));
+		cloaknpc("Freyja Follower#ep21_pr_4",true,getcharid(0));
 		cutin "ep21_tris02.png",2;
 		mes "[Tris]";
 		mes "...I don't think we should just let them go.";
@@ -3492,7 +3492,7 @@ OnInit:
 end;	
 }
 
-mbase_in,289,124,3	duplicate(dummynpc)	???#ep21_valdaris	4_EP21_VALDARIS
+mbase_in,289,124,3	duplicate(dummynpc)	???#ep21_Valdaris	4_EP21_VALDARIS
 
 mbase_in,289,120,5	duplicate(dummynpc2)	Mercenary Member#ep21_mercgroup1	4_EP21_SOLDIER_A
 mbase_in,299,119,3	duplicate(dummynpc2)	Mercenary Member#ep21_mercgroup2	4_EP21_SOLDIER_A
@@ -4461,14 +4461,14 @@ mbase_in,166,124,3	script(CLOAKED)	Lee#ep21_richardroom	4_EP21_LEE,{
 		cutin "ep21_richard02.png",0;
 		mes "[Richard]";
 		mes "<FONT SIZE = 14><B>Don't you like it?</B></FONT>";
-		emotion ET_HUK,getnpcid(0,"Valdaris#ep21_richard");;
+		emotion ET_HUK,getnpcid(0,"Valdaris#ep21_richardroom");;
 		emotion ET_HUK,getcharid(3);
 		next;
 		cutin "ep21_valdaris03.png",2;
 		mes "[Laura Valdaris]";
 		mes "<FONT SIZE = 14><B>What?</B></FONT>";
 		mes "Well, it's well illustrated, but…";
-		npctalk "Laura Valdaris : Are you serious?","Valdaris#ep21_richard",bc_self;
+		npctalk "Laura Valdaris : Are you serious?","Valdaris#ep21_richardroom",bc_self;
 		next;
 		cutin "ep21_richard02.png",0;
 		mes "[Richard]";
@@ -4603,8 +4603,8 @@ mbase_in,166,124,3	script(CLOAKED)	Lee#ep21_richardroom	4_EP21_LEE,{
 		cutin "ep21_richard03.png",0;
 		mes "[Richard]";
 		mes "<FONT SIZE = 16><B>You traitors!!!</B></FONT>";
-		emotion ET_OTL,getnpcid(0,"Richard#ep21_richard");
-		npctalk "Richard : Help me!!!","Richard#ep21_richard",bc_self;
+		emotion ET_OTL,getnpcid(0,"Richard#ep21_richardroom");
+		npctalk "Richard : Help me!!!","Richard#ep21_richardroom",bc_self;
 		completequest 24015;
 		setquest 24016;
 		questinfo_refresh;
@@ -4819,7 +4819,7 @@ mbase_in,167,79,3	script	Lee#ep21_galaxiaroom	4_EP21_LEE,{
 		mes "[Lee]";
 		mes "Oh~";
 		mes "I heard that she carried me while she had a ballista bolt stuck on her, maybe?";
-		npctalk "Lee : I don't really know, I lost consciousness.","Lee#ep21_galaxia",bc_self;
+		npctalk "Lee : I don't really know, I lost consciousness.","Lee#ep21_galaxiaroom",bc_self;
 		next;
 		cutin "ep21_galaxia02.png",2;
 		mes "[Galaxia Nerius]";
@@ -5811,7 +5811,7 @@ jor_albe,239,115,3	script(CLOAKED)	Yohan#ep21_rw01	4_EP21_YOHAN,{
 			setquest 16809;
 			cloaknpc("Pile of Dirt#ep21_rw01",false,getcharid(0));
 			cloaknpc("Pile of Dirt#ep21_rw02",false,getcharid(0));
-			cloaknpc("Pile of Dirt#ep21_rw02",false,getcharid(0));
+			cloaknpc("Pile of Dirt#ep21_rw03",false,getcharid(0));
 			cloaknpc("Pile of Dirt#ep21_rw04",false,getcharid(0));
 			close3;
 		}
