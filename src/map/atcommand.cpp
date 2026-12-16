@@ -7637,22 +7637,24 @@ ACMD_FUNC(autoloottype)
 
 /*==========================================
  * It is made to rain.
- * No longer available, keeping here just in case it's back someday. [Ind]
+ * The rain itself is drawn by moonclient, which reads EF_RAIN as the weather
+ * of the map and not as an effect carried by the player.
  *------------------------------------------*/
-//ACMD_FUNC(rain)
-//{
-//	nullpo_retr(-1, sd);
-//	if (map_getmapflag(sd->m, MF_RAIN)) {
-//		map_setmapflag(sd->m, MF_RAIN, false);
-//		clif_weather(sd->m);
-//		clif_displaymessage(fd, msg_txt(sd,1201)); // The rain has stopped.
-//	} else {
-//		map_setmapflag(sd->m, MF_RAIN, true);
-//		clif_weather(sd->m);
-//		clif_displaymessage(fd, msg_txt(sd,1202)); // It has started to rain.
-//	}
-//	return 0;
-//}
+ACMD_FUNC(rain)
+{
+	nullpo_retr(-1, sd);
+	if (map_getmapflag(sd->m, MF_RAIN)) {
+		map_setmapflag(sd->m, MF_RAIN, false);
+		clif_weather_toggle(sd->m, EF_RAIN, false);
+		clif_displaymessage(fd, msg_txt(sd,1201)); // The rain has stopped.
+	} else {
+		map_setmapflag(sd->m, MF_RAIN, true);
+		clif_weather_toggle(sd->m, EF_RAIN, true);
+		clif_displaymessage(fd, msg_txt(sd,1202)); // It has started to rain.
+	}
+
+	return 0;
+}
 
 /*==========================================
  * It is made to snow.
@@ -7796,7 +7798,7 @@ ACMD_FUNC(clearweather)
 {
 	nullpo_retr(-1, sd);
 
-	//map_setmapflag(sd->m, MF_RAIN, false); // No longer available, keeping here just in case it's back someday. [Ind]
+	map_setmapflag(sd->m, MF_RAIN, false);
 	map_setmapflag(sd->m, MF_SNOW, false);
 	map_setmapflag(sd->m, MF_SAKURA, false);
 	map_setmapflag(sd->m, MF_CLOUDS, false);
@@ -7804,6 +7806,7 @@ ACMD_FUNC(clearweather)
 	map_setmapflag(sd->m, MF_FOG, false);
 	map_setmapflag(sd->m, MF_FIREWORKS, false);
 	map_setmapflag(sd->m, MF_LEAVES, false);
+	clif_weather_toggle(sd->m, EF_RAIN, false);
 	clif_weather_toggle(sd->m, EF_SNOW, false);
 	clif_weather_toggle(sd->m, EF_SAKURA, false);
 	clif_weather_toggle(sd->m, EF_CLOUD3, false);
@@ -12265,6 +12268,7 @@ void atcommand_basecommands(void) {
 		ACMD_DEF(displayskill),
 		ACMD_DEF(displayskillcast),
 		ACMD_DEF(displayskillunit),
+		ACMD_DEF(rain),
 		ACMD_DEF(snow),
 		ACMD_DEF(sakura),
 		ACMD_DEF(clouds),

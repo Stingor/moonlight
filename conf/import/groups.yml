@@ -240,6 +240,7 @@ Body:
       cleanmap: true
       charcommands: true
       sakura: true
+      rain: true
       snow: true
       day: true
       night: true

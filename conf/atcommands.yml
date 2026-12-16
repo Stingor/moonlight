@@ -1340,6 +1340,9 @@ Body:
     Help: |
       Params: <charname>
       Spawns a supportive clone of the given player that follows the creator around.
+  - Command: rain
+    Help: |
+      Toggles the rain on the current map.
   - Command: snow
     Help: |
       Makes all maps to have the snow weather effect.
