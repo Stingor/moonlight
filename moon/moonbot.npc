@@ -806,7 +806,7 @@ OnInit:
 	.pvp_lose$[5] = "Bravo. Tu as battu un NPC. Mets ça sur ton CV.";
 	.pvp_lose$[6] = "C'est bon, range ta joie. La prochaine fois je suis sérieux.";
 	.pvp_lose$[7] = "Dix points bien mérités... à une chance près. Savoure, ça durera pas.";
-	defpattern 2, "(?i)([^:]+) *: *(.*sting.*)", "L_chat";
+	defpattern 2, "(?i)([^:]+) *: *(.*(?:sting|\\bbot\\b).*)", "L_chat";
 	defpattern 2, "([^:]+) *: *(².*)", "L_chat";
 	$sting_dbg_forcepvp  = 0;  // flag debug GM : force declenchement event PvP
 	// [Persist] Restauration des cooldowns apres reload ou redemarrage

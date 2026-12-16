@@ -2451,6 +2451,11 @@ def _write_discord_relay(conn, author: str, content: str, rich=None):
         print(f"[Discord] relay ERREUR : {e}", file=sys.stderr)
 
 
+# Ce qui appelle le bot : « sting » où qu'il soit, « bot » en mot entier (ni
+# « bottes » ni « robot »). Même règle en jeu : defpattern de moon/moonbot.npc.
+_BOT_CALLED_RE = re.compile(r"sting|\bbot\b", re.IGNORECASE)
+
+
 def _discord_poll(conn):
     """Lit les nouveaux messages du channel Discord et les traite via Sting-Bot."""
     global _discord_last_msg_id, _discord_last_poll
@@ -2532,7 +2537,6 @@ def _discord_poll(conn):
             continue
 
         # Strip bot prefix before relay so ² alone or ²<space> sends nothing
-        content_low = content.lower()
         is_bot_cmd  = content.startswith('²')
         if not content:
             continue
@@ -2547,8 +2551,8 @@ def _discord_poll(conn):
         })
 
         _log_discord_chat(conn, f"(Discord){player}", content)
-        # Bot processing : seulement si le message mentionne sting ou a le préfixe ²
-        if not is_bot_cmd and 'sting' not in content_low:
+        # On parle au bot en le nommant, ou avec le préfixe ².
+        if not is_bot_cmd and not _BOT_CALLED_RE.search(content):
             continue
         print(f"[Discord] <- {player!r}: {content[:60]!r}", file=sys.stderr)
         response = get_response(player, content, conn, player_ctx="discord")
