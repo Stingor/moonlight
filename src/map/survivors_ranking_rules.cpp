@@ -479,6 +479,13 @@ constexpr uint16 RULESET_15_CLASSES[] = { 1, 2, 3, 4, 5, 6 };
 // boss, ni l'XP ne changent : il reprend toutes les bornes du ruleset 15.
 constexpr uint16 RULESET_16 = 16;
 
+// ── LE RULESET 17 ─────────────────────────────────────────────────────────
+// LA NUIT SANS FIN : une partie gagnée peut continuer, et sa suite a son tableau.
+// La partie, elle, finit au même pas qu'avant : elle reprend toutes les bornes du
+// ruleset 16. La Nuit se clôt au plus tard une demi-heure après la victoire.
+constexpr uint16 RULESET_17 = 17;
+constexpr uint32 RULESET_17_NIGHT_MS = 30 * MINUTE_MS;
+
 // Le journal d'une partie : inconnu des versions d'avant le ruleset 11, exigé
 // depuis.
 constexpr bool JOURNAL_NOT_SENT = false;
@@ -571,6 +578,13 @@ constexpr s_survivors_ruleset RULESETS[] = {
 	  RULESET_6_RUN_MS, RULESET_6_OVERTIME_MS,
 	  RULESET_6_EXP_CURVE, std::size(RULESET_6_EXP_CURVE),
 	  RULESET_6_KILLS_PER_SECOND, RULESET_6_EXP_GAIN_PCT, JOURNAL_REQUIRED },
+	{ RULESET_17,
+	  RULESET_14_ARENAS, std::size(RULESET_14_ARENAS),
+	  RULESET_15_CLASSES, std::size(RULESET_15_CLASSES),
+	  RULESET_6_RUN_MS, RULESET_6_OVERTIME_MS,
+	  RULESET_6_EXP_CURVE, std::size(RULESET_6_EXP_CURVE),
+	  RULESET_6_KILLS_PER_SECOND, RULESET_6_EXP_GAIN_PCT, JOURNAL_REQUIRED,
+	  RULESET_17_NIGHT_MS },
 };
 
 constexpr uint64 SCORE_PER_SECOND = 10;
@@ -669,7 +683,9 @@ const s_survivors_ruleset* survivors_find_ruleset(uint16 ruleset) {
 }
 
 bool survivors_board_known(const s_survivors_ruleset& rules, uint16 arena_id, uint16 class_id, uint8 board) {
-	return (board == SURVIVORS_BOARD_RANKED || board == SURVIVORS_BOARD_CHALLENGE)
+	const bool known = board == SURVIVORS_BOARD_RANKED || board == SURVIVORS_BOARD_CHALLENGE
+		|| (board == SURVIVORS_BOARD_NIGHT && rules.night_ms != 0);
+	return known
 		&& find_arena(rules, arena_id) != nullptr
 		&& contains(rules.class_ids, rules.class_count, class_id);
 }
@@ -721,6 +737,26 @@ bool survivors_plausible(const s_survivors_ruleset& rules, uint16 arena_id, cons
 	if (run.outcome == SURVIVORS_OUTCOME_VICTORY && (!final_met || run.boss_kills == 0))
 		return false;
 	return true;
+}
+
+bool survivors_night_plausible(const s_survivors_ruleset& rules, const s_survivors_components& won, const s_survivors_components& run, int64 elapsed_s) {
+	if (won.outcome != SURVIVORS_OUTCOME_VICTORY || run.outcome != SURVIVORS_OUTCOME_VICTORY)
+		return false;
+	if (run.survived_steps <= won.survived_steps)
+		return false;
+	const uint64 night_steps = run.survived_steps - won.survived_steps;
+	if (night_steps > uint64{ rules.night_ms } / SURVIVORS_MS_PER_STEP + SURVIVORS_STEPS_SLACK)
+		return false;
+	const uint64 survived_seconds = run.survived_steps / SURVIVORS_STEPS_PER_SECOND;
+	if (static_cast<int64>(survived_seconds) > elapsed_s + SURVIVORS_DURATION_SLACK_S)
+		return false;
+	if (run.kills < won.kills || run.kill_points < won.kill_points || run.boss_kills < won.boss_kills || run.level < won.level)
+		return false;
+	return run.boss_kills <= run.kills && run.kills <= uint64{ rules.most_kills_per_second } * (survived_seconds + 1);
+}
+
+uint64 survivors_night_score(const s_survivors_components& won, const s_survivors_components& run) {
+	return run.survived_steps > won.survived_steps ? run.survived_steps - won.survived_steps : 0;
 }
 
 // ── LES ABRIS : où une partie classée peut partir ───────────────────────────

@@ -24,6 +24,7 @@
 enum e_survivors_board : uint8 {
 	SURVIVORS_BOARD_RANKED    = 0, ///< partie classée : graine tirée par le serveur
 	SURVIVORS_BOARD_CHALLENGE = 1, ///< défi de la semaine : graine de la semaine ISO
+	SURVIVORS_BOARD_NIGHT     = 2, ///< Nuit sans fin : la suite d'une partie classée gagnée, rangée à son temps
 };
 
 // Les issues qu'END porte : la valeur numérique de SurvivorsOutcome du client.
@@ -110,6 +111,7 @@ struct s_survivors_ruleset {
 	uint32 most_kills_per_second; ///< les tués au plus, par seconde survécue entamée
 	uint32 most_exp_gain_pct;     ///< la majoration d'XP au plus, en % (100 : aucune)
 	bool journal_required;        ///< une partie se refuse sans son journal entier (CZ 0x0F52)
+	uint32 night_ms = 0;          ///< la plus longue Nuit après la victoire ; 0 : la version n'en a pas
 };
 
 // Les versions classées, bornes comprises : celles que ZC 0x0F53 annonce.
@@ -137,6 +139,16 @@ static constexpr int64 SURVIVORS_DURATION_SLACK_S = 5;
 // survie qui a tenu run_ms ; une victoire dont le boss final a paru et compte
 // parmi les boss tués.
 bool survivors_plausible(const s_survivors_ruleset& rules, uint16 arena_id, const s_survivors_components& run, int64 elapsed_s);
+
+// VRAI SI LA NUIT `run` PROLONGE LA VICTOIRE `won`, déjà acceptée, sous `rules`,
+// `elapsed_s` secondes après l'heure de leur jeton commun. Les deux portent les
+// composantes de la partie ENTIÈRE : la Nuit est une victoire, plus longue que la
+// sienne et d'au plus night_ms, sans rien perdre de ce qu'elle avait, dans le temps
+// écoulé et sous le débit de tués de la version. Ses boss, ses points et son niveau
+// n'ont pas d'autre borne : le rejeu de son journal les juge.
+bool survivors_night_plausible(const s_survivors_ruleset& rules, const s_survivors_components& won, const s_survivors_components& run, int64 elapsed_s);
+// LE SCORE D'UNE NUIT : son temps, en pas, compté depuis la victoire.
+uint64 survivors_night_score(const s_survivors_components& won, const s_survivors_components& run);
 
 // VRAI SI UNE PARTIE CLASSÉE PEUT PARTIR DE LA CARTE `map_name`, au-delà de
 // MF_TOWN : une carte qui a une fiche de ville chez moonclient, ou qu'il tient

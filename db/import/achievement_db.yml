@@ -3345,6 +3345,18 @@ Body:
     Group: Adventure
     Name: Grand Paladin
     Score: 50
+  - Id: 910080
+    Group: Adventure
+    Name: Veilleur de nuit
+    Score: 10
+  - Id: 910081
+    Group: Adventure
+    Name: Nuit blanche
+    Score: 20
+  - Id: 910082
+    Group: Adventure
+    Name: Jusqu'a l'aube
+    Score: 50
 # Succes Taming maison (2026-11-19) : un par familier capturable sans succes officiel,
 # reunis en six series sur le modele de 230100-230147.
   - Id: 900100

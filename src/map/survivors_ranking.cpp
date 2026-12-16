@@ -23,6 +23,13 @@
 // journal n'est pas arrivé entier. Le transfert en cours vit en mémoire, et la
 // déconnexion le jette : le client renvoie alors le journal entier.
 //
+// LA NUIT SANS FIN prolonge une partie classée GAGNÉE. Son jeton (BEGIN au tableau
+// 2) ne s'accorde qu'à la suite de l'END qui vient de faire accepter cette victoire,
+// une seule fois, pour la même version, la même arène et la même classe, et sous la
+// graine et l'heure de cette partie : c'est elle que son journal rejoue, en entier.
+// Son score est son temps, que ce fichier calcule depuis la victoire qu'il a gardée
+// en mémoire. Rien d'elle ne change la ligne de la victoire.
+//
 // Les parties acceptées vont dans `survivors_run`, le meilleur de chaque compte
 // par tableau dans `survivors_best` (sql-files/moonclient_survivors.sql). Un
 // tableau se désigne par la version de règles, l'arène, la classe, le genre et
@@ -110,6 +117,14 @@ struct s_survivors_character {
 	PACKET_ZC_MOONLIGHT_SURVIVORS_RESULT consumed_reply{};
 	uint32 journal_ticket = 0;  ///< le jeton que sert le transfert en cours
 	std::vector<uint8> journal; ///< ses octets reçus, dans l'ordre
+	// LA VICTOIRE CLASSÉE que le dernier END a fait accepter, tant qu'aucune Nuit ne
+	// l'a prolongée ; `won.survived_steps` à 0 : aucune.
+	s_survivors_components won;
+	s_survivors_board_key won_key;
+	uint64 won_seed = 0;
+	int64 won_issued_at = 0;
+	// La victoire que prolonge la Nuit du jeton OUVERT.
+	s_survivors_components night_from;
 };
 
 // Par char_id.
@@ -343,14 +358,21 @@ void clif_parse_moonlight_survivors_begin(int32 fd, map_session_data* sd) {
 	}
 
 	s_survivors_character& state = survivors_characters[sd->status.char_id];
+	const bool night = key.board == SURVIVORS_BOARD_NIGHT;
+	if (night && (state.won.survived_steps == 0 || state.won_key.ruleset != key.ruleset
+		|| state.won_key.arena != key.arena || state.won_key.class_id != key.class_id)) {
+		// Aucune victoire à prolonger : le jeton ouvert, s'il y en a un, reste le sien.
+		survivors_send_ticket(*sd, SURVIVORS_TICKET_UNKNOWN_RULES, 0, 0, 0);
+		return;
+	}
 	// Un numéro neuf, jamais 0, ni celui du jeton remplacé ni du dernier consommé :
 	// un END tardif de l'un ou de l'autre ne doit pas valoir pour celui-ci.
 	uint32 ticket = 0;
 	do {
 		ticket = rnd_value<uint32>(1, UINT32_MAX);
 	} while (ticket == state.ticket || ticket == state.consumed_ticket);
-	const int64 issued_at = survivors_now_utc();
-	uint64 seed = rnd_value<uint64>(1, UINT64_MAX);
+	const int64 issued_at = night ? state.won_issued_at : survivors_now_utc();
+	uint64 seed = night ? state.won_seed : rnd_value<uint64>(1, UINT64_MAX);
 	if (key.board == SURVIVORS_BOARD_CHALLENGE)
 		seed = survivors_seed_of_week(survivors_iso_week_of_utc(issued_at));
 	key.week = survivors_week_of(key.board, issued_at);
@@ -359,6 +381,9 @@ void clif_parse_moonlight_survivors_begin(int32 fd, map_session_data* sd) {
 	state.issued_at = issued_at;
 	state.seed      = seed;
 	state.key       = key;
+	// Une victoire n'ouvre qu'une Nuit, et une partie neuve oublie la précédente.
+	state.night_from = night ? state.won : s_survivors_components{};
+	state.won        = s_survivors_components{};
 	// Le journal du jeton remplacé ne servira plus.
 	survivors_drop_journal(state);
 	survivors_send_ticket(*sd, SURVIVORS_TICKET_GRANTED, ticket, seed, issued_at);
@@ -392,7 +417,8 @@ void clif_parse_moonlight_survivors_end(int32 fd, map_session_data* sd) {
 	run.boss_kills     = p->boss_kills;
 	run.level          = p->level;
 	run.outcome        = p->outcome;
-	const uint64 score = survivors_score(run);
+	const bool night = state.key.board == SURVIVORS_BOARD_NIGHT;
+	const uint64 score = night ? survivors_night_score(state.night_from, run) : survivors_score(run);
 	const s_survivors_ruleset* rules = survivors_find_ruleset(state.key.ruleset);
 
 	// END CLÔT LE TRANSFERT DU JOURNAL, quoi qu'il advienne de la partie. Entier,
@@ -411,7 +437,10 @@ void clif_parse_moonlight_survivors_end(int32 fd, map_session_data* sd) {
 		return;
 	}
 
-	const bool plausible = rules != nullptr && survivors_plausible(*rules, state.key.arena, run, now - state.issued_at);
+	const int64 elapsed_s = now - state.issued_at;
+	const bool plausible = rules != nullptr
+		&& (night ? survivors_night_plausible(*rules, state.night_from, run, elapsed_s)
+		          : survivors_plausible(*rules, state.key.arena, run, elapsed_s));
 
 	e_survivors_verdict verdict = SURVIVORS_VERDICT_IMPLAUSIBLE;
 	if (plausible) {
@@ -424,6 +453,13 @@ void clif_parse_moonlight_survivors_end(int32 fd, map_session_data* sd) {
 			return;
 		}
 		verdict = personal_best ? SURVIVORS_VERDICT_PERSONAL_BEST : SURVIVORS_VERDICT_ACCEPTED;
+		// Une victoire classée peut se prolonger dans la Nuit : ce qu'elle vaut se garde.
+		if (state.key.board == SURVIVORS_BOARD_RANKED && run.outcome == SURVIVORS_OUTCOME_VICTORY && rules->night_ms != 0) {
+			state.won           = run;
+			state.won_key       = state.key;
+			state.won_seed      = state.seed;
+			state.won_issued_at = state.issued_at;
+		}
 		// La guilde apprend un record battu en partie classée (survivors_presence.cpp).
 		if (personal_best && state.key.board == SURVIVORS_BOARD_RANKED)
 			survivors_presence_ranked_best(*sd, run.survived_steps);

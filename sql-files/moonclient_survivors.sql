@@ -13,13 +13,18 @@
 --   `arena`    : arene du catalogue du client.
 --   `class_id` : classe du mode, pas le job d'apparence.
 --   `board`    : 0 partie classee (graine tiree par le serveur), 1 defi de la
---                semaine (graine de la semaine ISO).
+--                semaine (graine de la semaine ISO), 2 Nuit sans fin.
 --   `week`     : annee ISO x 100 + semaine de l'heure du jeton en defi, 0 en
 --                partie classee.
 --
 -- L'identite est le compte Moonlight (`user_id`, jamais 0) ; `name` est le nom
 -- du personnage, fige a la soumission. Les heures sont des secondes UTC depuis
 -- 1970, a l'horloge du serveur de carte.
+--
+-- LA NUIT SANS FIN (`board` 2, depuis le ruleset 17) est une ligne a elle, jointe a
+-- aucune autre : la partie classee gagnee qu'elle prolonge a la sienne. Ses
+-- composantes et son journal sont ceux de la partie ENTIERE, et son `score` est son
+-- temps, en pas de 20 ms comptes depuis la victoire. Elle ne rapporte pas de points.
 --
 -- Le serveur ecrit les deux tables d'une seule transaction, et ne lit que
 -- `survivors_best`.

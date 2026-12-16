@@ -50,13 +50,17 @@ LOG = logging.getLogger("survivors_verify_queue")
 
 # Les colonnes d'une partie, dans l'ordre des champs que lit `survivors-verifier`
 # (moonclient, tools/survivors-verifier/verifier_lines.h) : le journal en
-# hexadécimal, en dernier.
+# hexadécimal, puis le score (voir FIRST_SCORED_RULESET).
 RUN_COLUMNS = (
     "`run_id`, `ruleset`, `arena`, `class_id`, `board`, `seed`, `issued_at`, "
     "`survived_steps`, `kill_points`, `kills`, `boss_kills`, `level`, `outcome`, "
-    "`journal_bytes`, HEX(`journal`)"
+    "`journal_bytes`, HEX(`journal`), `score`"
 )
-RUN_FIELDS = 15
+RUN_FIELDS = 16
+# LE SCORE FERME LA LIGNE À PARTIR DE CETTE VERSION DE RÈGLES : le temps d'une Nuit
+# s'y lit, et le rejeu le contrôle. Un binaire d'une version antérieure compte ses
+# champs et refuserait la ligne : elle part sans lui.
+FIRST_SCORED_RULESET = 17
 VERDICT_FIELDS = 5
 
 # Les valeurs de `survivors_run.verified`.
@@ -151,9 +155,15 @@ def next_run(database, rulesets, set_aside=()):
     return rows[0]
 
 
+def verifier_line(row):
+    """La ligne que lit le binaire de la version de cette partie."""
+    scored = int(row[1]) >= FIRST_SCORED_RULESET
+    return "\t".join(row if scored else row[:-1]) + "\n"
+
+
 def judge(verifier, row, timeout_s=VERIFIER_TIMEOUT_S):
     """Le verdict de l'outil sur une partie : (verdict, faille, détail)."""
-    line = "\t".join(row) + "\n"
+    line = verifier_line(row)
     try:
         done = subprocess.run([verifier], input=line.encode("ascii"), capture_output=True,
                               check=False, timeout=timeout_s)

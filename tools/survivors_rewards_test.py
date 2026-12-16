@@ -157,7 +157,7 @@ class DrainTest(unittest.TestCase):
 
     def test_proven_ranked_run_pays_in_its_verdict_transaction(self):
         self.verdicts = [("proven", "none", "")]
-        pending = [["41", "13"] + ["0"] * 13]
+        pending = [["41", "13"] + ["0"] * 14]
         database = FakeDatabase([
             ("FROM `survivors_run` WHERE `verified` = 0", lambda: [pending.pop()] if pending else []),
             ("SELECT `board`, `user_id`", [["0", "7", str(utc(2026, 12, 6, 23, 30)), "260000"]]),
@@ -172,7 +172,7 @@ class DrainTest(unittest.TestCase):
 
     def test_challenge_run_pays_nothing_at_its_verdict(self):
         self.verdicts = [("proven", "none", "")]
-        pending = [["42", "13"] + ["0"] * 13]
+        pending = [["42", "13"] + ["0"] * 14]
         database = FakeDatabase([
             ("FROM `survivors_run` WHERE `verified` = 0", lambda: [pending.pop()] if pending else []),
             ("SELECT `board`, `user_id`", [["1", "7", "0", "900000"]]),
@@ -183,7 +183,7 @@ class DrainTest(unittest.TestCase):
     def test_a_verdict_that_never_writes_is_set_aside(self):
         failures = {}
         database = FakeDatabase(
-            [("FROM `survivors_run` WHERE `verified` = 0", [["43", "13"] + ["0"] * 13])],
+            [("FROM `survivors_run` WHERE `verified` = 0", [["43", "13"] + ["0"] * 14])],
             failing=("START TRANSACTION",))
         for _ in range(queue.MOST_VERDICT_FAILURES):
             self.verdicts = [("refuted", "other_tally", "x")]
@@ -194,6 +194,38 @@ class DrainTest(unittest.TestCase):
         database.answers = [("NOT IN (43)", [])]
         self.assertEqual(queue.drain(database, {13: "verifier"}, failures, now=lambda: 1), 0)
         self.assertIn("NOT IN (43)", database.played[-1])
+
+
+class NightTest(unittest.TestCase):
+    """La Nuit sans fin : son temps part au vérificateur, et ne paie rien."""
+
+    def row(self, ruleset, board="0"):
+        fields = ["44", str(ruleset), "5", "1", board] + [str(index) for index in range(5, 14)]
+        return fields + ["0A0B", "18000"]
+
+    def test_the_score_closes_the_line_from_its_ruleset_on(self):
+        scored = queue.verifier_line(self.row(queue.FIRST_SCORED_RULESET, board="2"))
+        self.assertEqual(scored.rstrip("\n").split("\t")[-2:], ["0A0B", "18000"])
+        self.assertEqual(len(scored.split("\t")), queue.RUN_FIELDS)
+
+    def test_an_older_verifier_reads_its_fifteen_fields(self):
+        # Un binaire r11 à r16 compte ses champs : un seizième le ferait refuser
+        # toutes les parties qui attendent.
+        old = queue.verifier_line(self.row(queue.FIRST_SCORED_RULESET - 1))
+        self.assertEqual(len(old.split("\t")), 15)
+        self.assertEqual(old.rstrip("\n").split("\t")[-1], "0A0B")
+
+    def test_a_proven_night_pays_nothing(self):
+        judge = queue.judge
+        self.addCleanup(setattr, queue, "judge", judge)
+        queue.judge = lambda verifier, row: ("proven", "none", "")
+        pending = [self.row(17, board="2")]
+        database = FakeDatabase([
+            ("FROM `survivors_run` WHERE `verified` = 0", lambda: [pending.pop()] if pending else []),
+            ("SELECT `board`, `user_id`", [["2", "7", "0", "900000"]]),
+        ])
+        self.assertEqual(queue.drain(database, {17: "verifier"}, {}, now=lambda: 1), 1)
+        self.assertFalse(any("survivors_reward" in sql for sql in database.played))
 
 
 class CloseWeeksTest(unittest.TestCase):

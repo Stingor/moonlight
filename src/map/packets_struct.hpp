@@ -8900,8 +8900,9 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ATTACK_ELEMENT, 0x0f4a);
 //   l'ordre du catalogue de moonclient (ro::sim::MinigameTrophy).
 //   Rojeweled et Roggle de 0 à 7, le mode survivors de 8 à 28, Roggle de 29
 //   à 35, le Chevalier du mode survivors de 36 à 43, son Voleur de 44 à 51,
-//   son Archer de 52 à 59, son Alchemist de 60 à 70, son Paladin de 71 à 78.
-static constexpr uint8 MOONLIGHT_MINIGAME_TROPHY_COUNT = 79;
+//   son Archer de 52 à 59, son Alchemist de 60 à 70, son Paladin de 71 à 78, sa
+//   Nuit sans fin de 79 à 81.
+static constexpr uint8 MOONLIGHT_MINIGAME_TROPHY_COUNT = 82;
 struct PACKET_CZ_MOONLIGHT_MINIGAME_TROPHY {
 	int16 packetType;
 	int16 packetLength;
@@ -8937,7 +8938,13 @@ DEFINE_PACKET_HEADER(CZ_MOONLIGHT_MINIGAME_TROPHY, 0x0f4b);
 //   arena   : ArenaRule::arena_id du catalogue du client.
 //   class_id: ClassRule::class_id du catalogue du client (pas le job d'apparence).
 //   board   : 0 partie classée (graine tirée par le serveur), 1 défi de la
-//             semaine (graine de la semaine ISO). Toute autre valeur se refuse.
+//             semaine (graine de la semaine ISO), 2 Nuit sans fin, depuis le
+//             ruleset 17 : la suite de la partie classée que le personnage vient
+//             de gagner, au même jeu de règles, à la même arène et à la même
+//             classe, une fois. Son TICKET porte la graine et l'heure de cette
+//             partie, son END les composantes de la partie ENTIÈRE, et son score
+//             est son temps, en pas de 20 ms depuis la victoire. Toute autre
+//             valeur se refuse.
 //   rank    : 1 pour le premier ; 0 = hors tableau (aucune partie acceptée).
 //   name    : 24 octets, terminé par un zéro s'il est plus court, dans le codage
 //             des noms du serveur. Le nom du personnage figé à la soumission.
@@ -8959,7 +8966,7 @@ DEFINE_PACKET_HEADER(CZ_MOONLIGHT_SURVIVORS_BEGIN, 0x0f4c);
 // Layout: [type:2][len:2][result:1][ticket:4][seed:8][issued_at:8]
 //   result    : 0 accordé, 1 lieu refusé (ni ville ni intérieur, comme la
 //               garde du client), 2 compte non rattaché (user_id 0), 3 version
-//               de règles ou tableau inconnu, 4 trop tôt (une demande par
+//               de règles ou tableau inconnu, ou Nuit sans victoire à prolonger, 4 trop tôt (une demande par
 //               10 s ; un flot de demandes hors cadence n'a plus de réponse).
 //               Un refus porte ticket, seed et issued_at nuls.
 //   seed      : graine 64 bits de la partie. En défi, la graine de la semaine
@@ -9064,9 +9071,9 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_SURVIVORS_BOARD, 0x0f51);
 
 // Les octets qu'un morceau de journal porte au plus, et le plus long journal
 // reçu : au-delà de ce qu'une partie peut écrire, un changement de cap de trois
-// octets à chacun de ses pas, dépassement compris.
+// octets à chacun de ses pas, dépassement et Nuit sans fin compris.
 #define MOONLIGHT_SURVIVORS_JOURNAL_CHUNK 1024
-#define MOONLIGHT_SURVIVORS_JOURNAL_MAX (256 * 1024)
+#define MOONLIGHT_SURVIVORS_JOURNAL_MAX (512 * 1024)
 
 // CZ : un morceau du journal d'une partie, pour la vérification par rejeu.
 // VARIABLE : 12, puis 1 à MOONLIGHT_SURVIVORS_JOURNAL_CHUNK octets. Rien ne
