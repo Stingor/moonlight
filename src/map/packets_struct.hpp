@@ -9165,6 +9165,8 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_VOICE_SERVICE, 0x0f55);
 //   flags : 0x01 partie classée, 0x02 défi de la semaine, 0x04 cachée : le joueur
 //           ne se montre pas, ou lit son bilan. Le serveur n'en dit rien à personne,
 //           mais le personnage reste protégé des demandes.
+//           0x08 horloge de la partie arrêtée (choix, coffre, arrivée) : ce
+//           temps ne compte pas, et ne se relaie pas.
 struct PACKET_CZ_MOONLIGHT_SURVIVORS_PRESENCE {
 	int16  packetType;
 	int16  packetLength;

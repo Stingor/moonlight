@@ -81,6 +81,9 @@ constexpr t_tick SURVIVORS_PRESENCE_MS_PER_S = 1000;
 // silencieux s'arrête après trois silences.
 constexpr t_tick SURVIVORS_SHIELD_HOLD_MS = 15 * 60 * 1000;
 constexpr uint8 SURVIVORS_PRESENCE_HIDDEN = 0x04;
+// L'horloge de la partie est arrêtée sans pause : choix de niveau, coffre,
+// arrivée. Ce temps ne compte pas, et ne se dit ni aux autres ni au site.
+constexpr uint8 SURVIVORS_PRESENCE_CLOCK_HELD = 0x08;
 // Un salon à une place : le titre se lit, personne n'y entre.
 constexpr int32 SURVIVORS_PRESENCE_ROOM_LIMIT = 1;
 // En latin-1, comme tout texte que le client natif affiche.
@@ -93,8 +96,10 @@ struct s_survivors_presence {
 	uint16 arena = 0;
 	uint16 class_id = 0;
 	uint8 flags = 0;
+	// SURVIVORS_PRESENCE_CLOCK_HELD, ôté de `flags`.
+	bool clock_held = false;
 	t_tick entered_at = 0;
-	// Le temps passé en jeu, pauses exclues, jusqu'à `counted_at`.
+	// Le temps passé en jeu, pauses et horloge arrêtée exclues, jusqu'à `counted_at`.
 	t_tick played = 0;
 	t_tick counted_at = 0;
 	// La guilde a appris les quinze minutes de cette entrée.
@@ -217,7 +222,7 @@ void presence_guild_say(map_session_data& sd, const char* message) {
 // guilde la première fois qu'elles sont atteintes.
 void presence_count(map_session_data& sd, s_survivors_presence& presence) {
 	const t_tick now = gettick();
-	if (presence.state == SURVIVORS_PRESENCE_PLAYING)
+	if (presence.state == SURVIVORS_PRESENCE_PLAYING && !presence.clock_held)
 		presence.played += DIFF_TICK(now, presence.counted_at);
 	presence.counted_at = now;
 	if (presence.hold_told || presence.played < SURVIVORS_PRESENCE_HOLD_MS)
@@ -374,6 +379,8 @@ void clif_parse_moonlight_survivors_presence(int32 fd, map_session_data* sd) {
 	}
 	survivors_hidden_arenas.erase(sd->status.char_id);
 
+	const bool clock_held = (p->flags & SURVIVORS_PRESENCE_CLOCK_HELD) != 0;
+	const uint8 flags = p->flags & static_cast<uint8>(~SURVIVORS_PRESENCE_CLOCK_HELD);
 	const auto [found, entered] = survivors_presences.try_emplace(sd->status.char_id);
 	s_survivors_presence& presence = found->second;
 	presence.heard_at = gettick();
@@ -393,15 +400,18 @@ void clif_parse_moonlight_survivors_presence(int32 fd, map_session_data* sd) {
 			presence.room_id = sd->chatID;
 		}
 	} else {
+		// Le temps écoulé se juge sur l'horloge d'avant ce paquet.
 		presence_count(*sd, presence);
-		// Redite à l'identique, elle ne fait que repousser l'expiration du bouclier.
-		if (presence.state == state && presence.arena == p->arena && presence.class_id == p->class_id && presence.flags == p->flags)
+		presence.clock_held = clock_held;
+		// Redite à l'identique, ou l'horloge seule a changé : rien à relayer.
+		if (presence.state == state && presence.arena == p->arena && presence.class_id == p->class_id && presence.flags == flags)
 			return;
 		presence.state = state;
 	}
+	presence.clock_held = clock_held;
 	presence.arena    = p->arena;
 	presence.class_id = p->class_id;
-	presence.flags    = p->flags;
+	presence.flags    = flags;
 	presence_store(*sd, &presence);
 	presence_relay(*sd, &presence);
 }
