@@ -1500,6 +1500,43 @@ def _without_repeated_openings(turns: list) -> list:
     return shown
 
 
+# Deux phrases qui ont en commun une suite de ce nombre de mots se répètent.
+_REPEATED_RUN = 4
+_SENTENCE_GAP_RE = re.compile(r"(?<=[.!?…])\s+")
+
+
+def _word_runs(text: str) -> set:
+    """Les suites de _REPEATED_RUN mots d'un texte."""
+    words = _normalize_for_echo(text).split()
+    return {tuple(words[i:i + _REPEATED_RUN]) for i in range(len(words) - _REPEATED_RUN + 1)}
+
+
+def _without_repeats(turns: list) -> list:
+    """L'historique à montrer au modèle, sans les phrases que ses répliques se
+    partagent, puis sans leur amorce commune. Une phrase relue deux fois finit
+    recopiée à chaque tour, même quand elle n'avait aucun sens au départ."""
+    runs = {i: _word_runs(t["content"]) for i, t in enumerate(turns) if t["role"] == "assistant"}
+    shown = list(turns)
+    for i in runs:
+        elsewhere = set().union(*(r for j, r in runs.items() if j != i))
+        sentences = _SENTENCE_GAP_RE.split(turns[i]["content"])
+        # Jamais vide : les gabarits de chat attendent une réplique à chaque tour.
+        kept = [s for s in sentences if not _word_runs(s) & elsewhere] or sentences[:1]
+        shown[i] = {**turns[i], "content": " ".join(kept)}
+    return _without_repeated_openings(shown)
+
+
+# Un joueur reproche au bot de radoter (« tu te répètes », « arrête de radoter »,
+# « disque rayé »), sur le texte sans accents ni ponctuation. « Je te répète
+# que… » et « je radote » parlent du joueur, pas du bot.
+_RAMBLING_RE = re.compile(
+    r"\btu (?:(?!je )\w+ ){0,3}(?:te|t) ?repet|\bde (?:te|t) repet|(?<!\bje )\bradot|\bdisques? raye")
+
+
+def _called_rambling(message: str) -> bool:
+    return bool(_RAMBLING_RE.search(_normalize_for_echo(message)))
+
+
 def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> str:
     player = player.strip()
 
@@ -1534,6 +1571,11 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
             f"Charrie-le méchamment sur sa faiblesse en 1 phrase courte et cinglante.)"
         )
 
+    rambling = not is_auto and _called_rambling(message)
+    if rambling:
+        print(f"[MoonBot] {player} lui reproche de radoter : {len(exchanges)} échanges oubliés", file=sys.stderr)
+        exchanges.clear()
+
     # Lue aussi en mode blank : elle tient le compte des habitués.
     mem_info = _get_player_memory(player, conn, is_auto)
     blank = BLANK_MODE
@@ -1543,6 +1585,8 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
         system, past = SYSTEM_PROMPT, []
     else:
         notes = _context_notes(player, message, conn, player_ctx, mem_info)
+        if rambling:
+            notes += "\n[VARIÉTÉ] On te reproche de radoter : réponds-y, et passe à autre chose."
         # HISTORY_MAX se change à chaud : le fil peut être plus long que lui.
         scene = exchanges[max(0, len(exchanges) - HISTORY_MAX // 2):]
         shared = any(e["player"] != player for e in scene)
@@ -1555,7 +1599,7 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
         for e in scene:
             past += [{"role": "user", "content": signed(e["player"], e["message"])},
                      {"role": "assistant", "content": e["reply"]}]
-        system, past = f"{SYSTEM_PROMPT}\n\n{notes}", _without_repeated_openings(past)
+        system, past = f"{SYSTEM_PROMPT}\n\n{notes}", _without_repeats(past)
         if not is_auto:
             message = signed(player, message)
 
