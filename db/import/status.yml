@@ -828,3 +828,25 @@ Body:
       bonus2 bAddRace,RC_Insect, .@val1;
       bonus2 bMagicAddRace,RC_DemiHuman, .@val1;
       bonus2 bMagicAddRace,RC_Insect, .@val1;
+  # Statuts poses par des competences de monstres, absents de db/pre-re : copies de db/re.
+  - Status: Wideweb
+    Icon: EFST_WIDEWEB
+    DurationLookup: NPC_WIDEWEB
+    CalcFlags:
+      Flee: true
+    Flags:
+      StopWalking: true
+  - Status: Burnt
+    Icon: EFST_BURNT
+    DurationLookup: NPC_FIRESTORM
+    Flags:
+      BlEffect: true
+    Fail:
+      Chill: true
+  - Status: Npc_Hallucinationwalk
+    Icon: EFST_NPC_HALLUCINATIONWALK
+    DurationLookup: NPC_HALLUCINATIONWALK
+    CalcFlags:
+      Flee: true
+    Flags:
+      SendVal3: true
