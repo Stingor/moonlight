@@ -512,7 +512,7 @@ class SandboxTab:
         ttk.Button(head, text="Nouvelle conversation", command=self._reset).pack(side="right")
 
         ttk.Label(self.frame, text="Contexte ajouté au message, comme le service le compose (facultatif) : "
-                                   "[JOUEUR] …, [DONNÉES SERVEUR] …", foreground="#888").pack(
+                                   "[JOUEUR] …, [MÉMOIRE] …", foreground="#888").pack(
             anchor="w", padx=6)
         self.context = tk.Text(self.frame, height=3, wrap="word")
         self.context.pack(fill="x", padx=6, pady=(0, 4))

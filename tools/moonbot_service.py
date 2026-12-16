@@ -111,7 +111,7 @@ LLM_MAX_TOKENS        = _TUNED["LLM_MAX_TOKENS"]
 # Vide = paramètre non transmis (les modèles sans raisonnement l'ignoreraient).
 LLM_REASONING         = _TUNED["LLM_REASONING"]
 # Mode blank : le modèle ne reçoit que le prompt maître et le message. Ni fiche
-# du joueur, ni données serveur, ni calcul, ni historique, ni consigne ajoutée.
+# du joueur, ni rappel, ni calcul, ni historique, ni consigne ajoutée.
 # Les filtres de SORTIE (fuite du prompt, langue, longueur) restent en place.
 BLANK_MODE            = _TUNED["BLANK_MODE"]
 
@@ -125,8 +125,6 @@ DB_CONFIG = {
 }
 DB_RATHENA        = os.environ.get("DB_RATHENA",        "rathena")
 DB_LOG            = os.environ.get("DB_LOG",            "rathena_logs")
-TRANSLATE_URL     = os.environ.get("TRANSLATE_URL",     "http://localhost/api/translate_script.php")
-TRANSLATE_TOKEN   = os.environ.get("TRANSLATE_TOKEN",   "")
 DISCORD_WEBHOOK      = os.environ.get("DISCORD_WEBHOOK",      "")  # vide = désactivé
 DISCORD_OUTBOUND_WEBHOOK = os.environ.get("DISCORD_OUTBOUND_WEBHOOK", "")  # webhook du client pour l'outbound in-game
 DISCORD_BUGREPORT_WEBHOOK = os.environ.get("DISCORD_BUGREPORT_WEBHOOK", "")  # webhook du canal #bug-reports (vide = repli sur l'outbound)
@@ -204,17 +202,13 @@ DEFAULT_SYSTEM_PROMPT = (
     "de ces joueurs en écrivant son pseudo tel quel, SANS crochets ni majuscules ajoutées. "
     "Quand ce champ est ABSENT, tu n'interpelles personne et tu te concentres sur ton interlocuteur. "
     "N'invente JAMAIS un nom absent de cette liste. "
-    "RÈGLE DONNÉES : si le message contient [DONNÉES SERVEUR], ces chiffres sont exacts — cite-les tels quels "
-    "avec les suffixes [MVP]/[Boss] si présents, n'en invente pas. "
-    "RÈGLE EFFETS : quand tu vois 'Effet:' dans les données, c'est déjà traduit en français — "
-    "résume-le pour le joueur avec ton opinion, sans montrer de code. "
-    "UNIQUEMENT quand on te pose vraiment une question de jeu (drop, spawn, map, stat, farm…) sans [DONNÉES SERVEUR], "
+    "Tu n'as AUCUNE donnée du jeu sous les yeux (drop, spawn, map, stat, prix, spot de farm…). "
+    "UNIQUEMENT quand on te pose vraiment une question de ce genre, "
     "dis que t'as pas l'info dans ton pokedex avec du sarcasme ('va chercher toi-même', 'go google'…). "
     "JAMAIS ce renvoi database en réponse à une simple vanne, une insulte ou une discussion : là tu réponds cash, tu tchatches. "
-    "JAMAIS inventer un nom de donjon, d'instance, de map, de zone, de mob, d'item ou de carte qui n'est pas dans [DONNÉES SERVEUR] — "
+    "JAMAIS inventer un nom de donjon, d'instance, de map, de zone, de mob, d'item ou de carte — "
     "même si tu penses le savoir de RO vanilla, ce serveur est custom et les noms/spawns sont différents. "
-    "Si tu n'as pas le nom exact d'un lieu, reste vague (« un donjon », « quelque part par là ») ou avoue franchement que t'as pas l'info avec ton sarcasme — mais n'INVENTE JAMAIS un nom de donjon, c'est ta règle d'or. "
-    "Sans données sur drop/spawn/farm, tu dis que t'as pas l'info (avec ton sarcasme habituel). "
+    "Reste vague (« un donjon », « quelque part par là ») ou avoue franchement que t'as pas l'info avec ton sarcasme — mais n'INVENTE JAMAIS un nom de donjon, c'est ta règle d'or. "
     "Tes réponses sont COURTES : 1 à 2 phrases succintes grand maximum, ~200 caractères au total, car sinon tu en fais trop. Va droit au but, pas de pavé. "
     "Tu as le droit de faire des réponse courte si ça te chante, un petit lol, mdr ou xD peut-être suffisant parfois! "
     "LANGUE : ta langue par défaut est le FRANÇAIS. Tu réponds dans la langue qu'on t'adresse : "
@@ -294,7 +288,6 @@ ECHO_OPENING   = _TUNED["ECHO_OPENING"]
 
 SSL_CTX   = ssl.create_default_context(cafile=certifi.where())
 histories    = {}  # player -> [{"role": ..., "content": ...}]
-last_item    = {}  # player -> (item_id, item_name, item_aegis)  dernier item discuté
 def _set_bot_status(cursor, online: int, resume_epoch: float = 0.0, note: str = ""):
     """Met à jour chatbot_status (table de contrôle online/offline pour le NPC)."""
     try:
@@ -307,74 +300,37 @@ def _set_bot_status(cursor, online: int, resume_epoch: float = 0.0, note: str = 
     except Exception as e:
         print(f"[MoonBot] set_bot_status ignoré : {e}", file=sys.stderr)
 
-# ── Index noms (chargé au démarrage depuis SQL) ───────────────────────────────
-_MOB_NAMES  = {}   # name_lower -> (id, name_english, name_aegis, is_mvp)
-_ITEM_NAMES = {}   # name_lower -> (id, name_english, name_aegis)
-_ITEM_BY_ID = {}
+# ── Index des noms (chargé au démarrage depuis SQL) ───────────────────────────
+# Pour les liens du chat relayés vers Discord, qui ne portent souvent qu'un
+# identifiant ou un nom interne. Le modèle, lui, n'en reçoit rien.
+_ITEM_NAMES = {}   # id -> nom affiché
+_MOB_NAMES  = {}   # id -> nom affiché
+_MOB_IDS    = {}   # nom affiché ou nom interne (minuscules) -> id
 _MAP_NAMES  = {}   # nom INTERNE de carte (minuscules) -> nom affiché
 
-_KW_DROP  = {"drop", "drops", "droppe", "droppé", "droppent",
-             "farm", "farmer", "farmé", "farming",
-             "chasse", "chasser", "chassé",
-             "trouver", "trouve", "trouvé",
-             "obtenir", "obtenu", "loot", "looter"}
-_KW_ITEM  = {"vaut", "coute", "coûte", "def", "atk", "slot", "slots",
-             "poids", "prix", "armure", "arme", "equip", "stat", "quoi",
-             "combien", "infos", "info", "stats", "c'est", "bon", "bien",
-             "utile", "sert", "effet", "description", "carte", "card"}
-_KW_SPAWN = {"spawn", "spawne", "map", "maps", "trouver", "trouve",
-             "farm", "farmer", "chasse", "grind", "spot", "spots", "où"}
-_KW_RATE  = {"pourcentage", "pourcent", "taux", "chance", "combien", "%"}
-_KW_ZENY  = {"zeny", "zeni", "argent", "thune", "fric", "riche", "richesse", "money"}
-_KW_ANY   = _KW_DROP | _KW_ITEM | _KW_SPAWN | _KW_RATE | _KW_ZENY | {"ou", "où"}
-
 def load_names(conn):
-    """Charge les noms mobs/items en mémoire pour détection rapide."""
+    """Charge les noms des monstres, des objets et des cartes."""
     with conn.cursor() as cur:
-        # Exclut G_/E_, trie par quantité de spawn totale desc : le mob qui spawn le plus = la vraie entrée
+        # Plusieurs monstres portent le même nom affiché : le plus présent sur les
+        # cartes passe d'abord, et c'est lui que le nom désigne.
         cur.execute(
-            "SELECT m.id, m.name_aegis, m.name_english, m.mode_mvp, m.mvp_exp, "
+            "SELECT m.id, m.name_aegis, m.name_english, "
             "COALESCE(SUM(s.amount), 0) AS total_spawn "
             f"FROM `{DB_RATHENA}`.mob_db2 m "
             f"LEFT JOIN `{DB_RATHENA}`.mob_spawn s ON s.mob_id = m.id "
             "WHERE m.name_aegis NOT LIKE 'G\\_%' AND m.name_aegis NOT LIKE 'E\\_%' "
-            "GROUP BY m.id, m.name_aegis, m.name_english, m.mode_mvp, m.mvp_exp "
+            "GROUP BY m.id, m.name_aegis, m.name_english "
             "ORDER BY total_spawn DESC"
         )
         for r in cur.fetchall():
-            is_mvp = bool(r["mode_mvp"]) or (r["mvp_exp"] or 0) > 0
-            e = (r["id"], r["name_english"] or r["name_aegis"], r["name_aegis"] or "", is_mvp)
-            # setdefault : ne pas écraser si le nom existe déjà (le premier chargé = plus grand HP = vrai mob)
-            if r["name_english"]: _MOB_NAMES.setdefault(r["name_english"].lower(), e)
-            if r["name_aegis"]:   _MOB_NAMES[r["name_aegis"].lower()] = e  # aegis toujours unique
+            _MOB_NAMES[r["id"]] = r["name_english"] or r["name_aegis"]
+            if r["name_english"]: _MOB_IDS.setdefault(r["name_english"].lower(), r["id"])
+            if r["name_aegis"]:   _MOB_IDS[r["name_aegis"].lower()] = r["id"]  # nom interne toujours unique
 
-        cur.execute(
-            "SELECT id, name_aegis, name_english "
-            f"FROM `{DB_RATHENA}`.item_db2"
-        )
+        cur.execute(f"SELECT id, name_aegis, name_english FROM `{DB_RATHENA}`.item_db2")
         for r in cur.fetchall():
-            e = (r["id"], r["name_english"] or r["name_aegis"], r["name_aegis"] or "")
-            if r["name_english"]:
-                _ITEM_NAMES[r["name_english"].lower()] = e
-            if r["name_aegis"]:
-                _ITEM_NAMES[r["name_aegis"].lower()] = e
-                # Variante avec espaces à la place des underscores (ex : "thanatos card" → Thanatos_Card)
-                spaced = r["name_aegis"].lower().replace("_", " ")
-                _ITEM_NAMES.setdefault(spaced, e)
-            _ITEM_BY_ID[r["id"]] = e
-
-    nb_m = len(set(v[0] for v in _MOB_NAMES.values()))
-    nb_i = len(set(v[0] for v in _ITEM_NAMES.values()))
-    print(f"[MoonBot] Index chargé : {nb_m} mobs, {nb_i} items")
-    # Vérification accès mob_spawn
-    try:
-        with conn.cursor() as cur2:
-            cur2.execute(f"SELECT COUNT(*) AS cnt FROM `{DB_RATHENA}`.mob_spawn")
-            nb_s = cur2.fetchone()["cnt"]
-        print(f"[MoonBot] mob_spawn accessible : {nb_s} entrées")
-    except Exception as e:
-        print(f"[MoonBot] ERREUR mob_spawn inaccessible : {e}", file=sys.stderr)
-        print(f"[MoonBot] Lance sur MySQL : GRANT SELECT ON {DB_RATHENA}.mob_spawn TO '{DB_CONFIG['user']}'@'%'; FLUSH PRIVILEGES;", file=sys.stderr)
+            _ITEM_NAMES[r["id"]] = r["name_english"] or r["name_aegis"]
+    print(f"[MoonBot] Index chargé : {len(_MOB_NAMES)} mobs, {len(_ITEM_NAMES)} items")
 
     # Noms AFFICHÉS des cartes — la même table que le site (`getmapname()` dans
     # includes/functions_moonlight.php). Elle sert aux liens de navigation
@@ -394,347 +350,6 @@ def load_names(conn):
         print(f"[MoonBot] maplist : {len(_MAP_NAMES)} cartes nommées")
     except Exception as e:
         print(f"[MoonBot] maplist inaccessible ({e}) — les liens de lieu garderont le nom interne", file=sys.stderr)
-
-# ── Rates du serveur — calqués sur le site PHP ───────────────────────────────
-_DROP_CFG = {
-    #           normal              boss               mvp
-    # [mult/100, min/10000, max/10000]
-    "common": {"normal": (1000, 1000, 10000), "boss": (1000, 1000, 10000), "mvp": (1000, 1000, 10000)},
-    "heal":   {"normal": (2500,  500, 10000), "boss": ( 500,  500, 10000), "mvp": ( 500,  500, 10000)},
-    "use":    {"normal": (1000,  500, 10000), "boss": ( 500,  500, 10000), "mvp": ( 500,  500, 10000)},
-    "equip":  {"normal": (10000, 500,   500), "boss": ( 100,  500,  2500), "mvp": ( 100,  500,  2500)},
-    "card":   {"normal": (10000,  50, 10000), "boss": (1000,   50, 10000), "mvp": (5000,   50, 10000)},
-}
-
-def _get_category(item_type: str) -> str:
-    t = (item_type or "").lower()
-    if t == "healing":                                              return "heal"
-    if t in ("usable", "delayconsume", "cash"):                    return "use"
-    if t == "card":                                                 return "card"
-    if t in ("weapon", "armor", "petegg", "petarmor",
-             "ammo", "shadowgear"):                                 return "equip"
-    # Format numérique legacy
-    if t == "0":                                                    return "heal"
-    if t in ("2", "11", "18"):                                      return "use"
-    if t == "6":                                                    return "card"
-    if t in ("4", "5", "7", "8", "10", "12"):                      return "equip"
-    return "common"
-
-def _calc_rate(base_rate, category: str, mob_type: str) -> float:
-    """Retourne le taux réel en % (mirrors $calc_rate PHP)."""
-    mult, rmin, rmax = _DROP_CFG[category][mob_type]
-    r = (int(base_rate) * mult) // 100
-    return max(rmin, min(rmax, r)) / 100.0
-
-def _pct(rate):
-    return f"{(rate or 0) / 100:.2f}%"
-
-def _fmt_rate(base_rate: int, category: str, mob_type: str) -> str:
-    return f"{_calc_rate(base_rate, category, mob_type):.2f}%"
-# ─────────────────────────────────────────────────────────────────────────────
-
-def _mob_drops(mob_id, conn):
-    drop_cols = ", ".join(
-        [f"m.drop{i}_item, m.drop{i}_rate" for i in range(1, 11)] +
-        ["m.mvpdrop1_item, m.mvpdrop1_rate",
-         "m.mvpdrop2_item, m.mvpdrop2_rate",
-         "m.mvpdrop3_item, m.mvpdrop3_rate",
-         "m.mode_mvp", "m.class"]
-    )
-    with conn.cursor() as cur:
-        cur.execute(
-            f"SELECT {drop_cols} FROM `{DB_RATHENA}`.mob_db2 m WHERE m.id=%s",
-            (mob_id,)
-        )
-        row = cur.fetchone()
-    if not row:
-        return []
-
-    is_mvp   = bool(row.get("mode_mvp"))
-    is_boss  = not is_mvp and (row.get("class") == "Boss")
-    mob_type = "mvp" if is_mvp else ("boss" if is_boss else "normal")
-
-    # Récupère les types des items droppés en une seule requête
-    aegis_names = [
-        row.get(f"drop{i}_item") for i in range(1, 11) if row.get(f"drop{i}_item")
-    ] + [
-        row.get(f"mvpdrop{i}_item") for i in range(1, 4) if row.get(f"mvpdrop{i}_item")
-    ]
-    item_types = {}
-    if aegis_names:
-        placeholders = ",".join(["%s"] * len(aegis_names))
-        with conn.cursor() as cur:
-            cur.execute(
-                f"SELECT name_aegis, type FROM `{DB_RATHENA}`.item_db2 "
-                f"WHERE name_aegis IN ({placeholders})",
-                aegis_names
-            )
-            for r in cur.fetchall():
-                item_types[r["name_aegis"]] = r["type"] or ""
-
-    drops = []
-    for i in range(1, 11):
-        item = row.get(f"drop{i}_item")
-        rate = row.get(f"drop{i}_rate")
-        if item and rate:
-            cat = _get_category(item_types.get(item, ""))
-            drops.append({
-                "item": item.replace("_", " "),
-                "rate": _fmt_rate(rate, cat, mob_type),
-                "sort": _calc_rate(rate, cat, mob_type),
-            })
-    for i in range(1, 4):
-        item = row.get(f"mvpdrop{i}_item")
-        rate = row.get(f"mvpdrop{i}_rate")
-        if item and rate:
-            # MVP drops : item_rate_mvp=1000, min=1000, max=10000
-            r = max(1000, min(10000, (int(rate) * 1000) // 100))
-            drops.append({
-                "item": item.replace("_", " ") + " [MVP]",
-                "rate": f"{r / 100:.2f}%",
-                "sort": r / 100,
-            })
-    return sorted(drops, key=lambda x: x["sort"], reverse=True)
-
-def _item_droppers(item_aegis, conn):
-    item_type = "common"
-    with conn.cursor() as cur:
-        cur.execute(
-            f"SELECT type FROM `{DB_RATHENA}`.item_db2 WHERE name_aegis=%s",
-            (item_aegis,)
-        )
-        r = cur.fetchone()
-        if r: item_type = r["type"] or "common"
-
-    # Récupère les mobs + données de spawn agrégées en une seule requête
-    unions, params = [], []
-    for i in range(1, 11):
-        unions.append(
-            f"SELECT m.id, m.name_english, m.drop{i}_rate AS rate, "
-            f"m.mode_mvp, m.mvp_exp, m.class, "
-            f"s.map AS best_map, s.amount AS best_amount, s.delay1 AS best_delay "
-            f"FROM `{DB_RATHENA}`.mob_db2 m "
-            f"JOIN `{DB_RATHENA}`.mob_spawn s ON s.mob_id=m.id "
-            f"WHERE m.drop{i}_item=%s AND m.drop{i}_rate>0 "
-            f"AND m.name_aegis NOT LIKE 'G\\_%%' AND m.name_aegis NOT LIKE 'E\\_%%' "
-            f"AND s.amount = (SELECT MAX(s2.amount) FROM `{DB_RATHENA}`.mob_spawn s2 WHERE s2.mob_id=m.id)"
-        )
-        params.append(item_aegis)
-    with conn.cursor() as cur:
-        cur.execute(" UNION ".join(unions), params)
-        rows = cur.fetchall()
-
-    result = []
-    for r in rows:
-        is_mvp   = bool(r.get("mode_mvp")) or (r.get("mvp_exp") or 0) > 0
-        is_boss  = not is_mvp and (r.get("class") in ("Boss", "Guardian"))
-        mob_type = "mvp" if is_mvp else ("boss" if is_boss else "normal")
-        label    = r["name_english"]
-        if is_mvp:    label += " [MVP]"
-        elif is_boss: label += " [Boss]"
-
-        rate_val    = _calc_rate(int(r["rate"]), item_type, mob_type)
-        best_amount = int(r.get("best_amount") or 1)
-        best_map    = r.get("best_map") or "?"
-        best_delay  = int(r.get("best_delay") or 60000)  # ms
-        respawn_min = best_delay / 60000.0
-
-        # Score = mobs_par_heure × taux_de_drop (basé sur la meilleure map)
-        mobs_per_hour = best_amount * (60.0 / max(respawn_min, 0.5))
-        efficiency    = mobs_per_hour * (rate_val / 100.0)
-
-        priority = 2 if is_mvp else (1 if is_boss else 0)
-        result.append({
-            "name":       label,
-            "rate":       _fmt_rate(int(r["rate"]), item_type, mob_type),
-            "spawn_info": f"×{best_amount} sur {best_map}, respawn {respawn_min:.0f}min",
-            "_sort":      (priority, -efficiency),
-        })
-
-    result.sort(key=lambda x: x["_sort"])
-    for r in result: del r["_sort"]
-    return result
-
-def _translate_script(script: str) -> str:
-    """Traduit un script rAthena via le endpoint PHP du site, avec fallback Python."""
-    if not script:
-        return ""
-    # Essai via PHP
-    if TRANSLATE_URL:
-        try:
-            import urllib.parse
-            url = TRANSLATE_URL + "?script=" + urllib.parse.quote(script)
-            if TRANSLATE_TOKEN:
-                url += "&token=" + urllib.parse.quote(TRANSLATE_TOKEN)
-            req = urllib.request.Request(url, headers={"User-Agent": "python-requests/2.31.0"})
-            ctx = None if url.startswith("http://") else SSL_CTX
-            with urllib.request.urlopen(req, timeout=3, context=ctx) as resp:
-                result = resp.read().decode("utf-8").strip()
-                if result and "aucun script" not in result:
-                    return result
-        except Exception as e:
-            print(f"[MoonBot] translate_script PHP indispo ({e}), fallback Python", file=sys.stderr)
-    # Fallback Python — couvre les cas les plus courants
-    _BONUS_MAP = {
-        "bNoGemStone": "plus besoin de gemstone pour les skills",
-        "bNoBottle":   "plus besoin de bouteille (Alchimiste)",
-        "bNoAmmo":     "plus besoin de munitions (Gunslinger)",
-        "bNoZeny":     "skills sans coût en zeny",
-        "bNoItem":     "skills sans item requis",
-        "bDefRatioAtkClass": "ignore la DEF dure de la cible",
-        "bNoCastCancel": "incantation incassable",
-        "bNoKnockback":  "insensible au knockback",
-        "bIntravision":  "voit les ennemis camouflés",
-    }
-    parts = []
-    for token in re.split(r';\s*', script.strip().strip('{}')):
-        token = token.strip()
-        if not token:
-            continue
-        m = re.match(r'bonus2?\s+(\w+)(?:\s*,\s*(.+))?', token)
-        if not m:
-            parts.append(token)
-            continue
-        b, val = m.group(1), (m.group(2) or "").strip()
-        try: v = int(val)
-        except: v = None
-        if b in _BONUS_MAP:
-            parts.append(_BONUS_MAP[b])
-        elif b == "bUseSPrate" and v is not None:
-            parts.append(f"Consommation SP +{v}% (coûte {v}% de SP en plus)" if v > 0
-                         else f"Consommation SP {v}% (coûte {abs(v)}% de SP en moins)")
-        elif b in ("bStr","bAgi","bVit","bInt","bDex","bLuk") and v is not None:
-            parts.append(f"+{v} {b[1:]}" if v > 0 else f"{v} {b[1:]}")
-        elif b in ("bDef","bAtk","bMaxHP","bMaxSP","bAspd","bHit","bFlee","bMdef") and v is not None:
-            lbl = {"bDef":"DEF","bAtk":"ATK","bMaxHP":"HP max","bMaxSP":"SP max",
-                   "bAspd":"ASPD","bHit":"Hit","bFlee":"Flee","bMdef":"MDEF"}[b]
-            parts.append(f"+{v} {lbl}" if v > 0 else f"{v} {lbl}")
-        elif b == "bSPDrainValue" and v is not None:
-            parts.append(f"drain {abs(v)} SP par coup" if v < 0 else f"+{v} SP récupéré par coup")
-        # skill / itemskill : donne accès à un skill
-        elif re.match(r'(?:item)?skill\s', token):
-            ms = re.match(r'(?:item)?skill\s+"?(\w+)"?\s*,\s*(\d+)', token)
-            if ms:
-                parts.append(f"donne le skill {ms.group(1)} niveau {ms.group(2)}")
-            else:
-                parts.append(token)
-        # sc_end : soigne un status
-        elif token.startswith("sc_end"):
-            ms = re.match(r'sc_end\s+(\w+)', token)
-            parts.append(f"soigne le status {ms.group(1)}" if ms else token)
-        # sc_start : applique un status
-        elif token.startswith("sc_start"):
-            ms = re.match(r'sc_start\s+(\w+)\s*,\s*(\d+)', token)
-            if ms:
-                parts.append(f"applique le status {ms.group(1)} pendant {int(ms.group(2))//1000}s")
-            else:
-                parts.append(token)
-        # heal / percentheal
-        elif token.startswith("heal ") or token.startswith("percentheal"):
-            ms = re.match(r'(?:percent)?heal\s+(.+?)\s*,\s*(.+)', token)
-            if ms:
-                h, s = ms.group(1), ms.group(2)
-                pct = "%" if token.startswith("percent") else ""
-                parts.append(f"soigne {h}{pct} HP et {s}{pct} SP")
-            else:
-                parts.append(token)
-        else:
-            parts.append(token)
-    return ", ".join(p for p in parts if p)
-
-
-def _item_info(item_id, conn):
-    with conn.cursor() as cur:
-        cur.execute(
-            f"SELECT type, price_buy, price_sell, weight, attack, defense, slots, "
-            f"script, equip_script, unequip_script "
-            f"FROM `{DB_RATHENA}`.item_db2 WHERE id=%s",
-            (item_id,)
-        )
-        return cur.fetchone()
-
-def _mob_spawns(mob_id, conn):
-    try:
-        with conn.cursor() as cur:
-            cur.execute(
-                f"SELECT map, amount FROM `{DB_RATHENA}`.mob_spawn "
-                f"WHERE mob_id=%s ORDER BY amount DESC LIMIT 6",
-                (mob_id,)
-            )
-            return cur.fetchall()
-    except Exception:
-        return []
-
-def _top_zeny_mobs(conn, limit: int = 8):
-    """Retourne les mobs les plus rentables en zeny/heure."""
-    drop_unions = " UNION ALL ".join(
-        f"SELECT id, drop{i}_item AS aegis, drop{i}_rate AS rate "
-        f"FROM `{DB_RATHENA}`.mob_db2 WHERE drop{i}_item IS NOT NULL AND drop{i}_rate > 0"
-        for i in range(1, 11)
-    )
-    sql = f"""
-        SELECT m.id, m.name_english, m.mode_mvp, m.mvp_exp, m.class,
-               s.map AS best_map, s.amount AS best_amount, s.delay1 AS best_delay,
-               d.aegis, d.rate AS base_rate,
-               COALESCE(i.price_sell, 0) AS price_sell, i.type AS item_type
-        FROM `{DB_RATHENA}`.mob_db2 m
-        JOIN `{DB_RATHENA}`.mob_spawn s ON s.mob_id = m.id
-          AND s.amount = (SELECT MAX(s2.amount) FROM `{DB_RATHENA}`.mob_spawn s2 WHERE s2.mob_id = m.id)
-        JOIN ({drop_unions}) d ON d.id = m.id
-        JOIN `{DB_RATHENA}`.item_db2 i ON i.name_aegis = d.aegis
-        WHERE m.name_aegis NOT LIKE 'G\\_%%' AND m.name_aegis NOT LIKE 'E\\_%%'
-        AND i.price_sell > 0
-    """
-    with conn.cursor() as cur:
-        cur.execute(sql)
-        rows = cur.fetchall()
-
-    # Agrège par mob et calcule le revenu/heure
-    mobs = {}
-    for r in rows:
-        mid = r["id"]
-        if mid not in mobs:
-            is_mvp   = bool(r["mode_mvp"]) or (r.get("mvp_exp") or 0) > 0
-            is_boss  = not is_mvp and r.get("class") in ("Boss", "Guardian")
-            mob_type = "mvp" if is_mvp else ("boss" if is_boss else "normal")
-            delay_ms = int(r["best_delay"] or 60000)
-            respawn_min = delay_ms / 60000.0
-            mobs[mid] = {
-                "name":       r["name_english"],
-                "best_map":   r["best_map"],
-                "amount":     int(r["best_amount"] or 1),
-                "respawn":    respawn_min,
-                "mob_type":   mob_type,
-                "is_mvp":     is_mvp,
-                "is_boss":    is_boss,
-                "revenue_per_kill": 0.0,
-            }
-        mob = mobs[mid]
-        cat       = _get_category(r["item_type"])
-        drop_pct  = _calc_rate(int(r["base_rate"]), cat, mob["mob_type"]) / 100.0
-        mob["revenue_per_kill"] += drop_pct * int(r["price_sell"])
-
-    # Score = revenu_par_kill × spawns_par_heure
-    for mob in mobs.values():
-        spawns_per_hour = mob["amount"] * (60.0 / max(mob["respawn"], 0.5))
-        mob["score"] = mob["revenue_per_kill"] * spawns_per_hour
-
-    # Tri : normaux > boss > mvp, puis score desc
-    priority = lambda m: (2 if m["is_mvp"] else (1 if m["is_boss"] else 0), -m["score"])
-    sorted_mobs = sorted(mobs.values(), key=priority)[:limit]
-
-    result = []
-    for mob in sorted_mobs:
-        label = mob["name"]
-        if mob["is_mvp"]:    label += " [MVP]"
-        elif mob["is_boss"]: label += " [Boss]"
-        spawns_per_hour = mob["amount"] * (60.0 / max(mob["respawn"], 0.5))
-        zeny_per_hour   = int(mob["revenue_per_kill"] * spawns_per_hour)
-        result.append(
-            f"{mob['best_map']} → {label} "
-            f"(~{zeny_per_hour:,}z/h, ×{mob['amount']} spawns)"
-        )
-    return result
 
 _JOB_NAMES = {
     # Base
@@ -904,142 +519,6 @@ def _get_player_info(player: str, conn=None, player_ctx: str = "") -> str:
     except Exception as e:
         print(f"[MoonBot] player_info ignoré : {e}", file=sys.stderr)
         return ""
-
-
-def _word_match(key: str, text: str) -> bool:
-    """Vérifie que key apparaît comme mot (ou groupe de mots) entier dans text."""
-    # Test d'abord sans expression régulière : on passe ici pour chacun des ~20 000
-    # noms d'objets et de mobs, et en compiler une par nom prend des secondes.
-    if key not in text:
-        return False
-    # Délimiteurs acceptés : début/fin de chaîne, espace, ponctuation, crochets, apostrophe
-    return bool(re.search(r'(?:^|[\s,!?\'"\[\]()])' + re.escape(key) + r'(?:$|[\s,!?\'"\[\]()])', text))
-
-def find_context(message: str, conn, player: str = "") -> str:
-    """Cherche mobs/items dans le message et retourne les données serveur réelles."""
-    if not conn:
-        return ""
-    words   = set(re.sub(r"[²,!?.]", " ", message).lower().split())
-    msg_low = message.lower()
-    ctx     = []
-
-    # Farming zeny — top mobs rentables
-    if words & _KW_ZENY and words & (_KW_DROP | _KW_SPAWN | {"farm", "farmer"}):
-        try:
-            top = _top_zeny_mobs(conn)
-            if top:
-                ctx.append("Meilleurs spots de farm / farming / grind (map → mob, normaux d'abord) :\n" +
-                           "\n".join(f"- {m}" for m in top))
-                return "[DONNÉES SERVEUR - utilise UNIQUEMENT ces infos]\n" + "\n".join(ctx)
-        except Exception as e:
-            print(f"[MoonBot] Erreur top_zeny: {e}", file=sys.stderr)
-
-    # ── Recherche d'un mob ────────────────────────────────────────────────────
-    mob_match = None
-    for key in sorted(_MOB_NAMES.keys(), key=len, reverse=True):
-        # key in _KW_ANY : évite qu'un mot d'intention (spawn, carte, drop…) soit pris pour un nom d'entité
-        if len(key) >= 3 and key not in _KW_ANY and _word_match(key, msg_low):
-            mob_match = _MOB_NAMES[key]
-            break
-
-    if mob_match:
-        mob_id, mob_name, _, is_mvp = mob_match
-        if is_mvp:
-            mob_name = f"{mob_name} [MVP]"
-        # Si pas de keyword drop mais qu'on a un item mémorisé → drop de cet item pour ce mob
-        if not (words & (_KW_DROP | _KW_SPAWN)) and player and player in last_item:
-            _, li_name, li_aegis = last_item[player]
-            drops = _mob_drops(mob_id, conn)
-            found_item = next((d for d in drops if li_aegis.lower().replace("_"," ") in d["item"].lower()), None)
-            if found_item:
-                ctx.append(f"{mob_name} drop / droppe {li_name} : {found_item['rate']}")
-            else:
-                ctx.append(f"{mob_name} ne drops / droppe pas {li_name} selon les données serveur.")
-        if words & _KW_DROP:
-            drops = _mob_drops(mob_id, conn)
-            if drops:
-                ctx.append(
-                    mob_name + " drops / droppe : " +
-                    ", ".join(f"{d['item']} ({d['rate']})" for d in drops)
-                )
-        if words & _KW_SPAWN:
-            spawns = _mob_spawns(mob_id, conn)
-            if spawns:
-                ctx.append(
-                    mob_name + " spawn / respawn : " +
-                    ", ".join(f"{s['map']} (x{s['amount']})" for s in spawns)
-                )
-
-    # ── Recherche d'un item ───────────────────────────────────────────────────
-    item_match = None
-    for key in sorted(_ITEM_NAMES.keys(), key=len, reverse=True):
-        if len(key) >= 3 and key not in _KW_ANY and _word_match(key, msg_low):
-            item_match = _ITEM_NAMES[key]
-            break
-
-    # Question de suivi sans nom d'item ("où je peux looter ça") → utilise le dernier item discuté
-    if not item_match and not mob_match and player and player in last_item:
-        if words & (_KW_DROP | _KW_SPAWN | {"ça", "ca", "le", "la", "les", "en", "ou"}):
-            item_match = last_item[player]
-
-    if item_match and player:
-        last_item[player] = item_match  # mémorise pour questions de suivi
-
-    if item_match:
-        item_id, item_name, item_aegis = item_match
-        # Drops inversés : quels mobs droppent cet item ?
-        if words & _KW_DROP and not mob_match:
-            mobs = _item_droppers(item_aegis, conn)
-            if mobs:
-                normal  = [m for m in mobs if "[MVP]" not in m["name"] and "[Boss]" not in m["name"]]
-                bosses  = [m for m in mobs if "[Boss]" in m["name"]]
-                mvps    = [m for m in mobs if "[MVP]"  in m["name"]]
-                lines = []
-                if normal:
-                    lines.append("Mobs normaux (farm facile) : " +
-                        ", ".join(f"{m['name']} {m['rate']} [{m['spawn_info']}]" for m in normal))
-                if bosses:
-                    lines.append("Boss (spawn rare, pas MVP) : " +
-                        ", ".join(f"{m['name']} {m['rate']} [{m['spawn_info']}]" for m in bosses))
-                if mvps:
-                    lines.append("MVP (très difficile) : " +
-                        ", ".join(f"{m['name']} {m['rate']} [{m['spawn_info']}]" for m in mvps))
-                ctx.append(item_name + " droppé par :\n" + "\n".join(lines))
-        # Stats de l'item — toujours injecter si l'item est trouvé dans le message
-        if True:
-            info = _item_info(item_id, conn)
-            if info:
-                parts = [f"Type: {info['type']}"]
-                if info["price_buy"]:  parts.append(f"Prix: {info['price_buy']}z")
-                if info["defense"]:    parts.append(f"DEF: {info['defense']}")
-                if info["attack"]:     parts.append(f"ATK: {info['attack']}")
-                if info["slots"]:      parts.append(f"Slots: {info['slots']}")
-                if info["weight"]:     parts.append(f"Poids: {info['weight']/10:.1f}")
-                ctx.append(item_name + " — " + ", ".join(parts))
-                # Effets du script — pré-traduits en français
-                if info.get("script"):
-                    t = _translate_script(info["script"])
-                    ctx.append(f"  Effet: {t}" if t else f"  Script: {info['script'].strip()}")
-                if info.get("equip_script"):
-                    t = _translate_script(info["equip_script"])
-                    ctx.append(f"  Effet équipé: {t}" if t else f"  Equip: {info['equip_script'].strip()}")
-                if info.get("unequip_script"):
-                    t = _translate_script(info["unequip_script"])
-                    ctx.append(f"  Effet retiré: {t}" if t else f"  Unequip: {info['unequip_script'].strip()}")
-
-    if ctx:
-        return "[DONNÉES SERVEUR - utilise UNIQUEMENT ces infos]\n" + "\n".join(ctx)
-
-    # Item détecté mais aucune info disponible (pas dans la DB)
-    if item_match and words & (_KW_DROP | _KW_SPAWN | _KW_ITEM):
-        _, item_name_fb, _ = item_match
-        return f"[DONNÉES SERVEUR] Aucune donnée disponible pour {item_name_fb}."
-    # Mob détecté avec keywords drop/spawn mais aucun drop/spawn trouvé
-    if mob_match and words & (_KW_DROP | _KW_SPAWN):
-        _, mob_name_fb, _, _ = mob_match
-        return f"[DONNÉES SERVEUR] Aucune donnée de drop/spawn pour {mob_name_fb}."
-    return ""
-# ─────────────────────────────────────────────────────────────────────────────
 
 
 # ── Garde-fou anti-fuite de template / charabia (modèle local) ───────────────
@@ -1832,9 +1311,8 @@ def _split_response(text: str, max_bytes: int = NPC_SEGMENT_MAX_BYTES) -> str:
 _EVENT_FORMAT = (" Écris UNIQUEMENT la phrase que tu cries à voix haute, telle quelle : "
                  "sans guillemets autour, sans parenthèses décrivant ce que tu fais, "
                  "sans didascalie."
-                 # Le chemin event ne passe NI par find_context NI par le bloc
-                 # « [PAS DE DONNÉE SERVEUR] » que get_response ajoute au chat
-                 # normal : c'est le seul endroit où le modèle parle sans le moindre
+                 # Le chemin event ne passe pas par _context_notes, qui rappelle au
+                 # chat normal de ne rien inventer : c'est le seul endroit où le modèle parle sans le moindre
                  # garde-fou. Résultat mesuré sur qwen2.5-14b, 3 fois sur 3 :
                  # « je vais me faire le Chaos Shrine », « le Mystic Tower », « le
                  # dungeon des MVPs » — aucun n'existe. Et ce sont les répliques que
@@ -1922,37 +1400,33 @@ def _get_player_memory(player: str, conn, is_auto: bool = False) -> str:
         return ""
 
 
+# Le modèle n'a aucune donnée de jeu : il faut le lui rappeler à chaque tour, sans
+# quoi il invente des lieux et des chiffres.
+_NO_GAME_DATA = ("[PAS DE DONNÉE SERVEUR] N'invente AUCUN nom de mob, monstre, map, donjon, instance, item, carte "
+                 "ou spot de farm, ni aucun chiffre (drop, prix, spawn). Réponds normalement à la discussion.")
+# Le renvoi vers le site ne s'ajoute qu'à une vraie question de jeu : donné à
+# chaque tour, il revenait en réponse à une simple vanne.
+_GAME_QUESTION = (" Ici on te demande une info jeu que tu n'as pas : admets-le franchement et renvoie vers la "
+                  "database du site, avec ton sarcasme.")
+_GAME_ROOTS = ("exp", "xp", "level", "lvl", "niveau", "farm", "spot", "map", "mob", "monstre", "drop",
+               "item", "objet", "card", "carte", "instance", "donjon", "skill", "classe", "build",
+               "stuff", "zeny", "spawn", "où", "rentable")
+
+
 def _context_notes(player: str, message: str, conn, player_ctx: str, mem_info: str) -> str:
     """Ce que le serveur sait pour CE tour : la fiche du joueur, son ancienneté,
-    les données de jeu citées, un calcul déjà fait.
+    un calcul déjà fait, et le rappel de ne rien inventer.
 
     Va à la fin du message système, pas dans le tour du joueur : collées à ses
     mots, ces notes font perdre au modèle le fil de qui a dit quoi (attributions
     justes sur Mistral Small : 60/72 collées, 65 à 70/72 ici)."""
     player_info = _get_player_info(player, conn, player_ctx)
-    ctx = find_context(message, conn, player)
-    print(f"[MoonBot] {'CTX' if ctx else 'CTX vide'} | joueur={'OK' if player_info else 'VIDE'} | {player}: {message[:50]!r}", file=sys.stderr)
-    if ctx:
-        print(f"       ctx: {ctx[:120]!r}", file=sys.stderr)
-    if player_info:
-        print(f"       joueur: {player_info!r}", file=sys.stderr)
+    print(f"[MoonBot] joueur={player_info or 'VIDE'!r} | {player}: {message[:50]!r}", file=sys.stderr)
 
-    # Pas de données serveur :
-    #  - rappel anti-invention TOUJOURS présent (n'invente aucun nom/chiffre), SANS pousser au renvoi database ;
-    #  - le renvoi vers la database n'est suggéré QUE si le message est vraiment une question jeu
-    #    (sinon, sur du chat social, il renvoyait à la database à tort).
-    _GAME_ROOTS = ("exp", "xp", "level", "lvl", "niveau", "farm", "farming", "spot", "map", "spot"
-                   "mob", "monstre", "drop", "item", "objet", "card", "carte", "instance", "donjon",
-                   "skill", "classe", "build", "stuff", "zeny", "spawn", "où", "rentable")
-    if not ctx:
-        ctx = ("[PAS DE DONNÉE SERVEUR] N'invente AUCUN nom de mob, monstre, map, donjon, instance, item, carte ou spot de farm, ni aucun chiffre "
-               "(drop, prix, spawn). Réponds normalement à la discussion.")
-        msg_norm = re.sub(r"[²,!?.]", " ", message).lower()
-        if any(root in msg_norm for root in _GAME_ROOTS):
-            ctx += (" Ici on te demande une info jeu que tu n'as pas : admets-le franchement et renvoie vers la "
-                    "database du site, avec ton sarcasme.")
-
-    parts = [p for p in [player_info, mem_info, ctx] if p]
+    reminder = _NO_GAME_DATA
+    if any(root in message.lower() for root in _GAME_ROOTS):
+        reminder += _GAME_QUESTION
+    parts = [p for p in (player_info, mem_info, reminder) if p]
 
     # Calcul mathématique : pré-calculé en Python pour garantir l'exactitude et
     # contourner l'instruction "n'invente pas de chiffre" du prompt.
@@ -3633,10 +3107,7 @@ def parse_iteml(block: str):
     }
 
 def getitemname(itemid):
-    item = _ITEM_BY_ID.get(itemid)
-    if not item:
-        return None
-    return item[1]  # name_english
+    return _ITEM_NAMES.get(itemid)
 
 def replace_iteml(msg):
     def repl(match):
@@ -3672,10 +3143,7 @@ BESTIARY_URL = "https://moonlight-destiny.fr/index.php?page=bestiary&mobid="
 MOB_RANK_TAG = {1: "[Boss] ", 2: "[MVP] "}
 
 def getmobname(mob_id):
-    for e in _MOB_NAMES.values():
-        if e[0] == mob_id:
-            return e[1]
-    return None
+    return _MOB_NAMES.get(mob_id)
 
 def replace_mobl(msg):
     def repl(match):
@@ -3842,9 +3310,9 @@ def replace_navs(msg):
         # terme y correspond exactement, autant rendre le lien cliquable comme
         # `<MOBL>`. Sinon (terme partiel, faute de frappe) le texte suffit — le
         # jeu, lui, sait chercher approximativement, le site non.
-        entry = _MOB_NAMES.get(term.lower()) if kind == 2 else None
-        if entry:
-            return f" [<{label}>]({BESTIARY_URL}{entry[0]}) "
+        mob_id = _MOB_IDS.get(term.lower()) if kind == 2 else None
+        if mob_id:
+            return f" [<{label}>]({BESTIARY_URL}{mob_id}) "
         return f" [{label}] "
 
     return NAVS_PATTERN.sub(repl, msg)
@@ -4106,7 +3574,6 @@ def _consume_forget():
     if moonbot_settings.FORGET_ALL in names:
         count = len(histories)
         histories.clear()
-        last_item.clear()
         _RECENT_REPLIES.clear()
         print(f"[MoonBot] mémoire vidée : {count} conversations oubliées")
         return
@@ -4114,7 +3581,6 @@ def _consume_forget():
     gone = [p for p in list(histories) if moonbot_settings.normalize_name(p) in wanted]
     for player in gone:
         histories.pop(player, None)
-        last_item.pop(player, None)
     print(f"[MoonBot] conversations oubliées : {', '.join(gone) or 'aucune ne correspondait'}")
 
 
