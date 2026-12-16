@@ -136,8 +136,9 @@ TUNABLES = (
             "Amorces rappelées", "Débuts de répliques récentes que le modèle a consigne d'éviter.", 0, 20),
     Tunable("ECHO_OPENING", KIND_INT, 6, GROUP_ECHO,
             "Mots de l'amorce", "Longueur du début de réplique comparé.", 1, 20),
-    Tunable("HISTORY_MAX", KIND_INT, 12, GROUP_MEMORY,
-            "Historique par joueur", "Messages gardés par conversation (questions et réponses).", 0, 200),
+    Tunable("HISTORY_MAX", KIND_INT, 20, GROUP_MEMORY,
+            "Historique commun", "Messages que le bot relit avant de répondre, tous joueurs confondus "
+            "(questions et réponses).", 0, 200),
     Tunable("CLEANUP_HOURS", KIND_INT, 1, GROUP_MEMORY,
             "Rétention de la file (h)", "Les requêtes plus vieilles s'effacent de chatbot_queue.", 1, 720),
     Tunable("DISCORD_POLL_SEC", KIND_FLOAT, 2.0, GROUP_MEMORY,

@@ -287,7 +287,10 @@ ECHO_OPENING   = _TUNED["ECHO_OPENING"]
 # ──────────────────────────────────────────────────────────────────────────────
 
 SSL_CTX   = ssl.create_default_context(cafile=certifi.where())
-histories    = {}  # player -> [{"role": ..., "content": ...}]
+# Les échanges de tous les joueurs, du plus ancien au plus récent :
+# {"player", "message", "reply"}. Un seul fil, parce que la scène est
+# commune : jeu et Discord se relaient, chacun lit ce que le bot dit aux autres.
+exchanges    = []
 def _set_bot_status(cursor, online: int, resume_epoch: float = 0.0, note: str = ""):
     """Met à jour chatbot_status (table de contrôle online/offline pour le NPC)."""
     try:
@@ -623,7 +626,7 @@ _TRAILING_PAREN_RE = re.compile(r"\s*\(([^()]{12,})\)\s*$")
 # de sort [[HEAL]] sont à doubles crochets et ne sont pas touchés.
 _CONTEXT_TAG_RE = re.compile(
     r"(?<!\[)\[\s*(?:JOUEUR|M[ÉE]MOIRE|CALCUL|VARI[ÉE]T[ÉE]|DONN[ÉE]ES? SERVEUR|"
-    r"PAS DE DONN[ÉE]E SERVEUR|PERSONNAGE|INTERDIT|SYSTEM|INST)\b[^\]\n]{0,80}\](?!\])"
+    r"PAS DE DONN[ÉE]E SERVEUR|CONVERSATION|PERSONNAGE|INTERDIT|SYSTEM|INST)\b[^\]\n]{0,80}\](?!\])"
     r"(?:\s*[—–:-](?=\s))?",
     re.IGNORECASE)
 # Jeton de sort à crochets dépareillés (« [BUFF]] », « [[HEAL] ») : le PNJ ne le
@@ -1441,16 +1444,31 @@ def _context_notes(player: str, message: str, conn, player_ctx: str, mem_info: s
 
 
 def _remember(player: str, message: str, reply: str):
-    """Ajoute un échange à l'historique : les mots de chacun, sans le contexte,
-    qui ne vaut que pour le tour où il est donné. Les deux tours entrent
-    ensemble ou pas du tout, et l'historique s'ouvre toujours sur le joueur :
-    les gabarits de chat attendent une alternance stricte."""
+    """Ajoute un échange au fil commun : les mots de chacun, sans le contexte,
+    qui ne vaut que pour le tour où il est donné. La question et la réponse
+    entrent ensemble ou pas du tout : les gabarits de chat attendent une
+    alternance stricte."""
     reply = " ".join(part.strip() for part in reply.split("|") if part.strip())
     if not message or not reply:
         return
-    turns = histories.setdefault(player, [])
-    turns += [{"role": "user", "content": message}, {"role": "assistant", "content": reply}]
-    del turns[:max(0, len(turns) - HISTORY_MAX // 2 * 2)]
+    exchanges.append({"player": player, "message": message, "reply": reply})
+    del exchanges[:max(0, len(exchanges) - HISTORY_MAX // 2)]
+
+
+def _scene_note(player: str, scene: list) -> str:
+    """Dit au modèle qu'il parle à plusieurs, et à qui il vient de répondre."""
+    others = list(dict.fromkeys(e["player"] for e in scene if e["player"] != player))
+    note = (f"[CONVERSATION À PLUSIEURS] Tu parles avec {', '.join(others)} et {player}, qui lisent tous tes réponses. "
+            f"Chaque message commence par le nom de son auteur ; toi, n'écris pas le tien.")
+    last = scene[-1]["player"]
+    if last != player:
+        note += (f" Ta dernière réplique était pour {last}. C'est {player} qui parle maintenant : "
+                 f"il peut réagir à ce que tu as dit à {last}, ou parler d'autre chose.")
+    return note
+
+
+# Le nom du bot en tête de réplique : il imite les messages signés qu'il relit.
+_OWN_NAME_RE = re.compile(r"^\s*Sting-?Bot\s*:\s*", re.IGNORECASE)
 
 
 # Deux répliques qui partagent au moins ce nombre de mots d'ouverture partagent
@@ -1484,8 +1502,6 @@ def _without_repeated_openings(turns: list) -> list:
 
 def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> str:
     player = player.strip()
-    if player not in histories:
-        histories[player] = []
 
     message = message.lstrip("²").strip()
     print(f"[MoonBot] === requête player={player!r} message[:80]={message[:80]!r}", file=sys.stderr)
@@ -1527,10 +1543,24 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
         system, past = SYSTEM_PROMPT, []
     else:
         notes = _context_notes(player, message, conn, player_ctx, mem_info)
-        system, past = f"{SYSTEM_PROMPT}\n\n{notes}", _without_repeated_openings(histories[player])
+        # HISTORY_MAX se change à chaud : le fil peut être plus long que lui.
+        scene = exchanges[max(0, len(exchanges) - HISTORY_MAX // 2):]
+        shared = any(e["player"] != player for e in scene)
+        # Seul avec le bot, un joueur n'a pas besoin d'être nommé à chaque ligne.
+        signed = (lambda name, text: f"{name} : {' '.join(text.split())}") if shared else (lambda name, text: text)
+        if shared:
+            notes += "\n" + _scene_note(player, scene)
+            print(f"[MoonBot] SCÈNE | {', '.join(dict.fromkeys(e['player'] for e in scene))}", file=sys.stderr)
+        past = []
+        for e in scene:
+            past += [{"role": "user", "content": signed(e["player"], e["message"])},
+                     {"role": "assistant", "content": e["reply"]}]
+        system, past = f"{SYSTEM_PROMPT}\n\n{notes}", _without_repeated_openings(past)
+        if not is_auto:
+            message = signed(player, message)
 
     messages = [{"role": "system", "content": system}] + past + [{"role": "user", "content": message}]
-    reply = moonbot_chat(messages).lstrip('²').strip()
+    reply = _OWN_NAME_RE.sub("", moonbot_chat(messages).lstrip('²')).strip()
     # Action décidée par le modèle : [[HEAL]] / [[RES]] -> vrai sort côté NPC.
     # On retire le token du texte affiché et on préfixe un segment d'action "@ACT@|..."
     # que le NPC parse (pas de migration SQL). Désactivé pour l'event auto low-HP.
@@ -3572,15 +3602,14 @@ def _consume_forget():
         print(f"[MoonBot] {moonbot_settings.FORGET_FILE} illisible : {e}", file=sys.stderr)
         return
     if moonbot_settings.FORGET_ALL in names:
-        count = len(histories)
-        histories.clear()
+        count = len({e["player"] for e in exchanges})
+        exchanges.clear()
         _RECENT_REPLIES.clear()
         print(f"[MoonBot] mémoire vidée : {count} conversations oubliées")
         return
     wanted = {moonbot_settings.normalize_name(n) for n in names}
-    gone = [p for p in list(histories) if moonbot_settings.normalize_name(p) in wanted]
-    for player in gone:
-        histories.pop(player, None)
+    gone = {e["player"] for e in exchanges if moonbot_settings.normalize_name(e["player"]) in wanted}
+    exchanges[:] = [e for e in exchanges if e["player"] not in gone]
     print(f"[MoonBot] conversations oubliées : {', '.join(gone) or 'aucune ne correspondait'}")
 
 
@@ -3596,7 +3625,7 @@ def _write_state():
         "prompt_source": SYSTEM_PROMPT_SOURCE,
         "prompt_chars": len(SYSTEM_PROMPT),
         "figures_source": _FIGURE_NOTES_SOURCE,
-        "conversations": {p: len(h) for p, h in histories.items()},
+        "conversations": {p: 2 * n for p, n in collections.Counter(e["player"] for e in exchanges).items()},
         "latency_avg_s": (sum(_latencies) / len(_latencies)) if _latencies else None,
         "tunables": {t.key: globals()[t.key] for t in moonbot_settings.TUNABLES},
         **_stats,
