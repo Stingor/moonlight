@@ -473,6 +473,12 @@ static_assert(std::size(RULESET_12_ARENAS) == 4, "le ruleset 14 reprend les quat
 constexpr uint16 RULESET_15 = 15;
 constexpr uint16 RULESET_15_CLASSES[] = { 1, 2, 3, 4, 5, 6 };
 
+// ── LE RULESET 16 ─────────────────────────────────────────────────────────
+// Le donjon de magma change de terrain : des massifs et des coulées de lave
+// au lieu de salles. Aucune borne ne lit le terrain, et ni la horde, ni les
+// boss, ni l'XP ne changent : il reprend toutes les bornes du ruleset 15.
+constexpr uint16 RULESET_16 = 16;
+
 // Le journal d'une partie : inconnu des versions d'avant le ruleset 11, exigé
 // depuis.
 constexpr bool JOURNAL_NOT_SENT = false;
@@ -554,6 +560,12 @@ constexpr s_survivors_ruleset RULESETS[] = {
 	  RULESET_6_EXP_CURVE, std::size(RULESET_6_EXP_CURVE),
 	  RULESET_6_KILLS_PER_SECOND, RULESET_6_EXP_GAIN_PCT, JOURNAL_REQUIRED },
 	{ RULESET_15,
+	  RULESET_14_ARENAS, std::size(RULESET_14_ARENAS),
+	  RULESET_15_CLASSES, std::size(RULESET_15_CLASSES),
+	  RULESET_6_RUN_MS, RULESET_6_OVERTIME_MS,
+	  RULESET_6_EXP_CURVE, std::size(RULESET_6_EXP_CURVE),
+	  RULESET_6_KILLS_PER_SECOND, RULESET_6_EXP_GAIN_PCT, JOURNAL_REQUIRED },
+	{ RULESET_16,
 	  RULESET_14_ARENAS, std::size(RULESET_14_ARENAS),
 	  RULESET_15_CLASSES, std::size(RULESET_15_CLASSES),
 	  RULESET_6_RUN_MS, RULESET_6_OVERTIME_MS,
