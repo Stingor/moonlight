@@ -26,10 +26,12 @@
 
 namespace {
 
-// Au-delà, la marque est effacée chez tout le monde.
-constexpr t_tick kMarkLifeMs = 90000;
+// Au-delà, un pas est effacé chez tout le monde, puis la trace d'un sort. Les durées du
+// client (ground_marks.cpp) : kPress pour un pas, kMelt, la plus longue, pour un sort.
+constexpr t_tick kStepLifeMs = 45000;
+constexpr t_tick kSkillLifeMs = 70000;
 // Ce que dure au sol la neige d'un sort, sur une carte où il ne neige pas.
-constexpr t_tick kColdLifeMs = 30000;
+constexpr t_tick kColdLifeMs = 60000;
 constexpr size_t kMostColdSkills = 64;
 // Un coup frappé n'efface pas un sort visé plus récent que cela.
 constexpr t_tick kAimedHoldsMs = 60000;
@@ -163,14 +165,14 @@ std::vector<PACKET_ZC_MOONLIGHT_GROUND_MARKS_sub> marks_in(const s_ground_memory
 				if (known != nullptr && known->holds(x, y))
 					continue;
 				const s_ground_cell& cell = memory.cells[static_cast<size_t>(y) * static_cast<size_t>(memory.xs) + static_cast<size_t>(x)];
-				if (alive(cell.step_tick, now, kMarkLifeMs)) {
+				if (alive(cell.step_tick, now, kStepLifeMs)) {
 					PACKET_ZC_MOONLIGHT_GROUND_MARKS_sub entry = entry_at(x, y, cell.step_tick, now);
 					entry.kind = MOONLIGHT_GROUND_MARK_STEP;
 					entry.dir = cell.dir;
 					entry.what = cell.walker_class;
 					entries.push_back(entry);
 				}
-				if (alive(cell.skill.tick, now, kMarkLifeMs))
+				if (alive(cell.skill.tick, now, kSkillLifeMs))
 					add_skill(entries, x, y, cell.skill, now);
 			}
 		}
