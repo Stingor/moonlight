@@ -33,6 +33,11 @@ void ground_memory_step(const block_list& bl, enum directions dir);
 // Une compétence vise une case, ou frappe ce qui s'y tient.
 void ground_memory_skill(int16 m, int32 x, int32 y, uint16 skill_id, bool aimed);
 
+// Ce joueur part pour cette case d'une autre carte : il en apprend le temps et les traces
+// AVANT de la charger, pour qu'elle s'ouvre déjà blanche. ⚠ APRÈS l'ordre de changer de
+// carte, qui effacerait ce qu'on aurait dit avant lui.
+void ground_memory_announce(map_session_data& sd, int16 m, int32 x, int32 y);
+
 // Tout ce que ce joueur a sous les yeux : à l'arrivée sur une carte, à la
 // vérification de sa session, et à un @refresh.
 void ground_memory_arrival(map_session_data& sd);

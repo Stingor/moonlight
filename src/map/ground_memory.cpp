@@ -226,6 +226,30 @@ bool listens(const map_session_data& sd) {
 	return sd.state.client_verified && sd.prev != nullptr && session_isActive(sd.fd);
 }
 
+// Dit à cette session le temps de la carte `m`, et les traces autour de la case donnée.
+void tell_ground(map_session_data& sd, int16 m, int32 x, int32 y) {
+	const map_data* mapdata = map_getmapdata(m);
+	if (mapdata == nullptr)
+		return;
+	const t_tick now = gettick();
+	const auto memory = memories.find(m);
+	if (memory != memories.end())
+		reconcile(*mapdata, memory->second);
+
+	PACKET_ZC_MOONLIGHT_WEATHER weather = {};
+	weather.packetType = HEADER_ZC_MOONLIGHT_WEATHER;
+	weather.packetLength = static_cast<int16>(sizeof(weather));
+	weather.snowMs = weather_age(*mapdata, MF_SNOW, &s_ground_memory::snow_since, now);
+	weather.rainMs = weather_age(*mapdata, MF_RAIN, &s_ground_memory::rain_since, now);
+	if (weather.snowMs != 0 || weather.rainMs != 0)
+		clif_send(&weather, sizeof(weather), &sd, SELF);
+
+	// ⚠ RELUE : `weather_age` a pu créer la mémoire de cette carte.
+	const auto marked = memories.find(m);
+	if (marked != memories.end() && !map_flag_vs(m))
+		send_marks(sd, marks_in(marked->second, around(x, y, pc_view_range(sd)), nullptr, now));
+}
+
 } // namespace
 
 void ground_memory_mapflag(int16 m, int16 mapflag, bool was_on, bool on) {
@@ -286,30 +310,18 @@ void ground_memory_skill(int16 m, int32 x, int32 y, uint16 skill_id, bool aimed)
 	cold.push_back({ static_cast<int16>(x), static_cast<int16>(y), skill });
 }
 
+void ground_memory_announce(map_session_data& sd, int16 m, int32 x, int32 y) {
+	if (sd.state.client_verified && session_isActive(sd.fd))
+		tell_ground(sd, m, x, y);
+}
+
 void ground_memory_arrival(map_session_data& sd) {
-	const map_data* mapdata = map_getmapdata(sd.m);
-	if (mapdata == nullptr || !listens(sd))
+	if (!listens(sd))
 		return;
-	const t_tick now = gettick();
-	const int32 range = pc_view_range(sd);
 	sd.moon_ground_told_x = sd.x;
 	sd.moon_ground_told_y = sd.y;
-	sd.moon_ground_told_range = static_cast<int16>(range);
-	const auto known_map = memories.find(sd.m);
-	if (known_map != memories.end())
-		reconcile(*mapdata, known_map->second);
-
-	PACKET_ZC_MOONLIGHT_WEATHER weather = {};
-	weather.packetType = HEADER_ZC_MOONLIGHT_WEATHER;
-	weather.packetLength = static_cast<int16>(sizeof(weather));
-	weather.snowMs = weather_age(*mapdata, MF_SNOW, &s_ground_memory::snow_since, now);
-	weather.rainMs = weather_age(*mapdata, MF_RAIN, &s_ground_memory::rain_since, now);
-	if (weather.snowMs != 0 || weather.rainMs != 0)
-		clif_send(&weather, sizeof(weather), &sd, SELF);
-
-	const auto memory = memories.find(sd.m);
-	if (memory != memories.end() && !map_flag_vs(sd.m))
-		send_marks(sd, marks_in(memory->second, around(sd.x, sd.y, range), nullptr, now));
+	sd.moon_ground_told_range = static_cast<int16>(pc_view_range(sd));
+	tell_ground(sd, sd.m, sd.x, sd.y);
 }
 
 void ground_memory_walk(map_session_data& sd) {
