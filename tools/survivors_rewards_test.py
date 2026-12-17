@@ -196,6 +196,14 @@ class DrainTest(unittest.TestCase):
         self.assertIn("NOT IN (43)", database.played[-1])
 
 
+class WaitingRunsTest(unittest.TestCase):
+    def test_the_close_waits_for_lines_no_verifier_could_read(self):
+        database = FakeDatabase([("SELECT `run_id`, `ruleset`", [["9", "17"]])])
+        self.assertEqual(queue.waiting_runs(database, 202650), [(9, 17)])
+        self.assertIn("(`verify_note` LIKE 'tool%' OR `verify_note` LIKE 'malformed_line%')",
+                      database.played[-1])
+
+
 class NightTest(unittest.TestCase):
     """La Nuit sans fin : son temps part au vérificateur, et ne paie rien."""
 

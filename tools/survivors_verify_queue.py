@@ -305,11 +305,13 @@ def open_challenge_weeks(database):
 def waiting_runs(database, week):
     """Les parties de défi de la semaine qui ont un journal et attendent un verdict :
     à vérifier, ou illisibles parce que l'outil a fait défaut. (run_id, ruleset)."""
+    failed = " OR ".join(f"`verify_note` LIKE '{prefix}%'"
+                         for prefix in rewards.TOOL_FAILURE_NOTE_PREFIXES)
     rows = database.run(
         "SELECT `run_id`, `ruleset` FROM `survivors_run` "
         f"WHERE `board` = {rewards.BOARD_CHALLENGE} AND `week` = {int(week)} "
         f"AND `journal` IS NOT NULL AND (`verified` = {PENDING} OR (`verified` = {UNREADABLE} "
-        f"AND `verify_note` LIKE '{rewards.TOOL_FAILURE_NOTE_PREFIX}%')) ORDER BY `run_id`")
+        f"AND ({failed}))) ORDER BY `run_id`")
     return [(int(row[0]), int(row[1])) for row in rows]
 
 

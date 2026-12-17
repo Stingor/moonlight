@@ -50,9 +50,11 @@ SECONDS_PER_DAY = 86_400
 DAYS_PER_WEEK = 7
 WEEKS_PER_YEAR_FACTOR = 100
 
-# La note d'une partie illisible parce que l'outil a dépassé son délai ou
-# planté : le staff peut la remettre à vérifier, donc la clôture l'attend.
-TOOL_FAILURE_NOTE_PREFIX = "tool"
+# Les notes d'une partie illisible sans que le joueur y soit pour rien : l'outil a
+# dépassé son délai ou planté, ou il n'a pas reconnu la ligne que la file lui envoie
+# (un vérificateur posé sous une file plus ancienne que lui). Le staff peut la
+# remettre à vérifier, donc la clôture l'attend.
+TOOL_FAILURE_NOTE_PREFIXES = ("tool", "malformed_line")
 
 
 def iso_week_key(utc_s):
