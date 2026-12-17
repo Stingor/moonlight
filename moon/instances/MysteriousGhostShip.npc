@@ -1512,7 +1512,20 @@ end;
 			logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
 			callfunc "instancereward", 'hm, instance_live_info(ILI_NAME), 1000000*'hm, implode(.@item$, ":"), implode(.@amount$, ":");
 		}
-		close;
+		close2;
+		warp get_instance_var("map$"),309,25;
+		end;
+	}
+	// Visite quotidienne : la salle du capitaine n'a pas d'autre sortie que ce PNJ. Qui n'a
+	// plus de quête à rendre (déjà remise, ou membre du groupe sans quête) sort aussi par lui.
+	if(get_instance_var("daily") == true){
+		cutin "ep21_maristella01.png",1;
+		mes "[Maristella Walter]";
+		mes "Let's head out.";
+		close2;
+		cutin "",255;
+		warp get_instance_var("map$"),309,25;
+		end;
 	}
 	cutin "ep21_maristella01.png",1;
 	mes "[Maristella Walter]";
