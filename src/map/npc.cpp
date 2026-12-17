@@ -2394,6 +2394,30 @@ int32 npc_click(map_session_data* sd, npc_data* nd)
 	return 0;
 }
 
+/**
+ * [Stingor] Le joueur peut-il répondre au dialogue en cours ?
+ *
+ * Être à portée du PNJ suffit, mais ne peut pas être exigé : un PNJ se promène
+ * pendant qu'il parle, et un `doevent` fait porter le dialogue par un autre PNJ que
+ * celui qu'on a cliqué. Refuser la réponse laisserait la fenêtre figée, fermeture
+ * comprise. Le joueur resté près de là où le dialogue a commencé garde donc la parole.
+ */
+static bool npc_can_continue( map_session_data& sd, block_list* target ){
+	if( npc_checknear( &sd, target ) != nullptr ){
+		return true;
+	}
+
+	if( target == nullptr || target->type != BL_NPC || sd.st == nullptr ){
+		return false;
+	}
+
+	const script_state& st = *sd.st;
+
+	return st.oid == target->id && st.start_m >= 0 && st.start_m == sd.m
+		&& abs( sd.x - st.start_x ) <= AREA_SIZE + 1
+		&& abs( sd.y - st.start_y ) <= AREA_SIZE + 1;
+}
+
 /*==========================================
  *
  *------------------------------------------*/
@@ -2424,7 +2448,7 @@ bool npc_scriptcont(map_session_data* sd, int32 id, bool closing){
 	}
 
 	if(id != fake_nd->id) { // Not item script
-		if ((npc_checknear(sd, target)) == nullptr) {
+		if( !npc_can_continue( *sd, target ) ){
 			ShowWarning("npc_scriptcont: failed npc_checknear test.\n");
 			return true;
 		}

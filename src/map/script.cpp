@@ -3674,6 +3674,11 @@ struct script_state* script_alloc_state(struct script_code* rootscript, int32 po
 	st->sleep.timer = INVALID_TIMER;
 	st->npc_item_flag = battle_config.item_enabled_npc;
 
+	const map_session_data* sd = rid != 0 ? map_id2sd( rid ) : nullptr;
+	st->start_m = sd != nullptr ? sd->m : -1;
+	st->start_x = sd != nullptr ? sd->x : 0;
+	st->start_y = sd != nullptr ? sd->y : 0;
+
 	if( st->script->instances != USHRT_MAX )
 		st->script->instances++;
 	else {

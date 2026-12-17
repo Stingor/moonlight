@@ -356,6 +356,9 @@ struct script_state {
 		uint64 unique_id;
 	} reissue[SCRIPT_REISSUE_MAX];
 	uint8 reissue_count;
+	// [Stingor] Où se tenait le joueur quand CETTE exécution a commencé ; start_m
+	// vaut -1 sans joueur attaché. Voir npc_can_continue.
+	int16 start_m, start_x, start_y;
 };
 
 struct script_reg {
