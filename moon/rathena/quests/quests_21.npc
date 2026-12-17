@@ -13887,7 +13887,9 @@ OnTouch:
 		cloaknpc("Nyar#ep21nya04",false,getcharid(0));
 		end;
 	}
-	if(isbegin_quest(18360) == 2)
+	// Quitter la carte recache la porte : elle se rouvre ici jusqu'à la fin de la bataille finale,
+	// Nadoyo ne la montrant qu'une fois.
+	if(isbegin_quest(18348) == 1 || isbegin_quest(18348) == 2 && isbegin_quest(12656) < 2 || isbegin_quest(18360) == 2)
 		cloaknpc("Door#ep21_lastbattle",false,getcharid(0));
 end;
 }
