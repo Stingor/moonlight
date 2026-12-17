@@ -810,6 +810,12 @@ public:
 	// suivante attend battle_config.moon_market_query_delay. Zéro : aucune.
 	t_tick moon_market_last_tick = 0;
 
+	// [Stingor] Où se tenait ce joueur, et sa portée de vue, quand il a appris les
+	// traces du sol pour la dernière fois (ground_memory.hpp).
+	int16 moon_ground_told_x = 0;
+	int16 moon_ground_told_y = 0;
+	int16 moon_ground_told_range = 0;
+
 	// [Stingor] Storage alternatif demandé au char-server et pas encore reçu
 	// (0 : aucun). Tant qu'il est posé, aucun storage alternatif ne s'ouvre ni ne
 	// bascule, pas même depuis la copie en mémoire : la réponse en vol

@@ -24,6 +24,7 @@
 #include "clif.hpp"
 #include "duel.hpp"
 #include "elemental.hpp"
+#include "ground_memory.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "intif.hpp"
@@ -636,6 +637,10 @@ static TIMER_FUNC(unit_walktoxy_timer)
 	ud->walktimer = CLIF_WALK_TIMER; // Arbitrary non-INVALID_TIMER value to make the clif code send walking packets
 	clif_insight_movearea(*bl, -dx, -dy);
 	ud->walktimer = INVALID_TIMER;
+	// [Stingor] Les pas dans la neige (ground_memory.hpp).
+	ground_memory_step(*bl, dir);
+	if (sd != nullptr)
+		ground_memory_walk(*sd);
 
 	if (bl->x == ud->to_x && bl->y == ud->to_y) {
 #if PACKETVER >= 20170726

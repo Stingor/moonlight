@@ -40,6 +40,7 @@
 #include "chat.hpp"
 #include "cheat_watch.hpp"
 #include "moonlight_events.hpp"
+#include "ground_memory.hpp"
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
@@ -303,7 +304,7 @@ static constexpr sc_type CLIF_HIDDEN_UNIT_STATUSES[] = { SC_CAMOUFLAGE, SC_STEAL
 
 // [Stingor] Vrai si `bl` est dérobée au regard, par une option ou par un état.
 // Seule définition d'une unité cachée pour tout ce qui part sur le fil.
-static bool clif_unit_concealed( const block_list& bl ){
+bool clif_unit_concealed( const block_list& bl ){
 	const status_change* sc = status_get_sc( &bl );
 	if( sc == nullptr ){
 		return false;
@@ -7613,6 +7614,8 @@ static void clif_moonclient_grant_verified(map_session_data* sd) {
 	// [Stingor] Les événements en cours : l'arrivée sur la carte a précédé la
 	// vérification, et son envoi a été jeté.
 	moonlight_events_send(*sd);
+	// [Stingor] De même pour l'âge de la neige et les traces du sol.
+	ground_memory_arrival(*sd);
 	// SES PROPRES couleurs de corps. Sans ce push, la recette est bien stockée
 	// mais le joueur retrouverait son apparence native à chaque connexion : la
 	// diffusion au spawn ne concerne que les AUTRES joueurs, jamais soi-même.
@@ -15582,6 +15585,8 @@ void clif_skill_damage( const block_list& src, const block_list& dst, t_tick tic
 #endif
 	packet.action = static_cast<decltype(packet.action)>(type);
 
+	ground_memory_skill(dst.m, dst.x, dst.y, skill_id, false); // [Stingor] ground_memory.hpp
+
 	if (disguised(&dst)) {
 		clif_send( &packet, sizeof( packet ), &dst, AREA_WOS );
 		packet.targetID = disguised_bl_id( dst.id );
@@ -15742,6 +15747,8 @@ void clif_skill_poseffect( block_list& bl, uint16 skill_id, uint16 skill_lv, uin
 	packet.xPos = x;
 	packet.yPos = y;
 	packet.startTime = client_tick( tick );
+
+	ground_memory_skill(bl.m, x, y, skill_id, true); // [Stingor] ground_memory.hpp
 
 	if (disguised(&bl)) {
 		clif_send( &packet, sizeof( packet ), &bl, AREA_WOS );
@@ -19590,6 +19597,7 @@ void clif_refresh(map_session_data *sd)
 		clif_elemental_info(sd);
 	map_foreachinallrange(clif_getareachar,sd,pc_view_range(*sd),BL_ALL,sd); // [Stingor] portée du joueur
 	clif_weather_check(sd);
+	ground_memory_arrival(*sd); // [Stingor] ground_memory.hpp
 	if( sd->chatID )
 		chat_leavechat(sd,0);
 	if( sd->state.vending )
@@ -21108,6 +21116,8 @@ void clif_parse_LoadEndAck(int32 fd, map_session_data* sd)
 	cheat_watch_fair_play_on_arrival(*sd);
 	// [Stingor] Les événements en cours (moonlight_events.hpp).
 	moonlight_events_send(*sd);
+	// [Stingor] L'âge de la neige et les traces du sol (ground_memory.hpp).
+	ground_memory_arrival(*sd);
 	// [Stingor] Les gestes de l'armurerie qui attendaient pendant le changement
 	// de carte (clif_moonlight_armory_replay).
 	if (!sd->armory_waiting.empty())

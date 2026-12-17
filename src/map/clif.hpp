@@ -1304,6 +1304,8 @@ struct clif_sidecar {
 	bool replaces_buf = false;
 };
 int32 clif_send( const void* buf, int32 len, const block_list* bl, enum send_target type, uint32 chat_speaker = 0, const clif_sidecar* sidecar = nullptr );
+// [Stingor] Vrai si `bl` est dérobée au regard, par une option ou par un état.
+bool clif_unit_concealed( const block_list& bl );
 void do_init_clif(void);
 void do_final_clif(void);
 

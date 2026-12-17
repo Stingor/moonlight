@@ -39,6 +39,7 @@
 #include "clif.hpp"
 #include "duel.hpp"
 #include "elemental.hpp"
+#include "ground_memory.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
 #include "instance.hpp"
@@ -3179,6 +3180,7 @@ int32 map_delinstancemap(int32 m)
 	mapdata->block_mob = nullptr;
 
 	map_free_questinfo(mapdata);
+	ground_memory_forget_map(static_cast<int16>(m)); // [Stingor] l'indice resservira
 	mapdata->damage_adjust = {};
 	mapdata->initMapFlags();
 	mapdata->skill_damage.clear();
@@ -5062,6 +5064,8 @@ bool map_setmapflag_sub(int16 m, enum e_mapflag mapflag, bool status, union u_ma
 
 	// [Stingor] Vrai si la carte était d'affrontement avant ce drapeau.
 	const bool versus_before = mapdata_flag_vs2(mapdata);
+	// [Stingor] L'heure où la neige et la pluie commencent (ground_memory.hpp).
+	ground_memory_mapflag(m, mapflag, mapdata->getMapFlag(mapflag) != 0, status);
 
 	switch(mapflag) {
 		case MF_NOSAVE:

@@ -10100,12 +10100,57 @@ struct PACKET_ZC_MOONLIGHT_FLOOR_ITEM {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_FLOOR_ITEM, 0x0f89);
 
+// [Stingor] LE TEMPS D'UNE CARTE ET SES TRACES (ground_memory.hpp), que moonclient
+// peint au sol. Le client voit lui-même ce qui se passe devant lui : ces deux trames
+// lui disent ce qui a précédé.
+//
+// 🔴 NE PARTENT QU'AUX SESSIONS VÉRIFIÉES : un client qui ne connaît pas l'opcode
+// vide son tampon.
+//
+// ZC_MOONLIGHT_WEATHER (0x0F8A), à l'arrivée sur une carte où il neige ou pleut.
+//   snowMs, rainMs : depuis combien de temps ; 0 : il ne le fait pas.
+// Layout : [packetType:2][packetLength:2][snowMs:4][rainMs:4], 12 octets.
+struct PACKET_ZC_MOONLIGHT_WEATHER {
+	int16 packetType;
+	int16 packetLength;
+	uint32 snowMs;
+	uint32 rainMs;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_WEATHER, 0x0f8a);
+
+enum e_moonlight_ground_mark : uint8 {
+	MOONLIGHT_GROUND_MARK_STEP = 0,   ///< un pas ; `what` : le corps qui l'a fait
+	MOONLIGHT_GROUND_MARK_AIMED = 1,  ///< un sort posé sur la case ; `what` : la compétence
+	MOONLIGHT_GROUND_MARK_STRUCK = 2, ///< un sort qui a frappé sur la case ; `what` : la compétence
+};
+
+// ZC_MOONLIGHT_GROUND_MARKS (0x0F8B), à l'arrivée, puis quand le joueur s'approche.
+//   ageDs : l'âge, en dixièmes de seconde.
+//   dir   : la direction d'un pas (enum directions), 0 pour un sort.
+// Layout : [packetType:2][packetLength:2] puis N x [x:2][y:2][ageDs:2][kind:1]
+//          [dir:1][what:2], 10 octets. Une longue liste part en plusieurs trames.
+struct PACKET_ZC_MOONLIGHT_GROUND_MARKS_sub {
+	int16 x;
+	int16 y;
+	uint16 ageDs;
+	uint8 kind;
+	uint8 dir;
+	uint16 what;
+} __attribute__((packed));
+
+struct PACKET_ZC_MOONLIGHT_GROUND_MARKS {
+	int16 packetType;
+	int16 packetLength;
+	struct PACKET_ZC_MOONLIGHT_GROUND_MARKS_sub entries[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_GROUND_MARKS, 0x0f8b);
+
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F8A au 2026-12-14).
+// dans ce fichier (0x0F8C au 2026-12-17).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)
