@@ -1049,7 +1049,16 @@ OnTouch:
 				.@y = 16;
 				break;
 			}
-			if(get_instance_var("ds") == 2){
+			// Histoire, le groupe déjà parti voir Howell : la salle du capitaine est vide et sans
+			// issue, qui revient sur le navire rejoint directement la salle suivante.
+			if(get_instance_var("mps") >= 11){
+				.@x = 309;
+				.@y = 25;
+				break;
+			}
+			// Visite quotidienne : 2 = capitaine présent, 3 = capitaine vaincu. La porte reste ouverte
+			// après sa mort, Maristella y donne la récompense et la sortie.
+			if(get_instance_var("ds") >= 2){
 				.@x = 152;
 				.@y = 16;
 				break;
