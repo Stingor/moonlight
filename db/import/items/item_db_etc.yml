@@ -17528,6 +17528,8 @@ Body:
     AegisName: Ep21_Luna_Shrimp
     Name: Lunaforma Shrimp
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -17540,6 +17542,8 @@ Body:
     AegisName: Ep21_Luna_Calamari
     Name: Lunaforma Calamari
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -17552,6 +17556,8 @@ Body:
     AegisName: Ep21_Luna_Seaweed
     Name: Lunaforma Seaweed
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -17564,6 +17570,8 @@ Body:
     AegisName: Ep21_Luna_Fish
     Name: Lunaforma Fish
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -17576,6 +17584,8 @@ Body:
     AegisName: Ep21_Luna_Oyster
     Name: Lunaforma Oyster
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -17588,6 +17598,8 @@ Body:
     AegisName: Ep21_Luna_Grass
     Name: Long Grass
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -17600,6 +17612,8 @@ Body:
     AegisName: Ep21_Luna_KKatnip
     Name: Wide Grass
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -17612,6 +17626,8 @@ Body:
     AegisName: Ep21_Crumple_Paper
     Name: Crumple Paper
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -17624,6 +17640,8 @@ Body:
     AegisName: Ep21_Tab
     Name: Heine's Tablet
     Type: Etc
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
