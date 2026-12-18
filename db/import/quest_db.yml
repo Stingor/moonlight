@@ -4756,3 +4756,584 @@ Body:
   - Id: 24049
     Title: Distract Members in Yorscalp's 2nd Floor(Weekly) -Wait-
     TimeLimit: Friday 4h
+  # [Stingor] City Investment (moon/customs/city_investment), quetes iRO de LilArt420/world-sync-extras
+  - Id: 12370
+    Title: "Member of Union"
+  - Id: 5470
+    Title: "(Wanted) Pending"
+    TimeLimit: Wednesday 4h
+  - Id: 5497
+    Title: "(A-Delivery Quest)"
+  - Id: 5498
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5499
+    Title: "(A-Delivery Quest)"
+  - Id: 5500
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5501
+    Title: "(A-Delivery Quest)"
+  - Id: 5502
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5503
+    Title: "(A-Delivery Quest)"
+  - Id: 5504
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5505
+    Title: "(A-Delivery Quest)"
+  - Id: 5506
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5507
+    Title: "(A-Delivery Quest)"
+  - Id: 5508
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5509
+    Title: "(A-Delivery Quest)"
+  - Id: 5510
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5511
+    Title: "(A-Delivery Quest)"
+  - Id: 5512
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5513
+    Title: "(A-Delivery Quest)"
+  - Id: 5514
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5515
+    Title: "(A-Delivery Quest)"
+  - Id: 5516
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5517
+    Title: "(A-Delivery Quest)"
+  - Id: 5518
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5519
+    Title: "(A-Delivery Quest)"
+  - Id: 5520
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5521
+    Title: "(A-Delivery Quest)"
+  - Id: 5522
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5523
+    Title: "(A-Delivery Quest)"
+  - Id: 5524
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5525
+    Title: "(A-Delivery Quest)"
+  - Id: 5526
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5527
+    Title: "(A-Delivery Quest)"
+  - Id: 5528
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5529
+    Title: "(A-Delivery Quest)"
+  - Id: 5530
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5531
+    Title: "(A-Delivery Quest)"
+  - Id: 5532
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5533
+    Title: "(A-Delivery Quest)"
+  - Id: 5534
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5535
+    Title: "(A-Delivery Quest)"
+  - Id: 5536
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5537
+    Title: "(A-Delivery Quest)"
+  - Id: 5538
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5539
+    Title: "(A-Delivery Quest)"
+  - Id: 5540
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5541
+    Title: "(A-Delivery Quest)"
+  - Id: 5542
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5543
+    Title: "(A-Delivery Quest)"
+  - Id: 5544
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5545
+    Title: "(A-Delivery Quest)"
+  - Id: 5546
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5547
+    Title: "(A-Delivery Quest)"
+  - Id: 5548
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5549
+    Title: "(A-Delivery Quest)"
+  - Id: 5550
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5551
+    Title: "(A-Delivery Quest)"
+  - Id: 5552
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5553
+    Title: "(A-Delivery Quest)"
+  - Id: 5554
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5555
+    Title: "(A-Delivery Quest)"
+  - Id: 5556
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5557
+    Title: "(A-Delivery Quest)"
+  - Id: 5558
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5559
+    Title: "(A-Delivery Quest)"
+  - Id: 5560
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5561
+    Title: "(A-Delivery Quest)"
+  - Id: 5562
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5563
+    Title: "(A-Delivery Quest)"
+  - Id: 5564
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5565
+    Title: "(A-Delivery Quest)"
+  - Id: 5566
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5567
+    Title: "(A-Delivery Quest)"
+  - Id: 5568
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5569
+    Title: "(A-Delivery Quest)"
+  - Id: 5570
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5571
+    Title: "(A-Delivery Quest)"
+  - Id: 5572
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5573
+    Title: "(A-Delivery Quest)"
+  - Id: 5574
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5575
+    Title: "(A-Delivery Quest)"
+  - Id: 5576
+    Title: "(A-Delivery Quest) Receipt"
+  - Id: 5578
+    Title: "(B-Delivery Quest)"
+  - Id: 5579
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5580
+    Title: "(B-Delivery Quest)"
+  - Id: 5581
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5582
+    Title: "(B-Delivery Quest)"
+  - Id: 5583
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5584
+    Title: "(B-Delivery Quest)"
+  - Id: 5585
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5586
+    Title: "(B-Delivery Quest)"
+  - Id: 5587
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5588
+    Title: "(B-Delivery Quest)"
+  - Id: 5589
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5590
+    Title: "(B-Delivery Quest)"
+  - Id: 5591
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5592
+    Title: "(B-Delivery Quest)"
+  - Id: 5593
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5594
+    Title: "(B-Delivery Quest)"
+  - Id: 5595
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5596
+    Title: "(B-Delivery Quest)"
+  - Id: 5597
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5598
+    Title: "(B-Delivery Quest)"
+  - Id: 5599
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5600
+    Title: "(B-Delivery Quest)"
+  - Id: 5601
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5602
+    Title: "(B-Delivery Quest)"
+  - Id: 5603
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5604
+    Title: "(B-Delivery Quest)"
+  - Id: 5605
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5606
+    Title: "(B-Delivery Quest)"
+  - Id: 5607
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5608
+    Title: "(B-Delivery Quest)"
+  - Id: 5609
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5610
+    Title: "(B-Delivery Quest)"
+  - Id: 5611
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5612
+    Title: "(B-Delivery Quest)"
+  - Id: 5613
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5614
+    Title: "(B-Delivery Quest)"
+  - Id: 5615
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5616
+    Title: "(B-Delivery Quest)"
+  - Id: 5617
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5618
+    Title: "(B-Delivery Quest)"
+  - Id: 5619
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5620
+    Title: "(B-Delivery Quest)"
+  - Id: 5621
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5622
+    Title: "(B-Delivery Quest)"
+  - Id: 5623
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5624
+    Title: "(B-Delivery Quest)"
+  - Id: 5625
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5626
+    Title: "(B-Delivery Quest)"
+  - Id: 5627
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5628
+    Title: "(B-Delivery Quest)"
+  - Id: 5629
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5630
+    Title: "(B-Delivery Quest)"
+  - Id: 5631
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5632
+    Title: "(B-Delivery Quest)"
+  - Id: 5633
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5634
+    Title: "(B-Delivery Quest)"
+  - Id: 5635
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5636
+    Title: "(B-Delivery Quest)"
+  - Id: 5637
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5638
+    Title: "(B-Delivery Quest)"
+  - Id: 5639
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5640
+    Title: "(B-Delivery Quest)"
+  - Id: 5641
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5642
+    Title: "(B-Delivery Quest)"
+  - Id: 5643
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5644
+    Title: "(B-Delivery Quest)"
+  - Id: 5645
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5646
+    Title: "(B-Delivery Quest)"
+  - Id: 5647
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5648
+    Title: "(B-Delivery Quest)"
+  - Id: 5649
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5650
+    Title: "(B-Delivery Quest)"
+  - Id: 5651
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5652
+    Title: "(B-Delivery Quest)"
+  - Id: 5653
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5654
+    Title: "(B-Delivery Quest)"
+  - Id: 5655
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5656
+    Title: "(B-Delivery Quest)"
+  - Id: 5657
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5658
+    Title: "(B-Delivery Quest)"
+  - Id: 5659
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5660
+    Title: "(B-Delivery Quest)"
+  - Id: 5661
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5662
+    Title: "(B-Delivery Quest)"
+  - Id: 5663
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5664
+    Title: "(B-Delivery Quest)"
+  - Id: 5665
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5666
+    Title: "(B-Delivery Quest)"
+  - Id: 5667
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5668
+    Title: "(B-Delivery Quest)"
+  - Id: 5669
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5670
+    Title: "(B-Delivery Quest)"
+  - Id: 5671
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5672
+    Title: "(B-Delivery Quest)"
+  - Id: 5673
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5674
+    Title: "(B-Delivery Quest)"
+  - Id: 5675
+    Title: "(B-Delivery Quest) Receipt"
+  - Id: 5677
+    Title: "(C-Delivery Quest)"
+  - Id: 5678
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5679
+    Title: "(C-Delivery Quest)"
+  - Id: 5680
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5681
+    Title: "(C-Delivery Quest)"
+  - Id: 5682
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5683
+    Title: "(C-Delivery Quest)"
+  - Id: 5684
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5685
+    Title: "(C-Delivery Quest)"
+  - Id: 5686
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5687
+    Title: "(C-Delivery Quest)"
+  - Id: 5688
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5689
+    Title: "(C-Delivery Quest)"
+  - Id: 5690
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5691
+    Title: "(C-Delivery Quest)"
+  - Id: 5692
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5693
+    Title: "(C-Delivery Quest)"
+  - Id: 5694
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5695
+    Title: "(C-Delivery Quest)"
+  - Id: 5696
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5697
+    Title: "(C-Delivery Quest)"
+  - Id: 5698
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5699
+    Title: "(C-Delivery Quest)"
+  - Id: 5700
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5701
+    Title: "(C-Delivery Quest)"
+  - Id: 5702
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5703
+    Title: "(C-Delivery Quest)"
+  - Id: 5704
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5705
+    Title: "(C-Delivery Quest)"
+  - Id: 5706
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5707
+    Title: "(C-Delivery Quest)"
+  - Id: 5708
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5709
+    Title: "(C-Delivery Quest)"
+  - Id: 5710
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5711
+    Title: "(C-Delivery Quest)"
+  - Id: 5712
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5713
+    Title: "(C-Delivery Quest)"
+  - Id: 5714
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5715
+    Title: "(C-Delivery Quest)"
+  - Id: 5716
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5717
+    Title: "(C-Delivery Quest)"
+  - Id: 5718
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5719
+    Title: "(C-Delivery Quest)"
+  - Id: 5720
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5721
+    Title: "(C-Delivery Quest)"
+  - Id: 5722
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5723
+    Title: "(C-Delivery Quest)"
+  - Id: 5724
+    Title: "(C-Delivery Quest) Receipt"
+  - Id: 5471
+    Title: "(Wanted)"
+    Targets:
+      - Mob: ENTWEIHEN
+        Count: 1
+  - Id: 5472
+    Title: "(Wanted)"
+    Targets:
+      - Mob: BAPHOMET_I
+        Count: 1
+  - Id: 5473
+    Title: "(Wanted)"
+    Targets:
+      - Mob: BAKONAWA_3
+        Count: 1
+  - Id: 5474
+    Title: "(Wanted)"
+    Targets:
+      - Mob: BUWAYA
+        Count: 1
+  - Id: 5475
+    Title: "(Wanted)"
+    Targets:
+      - Mob: MG_AMDARAIS
+        Count: 1
+  - Id: 5476
+    Title: "(Wanted)"
+    Targets:
+      - Mob: FACEWORM_QUEEN
+        Count: 1
+  - Id: 5478
+    Title: "(Wanted)"
+    Targets:
+      - Mob: XM_CELINE_KIMI
+        Count: 1
+  - Id: 5479
+    Title: "(Wanted)"
+    Targets:
+      - Mob: EP14_MORS_BOSSA
+        Count: 1
+  - Id: 5480
+    Title: "(Wanted)"
+    Targets:
+      - Mob: GRIM_REAPER_ANKOU
+        Count: 1
+  - Id: 5481
+    Title: "(Wanted)"
+    Targets:
+      - Mob: MM_MOROCC_ADT
+        Count: 1
+  - Id: 5482
+    Title: "(Wanted)"
+    Targets:
+      - Mob: MG_AMDARAIS
+        Count: 1
+  - Id: 5483
+    Title: "(Wanted)"
+    Targets:
+      - Mob: GRAND_PERE
+        Count: 1
+  - Id: 5484
+    Title: "(Wanted)"
+    Targets:
+      - Mob: CHARLESTON3
+        Count: 1
+  - Id: 5485
+    Title: "(Wanted)"
+    Targets:
+      - Mob: MM_SARAH
+        Count: 1
+  - Id: 5486
+    Title: "(Wanted)"
+    Targets:
+      - Mob: E1_FELOCK
+        Count: 1
+  - Id: 5488
+    Title: "(Wanted)"
+    Targets:
+      - Mob: T_W_O
+        Count: 1
+  - Id: 5489
+    Title: "(Wanted)"
+    Targets:
+      - Mob: BIJOU
+        Count: 1
+  - Id: 5490
+    Title: "(Wanted)"
+    Targets:
+      - Mob: AS_RAGGED_GOLEM
+        Count: 1
+  - Id: 5491
+    Title: "(Wanted)"
+    Targets:
+      - Mob: S_NYDHOG
+        Count: 1
+  - Id: 5493
+    Title: "(Wanted)"
+    Targets:
+      - Mob: BANGUNGOT_3
+        Count: 1
+  - Id: 5494
+    Title: "(Wanted)"
+    Targets:
+      - Mob: IRENE_ELDER
+        Count: 1
+  - Id: 5495
+    Title: "(Wanted)"
+    Targets:
+      - Mob: TORTUROUS_REDEEMER
+        Count: 1
+  # Street stall staffers: Masha's requests (iRO quest ids; 8323, the weekly wait, is rAthena's)
+  - Id: 5496
+    Title: (Waiting for delivery)
+    TimeLimit: 4h
+  - Id: 5577
+    Title: (Waiting for delivery)
+    TimeLimit: 4h
+  - Id: 5676
+    Title: (Waiting for delivery)
+    TimeLimit: 4h
+  - Id: 12371
+    Title: End of investment today
+    TimeLimit: 4h
