@@ -614,3 +614,22 @@ function	script	hasskinjob	{
 		return .@skin;
 	return 0;
 }
+
+function	script	F_AchieveMark	{
+	// [Stingor] Coche l'objectif getarg(1) (ACHIEVEINFO_COUNTx, 0 = rien a cocher) du succes getarg(0),
+	// puis l'acheve quand ses getarg(2) premiers objectifs sont tous coches.
+	// achievementupdate ne juge jamais l'achevement : un compte plein s'acheve par achievementcomplete.
+	// achievementinfo rend -1 pour un succes absent du journal du joueur : comparer a 1, jamais a 0.
+	.@id = getarg(0);
+	if (achievementinfo(.@id, ACHIEVEINFO_COMPLETE) == 1)
+		return;
+	if (getarg(1)) {
+		if (achievementinfo(.@id, getarg(1)) < 1)
+			achievementupdate(.@id, getarg(1), 1);
+	}
+	for (.@i = 0; .@i < getarg(2); .@i++)
+		if (achievementinfo(.@id, ACHIEVEINFO_COUNT1 + .@i) < 1)
+			return;
+	achievementcomplete(.@id);
+	return;
+}

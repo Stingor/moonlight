@@ -47,10 +47,10 @@ Header:
   Version: 2
 
 Body:
-  # - Id: 110000
-    # Group: Eat
-    # Name: At this time I live to eat
-    # Score: 10
+  - Id: 110000
+    Group: Eat
+    Name: At this time I live to eat
+    Score: 10
   - Id: 110001
     Group: Chatting
     Name: A fan of this polarity
