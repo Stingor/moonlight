@@ -4881,17 +4881,6 @@ alberta,48,30,7	script	Butler for the Walthers#ep16wal	4_M_MANAGER,{
 }
 
 prt_pri00,57,119,1	script	Bigfoot#ep16wal	1_M_JOBGUIDER,{
-	if (ep16_wal < 3) {
-		mes "[Bigfoot]";
-		mes mesitemcell(Sweet_Potato) + ", " + mesitemcell(Cheese) + "... Ha.... I crave those ordinary dishes now that I am locked in a place like this.";
-		mes "I would marry anyone who brings them to me.";
-		next;
-		emotion ET_HUK;
-		mes "[Bigfoot]";
-		mes "Argh! Not again! I am terrified!";
-		mes "But I would be safe as long as I am locked in here.";
-		close;
-	}
 	.@name$ = strcharinfo(0);
 	// [Stingor] succes 110000 : lui apporter a manger (fromage et patate douce, le poulet et la biere n'existent pas en pre-re)
 	// Retrait des mentions du poulet et la biere
@@ -4908,6 +4897,17 @@ prt_pri00,57,119,1	script	Bigfoot#ep16wal	1_M_JOBGUIDER,{
 			achievementcomplete(110000);
 			close;
 		}
+	}
+	if (ep16_wal < 3) {
+		mes "[Bigfoot]";
+		mes mesitemcell(Sweet_Potato) + ", " + mesitemcell(Cheese) + "... Ha.... I crave those ordinary dishes now that I am locked in a place like this.";
+		mes "I would marry anyone who brings them to me.";
+		next;
+		emotion ET_HUK;
+		mes "[Bigfoot]";
+		mes "Argh! Not again! I am terrified!";
+		mes "But I would be safe as long as I am locked in here.";
+		close;
 	}
 	if (ep16_wal == 3) {
 		mes "[Bigfoot]";
