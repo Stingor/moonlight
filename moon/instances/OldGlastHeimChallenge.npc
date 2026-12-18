@@ -32,6 +32,19 @@ function	script	F_OGHCM_Need	{
 	return .@n[cap_value(getarg(0),1,10)];
 }
 
+// [Stingor] succes 129021 (100 defis) : suit #OGHCM_CLEARS, les victoires du compte.
+// achievementupdate ne juge jamais l'achevement : un compte plein s'acheve par achievementcomplete.
+function	script	F_OGHCM_Achieve	{
+	if( achievementinfo(129021, ACHIEVEINFO_COMPLETE) == 1 )
+		return;
+	.@c = min(#OGHCM_CLEARS, 100);
+	if( .@c >= 100 )
+		achievementcomplete(129021);
+	else if( .@c > achievementinfo(129021, ACHIEVEINFO_COUNT1) )
+		achievementupdate(129021, ACHIEVEINFO_COUNT1, .@c);
+	return;
+}
+
 // Niveau maximal debloque par un nombre de victoires.
 function	script	F_OGHCM_MaxLevel	{
 	.@lv = 1;
@@ -187,6 +200,7 @@ glast_01,143,288,5	script	Oscar#oghcm	4_ED_OSCAR,{
 		erasequest 12494;
 		break;
 	}
+	callfunc "F_OGHCM_Achieve";	// rattrapage des victoires passees
 	.@clears = #OGHCM_CLEARS;
 	.@max = callfunc("F_OGHCM_MaxLevel",.@clears);
 	if( .@staff )
@@ -979,7 +993,7 @@ S_Drop:
 	if( .@l >= 8 )
 		getitem 25866, 1;
 	#OGHCM_CLEARS++;
-	achievementupdate(129021, ACHIEVEINFO_COUNT1, achievementinfo(129021, ACHIEVEINFO_COUNT1) + 1);
+	callfunc "F_OGHCM_Achieve";
 	mes "[Oscar]";
 	mes "You purified contamination level ^0000FF" + .@l + "^000000. Take these ^0000FF" + .@n + " Sealed Temporal Circlet^000000.";
 	if( !'root_fail )
