@@ -8454,7 +8454,7 @@ jalbe_in,64,136,0	script	#ep21extra01	HIDDEN_WARP_NPC,1,1,{
 }
 
 jalbe_in,71,174,1	script(CLOAKED)	Lalaila Wigner#ep21p60-3	4_EP21_LALAILA,{
-	if ( isbegin_quest(8915) == 0 ) {
+	if ( isbegin_quest(8915) == 1 ) {
 		cutin "ep21_lalaila04.png",1;
 		mes "[Lalaila Wigner]";
 		mes "Sigh...";
