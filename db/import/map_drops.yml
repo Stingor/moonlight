@@ -2774,6 +2774,231 @@ Body:
       - Index: 5
         Item: Etel_Topaz
         Rate: 1500
+  # Hall of Life : for_dun02, memes pierres et joyaux Etel que for_dun01, taille pour taille
+  # (choix Moonlight : db/re n'en donne qu'a for_dun01, alors que kRO les fait tomber des
+  # esprits des deux zones). Les contamines 22232-22239 suivent les 22208-22215.
+  - Map: for_dun02
+    SpecificDrops:
+    - Monster: SPIRIT_H_WATER_M
+      Drops:
+      - Index: 0
+        Item: Etel_Stone
+        Rate: 1250
+    - Monster: SPIRIT_H_WATER_L
+      Drops:
+      - Index: 0
+        Item: Etel_Skyblue_Jewel
+        Rate: 750
+      - Index: 1
+        Item: Etel_Stone
+        Rate: 1750
+    - Monster: SPIRIT_H_WATER_SL
+      Drops:
+      - Index: 0
+        Item: Etel_Skyblue_Jewel
+        Rate: 1000
+      - Index: 1
+        Item: Etel_Stone
+        Rate: 2250
+      - Index: 2
+        Item: Etel_Topaz
+        Rate: 500
+    - Monster: SPIRIT_D_WIND_M
+      Drops:
+      - Index: 0
+        Item: Etel_Stone
+        Rate: 1250
+    - Monster: SPIRIT_D_WIND_L
+      Drops:
+      - Index: 0
+        Item: Etel_Skyblue_Jewel
+        Rate: 750
+      - Index: 1
+        Item: Etel_Stone
+        Rate: 1750
+    - Monster: SPIRIT_D_WIND_SL
+      Drops:
+      - Index: 0
+        Item: Etel_Skyblue_Jewel
+        Rate: 1000
+      - Index: 1
+        Item: Etel_Stone
+        Rate: 2250
+      - Index: 2
+        Item: Etel_Topaz
+        Rate: 500
+    - Monster: SPIRIT_R_FLAME_M
+      Drops:
+      - Index: 0
+        Item: Etel_Stone
+        Rate: 1250
+    - Monster: SPIRIT_R_FLAME_L
+      Drops:
+      - Index: 0
+        Item: Etel_Skyblue_Jewel
+        Rate: 750
+      - Index: 1
+        Item: Etel_Stone
+        Rate: 1750
+    - Monster: SPIRIT_R_FLAME_SL
+      Drops:
+      - Index: 0
+        Item: Etel_Skyblue_Jewel
+        Rate: 1000
+      - Index: 1
+        Item: Etel_Stone
+        Rate: 2250
+      - Index: 2
+        Item: Etel_Topaz
+        Rate: 500
+    - Monster: SPIRIT_F_LAND_M
+      Drops:
+      - Index: 0
+        Item: Etel_Stone
+        Rate: 1250
+    - Monster: SPIRIT_F_LAND_L
+      Drops:
+      - Index: 0
+        Item: Etel_Skyblue_Jewel
+        Rate: 750
+      - Index: 1
+        Item: Etel_Stone
+        Rate: 1750
+    - Monster: SPIRIT_F_LAND_SL
+      Drops:
+      - Index: 0
+        Item: Etel_Skyblue_Jewel
+        Rate: 1000
+      - Index: 1
+        Item: Etel_Stone
+        Rate: 2250
+      - Index: 2
+        Item: Etel_Topaz
+        Rate: 500
+    - Monster: SPIRIT_C_WATER_S
+      Drops:
+      - Index: 0
+        Item: MD_Hol_Fragment
+        Rate: 300
+      - Index: 1
+        Item: Etel_Skyblue_Jewel
+        Rate: 750
+      - Index: 2
+        Item: Etel_Stone
+        Rate: 1500
+    - Monster: SPIRIT_C_WATER_M
+      Drops:
+      - Index: 0
+        Item: MD_Hol_Fragment
+        Rate: 350
+      - Index: 1
+        Item: Etel_Skyblue_Jewel
+        Rate: 1250
+      - Index: 2
+        Item: Etel_Stone
+        Rate: 2000
+      - Index: 3
+        Item: Etel_Topaz
+        Rate: 500
+    - Monster: SPIRIT_C_WATER_L
+      Drops:
+      - Index: 0
+        Item: MD_Hol_Fragment
+        Rate: 400
+      - Index: 1
+        Item: Etel_Violet_Jewel
+        Rate: 1000
+      - Index: 2
+        Item: Etel_Skyblue_Jewel
+        Rate: 1500
+      - Index: 3
+        Item: Etel_Stone
+        Rate: 2500
+      - Index: 4
+        Item: Etel_Topaz
+        Rate: 1000
+    - Monster: SPIRIT_C_WATER_SL
+      Drops:
+      - Index: 0
+        Item: MD_Hol_Fragment
+        Rate: 450
+      - Index: 1
+        Item: Etel_Amber
+        Rate: 700
+      - Index: 2
+        Item: Etel_Violet_Jewel
+        Rate: 1500
+      - Index: 3
+        Item: Etel_Skyblue_Jewel
+        Rate: 1750
+      - Index: 4
+        Item: Etel_Stone
+        Rate: 3000
+      - Index: 5
+        Item: Etel_Topaz
+        Rate: 1500
+    - Monster: SPIRIT_C_WIND_S
+      Drops:
+      - Index: 0
+        Item: MD_Hol_Fragment
+        Rate: 300
+      - Index: 1
+        Item: Etel_Skyblue_Jewel
+        Rate: 750
+      - Index: 2
+        Item: Etel_Stone
+        Rate: 1500
+    - Monster: SPIRIT_C_WIND_M
+      Drops:
+      - Index: 0
+        Item: MD_Hol_Fragment
+        Rate: 350
+      - Index: 1
+        Item: Etel_Skyblue_Jewel
+        Rate: 1250
+      - Index: 2
+        Item: Etel_Stone
+        Rate: 2000
+      - Index: 3
+        Item: Etel_Topaz
+        Rate: 500
+    - Monster: SPIRIT_C_WIND_L
+      Drops:
+      - Index: 0
+        Item: MD_Hol_Fragment
+        Rate: 400
+      - Index: 1
+        Item: Etel_Violet_Jewel
+        Rate: 1000
+      - Index: 2
+        Item: Etel_Skyblue_Jewel
+        Rate: 1500
+      - Index: 3
+        Item: Etel_Stone
+        Rate: 2500
+      - Index: 4
+        Item: Etel_Topaz
+        Rate: 1000
+    - Monster: SPIRIT_C_WIND_SL
+      Drops:
+      - Index: 0
+        Item: MD_Hol_Fragment
+        Rate: 450
+      - Index: 1
+        Item: Etel_Amber
+        Rate: 700
+      - Index: 2
+        Item: Etel_Violet_Jewel
+        Rate: 1500
+      - Index: 3
+        Item: Etel_Skyblue_Jewel
+        Rate: 1750
+      - Index: 4
+        Item: Etel_Stone
+        Rate: 3000
+      - Index: 5
+        Item: Etel_Topaz
+        Rate: 1500
   # Episode 20 : les 25 armes Dim Glacier tombent de tout monstre des cartes de terrain du 20,
   # a 0,5 % chacune (choix Moonlight : Divine Pride ne leur donne aucun monstre, seulement
   # l'Antiquity Issgard (Aquila (First Class)) et le Laphine).
