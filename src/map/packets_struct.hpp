@@ -10145,12 +10145,101 @@ struct PACKET_ZC_MOONLIGHT_GROUND_MARKS {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_GROUND_MARKS, 0x0f8b);
 
+// [Stingor] La fiche de compte d'un joueur, pour la fenêtre du staff de
+// moonclient (CZ 0x0F8C -> ZC 0x0F8D) : le compte Moonlight (le membre du
+// forum) qui possède un compte de jeu, son e-mail, et tous ses personnages, en
+// ligne ou non, sur tous ses comptes de jeu.
+//
+// CZ : [packetType:2][packetLength:2][account_id:4]. Fixe 8. Le compte de jeu
+// désigné n'a pas besoin d'être connecté. Une demande hors cadence
+// (MOONLIGHT_THROTTLE_ACCOUNT_CARD) est ignorée, sans réponse.
+//
+// 🔴 Gate SERVEUR : niveau de groupe >= 80 pour la fiche, le même que
+// l'inspecteur. L'e-mail ne part qu'à MOONLIGHT_ACCOUNT_CARD_EMAIL_LEVEL et
+// plus ; en dessous, le champ reste vide et EMAIL_WITHHELD est posé.
+//
+// 🔴 Un compte d'un groupe de niveau SUPÉRIEUR à celui du demandeur n'est pas
+// décrit (DENIED), et ses personnages ne paraissent pas sur la fiche d'un
+// compte voisin : la règle de @who.
+//
+// Le nom et l'e-mail viennent de `moonlight_account`, que le site recopie à
+// chaque connexion au jeu ; CARD_ABSENT dit qu'il ne l'a pas encore fait pour
+// ce membre. Un compte de jeu non rattaché (moonlight_id 0) ne liste que ses
+// propres personnages.
+//
+// ZC : [packetType:2][packetLength:2][account_id:4][status:1][flags:1]
+//      [moonlight_id:4][username:64][email:100][card_updated:4], puis une
+//      entrée de 80 octets par personnage, au plus MOONLIGHT_ACCOUNT_CARD_CHARS_MAX,
+//      rangés par compte de jeu puis par emplacement. Seul FOUND porte des entrées.
+// ⚠ Valeurs sur le fil : on AJOUTE en fin, jamais au milieu.
+enum e_moonlight_account_card_status : uint8 {
+	MOONLIGHT_ACCOUNT_CARD_FOUND       = 0, ///< la fiche suit
+	MOONLIGHT_ACCOUNT_CARD_DENIED      = 1, ///< le demandeur n'est pas staff, ou la cible le dépasse
+	MOONLIGHT_ACCOUNT_CARD_MISSING     = 2, ///< aucun compte de jeu sous ce numéro
+	MOONLIGHT_ACCOUNT_CARD_READ_FAILED = 3, ///< une requête a échoué (la console du serveur dit pourquoi)
+};
+
+enum e_moonlight_account_card_flag : uint8 {
+	MOONLIGHT_ACCOUNT_CARD_EMAIL_WITHHELD = 0x01, ///< le demandeur n'a pas le niveau de l'e-mail
+	MOONLIGHT_ACCOUNT_CARD_CARD_ABSENT    = 0x02, ///< le site n'a pas encore recopié nom et e-mail
+	MOONLIGHT_ACCOUNT_CARD_TRUNCATED      = 0x04, ///< des personnages au-delà du plafond sont tus
+};
+
+enum e_moonlight_account_card_char_flag : uint8 {
+	MOONLIGHT_ACCOUNT_CARD_CHAR_ONLINE = 0x01, ///< le personnage est en jeu
+	MOONLIGHT_ACCOUNT_CARD_CHAR_BANNED = 0x02, ///< son compte de jeu est bloqué ou banni
+};
+
+/// Le niveau de groupe à partir duquel l'e-mail du membre part.
+#define MOONLIGHT_ACCOUNT_CARD_EMAIL_LEVEL 99
+/// Le plus de personnages qu'une fiche porte.
+#define MOONLIGHT_ACCOUNT_CARD_CHARS_MAX 120
+/// La place du nom du membre : le plafond de phpBB est plus bas.
+#define MOONLIGHT_ACCOUNT_CARD_USERNAME_LENGTH 64
+/// La place de l'e-mail : la colonne de phpBB.
+#define MOONLIGHT_ACCOUNT_CARD_EMAIL_LENGTH 100
+
+struct PACKET_MOONLIGHT_ACCOUNT_CARD_CHAR {
+	uint32 account_id;
+	uint32 char_id;
+	char   login[NAME_LENGTH];   ///< l'identifiant du compte de jeu (login.userid)
+	char   name[NAME_LENGTH];
+	char   map[MAP_NAME_LENGTH]; ///< la dernière carte enregistrée
+	uint16 job;
+	uint16 base_level;
+	uint16 job_level;
+	uint32 last_login;           ///< secondes depuis 1970, UTC ; 0 : jamais entré
+	uint8  flags;                ///< e_moonlight_account_card_char_flag
+	uint8  group_level;          ///< le niveau du groupe de son compte de jeu
+} __attribute__((packed));
+
+struct PACKET_CZ_MOONLIGHT_REQ_ACCOUNT_CARD {
+	int16  packetType;
+	int16  packetLength;
+	uint32 account_id;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_REQ_ACCOUNT_CARD, 0x0f8c);
+
+struct PACKET_ZC_MOONLIGHT_ACCOUNT_CARD {
+	int16  packetType;
+	int16  packetLength;
+	uint32 account_id;   ///< écho de la demande : le client apparie par lui
+	uint8  status;       ///< e_moonlight_account_card_status
+	uint8  flags;        ///< e_moonlight_account_card_flag
+	uint32 moonlight_id; ///< le compte Moonlight (login.user_id) ; 0 : non rattaché
+	char   username[MOONLIGHT_ACCOUNT_CARD_USERNAME_LENGTH]; ///< vide : inconnu
+	char   email[MOONLIGHT_ACCOUNT_CARD_EMAIL_LENGTH];       ///< vide : inconnu ou retenu
+	uint32 card_updated; ///< dernière recopie par le site, secondes depuis 1970, UTC ; 0 : jamais
+	PACKET_MOONLIGHT_ACCOUNT_CARD_CHAR entries[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ACCOUNT_CARD, 0x0f8d);
+
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F8C au 2026-12-17).
+// dans ce fichier (0x0F8E au 2026-12-19).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

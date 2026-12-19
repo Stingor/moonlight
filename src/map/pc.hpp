@@ -367,6 +367,7 @@ enum e_moonlight_throttle : uint8 {
 	MOONLIGHT_THROTTLE_ARMORY_REFUSAL, ///< verdict rendu à une commande de l'armurerie hors cadence, ou inconnue
 	MOONLIGHT_THROTTLE_ARMORY_BUDGET, ///< le budget commun à toutes les commandes de l'armurerie, compté en requêtes SQL
 	MOONLIGHT_THROTTLE_ARMORY_LOOKS, ///< la collection de looks (une lecture SQL, 7 octets par look du catalogue)
+	MOONLIGHT_THROTTLE_ACCOUNT_CARD, ///< fiche de compte du staff (trois lectures SQL synchrones)
 	MOONLIGHT_THROTTLE_MAX
 };
 

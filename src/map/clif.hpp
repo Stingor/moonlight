@@ -1857,6 +1857,9 @@ void clif_parse_moonlight_req_chat_blocks(int32 fd, map_session_data* sd);
 // CZ 0x0F67 -> ZC 0x0F68 : les joueurs en ligne, pour la fenêtre du staff de
 // moonclient. Gate niveau de groupe >= 80, comme l'inspecteur.
 void clif_parse_moonlight_req_staff_roster(int32 fd, map_session_data* sd);
+// CZ 0x0F8C -> ZC 0x0F8D : la fiche de compte d'un joueur — le membre du forum,
+// son e-mail (niveau 99) et tous ses personnages. Gate niveau de groupe >= 80.
+void clif_parse_moonlight_req_account_card(int32 fd, map_session_data* sd);
 // CZ 0x0F6B -> ZC 0x0F6C : l'avancée des parcours du journal de moonclient —
 // quêtes achevées et variables d'épisode du demandeur.
 void clif_parse_moonlight_quest_progress_req(int32 fd, map_session_data* sd);

@@ -397,6 +397,7 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_REFUSAL : 18 octets rendus à qui émet trop vite, pas davantage
 	{   25, 60 }, // MOONLIGHT_THROTTLE_ARMORY_BUDGET : une unité par requête SQL, 40 par seconde en régime établi et 60 d'un coup, toutes commandes de l'armurerie confondues
 	{ 5000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_LOOKS : l'onglet s'ouvre à la main ; la collection pèse 7 octets par look du catalogue
+	{ 1000, 3 },  // MOONLIGHT_THROTTLE_ACCOUNT_CARD : une fiche s'ouvre d'un clic sur une ligne, trois lectures SQL chacune
 };
 
 // [Stingor] Vrai si la famille `family` peut encore recevoir une demande qui
@@ -12335,6 +12336,197 @@ void clif_parse_moonlight_req_staff_roster(int32 fd, map_session_data* sd) {
 			memcpy(reply->entries, &entries[first], count * sizeof(PACKET_MOONLIGHT_STAFF_ROSTER_ENTRY));
 		WFIFOSET(fd, length);
 	}
+}
+
+// [Stingor] La fiche de compte d'un joueur, pour la fenêtre du staff
+// (CZ 0x0F8C -> ZC 0x0F8D). La disposition et les gardes sont décrites sur les
+// structures du paquet.
+
+// L'en-tête de la fiche, hors du tampon d'envoi : la structure du paquet,
+// à tableau flexible, ne s'instancie pas.
+struct s_moonlight_account_card {
+	uint8  flags = 0; ///< e_moonlight_account_card_flag
+	uint32 moonlight_id = 0;
+	char   username[MOONLIGHT_ACCOUNT_CARD_USERNAME_LENGTH] = {};
+	char   email[MOONLIGHT_ACCOUNT_CARD_EMAIL_LENGTH] = {};
+	uint32 card_updated = 0;
+};
+
+// Le niveau du groupe d'un compte de jeu ; zéro pour un groupe inconnu.
+static uint32 clif_moonlight_account_card_group_level(uint32 group_id) {
+	const std::shared_ptr<s_player_group> group = player_group_db.find(group_id);
+	return group != nullptr ? group->level : 0;
+}
+
+// Le nom et l'e-mail que le site a recopiés pour un membre. Faux si la ligne
+// manque ou si la table n'existe pas encore : la fiche se donne sans eux.
+static bool clif_moonlight_account_card_member(uint32 moonlight_id, s_moonlight_account_card& card) {
+	SqlStmt stmt{ *mmysql_handle };
+	uint64 updated = 0;
+	if (SQL_SUCCESS != stmt.Prepare("SELECT `username`, `email`, CAST(COALESCE(UNIX_TIMESTAMP(`updated_at`), 0) AS UNSIGNED)"
+	                                " FROM `moonlight_account` WHERE `user_id` = ? LIMIT 1")
+	||  SQL_SUCCESS != stmt.BindParam(0, SQLDT_UINT32, &moonlight_id, sizeof(moonlight_id))
+	||  SQL_SUCCESS != stmt.Execute()
+	||  SQL_SUCCESS != stmt.BindColumn(0, SQLDT_STRING, card.username, sizeof(card.username))
+	||  SQL_SUCCESS != stmt.BindColumn(1, SQLDT_STRING, card.email, sizeof(card.email))
+	||  SQL_SUCCESS != stmt.BindColumn(2, SQLDT_UINT64, &updated)) {
+		SqlStmt_ShowDebug(stmt);
+		return false;
+	}
+	if (SQL_SUCCESS != stmt.NextRow())
+		return false;
+	card.card_updated = static_cast<uint32>(updated);
+	return true;
+}
+
+// Les personnages du membre, ou du seul compte de jeu quand il n'est pas
+// rattaché, sans ceux des comptes d'un groupe plus haut que `viewer_level`.
+static bool clif_moonlight_account_card_chars(uint32 moonlight_id, uint32 account_id, uint32 viewer_level,
+                                              std::vector<PACKET_MOONLIGHT_ACCOUNT_CARD_CHAR>& chars, bool& truncated) {
+	// Le nom de colonne est choisi ici, jamais par le client : seul le numéro
+	// passe en paramètre lié.
+	const bool linked = moonlight_id != 0;
+	uint32 key = linked ? moonlight_id : account_id;
+	SqlStmt stmt{ *mmysql_handle };
+	if (SQL_SUCCESS != stmt.Prepare("SELECT `l`.`account_id`, `l`.`userid`, `l`.`group_id`, `l`.`state`, `l`.`unban_time`,"
+	                                " `c`.`char_id`, `c`.`name`, `c`.`last_map`, `c`.`class`, `c`.`base_level`, `c`.`job_level`,"
+	                                " CAST(COALESCE(UNIX_TIMESTAMP(`c`.`last_login`), 0) AS UNSIGNED), `c`.`online`"
+	                                " FROM `login` AS `l` JOIN `char` AS `c` ON `c`.`account_id` = `l`.`account_id`"
+	                                " WHERE `l`.`%s` = ? ORDER BY `l`.`account_id`, `c`.`char_num`",
+	                                linked ? "user_id" : "account_id")
+	||  SQL_SUCCESS != stmt.BindParam(0, SQLDT_UINT32, &key, sizeof(key))
+	||  SQL_SUCCESS != stmt.Execute()) {
+		SqlStmt_ShowDebug(stmt);
+		return false;
+	}
+
+	uint32 row_account = 0, group_id = 0, state = 0, unban_time = 0, char_id = 0, job = 0, base_level = 0, job_level = 0, online = 0;
+	uint64 last_login = 0;
+	char login[NAME_LENGTH], name[NAME_LENGTH], map[MAP_NAME_LENGTH];
+	if (SQL_SUCCESS != stmt.BindColumn(0, SQLDT_UINT32, &row_account)
+	||  SQL_SUCCESS != stmt.BindColumn(1, SQLDT_STRING, login, sizeof(login))
+	||  SQL_SUCCESS != stmt.BindColumn(2, SQLDT_UINT32, &group_id)
+	||  SQL_SUCCESS != stmt.BindColumn(3, SQLDT_UINT32, &state)
+	||  SQL_SUCCESS != stmt.BindColumn(4, SQLDT_UINT32, &unban_time)
+	||  SQL_SUCCESS != stmt.BindColumn(5, SQLDT_UINT32, &char_id)
+	||  SQL_SUCCESS != stmt.BindColumn(6, SQLDT_STRING, name, sizeof(name))
+	||  SQL_SUCCESS != stmt.BindColumn(7, SQLDT_STRING, map, sizeof(map))
+	||  SQL_SUCCESS != stmt.BindColumn(8, SQLDT_UINT32, &job)
+	||  SQL_SUCCESS != stmt.BindColumn(9, SQLDT_UINT32, &base_level)
+	||  SQL_SUCCESS != stmt.BindColumn(10, SQLDT_UINT32, &job_level)
+	||  SQL_SUCCESS != stmt.BindColumn(11, SQLDT_UINT64, &last_login)
+	||  SQL_SUCCESS != stmt.BindColumn(12, SQLDT_UINT32, &online)) {
+		SqlStmt_ShowDebug(stmt);
+		return false;
+	}
+
+	const time_t now = time(nullptr);
+	while (SQL_SUCCESS == stmt.NextRow()) {
+		const uint32 group_level = clif_moonlight_account_card_group_level(group_id);
+		if (group_level > viewer_level)
+			continue;
+		if (chars.size() >= MOONLIGHT_ACCOUNT_CARD_CHARS_MAX) {
+			truncated = true;
+			break;
+		}
+		PACKET_MOONLIGHT_ACCOUNT_CARD_CHAR entry = {};
+		entry.account_id = row_account;
+		entry.char_id = char_id;
+		safestrncpy(entry.login, login, sizeof(entry.login));
+		safestrncpy(entry.name, name, sizeof(entry.name));
+		safestrncpy(entry.map, map, sizeof(entry.map));
+		entry.job = static_cast<uint16>(job);
+		entry.base_level = static_cast<uint16>(base_level);
+		entry.job_level = static_cast<uint16>(job_level);
+		entry.last_login = static_cast<uint32>(last_login);
+		entry.group_level = static_cast<uint8>(std::min<uint32>(group_level, UINT8_MAX));
+		if (online != 0)
+			entry.flags |= MOONLIGHT_ACCOUNT_CARD_CHAR_ONLINE;
+		if (state != 0 || static_cast<time_t>(unban_time) > now)
+			entry.flags |= MOONLIGHT_ACCOUNT_CARD_CHAR_BANNED;
+		chars.push_back(entry);
+	}
+	return true;
+}
+
+// Ce que la fiche dit du compte désigné : son statut, et, s'il est FOUND, de
+// quoi remplir l'en-tête et la liste.
+static uint8 clif_moonlight_account_card_collect(map_session_data& viewer, uint32 account_id, s_moonlight_account_card& card,
+                                                 std::vector<PACKET_MOONLIGHT_ACCOUNT_CARD_CHAR>& chars) {
+	const uint32 viewer_level = static_cast<uint32>(std::max(pc_get_group_level(&viewer), 0));
+	if (viewer_level < 80)
+		return MOONLIGHT_ACCOUNT_CARD_DENIED;
+
+	SqlStmt stmt{ *mmysql_handle };
+	uint32 moonlight_id = 0, group_id = 0;
+	if (SQL_SUCCESS != stmt.Prepare("SELECT COALESCE(`user_id`, 0), `group_id` FROM `login` WHERE `account_id` = ? LIMIT 1")
+	||  SQL_SUCCESS != stmt.BindParam(0, SQLDT_UINT32, &account_id, sizeof(account_id))
+	||  SQL_SUCCESS != stmt.Execute()
+	||  SQL_SUCCESS != stmt.BindColumn(0, SQLDT_UINT32, &moonlight_id)
+	||  SQL_SUCCESS != stmt.BindColumn(1, SQLDT_UINT32, &group_id)) {
+		SqlStmt_ShowDebug(stmt);
+		return MOONLIGHT_ACCOUNT_CARD_READ_FAILED;
+	}
+	if (SQL_SUCCESS != stmt.NextRow())
+		return MOONLIGHT_ACCOUNT_CARD_MISSING;
+	if (clif_moonlight_account_card_group_level(group_id) > viewer_level)
+		return MOONLIGHT_ACCOUNT_CARD_DENIED;
+
+	card.moonlight_id = moonlight_id;
+	if (moonlight_id == 0 || !clif_moonlight_account_card_member(moonlight_id, card)) {
+		card.flags |= MOONLIGHT_ACCOUNT_CARD_CARD_ABSENT;
+		card.username[0] = '\0';
+		card.email[0] = '\0';
+		card.card_updated = 0;
+	}
+	if (viewer_level < MOONLIGHT_ACCOUNT_CARD_EMAIL_LEVEL) {
+		card.flags |= MOONLIGHT_ACCOUNT_CARD_EMAIL_WITHHELD;
+		memset(card.email, 0, sizeof(card.email));
+	}
+
+	bool truncated = false;
+	if (!clif_moonlight_account_card_chars(moonlight_id, account_id, viewer_level, chars, truncated))
+		return MOONLIGHT_ACCOUNT_CARD_READ_FAILED;
+	if (truncated)
+		card.flags |= MOONLIGHT_ACCOUNT_CARD_TRUNCATED;
+	return MOONLIGHT_ACCOUNT_CARD_FOUND;
+}
+
+void clif_parse_moonlight_req_account_card(int32 fd, map_session_data* sd) {
+	nullpo_retv(sd);
+	if (!sd->state.client_verified) return;
+	if (!clif_moonlight_throttle_pass(*sd, MOONLIGHT_THROTTLE_ACCOUNT_CARD)) return;
+
+	const PACKET_CZ_MOONLIGHT_REQ_ACCOUNT_CARD* p =
+		reinterpret_cast<const PACKET_CZ_MOONLIGHT_REQ_ACCOUNT_CARD*>(RFIFOP(fd, 0));
+	const uint32 account_id = p->account_id;
+
+	s_moonlight_account_card card;
+	std::vector<PACKET_MOONLIGHT_ACCOUNT_CARD_CHAR> chars;
+	const uint8 status = clif_moonlight_account_card_collect(*sd, account_id, card, chars);
+	// Un refus ne laisse rien filer de ce qui a été lu avant lui.
+	if (status != MOONLIGHT_ACCOUNT_CARD_FOUND) {
+		card = s_moonlight_account_card();
+		chars.clear();
+	}
+
+	const size_t length = sizeof(PACKET_ZC_MOONLIGHT_ACCOUNT_CARD) +
+	                      chars.size() * sizeof(PACKET_MOONLIGHT_ACCOUNT_CARD_CHAR);
+	WFIFOHEAD(fd, length);
+	PACKET_ZC_MOONLIGHT_ACCOUNT_CARD* reply =
+		reinterpret_cast<PACKET_ZC_MOONLIGHT_ACCOUNT_CARD*>(WFIFOP(fd, 0));
+	reply->packetType = HEADER_ZC_MOONLIGHT_ACCOUNT_CARD;
+	reply->packetLength = static_cast<int16>(length);
+	reply->account_id = account_id;
+	reply->status = status;
+	reply->flags = card.flags;
+	reply->moonlight_id = card.moonlight_id;
+	memcpy(reply->username, card.username, sizeof(reply->username));
+	memcpy(reply->email, card.email, sizeof(reply->email));
+	reply->card_updated = card.card_updated;
+	if (!chars.empty())
+		memcpy(reply->entries, chars.data(), chars.size() * sizeof(PACKET_MOONLIGHT_ACCOUNT_CARD_CHAR));
+	WFIFOSET(fd, length);
 }
 
 // [Stingor] Les familles de variables qu'un client peut lire pour ses parcours

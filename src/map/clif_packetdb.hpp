@@ -2107,6 +2107,7 @@ parseable_packet(HEADER_CZ_MOONLIGHT_REQ_CHAT_BLOCKS, sizeof(PACKET_CZ_MOONLIGHT
 // [Stingor] moonclient : les joueurs en ligne, pour la fenêtre du staff. Gate
 // niveau de groupe >= 80 DANS le handler — fixed
 parseable_packet(HEADER_CZ_MOONLIGHT_REQ_STAFF_ROSTER, sizeof(PACKET_CZ_MOONLIGHT_REQ_STAFF_ROSTER), clif_parse_moonlight_req_staff_roster, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_REQ_ACCOUNT_CARD, sizeof(PACKET_CZ_MOONLIGHT_REQ_ACCOUNT_CARD), clif_parse_moonlight_req_account_card, 0);
 
 // [Stingor] moonclient : l'avancée des parcours du journal, quêtes achevées et
 // variables d'épisode du demandeur. Gate poignée de main et préfixes de quête
