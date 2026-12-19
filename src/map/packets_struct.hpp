@@ -8453,8 +8453,8 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_STAFF_TRACE, 0x0f6e);
 //         entries[] de 8 octets.
 //   open          : 1 la fenêtre s'ouvre, 0 elle se met à jour si elle l'est.
 //   result        : e_moonlight_attendance_result.
-//   daysLeft      : jours de calendrier restant dans la fenêtre du cycle,
-//                   aujourd'hui compris ; cycleLength pour un cycle à ouvrir.
+//   daysLeft      : jours de calendrier restant dans le mois, aujourd'hui
+//                   compris : le cycle finit avec son mois.
 //   webClaimedMask: bit d-1, la récompense d a été réclamée par le site.
 //   webPendingMask: bit d-1, la récompense d du cycle, réclamée sur le site,
 //                   attend d'être récupérée en jeu.

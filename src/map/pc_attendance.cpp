@@ -36,6 +36,9 @@ static constexpr size_t MOONLIGHT_ATTENDANCE_ENTRIES_MAX =
 /// à l'unité, une case chacun, et un inventaire n'en a pas plus.
 static constexpr uint32 MOONLIGHT_ATTENDANCE_UNSTACKABLE_MAX = MAX_INVENTORY;
 
+/// Une date AAAAMMJJ divisée par ce nombre donne son mois, AAAAMM.
+static constexpr uint32 MOONLIGHT_ATTENDANCE_DAY_OF_MONTH_SCALE = 100;
+
 /* ------------------------------------------------------------------------- *
  * Lecture des colonnes
  * ------------------------------------------------------------------------- */
@@ -291,14 +294,16 @@ struct s_moonlight_attendance_row {
 	uint32 last_claim = 0;
 	uint32 web_used = 0;
 	uint32 edition_id = 0; ///< 0 : pas encore posée
-	int64 cycle_age_days = -1; ///< DATEDIFF(today, cycle_start), -1 sans cycle
+	uint32 days_left_in_month = 0; ///< jours du mois restant, aujourd'hui compris
 	uint32 seconds_until_reset = 0;
 };
 
-/// La règle : un cycle est à ouvrir s'il n'y en a pas, si sa fenêtre est
-/// passée ou si ses récompenses sont toutes prises.
+/// La règle : un cycle est le mois calendaire de son premier jour. Il est à
+/// ouvrir s'il n'y en a pas ou si son mois est passé. Un cycle dont les
+/// récompenses sont toutes prises reste complet jusqu'à la fin de son mois.
 static bool moonlight_attendance_cycle_to_open( const s_moonlight_attendance_row& row ){
-	return row.cycle_start == 0 || row.cycle_age_days >= MOONLIGHT_ATTENDANCE_CYCLE_DAYS || row.claimed >= MOONLIGHT_ATTENDANCE_CYCLE_DAYS;
+	return row.cycle_start == 0 ||
+		row.cycle_start / MOONLIGHT_ATTENDANCE_DAY_OF_MONTH_SCALE < row.today / MOONLIGHT_ATTENDANCE_DAY_OF_MONTH_SCALE;
 }
 
 /// Lit l'état du compte sans verrou. Un compte sans ligne rend un état vide,
@@ -306,7 +311,7 @@ static bool moonlight_attendance_cycle_to_open( const s_moonlight_attendance_row
 static bool moonlight_attendance_read_state( uint32 user_id, s_moonlight_attendance_row& row ){
 	if( Sql_Query( mmysql_handle,
 			"SELECT CURDATE()+0, TIMESTAMPDIFF(SECOND, NOW(), CURDATE() + INTERVAL 1 DAY), "
-			"`a`.`cycle_start`+0, `a`.`claimed`, `a`.`last_claim`+0, `a`.`web_used`, DATEDIFF(CURDATE(), `a`.`cycle_start`), `a`.`edition_id` "
+			"`a`.`cycle_start`+0, `a`.`claimed`, `a`.`last_claim`+0, `a`.`web_used`, DATEDIFF(LAST_DAY(CURDATE()), CURDATE()) + 1, `a`.`edition_id` "
 			"FROM (SELECT 1) AS `d` LEFT JOIN `moonlight_attendance` AS `a` ON `a`.`user_id` = '%u'",
 			user_id ) != SQL_SUCCESS ){
 		Sql_ShowDebug( mmysql_handle );
@@ -325,13 +330,8 @@ static bool moonlight_attendance_read_state( uint32 user_id, s_moonlight_attenda
 	row.claimed = moonlight_attendance_column_u32( 3 );
 	row.last_claim = moonlight_attendance_column_u32( 4 );
 	row.web_used = moonlight_attendance_column_u32( 5 );
+	row.days_left_in_month = moonlight_attendance_column_u32( 6 );
 	row.edition_id = moonlight_attendance_column_u32( 7 );
-
-	int64 age = -1;
-
-	if( moonlight_attendance_column( 6, age ) ){
-		row.cycle_age_days = age;
-	}
 
 	Sql_FreeResult( mmysql_handle );
 	return true;
@@ -427,6 +427,7 @@ static uint8 moonlight_attendance_web_pending_count( uint32 user_id ){
 enum e_moonlight_attendance_claim : uint8 {
 	MOONLIGHT_ATTENDANCE_CLAIM_DONE,
 	MOONLIGHT_ATTENDANCE_CLAIM_ALREADY,
+	MOONLIGHT_ATTENDANCE_CLAIM_COMPLETE, ///< les récompenses du mois sont toutes prises
 	MOONLIGHT_ATTENDANCE_CLAIM_CLOSED, ///< l'édition du cycle manque ou est incomplète
 	MOONLIGHT_ATTENDANCE_CLAIM_ERROR,
 };
@@ -461,7 +462,7 @@ static e_moonlight_attendance_claim moonlight_attendance_claim_sql( const map_se
 	};
 
 	if( Sql_Query( mmysql_handle,
-			"SELECT CURDATE()+0, `cycle_start`+0, `claimed`, `last_claim`+0, `web_used`, DATEDIFF(CURDATE(), `cycle_start`), `edition_id` "
+			"SELECT CURDATE()+0, `cycle_start`+0, `claimed`, `last_claim`+0, `web_used`, DATEDIFF(LAST_DAY(CURDATE()), CURDATE()) + 1, `edition_id` "
 			"FROM `moonlight_attendance` WHERE `user_id` = '%u' FOR UPDATE",
 			user_id ) != SQL_SUCCESS ){
 		return rollback( MOONLIGHT_ATTENDANCE_CLAIM_ERROR );
@@ -479,13 +480,8 @@ static e_moonlight_attendance_claim moonlight_attendance_claim_sql( const map_se
 	row.claimed = moonlight_attendance_column_u32( 2 );
 	row.last_claim = moonlight_attendance_column_u32( 3 );
 	row.web_used = moonlight_attendance_column_u32( 4 );
+	row.days_left_in_month = moonlight_attendance_column_u32( 5 );
 	row.edition_id = moonlight_attendance_column_u32( 6 );
-
-	int64 age = -1;
-
-	if( moonlight_attendance_column( 5, age ) ){
-		row.cycle_age_days = age;
-	}
 
 	Sql_FreeResult( mmysql_handle );
 
@@ -507,6 +503,8 @@ static e_moonlight_attendance_claim moonlight_attendance_claim_sql( const map_se
 		row.claimed = 0;
 		row.web_used = 0;
 		row.edition_id = moonlight_attendance_edition_on( row.today );
+	}else if( row.claimed >= MOONLIGHT_ATTENDANCE_CYCLE_DAYS ){
+		return rollback( MOONLIGHT_ATTENDANCE_CLAIM_COMPLETE );
 	}else if( row.edition_id == 0 ){
 		row.edition_id = moonlight_attendance_edition_on( row.cycle_start );
 	}
@@ -818,11 +816,11 @@ void moonlight_attendance_send( map_session_data& sd, bool open, uint8 result ){
 	if( result != MOONLIGHT_ATTENDANCE_CLOSED && sd.status.user_id != 0 && moonlight_attendance_read_state( sd.status.user_id, row ) ){
 		claimed_today = row.last_claim != 0 && row.last_claim == row.today;
 		seconds_until_reset = row.seconds_until_reset;
+		days_left = static_cast<uint8>( std::min<uint32>( row.days_left_in_month, std::numeric_limits<uint8>::max() ) );
 
-		// Le cycle dont le jour vient d'être réclamé reste affiché, même plein :
-		// le suivant ne s'ouvre qu'à la prochaine réclamation. Un cycle à
-		// ouvrir montre l'édition du jour, celle qu'il prendra.
-		const bool shows_cycle = !moonlight_attendance_cycle_to_open( row ) || claimed_today;
+		// Le cycle du mois reste affiché, même plein. Un cycle à ouvrir montre
+		// l'édition du jour, celle qu'il prendra.
+		const bool shows_cycle = !moonlight_attendance_cycle_to_open( row );
 		const uint32 edition_id = shows_cycle ? moonlight_attendance_cycle_edition( sd.status.user_id, row ) : moonlight_attendance_edition_today();
 
 		if( !moonlight_attendance_load_calendar( edition_id, calendar ) ){
@@ -832,7 +830,6 @@ void moonlight_attendance_send( map_session_data& sd, bool open, uint8 result ){
 			seconds_until_reset = 0;
 		}else if( shows_cycle ){
 			claimed_days = static_cast<uint8>( std::min<uint32>( row.claimed, MOONLIGHT_ATTENDANCE_CYCLE_DAYS ) );
-			days_left = static_cast<uint8>( std::clamp<int64>( MOONLIGHT_ATTENDANCE_CYCLE_DAYS - row.cycle_age_days, 0, MOONLIGHT_ATTENDANCE_CYCLE_DAYS ) );
 			web_charges_left = static_cast<uint8>( MOONLIGHT_ATTENDANCE_WEB_CHARGES - std::min<uint32>( row.web_used, MOONLIGHT_ATTENDANCE_WEB_CHARGES ) );
 			web_claimed_mask = moonlight_attendance_web_mask( sd.status.user_id, row.cycle_start );
 			web_pending_mask = moonlight_attendance_web_pending_mask( sd.status.user_id, row.cycle_start );
@@ -935,6 +932,10 @@ void moonlight_attendance_request_claim( map_session_data& sd ){
 			return;
 		case MOONLIGHT_ATTENDANCE_CLAIM_CLOSED:
 			moonlight_attendance_send( sd, false, MOONLIGHT_ATTENDANCE_CLOSED );
+			return;
+		// Le cycle complet se montre tel quel : le client n'offre pas de réclamer.
+		case MOONLIGHT_ATTENDANCE_CLAIM_COMPLETE:
+			moonlight_attendance_send( sd, false, MOONLIGHT_ATTENDANCE_STATE );
 			return;
 		case MOONLIGHT_ATTENDANCE_CLAIM_ERROR:
 			clif_messagecolor( &sd, color_table[COLOR_RED], "La pr\xe9sence est momentan\xe9ment indisponible.", false, SELF );

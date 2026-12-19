@@ -11,10 +11,12 @@ class map_session_data;
 /**
  * [Stingor] La présence Moonlight (ADR 0156 de moonclient).
  *
- * Un cycle GLISSANT de MOONLIGHT_ATTENDANCE_CYCLE_DAYS jours par compte
- * Moonlight (`sd->status.user_id`), tous comptes de jeu et personnages
- * confondus. Il s'ouvre à la première réclamation ; la Ne réclamation du cycle
- * donne le jour N du calendrier ; un jour manqué est perdu.
+ * Un cycle de MOONLIGHT_ATTENDANCE_CYCLE_DAYS récompenses par MOIS CALENDAIRE
+ * et par compte Moonlight (`sd->status.user_id`), tous comptes de jeu et
+ * personnages confondus. Il s'ouvre à la première réclamation du mois et finit
+ * avec lui ; la Ne réclamation du cycle donne le jour N du calendrier. Un mois
+ * compte plus de jours que de récompenses : quelques jours manqués s'y
+ * rattrapent.
  *
  * L'état vit dans SQL (sql-files/moonlight_attendance.sql), lu et écrit en
  * transaction par le map-server comme par le site : deux sessions de la même
@@ -24,11 +26,11 @@ class map_session_data;
  * Le calendrier est une ÉDITION mensuelle que le site tire et écrit en base
  * (moonlight_attendance_edition, moonlight_attendance_calendar) ; le
  * map-server ne fait que la lire, à chaque envoi d'état et à chaque livraison.
- * Un cycle suit l'édition du jour où il s'ouvre jusqu'à sa fin. Le calendrier
+ * Un cycle suit l'édition de son mois. Le calendrier
  * part au client dans ZC_MOONLIGHT_ATTENDANCE (0x0F6F).
  */
 
-/// Longueur d'un cycle, en jours de calendrier, et nombre de récompenses.
+/// Récompenses d'un cycle, donc jours d'une édition.
 #define MOONLIGHT_ATTENDANCE_CYCLE_DAYS 28
 /// Réclamations par le site permises dans un cycle.
 #define MOONLIGHT_ATTENDANCE_WEB_CHARGES 3

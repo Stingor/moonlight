@@ -1,10 +1,11 @@
 --
 -- Presence (attendance) Moonlight [Stingor] -- ADR 0156 de moonclient
 --
--- Un cycle GLISSANT de 28 jours, par COMPTE MOONLIGHT (login.user_id) : meme
--- identite que card_album.sql et mvp_tracker.sql. Il s'ouvre a la premiere
--- reclamation et dure 28 jours de calendrier ; chaque reclamation donne la
--- recompense suivante ; un jour manque est perdu.
+-- Un cycle de 28 recompenses par MOIS CALENDAIRE, par COMPTE MOONLIGHT
+-- (login.user_id) : meme identite que card_album.sql et mvp_tracker.sql. Il
+-- s'ouvre a la premiere reclamation du mois et finit avec lui ; chaque
+-- reclamation donne la recompense suivante. Le mois compte plus de jours que de
+-- recompenses : quelques jours manques s'y rattrapent.
 --
 -- Le map-server ET le site (moonlight-web) lisent et ecrivent ces tables, en
 -- transaction (SELECT ... FOR UPDATE sur la ligne du compte). C'est pourquoi
@@ -16,18 +17,19 @@
 -- site : une seule horloge.
 --
 -- Le CALENDRIER est une EDITION par mois, que le site tire dans un pool et que
--- l'equipe peut retoucher avant le premier du mois. Un cycle garde l'edition du
--- mois ou il s'est ouvert jusqu'a sa fin : `edition_id` de moonlight_attendance,
--- pose a l'ouverture. L'edition d'un cycle est celle du plus grand `month`
--- inferieur ou egal a son `cycle_start` (une ligne sans edition_id, ou une
--- reclamation sans edition_id, s'y resout).
+-- l'equipe peut retoucher avant le premier du mois. Un cycle suit l'edition de
+-- son mois : `edition_id` de moonlight_attendance, pose a l'ouverture.
+-- L'edition d'un cycle est celle du plus grand `month` inferieur ou egal a son
+-- `cycle_start` (une ligne sans edition_id, ou une reclamation sans
+-- edition_id, s'y resout).
 --
 -- La regle (ecrite dans pc_attendance.cpp et dans App\Services\Attendance) :
---   - un cycle est A OUVRIR si cycle_start est NULL, si
---     DATEDIFF(jour, cycle_start) >= 28, ou si claimed >= 28 ;
+--   - un cycle est A OUVRIR si cycle_start est NULL ou tombe dans un mois
+--     anterieur a celui du jour ;
 --   - refus si last_claim = jour ;
 --   - un cycle a ouvrir repart : cycle_start = jour, claimed = 0, web_used = 0,
 --     edition_id = l'edition du jour ;
+--   - refus si claimed >= 28 : le cycle reste complet jusqu'a la fin du mois ;
 --   - par le site : refus si web_used >= 3 ;
 --   - sinon claimed += 1, last_claim = jour, et web_used += 1 par le site.
 --
@@ -35,7 +37,7 @@
 --
 -- L'etat du cycle d'un compte. Pas de ligne = jamais reclame.
 --
--- `cycle_start` : premier jour de la fenetre du cycle en cours.
+-- `cycle_start` : premier jour reclame du cycle en cours ; son mois est le cycle.
 -- `claimed`     : recompenses obtenues dans ce cycle (0 a 28).
 -- `last_claim`  : dernier jour reclame, par le jeu ou le site.
 -- `web_used`    : charges du site consommees dans ce cycle (0 a 3).
