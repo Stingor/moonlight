@@ -34,6 +34,7 @@ import maintenance_panel
 import moonbot_panel
 import npc_panel
 import players_panel
+import postes_panel
 import ssh_panel
 import tables_panel
 from build_panel import SETTINGS_SECTION as BUILD_SECTION, BuildWindow
@@ -43,6 +44,7 @@ from moonbot_panel import SETTINGS_SECTION as MOONBOT_SECTION, MoonbotWindow
 from npc_panel import NOT_CONNECTED_REPLY, SETTINGS_SECTION as NPC_SECTION, NpcWindow
 from player_actions import add_player_menu
 from players_panel import SETTINGS_SECTION as PLAYERS_SECTION, PlayersWindow
+from postes_panel import SETTINGS_SECTION as POSTES_SECTION, PostesWindow
 from ssh_panel import SETTINGS_SECTION as SSH_SECTION, SshWindow
 from status_bar import SETTINGS_SECTION as STATUS_SECTION, StatusBar
 from tables_panel import SETTINGS_SECTION as TABLES_SECTION, TablesWindow
@@ -55,7 +57,8 @@ DEFAULT_NAME = "Admin Console"
 CONSOLE_PAGE = PageSpec("console", "Console", "Moonlight - Console admin", 680, 520)
 # L'ordre des onglets ; --panneau prend l'une de ces clés.
 PAGE_SPECS = (CONSOLE_PAGE, ssh_panel.PAGE, log_panel.PAGE, npc_panel.PAGE, players_panel.PAGE,
-              maintenance_panel.PAGE, moonbot_panel.PAGE, tables_panel.PAGE, build_panel.PAGE)
+              maintenance_panel.PAGE, moonbot_panel.PAGE, tables_panel.PAGE, build_panel.PAGE,
+              postes_panel.PAGE)
 PAGE_KEYS = tuple(spec.key for spec in PAGE_SPECS)
 
 SETTINGS_PATH = os.path.join(app_dir(), "MoonlightAdmin.ini")
@@ -323,6 +326,7 @@ class AdminGUI:
         # Le catalogue des atcommandes vit dans le dépôt moonclient du panneau Tables.
         self.catalog = AtcommandCatalog.load(self.tables.vars["repo"].get().strip())
         self.builder = BuildWindow(root, h, self.settings, self._bind_copy_menu, self.tables.vars)
+        self.postes = PostesWindow(root, h, self.settings, self._bind_copy_menu, self.tables.vars)
         self.ssh = SshWindow(root, h, self.settings, self._bind_copy_menu,
                              open_logs=lambda: self.logs.show(),
                              open_npc=lambda: self.npc.show(),
@@ -338,7 +342,7 @@ class AdminGUI:
         self.moonbot = MoonbotWindow(root, h, self.settings, self._bind_copy_menu, self.ssh)
         panels = {"ssh": self.ssh, "logs": self.logs, "npc": self.npc, "players": self.players,
                   "maintenance": self.maintenance, "moonbot": self.moonbot,
-                  "tables": self.tables, "build": self.builder}
+                  "tables": self.tables, "build": self.builder, "postes": self.postes}
         for spec in PAGE_SPECS[1:]:
             h.add(spec, panels[spec.key])
         # Le bandeau d'état reste dans la fenêtre à onglets, sous eux.
@@ -435,6 +439,7 @@ class AdminGUI:
                         "alerts": self.alerts_var.get()},
             TABLES_SECTION: self.tables.settings_data(),
             BUILD_SECTION: self.builder.settings_data(),
+            POSTES_SECTION: self.postes.settings_data(),
             SSH_SECTION: self.ssh.settings_data(),
             LOGS_SECTION: self.logs.settings_data(),
             NPC_SECTION: self.npc.settings_data(),
@@ -1496,6 +1501,14 @@ class AdminGUI:
                     parent=self.root, icon="warning", default="no"):
                 return
             self.builder.runner.stop()
+        if self.postes.busy():
+            if not messagebox.askyesno(
+                    "Chauffe en cours",
+                    "Une chauffe des postes de bâtisse tourne encore. L'arrêter et quitter ?\n"
+                    "Le poste interrompu se reprendra d'office à la prochaine prise.",
+                    parent=self.root, icon="warning", default="no"):
+                return
+            self.postes.runner.stop()
         if self.maintenance.busy() and not messagebox.askyesno(
                 "Maintenance en cours",
                 "Une maintenance programmée tourne : fermer MoonlightAdmin l'arrête sans prévenir "
