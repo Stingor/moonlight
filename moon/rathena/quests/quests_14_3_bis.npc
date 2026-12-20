@@ -193,8 +193,7 @@ moro_vol,98,107,3	script	Magic Scholar#143avt01	4_M_FAIRYAVANT,{
 				mes "Let me take the Mana Crystallines.";
 				mes "Good job.";
 				delitem 6708, countitem(6708);// Mana_crystal
-				erasequest 7583;// Collecting Mana
-				setquest 7584;// Unending Battle
+				changequest 7583, 7584;
 				getexp 350000,350000;
 				close3;
 			}
@@ -2103,19 +2102,19 @@ morocc,138,238,4	script	Piled Rags#ep14bs	4_M_DIEMAN,{
 		mes "[???]";
 		mes "Ugh...";
 		mes "I n-need food...";
-		mes "I could even eat ^0000FFMonster's Feed^000000. Please...";
+		mes "I could even eat " + mesitemcell(Monsters_Feed) + ". Please...";
 		next;
 		mes "- Again he lost consciousness, exhausted just from talking.";
-		mes "You should feed him ^0000FFMonster's Feed^000000. -";
+		mes "You should feed him " + mesitemcell(Monsters_Feed) + ". -";
 		setquest 11349;// Dimensional Travel
 		ep14_3_newerabs = 1;
 		close;
 	}
 	if (ep14_3_newerabs < 5) {
 		if (ep14_3_newerabs == 1) {
-			if (countitem(528) < 1) {
+			if (countitem(Monsters_Feed) < 1) {
 				mes "- Again he lost consciousness, exhausted just from talking.";
-				mes "You should feed him ^0000FFMonster's Feed^000000. -";
+				mes "You should feed him " + mesitemcell(Monsters_Feed) + ". -";
 				close;
 			}
 			mes "[???]";
@@ -2130,7 +2129,7 @@ morocc,138,238,4	script	Piled Rags#ep14bs	4_M_DIEMAN,{
 			mes "Ugh...";
 			mes "Yuck!";
 			cutin "ep143_tadir.bmp",2;
-			delitem 528,1;// Monster's Feed
+			delitem Monsters_Feed,1;
 			completequest 11349;// Dimensional Travel
 			setquest 11350;// Dimensional Travel
 			ep14_3_newerabs = 2;
@@ -2241,7 +2240,7 @@ morocc,138,238,4	script	Piled Rags#ep14bs	4_M_DIEMAN,{
 			next;
 			mes "[Tamarin]";
 			mes "Then, let's go to the ^0000FFoasis near the northwestern sphinx^000000.";
-			changequest 11350,11351;
+			changequest 11350, 11351;
 			ep14_3_newerabs = 5;
 			close3;
 		}
@@ -2426,8 +2425,7 @@ moc_ruins,106,140,4	script	Tamarin#ep14bs_ru	4_M_TAMARIN,{
 		next;
 		mes "[Tamarin]";
 		mes "It may take a while for me to get everything packed, so get your other business done in the meantime.";
-		erasequest 11351;// Dimensional Travel
-		setquest 11352;// Dimensional Travel
+		changequest 11351, 11352;
 		ep14_3_newerabs = 7;
 		close3;
 	}
@@ -2470,8 +2468,7 @@ dali,112,69,4	script	Tamarin#ep14bs_cha	4_M_TAMARIN,{
 		mes "[Tamarin]";
 		mes "Meet me in front of the ^0000FFHidden Crack^000000. Make sure no one follows you there.";
 		mes "I've ^0000FFcovered the opening with dirt^000000. I hope no one dug it open.";
-		erasequest 11352;// Dimensional Travel
-		setquest 11353;// Dimensional Travel
+		changequest 11352, 11353;
 		ep14_3_newerabs = 8;
 		close3;
 	}
@@ -2613,8 +2610,7 @@ moro_vol,132,140,4	script	Tamarin#ep14bs_ju	4_M_TAMARIN,{
 		mes "[Tamarin]";
 		mes "^0000FFWhen you collect 25 Sonia stems, meet me by the big rock in the center of this place^000000.";
 		if (ep14_3_newerabs == 17) {
-			erasequest 11356;// Specimen Collection
-			setquest 11357;// Specimen Collection
+			changequest 11356, 11357;
 			ep14_3_newerabs = 18;
 		}
 		close3;
@@ -2659,6 +2655,9 @@ moro_vol,132,140,4	script	Tamarin#ep14bs_ju	4_M_TAMARIN,{
 	mes "I was the first to come to this place!";
 	cutin "ep143_taang.bmp",2;
 	close3;
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "ep14_3_newerabs == 9" );
+	end;
 }
 
 moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
@@ -2710,8 +2709,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 		mes "[Barget Tiblack]";
 		mes "Please investigate ^0000FF20 fire pits and collect 50 Burning Insect Shells from Firebugs^000000.";
 		mes "Be careful not to burn yourself in the process.";
-		erasequest 11354;// Specimen Collection
-		setquest 11355;// Specimen Collection
+		changequest 11354, 11355;
 		ep14_3_newerabs = 16;
 		close;
 	}
@@ -2738,8 +2736,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 			mes "well done!";
 			mes "You finished your task more quickly than I anticipated.";
 			delitem 6689,50;// BurningSkin
-			erasequest 11355;// Specimen Collection
-			setquest 11356;// Specimen Collection
+			changequest 11355, 11356;
 			ep14_3_newerabs = 17;
 			next;
 			mes "[Barget Tiblack]";
@@ -2825,8 +2822,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 		mes "[Barget Tiblack]";
 		mes "I'd better get back to my stem research. I'll ask someone else for assistance.";
 		mes "You lucked out this time. Better not make a habit of eating things off the ground.";
-		erasequest 11358;// Specimen Collection
-		setquest 11359;// Antidote
+		changequest 11358, 11359;
 		ep14_3_newerabs = 20;
 		close;
 	}
@@ -2887,6 +2883,9 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 	mes "If it weren't two of you, I could have pulled all my hair out in frustration.";
 	mes "Good job, you guys!";
 	close;
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "ep14_3_newerabs == 15" );
+	end;
 }
 
 moro_vol,198,179,4	script	Tamarin#ep14bs_st	4_M_TAMARIN,{
@@ -2937,8 +2936,7 @@ moro_vol,198,179,4	script	Tamarin#ep14bs_st	4_M_TAMARIN,{
 		mes "[Tamarin]";
 		mes "I've got only a few left. Let's take turns to gather some more.";
 		cutin "ep143_tasmi.bmp",2;
-		erasequest 11357;// Specimen Collection
-		setquest 11358;// Specimen Collection
+		changequest 11357, 11358;
 		ep14_3_newerabs = 19;
 		close3;
 	}
@@ -3022,8 +3020,7 @@ moro_vol,105,71,5	script	Instructor Rugen#ep14bs	4_M_YOUNGKNIGHT,{
 		mes "Dr. Tiblack sent you, so I should believe you.";
 		mes "I'll feed these to the patients.";
 		delitem 6690,25;// YummyStem
-		erasequest 11359;// Antidote
-		setquest 11360;// Antidote
+		changequest 11359, 11360;
 		ep14_3_newerabs = 21;
 		close;
 	}
@@ -3055,8 +3052,7 @@ moro_vol,105,71,5	script	Instructor Rugen#ep14bs	4_M_YOUNGKNIGHT,{
 		mes "I'll give you a report on the patients' responses to the stem. Please bring the report to ^0000FFDr. Tiblack^000000.";
 		mes "Hah hah.";
 		mes "It worked!";
-		erasequest 11361;// Antidote
-		setquest 11362;// Antidote
+		changequest 11361, 11362;
 		ep14_3_newerabs = 23;
 		close;
 	}
@@ -3084,8 +3080,7 @@ moro_vol,104,70,4	script	Intoxicated Patient#ep14bs	4_M_LIEMAN,{
 		mes "Ugh...";
 		next;
 		mes "- You feed him a Sonia stem. The color instantly returns to his face. -";
-		erasequest 11360;// Antidote
-		setquest 11361;// Antidote
+		changequest 11360, 11361;
 		ep14_3_newerabs = 22;
 		close;
 	}
