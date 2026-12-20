@@ -52,8 +52,8 @@ COLUMNS = (
     # clé, titre, largeur
     ("poste", "Poste", 60),
     ("etat", "État", 260),
-    ("rev", "Révision", 150),
-    ("chauffe", "Dernière chauffe", 220),
+    ("rev", "Révision", 240),
+    ("chauffe", "Dernière chauffe", 260),
 )
 ROW_COLORS = {"ok": "#3a3", "stale": "#c80", "busy": "#48c", "warm": "#a5f", "bad": "#d44"}
 
@@ -77,6 +77,11 @@ def stale_commits(record):
     if warm and warm.get("retard") is not None:
         return warm["retard"]
     return record.get("retard")
+
+
+def failed_warm(record):
+    """Vrai si la dernière chauffe du poste a échoué : son exe peut dater d'avant."""
+    return bool((record.get("chauffe") or {}).get("echec"))
 
 
 def tail_line(path):
@@ -106,6 +111,8 @@ def describe(record, now):
         if lock.get("abandonne"):
             return text + "  ⚠ abandonné", "bad"
         return text, "busy"
+    if failed_warm(record):
+        return "dernière chauffe ratée : double-clic pour son journal", "bad"
     if not record.get("chaud"):
         return "froid : jamais bâti", "bad"
     stale = stale_commits(record)
@@ -273,8 +280,12 @@ class PostesWindow:
                 warm = record.get("chauffe")
                 if warm:
                     stale = warm.get("retard")
-                    warm_text = (f"il y a {format_age(now - float(warm.get('le') or now))}, "
-                                 f"{'?' if stale is None else stale} commit(s) depuis")
+                    age = format_age(now - float(warm.get('le') or now))
+                    if warm.get("echec"):
+                        warm_text = f"ratée il y a {age}"
+                    else:
+                        warm_text = (f"il y a {age}, "
+                                     f"{'?' if stale is None else stale} commit(s) depuis")
                 else:
                     warm_text = "inconnue"
                 iid = str(record["poste"])
@@ -283,7 +294,7 @@ class PostesWindow:
                 if iid in selected:
                     self.tree.selection_add(iid)
             free = [r for r in records if r.get("present") and not r.get("verrou") and r.get("chaud")]
-            ready = [r for r in free if stale_commits(r) == 0]
+            ready = [r for r in free if stale_commits(r) == 0 and not failed_warm(r)]
             self.summary_lbl.configure(
                 text=f"{len(free)} libre(s), dont {len(ready)} à jour ; "
                      f"{sum(1 for r in records if r.get('verrou'))} pris.  "
@@ -308,7 +319,7 @@ class PostesWindow:
     def _warm_stale(self):
         due = [r["poste"] for r in self.records
                if not r.get("verrou") and (not r.get("present") or not r.get("chaud")
-                                           or stale_commits(r) != 0)]
+                                           or failed_warm(r) or stale_commits(r) != 0)]
         if not due:
             self._write("Aucun poste libre en retard.", "ok")
             return
