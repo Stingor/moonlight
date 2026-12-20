@@ -10234,12 +10234,31 @@ struct PACKET_ZC_MOONLIGHT_ACCOUNT_CARD {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ACCOUNT_CARD, 0x0f8d);
 
+// [Stingor] ZC_MOONLIGHT_QUEST_ITEMS (0x0F8E) — les items que des quêtes du
+// journal demandent d'avoir dans le sac (nœud Items de quest_db). Le serveur ne
+// les compte pas : le client lit son inventaire, le script vérifie et retire.
+//
+// Chaque bloc REMPLACE ce que le client tenait pour cette quête ; un bloc sans
+// item l'efface. Part après la liste du journal, à la première annonce de la
+// session, après chaque quête ajoutée et au rechargement de la base.
+//
+// 🔴 NE PART QU'AUX SESSIONS VÉRIFIÉES.
+//
+// Layout : [type:2][len:2][quest_count:2]
+//          puis quest_count × { quest_id:4, item_count:1, item_count × { item_id:4, amount:2 } }
+struct PACKET_ZC_MOONLIGHT_QUEST_ITEMS {
+	int16  packetType;
+	int16  packetLength;
+	uint16 quest_count;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_QUEST_ITEMS, 0x0f8e);
+
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F8E au 2026-12-19).
+// dans ce fichier (0x0F8F au 2026-12-20).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

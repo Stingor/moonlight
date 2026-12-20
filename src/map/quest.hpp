@@ -38,6 +38,18 @@ struct s_quest_objective {
 	std::vector<uint16> mobs_allowed;
 };
 
+/// [Stingor] Un item que la quete demande d'avoir dans le sac. Le serveur ne le
+/// compte pas et ne le retire pas : il en transmet la consigne au client
+/// (ZC_MOONLIGHT_QUEST_ITEMS), qui affiche le compte de son inventaire. Le
+/// script le verifie (countitem) et le retire (delitem).
+struct s_quest_item_target {
+	t_itemid item_id;
+	uint16 count;
+};
+
+/// [Stingor] Le plus d'items qu'une quete demande.
+#define MAX_QUEST_ITEM_TARGETS 5
+
 struct s_quest_db {
 	int32 id;
 	time_t time;
@@ -45,6 +57,7 @@ struct s_quest_db {
 	int32 time_week;
 	std::vector<std::shared_ptr<s_quest_objective>> objectives;
 	std::vector<std::shared_ptr<s_quest_dropitem>> dropitem;
+	std::vector<s_quest_item_target> item_targets; ///< [Stingor] le noeud Items
 	std::string name;
 };
 

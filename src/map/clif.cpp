@@ -9626,6 +9626,9 @@ void clif_parse_moonlight_ui_caps(int32 fd, map_session_data* sd) {
 		// [Stingor] Les quêtes achevées, sans variable : cette première réponse dit
 		// aussi au client que la demande d'avancée (CZ 0x0F6B) est servie ici.
 		clif_moonlight_quest_progress(*sd, {});
+		// [Stingor] Les items que ses quêtes demandent : le journal est parti à
+		// l'entrée en carte, avant la vérification.
+		clif_moonlight_quest_items_all(*sd, false);
 	}
 
 	// [Stingor] Les services survivors (classement, présence en arène, coop)
@@ -28622,6 +28625,10 @@ void clif_quest_add ( const map_session_data* sd, const quest *qd )
 	WFIFOSET(fd, len);
 
 #endif
+
+	// [Stingor] Les items qu'elle demande, après la quête qu'ils complètent.
+	if (!qi->item_targets.empty())
+		clif_moonlight_quest_items(*sd, { qd->quest_id });
 }
 
 
@@ -28646,6 +28653,70 @@ void clif_moonclient_quest_end( const map_session_data* sd, int32 quest_id, e_mo
 	WFIFOHEAD( fd, sizeof( packet ) );
 	memcpy( WFIFOP( fd, 0 ), &packet, sizeof( packet ) );
 	WFIFOSET( fd, sizeof( packet ) );
+}
+
+
+/// [Stingor] Les items que des quêtes du journal demandent d'avoir dans le sac
+/// (ZC_MOONLIGHT_QUEST_ITEMS 0x0F8E) : un bloc par quête nommée, vide si la base
+/// n'en demande aucun. Les quêtes qui ne tiennent plus sur 16 bits sont tues.
+void clif_moonlight_quest_items( const map_session_data& sd, const std::vector<int32>& quest_ids )
+{
+	if( !sd.state.client_verified || quest_ids.empty() )
+		return;
+	const int32 fd = sd.fd;
+	if( !session_isActive( fd ) )
+		return;
+
+	std::vector<uint8> body;
+	uint16 quest_count = 0;
+	const auto append = [&body]( const void* data, size_t size ){
+		const uint8* bytes = static_cast<const uint8*>( data );
+		body.insert( body.end(), bytes, bytes + size );
+	};
+
+	for( const int32 quest_id : quest_ids ){
+		const std::shared_ptr<const s_quest_db> qi = quest_search( quest_id );
+		const size_t item_count = qi != nullptr ? qi->item_targets.size() : 0;
+		const size_t block = sizeof( uint32 ) + sizeof( uint8 ) + item_count * ( sizeof( uint32 ) + sizeof( uint16 ) );
+		if( sizeof( PACKET_ZC_MOONLIGHT_QUEST_ITEMS ) + body.size() + block > INT16_MAX )
+			break;
+
+		const uint32 wire_quest_id = static_cast<uint32>( quest_id );
+		const uint8 wire_item_count = static_cast<uint8>( item_count );
+		append( &wire_quest_id, sizeof( wire_quest_id ) );
+		append( &wire_item_count, sizeof( wire_item_count ) );
+		for( size_t i = 0; i < item_count; i++ ){
+			const uint32 item_id = static_cast<uint32>( qi->item_targets[i].item_id );
+			const uint16 amount = qi->item_targets[i].count;
+			append( &item_id, sizeof( item_id ) );
+			append( &amount, sizeof( amount ) );
+		}
+		quest_count++;
+	}
+
+	const size_t total = sizeof( PACKET_ZC_MOONLIGHT_QUEST_ITEMS ) + body.size();
+	WFIFOHEAD( fd, total );
+	PACKET_ZC_MOONLIGHT_QUEST_ITEMS* packet = reinterpret_cast<PACKET_ZC_MOONLIGHT_QUEST_ITEMS*>( WFIFOP( fd, 0 ) );
+	packet->packetType = HEADER_ZC_MOONLIGHT_QUEST_ITEMS;
+	packet->packetLength = static_cast<int16>( total );
+	packet->quest_count = quest_count;
+	if( !body.empty() )
+		memcpy( WFIFOP( fd, sizeof( PACKET_ZC_MOONLIGHT_QUEST_ITEMS ) ), body.data(), body.size() );
+	WFIFOSET( fd, total );
+}
+
+/// [Stingor] Les items de toutes les quêtes en cours du journal. Sans
+/// `with_empty`, seules partent celles qui en demandent : le client n'en tient
+/// aucun pour une quête qu'il vient de recevoir.
+void clif_moonlight_quest_items_all( const map_session_data& sd, bool with_empty )
+{
+	std::vector<int32> quest_ids;
+	for( int32 i = 0; i < sd.avail_quests; i++ ){
+		const std::shared_ptr<const s_quest_db> qi = quest_search( sd.quest_log[i].quest_id );
+		if( with_empty || ( qi != nullptr && !qi->item_targets.empty() ) )
+			quest_ids.push_back( sd.quest_log[i].quest_id );
+	}
+	clif_moonlight_quest_items( sd, quest_ids );
 }
 
 

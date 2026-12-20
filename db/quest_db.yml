@@ -43,6 +43,11 @@
 #       Item               Item to drop.
 #       Count              Amount of items that will drop. Non-stackable items default to 1. (Default: 1)
 #       Rate               Item drop rate. (10000 = 100%)
+#   Items:                 Items to hold, shown with a counter by moonclient. (Default: null)
+#                          The server neither counts nor removes them: the script does (countitem, delitem).
+#                          The list replaces the one of a previous file; an empty list clears it.
+#     - Item               Item to hold.
+#       Count              Amount to hold. (Default: 1)
 ###########################################################################
 
 Header:

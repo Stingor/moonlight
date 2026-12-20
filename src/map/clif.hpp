@@ -1281,6 +1281,12 @@ void clif_quest_delete( const map_session_data* sd, int32 quest_id );
 // [Stingor] Pourquoi la quête quitte le journal (ZC 0x0F3B), à appeler JUSTE AVANT
 // clif_quest_delete. Rien hors d'une session vérifiée.
 void clif_moonclient_quest_end( const map_session_data* sd, int32 quest_id, e_moonlight_quest_end reason, int32 next_quest_id = 0 );
+// [Stingor] Les items que ces quêtes demandent d'avoir dans le sac (ZC 0x0F8E),
+// un bloc par quête. Rien hors d'une session vérifiée.
+void clif_moonlight_quest_items( const map_session_data& sd, const std::vector<int32>& quest_ids );
+// [Stingor] De même pour les quêtes en cours du journal ; `with_empty` y joint
+// celles qui n'en demandent aucun, pour effacer ce que le client en tenait.
+void clif_moonlight_quest_items_all( const map_session_data& sd, bool with_empty );
 void clif_quest_update_status( const map_session_data* sd, int32 quest_id, bool active );
 void clif_quest_update_objective( const map_session_data* sd, const quest* qd );
 void clif_quest_show_event( const map_session_data* sd, const block_list* bl, e_questinfo_types effect, e_questinfo_markcolor color );

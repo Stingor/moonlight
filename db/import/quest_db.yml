@@ -37,6 +37,13 @@
 #       Item        Item to drop.
 #       Count       Amount of items that will drop. Non-stackable items default to 1. (Default: 1)
 #       Rate        Item drop rate. (10000 = 100%)
+#   Items:          Items à avoir dans le sac, 5 au plus. (Default: null)
+#                   Le client en affiche le compte ; le serveur ne les compte
+#                   pas et ne les retire pas : le script vérifie (countitem) et
+#                   retire (delitem). La liste remplace celle d'un fichier
+#                   précédent ; vide, elle l'efface.
+#     - Item        Item à avoir.
+#       Count       Quantité demandée. (Default: 1)
 ###########################################################################
 
 Header:

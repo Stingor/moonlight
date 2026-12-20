@@ -440,6 +440,57 @@ uint64 QuestDatabase::parseBodyNode(const ryml::NodeRef& node) {
 		}
 	}
 
+	// [Stingor] Les items a avoir dans le sac. Le noeud remplace la liste entiere,
+	// d'un fichier importe au suivant ; une liste vide l'efface.
+	if (this->nodeExists(node, "Items")) {
+		std::vector<s_quest_item_target> item_targets;
+
+		for (const auto& itemNode : node["Items"]) {
+			if (item_targets.size() >= MAX_QUEST_ITEM_TARGETS) {
+				this->invalidWarning(itemNode, "Items list exceeds the maximum of %d, skipping.\n", MAX_QUEST_ITEM_TARGETS);
+				break;
+			}
+
+			if (!this->nodeExists(itemNode, "Item")) {
+				this->invalidWarning(itemNode, "Items has no Item value specified, skipping.\n");
+				continue;
+			}
+
+			std::string item_name;
+
+			if (!this->asString(itemNode, "Item", item_name))
+				return 0;
+
+			std::shared_ptr<item_data> item = item_db.search_aegisname(item_name.c_str());
+
+			if (!item) {
+				this->invalidWarning(itemNode["Item"], "Item %s does not exist, skipping.\n", item_name.c_str());
+				continue;
+			}
+
+			if (std::any_of(item_targets.begin(), item_targets.end(), [&item](const s_quest_item_target& listed) { return listed.item_id == item->nameid; })) {
+				this->invalidWarning(itemNode["Item"], "Item %s is already listed, skipping.\n", item_name.c_str());
+				continue;
+			}
+
+			uint16 count = 1;
+
+			if (this->nodeExists(itemNode, "Count")) {
+				if (!this->asUInt16(itemNode, "Count", count))
+					return 0;
+
+				if (count == 0) {
+					this->invalidWarning(itemNode["Count"], "Count must be at least 1, defaulting to 1.\n");
+					count = 1;
+				}
+			}
+
+			item_targets.push_back(s_quest_item_target{ item->nameid, count });
+		}
+
+		quest->item_targets = std::move(item_targets);
+	}
+
 	if (!exists)
 		this->put(quest_id, quest);
 
@@ -535,6 +586,8 @@ int32 quest_pc_login(map_session_data *sd)
 		return 1;
 
 	clif_quest_send_list(sd);
+	// [Stingor] Rien avant la vérification : la première annonce les enverra.
+	clif_moonlight_quest_items_all(*sd, false);
 
 #if PACKETVER < 20141022
 	clif_quest_send_mission(sd);
@@ -985,6 +1038,9 @@ static int32 quest_reload_check_sub(map_session_data *sd, va_list ap)
 	sd->num_quests = j;
 	ARR_FIND(0, sd->num_quests, i, sd->quest_log[i].state == Q_COMPLETE);
 	sd->avail_quests = i;
+
+	// [Stingor] Les items demandés ont pu changer : chaque quête en cours les redit.
+	clif_moonlight_quest_items_all(*sd, true);
 
 	return 1;
 }
