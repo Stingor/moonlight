@@ -6106,6 +6106,9 @@ Body:
     Targets:
       - Mob: FIREPIT
         Count: 20
+    Items:
+      - Item: BurningSkin
+        Count: 50
   - Id: 11356
     Title: Specimen Collection
   - Id: 11357
