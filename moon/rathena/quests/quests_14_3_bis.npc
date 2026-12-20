@@ -2616,7 +2616,7 @@ moro_vol,132,140,4	script	Tamarin#ep14bs_ju	4_M_TAMARIN,{
 		close3;
 	}
 	if (ep14_3_newerabs == 19) {
-		if (countitem(6690) < 25) {// YummyStem
+		if (countitem(YummyStem) < 25) {
 			mes "[Tamarin]";
 			mes "Ooh! (Wincing)";
 			mes "You don't have enough stems.";
@@ -2707,7 +2707,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 		mes "Firebugs that crawl out of their pits die soon after.";
 		next;
 		mes "[Barget Tiblack]";
-		mes "Please investigate ^0000FF20 fire pits and collect 50 Burning Insect Shells from Firebugs^000000.";
+		mes "Please investigate 20 fire pits and collect 50 " + mesitemcell(BurningSkin) + " from Firebugs.";
 		mes "Be careful not to burn yourself in the process.";
 		changequest 11354, 11355;
 		ep14_3_newerabs = 16;
@@ -2715,7 +2715,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 	}
 	if (ep14_3_newerabs < 19) {
 		if (ep14_3_newerabs == 16) {
-			if (countitem(6689) < 50 || checkquest(11355,HUNTING) != 2) {
+			if (countitem(BurningSkin) < 50 || checkquest(11355,HUNTING) != 2) {
 				mes "[Barget Tiblack]";
 				mes "First, I want to collect animal specimens.";
 				mes "It's not uncommon to see mutant animals around here. Recently, one of them was confirmed as a ^0000FFcompletely new species^000000.";
@@ -2727,7 +2727,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 				mes "Firebugs that crawl out of their pits die soon after.";
 				next;
 				mes "[Barget Tiblack]";
-				mes "Please investigate ^0000FF20 fire pits and collect 50 Burning Insect Shells from Firebugs^000000.";
+				mes "Please investigate ^0000FF20 " + mesmoblink(MOB_FIREPIT) + " and collect 50 " + mesitemcell(BurningSkin) + " from " + mesmoblink(MOB_FULBUK) + "^000000.";
 				mes "Be careful not to burn yourself in the process.";
 				close;
 			}
@@ -2735,7 +2735,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 			mes "Oh,";
 			mes "well done!";
 			mes "You finished your task more quickly than I anticipated.";
-			delitem 6689,50;// BurningSkin
+			delitem BurningSkin,50;
 			changequest 11355, 11356;
 			ep14_3_newerabs = 17;
 			next;
@@ -2769,7 +2769,7 @@ moro_vol,142,131,5	script	Barget Tiblack#ep14bs	4_M_ALCHE_D,{
 		close3;
 	}
 	if (ep14_3_newerabs == 19) {
-		if (countitem(6690) < 25) {
+		if (countitem(YummyStem) < 25) {
 			mes "[Barget Tiblack]";
 			mes "How are you doing with collecting Sonias?";
 			close;
@@ -2897,7 +2897,7 @@ moro_vol,198,179,4	script	Tamarin#ep14bs_st	4_M_TAMARIN,{
 		close3;
 	}
 	if (ep14_3_newerabs == 18) {
-		if (countitem(6690) < 25 || checkquest(11357,HUNTING) != 2) {
+		if (countitem(YummyStem) < 25 || checkquest(11357,HUNTING) != 2) {
 			mes "[Tamarin]";
 			mes "^0000FFWhen you collect 25 Sonia stems, meet me here^000000.";
 			cutin "ep143_tasta.bmp",2;
@@ -3009,7 +3009,7 @@ moro_vol,105,71,5	script	Instructor Rugen#ep14bs	4_M_YOUNGKNIGHT,{
 		mes "If you're seeking medical assistance, then please describe your symptoms at the reception desk and wait until help arrives.";
 		next;
 		select("Give Sonia stems.");
-		if (countitem(6690) < 25) {
+		if (countitem(YummyStem) < 25) {
 			mes "[Instructor Rugen]";
 			mes "These aren't enough.";
 			mes "Could you check the number of your Sonia stems?";
@@ -3019,7 +3019,7 @@ moro_vol,105,71,5	script	Instructor Rugen#ep14bs	4_M_YOUNGKNIGHT,{
 		mes "Are you serious?";
 		mes "Dr. Tiblack sent you, so I should believe you.";
 		mes "I'll feed these to the patients.";
-		delitem 6690,25;// YummyStem
+		delitem YummyStem,25;
 		changequest 11359, 11360;
 		ep14_3_newerabs = 21;
 		close;

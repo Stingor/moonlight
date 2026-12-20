@@ -307,7 +307,7 @@ moc_fild22	monster	Incarnation of Morroc	1921,25,10000
 //============================================================
 //= Flame Basin
 //============================================================
-moro_vol	monster	Fire Pit	3026,10
+moro_vol	monster	Fire Pit	3026,20
 moro_vol	monster	Sonia	3028,30
 moro_vol	monster	Incarnation of Morocc	1918,5
 moro_vol	monster	Incarnation of Morocc	1919,5
@@ -317,7 +317,7 @@ moro_vol	monster	Fire Condor	3020,30
 moro_vol	monster	Fire Sandman	3021,30
 moro_vol	monster	Fire Frilldora	3022,30
 moro_vol	monster	Fire Golem	3023,30
-moro_vol	monster	Fire Bug	3027,10
+moro_vol	monster	Fire Bug	3027,30
 //===== rAthena Script =======================================
 //= Ant Hell Dungeon
 //============================================================
