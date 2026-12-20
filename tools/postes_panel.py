@@ -27,7 +27,7 @@ import subprocess
 import threading
 import time
 import tkinter as tk
-from tkinter import scrolledtext, ttk
+from tkinter import messagebox, scrolledtext, ttk
 
 from tables_panel import CONSOLE_COLORS, DRAIN_MS, NO_WINDOW, ProcessRunner
 from tabs_host import PageSpec
@@ -142,6 +142,7 @@ class PostesWindow:
         self._fetching = False
         self._shown = False
         self._auto_run = False   # la chauffe en cours vient de « Garder chauds »
+        self._run_label = "Chauffe"  # ce que fait le processus en cours, pour son bilan
         self.win = None
         # Drainés et relevés même page jamais montrée : « Garder chauds » en dépend.
         self.root.after(DRAIN_MS, self._drain)
@@ -201,6 +202,8 @@ class PostesWindow:
         self.stop_btn = ttk.Button(actions, text="■ Arrêter", state="disabled",
                                    command=self.runner.stop)
         self.stop_btn.pack(side="left", padx=4)
+        self.unlock_btn = ttk.Button(actions, text="Déverrouiller", command=self._unlock_selection)
+        self.unlock_btn.pack(side="left", padx=4)
         ttk.Checkbutton(actions, text="refaire pour Ninja (--ninja)",
                         variable=self.ninja).pack(side="left", padx=8)
         ttk.Button(actions, text="Rafraîchir", command=self._refresh).pack(side="right", padx=4)
@@ -325,6 +328,34 @@ class PostesWindow:
             return
         self._warm(due, "Chauffe")
 
+    def _unlock_selection(self):
+        """Rend le poste choisi : son travail est sauvegardé, il revient sur main, libre.
+
+        Un verrou dont le preneur vit encore se rend sur confirmation seulement : une
+        session Claude qui y bâtit perdrait son arbre sous ses pieds."""
+        if self.runner.busy:
+            return
+        chosen = self.tree.selection()
+        record = next((r for r in self.records if str(r["poste"]) in chosen), None)
+        if record is None:
+            self._write("Choisir d'abord un poste dans la liste.", "fail")
+            return
+        lock = record.get("verrou")
+        if not lock:
+            self._write(f"poste-{record['poste']} n'est pas verrouillé.", "ok")
+            return
+        if not lock.get("abandonne") and not messagebox.askyesno(
+                "Déverrouiller",
+                f"poste-{record['poste']} est tenu par « {lock.get('chantier')} », dont le "
+                "processus vit encore.\n\nSon travail sera sauvegardé dans .postes/rendus/, "
+                "puis le poste remis sur main. Une session qui y travaille encore perdra "
+                "son arbre.\n\nDéverrouiller quand même ?",
+                icon="warning", parent=self.win):
+            return
+        repo, script = self._script()
+        argv = [self._python(), script, "rendre", "--poste", str(record["poste"]), "--force"]
+        self._run(argv, repo, "Déverrouillage", f"poste-{record['poste']}")
+
     def _warm_selection(self):
         chosen = sorted(int(iid) for iid in self.tree.selection())
         if not chosen:
@@ -339,12 +370,16 @@ class PostesWindow:
         argv = [self._python(), script, "chauffer", "--poste", *map(str, numbers)]
         if self.ninja.get():
             argv.append("--ninja")
-        self._write(f"{label} : poste(s) {', '.join(map(str, numbers))}  —  {' '.join(argv)}", "cmd")
+        self._run(argv, repo, label, f"poste(s) {', '.join(map(str, numbers))}")
+
+    def _run(self, argv, repo, label, target):
+        self._write(f"{label} : {target}  —  {' '.join(argv)}", "cmd")
         try:
             self.runner.start(argv, repo)
         except OSError as exc:
             self._write(f"Lancement impossible : {exc}", "fail")
             return
+        self._run_label = label
         self._set_running(True)
         self._refresh()
 
@@ -352,7 +387,7 @@ class PostesWindow:
         if self.win is None:
             return
         self.stop_btn.configure(state="normal" if running else "disabled")
-        for button in (self.warm_stale_btn, self.warm_sel_btn):
+        for button in (self.warm_stale_btn, self.warm_sel_btn, self.unlock_btn):
             button.configure(state="disabled" if running else "normal")
 
     def _open_log(self):
@@ -389,7 +424,8 @@ class PostesWindow:
                 elif kind == "status":
                     self._write(payload, "fail")
                 elif kind == "exit":
-                    self._write(f"Chauffe terminée (code {payload}).", "ok" if payload == 0 else "fail")
+                    self._write(f"{self._run_label} terminé(e) (code {payload}).",
+                                "ok" if payload == 0 else "fail")
                     self._set_running(False)
                     if self._auto_run and payload != 0:
                         # Relancer d'office une chauffe qui échoue la referait en boucle.
