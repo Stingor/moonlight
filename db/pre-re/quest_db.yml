@@ -6116,6 +6116,9 @@ Body:
     Targets:
       - Mob: SONIA
         Count: 25
+    Items:
+      - Item: YummyStem
+        Count: 25
   - Id: 11358
     Title: Specimen Collection
   - Id: 11359
