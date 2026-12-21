@@ -3339,7 +3339,7 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 		case 3:
 			mes "[Base Investigator]";
 			mes "Of all those monsters,";
-			mes "^0000FFFire Condors^000000 look most dangerous.";
+			mes "^0000FF" + mesmoblink(MOB_FIRE_CONDOR) + "^000000 look most dangerous.";
 			mes "Those birds with burning tails charge headlong toward everyone they see. You may be able to run from them, but you will always get singed.";
 			next;
 			select("Do you want me to hunt Fire Condors?");
@@ -3347,8 +3347,8 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 			mes "No, I have no one to dispose their carcasses.";
 			mes "My purpose is, after all, an investigation.";
 			mes "Just bring me";
-			mes "15 ^FF0000Burning Feathers^000000";
-			mes "from ^0000FFFire Condors^000000.";
+			mes "15 ^FF0000" + mesitemcell(BurningFeather) + "^000000";
+			mes "from ^0000FF" + mesmoblink(MOB_FIRE_CONDOR) + "^000000.";
 			next;
 			if (select( "I'm as busy as you!", "Got it." ) == 1) {
 				mes "[Base Investigator]";
@@ -3358,8 +3358,8 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 			}
 			mes "[Base Investigator]";
 			mes "Bring me";
-			mes "^FF000015 Burning Feathers^000000";
-			mes "from ^0000FFFire Condors^000000.";
+			mes "^FF000015 " + mesitemcell(BurningFeather) + "^000000";
+			mes "from ^0000FF" + mesmoblink(MOB_FIRE_CONDOR) + "^000000.";
 			mes "Hurry before more people fall victim to those vicious birds!";
 			setquest 1264;	// Flaming Basin and Doom Prayers
 			ep14_3_fall_bless = 1;
@@ -3367,11 +3367,11 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 		}
 	}
 	if (ep14_3_fall_bless == 1) {
-		if (countitem(6691) < 15) {
+		if (countitem(BurningFeather) < 15) {
 			mes "[Base Investigator]";
 			mes "I thought you'd be hard at work by now,";
-			mes "gathering ^FF000015 Burning Feathers^000000";
-			mes "from ^0000FFFire Condors^000000,";
+			mes "gathering ^FF000015 " + mesitemcell(BurningFeather) + "^000000";
+			mes "from ^0000FF" + mesmoblink(MOB_FIRE_CONDOR) + "^000000,";
 			mes "so I called an emergency meeting of";
 			mes "my investigators.";
 			next;
@@ -3382,7 +3382,7 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 		}
 		mes "[Base Investigator]";
 		mes "You brought";
-		mes "all the ^FF000015 Burning Feathers^000000.";
+		mes "all the ^FF000015 " + mesitemcell(BurningFeather) + "^000000.";
 		mes "Thank you. Now I can";
 		mes "proceed with my investigation.";
 		next;
@@ -3414,9 +3414,8 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 			mes "[Base Investigator]";
 			mes "The scout headed for the area teeming with monsters.";
 			mes "Keep your eyes peeled for him.";
-			delitem 6691,15;// BurningFeather
-			completequest 1264;	// Flaming Basin and Doom Prayers
-			setquest 1265;	// Flaming Basin and Doom Prayers
+			delitem BurningFeather,15;
+			changequest 1264, 1265;	// Flaming Basin and Doom Prayers
 			ep14_3_fall_bless = 2;
 			close;
 		}
@@ -3439,9 +3438,8 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 		mes "[Base Investigator]";
 		mes "The scout headed for the area teeming with monsters.";
 		mes "Keep your eyes peeled for him.";
-		delitem 6691,15;// BurningFeather
-		completequest 1264;	// Flaming Basin and Doom Prayers
-		setquest 1265;	// Flaming Basin and Doom Prayers
+		delitem BurningFeather,15;
+		changequest 1264, 1265;	// Flaming Basin and Doom Prayers
 		ep14_3_fall_bless = 2;
 		close;
 	}
@@ -3491,8 +3489,8 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 		next;
 		mes "[Base Investigator]";
 		mes "Please exterminate";
-		mes "20 ^0000FFFire Sandmen^000000";
-		mes "and ^0000FFFire Frilldoras^000000.";
+		mes "20 " + mesmoblink(MOB_FIRE_SAND_MAN);
+		mes "and " + mesmoblink(MOB_FIRE_FRILLDORA) + ".";
 		next;
 		if (select( "Do it yourself!", "I'll do my best." ) == 1) {
 			mes "[Base Investigator]";
@@ -3507,10 +3505,9 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 		next;
 		mes "[Base Investigator]";
 		mes "Please exterminate";
-		mes "20 ^0000FFFire Sandmen^000000";
-		mes "and 20 ^0000FFFire Frilldoras^000000.";
-		completequest 1267;	// Flaming Basin and Doom Prayers
-		setquest 1268;	// Flaming Basin and Doom Prayers
+		mes "20 " + mesmoblink(MOB_FIRE_SAND_MAN);
+		mes "and 20 " + mesmoblink(MOB_FIRE_FRILLDORA) + ".";
+		changequest 1267, 1268;	// Flaming Basin and Doom Prayers
 		setquest 1269;	// Flaming Basin and Doom Prayers
 		ep14_3_fall_bless = 5;
 		close;
@@ -3519,8 +3516,8 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 		if (checkquest(1268,HUNTING) == 2 && checkquest(1269,HUNTING) == 2) {
 			mes "[Base Investigator]";
 			mes "You exterminated";
-			mes "20 ^0000FFFire Sandmen^000000";
-			mes "and 20 ^0000FFFire Frilldoras^000000 as I ordered.";
+			mes "20 " + mesmoblink(MOB_FIRE_SAND_MAN);
+			mes "and 20 " + mesmoblink(MOB_FIRE_FRILLDORA) + " as I ordered.";
 			next;
 			mes "[Base Investigator]";
 			mes "Thanks to you we've found an effective wayto deal with the monsters.";
@@ -3540,8 +3537,8 @@ moro_vol,131,103,3	script	Base Investigator#bl	4_M_KY_HEAD,{
 		next;
 		mes "[Base Investigator]";
 		mes "Please exterminate";
-		mes "20 ^0000FFFire Sandmen^000000";
-		mes "and 20 ^0000FFFire Frilldoras^000000.";
+		mes "20 " + mesmoblink(MOB_FIRE_SAND_MAN);
+		mes "and 20 " + mesmoblink(MOB_FIRE_FRILLDORA) + ".";
 		close;
 	}
 	mes "[Base Investigator]";
@@ -3600,11 +3597,11 @@ moro_vol,234,301,3	script	Scout#bl	4_M_CRU_SOLD,{
 		}
 		mes "[Scout]";
 		mes "I'm not injured, save a few scrapes,";
-		mes "but ^0000FFFire Sandmen^000000 stole";
-		mes "my ^FF0000scout journal^000000.";
+		mes "but " + mesmoblink(MOB_FIRE_SAND_MAN) + " stole";
+		mes "my " + mesitemcell(PatrolLog) + ".";
 		next;
 		mes "[Scout]";
-		mes "Without the ^FF0000scout journal^000000, I can't go back.";
+		mes "Without the " + mesitemcell(PatrolLog) + ", I can't go back.";
 		mes "I'll be lucky";
 		mes "if my superiors don't court-martial me.";
 		next;
@@ -3620,35 +3617,34 @@ moro_vol,234,301,3	script	Scout#bl	4_M_CRU_SOLD,{
 		}
 		mes "[Scout]";
 		mes "Okay, here's what you can do to help:";
-		mes "Please bring ^FF0000Scout Journals^000000";
-		mes "from ^0000FFFire Sandmen^000000.";
+		mes "Please bring " + mesitemcell(PatrolLog);
+		mes "from " + mesmoblink(MOB_FIRE_SAND_MAN) + ".";
 		next;
 		mes "[Scout]";
 		mes "The journal could have been separated into pages, snapped at by those feral monsters.";
 		mes "I don't care; I still need them to show to my superiors.";
 		mes "Please bring me";
-		mes "20 ^FF0000Scout Journals^000000.";
+		mes "20 " + mesitemcell(PatrolLog) + ".";
 		next;
 		mes "[Scout]";
-		mes "Be careful--they can ambush you and snatch away ^FF0000Scout Journals^000000 before you know it.";
-		completequest 1265;	// Flaming Basin and Doom Prayers
-		setquest 1266;	// Flaming Basin and Doom Prayers
+		mes "Be careful--they can ambush you and snatch away " + mesitemcell(PatrolLog) + " before you know it.";
+		changequest 1265, 1266;	// Flaming Basin and Doom Prayers
 		ep14_3_fall_bless = 3;
 		close;
 	}
 	if (ep14_3_fall_bless == 3) {
-		if (countitem(6692) < 20) {
+		if (countitem(PatrolLog) < 20) {
 			mes "[Scout]";
-			mes "Please bring 20 ^FF0000Scout Journals^000000";
-			mes "from ^0000FFFire Sandmen^000000.";
+			mes "Please bring 20 " + mesitemcell(PatrolLog);
+			mes "from " + mesmoblink(MOB_FIRE_SAND_MAN) + ".";
 			next;
 			mes "[Scout]";
-			mes "Be careful--they can ambush you and snatch away ^FF0000Scout Journals^000000 before you know it.";
+			mes "Be careful--they can ambush you and snatch away " + mesitemcell(PatrolLog) + " before you know it.";
 			close;
 		}
 		mes "[Scout]";
 		mes "Did you already find";
-		mes "20 ^FF0000Scout Journals^000000?";
+		mes "20 " + mesitemcell(PatrolLog) + "?";
 		mes "If I knew you're so fast, I would have asked you for 100 pages instead.";
 		next;
 		mes "[Scout]";
@@ -3660,7 +3656,7 @@ moro_vol,234,301,3	script	Scout#bl	4_M_CRU_SOLD,{
 		mes "Please report to the Investigator";
 		mes "and put in a good word";
 		mes "for me.";
-		delitem 6692,20;// PatrolLog
+		delitem PatrolLog,20;
 		completequest 1266;	// Flaming Basin and Doom Prayers
 		setquest 1267;	// Flaming Basin and Doom Prayers
 		ep14_3_fall_bless = 4;
@@ -3696,9 +3692,9 @@ OnTouch:
 		.@count = 3;
 	else
 		.@count = 2;
-	if (countitem(6692) >= .@count) {
+	if (countitem(PatrolLog) >= .@count) {
 		mes "You have been ambushed by Fire Sandmen!";
-		delitem 6692, .@count;// PatrolLog
+		delitem PatrolLog, .@count;
 		monster "moro_vol",.@x,(.@y-2)," ",3021,1;
 		monster "moro_vol",.@x,(.@y-1)," ",3021,1;
 		monster "moro_vol",.@x,.@y," ",3021,1;
@@ -4526,12 +4522,12 @@ moro_vol,1,3,4	script	Perishing Blessing Assistant#bl	4_FROG,{
 	case 2:
 		mes "[Perishing Blessing Assistant]";
 		mes "Done!";
-		getitem 6691,15;// BurningFeather
+		getitem BurningFeather,15;
 		close;
 	case 3:
 		mes "[Perishing Blessing Assistant]";
 		mes "Done!";
-		getitem 6692,20;// PatrolLog
+		getitem PatrolLog,20;
 		close;
 	case 4:
 		mes "[Perishing Blessing Assistant]";

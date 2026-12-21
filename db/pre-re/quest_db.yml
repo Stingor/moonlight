@@ -345,10 +345,16 @@ Body:
     Title: Cursed Swordman
   - Id: 1264
     Title: Flaming Basin and Doom Prayers
+    Items:
+      - Item: BurningFeather
+        Count: 15
   - Id: 1265
     Title: Flaming Basin and Doom Prayers
   - Id: 1266
     Title: Flaming Basin and Doom Prayers
+    Items:
+      - Item: PatrolLog
+        Count: 20
     Drops:
       - Mob: FIRE_SAND_MAN
         Item: PatrolLog
@@ -6123,6 +6129,9 @@ Body:
     Title: Specimen Collection
   - Id: 11359
     Title: Antidote
+    Items:
+      - Item: YummyStem
+        Count: 25
   - Id: 11360
     Title: Antidote
   - Id: 11361
