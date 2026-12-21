@@ -2829,7 +2829,9 @@ def replace_game_emotes(text):
 # Règle de repli : au moindre écart de format, on renvoie None et l'appelant
 # reposte le texte brut. Un rapport mal formé doit rester VISIBLE.
 
-_BUG_PLAYER_RE = re.compile(r"^\[BUG\s+([A-Za-z_]+)\]\s*(.*)$")
+# Un rapport que le serveur ouvre seul (script.cpp, script_quest_db_guard)
+# porte « [BUG <categorie> auto] » : le suffixe est facultatif.
+_BUG_PLAYER_RE = re.compile(r"^\[BUG\s+([A-Za-z_]+)(\s+auto)?\]\s*(.*)$")
 
 # catégorie serveur -> (emoji, libellé FR, couleur de la barre latérale)
 _BUG_CATEGORIES = {
@@ -2883,7 +2885,8 @@ def _bug_report_payload(player: str, message: str, char_id):
     if not m:
         return None
     category = m.group(1).lower()
-    char_name = m.group(2).strip()
+    is_auto = m.group(2) is not None
+    char_name = m.group(3).strip()
     parsed = _bug_split(message)
     if parsed is None:
         return None
@@ -2906,21 +2909,21 @@ def _bug_report_payload(player: str, message: str, char_id):
     elif "npc_gid" in ctx:
         fields.append({"name": "PNJ", "value": f"{subject}  ·  `GID {ctx['npc_gid']}`",
                        "inline": True})
-        # npc_script/npc_map/npc_pos sont AJOUTÉS PAR LE SERVEUR (résolution du
-        # GID) : c'est la clé pour retrouver le script fautif, elle mérite son
-        # propre champ.
-        if ctx.get("npc_script"):
-            fields.append({"name": "Script", "value": f"`{ctx['npc_script']}`",
-                           "inline": True})
-        if ctx.get("npc_map"):
-            npc_where = f"{ctx['npc_map']},{ctx.get('npc_pos', '')}".rstrip(",")
-            fields.append({"name": "Emplacement du PNJ", "value": _bug_place(npc_where),
-                           "inline": True})
-
     elif ctx.get("name"):
         # Catégorie que ce script ne connaît pas encore, mais qui nomme son
         # sujet : sans ce repli, `name` serait avalé par _BUG_CTX_RENDERED.
         fields.append({"name": "Sujet", "value": subject, "inline": True})
+
+    # npc_script/npc_map/npc_pos sont posés par le SERVEUR (résolution du GID,
+    # ou script fautif d'un rapport automatique) : c'est la clé pour retrouver
+    # le script, elle mérite son propre champ.
+    if ctx.get("npc_script"):
+        fields.append({"name": "Script", "value": f"`{ctx['npc_script']}`",
+                       "inline": True})
+    if ctx.get("npc_map"):
+        npc_where = f"{ctx['npc_map']},{ctx.get('npc_pos', '')}".rstrip(",")
+        fields.append({"name": "Emplacement du PNJ", "value": _bug_place(npc_where),
+                       "inline": True})
 
     fields.append({"name": "Position du joueur", "value": _bug_place(place),
                    "inline": True})
@@ -2931,11 +2934,11 @@ def _bug_report_payload(player: str, message: str, char_id):
                        "inline": False})
 
     embed = {
-        "title": f"{emoji}  Rapport de bug — {cat_label}",
+        "title": f"{emoji}  Rapport de bug — {cat_label}" + (" (automatique)" if is_auto else ""),
         "description": text[:1500] if text else "_(aucun message)_",
         "color": color,
         "fields": fields,
-        "footer": {"text": "Signalé en jeu"},
+        "footer": {"text": "Détecté par le serveur" if is_auto else "Signalé en jeu"},
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     }
     payload = {"username": char_name or "Rapport de bug", "embeds": [embed]}

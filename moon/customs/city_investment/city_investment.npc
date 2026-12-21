@@ -205,14 +205,14 @@ moc_para01,53,36,4	script	City Merchant Union Bulletin Board#iqci	857,{
 				erasequest .@cd[.@c];
 			.@pick[.@c] = (.@day + .@c * 7) % getarraysize(getd("$@iqu" + .@cls$ + "_q"));
 			if (#ci_jobs < .@need[.@c])
-				.@menu$ += "^777777(" + .@cls$ + ") locked: " + .@need[.@c] + " requests done^000000:";
+				.@menu$ += "^777777(" + .@cls$ + ") locked until " + .@need[.@c] + " requests done^000000:";
 			else if (checkquest(.@cd[.@c]) >= 0)
 				.@menu$ += "^777777(" + .@cls$ + ") done for today^000000:";
 			else
 				.@menu$ += "(" + .@cls$ + ") Deliver to " + getd("$@iqu" + .@cls$ + "_who$[" + .@pick[.@c] + "]") + ":";
 		}
 		.@c = select(.@menu$ + "Leave") - 1;
-		if (.@c == 3)
+		if (.@c >= 3)
 			close;
 		.@cls$ = charat("ABC", .@c);
 		if (#ci_jobs < .@need[.@c] || checkquest(.@cd[.@c]) >= 0) {
