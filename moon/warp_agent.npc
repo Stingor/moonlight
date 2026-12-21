@@ -16,9 +16,19 @@ gonryun,165,129,3	script	Warp Agent::warp_agent	4_F_01,{
 	// [Stingor] rattrapage King Maker (130005) : couronnement de l'episode 17.2 vu avant l'ajout du succes
 	if (ep17_2_main == 35 && !achievementinfo(130005, ACHIEVEINFO_COMPLETE))
 		achievementcomplete(130005);
-	// [Stingor] rattrapage 110001 (fans de Jurgen) et 130000 (familles royales) : 7 objectifs coches par achievementupdate, jamais acheves
+	// [Stingor] rattrapage 110001 (fans de Jurgen) : 7 objectifs coches par achievementupdate, jamais acheves. Les fans ne laissent aucune trace mais restent accessibles.
 	callfunc "F_AchieveMark", 110001, 0, 7;
-	callfunc "F_AchieveMark", 130000, 0, 7;
+	// [Stingor] 130000 : banquet joue avant le script du succes. Chaque objectif se relit dans sa trace durable.
+	if (achievementinfo(130000, ACHIEVEINFO_COMPLETE) != 1) {
+		if (isbegin_quest(7683) == 2) callfunc "F_AchieveMark", 130000, ACHIEVEINFO_COUNT1, 7;// Heine
+		if (isbegin_quest(7684) == 2) callfunc "F_AchieveMark", 130000, ACHIEVEINFO_COUNT2, 7;// Nerius
+		if (ep16_wal > 1) callfunc "F_AchieveMark", 130000, ACHIEVEINFO_COUNT3, 7;// Walther
+		if (ep16_wig > 1) callfunc "F_AchieveMark", 130000, ACHIEVEINFO_COUNT4, 7;// Wigner
+		if (isbegin_quest(5402) == 2) callfunc "F_AchieveMark", 130000, ACHIEVEINFO_COUNT5, 7;// Richard
+		if (ep16_gaobs > 1) callfunc "F_AchieveMark", 130000, ACHIEVEINFO_COUNT6, 7;// Geoborg
+		if (ep16_lug > 1) callfunc "F_AchieveMark", 130000, ACHIEVEINFO_COUNT7, 7;// Luina
+		callfunc "F_AchieveMark", 130000, 0, 7;
+	}
 	// [Stingor] rattrapage 128039 / 128043 (Ferlock) depuis 128040 / 128042, deja comptes tous modes
 	// achievementupdate ne juge jamais l'achevement : un compte plein s'acheve par achievementcomplete
 	if (achievementinfo(128040, ACHIEVEINFO_COMPLETE) && !achievementinfo(128039, ACHIEVEINFO_COMPLETE))
