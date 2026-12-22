@@ -66,7 +66,6 @@
 #include "pc_groups.hpp"
 #include "pet.hpp"
 #include "quest.hpp"
-#include "rune_tablet.hpp" // [Stingor]
 #include "staff_trace.hpp"
 #include "storage.hpp"
 #include "voice_bridge.hpp"

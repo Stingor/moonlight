@@ -306,8 +306,8 @@ Le relevé du parcours a fait corriger trois défauts de la source, tous dans
 
 ### Tablettes de runes (écrites le 2026‑12‑22, non essayées en jeu)
 
-Les dix ensembles et quinze runes de l'épisode, au compte Moonlight, chez la Pierre des
-runes de Gonryun (`moon/rune_stone.npc`). Décisions, données et reste à faire :
+Les dix ensembles et quinze runes de l'épisode, au compte Moonlight, dans la
+fenêtre de moonclient (icône du menu ou `/runes`) ; aucun PNJ. Décisions, données et reste à faire :
 `docs/plan-tablettes-de-runes.md`. `sql-files/rune_tablet.sql` se joue avant le démarrage.
 
 ### Episode Clear Ticket (ajouté le 2026‑12‑15)

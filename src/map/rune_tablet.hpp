@@ -76,6 +76,7 @@ enum e_rune_tablet_cmd : uint8 {
 	RUNE_CMD_CLAIM,        ///< arg = ensemble, amount = case de la récompense
 	RUNE_CMD_EQUIP,        ///< arg = ensemble, 0 pour retirer
 	RUNE_CMD_DECOMPOSE,    ///< arg = carte, amount = nombre, album = provenance
+	RUNE_CMD_ENGRAVE,      ///< ouvrir la gravure (item_reform) ; aucun argument
 };
 
 struct s_rune_cost {
@@ -206,15 +207,12 @@ void rune_tablet_load( map_session_data* sd );
 size_t rune_set_active_runes( const map_session_data& sd, const s_rune_set_db& set );
 /// La chance du prochain essai, sur RUNE_RATE_BASE. 0 au niveau maximum.
 uint32 rune_set_chance( const map_session_data& sd, const s_rune_set_db& set );
-/// Vrai si une récompense attend d'être prise.
-bool rune_set_has_reward( const map_session_data& sd, const s_rune_set_db& set );
 
 e_rune_result rune_activate( map_session_data& sd, uint32 rune_id );
 e_rune_result rune_set_activate( map_session_data& sd, uint32 set_id );
 e_rune_result rune_set_refine( map_session_data& sd, uint32 set_id );
-/// Remet la récompense de la case `slot`, ou toutes celles qui attendent.
-constexpr int32 RUNE_REWARD_ALL = -1;
-e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id, int32 slot = RUNE_REWARD_ALL );
+/// Remet la récompense de la case `slot`.
+e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id, uint32 slot );
 /// Choisit la tablette active du personnage ; 0 n'en garde aucune.
 e_rune_result rune_set_equip( map_session_data& sd, uint32 set_id );
 
@@ -223,6 +221,9 @@ std::vector<s_rune_card> rune_decompose_list( map_session_data& sd, bool album )
 /// Décompose `amount` cartes : par lots de RUNE_DECOMPOSE_BULK, puis une à une.
 /// `gained`, facultatif, reçoit les objets rendus.
 e_rune_result rune_decompose( map_session_data& sd, t_itemid nameid, uint32 amount, bool album, std::vector<s_rune_card>* gained = nullptr );
+
+/// Ouvre la fenêtre de réforme sur les pièces à graver, que certaines runes demandent.
+e_rune_result rune_engrave_open( map_session_data& sd );
 
 /// Les scripts de la tablette active, pour status_calc_pc_sub.
 std::vector<script_code*> rune_tablet_scripts( const map_session_data& sd );

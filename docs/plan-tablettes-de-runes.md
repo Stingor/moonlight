@@ -2,7 +2,8 @@
 
 État (2026-12-22) : **l'épisode 21 est écrit (lots 0 à 4), pas encore essayé en jeu.**
 Il se compile et se charge ; `sql-files/rune_tablet.sql` est à jouer avant de démarrer.
-La fenêtre moonclient (lot 6) est écrite. Restent l'essai en jeu (lot 5) et les
+La fenêtre moonclient (lot 6) est écrite ; **elle est le seul accès**, le PNJ du lot 3 est
+retiré. Restent l'essai en jeu (lot 5) et les
 épisodes 17 à 20.
 rAthena amont ne porte que les objets (`db/re`).
 
@@ -92,7 +93,7 @@ le chapitre 1 n'est pas porté, et ses cartes (300633 à 300667) n'existent pas 
 | D5 | mêmes matériaux que kRO, **chances triplées** (chance de base et gain par échec) |
 | D6 | gravure **portée** (`item_reform`) |
 | D7 | groupe de race `RC2_EP21`, posé sur 48 mobs de `ep21.yml` (les PNJ exclus) |
-| D8 | **PNJ d'abord** |
+| D8 | PNJ d'abord, puis **la fenêtre seule** : le PNJ est retiré le 2026-12-22 |
 
 Coût moyen d'un ensemble de +0 à +10, échecs compris, hors activation :
 
@@ -154,7 +155,10 @@ raffinage de l'ensemble lu par une fonction de script (`getrunesetlevel()`).
 | Groupes de race | `RC2_EP17` à `RC2_EP21` dans `map.hpp` et `script_constants.hpp` |
 | Commandes de script | activer une rune, raffiner un ensemble, choisir la tablette active, lire l'état, décomposer (contrôles côté serveur : coûts, chances, récompenses) |
 
-### Lot 3 — PNJ (fait)
+### Lot 3 — PNJ (fait, puis retiré)
+
+Retiré avec ses commandes de script quand la fenêtre a su tout faire, gravure comprise.
+Ce qui suit décrit ce qu'il était.
 
 Posé à Gonryun, où sont le refiner et l'enchanter : `gon_in,89,20`.
 
@@ -165,7 +169,7 @@ Un raccourci au Warp Agent, s'il le faut.
 ### Lot 4 — Client (tables ; épisode 21 : fait)
 
 42 fiches ajoutées ; `item_db`, `item_groups`, `item_reform` et `mob_db` n'ont que des
-ajouts. `navigation` n'est pas régénérée : le PNJ n'y est pas encore.
+ajouts. `navigation` ne montre aucun PNJ de runes.
 
 Régénérer `item_db`, `item_info`, `item_groups`, `item_reform` de moonclient ;
 fiches des runes, objets gravés et boîtes alignées sur le serveur.
@@ -180,15 +184,16 @@ fiches des runes, objets gravés et boîtes alignées sur le serveur.
 ### Lot 6 — Fenêtre moonclient (écrit)
 
 La fenêtre du jeu, reprise dans moonclient avec ses images et ses effets (icône du
-menu, `/runes`, touche à choisir). Elle ne remplace pas les PNJ.
+menu, `/runes`, touche à choisir). Elle remplace le PNJ : on y grave aussi les pièces, on y
+affine jusqu'à la réussite, et une aide dit les étapes.
 
 - Règle serveur 44 (`MOONCLIENT_RULE_RUNE_TABLET`) : 1 quand les tables SQL sont là.
 - `CZ 0x0F93`, 14 octets : commande, sujet (rune, ensemble ou carte), nombre, album.
   Commandes : relire, activer une rune, activer un ensemble, affiner, prendre une
-  récompense, équiper (0 : retirer), décomposer.
+  récompense, équiper (0 : retirer), décomposer, graver (ouvre la fenêtre de réforme sur
+  `R_Ep17_Box`).
 - `ZC 0x0F94` : le verdict, puis l'état entier du compte (runes, ensembles, cartes à
   décomposer, gains). Une réponse par commande.
-- Les mêmes fonctions servent aux PNJ et au paquet : une seule règle du jeu.
 - Table affichée par le client : `rune_tablets.yml`, exportée de `db/import` par
   `scripts/yaml_tables/rune_tablets.py` de moonclient. **À régénérer après tout
   changement de `rune_*.yml`.**

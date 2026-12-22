@@ -31,6 +31,9 @@ RuneDecomposeDatabase rune_decompose_db;
 /// La variable permanente du personnage qui garde sa tablette active.
 static const char* const RUNE_ACTIVE_REG = "RUNE_TABLET_SET";
 
+/// L'objet qui nomme, dans item_reform.yml, la gravure des pièces. Personne ne le tient.
+static const char* const RUNE_ENGRAVE_ITEM = "R_Ep17_Box";
+
 /// Les deux tables sont là : relevé au démarrage.
 static bool rune_tablet_ready = false;
 
@@ -399,14 +402,6 @@ static bool rune_reward_earned( const map_session_data& sd, const s_rune_set_db&
 	return slot == RUNE_REWARD_SLOTS - 1 ? active == set.runes.size() : active >= static_cast<size_t>( slot ) + 1;
 }
 
-bool rune_set_has_reward( const map_session_data& sd, const s_rune_set_db& set ){
-	const s_rune_set_progress* progress = rune_set_progress( sd, set.id );
-
-	return progress != nullptr && std::any_of( set.rewards.begin(), set.rewards.end(), [&]( const auto& reward ){
-		return ( progress->rewards & ( 1u << reward.first ) ) == 0 && rune_reward_earned( sd, set, reward.first );
-	} );
-}
-
 /* ------------------------------------------------------------------------- *
  * Les objets
  * ------------------------------------------------------------------------- */
@@ -467,8 +462,7 @@ static e_additem_result rune_give( map_session_data& sd, t_itemid nameid, uint32
 	return result;
 }
 
-/// Ce qui interdit tout mouvement d'objets. Un dialogue de PNJ n'en est pas :
-/// c'est de là que viennent ces opérations.
+/// Ce qui interdit tout mouvement d'objets.
 static e_rune_result rune_check( const map_session_data& sd ){
 	if( sd.status.user_id == 0 ){
 		return RUNE_NO_ACCOUNT;
@@ -614,7 +608,7 @@ e_rune_result rune_set_refine( map_session_data& sd, uint32 set_id ){
 	return success ? RUNE_OK : RUNE_REFINE_FAILED;
 }
 
-e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id, int32 slot ){
+e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id, uint32 slot ){
 	std::shared_ptr<s_rune_set_db> set = rune_set_db.find( set_id );
 	const e_rune_result check = rune_check( sd );
 
@@ -622,53 +616,40 @@ e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id, int32 slot ){
 		return check;
 	}
 
-	if( set == nullptr || !rune_tablet_read( sd ) ){
+	if( set == nullptr || slot >= RUNE_REWARD_SLOTS || !rune_tablet_read( sd ) ){
 		return RUNE_FAIL;
 	}
 
-	if( !rune_set_has_reward( sd, *set ) ){
+	const s_rune_set_progress* progress = rune_set_progress( sd, set_id );
+	const auto reward = set->rewards.find( static_cast<uint8>( slot ) );
+	const uint32 bit = 1u << slot;
+
+	if( progress == nullptr || reward == set->rewards.end() || !rune_reward_earned( sd, *set, reward->first ) ){
 		return RUNE_LOCKED;
 	}
 
-	const uint32 taken = rune_set_progress( sd, set_id )->rewards;
-	// Une case nommée qui n'attend rien n'est pas une réussite muette.
-	e_rune_result result = slot == RUNE_REWARD_ALL ? RUNE_OK : RUNE_LOCKED;
-	bool given = false;
-
-	for( const auto& reward : set->rewards ){
-		const uint32 bit = 1u << reward.first;
-
-		if( ( slot != RUNE_REWARD_ALL && slot != reward.first ) || ( taken & bit ) != 0 || !rune_reward_earned( sd, *set, reward.first ) ){
-			continue;
-		}
-
-		// La base d'abord : deux sessions ne prennent pas la même récompense.
-		if( !rune_sql_moved( "UPDATE `rune_tablet_set` SET `rewards` = `rewards` | %u WHERE `user_id` = '%u' AND `set_id` = '%u' AND (`rewards` & %u) = 0",
-				bit, sd.status.user_id, set_id, bit ) ){
-			result = RUNE_FAIL;
-			break;
-		}
-
-		if( rune_give( sd, reward.second, 1 ) != ADDITEM_SUCCESS ){
-			if( !rune_sql_moved( "UPDATE `rune_tablet_set` SET `rewards` = `rewards` & ~%u WHERE `user_id` = '%u' AND `set_id` = '%u'",
-					bit, sd.status.user_id, set_id ) ){
-				ShowError( "rune_set_claim: recompense %u de l'ensemble %u perdue pour le compte %u.\n", reward.second, set_id, sd.status.user_id );
-			}
-			result = RUNE_NO_ROOM;
-			break;
-		}
-
-		given = true;
-		result = RUNE_OK;
+	if( ( progress->rewards & bit ) != 0 ){
+		return RUNE_ALREADY;
 	}
 
-	if( given ){
-		rune_tablet_changed( sd );
-	}else{
+	// La base d'abord : deux sessions ne prennent pas la même récompense.
+	if( !rune_sql_moved( "UPDATE `rune_tablet_set` SET `rewards` = `rewards` | %u WHERE `user_id` = '%u' AND `set_id` = '%u' AND (`rewards` & %u) = 0",
+			bit, sd.status.user_id, set_id, bit ) ){
+		return RUNE_FAIL;
+	}
+
+	if( rune_give( sd, reward->second, 1 ) != ADDITEM_SUCCESS ){
+		if( !rune_sql_moved( "UPDATE `rune_tablet_set` SET `rewards` = `rewards` & ~%u WHERE `user_id` = '%u' AND `set_id` = '%u'",
+				bit, sd.status.user_id, set_id ) ){
+			ShowError( "rune_set_claim: recompense %u de l'ensemble %u perdue pour le compte %u.\n", reward->second, set_id, sd.status.user_id );
+		}
 		rune_tablet_read( sd );
+		return RUNE_NO_ROOM;
 	}
 
-	return result;
+	rune_tablet_changed( sd );
+
+	return RUNE_OK;
 }
 
 e_rune_result rune_set_equip( map_session_data& sd, uint32 set_id ){
@@ -840,6 +821,30 @@ e_rune_result rune_decompose( map_session_data& sd, t_itemid nameid, uint32 amou
 }
 
 /* ------------------------------------------------------------------------- *
+ * La gravure
+ * ------------------------------------------------------------------------- */
+
+e_rune_result rune_engrave_open( map_session_data& sd ){
+	const e_rune_result check = rune_check( sd );
+
+	if( check != RUNE_OK ){
+		return check;
+	}
+
+	std::shared_ptr<item_data> id = item_db.search_aegisname( RUNE_ENGRAVE_ITEM );
+
+	if( id == nullptr || !item_reform_db.exists( id->nameid ) ){
+		ShowError( "rune_engrave_open: %s n'est pas dans item_reform.yml.\n", RUNE_ENGRAVE_ITEM );
+		return RUNE_FAIL;
+	}
+
+	// La suite est celle de toute réforme : ses matériaux et ses refus aussi.
+	clif_item_reform_open( sd, id->nameid );
+
+	return RUNE_OK;
+}
+
+/* ------------------------------------------------------------------------- *
  * Les statistiques
  * ------------------------------------------------------------------------- */
 
@@ -965,7 +970,7 @@ static e_rune_result rune_window_command( map_session_data& sd, const PACKET_CZ_
 		case RUNE_CMD_REFINE:
 			return rune_set_refine( sd, asked.arg );
 		case RUNE_CMD_CLAIM:
-			return asked.amount < RUNE_REWARD_SLOTS ? rune_set_claim( sd, asked.arg, static_cast<int32>( asked.amount ) ) : RUNE_FAIL;
+			return rune_set_claim( sd, asked.arg, asked.amount );
 		case RUNE_CMD_EQUIP:
 			// La fenêtre ne remplace pas une tablette : elle la fait retirer d'abord.
 			if( asked.arg != 0 && sd.rune_tablet.active != 0 ){
@@ -974,6 +979,8 @@ static e_rune_result rune_window_command( map_session_data& sd, const PACKET_CZ_
 			return rune_set_equip( sd, asked.arg );
 		case RUNE_CMD_DECOMPOSE:
 			return rune_decompose( sd, asked.arg, asked.amount, asked.album != 0, &gains );
+		case RUNE_CMD_ENGRAVE:
+			return rune_engrave_open( sd );
 		default:
 			return RUNE_FAIL;
 	}
