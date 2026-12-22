@@ -232,6 +232,7 @@ OnTimer66000:
 	end;
 OnStart:
 	.@label$ = instance_npcname("mobs#bios1") + "::OnMyMobDead";
+	'announce_at = 10;
 	for ( .@mob_id = 3010; .@mob_id < 3013; .@mob_id++ ) {
 		switch(.@mob_id) {
 		case 3010:		// Corrupt Orc Baby
@@ -256,22 +257,38 @@ OnStart:
 		.@size = getarraysize(.@coord);
 		for ( .@i = 0; .@i < .@size; .@i += 2 )
 			monster 'map_dth1$, .@coord[.@i], .@coord[.@i+1], "--ja--", .@mob_id,1, .@label$;
+		deletearray .@coord;	// setarray keeps the tail of a longer previous list
 	}
 	end;
 
 OnMyMobDead:
 	.@count = mobcount( 'map_dth1$,instance_npcname("mobs#bios1") + "::OnMyMobDead" );
-	if (.@count == 10 || .@count == 5)
-		mapannounce 'map_dth1$, "System: " + .@count + " monsters remain on the island.",bc_map,"0xFFFF00";
-	else if (.@count == 1)
-		mapannounce 'map_dth1$, "System: 1 last monster remains on the island.",bc_map,"0xFFFF00";
-	else if (.@count == 0) {
+	if (.@count == 0) {
+		stopnpctimer;
 		mapannounce 'map_dth1$, "System: You have eliminated all the monsters. Use the exit at 3 o'clock to move on to the next area.",bc_map,"0xFFFF00";
 		disablenpc instance_npcname("mobs#bios1");
 		enablenpc instance_npcname("warp1#bios1");
 		enablenpc instance_npcname("start1#bios2");
 		donpcevent instance_npcname("mobs#bios2") + "::OnStart";	// spawn at entrance
 	}
+	else if (.@count <= 'announce_at) {
+		// An area skill kills several mobs in a row: announce once it is over, with the real count
+		if (.@count > 5)
+			'announce_at = 5;
+		else if (.@count > 1)
+			'announce_at = 1;
+		else
+			'announce_at = 0;
+		initnpctimer;
+	}
+	end;
+OnTimer500:
+	stopnpctimer;
+	.@count = mobcount( 'map_dth1$,instance_npcname("mobs#bios1") + "::OnMyMobDead" );
+	if (.@count > 1)
+		mapannounce 'map_dth1$, "System: " + .@count + " monsters remain on the island.",bc_map,"0xFFFF00";
+	else if (.@count == 1)
+		mapannounce 'map_dth1$, "System: 1 last monster remains on the island.",bc_map,"0xFFFF00";
 	end;
 }
 
@@ -289,6 +306,7 @@ OnTouch_:
 OnStart:
 	enablenpc instance_npcname("mobs#bios2");
 	.@label$ = instance_npcname("mobs#bios2") + "::OnMyMobDead";
+	'announce_at = 10;
 	for ( .@mob_id = 3013; .@mob_id < 3016; ++.@mob_id ) {
 		switch(.@mob_id) {
 		case 3013:		// Corrupt Orc Warrior
@@ -313,16 +331,14 @@ OnStart:
 		.@size = getarraysize(.@coord);
 		for ( .@i = 0; .@i < .@size; .@i += 2 )
 			monster 'map_dth2$, .@coord[.@i], .@coord[.@i+1], "--ja--", .@mob_id,1, .@label$;
+		deletearray .@coord;	// setarray keeps the tail of a longer previous list
 	}
 	end;
 
 OnMyMobDead:
 	.@count = mobcount( 'map_dth2$,instance_npcname("mobs#bios2") + "::OnMyMobDead" );
-	if (.@count == 10 || .@count == 5)
-		mapannounce 'map_dth2$, "System: " + .@count + " monsters remain on the island.",bc_map,"0xFFFF00";
-	else if (.@count == 1)
-		mapannounce 'map_dth2$, "System: 1 last monster remains on the island.",bc_map,"0xFFFF00";
-	else if (.@count == 0) {
+	if (.@count == 0) {
+		stopnpctimer;
 		mapannounce 'map_dth2$, "System: You have eliminated all the monsters. Use the exit at 3 o'clock to move on to the next area.",bc_map,"0xFFFF00";
 		disablenpc instance_npcname("mobs#bios2");
 		enablenpc instance_npcname("warp1#bios2");
@@ -330,6 +346,24 @@ OnMyMobDead:
 		enablenpc instance_npcname("Vrid#bios3");
 		enablenpc instance_npcname("event_boss#bios3");
 	}
+	else if (.@count <= 'announce_at) {
+		// An area skill kills several mobs in a row: announce once it is over, with the real count
+		if (.@count > 5)
+			'announce_at = 5;
+		else if (.@count > 1)
+			'announce_at = 1;
+		else
+			'announce_at = 0;
+		initnpctimer;
+	}
+	end;
+OnTimer500:
+	stopnpctimer;
+	.@count = mobcount( 'map_dth2$,instance_npcname("mobs#bios2") + "::OnMyMobDead" );
+	if (.@count > 1)
+		mapannounce 'map_dth2$, "System: " + .@count + " monsters remain on the island.",bc_map,"0xFFFF00";
+	else if (.@count == 1)
+		mapannounce 'map_dth2$, "System: 1 last monster remains on the island.",bc_map,"0xFFFF00";
 	end;
 }
 
