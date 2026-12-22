@@ -20,6 +20,7 @@
 #include "battleground.hpp"
 #include "buyingstore.hpp" // struct s_buyingstore
 #include "card_album.hpp" // struct s_card_album_entry
+#include "rune_tablet.hpp" // [Stingor] struct s_rune_tablet
 #include "cheat_heuristics.hpp" // s_cheat_watch
 #include "clif.hpp" //e_wip_block
 #include "itemdb.hpp" // MAX_ITEMGROUP
@@ -686,6 +687,10 @@ public:
 	// de 600/850 slots des storages. Clé = COMPTE MOONLIGHT (status.user_id),
 	// comme ignoreChats ci-dessus. Cf. src/map/card_album.hpp.
 	std::vector<s_card_album_entry> card_album;
+
+	// [Stingor] Les tablettes de runes du COMPTE MOONLIGHT, et celle que ce
+	// personnage tient active. Un miroir de la base : cf. src/map/rune_tablet.hpp.
+	s_rune_tablet rune_tablet;
 
 	// [Stingor] Collection de looks de l'armurerie (src/map/armory.hpp) : les
 	// costumes dont ce COMPTE MOONLIGHT a une ligne dans `armory_look`, triés par

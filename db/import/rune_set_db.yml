@@ -1,0 +1,1157 @@
+# Les ensembles de runes [Stingor]
+#
+# GÉNÉRÉ par tools/gen/gen_rune_db.py : ne pas éditer à la main, relancer le script.
+# Coûts, chances et récompenses : tables System/Rune du client kR. Bonus : saisis dans
+# le script. Encodage cp1252. Voir docs/plan-tablettes-de-runes.md.
+
+Header:
+  Type: RUNE_SET_DB
+  Version: 1
+
+Body:
+  - Id: 1260048
+    Name: "Gaebolg"
+    Episode: 21
+    Runes:
+      - Id: 1263106
+      - Id: 1263107
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 250
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les monstres de l'épisode 21 +{} %"
+        Values: [4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5]
+        Script: "bonus2 bAddRace2,RC2_EP21,{}; bonus2 bMagicAddRace2,RC2_EP21,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Gaebolg_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep21_Gaebolg_C
+  - Id: 1260049
+    Name: "Rivage de glace"
+    Episode: 21
+    Runes:
+      - Id: 1263110
+      - Id: 1263108
+      - Id: 1263109
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 450
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les morts-vivants et les insectes +{} %"
+        Values: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+        Script: "bonus2 bAddRace,RC_Undead,{}; bonus2 bAddRace,RC_Insect,{}; bonus2 bMagicAddRace,RC_Undead,{}; bonus2 bMagicAddRace,RC_Insect,{};"
+      - Runes: 3
+        Text: "Dégâts physiques et magiques contre les petites cibles +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3]
+        Script: "bonus2 bAddSize,Size_Small,{}; bonus2 bMagicAddSize,Size_Small,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Icy_A
+      - Slot: 1
+        Item: Rt_Ep21_Icy_2
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep21_Icy_C
+  - Id: 1260050
+    Name: "Yosker Yorker"
+    Episode: 21
+    Runes:
+      - Id: 1263111
+      - Id: 1263112
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 450
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques de mêlée +{} %"
+        Values: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4]
+        Script: "bonus bShortAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Yorker_A
+      - Slot: 1
+        Item: Cubic_Dia
+      - Slot: 6
+        Item: Rt_Ep21_Yorker_C
+  - Id: 1260051
+    Name: "Groupe de travail"
+    Episode: 21
+    Runes:
+      - Id: 1263112
+      - Id: 1263113
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 450
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "PV max +{} %"
+        Values: [2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 5]
+        Script: "bonus bMaxHPrate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Working_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep21_Working_C
+  - Id: 1260052
+    Name: "Administrateurs"
+    Episode: 21
+    Runes:
+      - Id: 1263115
+      - Id: 1263114
+      - Id: 1263116
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 450
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts magiques contre les cibles moyennes et grandes +{} %"
+        Values: [1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3]
+        Script: "bonus2 bMagicAddSize,Size_Medium,{}; bonus2 bMagicAddSize,Size_Large,{};"
+      - Runes: 3
+        Text: "Dégâts magiques contre les cibles moyennes et grandes +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bMagicAddSize,Size_Medium,{}; bonus2 bMagicAddSize,Size_Large,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Admin_A
+      - Slot: 1
+        Item: Rt_Ep21_Admin_2
+      - Slot: 2
+        Item: Cubic_Dia
+      - Slot: 6
+        Item: Rt_Ep21_Admin_C
+  - Id: 1260053
+    Name: "Purification"
+    Episode: 21
+    Runes:
+      - Id: 1263108
+      - Id: 1263109
+      - Id: 1263112
+      - Id: 1263113
+      - Id: 1263116
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 450
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques à distance +{} %"
+        Values: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4]
+        Script: "bonus bLongAtkRate,{};"
+      - Runes: 3
+        Text: "Dégâts critiques +{} %"
+        Values: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+        Script: "bonus bCritAtkRate,{};"
+      - Runes: 5
+        Text: "Incantation variable -{} %"
+        Values: [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5]
+        Script: "bonus bVariableCastrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Purify_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep21_Purify_3
+      - Slot: 3
+        Item: Perfect_Rune
+      - Slot: 4
+        Item: Rt_Ep21_Purify_5
+      - Slot: 6
+        Item: Rt_Ep21_Purify_C
+  - Id: 1260054
+    Name: "Aide civile"
+    Episode: 21
+    Runes:
+      - Id: 1263110
+      - Id: 1263111
+      - Id: 1263112
+      - Id: 1263114
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 450
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "SP max +{} %"
+        Values: [3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6]
+        Script: "bonus bMaxSPrate,{};"
+      - Runes: 4
+        Text: "Délai après compétence -{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4]
+        Script: "bonus bDelayrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Aid_A
+      - Slot: 1
+        Item: Rt_Ep21_Aid_2
+      - Slot: 2
+        Item: Cubic_Dia
+      - Slot: 3
+        Item: Rt_Ep21_Aid_4
+      - Slot: 6
+        Item: Rt_Ep21_Aid_C
+  - Id: 1260055
+    Name: "Compagnie"
+    Episode: 21
+    Runes:
+      - Id: 1263118
+      - Id: 1263116
+      - Id: 1263115
+      - Id: 1263114
+      - Id: 1263113
+      - Id: 1263112
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 750
+      - Item: Imperfect_Rune
+        Amount: 250
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques de mêlée et à distance +{} %"
+        Values: [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5]
+        Script: "bonus bShortAtkRate,{}; bonus bLongAtkRate,{};"
+      - Runes: 4
+        Text: "Dégâts physiques +{} %"
+        Values: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+        Script: "bonus2 bAddClass,Class_All,{};"
+      - Runes: 4
+        Text: "Dégâts physiques de mêlée et à distance +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bShortAtkRate,{}; bonus bLongAtkRate,{};"
+      - Runes: 6
+        Text: "Critique +{}"
+        Values: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+        Script: "bonus bCritical,{};"
+      - Runes: 6
+        Text: "Dégâts critiques +{} %"
+        Values: [18, 18, 18, 20, 20, 20, 23, 23, 23, 25, 25]
+        Script: "bonus bCritAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Company_A
+      - Slot: 1
+        Item: Cubic_Dia
+      - Slot: 2
+        Item: Rt_Ep21_Company_3
+      - Slot: 3
+        Item: Perfect_Rune
+      - Slot: 4
+        Item: Rt_Ep21_Company_5
+      - Slot: 5
+        Item: Blacksmith_Blessing
+      - Slot: 6
+        Item: Rt_Ep21_Company_C
+  - Id: 1260056
+    Name: "Corne gelée"
+    Episode: 21
+    Runes:
+      - Id: 1263110
+      - Id: 1263111
+      - Id: 1263117
+      - Id: 1263108
+      - Id: 1263109
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 750
+      - Item: Imperfect_Rune
+        Amount: 250
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts magiques +{} %"
+        Values: [10, 10, 10, 12, 12, 12, 14, 14, 14, 16, 16]
+        Script: "bonus2 bMagicAddClass,Class_All,{};"
+      - Runes: 5
+        Text: "Dégâts magiques de poison, terre, vent et eau +{} %"
+        Values: [13, 13, 13, 14, 14, 14, 16, 16, 16, 17, 17]
+        Script: "bonus2 bMagicAtkEle,Ele_Poison,{}; bonus2 bMagicAtkEle,Ele_Earth,{}; bonus2 bMagicAtkEle,Ele_Wind,{}; bonus2 bMagicAtkEle,Ele_Water,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Horn_A
+      - Slot: 1
+        Item: Cubic_Dia
+      - Slot: 2
+        Item: Rt_Ep21_Horn_3
+      - Slot: 3
+        Item: Perfect_Rune
+      - Slot: 4
+        Item: Rt_Ep21_Horn_5
+      - Slot: 6
+        Item: Rt_Ep21_Horn_C
+  - Id: 1260057
+    Name: "Emprise"
+    Episode: 21
+    Runes:
+      - Id: 1263119
+      - Id: 1263120
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 850
+      - Item: Imperfect_Rune
+        Amount: 300
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 2
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 3
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 4
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep21_Wigner_Ticket
+            Amount: 7
+      - Level: 5
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep21_Wigner_Ticket
+            Amount: 8
+      - Level: 6
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep21_Wigner_Ticket
+            Amount: 9
+      - Level: 7
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep21_Wigner_Ticket
+            Amount: 10
+      - Level: 8
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep21_Wigner_Ticket
+            Amount: 11
+      - Level: 9
+        Rate: 13500
+        RateGain: 8100
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep21_Wigner_Ticket
+            Amount: 12
+      - Level: 10
+        Rate: 9000
+        RateGain: 5400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep21_Wigner_Ticket
+            Amount: 13
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques contre les boss +{} %"
+        Values: [10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15]
+        Script: "bonus2 bAddClass,Class_Boss,{};"
+      - Runes: 2
+        Text: "Dégâts physiques contre les monstres normaux +{} %"
+        Values: [3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8]
+        Script: "bonus2 bAddClass,Class_Normal,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep21_Tan_A
+      - Slot: 1
+        Item: Blacksmith_Blessing
+      - Slot: 6
+        Item: Rt_Ep21_Tan_C

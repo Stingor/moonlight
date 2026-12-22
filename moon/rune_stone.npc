@@ -1,0 +1,366 @@
+//===== Moonlight-Destiny ====================================
+//= Tablettes de runes : décomposer des cartes en runes, graver des pièces,
+//= activer des runes et des ensembles, les raffiner jusqu'à +10, choisir la
+//= tablette active. Le système est dans src/map/rune_tablet.cpp, ses données
+//= dans db/import/rune_*.yml, le plan dans docs/plan-tablettes-de-runes.md.
+//============================================================
+
+// Affiche un coût, chaque ligne avec ce que le joueur possède.
+// F_RuneCost(<genre>, <id>{, <niveau visé>}) : 0 une rune, 1 un ensemble, 2 un raffinage.
+// Rend 1 si le sac contient tout.
+function	script	F_RuneCost	{
+	switch( getarg(0) ) {
+	case 0: .@n = runecost(getarg(1)); break;
+	case 1: .@n = runesetcost(getarg(1)); break;
+	case 2: .@n = runesetcost(getarg(1), getarg(2)); break;
+	}
+	.@ok = 1;
+	for( .@i = 0; .@i < .@n; ++.@i ) {
+		.@have = countitem(.@rune_item[.@i]);
+		if( .@have < .@rune_amount[.@i] ) .@ok = 0;
+		mes "^i[" + .@rune_item[.@i] + "] " + mesitemlink(.@rune_item[.@i], false) + " : " +
+			( .@have >= .@rune_amount[.@i] ? "^009900" : "^FF0000" ) + .@have + "^000000 / " + .@rune_amount[.@i];
+	}
+	return .@ok;
+}
+
+// Une chance sur 100 000, en pour cent à une décimale.
+function	script	F_RuneRate	{
+	.@r = getarg(0);
+	return "" + (.@r / 1000) + "," + (.@r % 1000 / 100) + " %";
+}
+
+// Ce qu'un refus veut dire.
+function	script	F_RuneError	{
+	switch( getarg(0) ) {
+	case RUNE_NO_ACCOUNT:   return "Ce compte de jeu n'est rattaché à aucun compte Moonlight. Les tablettes appartiennent au compte Moonlight.";
+	case RUNE_ALREADY:      return "C'est déjà activé.";
+	case RUNE_LOCKED:       return "Il faut d'abord activer cet ensemble, avec au moins deux de ses runes.";
+	case RUNE_NO_MATERIAL:  return "Il vous manque de quoi payer.";
+	case RUNE_MAX_LEVEL:    return "Cet ensemble est déjà à +10, son maximum.";
+	case RUNE_NO_ROOM:      return "Votre sac est trop plein ou trop lourd. Faites de la place et revenez.";
+	case RUNE_BUSY:         return "Terminez d'abord votre échange, votre boutique ou votre entrepôt.";
+	case RUNE_ALBUM_IN_USE: return "Votre album de cartes est ouvert sur un autre de vos comptes de jeu.";
+	}
+	return "Quelque chose a échoué. Rien n'a été pris, réessayez dans un instant.";
+}
+
+gon_in,89,20,5	script	Pierre des runes::rune_gon	4_RUNESTONE,{
+	disable_items;
+	.@npc$ = "[ ^1F81D4Pierre des runes^000000 ]";
+
+L_Main:
+	clear;
+	mes .@npc$;
+	mes "Les tablettes de runes gardent la mémoire de vos combats.";
+	.@equipped = runesetequipped();
+	.@n = runesets();
+	.@line$ = "aucune";
+	.@rewards = 0;
+	for( .@i = 0; .@i < .@n; ++.@i ) {
+		if( .@set_id[.@i] == .@equipped && .@set_level[.@i] >= 0 )
+			.@line$ = .@set_name$[.@i] + " +" + .@set_level[.@i];
+		.@rewards += .@set_reward[.@i];
+	}
+	mes "Tablette active : ^0000FF" + .@line$ + "^000000";
+	if( .@rewards )
+		mes "^FF6600" + .@rewards + " ensemble(s) avec une récompense à prendre.^000000";
+	next;
+	switch( select( "Mes ensembles", "Mes runes", "Décomposer des cartes", "Graver une pièce d'équipement", "Comment ça marche ?", "Au revoir" ) ) {
+	case 1: goto L_Sets;
+	case 2: goto L_Runes;
+	case 3: goto L_Decompose;
+	case 4: goto L_Engrave;
+	case 5: goto L_Help;
+	}
+	close;
+
+// ------------------------------------------------------------ les ensembles
+L_Sets:
+	clear;
+	.@n = runesets();
+	.@equipped = runesetequipped();
+	.@menu$ = "";
+	for( .@i = 0; .@i < .@n; ++.@i ) {
+		.@menu$ += "[Ép. " + .@set_episode[.@i] + "] " + .@set_name$[.@i];
+		if( .@set_level[.@i] >= 0 )
+			.@menu$ += " ^0000FF+" + .@set_level[.@i] + "^000000";
+		.@menu$ += " (" + .@set_active_runes[.@i] + "/" + .@set_runes[.@i] + " runes)";
+		if( .@set_id[.@i] == .@equipped ) .@menu$ += " ^009900active^000000";
+		if( .@set_reward[.@i] ) .@menu$ += " ^FF6600récompense^000000";
+		.@menu$ += ":";
+	}
+	mes .@npc$;
+	mes "Un ensemble donne des bonus selon le nombre de ses runes activées.";
+	mes "Une seule tablette est active à la fois ; en changer est gratuit.";
+	next;
+	.@c = select( .@menu$ + "Retour" ) - 1;
+	if( .@c >= .@n ) goto L_Main;
+	.@set = .@set_id[.@c];
+
+L_Set:
+	clear;
+	.@n = runesets();
+	for( .@s = 0; .@s < .@n; ++.@s )
+		if( .@set_id[.@s] == .@set ) break;
+	.@level = .@set_level[.@s];
+	mes "[ ^1F81D4" + .@set_name$[.@s] + ( .@level >= 0 ? " +" + .@level : "" ) + "^000000 ]";
+	.@r = runelist(.@set);
+	for( .@i = 0; .@i < .@r; ++.@i )
+		mes ( .@rune_on[.@i] ? "^009900activée^000000 " : "^999999à activer^000000 " ) + .@rune_name$[.@i];
+	mes " ";
+	.@b = runesetbonus(.@set, max(.@level, 0));
+	for( .@i = 0; .@i < .@b; ++.@i )
+		mes ( .@level >= 0 && .@set_active_runes[.@s] >= .@bonus_runes[.@i] ? "^0000FF" : "^999999" ) +
+			.@bonus_runes[.@i] + " runes : " + .@bonus_text$[.@i] + "^000000";
+	next;
+	.@on = ( runesetequipped() == .@set );
+	switch( select(
+		( .@level < 0 ? "Activer l'ensemble" : "" ),
+		( .@level >= 0 && !.@on ? "En faire ma tablette active" : "" ),
+		( .@level >= 0 && .@on ? "Ne plus l'utiliser" : "" ),
+		( .@level >= 0 && .@level < 10 ? "Raffiner à +" + (.@level + 1) : "" ),
+		( .@set_reward[.@s] ? "Prendre mes récompenses" : "" ),
+		"Voir les bonus à +10",
+		"Activer une de ses runes",
+		"Retour" ) ) {
+	case 1:
+		clear;
+		mes .@npc$;
+		if( .@set_active_runes[.@s] < 2 ) {
+			mes "Activez d'abord deux runes de cet ensemble.";
+			next;
+			goto L_Set;
+		}
+		mes "Activer ^0000FF" + .@set_name$[.@s] + "^000000 demande :";
+		.@ok = callfunc("F_RuneCost", 1, .@set);
+		next;
+		if( !.@ok || select( "Activer", "Retour" ) == 2 ) goto L_Set;
+		.@result = runesetactivate(.@set);
+		break;
+	case 2:
+		.@result = runesetequip(.@set);
+		break;
+	case 3:
+		.@result = runesetequip(0);
+		break;
+	case 4:
+		goto L_Refine;
+	case 5:
+		.@result = runesetclaim(.@set);
+		break;
+	case 6:
+		clear;
+		mes "[ ^1F81D4" + .@set_name$[.@s] + " +10^000000 ]";
+		.@b = runesetbonus(.@set, 10);
+		for( .@i = 0; .@i < .@b; ++.@i )
+			mes .@bonus_runes[.@i] + " runes : " + .@bonus_text$[.@i];
+		next;
+		goto L_Set;
+	case 7:
+		.@menu$ = "";
+		.@r = runelist(.@set);
+		for( .@i = 0; .@i < .@r; ++.@i )
+			.@menu$ += ( .@rune_on[.@i] ? "" : .@rune_name$[.@i] ) + ":";
+		.@c = select( .@menu$ + "Retour" ) - 1;
+		if( .@c >= .@r ) goto L_Set;
+		.@rune = .@rune_id[.@c];
+		.@name$ = .@rune_name$[.@c];
+		.@back = 1;
+		goto L_Rune;
+	case 8:
+		goto L_Sets;
+	}
+	if( .@result != RUNE_OK ) {
+		clear;
+		mes .@npc$;
+		mes callfunc("F_RuneError", .@result);
+		next;
+	}
+	goto L_Set;
+
+L_Refine:
+	clear;
+	.@n = runesets();
+	.@level = .@set_level[.@s];
+	if( .@level >= 10 ) goto L_Set;
+	mes "[ ^1F81D4" + .@set_name$[.@s] + " +" + .@level + " -> +" + (.@level + 1) + "^000000 ]";
+	mes "Chance : ^0000FF" + callfunc("F_RuneRate", .@set_chance[.@s]) + "^000000";
+	mes "Un échec consomme les matériaux et augmente la chance suivante. Le niveau ne baisse jamais.";
+	.@ok = callfunc("F_RuneCost", 2, .@set, .@level + 1);
+	next;
+	.@c = select( ( .@ok ? "Un essai" : "" ), ( .@ok ? "Essayer jusqu'à la réussite" : "" ), "Retour" );
+	if( .@c == 3 ) goto L_Set;
+	.@tries = 0;
+	do {
+		.@result = runesetrefine(.@set);
+		if( .@result == RUNE_OK || .@result == RUNE_REFINE_FAILED ) ++.@tries;
+	} while( .@c == 2 && .@result == RUNE_REFINE_FAILED );
+	clear;
+	mes .@npc$;
+	if( .@result == RUNE_OK ) {
+		specialeffect2 EF_REFINEOK;
+		mes "^009900Réussi !^000000 L'ensemble passe à +" + (.@level + 1) + ".";
+	} else if( .@result == RUNE_REFINE_FAILED ) {
+		specialeffect2 EF_REFINEFAIL;
+		mes "^FF0000Raté.^000000 La chance suivante est meilleure.";
+	} else
+		mes callfunc("F_RuneError", .@result);
+	if( .@tries > 1 )
+		mes "Essais faits : " + .@tries + ".";
+	next;
+	goto L_Refine;
+
+// ------------------------------------------------------------ les runes
+L_Runes:
+	clear;
+	.@r = runelist();
+	.@menu$ = "";
+	.@done = 0;
+	for( .@i = 0; .@i < .@r; ++.@i ) {
+		.@done += .@rune_on[.@i];
+		.@menu$ += ( .@rune_on[.@i] ? "^009900activée^000000 " : "" ) + .@rune_name$[.@i] + ":";
+	}
+	mes .@npc$;
+	mes "Runes activées : " + .@done + " sur " + .@r + ".";
+	mes "Une rune activée compte dans tous les ensembles qui la portent, pour tous vos personnages.";
+	next;
+	.@c = select( .@menu$ + "Retour" ) - 1;
+	if( .@c >= .@r ) goto L_Main;
+	.@rune = .@rune_id[.@c];
+	.@name$ = .@rune_name$[.@c];
+	.@back = 0;
+
+L_Rune:
+	clear;
+	mes "[ ^1F81D4" + .@name$ + "^000000 ]";
+	.@r = runelist();
+	.@on = 0;
+	for( .@i = 0; .@i < .@r; ++.@i )
+		if( .@rune_id[.@i] == .@rune ) .@on = .@rune_on[.@i];
+	if( .@on ) {
+		mes "Cette rune est déjà activée.";
+		next;
+	} else {
+		mes "L'activer demande :";
+		.@ok = callfunc("F_RuneCost", 0, .@rune);
+		next;
+		if( .@ok && select( "Activer la rune", "Retour" ) == 1 ) {
+			.@result = runeactivate(.@rune);
+			clear;
+			mes .@npc$;
+			if( .@result == RUNE_OK ) {
+				specialeffect2 EF_BLESSING;
+				mes "La rune ^0000FF" + .@name$ + "^000000 est activée !";
+			} else
+				mes callfunc("F_RuneError", .@result);
+			next;
+		}
+	}
+	if( .@back ) goto L_Set;
+	goto L_Runes;
+
+// ------------------------------------------------------------ la décomposition
+L_Decompose:
+	clear;
+	mes .@npc$;
+	mes "Je change vos cartes en runes. Les cartes données sont ^FF0000perdues^000000.";
+	mes "Par lot de 30, le rendement est meilleur : je fais les lots moi-même.";
+	mes "Les cartes favorites, liées ou louées restent dans votre sac.";
+	next;
+	.@c = select( "Des cartes de mon sac", "Des cartes de la réserve de l'album", "Retour" );
+	if( .@c == 3 ) goto L_Main;
+	.@album = ( .@c == 2 );
+	.@page = 0;
+
+L_Cards:
+	clear;
+	.@n = runecards(.@album);
+	mes .@npc$;
+	if( .@n < 1 ) {
+		mes ( .@album ? "La réserve de votre album est vide." : "Vous n'avez aucune carte que je puisse décomposer." );
+		next;
+		goto L_Decompose;
+	}
+	if( .@page * 20 >= .@n ) .@page = 0;
+	.@from = .@page * 20;
+	.@to = min(.@from + 20, .@n);
+	.@menu$ = "";
+	for( .@i = .@from; .@i < .@to; ++.@i )
+		.@menu$ += getitemname(.@card_id[.@i]) + " x" + .@card_amount[.@i] + ":";
+	mes "Quelle carte ? (" + (.@from + 1) + " à " + .@to + " sur " + .@n + ")";
+	next;
+	.@c = select( .@menu$ + ( .@n > 20 ? "Page suivante" : "" ) + ":Retour" ) - 1;
+	if( .@c == .@to - .@from ) {
+		++.@page;
+		goto L_Cards;
+	}
+	if( .@c > .@to - .@from ) goto L_Decompose;
+	.@card = .@card_id[.@from + .@c];
+	.@have = .@card_amount[.@from + .@c];
+
+	clear;
+	mes "^i[" + .@card + "] " + mesitemlink(.@card, false) + " x" + .@have;
+	.@y = runeyield(.@card);
+	for( .@bulk = 0; .@bulk < 2; ++.@bulk ) {
+		mes ( .@bulk ? "Un lot de 30 cartes donne :" : "Une carte donne :" );
+		for( .@i = 0; .@i < .@y; ++.@i ) {
+			if( .@yield_bulk[.@i] != .@bulk ) continue;
+			mes "  " + .@yield_min[.@i] + ( .@yield_max[.@i] > .@yield_min[.@i] ? " à " + .@yield_max[.@i] : "" ) + " " +
+				mesitemlink(.@yield_item[.@i], false) +
+				( .@yield_rate[.@i] < 100000 ? " (" + callfunc("F_RuneRate", .@yield_rate[.@i]) + ")" : "" );
+		}
+	}
+	mes "Combien en décomposer ? (0 pour annuler)";
+	input .@amount, 0, .@have;
+	if( .@amount < 1 ) goto L_Cards;
+	next;
+	clear;
+	mes .@npc$;
+	mes "Décomposer ^FF0000" + .@amount + " x " + getitemname(.@card) + "^000000 ? C'est définitif.";
+	next;
+	if( select( "Décomposer", "Non, je les garde" ) == 1 ) {
+		.@result = runedecompose(.@card, .@amount, .@album);
+		clear;
+		mes .@npc$;
+		if( .@result == RUNE_OK )
+			mes "Voilà vos runes.";
+		else
+			mes callfunc("F_RuneError", .@result);
+		next;
+	}
+	goto L_Cards;
+
+// ------------------------------------------------------------ la gravure
+L_Engrave:
+	clear;
+	mes .@npc$;
+	mes "Certaines runes demandent des pièces ^0000FFgravées^000000 : celles de Gaebolg, pour l'épisode 21.";
+	mes "Graver prend 10 " + mesitemlink(Imperfect_Rune, false) + " et la pièce.";
+	mes "^FF0000La pièce gravée ne se porte plus : son raffinage, ses cartes et ses enchantements sont perdus.^000000";
+	next;
+	if( select( "Ouvrir la fenêtre de gravure", "Retour" ) == 2 ) goto L_Main;
+	close2;
+	item_reform("R_Ep17_Box");
+	end;
+
+// ------------------------------------------------------------ l'aide
+L_Help:
+	clear;
+	mes .@npc$;
+	mes "1. ^0000FFDécomposez^000000 vos cartes en runes imparfaites, et parfois parfaites.";
+	mes "2. ^0000FFActivez des runes^000000 avec les tickets, les cartes et les matériaux de l'épisode.";
+	mes "3. À deux runes, ^0000FFactivez l'ensemble^000000 : ses bonus grandissent avec ses runes.";
+	mes "4. ^0000FFRaffinez-le^000000, jusqu'à +10. Le niveau ne baisse jamais.";
+	mes "5. Faites-en votre ^0000FFtablette active^000000.";
+	next;
+	mes .@npc$;
+	mes "Runes, niveaux et récompenses servent à tous les personnages de votre compte Moonlight.";
+	mes "La tablette active, elle, se choisit pour chaque personnage.";
+	next;
+	goto L_Main;
+
+OnInit:
+	setunittitle getnpcid(0), "<Tablettes de runes>";
+	end;
+}

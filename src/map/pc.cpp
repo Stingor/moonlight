@@ -2702,6 +2702,7 @@ void pc_reg_received(map_session_data *sd)
 	moonclient_setting_load( sd );
 	pc_ignorechat_load(sd); // @ignore : liste des personnages dont le chat est masqué
 	card_album_load(sd); // Album de cartes : les emplacements débloqués du compte
+	rune_tablet_load(sd); // [Stingor] Tablettes de runes, avant le premier calcul des statistiques
 	armory_look_load(sd); // [Stingor] Collection de looks : les looks acquis du compte Moonlight
 	armory_wardrobe_load(sd); // [Stingor] Garde-robe : les looks que ce personnage porte
 	storage_partition_load(sd); // [Stingor] lot 5 ter : les partitions du coffre

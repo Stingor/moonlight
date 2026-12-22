@@ -60,3 +60,14 @@
 	export_constant(INVITEMINFO_OPTION_ID5);
 	export_constant(INVITEMINFO_OPTION_VALUE5);
 	export_constant(INVITEMINFO_OPTION_PARAM5);
+	export_constant(RUNE_OK);
+	export_constant(RUNE_REFINE_FAILED);
+	export_constant(RUNE_FAIL);
+	export_constant(RUNE_NO_ACCOUNT);
+	export_constant(RUNE_ALREADY);
+	export_constant(RUNE_LOCKED);
+	export_constant(RUNE_NO_MATERIAL);
+	export_constant(RUNE_MAX_LEVEL);
+	export_constant(RUNE_NO_ROOM);
+	export_constant(RUNE_BUSY);
+	export_constant(RUNE_ALBUM_IN_USE);

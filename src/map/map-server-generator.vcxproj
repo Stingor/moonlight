@@ -204,6 +204,7 @@
     <ClInclude Include="armory.hpp" />
     <ClInclude Include="armory_wardrobe.hpp" />
     <ClInclude Include="card_album.hpp" />
+    <ClInclude Include="rune_tablet.hpp" />
     <ClInclude Include="cashshop.hpp" />
     <ClInclude Include="channel.hpp" />
     <ClInclude Include="chat.hpp" />
@@ -273,6 +274,7 @@
     <ClCompile Include="armory.cpp" />
     <ClCompile Include="armory_wardrobe.cpp" />
     <ClCompile Include="card_album.cpp" />
+    <ClCompile Include="rune_tablet.cpp" />
     <ClCompile Include="cashshop.cpp" />
     <ClCompile Include="channel.cpp" />
     <ClCompile Include="chat.cpp" />

@@ -1,7 +1,9 @@
 # Plan — les tablettes de runes (*Rune Tablet System*)
 
-État (2026-12-19) : **plan, rien d'engagé.** Aucune ligne de code, ni chez nous ni
-dans rAthena amont, qui ne porte que les objets (`db/re`).
+État (2026-12-22) : **l'épisode 21 est écrit (lots 0 à 4), pas encore essayé en jeu.**
+Il se compile et se charge ; `sql-files/rune_tablet.sql` est à jouer avant de démarrer.
+Restent l'essai en jeu (lot 5), les épisodes 17 à 20, la fenêtre moonclient (lot 6).
+rAthena amont ne porte que les objets (`db/re`).
 
 ## Pourquoi c'est un chantier
 
@@ -29,7 +31,7 @@ de moonclient) et les textes anglais de ROenglishRE (`SystemEN\Rune\desc.lub`,
 | `rune_info` | chaque rune → sa ligne de coût d'activation |
 | `runeset_info` | chaque ensemble → ses runes (jusqu'à 6), ses 15 lignes de coût de raffinage, sa table de chances |
 | `runeSystem_table` | 438 lignes de coût `[objet, quantité]` |
-| `runeset_info.GradeTable` / `GradeTable_Fail` | chances de réussite par niveau (de 100 % à 1 %) et gain de chance après un échec |
+| `runeset_info.GradeTable` / `GradeTable_Fail` | chances de réussite par niveau et gain de chance après un échec, sur 100 000 : le niveau 1 vaut 15 % |
 | `runeset_reward` | par ensemble, 7 boîtes : récompenses d'activation (`Rt_*_A`) et d'achèvement (`Rt_*_C`) |
 | `itemDecom` | 1 163 objets décomposables (cartes), par lot de 1 ou de 30, en runes imparfaites et parfaites |
 | `set_desc` (ROenglishRE) | le texte des bonus par nombre de pièces, la seule description des effets |
@@ -43,8 +45,10 @@ Règles relevées :
 - **Graver** une pièce (`R_Gaebolg_Armor`…) est une réforme de `db/re/item_reform.yml`
   (263 lignes) : la pièce et 10 runes imparfaites donnent l'objet gravé, raffinage,
   cartes, options et enchantements perdus.
+- **Activer un ensemble** (2 runes au moins) coûte aussi : 250 à 850 tickets, 150 à
+  300 runes imparfaites et une parfaite.
 - **Raffiner un ensemble** coûte des runes imparfaites, une rune parfaite aux
-  hauts niveaux et quelques tickets de l'épisode ; un échec ne fait rien perdre
+  niveaux au-dessus de +10 et quelques tickets de l'épisode ; un échec ne fait rien perdre
   d'autre que les matériaux et augmente la chance suivante (page officielle).
 - **Décomposer** une carte : 1 à 3 runes imparfaites, ou 33 à 99 et 25 % d'une
   parfaite par lot de 30 ; une carte de boss ou de MVP donne davantage.
@@ -76,7 +80,27 @@ Exemple, épisode 21, ensemble *Company* (6 runes) : à 2 pièces dégâts physi
 Le chapitre 1 (11 ensembles) et les événements (4) restent hors du périmètre :
 le chapitre 1 n'est pas porté, et ses cartes (300633 à 300667) n'existent pas ici.
 
-## Décisions à prendre (lot 0)
+## Décisions prises (lot 0)
+
+| # | Décision du joueur |
+|---|---|
+| D1 | progression au **compte Moonlight** ; tablette active au personnage (variable `RUNE_TABLET_SET`) |
+| D2 | **une** tablette active |
+| D3 | bonus de kRO **divisés par deux** (arrondis au supérieur), raffinage **plafonné à +10** : rien ne dépasse +10 sur Moonlight |
+| D4 | cartes du **sac et de la réserve de l'album** ; un emplacement débloqué de l'album n'est jamais touché. Les cartes liées, louées ou favorites non plus |
+| D5 | mêmes matériaux que kRO, **chances triplées** (chance de base et gain par échec) |
+| D6 | gravure **portée** (`item_reform`) |
+| D7 | groupe de race `RC2_EP21`, posé sur 48 mobs de `ep21.yml` (les PNJ exclus) |
+| D8 | **PNJ d'abord** |
+
+Coût moyen d'un ensemble de +0 à +10, échecs compris, hors activation :
+
+| Ensemble | Essais | Runes imparfaites | Tickets Wigner |
+|---|---|---|---|
+| Compagnie (table ordinaire) | 21 | 333 (647 aux chances de kRO) | 116 (224) |
+| Emprise (Tan) | 26 | 539 (1 027) | 257 |
+
+## Questions d'origine (lot 0)
 
 | # | Question | Options | Proposition |
 |---|---|---|---|
@@ -99,7 +123,12 @@ le chapitre 1 n'est pas porté, et ses cartes (300633 à 300667) n'existent pas 
 - Trancher D1 à D8 avec le joueur.
 - Fixer le barème de conversion des bonus (D3) sur les dix ensembles du 21.
 
-### Lot 1 — Données
+### Lot 1 — Données (épisode 21 : fait)
+
+Écrit en trois fichiers et non un seul : `rune_db.yml` (15 runes), `rune_set_db.yml`
+(10 ensembles) et `rune_decompose_db.yml` (1 053 cartes). Les bonus sont saisis dans
+`gen_rune_db.py`, une valeur par niveau. `R_EP1921_BOSS` n'a pas de groupe dans
+`db/re` : il est composé ici, 12 cartes de boss des épisodes 19 à 21 à parts égales.
 
 | Fichier | Contenu |
 |---|---|
@@ -113,7 +142,7 @@ le chapitre 1 n'est pas porté, et ses cartes (300633 à 300667) n'existent pas 
 Les bonus s'écrivent comme les scripts d'objets (`bonus bAddRace,…`), le niveau de
 raffinage de l'ensemble lu par une fonction de script (`getrunesetlevel()`).
 
-### Lot 2 — Serveur
+### Lot 2 — Serveur (fait)
 
 | Élément | Détail |
 |---|---|
@@ -124,13 +153,18 @@ raffinage de l'ensemble lu par une fonction de script (`getrunesetlevel()`).
 | Groupes de race | `RC2_EP17` à `RC2_EP21` dans `map.hpp` et `script_constants.hpp` |
 | Commandes de script | activer une rune, raffiner un ensemble, choisir la tablette active, lire l'état, décomposer (contrôles côté serveur : coûts, chances, récompenses) |
 
-### Lot 3 — PNJ
+### Lot 3 — PNJ (fait)
+
+Posé à Gonryun, où sont le refiner et l'enchanter : `gon_in,89,20`.
 
 `moon/rune_stone.npc` (cp1252, déclaré dans `moon/scripts_moon.conf`), à Prontera, à côté d'`enchanter.npc` et de `refiner.npc` : décomposition (par 1 ou par 30),
 gravure (`item_reform`), activation, raffinage, choix de la tablette, état.
 Un raccourci au Warp Agent, s'il le faut.
 
-### Lot 4 — Client (tables)
+### Lot 4 — Client (tables ; épisode 21 : fait)
+
+42 fiches ajoutées ; `item_db`, `item_groups`, `item_reform` et `mob_db` n'ont que des
+ajouts. `navigation` n'est pas régénérée : le PNJ n'y est pas encore.
 
 Régénérer `item_db`, `item_info`, `item_groups`, `item_reform` de moonclient ;
 fiches des runes, objets gravés et boîtes alignées sur le serveur.
@@ -138,7 +172,7 @@ fiches des runes, objets gravés et boîtes alignées sur le serveur.
 ### Lot 5 — Essais et audits
 
 - `audit_status.py`, `audit_refine_tiers.py` sur les scripts de bonus ;
-- un banc de base de test : activer, raffiner jusqu'à 15, changer de tablette,
+- un banc de base de test : activer, raffiner jusqu'à 10, changer de tablette,
   se déconnecter et revenir ;
 - en jeu, une tablette du 21 de bout en bout.
 

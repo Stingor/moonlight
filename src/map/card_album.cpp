@@ -606,6 +606,27 @@ e_card_album_result card_album_put( map_session_data* sd, int16 inv_index, uint3
 	return CARD_ALBUM_OK;
 }
 
+bool card_album_take( map_session_data* sd, t_itemid nameid, uint32 amount ){
+	nullpo_retr( false, sd );
+
+	if( sd->status.user_id == 0 || !card_album_is_open( sd ) || amount == 0 || amount > static_cast<uint32>( MAX_AMOUNT ) ){
+		return false;
+	}
+
+	if( Sql_Query( mmysql_handle,
+			"UPDATE `card_album` SET `amount` = `amount` - '%u' WHERE `user_id` = '%u' AND `nameid` = '%u' AND `amount` >= '%u'",
+			amount, sd->status.user_id, nameid, amount ) != SQL_SUCCESS ){
+		Sql_ShowDebug( mmysql_handle );
+		return false;
+	}
+
+	const bool taken = Sql_NumRowsAffected( mmysql_handle ) > 0;
+
+	card_album_refresh_entry( sd, nameid );
+
+	return taken;
+}
+
 e_card_album_result card_album_get( map_session_data* sd, t_itemid nameid, uint32 amount, bool save ){
 	nullpo_retr( CARD_ALBUM_FAIL, sd );
 

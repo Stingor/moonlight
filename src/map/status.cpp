@@ -4105,6 +4105,16 @@ int32 status_calc_pc_sub(map_session_data* sd, uint8 opt)
 		}
 	}
 
+	// [Stingor] La tablette de runes active (rune_tablet.hpp) : comptée avec
+	// l'équipement, donc après les ensembles d'objets.
+	for (script_code* code : rune_tablet_scripts(*sd)) {
+		current_equip_item_index = -1;
+		current_equip_combo_pos = 0;
+		run_script(code, 0, sd->id, 0);
+		if (!calculating) // Abort, run_script retriggered this
+			return 1;
+	}
+
 	// Store equipment script bonuses
 	memcpy(sd->indexed_bonus.param_equip,sd->indexed_bonus.param_bonus,sizeof(sd->indexed_bonus.param_equip));
 	memset(sd->indexed_bonus.param_bonus, 0, sizeof(sd->indexed_bonus.param_bonus));

@@ -73,3 +73,18 @@
 	BUILDIN_DEF(settingtag,"ss"),           // "clé","libellé" -> lien vers un réglage du client
 	BUILDIN_DEF(moonclient_style_atelier,"?"), // {secondes} 0=fermer -> atelier du styliste (teintures d'objets)
 	BUILDIN_DEF(moonclient_style_open,"??"), // {mode{,onglet}} 0=fermer 1=ouvrir 2=basculer ; onglet moonclient 1..7 -> fenetre de style
+	// [Stingor] Tablettes de runes (cf. script.inc, à la fin).
+	BUILDIN_DEF(runesets,""),
+	BUILDIN_DEF(runelist,"?"),
+	BUILDIN_DEF(runesetbonus,"ii"),
+	BUILDIN_DEF(runecost,"i"),
+	BUILDIN_DEF(runesetcost,"i?"),
+	BUILDIN_DEF(runeactivate,"i"),
+	BUILDIN_DEF(runesetactivate,"i"),
+	BUILDIN_DEF(runesetrefine,"i"),
+	BUILDIN_DEF(runesetclaim,"i"),
+	BUILDIN_DEF(runesetequip,"i"),
+	BUILDIN_DEF(runesetequipped,""),
+	BUILDIN_DEF(runecards,"i"),
+	BUILDIN_DEF(runeyield,"i"),
+	BUILDIN_DEF(runedecompose,"iii"),

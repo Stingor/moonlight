@@ -58,6 +58,7 @@
 #include "quest.hpp"
 #include "storage.hpp"
 #include "armory.hpp" // armory_close : le verrou de l'armurerie rendu à la déconnexion
+#include "rune_tablet.hpp" // [Stingor]
 #include "card_album.hpp" // card_album_close : le verrou de l'album rendu à la déconnexion
 #include "map_edits.hpp" // map_edits_on_logout : le transfert entrant jeté à la déconnexion
 #include "style_layers.hpp" // style_layers_on_logout : teintures, atelier et cadence oubliés
@@ -5392,6 +5393,7 @@ void MapServer::finalize(){
 	do_final_achievement();
 	do_final_script();
 	do_final_instance();
+	do_final_rune_tablet(); // [Stingor]
 	do_final_itemdb();
 	do_final_storage();
 	do_final_guild();
@@ -5793,6 +5795,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_mob();
 	do_init_pc();
 	do_init_status();
+	do_init_rune_tablet(); // [Stingor] après les objets, ses coûts et ses récompenses les nomment
 	do_init_party();
 	do_init_guild();
 	do_init_storage();

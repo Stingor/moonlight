@@ -304,6 +304,12 @@ Le relevé du parcours a fait corriger trois défauts de la source, tous dans
 | Délai de Final Battle normal | `erasequest 12674`, deux chiffres inversés, au lieu de `12647` : le délai échu n'était jamais effacé, donc jamais reposé (`setquest` refuse une quête déjà au journal), et le mode normal se rejouait sans limite dès le lendemain de la première entrée |
 | Entrée de Final Battle (Hard) | elle exigeait la quête 12650 achevée, que l'instance ne fait qu'effacer : le mode difficile ne s'ouvrait à personne. Choix du joueur, le 2026‑12‑15 : chaque joueur qui entre doit avoir la réputation (`hasUnlockedHard`, 1 000 points auprès des sept familles), comme le chef qui crée l'instance |
 
+### Tablettes de runes (écrites le 2026‑12‑22, non essayées en jeu)
+
+Les dix ensembles et quinze runes de l'épisode, au compte Moonlight, chez la Pierre des
+runes de Gonryun (`moon/rune_stone.npc`). Décisions, données et reste à faire :
+`docs/plan-tablettes-de-runes.md`. `sql-files/rune_tablet.sql` se joue avant le démarrage.
+
 ### Episode Clear Ticket (ajouté le 2026‑12‑15)
 
 `moon/episode_clear.npc` s'arrêtait à l'épisode 20, faute d'histoire pour le 21. Il reçoit la

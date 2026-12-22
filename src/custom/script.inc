@@ -2190,3 +2190,209 @@ BUILDIN_FUNC(moonclient_style_open)
 
 	return SCRIPT_CMD_SUCCESS;
 }
+
+/* ------------------------------------------------------------------------- *
+ * Les tablettes de runes [Stingor] (src/map/rune_tablet.hpp)
+ *
+ * Les opérations rendent un e_rune_result (constantes RUNE_*). Les lectures
+ * remplissent des tableaux de portée .@ ; leur taille est la valeur rendue.
+ * ------------------------------------------------------------------------- */
+
+static void rune_script_costs(struct script_state* st, const std::vector<s_rune_cost>& cost)
+{
+	int32 i = 0;
+	for (const s_rune_cost& line : cost) {
+		setd_sub_num(st, nullptr, ".@rune_item", i, line.nameid, nullptr);
+		setd_sub_num(st, nullptr, ".@rune_amount", i, line.amount, nullptr);
+		i++;
+	}
+	script_pushint(st, i);
+}
+
+/* runesets() -> nombre d'ensembles, par identifiant croissant.
+ *   .@set_id, .@set_name$, .@set_episode, .@set_runes, .@set_active_runes,
+ *   .@set_level (-1 si l'ensemble n'est pas activé), .@set_reward (1 si une
+ *   récompense attend), .@set_chance (du prochain essai, sur 100000) */
+BUILDIN_FUNC(runesets)
+{
+	map_session_data* sd;
+	if (!script_rid2sd(sd)) {
+		script_pushint(st, 0);
+		return SCRIPT_CMD_SUCCESS;
+	}
+
+	std::map<uint32, std::shared_ptr<s_rune_set_db>> sorted;
+	for (const auto& pair : rune_set_db)
+		sorted[pair.first] = pair.second;
+
+	int32 i = 0;
+	for (const auto& pair : sorted) {
+		const s_rune_set_db& set = *pair.second;
+		const auto progress = sd->rune_tablet.sets.find(set.id);
+		const bool on = progress != sd->rune_tablet.sets.end();
+		setd_sub_num(st, nullptr, ".@set_id", i, set.id, nullptr);
+		setd_sub_str(st, nullptr, ".@set_name$", i, set.name.c_str(), nullptr);
+		setd_sub_num(st, nullptr, ".@set_episode", i, set.episode, nullptr);
+		setd_sub_num(st, nullptr, ".@set_runes", i, set.runes.size(), nullptr);
+		setd_sub_num(st, nullptr, ".@set_active_runes", i, rune_set_active_runes(*sd, set), nullptr);
+		setd_sub_num(st, nullptr, ".@set_level", i, on ? progress->second.level : -1, nullptr);
+		setd_sub_num(st, nullptr, ".@set_reward", i, rune_set_has_reward(*sd, set), nullptr);
+		setd_sub_num(st, nullptr, ".@set_chance", i, rune_set_chance(*sd, set), nullptr);
+		i++;
+	}
+	script_pushint(st, i);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/* runelist({<ensemble>}) -> nombre de runes, toutes ou celles de l'ensemble.
+ *   .@rune_id, .@rune_name$, .@rune_on */
+BUILDIN_FUNC(runelist)
+{
+	map_session_data* sd;
+	if (!script_rid2sd(sd)) {
+		script_pushint(st, 0);
+		return SCRIPT_CMD_SUCCESS;
+	}
+
+	std::vector<uint32> ids;
+	if (script_hasdata(st, 2)) {
+		if (const auto set = rune_set_db.find(script_getnum(st, 2)); set != nullptr)
+			ids = set->runes;
+	} else {
+		for (const auto& pair : rune_db)
+			ids.push_back(pair.first);
+		std::sort(ids.begin(), ids.end());
+	}
+
+	int32 i = 0;
+	for (uint32 id : ids) {
+		setd_sub_num(st, nullptr, ".@rune_id", i, id, nullptr);
+		setd_sub_str(st, nullptr, ".@rune_name$", i, rune_db.find(id)->name.c_str(), nullptr);
+		setd_sub_num(st, nullptr, ".@rune_on", i, sd->rune_tablet.runes.count(id), nullptr);
+		i++;
+	}
+	script_pushint(st, i);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/* runesetbonus(<ensemble>, <niveau>) -> nombre de bonus.
+ *   .@bonus_runes (runes demandées), .@bonus_text$ (au niveau donné) */
+BUILDIN_FUNC(runesetbonus)
+{
+	const auto set = rune_set_db.find(script_getnum(st, 2));
+	const int32 level = cap_value(script_getnum(st, 3), 0, RUNE_SET_MAX_LEVEL);
+	int32 i = 0;
+	if (set != nullptr) {
+		for (const auto& bonus : set->bonuses) {
+			setd_sub_num(st, nullptr, ".@bonus_runes", i, bonus->runes, nullptr);
+			setd_sub_str(st, nullptr, ".@bonus_text$", i, bonus->describe(static_cast<uint8>(level)).c_str(), nullptr);
+			i++;
+		}
+	}
+	script_pushint(st, i);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/* runecost(<rune>), runesetcost(<ensemble>{,<niveau visé>}) -> nombre de matériaux.
+ * Sans niveau, le coût d'activation de l'ensemble.   .@rune_item, .@rune_amount */
+BUILDIN_FUNC(runecost)
+{
+	const auto rune = rune_db.find(script_getnum(st, 2));
+	rune_script_costs(st, rune != nullptr ? rune->cost : std::vector<s_rune_cost>());
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(runesetcost)
+{
+	const auto set = rune_set_db.find(script_getnum(st, 2));
+	std::vector<s_rune_cost> cost;
+	if (set != nullptr) {
+		if (!script_hasdata(st, 3)) {
+			cost = set->cost;
+		} else if (const auto level = set->levels.find(static_cast<uint8>(script_getnum(st, 3))); level != set->levels.end()) {
+			cost = level->second.cost;
+		}
+	}
+	rune_script_costs(st, cost);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/* runeactivate(<rune>), runesetactivate, runesetrefine, runesetclaim(<ensemble>),
+ * runesetequip(<ensemble>, 0 pour aucun) -> e_rune_result */
+static int32 rune_script_operation(struct script_state* st, e_rune_result (*operation)(map_session_data&, uint32))
+{
+	map_session_data* sd;
+	if (!script_rid2sd(sd)) {
+		script_pushint(st, RUNE_FAIL);
+		return SCRIPT_CMD_SUCCESS;
+	}
+	script_pushint(st, operation(*sd, static_cast<uint32>(script_getnum(st, 2))));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(runeactivate) { return rune_script_operation(st, rune_activate); }
+BUILDIN_FUNC(runesetactivate) { return rune_script_operation(st, rune_set_activate); }
+BUILDIN_FUNC(runesetrefine) { return rune_script_operation(st, rune_set_refine); }
+BUILDIN_FUNC(runesetclaim) { return rune_script_operation(st, rune_set_claim); }
+BUILDIN_FUNC(runesetequip) { return rune_script_operation(st, rune_set_equip); }
+
+/* runesetequipped() -> la tablette active du personnage, 0 sans */
+BUILDIN_FUNC(runesetequipped)
+{
+	map_session_data* sd;
+	script_pushint(st, script_rid2sd(sd) ? sd->rune_tablet.active : 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/* runecards(<album>) -> nombre de cartes décomposables, du sac (0) ou de la
+ * réserve de l'album (1).   .@card_id, .@card_amount */
+BUILDIN_FUNC(runecards)
+{
+	map_session_data* sd;
+	int32 i = 0;
+	if (script_rid2sd(sd)) {
+		for (const s_rune_card& card : rune_decompose_list(*sd, script_getnum(st, 2) != 0)) {
+			setd_sub_num(st, nullptr, ".@card_id", i, card.nameid, nullptr);
+			setd_sub_num(st, nullptr, ".@card_amount", i, card.amount, nullptr);
+			i++;
+		}
+	}
+	script_pushint(st, i);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/* runeyield(<carte>) -> nombre d'objets rendus, 0 si elle ne se décompose pas.
+ *   .@yield_item, .@yield_min, .@yield_max, .@yield_rate (sur 100000), .@yield_bulk
+ *   (1 pour un lot de 30) */
+BUILDIN_FUNC(runeyield)
+{
+	const auto recipe = rune_decompose_db.of_item(script_getnum(st, 2));
+	int32 i = 0;
+	if (recipe != nullptr) {
+		for (int32 bulk = 0; bulk < 2; bulk++) {
+			for (const s_rune_yield& yield : bulk ? recipe->bulk : recipe->single) {
+				setd_sub_num(st, nullptr, ".@yield_item", i, yield.nameid, nullptr);
+				setd_sub_num(st, nullptr, ".@yield_min", i, yield.min, nullptr);
+				setd_sub_num(st, nullptr, ".@yield_max", i, yield.max, nullptr);
+				setd_sub_num(st, nullptr, ".@yield_rate", i, yield.rate, nullptr);
+				setd_sub_num(st, nullptr, ".@yield_bulk", i, bulk, nullptr);
+				i++;
+			}
+		}
+	}
+	script_pushint(st, i);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+/* runedecompose(<carte>, <quantité>, <album>) -> e_rune_result */
+BUILDIN_FUNC(runedecompose)
+{
+	map_session_data* sd;
+	const int32 amount = script_getnum(st, 3);
+	if (!script_rid2sd(sd) || amount <= 0) {
+		script_pushint(st, RUNE_FAIL);
+		return SCRIPT_CMD_SUCCESS;
+	}
+	script_pushint(st, rune_decompose(*sd, static_cast<t_itemid>(script_getnum(st, 2)), static_cast<uint32>(amount), script_getnum(st, 4) != 0));
+	return SCRIPT_CMD_SUCCESS;
+}

@@ -3559,6 +3559,7 @@
 	export_constant(RC2_GLAST_HEIM_ABYSS);
 	export_constant(RC2_DESTROYED_VALKYRIE_REALM);
 	export_constant(RC2_ENCROACHED_GEPHENIA);
+	export_constant(RC2_EP21);
 	export_deprecated_constant(RC2_MAX);	// Mar. 2025
 
 	/* monster ai */

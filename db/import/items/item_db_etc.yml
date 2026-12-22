@@ -17664,3 +17664,126 @@ Body:
       NoGuildStorage: true
       NoMail: true
       NoAuction: true
+  # Tablettes de runes (docs/plan-tablettes-de-runes.md) : les deux runes et les pieces gravees.
+  - Id: 1001282
+    AegisName: Imperfect_Rune
+    Name: Imperfect Rune
+    Type: Etc
+    Flags:
+      BuyingStore: true
+  - Id: 1001283
+    AegisName: Perfect_Rune
+    Name: Perfect Rune
+    Type: Etc
+    Flags:
+      BuyingStore: true
+  - Id: 1002473
+    AegisName: R_Gaebolg_Armor
+    Name: Engraved Gaebolg Armor
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002474
+    AegisName: R_Gaebolg_Robe
+    Name: Engraved Gaebolg Robe
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002475
+    AegisName: R_Gaebolg_Manteau
+    Name: Engraved Gaebolg Cloak
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002476
+    AegisName: R_Gaebolg_Muffler
+    Name: Engraved Gaebolg Muffler
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002477
+    AegisName: R_Gaebolg_Boots
+    Name: Engraved Gaebolg Boots
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002478
+    AegisName: R_Gaebolg_Shoes
+    Name: Engraved Gaebolg Shoes
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002479
+    AegisName: R_Gaebolg_Ring
+    Name: Engraved Gaebolg Ring
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002480
+    AegisName: R_Gaebolg_Glove
+    Name: Engraved Gaebolg Gloves
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002481
+    AegisName: R_Gaebolg_Earring
+    Name: Engraved Gaebolg Earrings
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+  - Id: 1002482
+    AegisName: R_Gaebolg_Necklace
+    Name: Engraved Gaebolg Necklace
+    Type: Etc
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true

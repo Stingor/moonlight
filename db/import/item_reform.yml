@@ -2551,3 +2551,97 @@ Body:
       - Material: Yorscalp_Spirit
         Amount: 100
       ResultItem: Yorscalp_Necklace
+  # Tablettes de runes : graver une piece. L'objet n'est a personne, il nomme la fenetre
+  # que le PNJ des runes ouvre. Raffinage, cartes et enchantements sont perdus.
+  - Item: R_Ep17_Box
+    BaseItems:
+      - BaseItem: Gaebolg_Armor
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Armor
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Robe
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Robe
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Manteau
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Manteau
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Muffler
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Muffler
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Boots
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Boots
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Shoes
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Shoes
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Ring
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Ring
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Glove
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Glove
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Earring
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Earring
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gaebolg_Necklace
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gaebolg_Necklace
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true

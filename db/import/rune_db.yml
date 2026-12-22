@@ -1,0 +1,234 @@
+# Les runes et leur coût d'activation [Stingor]
+#
+# GÉNÉRÉ par tools/gen/gen_rune_db.py : ne pas éditer à la main, relancer le script.
+# Coûts, chances et récompenses : tables System/Rune du client kR. Bonus : saisis dans
+# le script. Encodage cp1252. Voir docs/plan-tablettes-de-runes.md.
+
+Header:
+  Type: RUNE_DB
+  Version: 1
+
+Body:
+  - Id: 1263106
+    Name: "Gaebolg A"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 250
+      - Item: R_Gaebolg_Armor
+        Amount: 1
+      - Item: R_Gaebolg_Manteau
+        Amount: 1
+      - Item: R_Gaebolg_Boots
+        Amount: 1
+      - Item: R_Gaebolg_Ring
+        Amount: 1
+      - Item: R_Gaebolg_Glove
+        Amount: 1
+  - Id: 1263107
+    Name: "Gaebolg B"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 250
+      - Item: R_Gaebolg_Robe
+        Amount: 1
+      - Item: R_Gaebolg_Muffler
+        Amount: 1
+      - Item: R_Gaebolg_Shoes
+        Amount: 1
+      - Item: R_Gaebolg_Earring
+        Amount: 1
+      - Item: R_Gaebolg_Necklace
+        Amount: 1
+  - Id: 1263108
+    Name: "Coquillages de la mer de glace"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 350
+      - Item: Scalleg_Card
+        Amount: 3
+      - Item: Velelling_Card
+        Amount: 3
+      - Item: Letterster_Card
+        Amount: 3
+      - Item: Ep21_Bright_Eye
+        Amount: 100
+      - Item: Ep21_Vellelopy
+        Amount: 100
+      - Item: Ep21_Daribitsal
+        Amount: 100
+      - Item: Ep21_Stiff_Limb
+        Amount: 100
+  - Id: 1263109
+    Name: "Bêtes de la mer de glace"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 350
+      - Item: Sea_Wind_Card
+        Amount: 3
+      - Item: Rock_Striker_Card
+        Amount: 3
+      - Item: Ep21_Guano
+        Amount: 150
+      - Item: Ep21_Thick_Flesh
+        Amount: 150
+  - Id: 1263110
+    Name: "Douceur duveteuse"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 350
+      - Item: Skipskipper_Card
+        Amount: 3
+      - Item: Cliolima_Card
+        Amount: 3
+      - Item: Ep21_Skipskip_Fin
+        Amount: 150
+      - Item: Ep21_Fluffy_Core
+        Amount: 150
+  - Id: 1263111
+    Name: "Yorker"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 350
+      - Item: Yorker_Worker_Card
+        Amount: 3
+      - Item: Yorker_R_Worker_Card
+        Amount: 3
+      - Item: Ep21_Old_Homi
+        Amount: 100
+      - Item: Ep21_Old_Bandana
+        Amount: 100
+      - Item: Ep21_Old_Apron
+        Amount: 100
+  - Id: 1263112
+    Name: "Escouade Yoster"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 450
+      - Item: Yoster_Cleaner_Card
+        Amount: 2
+      - Item: Yoster_Fixer_Card
+        Amount: 2
+      - Item: Yoster_Collect_Card
+        Amount: 2
+      - Item: Yoster_Nego_Card
+        Amount: 2
+      - Item: Yoster_Cooker_Card
+        Amount: 2
+      - Item: Ep21_Fanatic_Cap
+        Amount: 150
+      - Item: Ep21_Fanatic_Mask
+        Amount: 150
+  - Id: 1263113
+    Name: "Duo Yormi"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 400
+      - Item: Yormi_Card
+        Amount: 2
+      - Item: Yormi_M_Card
+        Amount: 2
+      - Item: Ep21_Jor_Rosary
+        Amount: 100
+      - Item: Ep21_Jor_Bible
+        Amount: 100
+      - Item: Ep21_Fanatic_Cap
+        Amount: 100
+      - Item: Ep21_Fanatic_Mask
+        Amount: 100
+  - Id: 1263114
+    Name: "Trio Yordos"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 450
+      - Item: Yordos_Execute_Card
+        Amount: 2
+      - Item: Yordos_Judge_Card
+        Amount: 2
+      - Item: Yordos_Inve_Card
+        Amount: 2
+      - Item: Ep21_Jor_Bible
+        Amount: 100
+      - Item: Ep21_Jor_Dagger_Pcs
+        Amount: 100
+      - Item: Ep21_Jor_Stick
+        Amount: 100
+  - Id: 1263115
+    Name: "Yoscopus"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 400
+      - Item: Yoscopus_G_Cards
+        Amount: 2
+      - Item: Yoscopus_S_Card
+        Amount: 2
+      - Item: Ep21_Jor_Wand_Acc
+        Amount: 200
+  - Id: 1263116
+    Name: "Évêque"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 400
+      - Item: Yortus_Bishop_Card
+        Amount: 2
+      - Item: Yortus_Conjur_Card
+        Amount: 2
+      - Item: Ep21_Jor_Accessary
+        Amount: 100
+      - Item: Ep21_Jor_G_Rosary
+        Amount: 100
+  - Id: 1263117
+    Name: "Corne de glace"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 650
+      - Item: Ice_Horn_Card
+        Amount: 1
+      - Item: Ice_Seahorse_Card
+        Amount: 3
+      - Item: Ep21_Star_Candy
+        Amount: 300
+      - Item: Ep21_Shining_Coral
+        Amount: 5
+  - Id: 1263118
+    Name: "Arbitre"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 650
+      - Item: Yortus_Arbiter_Card
+        Amount: 1
+      - Item: Yortus_Bailiff_Card
+        Amount: 1
+      - Item: Ep21_Jor_Accessary
+        Amount: 200
+      - Item: Ep21_Jor_G_Rosary
+        Amount: 200
+  - Id: 1263119
+    Name: "Capitaine fantôme"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 850
+      - Item: Cap_Of_G_Ship_Card
+        Amount: 1
+      - Item: Ep21_Armor_E_Stone3
+        Amount: 250
+      - Item: Ep21_Robe_E_Stone3
+        Amount: 250
+      - Item: Ep21_Shoes_E_Stone3
+        Amount: 250
+      - Item: Ep21_Acc_E_Stone3
+        Amount: 250
+  - Id: 1263120
+    Name: "Tan"
+    Cost:
+      - Item: Ep21_Wigner_Ticket
+        Amount: 850
+      - Item: Encroached_Tan_Card
+        Amount: 1
+      - Item: Ep21_Armor_E_Stone3
+        Amount: 250
+      - Item: Ep21_Robe_E_Stone3
+        Amount: 250
+      - Item: Ep21_Shoes_E_Stone3
+        Amount: 250
+      - Item: Ep21_Acc_E_Stone3
+        Amount: 250

@@ -28271,6 +28271,7 @@ Footer:
   - Path: db/import/item_group_db/ep18.yml
   - Path: db/import/item_group_db/ep19.yml
   - Path: db/import/item_group_db/ep21.yml
+  - Path: db/import/item_group_db/rune.yml
   - Path: db/import/item_group_db/remorse.yml
   - Path: db/import/item_group_db/airship_crash.yml
   - Path: db/import/item_group_db/edda_glastheim.yml

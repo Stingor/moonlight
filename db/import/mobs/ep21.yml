@@ -399,6 +399,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep21: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 150
@@ -436,6 +438,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Fish
+    RaceGroups:
+      Ep21: true
     Element: Water
     ElementLevel: 1
     WalkSpeed: 175
@@ -473,6 +477,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Plant
+    RaceGroups:
+      Ep21: true
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 150
@@ -512,6 +518,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep21: true
     Element: Water
     ElementLevel: 2
     WalkSpeed: 165
@@ -549,6 +557,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Insect
+    RaceGroups:
+      Ep21: true
     Element: Earth
     ElementLevel: 3
     WalkSpeed: 165
@@ -585,6 +595,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep21: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 150
@@ -622,6 +634,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Fish
+    RaceGroups:
+      Ep21: true
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 150
@@ -659,6 +673,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Fish
+    RaceGroups:
+      Ep21: true
     Element: Water
     ElementLevel: 2
     WalkSpeed: 165
@@ -696,6 +712,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 175
@@ -733,6 +751,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 200
@@ -770,6 +790,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Fire
     ElementLevel: 2
     WalkSpeed: 165
@@ -809,6 +831,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 165
@@ -848,6 +872,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Earth
     ElementLevel: 2
     WalkSpeed: 65
@@ -887,6 +913,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Water
     ElementLevel: 2
     WalkSpeed: 165
@@ -926,6 +954,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -965,6 +995,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -1004,6 +1036,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 165
@@ -1043,6 +1077,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 165
@@ -1086,6 +1122,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -1131,6 +1169,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -1174,6 +1214,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 150
@@ -1213,6 +1255,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 200
@@ -1252,6 +1296,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 150
@@ -1295,6 +1341,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Ghost
     ElementLevel: 1
     WalkSpeed: 150
@@ -1338,6 +1386,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Brute
+    RaceGroups:
+      Ep21: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 150
@@ -1397,6 +1447,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 150
@@ -1453,6 +1505,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150
@@ -1509,6 +1563,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep21: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 150
@@ -1536,6 +1592,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 165
@@ -1563,6 +1621,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -1592,6 +1652,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -1621,6 +1683,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Undead
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 180
@@ -1652,6 +1716,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Undead
+    RaceGroups:
+      Ep21: true
     Element: Undead
     ElementLevel: 2
     WalkSpeed: 300
@@ -1684,6 +1750,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Poison
     ElementLevel: 3
     WalkSpeed: 140
@@ -1716,6 +1784,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Undead
+    RaceGroups:
+      Ep21: true
     Element: Undead
     ElementLevel: 2
     WalkSpeed: 300
@@ -1752,6 +1822,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Poison
     ElementLevel: 3
     WalkSpeed: 200
@@ -1790,6 +1862,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Formless
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 1000
@@ -1818,6 +1892,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 150
@@ -1861,6 +1937,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Ghost
     ElementLevel: 1
     WalkSpeed: 150
@@ -1904,6 +1982,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 165
@@ -1947,6 +2027,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -1992,6 +2074,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -2035,6 +2119,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 165
@@ -2074,6 +2160,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 165
@@ -2113,6 +2201,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 150
@@ -2152,6 +2242,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep21: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 200
@@ -2191,6 +2283,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 150
@@ -2247,6 +2341,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep21: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150

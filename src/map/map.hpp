@@ -384,6 +384,7 @@ enum e_race2 : uint8{
 	RC2_GLAST_HEIM_ABYSS,
 	RC2_DESTROYED_VALKYRIE_REALM,
 	RC2_ENCROACHED_GEPHENIA,
+	RC2_EP21, // [Stingor] tablettes de runes : les monstres de l'épisode 21
 	RC2_MAX
 };
 

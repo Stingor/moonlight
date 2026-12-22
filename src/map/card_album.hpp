@@ -161,6 +161,11 @@ e_card_album_result card_album_put( map_session_data* sd, int16 inv_index, uint3
 /// Moves copies from the reserve back to inventory. The row survives at zero.
 e_card_album_result card_album_get( map_session_data* sd, t_itemid nameid, uint32 amount, bool save = true );
 
+/// [Stingor] Retire des copies de la réserve SANS les rendre au sac : l'appelant
+/// les consomme (décomposition en runes). L'emplacement reste débloqué. Demande
+/// l'album tenu ; faux si la réserve n'en a pas autant.
+bool card_album_take( map_session_data* sd, t_itemid nameid, uint32 amount );
+
 /// [Stingor] Envoie l'inventaire au char-server pour qu'il le range en base
 /// (chrif_save, CSAVE_INVENTORY).
 void card_album_save_inventory( map_session_data* sd );
