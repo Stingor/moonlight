@@ -14,7 +14,7 @@ gonryun,165,129,3	script	Warp Agent::warp_agent	4_F_01,{
 	function QuestDunMenu;
 	.@npc_name$ = "[ ^1F81D4"+strnpcinfo(0)+"^000000 ]";
 	// [Stingor] rattrapage King Maker (130005) : couronnement de l'episode 17.2 vu avant l'ajout du succes
-	if (ep17_2_main == 35 && !achievementinfo(130005, ACHIEVEINFO_COMPLETE))
+	if (ep17_2_main == 35 && !achievementexists(130005))
 		achievementcomplete(130005);
 	// [Stingor] rattrapage 110001 (fans de Jurgen) : 7 objectifs coches par achievementupdate, jamais acheves. Les fans ne laissent aucune trace mais restent accessibles.
 	callfunc "F_AchieveMark", 110001, 0, 7;
@@ -31,9 +31,9 @@ gonryun,165,129,3	script	Warp Agent::warp_agent	4_F_01,{
 	}
 	// [Stingor] rattrapage 128039 / 128043 (Ferlock) depuis 128040 / 128042, deja comptes tous modes
 	// achievementupdate ne juge jamais l'achevement : un compte plein s'acheve par achievementcomplete
-	if (achievementinfo(128040, ACHIEVEINFO_COMPLETE) && !achievementinfo(128039, ACHIEVEINFO_COMPLETE))
+	if (achievementexists(128040) && !achievementexists(128039))
 		achievementcomplete(128039);
-	if (!achievementinfo(128043, ACHIEVEINFO_COMPLETE)) {
+	if (!achievementexists(128043)) {
 		.@fk = min(max(achievementinfo(128042, ACHIEVEINFO_COUNT1), achievementinfo(128043, ACHIEVEINFO_COUNT1)), 50);
 		if (.@fk >= 50)
 			achievementcomplete(128043);
