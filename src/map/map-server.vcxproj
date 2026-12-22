@@ -257,6 +257,7 @@
     <ClInclude Include="status.hpp" />
     <ClInclude Include="storage.hpp" />
     <ClInclude Include="survivors_ranking_rules.hpp" />
+    <ClInclude Include="survivors_save_rules.hpp" />
     <ClInclude Include="trade.hpp" />
     <ClInclude Include="unit.hpp" />
     <ClInclude Include="voice_bridge.hpp" />
@@ -1583,6 +1584,8 @@
     <ClCompile Include="survivors_ranking_rules.cpp" />
     <ClCompile Include="dps_log.cpp" />
     <ClCompile Include="survivors_reward.cpp" />
+    <ClCompile Include="survivors_save.cpp" />
+    <ClCompile Include="survivors_save_rules.cpp" />
     <ClCompile Include="trade.cpp" />
     <ClCompile Include="unit.cpp" />
     <ClCompile Include="voice_bridge.cpp" />

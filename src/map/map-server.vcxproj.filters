@@ -293,6 +293,9 @@
     <ClInclude Include="survivors_ranking_rules.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="survivors_save_rules.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="trade.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -479,6 +482,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="survivors_reward.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="survivors_save.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="survivors_save_rules.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="trade.cpp">

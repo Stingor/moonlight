@@ -2417,6 +2417,8 @@ int32 map_quit(map_session_data *sd) {
 	survivors_presence_leave(*sd);
 	// [Stingor] Classement survivors : le transfert de journal en cours est jeté.
 	survivors_ranking_logout(*sd);
+	// [Stingor] Carnet survivors : l'envoi inachevé est jeté.
+	survivors_save_logout(*sd);
 	// [Stingor] Coop survivors : il sort de la partie ou du salon, et son groupe le
 	// voit hors ligne.
 	survivors_coop_quit(*sd);
@@ -5759,6 +5761,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_survivors_presence();
 	do_init_survivors_coop();
 	do_init_survivors_reward();
+	do_init_survivors_save();
 	do_init_dps_log();
 	if (log_config.sql_logs)
 		log_sql_init();

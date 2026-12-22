@@ -9719,6 +9719,8 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		// La garde-robe, à cette version de son protocole ; 0 quand ses tables
 		// manquent : le client ne l'annonce pas.
 		{ MOONCLIENT_RULE_ARMORY_WARDROBE, armory_wardrobe_enabled() ? MOONLIGHT_ARMORY_WARDROBE_PROTOCOL : 0 },
+		// Le carnet du mode survivors ; 0 quand ses tables manquent.
+		{ MOONCLIENT_RULE_SURVIVORS_SAVE, survivors_save_enabled() ? MOONLIGHT_SURVIVORS_SAVE_PROTOCOL : 0 },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
