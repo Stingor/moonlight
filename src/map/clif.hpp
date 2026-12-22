@@ -2043,6 +2043,8 @@ void account_save_logout(const map_session_data& sd);
 void do_init_account_save();
 void clif_parse_moonlight_account_save_get(int32 fd, map_session_data* sd);
 void clif_parse_moonlight_account_save_put(int32 fd, map_session_data* sd);
+// [Stingor] Les tablettes de runes (CZ 0x0F93 -> ZC 0x0F94), tenues par rune_tablet.cpp.
+void clif_parse_moonlight_rune_cmd(int32 fd, map_session_data* sd);
 // La part du bouclier d'arène que tient la coop : voir survivors_in_arena.
 bool survivors_coop_shields(const map_session_data& sd);
 void survivors_coop_walked(const map_session_data& sd);

@@ -2,7 +2,8 @@
 
 État (2026-12-22) : **l'épisode 21 est écrit (lots 0 à 4), pas encore essayé en jeu.**
 Il se compile et se charge ; `sql-files/rune_tablet.sql` est à jouer avant de démarrer.
-Restent l'essai en jeu (lot 5), les épisodes 17 à 20, la fenêtre moonclient (lot 6).
+La fenêtre moonclient (lot 6) est écrite. Restent l'essai en jeu (lot 5) et les
+épisodes 17 à 20.
 rAthena amont ne porte que les objets (`db/re`).
 
 ## Pourquoi c'est un chantier
@@ -176,12 +177,21 @@ fiches des runes, objets gravés et boîtes alignées sur le serveur.
   se déconnecter et revenir ;
 - en jeu, une tablette du 21 de bout en bout.
 
-### Lot 6 — Fenêtre moonclient (plus tard)
+### Lot 6 — Fenêtre moonclient (écrit)
 
-Une fenêtre de tablettes par des opcodes `0x0F00+`, sur le modèle de l'album de
-cartes (`ZC_MOONLIGHT_CARD_ALBUM`) : liste des ensembles, runes activées, niveau,
-bonus en cours, actions. Le client natif a sa propre fenêtre, que moonclient n'a
-pas à reproduire.
+La fenêtre du jeu, reprise dans moonclient avec ses images et ses effets (icône du
+menu, `/runes`, touche à choisir). Elle ne remplace pas les PNJ.
+
+- Règle serveur 44 (`MOONCLIENT_RULE_RUNE_TABLET`) : 1 quand les tables SQL sont là.
+- `CZ 0x0F93`, 14 octets : commande, sujet (rune, ensemble ou carte), nombre, album.
+  Commandes : relire, activer une rune, activer un ensemble, affiner, prendre une
+  récompense, équiper (0 : retirer), décomposer.
+- `ZC 0x0F94` : le verdict, puis l'état entier du compte (runes, ensembles, cartes à
+  décomposer, gains). Une réponse par commande.
+- Les mêmes fonctions servent aux PNJ et au paquet : une seule règle du jeu.
+- Table affichée par le client : `rune_tablets.yml`, exportée de `db/import` par
+  `scripts/yaml_tables/rune_tablets.py` de moonclient. **À régénérer après tout
+  changement de `rune_*.yml`.**
 
 ## Risques
 
@@ -198,5 +208,4 @@ pas à reproduire.
 ## Ordre conseillé
 
 Lot 0, puis les lots 1 et 2 sur l'épisode 21 seul (10 ensembles, 15 runes), le
-lot 3, un essai en jeu, et seulement ensuite les épisodes 17 à 20. Le lot 6 vient
-quand le système a fait ses preuves.
+lot 3, la fenêtre (lot 6), un essai en jeu, et seulement ensuite les épisodes 17 à 20.

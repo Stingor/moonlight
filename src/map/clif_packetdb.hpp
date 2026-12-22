@@ -2156,6 +2156,10 @@ parseable_packet(HEADER_CZ_MOONLIGHT_SURVIVORS_JOURNAL, -1, clif_parse_moonlight
 parseable_packet(HEADER_CZ_MOONLIGHT_ACCOUNT_SAVE_GET, sizeof(PACKET_CZ_MOONLIGHT_ACCOUNT_SAVE_GET), clif_parse_moonlight_account_save_get, 0);
 parseable_packet(HEADER_CZ_MOONLIGHT_ACCOUNT_SAVE_PUT, -1, clif_parse_moonlight_account_save_put, 0);
 
+// [Stingor] moonclient : les tablettes de runes (rune_tablet.cpp). Gate session
+// vérifiée, longueur et cadence DANS le handler.
+parseable_packet(HEADER_CZ_MOONLIGHT_RUNE_CMD, -1, clif_parse_moonlight_rune_cmd, 0);
+
 // [Stingor] moonclient : les éditions de carte (map_edits.cpp). Gate
 // session vérifiée DANS les handlers, et moonclient_map_edit_level pour
 // l'envoi — VARIABLE : la queue de PUT porte un morceau du document compressé.

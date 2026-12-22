@@ -2333,7 +2333,7 @@ static int32 rune_script_operation(struct script_state* st, e_rune_result (*oper
 BUILDIN_FUNC(runeactivate) { return rune_script_operation(st, rune_activate); }
 BUILDIN_FUNC(runesetactivate) { return rune_script_operation(st, rune_set_activate); }
 BUILDIN_FUNC(runesetrefine) { return rune_script_operation(st, rune_set_refine); }
-BUILDIN_FUNC(runesetclaim) { return rune_script_operation(st, rune_set_claim); }
+BUILDIN_FUNC(runesetclaim) { return rune_script_operation(st, [](map_session_data& sd, uint32 set_id) { return rune_set_claim(sd, set_id); }); }
 BUILDIN_FUNC(runesetequip) { return rune_script_operation(st, rune_set_equip); }
 
 /* runesetequipped() -> la tablette active du personnage, 0 sans */

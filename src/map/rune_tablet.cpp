@@ -31,6 +31,9 @@ RuneDecomposeDatabase rune_decompose_db;
 /// La variable permanente du personnage qui garde sa tablette active.
 static const char* const RUNE_ACTIVE_REG = "RUNE_TABLET_SET";
 
+/// Les deux tables sont là : relevé au démarrage.
+static bool rune_tablet_ready = false;
+
 /* ------------------------------------------------------------------------- *
  * Les bases
  * ------------------------------------------------------------------------- */
@@ -611,7 +614,7 @@ e_rune_result rune_set_refine( map_session_data& sd, uint32 set_id ){
 	return success ? RUNE_OK : RUNE_REFINE_FAILED;
 }
 
-e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id ){
+e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id, int32 slot ){
 	std::shared_ptr<s_rune_set_db> set = rune_set_db.find( set_id );
 	const e_rune_result check = rune_check( sd );
 
@@ -628,13 +631,14 @@ e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id ){
 	}
 
 	const uint32 taken = rune_set_progress( sd, set_id )->rewards;
-	e_rune_result result = RUNE_OK;
+	// Une case nommée qui n'attend rien n'est pas une réussite muette.
+	e_rune_result result = slot == RUNE_REWARD_ALL ? RUNE_OK : RUNE_LOCKED;
 	bool given = false;
 
 	for( const auto& reward : set->rewards ){
 		const uint32 bit = 1u << reward.first;
 
-		if( ( taken & bit ) != 0 || !rune_reward_earned( sd, *set, reward.first ) ){
+		if( ( slot != RUNE_REWARD_ALL && slot != reward.first ) || ( taken & bit ) != 0 || !rune_reward_earned( sd, *set, reward.first ) ){
 			continue;
 		}
 
@@ -655,6 +659,7 @@ e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id ){
 		}
 
 		given = true;
+		result = RUNE_OK;
 	}
 
 	if( given ){
@@ -735,7 +740,7 @@ static void rune_take_cards( map_session_data& sd, t_itemid nameid, uint32 amoun
 	}
 }
 
-e_rune_result rune_decompose( map_session_data& sd, t_itemid nameid, uint32 amount, bool album ){
+e_rune_result rune_decompose( map_session_data& sd, t_itemid nameid, uint32 amount, bool album, std::vector<s_rune_card>* gained ){
 	std::shared_ptr<s_rune_decompose> recipe = rune_decompose_db.of_item( nameid );
 	const e_rune_result check = rune_check( sd );
 
@@ -824,6 +829,8 @@ e_rune_result rune_decompose( map_session_data& sd, t_itemid nameid, uint32 amou
 	for( const auto& [gain_id, gain] : gains ){
 		if( rune_give( sd, gain_id, gain ) != ADDITEM_SUCCESS ){
 			ShowError( "rune_decompose: %u x %u non rendus au compte %u, malgre la place verifiee.\n", gain, gain_id, sd.status.user_id );
+		}else if( gained != nullptr ){
+			gained->push_back( { gain_id, gain } );
 		}
 	}
 
@@ -861,10 +868,165 @@ std::vector<script_code*> rune_tablet_scripts( const map_session_data& sd ){
 	return scripts;
 }
 
+/* ------------------------------------------------------------------------- *
+ * La fenêtre (CZ 0x0F93 -> ZC 0x0F94)
+ * ------------------------------------------------------------------------- */
+
+/// Rend l'issue d'une commande et, si `complete`, l'état entier du compte.
+static void clif_moonlight_rune_state( map_session_data& sd, e_rune_result result, const PACKET_CZ_MOONLIGHT_RUNE_CMD& asked, bool complete,
+	const std::vector<s_rune_card>& gains ){
+	const int32 fd = sd.fd;
+
+	if( !session_isActive( fd ) ){
+		return;
+	}
+
+	// nameid -> sac, album.
+	std::map<t_itemid, std::pair<uint32, uint32>> cards;
+
+	if( complete ){
+		for( const s_rune_card& card : rune_decompose_list( sd, false ) ){
+			cards[card.nameid].first = card.amount;
+		}
+		for( const s_rune_card& card : rune_decompose_list( sd, true ) ){
+			cards[card.nameid].second = card.amount;
+		}
+	}
+
+	const size_t rune_count = complete ? sd.rune_tablet.runes.size() : 0;
+	const size_t set_count = complete ? sd.rune_tablet.sets.size() : 0;
+	const size_t before_cards = sizeof( PACKET_ZC_MOONLIGHT_RUNE_STATE ) + rune_count * sizeof( MOONLIGHT_RUNE_STATE_RUNE ) +
+		set_count * sizeof( MOONLIGHT_RUNE_STATE_SET ) + gains.size() * sizeof( MOONLIGHT_RUNE_STATE_GAIN );
+	// `packetLength` est un int16. Un millier de cartes se décomposent, soit 12 Ko :
+	// la borne ne sert qu'à ne jamais écrire une longueur fausse.
+	const size_t most_cards = ( INT16_MAX - before_cards ) / sizeof( MOONLIGHT_RUNE_STATE_CARD );
+	const size_t card_count = std::min( cards.size(), most_cards );
+	const size_t length = before_cards + card_count * sizeof( MOONLIGHT_RUNE_STATE_CARD );
+
+	WFIFOHEAD( fd, length );
+
+	PACKET_ZC_MOONLIGHT_RUNE_STATE* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_RUNE_STATE*>( WFIFOP( fd, 0 ) );
+
+	p->packetType = HEADER_ZC_MOONLIGHT_RUNE_STATE;
+	p->packetLength = static_cast<int16>( length );
+	p->result = static_cast<uint8>( result );
+	p->cmd = asked.cmd;
+	p->complete = complete ? 1 : 0;
+	p->arg = asked.arg;
+	p->active = complete ? sd.rune_tablet.active : 0;
+	p->rune_count = static_cast<uint16>( rune_count );
+	p->set_count = static_cast<uint16>( set_count );
+	p->card_count = static_cast<uint16>( card_count );
+	p->gain_count = static_cast<uint16>( gains.size() );
+
+	uint8* out = reinterpret_cast<uint8*>( p + 1 );
+	auto put = [&out]( const auto& entry ){
+		memcpy( out, &entry, sizeof( entry ) );
+		out += sizeof( entry );
+	};
+
+	if( complete ){
+		for( uint32 rune_id : sd.rune_tablet.runes ){
+			put( MOONLIGHT_RUNE_STATE_RUNE{ rune_id } );
+		}
+		for( const auto& [set_id, progress] : sd.rune_tablet.sets ){
+			put( MOONLIGHT_RUNE_STATE_SET{ set_id, progress.level, progress.pity, progress.rewards } );
+		}
+	}
+
+	size_t left = card_count;
+
+	for( auto it = cards.begin(); it != cards.end() && left > 0; ++it, --left ){
+		put( MOONLIGHT_RUNE_STATE_CARD{ static_cast<uint32>( it->first ), it->second.first, it->second.second } );
+	}
+	for( const s_rune_card& gain : gains ){
+		put( MOONLIGHT_RUNE_STATE_GAIN{ static_cast<uint32>( gain.nameid ), gain.amount } );
+	}
+
+	WFIFOSET( fd, length );
+}
+
+/// Une commande de la fenêtre. Un dialogue ouvert l'interdit : un script de PNJ a
+/// pu compter les objets du sac avant de les prendre.
+static e_rune_result rune_window_command( map_session_data& sd, const PACKET_CZ_MOONLIGHT_RUNE_CMD& asked, std::vector<s_rune_card>& gains ){
+	if( asked.cmd == RUNE_CMD_REFRESH ){
+		return sd.status.user_id == 0 ? RUNE_NO_ACCOUNT : ( rune_tablet_read( sd ) ? RUNE_OK : RUNE_FAIL );
+	}
+
+	if( pc_isdead( &sd ) || pc_cant_act( &sd ) ){
+		return RUNE_BUSY;
+	}
+
+	switch( asked.cmd ){
+		case RUNE_CMD_ACTIVATE:
+			return rune_activate( sd, asked.arg );
+		case RUNE_CMD_SET_ACTIVATE:
+			return rune_set_activate( sd, asked.arg );
+		case RUNE_CMD_REFINE:
+			return rune_set_refine( sd, asked.arg );
+		case RUNE_CMD_CLAIM:
+			return asked.amount < RUNE_REWARD_SLOTS ? rune_set_claim( sd, asked.arg, static_cast<int32>( asked.amount ) ) : RUNE_FAIL;
+		case RUNE_CMD_EQUIP:
+			// La fenêtre ne remplace pas une tablette : elle la fait retirer d'abord.
+			if( asked.arg != 0 && sd.rune_tablet.active != 0 ){
+				return RUNE_ALREADY_EQUIPPED;
+			}
+			return rune_set_equip( sd, asked.arg );
+		case RUNE_CMD_DECOMPOSE:
+			return rune_decompose( sd, asked.arg, asked.amount, asked.album != 0, &gains );
+		default:
+			return RUNE_FAIL;
+	}
+}
+
+void clif_parse_moonlight_rune_cmd( int32 fd, map_session_data* sd ){
+	nullpo_retv( sd );
+
+	if( !rune_tablet_ready || !sd->state.client_verified || !sd->state.pc_loaded ||
+		RFIFOW( fd, 2 ) < static_cast<int32>( sizeof( PACKET_CZ_MOONLIGHT_RUNE_CMD ) ) ){
+		return;
+	}
+
+	// Une COPIE : une opération écrit au char-server et peut déplacer les tampons.
+	const PACKET_CZ_MOONLIGHT_RUNE_CMD asked = *reinterpret_cast<const PACKET_CZ_MOONLIGHT_RUNE_CMD*>( RFIFOP( fd, 0 ) );
+	std::vector<s_rune_card> gains;
+
+	// Le client attend une réponse à chaque commande : celle-ci ne lit rien.
+	if( !clif_moonlight_throttle_pass( *sd, MOONLIGHT_THROTTLE_RUNE_TABLET ) ){
+		clif_moonlight_rune_state( *sd, RUNE_TOO_SOON, asked, false, gains );
+		return;
+	}
+
+	const e_rune_result result = rune_window_command( *sd, asked, gains );
+
+	// APRÈS l'opération, donc après les paquets d'inventaire qu'elle a émis.
+	clif_moonlight_rune_state( *sd, result, asked, true, gains );
+}
+
+bool rune_tablet_enabled( void ){
+	return rune_tablet_ready;
+}
+
 void do_init_rune_tablet( void ){
 	rune_db.load();
 	rune_set_db.load();
 	rune_decompose_db.load();
+
+	constexpr uint32 TABLES = 2;
+	uint32 found = 0;
+
+	if( Sql_Query( mmysql_handle, "SELECT COUNT(*) FROM `information_schema`.`tables` WHERE `table_schema` = DATABASE() AND `table_name` IN ('rune_tablet_rune', 'rune_tablet_set')" ) != SQL_SUCCESS ){
+		Sql_ShowDebug( mmysql_handle );
+	}else if( Sql_NextRow( mmysql_handle ) == SQL_SUCCESS ){
+		found = rune_sql_uint( 0 );
+	}
+
+	Sql_FreeResult( mmysql_handle );
+	rune_tablet_ready = found == TABLES;
+
+	if( !rune_tablet_ready ){
+		ShowWarning( "rune_tablet: tables absentes (sql-files/rune_tablet.sql), les tablettes de runes sont fermees.\n" );
+	}
 }
 
 void do_final_rune_tablet( void ){

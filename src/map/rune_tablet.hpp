@@ -63,6 +63,19 @@ enum e_rune_result : int8 {
 	RUNE_NO_ROOM,       ///< sac plein
 	RUNE_BUSY,          ///< échange, boutique ou coffre ouvert
 	RUNE_ALBUM_IN_USE,  ///< l'album est tenu par un autre compte de jeu
+	RUNE_TOO_SOON,      ///< commande hors cadence : rien n'a été lu ni écrit
+	RUNE_ALREADY_EQUIPPED, ///< une tablette est déjà active : la retirer d'abord
+};
+
+/// Les commandes de la fenêtre (CZ 0x0F93, PACKET_CZ_MOONLIGHT_RUNE_CMD).
+enum e_rune_tablet_cmd : uint8 {
+	RUNE_CMD_REFRESH = 0,  ///< relire l'état, ne rien modifier
+	RUNE_CMD_ACTIVATE,     ///< arg = rune
+	RUNE_CMD_SET_ACTIVATE, ///< arg = ensemble
+	RUNE_CMD_REFINE,       ///< arg = ensemble
+	RUNE_CMD_CLAIM,        ///< arg = ensemble, amount = case de la récompense
+	RUNE_CMD_EQUIP,        ///< arg = ensemble, 0 pour retirer
+	RUNE_CMD_DECOMPOSE,    ///< arg = carte, amount = nombre, album = provenance
 };
 
 struct s_rune_cost {
@@ -199,18 +212,23 @@ bool rune_set_has_reward( const map_session_data& sd, const s_rune_set_db& set )
 e_rune_result rune_activate( map_session_data& sd, uint32 rune_id );
 e_rune_result rune_set_activate( map_session_data& sd, uint32 set_id );
 e_rune_result rune_set_refine( map_session_data& sd, uint32 set_id );
-e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id );
+/// Remet la récompense de la case `slot`, ou toutes celles qui attendent.
+constexpr int32 RUNE_REWARD_ALL = -1;
+e_rune_result rune_set_claim( map_session_data& sd, uint32 set_id, int32 slot = RUNE_REWARD_ALL );
 /// Choisit la tablette active du personnage ; 0 n'en garde aucune.
 e_rune_result rune_set_equip( map_session_data& sd, uint32 set_id );
 
 /// Les cartes que le joueur peut décomposer, du sac ou de la réserve de l'album.
 std::vector<s_rune_card> rune_decompose_list( map_session_data& sd, bool album );
 /// Décompose `amount` cartes : par lots de RUNE_DECOMPOSE_BULK, puis une à une.
-e_rune_result rune_decompose( map_session_data& sd, t_itemid nameid, uint32 amount, bool album );
+/// `gained`, facultatif, reçoit les objets rendus.
+e_rune_result rune_decompose( map_session_data& sd, t_itemid nameid, uint32 amount, bool album, std::vector<s_rune_card>* gained = nullptr );
 
 /// Les scripts de la tablette active, pour status_calc_pc_sub.
 std::vector<script_code*> rune_tablet_scripts( const map_session_data& sd );
 
+/// Vrai si les tables des runes existent (sql-files/rune_tablet.sql).
+bool rune_tablet_enabled( void );
 void do_init_rune_tablet( void );
 void do_final_rune_tablet( void );
 

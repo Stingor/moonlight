@@ -7937,7 +7937,14 @@ enum e_moonclient_server_rule : uint16 {
 	// survivors, réglages). 0 quand ses tables manquent. moonclient n'envoie ni
 	// 0x0F8F ni 0x0F91 avant de l'avoir lue.
 	MOONCLIENT_RULE_ACCOUNT_SAVE               = 43, ///< MOONLIGHT_ACCOUNT_SAVE_PROTOCOL
+	// 🔴 PREUVE que le serveur sert la fenêtre des tablettes de runes, et la
+	// version de son protocole. 0 quand ses tables manquent. moonclient n'envoie
+	// pas de 0x0F93 avant de l'avoir lue.
+	MOONCLIENT_RULE_RUNE_TABLET                = 44, ///< MOONLIGHT_RUNE_TABLET_PROTOCOL
 };
+
+/// La version du protocole des tablettes de runes (0x0F93 et 0x0F94).
+#define MOONLIGHT_RUNE_TABLET_PROTOCOL 1
 
 /// La version du protocole des documents de compte (0x0F8F à 0x0F92).
 #define MOONLIGHT_ACCOUNT_SAVE_PROTOCOL 1
@@ -10345,12 +10352,81 @@ struct PACKET_ZC_MOONLIGHT_ACCOUNT_SAVE_VERDICT {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ACCOUNT_SAVE_VERDICT, 0x0f92);
 
+// ── [Stingor] Les tablettes de runes (CZ 0x0F93 -> ZC 0x0F94) ───────────────
+//
+// La fenêtre des runes de moonclient. Le client connaît les runes, les ensembles,
+// leurs coûts et leurs bonus par une table livrée avec lui ; le serveur ne dit
+// que la PROGRESSION du compte, et juge chaque geste. Voir rune_tablet.hpp.
+//
+// 🔴 Le client n'émet pas 0x0F93 avant d'avoir lu MOONCLIENT_RULE_RUNE_TABLET, et
+// le serveur n'émet 0x0F94 qu'en réponse : UNE réponse par commande.
+
+// CZ : une commande. Fixe 14, déclarée VARIABLE pour qu'un champ puisse s'ajouter.
+//   cmd    : e_rune_tablet_cmd.
+//   arg    : la rune, l'ensemble, ou la carte (id SERVEUR), selon la commande.
+//   amount : la case de la récompense, ou le nombre de cartes ; sinon 0.
+//   album  : 1 quand la carte vient de la réserve de l'album.
+struct PACKET_CZ_MOONLIGHT_RUNE_CMD {
+	int16  packetType;
+	int16  packetLength;
+	uint8  cmd;
+	uint32 arg;
+	uint32 amount;
+	uint8  album;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_RUNE_CMD, 0x0f93);
+
+// ZC : l'issue d'une commande, et l'état ENTIER du compte. VARIABLE : 23, puis
+// dans cet ordre les runes actives, les ensembles activés, les cartes que le
+// joueur peut décomposer, et ce que la décomposition a rendu.
+//   result   : e_rune_result.
+//   cmd, arg : ceux de la commande jugée.
+//   complete : 0 quand la commande est arrivée trop tôt : seule l'issue compte,
+//              les listes sont vides et l'état du client ne change pas.
+//   active   : l'ensemble équipé par ce personnage, 0 sans.
+struct MOONLIGHT_RUNE_STATE_RUNE {
+	uint32 rune_id;
+} __attribute__((packed));
+
+struct MOONLIGHT_RUNE_STATE_SET {
+	uint32 set_id;
+	uint8  level;
+	uint32 pity;    ///< chance accumulée par les échecs, sur 100 000
+	uint32 rewards; ///< un bit par récompense prise
+} __attribute__((packed));
+
+struct MOONLIGHT_RUNE_STATE_CARD {
+	uint32 nameid;
+	uint32 bag;
+	uint32 album;
+} __attribute__((packed));
+
+struct MOONLIGHT_RUNE_STATE_GAIN {
+	uint32 nameid;
+	uint32 amount;
+} __attribute__((packed));
+
+struct PACKET_ZC_MOONLIGHT_RUNE_STATE {
+	int16  packetType;
+	int16  packetLength;
+	uint8  result;
+	uint8  cmd;
+	uint8  complete;
+	uint32 arg;
+	uint32 active;
+	uint16 rune_count;
+	uint16 set_count;
+	uint16 card_count;
+	uint16 gain_count;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_RUNE_STATE, 0x0f94);
+
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F93 au 2026-12-22).
+// dans ce fichier (0x0F95 au 2026-12-22).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

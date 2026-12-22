@@ -68,6 +68,7 @@
 #include "pc_groups.hpp"
 #include "pet.hpp"
 #include "quest.hpp"
+#include "rune_tablet.hpp"
 #include "script.hpp"
 #include "skill.hpp"
 #include "staff_trace.hpp"
@@ -398,6 +399,7 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{   25, 60 }, // MOONLIGHT_THROTTLE_ARMORY_BUDGET : une unité par requête SQL, 40 par seconde en régime établi et 60 d'un coup, toutes commandes de l'armurerie confondues
 	{ 5000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_LOOKS : l'onglet s'ouvre à la main ; la collection pèse 7 octets par look du catalogue
 	{ 1000, 3 },  // MOONLIGHT_THROTTLE_ACCOUNT_CARD : une fiche s'ouvre d'un clic sur une ligne, trois lectures SQL chacune
+	{  200, 6 },  // MOONLIGHT_THROTTLE_RUNE_TABLET : un clic, cinq requêtes SQL au plus et une sauvegarde du sac
 };
 
 // [Stingor] Vrai si la famille `family` peut encore recevoir une demande qui
@@ -9721,6 +9723,8 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		{ MOONCLIENT_RULE_ARMORY_WARDROBE, armory_wardrobe_enabled() ? MOONLIGHT_ARMORY_WARDROBE_PROTOCOL : 0 },
 		// Les documents du compte Moonlight ; 0 quand leurs tables manquent.
 		{ MOONCLIENT_RULE_ACCOUNT_SAVE, account_save_enabled() ? MOONLIGHT_ACCOUNT_SAVE_PROTOCOL : 0 },
+		// La fenêtre des tablettes de runes ; 0 quand leurs tables manquent.
+		{ MOONCLIENT_RULE_RUNE_TABLET, rune_tablet_enabled() ? MOONLIGHT_RUNE_TABLET_PROTOCOL : 0 },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 
