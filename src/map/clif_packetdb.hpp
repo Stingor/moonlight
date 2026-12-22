@@ -2150,11 +2150,11 @@ parseable_packet(HEADER_CZ_MOONLIGHT_SURVIVORS_END, sizeof(PACKET_CZ_MOONLIGHT_S
 parseable_packet(HEADER_CZ_MOONLIGHT_SURVIVORS_BOARD, sizeof(PACKET_CZ_MOONLIGHT_SURVIVORS_BOARD), clif_parse_moonlight_survivors_board, 0);
 parseable_packet(HEADER_CZ_MOONLIGHT_SURVIVORS_JOURNAL, -1, clif_parse_moonlight_survivors_journal, 0);
 
-// [Stingor] moonclient : le carnet du mode survivors (survivors_save.cpp). Gate
+// [Stingor] moonclient : les documents du compte Moonlight (account_save.cpp). Gate
 // session vérifiée DANS les handlers — PUT est VARIABLE : sa queue porte un
-// morceau du carnet.
-parseable_packet(HEADER_CZ_MOONLIGHT_SURVIVORS_SAVE_GET, sizeof(PACKET_CZ_MOONLIGHT_SURVIVORS_SAVE_GET), clif_parse_moonlight_survivors_save_get, 0);
-parseable_packet(HEADER_CZ_MOONLIGHT_SURVIVORS_SAVE_PUT, -1, clif_parse_moonlight_survivors_save_put, 0);
+// morceau du document.
+parseable_packet(HEADER_CZ_MOONLIGHT_ACCOUNT_SAVE_GET, sizeof(PACKET_CZ_MOONLIGHT_ACCOUNT_SAVE_GET), clif_parse_moonlight_account_save_get, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_ACCOUNT_SAVE_PUT, -1, clif_parse_moonlight_account_save_put, 0);
 
 // [Stingor] moonclient : les éditions de carte (map_edits.cpp). Gate
 // session vérifiée DANS les handlers, et moonclient_map_edit_level pour

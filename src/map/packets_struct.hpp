@@ -7931,13 +7931,16 @@ enum e_moonclient_server_rule : uint16 {
 	// ni ces commandes ni le drapeau MOONLIGHT_ARMORY_LOOKS_WARDROBE avant de
 	// l'avoir lue.
 	MOONCLIENT_RULE_ARMORY_WARDROBE            = 41, ///< MOONLIGHT_ARMORY_WARDROBE_PROTOCOL
-	// 🔴 PREUVE que le serveur garde le carnet du mode survivors. 0 quand ses
-	// tables manquent. moonclient n'envoie ni 0x0F8F ni 0x0F91 avant de l'avoir lue.
-	MOONCLIENT_RULE_SURVIVORS_SAVE             = 42, ///< MOONLIGHT_SURVIVORS_SAVE_PROTOCOL
+	// 42 : RETIRÉE, à ne pas reprendre. Elle annonçait 0x0F8F à 0x0F92 sans numéro
+	// de document : l'envoyer ferait parler l'ancienne forme à un client de ce temps.
+	// 🔴 PREUVE que le serveur garde les documents du compte Moonlight (carnet
+	// survivors, réglages). 0 quand ses tables manquent. moonclient n'envoie ni
+	// 0x0F8F ni 0x0F91 avant de l'avoir lue.
+	MOONCLIENT_RULE_ACCOUNT_SAVE               = 43, ///< MOONLIGHT_ACCOUNT_SAVE_PROTOCOL
 };
 
-/// La version du protocole du carnet survivors (0x0F8F à 0x0F92).
-#define MOONLIGHT_SURVIVORS_SAVE_PROTOCOL 1
+/// La version du protocole des documents de compte (0x0F8F à 0x0F92).
+#define MOONLIGHT_ACCOUNT_SAVE_PROTOCOL 1
 
 /// La version du protocole de l'armurerie (CZ 0x0F7A, ZC 0x0F7B à 0x0F83).
 #define MOONLIGHT_ARMORY_PROTOCOL 1
@@ -10259,40 +10262,46 @@ struct PACKET_ZC_MOONLIGHT_QUEST_ITEMS {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_QUEST_ITEMS, 0x0f8e);
 
-// ── [Stingor] Le carnet du mode survivors, gardé par compte (0x0F8F à 0x0F92) ──
+// ── [Stingor] Les documents du joueur, gardés par compte (0x0F8F à 0x0F92) ──
 //
-// Une copie du carnet du joueur, que son client reprend après une réinstallation
-// ou sur une autre machine. Voir survivors_save.cpp, et le cahier du lot 26 de
-// moonclient (docs/survivors/lot-26-carnet-serveur.md).
+// Une copie de ce que le client garde pour le joueur, qu'il reprend après une
+// réinstallation ou sur une autre machine. Voir account_save.cpp, l'ADR 0175 de
+// moonclient et le cahier de son lot 26 (docs/survivors/lot-26-carnet-serveur.md).
+//
+// `document`, dans chaque trame : 0 le carnet du mode survivors, 1 les réglages du
+// client. Un autre numéro est refusé (verdict 4, résultat 6).
 //
 // 🔴 Le client n'émet ni 0x0F8F ni 0x0F91 avant d'avoir lu
-// MOONCLIENT_RULE_SURVIVORS_SAVE, et le serveur n'émet 0x0F90 et 0x0F92 qu'en
+// MOONCLIENT_RULE_ACCOUNT_SAVE, et le serveur n'émet 0x0F90 et 0x0F92 qu'en
 // réponse. Seule une session vérifiée et chargée est entendue.
 // 🔴 Aucune trame du client ne porte de compte : c'est celui de la session.
 //
-// Tout est petit-boutiste ; `len` compte la trame entière. Un carnet fait de 1 à
+// Tout est petit-boutiste ; `len` compte la trame entière. Un document fait de 1 à
 // 256 Kio et voyage en morceaux de 1 à 1024 octets ; chaque morceau redit
 // l'en-tête, et `offset` est la somme des octets déjà partis.
 
-// CZ : demande le carnet. Fixe 8.
+// CZ : demande un document. Fixe 9.
 //   revision : celle que le client tient déjà, 0 pour recevoir les octets.
-struct PACKET_CZ_MOONLIGHT_SURVIVORS_SAVE_GET {
+struct PACKET_CZ_MOONLIGHT_ACCOUNT_SAVE_GET {
 	int16  packetType;
 	int16  packetLength;
+	uint8  document;
 	uint32 revision;
 } __attribute__((packed));
-DEFINE_PACKET_HEADER(CZ_MOONLIGHT_SURVIVORS_SAVE_GET, 0x0f8f);
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_ACCOUNT_SAVE_GET, 0x0f8f);
 
-// ZC : le carnet rangé. VARIABLE : 63, puis le morceau quand `result` vaut 0.
+// ZC : le document rangé. VARIABLE : 64, puis le morceau quand `result` vaut 0.
 //   result  : 0 les octets suivent ; 1 la révision demandée est celle en place
-//             (sans octets, sa somme jointe) ; 2 aucun carnet ; 3 compte de jeu
-//             sans compte Moonlight ; 4 trop tôt ; 5 base en panne. De 2 à 5, les
+//             (sans octets, sa somme jointe) ; 2 aucun document ; 3 compte de jeu
+//             sans compte Moonlight ; 4 trop tôt ; 5 base en panne ; 6 document
+//             inconnu, dont le numéro est rendu tel quel. De 2 à 6, les
 //             champs après `user_id` sont à 0.
 //   user_id : le compte Moonlight de la SESSION, qui nomme le fichier du client.
 //   updated_at : secondes UTC de la dernière écriture.
-struct PACKET_ZC_MOONLIGHT_SURVIVORS_SAVE_DATA {
+struct PACKET_ZC_MOONLIGHT_ACCOUNT_SAVE_DATA {
 	int16  packetType;
 	int16  packetLength;
+	uint8  document;
 	uint8  result;
 	uint32 user_id;
 	uint32 revision;
@@ -10302,15 +10311,16 @@ struct PACKET_ZC_MOONLIGHT_SURVIVORS_SAVE_DATA {
 	uint8  sha256[32];
 	uint32 offset;
 } __attribute__((packed));
-DEFINE_PACKET_HEADER(ZC_MOONLIGHT_SURVIVORS_SAVE_DATA, 0x0f90);
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ACCOUNT_SAVE_DATA, 0x0f90);
 
-// CZ : un morceau du carnet à ranger. VARIABLE : 82, puis le morceau.
+// CZ : un morceau du document à ranger. VARIABLE : 83, puis le morceau.
 //   base_revision, base_sha256 : la version dont le client est parti ; 0 et des
-//     zéros quand le compte n'a pas de carnet. Une autre version en place refuse
+//     zéros quand le compte n'a pas ce document. Une autre version en place refuse
 //     l'envoi : rien ne s'écrase.
-struct PACKET_CZ_MOONLIGHT_SURVIVORS_SAVE_PUT {
+struct PACKET_CZ_MOONLIGHT_ACCOUNT_SAVE_PUT {
 	int16  packetType;
 	int16  packetLength;
+	uint8  document;
 	uint32 base_revision;
 	uint8  base_sha256[32];
 	uint16 format;
@@ -10318,21 +10328,22 @@ struct PACKET_CZ_MOONLIGHT_SURVIVORS_SAVE_PUT {
 	uint8  sha256[32];
 	uint32 offset;
 } __attribute__((packed));
-DEFINE_PACKET_HEADER(CZ_MOONLIGHT_SURVIVORS_SAVE_PUT, 0x0f91);
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_ACCOUNT_SAVE_PUT, 0x0f91);
 
-// ZC : le verdict d'un envoi, UN par envoi. Fixe 41.
+// ZC : le verdict d'un envoi, UN par envoi. Fixe 42.
 //   verdict  : 0 rangé, 1 conflit, 2 trop tôt, 3 occupé, 4 refusé, 5 base en
 //              panne, 6 compte de jeu sans compte Moonlight.
 //   revision : la révision neuve quand il est rangé, 0 sinon.
 //   sha256   : celle de l'envoi jugé.
-struct PACKET_ZC_MOONLIGHT_SURVIVORS_SAVE_VERDICT {
+struct PACKET_ZC_MOONLIGHT_ACCOUNT_SAVE_VERDICT {
 	int16  packetType;
 	int16  packetLength;
+	uint8  document;
 	uint8  verdict;
 	uint32 revision;
 	uint8  sha256[32];
 } __attribute__((packed));
-DEFINE_PACKET_HEADER(ZC_MOONLIGHT_SURVIVORS_SAVE_VERDICT, 0x0f92);
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ACCOUNT_SAVE_VERDICT, 0x0f92);
 
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.

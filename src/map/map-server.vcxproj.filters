@@ -293,7 +293,7 @@
     <ClInclude Include="survivors_ranking_rules.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="survivors_save_rules.hpp">
+    <ClInclude Include="account_save_rules.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="trade.hpp">
@@ -484,10 +484,10 @@
     <ClCompile Include="survivors_reward.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="survivors_save.cpp">
+    <ClCompile Include="account_save.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="survivors_save_rules.cpp">
+    <ClCompile Include="account_save_rules.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="trade.cpp">

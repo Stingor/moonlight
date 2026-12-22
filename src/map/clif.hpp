@@ -2035,14 +2035,14 @@ void survivors_coop_party_broken(int32 party_id);
 //   `do_init_` : le minuteur qui verse aux comptes déjà en ligne.
 void survivors_reward_loaded(map_session_data& sd);
 void do_init_survivors_reward();
-// [Stingor] Le carnet du mode survivors, gardé par compte Moonlight (0x0F8F à
-// 0x0F92, voir packets_struct.hpp), tenu par survivors_save.cpp. `_enabled` : ses
+// [Stingor] Les documents du joueur, gardés par compte Moonlight (0x0F8F à
+// 0x0F92, voir packets_struct.hpp), tenus par account_save.cpp. `_enabled` : leurs
 // tables existent. `_logout` jette l'envoi resté en route.
-bool survivors_save_enabled();
-void survivors_save_logout(const map_session_data& sd);
-void do_init_survivors_save();
-void clif_parse_moonlight_survivors_save_get(int32 fd, map_session_data* sd);
-void clif_parse_moonlight_survivors_save_put(int32 fd, map_session_data* sd);
+bool account_save_enabled();
+void account_save_logout(const map_session_data& sd);
+void do_init_account_save();
+void clif_parse_moonlight_account_save_get(int32 fd, map_session_data* sd);
+void clif_parse_moonlight_account_save_put(int32 fd, map_session_data* sd);
 // La part du bouclier d'arène que tient la coop : voir survivors_in_arena.
 bool survivors_coop_shields(const map_session_data& sd);
 void survivors_coop_walked(const map_session_data& sd);
