@@ -360,6 +360,52 @@ Body:
         Rate: 25000
       - Mob: EP21_B_YORTUS_B
         Rate: 25000
+      - Mob: DR_BIG_EGGRING
+        Rate: 25000
+      - Mob: MM_MOROCC_ADT
+        Rate: 25000
+      - Mob: MG_AMDARAIS_H
+        Rate: 25000
+      - Mob: MG_CORRUPTION_ROOT_H
+        Rate: 25000
+      - Mob: AS_RAGGED_GOLEM
+        Rate: 25000
+      - Mob: EP16_2_MM_CUTIE
+        Rate: 25000
+      - Mob: MD_EL_A17T
+        Rate: 25000
+      - Mob: MD_MIGUEL
+        Rate: 25000
+      - Mob: MD_REDPEPPER
+        Rate: 25000
+      - Mob: MD_SWEETY
+        Rate: 25000
+      - Mob: MD_SILVA_PAPILIA
+        Rate: 25000
+      - Mob: EP18_MD_SCHULANG
+        Rate: 25000
+      - Mob: MD_EP20_FALLENANGEL
+        Rate: 25000
+      - Mob: EP21_MD_CAPTAIN_B
+        Rate: 25000
+      - Mob: MIN_EDDGA
+        Rate: 25000
+      - Mob: MIN_OSIRIS
+        Rate: 25000
+      - Mob: MIN_PHREEONI
+        Rate: 25000
+      - Mob: MIN_ORK_HERO
+        Rate: 25000
+      - Mob: MIN_TAO_GUNKA
+        Rate: 25000
+      - Mob: MD_LICH_LORD_160
+        Rate: 25000
+      - Mob: MD_KING_PORING
+        Rate: 25000
+      - Mob: MD_GH_KING_SCHMIDT_H
+        Rate: 25000
+      - Mob: MD_GRAN_PAPILIA
+        Rate: 25000
   - Group: Branch_Of_Dead_Tree
     Default: SCORPION
     Summon:
