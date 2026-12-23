@@ -9887,6 +9887,104 @@ Body:
           Amount: 15
         - Material: Wis_Meteorite_Fragment
           Amount: 10
+      # Ameliorations sures (choix Moonlight) : le cout du Lv1, double pour le Lv2, triple pour le Lv3.
+      Upgrades:
+      - Enchant: Star_Cluster_Of_Str1
+        Upgrade: Star_Cluster_Of_Str2
+        Price: 10000000
+        Materials:
+        - Material: Unknown_Meteorite_F
+          Amount: 40
+        - Material: Pow_Meteorite_Fragment
+          Amount: 30
+        - Material: Wis_Meteorite_Fragment
+          Amount: 30
+        - Material: Con_Meteorite_Fragment
+          Amount: 20
+      - Enchant: Star_Cluster_Of_Str2
+        Upgrade: Star_Cluster_Of_Str3
+        Price: 15000000
+        Materials:
+        - Material: Unknown_Meteorite_F
+          Amount: 60
+        - Material: Pow_Meteorite_Fragment
+          Amount: 45
+        - Material: Wis_Meteorite_Fragment
+          Amount: 45
+        - Material: Con_Meteorite_Fragment
+          Amount: 30
+      - Enchant: Star_Cluster_Of_Luk1
+        Upgrade: Star_Cluster_Of_Luk2
+        Price: 10000000
+        Materials:
+        - Material: Unknown_Meteorite_F
+          Amount: 40
+        - Material: Crt_Meteorite_Fragment
+          Amount: 30
+        - Material: Spl_Meteorite_Fragment
+          Amount: 30
+        - Material: Pow_Meteorite_Fragment
+          Amount: 20
+      - Enchant: Star_Cluster_Of_Luk2
+        Upgrade: Star_Cluster_Of_Luk3
+        Price: 15000000
+        Materials:
+        - Material: Unknown_Meteorite_F
+          Amount: 60
+        - Material: Crt_Meteorite_Fragment
+          Amount: 45
+        - Material: Spl_Meteorite_Fragment
+          Amount: 45
+        - Material: Pow_Meteorite_Fragment
+          Amount: 30
+      - Enchant: Star_Cluster_Of_Int1
+        Upgrade: Star_Cluster_Of_Int2
+        Price: 10000000
+        Materials:
+        - Material: Unknown_Meteorite_F
+          Amount: 40
+        - Material: Spl_Meteorite_Fragment
+          Amount: 30
+        - Material: Sta_Meteorite_Fragment
+          Amount: 30
+        - Material: Con_Meteorite_Fragment
+          Amount: 20
+      - Enchant: Star_Cluster_Of_Int2
+        Upgrade: Star_Cluster_Of_Int3
+        Price: 15000000
+        Materials:
+        - Material: Unknown_Meteorite_F
+          Amount: 60
+        - Material: Spl_Meteorite_Fragment
+          Amount: 45
+        - Material: Sta_Meteorite_Fragment
+          Amount: 45
+        - Material: Con_Meteorite_Fragment
+          Amount: 30
+      - Enchant: Star_Cluster_Of_Res1
+        Upgrade: Star_Cluster_Of_Res2
+        Price: 10000000
+        Materials:
+        - Material: Unknown_Meteorite_F
+          Amount: 40
+        - Material: Sta_Meteorite_Fragment
+          Amount: 30
+        - Material: Crt_Meteorite_Fragment
+          Amount: 30
+        - Material: Wis_Meteorite_Fragment
+          Amount: 20
+      - Enchant: Star_Cluster_Of_Res2
+        Upgrade: Star_Cluster_Of_Res3
+        Price: 15000000
+        Materials:
+        - Material: Unknown_Meteorite_F
+          Amount: 60
+        - Material: Sta_Meteorite_Fragment
+          Amount: 45
+        - Material: Crt_Meteorite_Fragment
+          Amount: 45
+        - Material: Wis_Meteorite_Fragment
+          Amount: 30
   # EP20, sous-lot D2a : 47 (armes Dim Glacier, Forr), 89-94 (armures Glacier) et 95-97 (armures Dim Glacier), Pipiring. Orbes absents retires (Glacier_F_Orb ecartes a l'episode 19, orbes de grade renewal), Foxtail (Doram) retire.
   - Id: 47
     TargetItems:

@@ -9469,6 +9469,20 @@ Body:
       bonus bMaxSPrate,1;
   - Combos:
     - Combo:
+      - Star_Cluster_Of_Res2
+      - Token_Of_Life
+    Script: |
+      bonus bMaxHPrate,2;
+      bonus bMaxSPrate,2;
+  - Combos:
+    - Combo:
+      - Star_Cluster_Of_Res3
+      - Token_Of_Life
+    Script: |
+      bonus bMaxHPrate,3;
+      bonus bMaxSPrate,3;
+  - Combos:
+    - Combo:
       - Signet_Of_Sta5
       - Star_Cluster_Of_Sta3
     Script: |
@@ -9575,11 +9589,45 @@ Body:
       bonus2 bAddClass,Class_Boss,3;
   - Combos:
     - Combo:
+      - Star_Cluster_Of_Str2
+      - Token_Of_Life
+    - Combo:
+      - Star_Cluster_Of_Luk2
+      - Token_Of_Life
+    Script: |
+      bonus2 bAddClass,Class_Normal,6;
+      bonus2 bAddClass,Class_Boss,6;
+  - Combos:
+    - Combo:
+      - Star_Cluster_Of_Str3
+      - Token_Of_Life
+    - Combo:
+      - Star_Cluster_Of_Luk3
+      - Token_Of_Life
+    Script: |
+      bonus2 bAddClass,Class_Normal,9;
+      bonus2 bAddClass,Class_Boss,9;
+  - Combos:
+    - Combo:
       - Star_Cluster_Of_Int1
       - Token_Of_Life
     Script: |
       bonus2 bMagicAddClass,Class_Normal,3;
       bonus2 bMagicAddClass,Class_Boss,3;
+  - Combos:
+    - Combo:
+      - Star_Cluster_Of_Int2
+      - Token_Of_Life
+    Script: |
+      bonus2 bMagicAddClass,Class_Normal,6;
+      bonus2 bMagicAddClass,Class_Boss,6;
+  - Combos:
+    - Combo:
+      - Star_Cluster_Of_Int3
+      - Token_Of_Life
+    Script: |
+      bonus2 bMagicAddClass,Class_Normal,9;
+      bonus2 bMagicAddClass,Class_Boss,9;
   - Combos:
     - Combo:
       - Signet_Of_Spring

@@ -13387,6 +13387,36 @@ Body:
       bonus2 bAddRace,RC_Player_Doram,-5;
       bonus2 bAddClass,Class_All,(readparam(bStr)/20);
       bonus bBaseAtk,5*(readparam(bDex)/20);
+  - Id: 313025
+    AegisName: Star_Cluster_Of_Str2
+    Name: Star Cluster of Strength 2Lv
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@str = (readparam(bStr)/20);
+      .@dex = (readparam(bDex)/20);
+      bonus2 bAddRace,RC_All,10;
+      bonus2 bAddRace,RC_Player_Human,-10;
+      bonus2 bAddRace,RC_Player_Doram,-10;
+      bonus bShortAtkRate,.@str;
+      bonus bLongAtkRate,.@str;
+      bonus2 bAddClass,Class_All,.@str+.@dex;
+      bonus bBaseAtk,5*.@dex;
+  - Id: 313026
+    AegisName: Star_Cluster_Of_Str3
+    Name: Star Cluster of Strength 3Lv
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@str = (readparam(bStr)/15);
+      .@dex = (readparam(bDex)/15);
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bAddRace,RC_Player_Human,-15;
+      bonus2 bAddRace,RC_Player_Doram,-15;
+      bonus bShortAtkRate,.@str;
+      bonus bLongAtkRate,.@str;
+      bonus2 bAddClass,Class_All,.@str+.@dex;
+      bonus bBaseAtk,5*.@dex;
   - Id: 313029
     AegisName: Star_Cluster_Of_Luk1
     Name: Star Cluster of Luck 1Lv
@@ -13398,6 +13428,38 @@ Body:
       bonus2 bAddRace,RC_Player_Doram,-5;
       bonus2 bAddClass,Class_All,(readparam(bStr)/20);
       bonus bBaseAtk,5*(readparam(bLuk)/20);
+  - Id: 313030
+    AegisName: Star_Cluster_Of_Luk2
+    Name: Star Cluster of Luck 2Lv
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@str = (readparam(bStr)/20);
+      .@luk = (readparam(bLuk)/20);
+      bonus2 bAddRace,RC_All,10;
+      bonus2 bAddRace,RC_Player_Human,-10;
+      bonus2 bAddRace,RC_Player_Doram,-10;
+      bonus bShortAtkRate,.@str;
+      bonus bLongAtkRate,.@str;
+      bonus2 bAddClass,Class_All,.@str;
+      bonus bCritical,.@luk;
+      bonus bBaseAtk,5*.@luk;
+  - Id: 313031
+    AegisName: Star_Cluster_Of_Luk3
+    Name: Star Cluster of Luck 3Lv
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@str = (readparam(bStr)/15);
+      .@luk = (readparam(bLuk)/15);
+      bonus2 bAddRace,RC_All,15;
+      bonus2 bAddRace,RC_Player_Human,-15;
+      bonus2 bAddRace,RC_Player_Doram,-15;
+      bonus bShortAtkRate,.@str;
+      bonus bLongAtkRate,.@str;
+      bonus2 bAddClass,Class_All,.@str;
+      bonus bCritical,.@luk;
+      bonus bBaseAtk,5*.@luk;
   - Id: 313034
     AegisName: Star_Cluster_Of_Int1
     Name: Star Cluster of Intelligence 1Lv
@@ -13409,6 +13471,36 @@ Body:
       bonus2 bMagicAddRace,RC_Player_Doram,-5;
       bonus2 bMagicAddClass,Class_All,(readparam(bInt)/20);
       bonus bMatk,5*(readparam(bDex)/20);
+  - Id: 313035
+    AegisName: Star_Cluster_Of_Int2
+    Name: Star Cluster of Intelligence 2Lv
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@int = (readparam(bInt)/20);
+      .@dex = (readparam(bDex)/20);
+      bonus2 bMagicAddRace,RC_All,10;
+      bonus2 bMagicAddRace,RC_Player_Human,-10;
+      bonus2 bMagicAddRace,RC_Player_Doram,-10;
+      bonus2 bMagicAtkEle,Ele_All,.@int;
+      bonus2 bMagicAddClass,Class_All,.@int;
+      bonus bMatkRate,.@dex;
+      bonus bMatk,5*.@dex;
+  - Id: 313036
+    AegisName: Star_Cluster_Of_Int3
+    Name: Star Cluster of Intelligence 3Lv
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@int = (readparam(bInt)/15);
+      .@dex = (readparam(bDex)/15);
+      bonus2 bMagicAddRace,RC_All,15;
+      bonus2 bMagicAddRace,RC_Player_Human,-15;
+      bonus2 bMagicAddRace,RC_Player_Doram,-15;
+      bonus2 bMagicAtkEle,Ele_All,.@int;
+      bonus2 bMagicAddClass,Class_All,.@int;
+      bonus bMatkRate,.@dex;
+      bonus bMatk,5*.@dex;
   - Id: 313039
     AegisName: Star_Cluster_Of_Res1
     Name: Star Cluster of Resistance 1Lv
@@ -13417,6 +13509,27 @@ Body:
     Script: |
       bonus3 bSubRace,RC_All,2,BF_MAGIC;
       bonus3 bSubRace,RC_All,2,BF_WEAPON;
+      bonus bDef,10*(readparam(bVit)/20);
+      bonus bMdef,5*(readparam(bInt)/20);
+  # Lv2 et Lv3 : la DEF est un pourcentage en pre-renewal, elle reste celle du Lv1.
+  - Id: 313040
+    AegisName: Star_Cluster_Of_Res2
+    Name: Star Cluster of Resistance 2Lv
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus3 bSubRace,RC_All,4+(readparam(bInt)/20),BF_MAGIC;
+      bonus3 bSubRace,RC_All,4+(readparam(bVit)/20),BF_WEAPON;
+      bonus bDef,10*(readparam(bVit)/20);
+      bonus bMdef,5*(readparam(bInt)/20);
+  - Id: 313041
+    AegisName: Star_Cluster_Of_Res3
+    Name: Star Cluster of Resistance 3Lv
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus3 bSubRace,RC_All,6+(readparam(bInt)/15),BF_MAGIC;
+      bonus3 bSubRace,RC_All,6+(readparam(bVit)/15),BF_WEAPON;
       bonus bDef,10*(readparam(bVit)/20);
       bonus bMdef,5*(readparam(bInt)/20);
   # Orbes de glace et de serpent (EP20, sous-lot D2a) : enchantements 89 a 97. Traits, DEF/50, MDEF/5, grade retire.
