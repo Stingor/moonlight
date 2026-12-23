@@ -13501,6 +13501,7 @@ Body:
       bonus2 bMagicAddClass,Class_All,.@int;
       bonus bMatkRate,.@dex;
       bonus bMatk,5*.@dex;
+  # Resistance : la DEF et la MDEF sont des pourcentages en pre-renewal, 1 point par tranche.
   - Id: 313039
     AegisName: Star_Cluster_Of_Res1
     Name: Star Cluster of Resistance 1Lv
@@ -13509,9 +13510,8 @@ Body:
     Script: |
       bonus3 bSubRace,RC_All,2,BF_MAGIC;
       bonus3 bSubRace,RC_All,2,BF_WEAPON;
-      bonus bDef,10*(readparam(bVit)/20);
-      bonus bMdef,5*(readparam(bInt)/20);
-  # Lv2 et Lv3 : la DEF est un pourcentage en pre-renewal, elle reste celle du Lv1.
+      bonus bDef,(readparam(bVit)/20);
+      bonus bMdef,(readparam(bInt)/20);
   - Id: 313040
     AegisName: Star_Cluster_Of_Res2
     Name: Star Cluster of Resistance 2Lv
@@ -13520,8 +13520,8 @@ Body:
     Script: |
       bonus3 bSubRace,RC_All,4+(readparam(bInt)/20),BF_MAGIC;
       bonus3 bSubRace,RC_All,4+(readparam(bVit)/20),BF_WEAPON;
-      bonus bDef,10*(readparam(bVit)/20);
-      bonus bMdef,5*(readparam(bInt)/20);
+      bonus bDef,(readparam(bVit)/20);
+      bonus bMdef,(readparam(bInt)/20);
   - Id: 313041
     AegisName: Star_Cluster_Of_Res3
     Name: Star Cluster of Resistance 3Lv
@@ -13530,8 +13530,8 @@ Body:
     Script: |
       bonus3 bSubRace,RC_All,6+(readparam(bInt)/15),BF_MAGIC;
       bonus3 bSubRace,RC_All,6+(readparam(bVit)/15),BF_WEAPON;
-      bonus bDef,10*(readparam(bVit)/20);
-      bonus bMdef,5*(readparam(bInt)/20);
+      bonus bDef,(readparam(bVit)/20);
+      bonus bMdef,(readparam(bInt)/20);
   # Orbes de glace et de serpent (EP20, sous-lot D2a) : enchantements 89 a 97. Traits, DEF/50, MDEF/5, grade retire.
   - Id: 300454
     AegisName: Ice_C_Orb_Hp
