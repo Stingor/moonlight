@@ -119,6 +119,10 @@ moro_cav,45,60,5	script	Wandering Old Man#sara	4_M_EINOLD,{
 	mes "Please investigate that yellow seed.";
 	mes "It's too dangerous for you to go alone. You should take at least one comrade with you.";
 	close;
+
+OnInit:
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(15006) == 0" );
+	end;
 }
 
 // warps

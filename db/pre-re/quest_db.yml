@@ -373,14 +373,25 @@ Body:
         Count: 20
   - Id: 1270
     Title: Flaming Basin and Doom Prayers
+    Items:
+      - Item: Stone_Of_Blessing
+        Count: 40
   - Id: 1271
     Title: Flaming Basin and Doom Prayers
   - Id: 1272
     Title: Flaming Basin and Doom Prayers
+    Items:
+      - Item: Monster_Blood
+        Count: 30
   - Id: 1273
     Title: Flaming Basin and Doom Prayers
   - Id: 1274
     Title: Flaming Basin and Doom Prayers
+    Items:
+      - Item: ToothOfFlameGolem
+        Count: 30
+      - Item: ToothOfFlameFrilldora
+        Count: 30
   - Id: 1275
     Title: Flaming Basin and Doom Prayers
   - Id: 1297
