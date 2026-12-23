@@ -10363,7 +10363,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -10444,7 +10444,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -10456,7 +10456,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -10717,7 +10717,7 @@ Body:
     Buy: 20
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       DropEffect: CLIENT
     Script: |
@@ -10791,7 +10791,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       DropEffect: CLIENT
     Script: |
@@ -10802,7 +10802,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       DropEffect: CLIENT
     Script: |
@@ -11425,7 +11425,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -11459,7 +11459,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -11485,7 +11485,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -11498,7 +11498,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -11523,7 +11523,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -11565,7 +11565,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -11713,7 +11713,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12041,7 +12041,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12054,7 +12054,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12066,7 +12066,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12079,7 +12079,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12091,7 +12091,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12104,7 +12104,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12117,7 +12117,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12130,7 +12130,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12526,7 +12526,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12593,7 +12593,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12608,7 +12608,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12623,7 +12623,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12640,7 +12640,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -12657,7 +12657,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -13405,7 +13405,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Right_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
@@ -13418,7 +13418,7 @@ Body:
     Type: Card
     Weight: 10
     Locations:
-      Left_Accessory: true
+      Both_Accessory: true
     Flags:
       BuyingStore: true
       DropEffect: CLIENT
