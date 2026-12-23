@@ -2672,7 +2672,10 @@ prt_lib_q,91,85,3	script	Nillem#ep16_lib_q	4_M_JOB_WIZARD,{
 }
 
 prt_lib_q,88,90,1	script	Swaying Space#evt_gate02	4_ENERGY_RED,{
-	if (checkquest(7706,PLAYTIME) > 0 || checkquest(7705,HUNTING) > 1) {
+	// A l'etape 19, le scenario envoie le joueur ici pour la premiere fois : 7705 et
+	// 7706 (le rejeu) n'ont pas a le refuser. Un ancien acces direct du Warp Agent a pu
+	// les poser avant l'heure.
+	if (ep16_royal != 19 && (checkquest(7706,PLAYTIME) > 0 || checkquest(7705,HUNTING) > 1)) {
 		mes "The uneasy flow of magical power can be sensed near the twisted space.";
 		mes "The gap connected by force disappeared after serving its duty.";
 		cloakonnpcself( "Swaying Space#evt_gate02" );
