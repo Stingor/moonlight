@@ -10351,8 +10351,10 @@ BUILDIN_FUNC(autobonus)
 
 	if (current_equip_combo_pos)
 		pos = current_equip_combo_pos;
-	else
+	else if (current_equip_item_index >= 0)
 		pos = sd->inventory.u.items_inventory[current_equip_item_index].equip;
+	else
+		pos = 0; // [Stingor] Aucun objet ne porte ce script : rien à rattacher.
 
 	rate = script_getnum(st,3);
 	dur = script_getnum(st,4);
@@ -10392,8 +10394,10 @@ BUILDIN_FUNC(autobonus2)
 
 	if (current_equip_combo_pos)
 		pos = current_equip_combo_pos;
-	else
+	else if (current_equip_item_index >= 0)
 		pos = sd->inventory.u.items_inventory[current_equip_item_index].equip;
+	else
+		pos = 0; // [Stingor] Aucun objet ne porte ce script : rien à rattacher.
 
 	rate = script_getnum(st,3);
 	dur = script_getnum(st,4);
@@ -10433,8 +10437,10 @@ BUILDIN_FUNC(autobonus3)
 
 	if (current_equip_combo_pos)
 		pos = current_equip_combo_pos;
-	else
+	else if (current_equip_item_index >= 0)
 		pos = sd->inventory.u.items_inventory[current_equip_item_index].equip;
+	else
+		pos = 0; // [Stingor] Aucun objet ne porte ce script : rien à rattacher.
 
 	rate = script_getnum(st,3);
 	dur = script_getnum(st,4);

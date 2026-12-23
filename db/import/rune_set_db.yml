@@ -9,6 +9,5282 @@ Header:
   Version: 1
 
 Body:
+  - Id: 1260000
+    Name: "Composants douteux"
+    Episode: 17
+    Runes:
+      - Id: 1263000
+      - Id: 1263001
+      - Id: 1263002
+      - Id: 1263003
+    Cost:
+      - Item: EP17_1_EVT02
+        Amount: 75
+      - Item: EP17_1_EVT39
+        Amount: 35
+      - Item: EP17_1_EVT01
+        Amount: 5
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: EP17_1_EVT01
+            Amount: 1
+          - Item: EP17_1_EVT02
+            Amount: 5
+          - Item: EP17_1_EVT39
+            Amount: 7
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: EP17_1_EVT01
+            Amount: 2
+          - Item: EP17_1_EVT02
+            Amount: 6
+          - Item: EP17_1_EVT39
+            Amount: 8
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: EP17_1_EVT01
+            Amount: 3
+          - Item: EP17_1_EVT02
+            Amount: 7
+          - Item: EP17_1_EVT39
+            Amount: 9
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: EP17_1_EVT01
+            Amount: 4
+          - Item: EP17_1_EVT02
+            Amount: 8
+          - Item: EP17_1_EVT39
+            Amount: 10
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: EP17_1_EVT01
+            Amount: 5
+          - Item: EP17_1_EVT02
+            Amount: 9
+          - Item: EP17_1_EVT39
+            Amount: 11
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: EP17_1_EVT01
+            Amount: 6
+          - Item: EP17_1_EVT02
+            Amount: 10
+          - Item: EP17_1_EVT39
+            Amount: 12
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 7
+          - Item: EP17_1_EVT02
+            Amount: 12
+          - Item: EP17_1_EVT39
+            Amount: 14
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 8
+          - Item: EP17_1_EVT02
+            Amount: 14
+          - Item: EP17_1_EVT39
+            Amount: 16
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 9
+          - Item: EP17_1_EVT02
+            Amount: 16
+          - Item: EP17_1_EVT39
+            Amount: 18
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 10
+          - Item: EP17_1_EVT02
+            Amount: 18
+          - Item: EP17_1_EVT39
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "ATK et MATK +{}"
+        Values: [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3]
+        Script: "bonus bBaseAtk,{}; bonus bMatk,{};"
+      - Runes: 4
+        Text: "Dégâts physiques et magiques contre toutes les tailles +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddSize,Size_All,{}; bonus2 bMagicAddSize,Size_All,{};"
+      - Runes: 4
+        Text: "ATK et MATK +{}"
+        Values: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+        Script: "bonus bBaseAtk,{}; bonus bMatk,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Doubt_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep17_Doubt_3
+      - Slot: 3
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Doubt_C
+  - Id: 1260001
+    Name: "Armure automatique"
+    Episode: 17
+    Runes:
+      - Id: 1263004
+      - Id: 1263005
+    Cost:
+      - Item: BarMealTicket
+        Amount: 1350
+      - Item: Imperfect_Rune
+        Amount: 100
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: EP17_1_EVT01
+            Amount: 1
+          - Item: EP17_1_EVT02
+            Amount: 5
+          - Item: EP17_1_EVT39
+            Amount: 7
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: EP17_1_EVT01
+            Amount: 2
+          - Item: EP17_1_EVT02
+            Amount: 6
+          - Item: EP17_1_EVT39
+            Amount: 8
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: EP17_1_EVT01
+            Amount: 3
+          - Item: EP17_1_EVT02
+            Amount: 7
+          - Item: EP17_1_EVT39
+            Amount: 9
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: EP17_1_EVT01
+            Amount: 4
+          - Item: EP17_1_EVT02
+            Amount: 8
+          - Item: EP17_1_EVT39
+            Amount: 10
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: EP17_1_EVT01
+            Amount: 5
+          - Item: EP17_1_EVT02
+            Amount: 9
+          - Item: EP17_1_EVT39
+            Amount: 11
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: EP17_1_EVT01
+            Amount: 6
+          - Item: EP17_1_EVT02
+            Amount: 10
+          - Item: EP17_1_EVT39
+            Amount: 12
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 7
+          - Item: EP17_1_EVT02
+            Amount: 12
+          - Item: EP17_1_EVT39
+            Amount: 14
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 8
+          - Item: EP17_1_EVT02
+            Amount: 14
+          - Item: EP17_1_EVT39
+            Amount: 16
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 9
+          - Item: EP17_1_EVT02
+            Amount: 16
+          - Item: EP17_1_EVT39
+            Amount: 18
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 10
+          - Item: EP17_1_EVT02
+            Amount: 18
+          - Item: EP17_1_EVT39
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "DEF +{}"
+        Values: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+        Script: "bonus bDef,{};"
+      - Runes: 2
+        Text: "MDEF +{}"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bMdef,{};"
+      - Runes: 2
+        Text: "PV max +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]
+        Script: "bonus bMaxHPrate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Auto_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Auto_C
+  - Id: 1260002
+    Name: "Installation secrète"
+    Episode: 17
+    Runes:
+      - Id: 1263006
+      - Id: 1263007
+      - Id: 1263009
+    Cost:
+      - Item: EP17_1_EVT02
+        Amount: 65
+      - Item: EP17_1_EVT39
+        Amount: 30
+      - Item: EP17_1_EVT01
+        Amount: 5
+      - Item: Imperfect_Rune
+        Amount: 125
+      - Item: Perfect_Rune
+        Amount: 2
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: EP17_1_EVT01
+            Amount: 1
+          - Item: EP17_1_EVT02
+            Amount: 5
+          - Item: EP17_1_EVT39
+            Amount: 7
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: EP17_1_EVT01
+            Amount: 2
+          - Item: EP17_1_EVT02
+            Amount: 6
+          - Item: EP17_1_EVT39
+            Amount: 8
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: EP17_1_EVT01
+            Amount: 3
+          - Item: EP17_1_EVT02
+            Amount: 7
+          - Item: EP17_1_EVT39
+            Amount: 9
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: EP17_1_EVT01
+            Amount: 4
+          - Item: EP17_1_EVT02
+            Amount: 8
+          - Item: EP17_1_EVT39
+            Amount: 10
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: EP17_1_EVT01
+            Amount: 5
+          - Item: EP17_1_EVT02
+            Amount: 9
+          - Item: EP17_1_EVT39
+            Amount: 11
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: EP17_1_EVT01
+            Amount: 6
+          - Item: EP17_1_EVT02
+            Amount: 10
+          - Item: EP17_1_EVT39
+            Amount: 12
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 7
+          - Item: EP17_1_EVT02
+            Amount: 12
+          - Item: EP17_1_EVT39
+            Amount: 14
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 8
+          - Item: EP17_1_EVT02
+            Amount: 14
+          - Item: EP17_1_EVT39
+            Amount: 16
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 9
+          - Item: EP17_1_EVT02
+            Amount: 16
+          - Item: EP17_1_EVT39
+            Amount: 18
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 10
+          - Item: EP17_1_EVT02
+            Amount: 18
+          - Item: EP17_1_EVT39
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les cibles de poison +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3]
+        Script: "bonus2 bAddEle,Ele_Poison,{}; bonus2 bMagicAddEle,Ele_Poison,{};"
+      - Runes: 3
+        Text: "Vitesse d'attaque +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bAspdRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Secret_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Secret_C
+  - Id: 1260003
+    Name: "Mutants"
+    Episode: 17
+    Runes:
+      - Id: 1263008
+      - Id: 1263011
+      - Id: 1263010
+    Cost:
+      - Item: EP17_1_EVT02
+        Amount: 80
+      - Item: EP17_1_EVT39
+        Amount: 35
+      - Item: EP17_1_EVT01
+        Amount: 15
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 2
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: EP17_1_EVT01
+            Amount: 1
+          - Item: EP17_1_EVT02
+            Amount: 5
+          - Item: EP17_1_EVT39
+            Amount: 7
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: EP17_1_EVT01
+            Amount: 2
+          - Item: EP17_1_EVT02
+            Amount: 6
+          - Item: EP17_1_EVT39
+            Amount: 8
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: EP17_1_EVT01
+            Amount: 3
+          - Item: EP17_1_EVT02
+            Amount: 7
+          - Item: EP17_1_EVT39
+            Amount: 9
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: EP17_1_EVT01
+            Amount: 4
+          - Item: EP17_1_EVT02
+            Amount: 8
+          - Item: EP17_1_EVT39
+            Amount: 10
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: EP17_1_EVT01
+            Amount: 5
+          - Item: EP17_1_EVT02
+            Amount: 9
+          - Item: EP17_1_EVT39
+            Amount: 11
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: EP17_1_EVT01
+            Amount: 6
+          - Item: EP17_1_EVT02
+            Amount: 10
+          - Item: EP17_1_EVT39
+            Amount: 12
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 7
+          - Item: EP17_1_EVT02
+            Amount: 12
+          - Item: EP17_1_EVT39
+            Amount: 14
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 8
+          - Item: EP17_1_EVT02
+            Amount: 14
+          - Item: EP17_1_EVT39
+            Amount: 16
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 9
+          - Item: EP17_1_EVT02
+            Amount: 16
+          - Item: EP17_1_EVT39
+            Amount: 18
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 10
+          - Item: EP17_1_EVT02
+            Amount: 18
+          - Item: EP17_1_EVT39
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Incantation variable -{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bVariableCastrate,-{};"
+      - Runes: 3
+        Text: "Dégâts magiques neutres +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bMagicAtkEle,Ele_Neutral,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Mutant_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Mutant_C
+  - Id: 1260004
+    Name: "Secret"
+    Episode: 17
+    Runes:
+      - Id: 1263012
+      - Id: 1263028
+      - Id: 1263030
+    Cost:
+      - Item: EP17_1_EVT02
+        Amount: 100
+      - Item: EP17_1_EVT39
+        Amount: 50
+      - Item: EP17_1_EVT01
+        Amount: 10
+      - Item: Imperfect_Rune
+        Amount: 250
+      - Item: Perfect_Rune
+        Amount: 3
+    Levels:
+      - Level: 1
+        Rate: 24000
+        RateGain: 9000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: EP17_1_EVT01
+            Amount: 1
+          - Item: EP17_1_EVT02
+            Amount: 5
+          - Item: EP17_1_EVT39
+            Amount: 7
+      - Level: 2
+        Rate: 24000
+        RateGain: 9000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: EP17_1_EVT01
+            Amount: 2
+          - Item: EP17_1_EVT02
+            Amount: 6
+          - Item: EP17_1_EVT39
+            Amount: 8
+      - Level: 3
+        Rate: 24000
+        RateGain: 9000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: EP17_1_EVT01
+            Amount: 3
+          - Item: EP17_1_EVT02
+            Amount: 7
+          - Item: EP17_1_EVT39
+            Amount: 9
+      - Level: 4
+        Rate: 21000
+        RateGain: 7500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: EP17_1_EVT01
+            Amount: 4
+          - Item: EP17_1_EVT02
+            Amount: 8
+          - Item: EP17_1_EVT39
+            Amount: 10
+      - Level: 5
+        Rate: 21000
+        RateGain: 7500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: EP17_1_EVT01
+            Amount: 5
+          - Item: EP17_1_EVT02
+            Amount: 9
+          - Item: EP17_1_EVT39
+            Amount: 11
+      - Level: 6
+        Rate: 18000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: EP17_1_EVT01
+            Amount: 6
+          - Item: EP17_1_EVT02
+            Amount: 10
+          - Item: EP17_1_EVT39
+            Amount: 12
+      - Level: 7
+        Rate: 15000
+        RateGain: 4500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 7
+          - Item: EP17_1_EVT02
+            Amount: 12
+          - Item: EP17_1_EVT39
+            Amount: 14
+      - Level: 8
+        Rate: 12000
+        RateGain: 3000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 8
+          - Item: EP17_1_EVT02
+            Amount: 14
+          - Item: EP17_1_EVT39
+            Amount: 16
+      - Level: 9
+        Rate: 9000
+        RateGain: 2700
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 9
+          - Item: EP17_1_EVT02
+            Amount: 16
+          - Item: EP17_1_EVT39
+            Amount: 18
+      - Level: 10
+        Rate: 6000
+        RateGain: 2400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: EP17_1_EVT01
+            Amount: 10
+          - Item: EP17_1_EVT02
+            Amount: 18
+          - Item: EP17_1_EVT39
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts critiques +{} %"
+        Values: [2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4]
+        Script: "bonus bCritAtkRate,{};"
+      - Runes: 3
+        Text: "Dégâts critiques +{} %"
+        Values: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+        Script: "bonus bCritAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Miguel_A
+      - Slot: 1
+        Item: Rt_Ep17_Miguel_2
+      - Slot: 2
+        Item: Perfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Miguel_C
+  - Id: 1260005
+    Name: "Intoxication magique"
+    Episode: 17
+    Runes:
+      - Id: 1263013
+      - Id: 1263014
+      - Id: 1263015
+      - Id: 1263016
+    Cost:
+      - Item: BarMealTicket
+        Amount: 850
+      - Item: Magical_Igni_Stone
+        Amount: 3
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 3
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: BarMealTicket
+            Amount: 10
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: BarMealTicket
+            Amount: 11
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: BarMealTicket
+            Amount: 12
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: BarMealTicket
+            Amount: 13
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: BarMealTicket
+            Amount: 14
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: BarMealTicket
+            Amount: 15
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 17
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 19
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 21
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 23
+          - Item: Magical_Igni_Stone
+            Amount: 2
+    Bonuses:
+      - Runes: 2
+        Text: "MATK +{}"
+        Values: [8, 8, 8, 9, 9, 9, 11, 11, 11, 12, 12]
+        Script: "bonus bMatk,{};"
+      - Runes: 3
+        Text: "Dégâts magiques +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bMagicAtkEle,Ele_All,{};"
+      - Runes: 4
+        Text: "Dégâts magiques +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bMagicAtkEle,Ele_All,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Overload_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep17_Overload_3
+      - Slot: 3
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Overload_C
+  - Id: 1260006
+    Name: "Administration des bains"
+    Episode: 17
+    Runes:
+      - Id: 1263023
+      - Id: 1263017
+      - Id: 1263021
+    Cost:
+      - Item: BarMealTicket
+        Amount: 850
+      - Item: Magical_Igni_Stone
+        Amount: 5
+      - Item: Imperfect_Rune
+        Amount: 175
+      - Item: Perfect_Rune
+        Amount: 2
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: BarMealTicket
+            Amount: 10
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: BarMealTicket
+            Amount: 11
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: BarMealTicket
+            Amount: 12
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: BarMealTicket
+            Amount: 13
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: BarMealTicket
+            Amount: 14
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: BarMealTicket
+            Amount: 15
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 17
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 19
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 21
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 23
+          - Item: Magical_Igni_Stone
+            Amount: 2
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les bêtes et les poissons +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddRace,RC_Brute,{}; bonus2 bMagicAddRace,RC_Brute,{}; bonus2 bAddRace,RC_Fish,{}; bonus2 bMagicAddRace,RC_Fish,{};"
+      - Runes: 3
+        Text: "Dégâts physiques et magiques contre les bêtes et les poissons +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddRace,RC_Brute,{}; bonus2 bMagicAddRace,RC_Brute,{}; bonus2 bAddRace,RC_Fish,{}; bonus2 bMagicAddRace,RC_Fish,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Bath_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Bath_C
+  - Id: 1260007
+    Name: "Administration du jardin"
+    Episode: 17
+    Runes:
+      - Id: 1263018
+      - Id: 1263027
+      - Id: 1263025
+      - Id: 1263026
+      - Id: 1263019
+      - Id: 1263020
+    Cost:
+      - Item: BarMealTicket
+        Amount: 850
+      - Item: Magical_Igni_Stone
+        Amount: 5
+      - Item: Imperfect_Rune
+        Amount: 175
+      - Item: Perfect_Rune
+        Amount: 2
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: BarMealTicket
+            Amount: 10
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: BarMealTicket
+            Amount: 11
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: BarMealTicket
+            Amount: 12
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: BarMealTicket
+            Amount: 13
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: BarMealTicket
+            Amount: 14
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: BarMealTicket
+            Amount: 15
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 17
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 19
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 21
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 23
+          - Item: Magical_Igni_Stone
+            Amount: 2
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les plantes et les insectes +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddRace,RC_Plant,{}; bonus2 bMagicAddRace,RC_Plant,{}; bonus2 bAddRace,RC_Insect,{}; bonus2 bMagicAddRace,RC_Insect,{};"
+      - Runes: 4
+        Text: "Dégâts physiques et magiques contre les plantes +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddRace,RC_Plant,{}; bonus2 bMagicAddRace,RC_Plant,{};"
+      - Runes: 4
+        Text: "Dégâts physiques et magiques contre les insectes +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bAddRace,RC_Insect,{}; bonus2 bMagicAddRace,RC_Insect,{};"
+      - Runes: 6
+        Text: "Dégâts subis des ennemis de tous les éléments -{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bSubDefEle,Ele_All,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Garden_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep17_Garden_3
+      - Slot: 3
+        Item: Imperfect_Rune
+      - Slot: 4
+        Item: Rt_Ep17_Garden_5
+      - Slot: 5
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Garden_C
+  - Id: 1260008
+    Name: "Administration de la serre"
+    Episode: 17
+    Runes:
+      - Id: 1263026
+      - Id: 1263027
+      - Id: 1263022
+      - Id: 1263024
+      - Id: 1263029
+    Cost:
+      - Item: BarMealTicket
+        Amount: 1250
+      - Item: Magical_Igni_Stone
+        Amount: 5
+      - Item: Imperfect_Rune
+        Amount: 175
+      - Item: Perfect_Rune
+        Amount: 3
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: BarMealTicket
+            Amount: 10
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: BarMealTicket
+            Amount: 11
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: BarMealTicket
+            Amount: 12
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: BarMealTicket
+            Amount: 13
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: BarMealTicket
+            Amount: 14
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: BarMealTicket
+            Amount: 15
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 17
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 19
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 21
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 23
+          - Item: Magical_Igni_Stone
+            Amount: 2
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les informes et les demi-humains +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddRace,RC_Formless,{}; bonus2 bMagicAddRace,RC_Formless,{}; bonus2 bAddRace,RC_DemiHuman,{}; bonus2 bMagicAddRace,RC_DemiHuman,{};"
+      - Runes: 3
+        Text: "Dégâts physiques et magiques contre les informes +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddRace,RC_Formless,{}; bonus2 bMagicAddRace,RC_Formless,{};"
+      - Runes: 3
+        Text: "Dégâts physiques et magiques contre les demi-humains +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bAddRace,RC_DemiHuman,{}; bonus2 bMagicAddRace,RC_DemiHuman,{};"
+      - Runes: 5
+        Text: "Dégâts physiques +{} %"
+        Values: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+        Script: "bonus2 bAddClass,Class_All,{};"
+      - Runes: 5
+        Text: "MATK +{} %"
+        Values: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+        Script: "bonus bMatkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Green_A
+      - Slot: 1
+        Item: Rt_Ep17_Green_2
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 3
+        Item: Rt_Ep17_Green_4
+      - Slot: 4
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Green_C
+  - Id: 1260009
+    Name: "Cause de la panne"
+    Episode: 17
+    Runes:
+      - Id: 1263028
+      - Id: 1263027
+      - Id: 1263020
+      - Id: 1263017
+    Cost:
+      - Item: BarMealTicket
+        Amount: 1500
+      - Item: Magical_Igni_Stone
+        Amount: 7
+      - Item: Imperfect_Rune
+        Amount: 200
+      - Item: Perfect_Rune
+        Amount: 3
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: BarMealTicket
+            Amount: 10
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: BarMealTicket
+            Amount: 11
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: BarMealTicket
+            Amount: 12
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: BarMealTicket
+            Amount: 13
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: BarMealTicket
+            Amount: 14
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: BarMealTicket
+            Amount: 15
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 17
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 19
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 21
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 23
+          - Item: Magical_Igni_Stone
+            Amount: 2
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques contre les grandes cibles +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]
+        Script: "bonus2 bAddSize,Size_Large,{};"
+      - Runes: 3
+        Text: "Dégâts physiques à distance +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bLongAtkRate,{};"
+      - Runes: 4
+        Text: "Dégâts physiques à distance +{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus bLongAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Malfun_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep17_Malfun_3
+      - Slot: 3
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Malfun_C
+  - Id: 1260010
+    Name: "Ailes"
+    Episode: 17
+    Runes:
+      - Id: 1263026
+      - Id: 1263018
+      - Id: 1263025
+      - Id: 1263007
+      - Id: 1263019
+    Cost:
+      - Item: BarMealTicket
+        Amount: 1500
+      - Item: Magical_Igni_Stone
+        Amount: 7
+      - Item: Imperfect_Rune
+        Amount: 200
+      - Item: Perfect_Rune
+        Amount: 3
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: BarMealTicket
+            Amount: 10
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: BarMealTicket
+            Amount: 11
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: BarMealTicket
+            Amount: 12
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: BarMealTicket
+            Amount: 13
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: BarMealTicket
+            Amount: 14
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: BarMealTicket
+            Amount: 15
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 17
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 19
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 21
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 23
+          - Item: Magical_Igni_Stone
+            Amount: 2
+    Bonuses:
+      - Runes: 2
+        Text: "ATK et MATK +{}"
+        Values: [0, 0, 0, 2, 2, 2, 3, 3, 3, 5, 5]
+        Script: "bonus bBaseAtk,{}; bonus bMatk,{};"
+      - Runes: 2
+        Text: "PV max et SP max +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bMaxHPrate,{}; bonus bMaxSPrate,{};"
+      - Runes: 4
+        Text: "PV max et SP max +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bMaxHPrate,{}; bonus bMaxSPrate,{};"
+      - Runes: 4
+        Text: "ATK et MATK +{}"
+        Values: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+        Script: "bonus bBaseAtk,{}; bonus bMatk,{};"
+      - Runes: 5
+        Text: "PV max et SP max +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bMaxHPrate,{}; bonus bMaxSPrate,{};"
+      - Runes: 5
+        Text: "ATK et MATK +{}"
+        Values: [23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23]
+        Script: "bonus bBaseAtk,{}; bonus bMatk,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Wing_A
+      - Slot: 1
+        Item: Rt_Ep17_Wing_2
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 3
+        Item: Rt_Ep17_Wing_4
+      - Slot: 4
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Wing_C
+  - Id: 1260011
+    Name: "Symptômes d'intoxication"
+    Episode: 17
+    Runes:
+      - Id: 1263006
+      - Id: 1263014
+      - Id: 1263008
+      - Id: 1263011
+      - Id: 1263016
+    Cost:
+      - Item: BarMealTicket
+        Amount: 1350
+      - Item: Magical_Igni_Stone
+        Amount: 10
+      - Item: Imperfect_Rune
+        Amount: 300
+      - Item: Perfect_Rune
+        Amount: 5
+      - Item: EP17_1_EVT02
+        Amount: 150
+      - Item: EP17_1_EVT39
+        Amount: 100
+      - Item: EP17_1_EVT01
+        Amount: 30
+    Levels:
+      - Level: 1
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: BarMealTicket
+            Amount: 10
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 2
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: BarMealTicket
+            Amount: 11
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 3
+        Rate: 30000
+        RateGain: 12000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: BarMealTicket
+            Amount: 12
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 4
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: BarMealTicket
+            Amount: 13
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 5
+        Rate: 27000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: BarMealTicket
+            Amount: 14
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 6
+        Rate: 24000
+        RateGain: 9600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: BarMealTicket
+            Amount: 15
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 7
+        Rate: 21000
+        RateGain: 8400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 17
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 8
+        Rate: 18000
+        RateGain: 7200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 19
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 9
+        Rate: 15000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 21
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 10
+        Rate: 12000
+        RateGain: 4800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 23
+          - Item: Magical_Igni_Stone
+            Amount: 2
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les cibles d'ombre +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddEle,Ele_Dark,{}; bonus2 bMagicAddEle,Ele_Dark,{};"
+      - Runes: 4
+        Text: "Dégâts physiques et magiques contre les cibles d'ombre +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bAddEle,Ele_Dark,{}; bonus2 bMagicAddEle,Ele_Dark,{};"
+      - Runes: 5
+        Text: "À +10, une attaque physique a 2 % de chances de rendre 1 % de ses dégâts en PV"
+        Values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+        Script: "if ({}) bonus2 bHPDrainRate,20,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Harmful_A
+      - Slot: 1
+        Item: Rt_Ep17_Harmful_2
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 3
+        Item: Rt_Ep17_Harmful_4
+      - Slot: 4
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Harmful_C
+  - Id: 1260012
+    Name: "Les plus forts"
+    Episode: 17
+    Runes:
+      - Id: 1263012
+      - Id: 1263030
+      - Id: 1263009
+      - Id: 1263013
+      - Id: 1263028
+      - Id: 1263029
+    Cost:
+      - Item: BarMealTicket
+        Amount: 1550
+      - Item: Magical_Igni_Stone
+        Amount: 10
+      - Item: Imperfect_Rune
+        Amount: 350
+      - Item: Perfect_Rune
+        Amount: 5
+      - Item: EP17_1_EVT02
+        Amount: 175
+      - Item: EP17_1_EVT39
+        Amount: 125
+      - Item: EP17_1_EVT01
+        Amount: 45
+    Levels:
+      - Level: 1
+        Rate: 24000
+        RateGain: 9000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: BarMealTicket
+            Amount: 10
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 2
+        Rate: 24000
+        RateGain: 9000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: BarMealTicket
+            Amount: 11
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 3
+        Rate: 24000
+        RateGain: 9000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: BarMealTicket
+            Amount: 12
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 4
+        Rate: 21000
+        RateGain: 7500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: BarMealTicket
+            Amount: 13
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 5
+        Rate: 21000
+        RateGain: 7500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: BarMealTicket
+            Amount: 14
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 6
+        Rate: 18000
+        RateGain: 6000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: BarMealTicket
+            Amount: 15
+          - Item: Magical_Igni_Stone
+            Amount: 1
+      - Level: 7
+        Rate: 15000
+        RateGain: 4500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 44
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 17
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 8
+        Rate: 12000
+        RateGain: 3000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 48
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 19
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 9
+        Rate: 9000
+        RateGain: 2700
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 52
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 21
+          - Item: Magical_Igni_Stone
+            Amount: 2
+      - Level: 10
+        Rate: 6000
+        RateGain: 2400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 56
+          - Item: Perfect_Rune
+            Amount: 1
+          - Item: BarMealTicket
+            Amount: 23
+          - Item: Magical_Igni_Stone
+            Amount: 2
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les demi-humains +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]
+        Script: "bonus2 bAddRace,RC_DemiHuman,{}; bonus2 bMagicAddRace,RC_DemiHuman,{};"
+      - Runes: 4
+        Text: "Dégâts physiques et magiques contre les demi-humains +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddRace,RC_DemiHuman,{}; bonus2 bMagicAddRace,RC_DemiHuman,{};"
+      - Runes: 6
+        Text: "À +10, une attaque physique a 1 % de chances de rendre 1 % de ses dégâts en SP"
+        Values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+        Script: "if ({}) bonus2 bSPDrainRate,10,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep17_Boss_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep17_Boss_3
+      - Slot: 3
+        Item: Perfect_Rune
+      - Slot: 4
+        Item: Rt_Ep17_Boss_5
+      - Slot: 5
+        Item: Perfect_Rune
+      - Slot: 6
+        Item: Rt_Ep17_Boss_C
+  - Id: 1260014
+    Name: "Grey Wolf"
+    Episode: 18
+    Runes:
+      - Id: 1263035
+      - Id: 1263036
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 650
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les monstres de l'épisode 18 +{} %"
+        Values: [5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7]
+        Script: "bonus2 bAddRace2,RC2_EP18,{}; bonus2 bMagicAddRace2,RC2_EP18,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Armor_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep18_Armor_C
+  - Id: 1260015
+    Name: "Faux guerrier"
+    Episode: 18
+    Runes:
+      - Id: 1263037
+      - Id: 1263038
+      - Id: 1263044
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 950
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques de mêlée +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bShortAtkRate,{};"
+      - Runes: 3
+        Text: "Dégâts physiques de mêlée +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bShortAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Melee_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep18_Melee_C
+  - Id: 1260016
+    Name: "Faux mage"
+    Episode: 18
+    Runes:
+      - Id: 1263040
+      - Id: 1263041
+      - Id: 1263045
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 950
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts magiques +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bMagicAtkEle,Ele_All,{};"
+      - Runes: 3
+        Text: "Dégâts magiques +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bMagicAtkEle,Ele_All,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Magic_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep18_Magic_C
+  - Id: 1260017
+    Name: "Faux tireur"
+    Episode: 18
+    Runes:
+      - Id: 1263039
+      - Id: 1263043
+      - Id: 1263042
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 950
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques à distance +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bLongAtkRate,{};"
+      - Runes: 3
+        Text: "Dégâts physiques à distance +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bLongAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Range_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep18_Range_C
+  - Id: 1260018
+    Name: "Forêt grise"
+    Episode: 18
+    Runes:
+      - Id: 1263049
+      - Id: 1263048
+      - Id: 1263047
+      - Id: 1263046
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 750
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts critiques +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bCritAtkRate,{};"
+      - Runes: 3
+        Text: "Critique +{}"
+        Values: [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3]
+        Script: "bonus bCritical,{};"
+      - Runes: 4
+        Text: "Dégâts critiques +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bCritAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Field_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep18_Field_3
+      - Slot: 3
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep18_Field_C
+  - Id: 1260019
+    Name: "Zone de lave"
+    Episode: 18
+    Runes:
+      - Id: 1263046
+      - Id: 1263050
+      - Id: 1263051
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 850
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts magiques d'ombre +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bMagicAtkEle,Ele_Dark,{};"
+      - Runes: 3
+        Text: "Dégâts magiques de terre +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bMagicAtkEle,Ele_Earth,{};"
+      - Runes: 3
+        Text: "Dégâts magiques de feu +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3]
+        Script: "bonus2 bMagicAtkEle,Ele_Fire,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Lava_A
+      - Slot: 1
+        Item: Rt_Ep18_Lava_2
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep18_Lava_C
+  - Id: 1260020
+    Name: "Lande cendrée"
+    Episode: 18
+    Runes:
+      - Id: 1263047
+      - Id: 1263049
+      - Id: 1263046
+      - Id: 1263048
+      - Id: 1263050
+      - Id: 1263051
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 650
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "ATK et MATK +{}"
+        Values: [5, 5, 5, 7, 7, 7, 8, 8, 8, 10, 10]
+        Script: "bonus bBaseAtk,{}; bonus bMatk,{};"
+      - Runes: 4
+        Text: "Incantation variable -{} %"
+        Values: [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]
+        Script: "bonus bVariableCastrate,-{};"
+      - Runes: 4
+        Text: "Vitesse d'attaque +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]
+        Script: "bonus bAspdRate,{};"
+      - Runes: 6
+        Text: "PV max et SP max +{} %"
+        Values: [1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3]
+        Script: "bonus bMaxHPrate,{}; bonus bMaxSPrate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Total_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep18_Total_3
+      - Slot: 3
+        Item: Imperfect_Rune
+      - Slot: 4
+        Item: Imperfect_Rune
+      - Slot: 5
+        Item: Rt_Ep18_Total_6
+      - Slot: 6
+        Item: Rt_Ep18_Total_C
+  - Id: 1260021
+    Name: "Croc ardent"
+    Episode: 18
+    Runes:
+      - Id: 1263051
+      - Id: 1263052
+      - Id: 1263050
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 1250
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Un coup reçu a 2 % de chances de rendre {} SP par seconde pendant 4 secondes"
+        Values: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+        Script: "autobonus2 \"{ bonus2 bSPRegenRate,{},1000; }\",20,4000,BF_WEAPON|BF_MAGIC;"
+      - Runes: 3
+        Text: "Coût en SP des compétences -{} %"
+        Values: [3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6]
+        Script: "bonus bUseSPrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Fang_A
+      - Slot: 1
+        Item: Perfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep18_Fang_C
+  - Id: 1260022
+    Name: "Demi-dieu"
+    Episode: 18
+    Runes:
+      - Id: 1263053
+      - Id: 1263048
+      - Id: 1263049
+    Cost:
+      - Item: Ep18_Amethyst_Fragment
+        Amount: 1250
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 2
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 7
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 8
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 9
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 10
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 11
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 24
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 12
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 26
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 14
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 16
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 30
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 18
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 33
+          - Item: Ep18_Amethyst_Fragment
+            Amount: 20
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les boss +{} %"
+        Values: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+        Script: "bonus2 bAddClass,Class_Boss,{}; bonus2 bMagicAddClass,Class_Boss,{};"
+      - Runes: 3
+        Text: "Dégâts physiques et magiques contre les boss +{} %"
+        Values: [8, 8, 8, 9, 9, 9, 11, 11, 11, 12, 12]
+        Script: "bonus2 bAddClass,Class_Boss,{}; bonus2 bMagicAddClass,Class_Boss,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep18_Demi_A
+      - Slot: 1
+        Item: Rt_Ep18_Demi_2
+      - Slot: 2
+        Item: Perfect_Rune
+      - Slot: 6
+        Item: Rt_Ep18_Demi_C
+  - Id: 1260023
+    Name: "Équipement Snow Flower"
+    Episode: 19
+    Runes:
+      - Id: 1263054
+      - Id: 1263055
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 750
+      - Item: Imperfect_Rune
+        Amount: 125
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep19_Snow_Flower
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep19_Snow_Flower
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep19_Snow_Flower
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les monstres de l'épisode 19 +{} %"
+        Values: [5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7]
+        Script: "bonus2 bAddRace2,RC2_EP19,{}; bonus2 bMagicAddRace2,RC2_EP19,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_SnowFlower_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep19_SnowFlower_C
+  - Id: 1260024
+    Name: "Armes Glacier"
+    Episode: 19
+    Runes:
+      - Id: 1263056
+      - Id: 1263057
+      - Id: 1263058
+      - Id: 1263059
+      - Id: 1263060
+      - Id: 1263061
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 450
+      - Item: Imperfect_Rune
+        Amount: 75
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep19_Snow_Flower
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep19_Snow_Flower
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep19_Snow_Flower
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "ATK et MATK +{}"
+        Values: [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18]
+        Script: "bonus bBaseAtk,{}; bonus bMatk,{};"
+      - Runes: 4
+        Text: "Dégâts physiques et magiques +{} %"
+        Values: [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bAddClass,Class_All,{}; bonus2 bMagicAddClass,Class_All,{};"
+      - Runes: 6
+        Text: "Dégâts physiques de mêlée et à distance +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bShortAtkRate,{}; bonus bLongAtkRate,{};"
+      - Runes: 6
+        Text: "Dégâts magiques +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bMagicAtkEle,Ele_All,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_Glacier_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep19_Glacier_3
+      - Slot: 3
+        Item: Imperfect_Rune
+      - Slot: 4
+        Item: Rt_Ep19_Glacier_5
+      - Slot: 5
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep19_Glacier_C
+  - Id: 1260025
+    Name: "Ultra Limacina"
+    Episode: 19
+    Runes:
+      - Id: 1263062
+      - Id: 1263065
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 1550
+      - Item: Imperfect_Rune
+        Amount: 200
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 2
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 3
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 4
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 5
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 6
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+      - Level: 7
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: Ep19_Snow_Flower
+            Amount: 10
+      - Level: 8
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: Ep19_Snow_Flower
+            Amount: 11
+      - Level: 9
+        Rate: 13500
+        RateGain: 8100
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: Ep19_Snow_Flower
+            Amount: 12
+      - Level: 10
+        Rate: 9000
+        RateGain: 5400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 43
+          - Item: Ep19_Snow_Flower
+            Amount: 13
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques subis -{} %"
+        Values: [5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+        Script: "bonus3 bSubRace,RC_All,{},BF_WEAPON; bonus3 bSubRace,RC_All,{},BF_MAGIC;"
+      - Runes: 2
+        Text: "INT et VIT +{}"
+        Values: [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3]
+        Script: "bonus bInt,{}; bonus bVit,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_Ulrali_A
+      - Slot: 1
+        Item: Perfect_Rune
+      - Slot: 6
+        Item: Rt_Ep19_Ulrali_C
+  - Id: 1260026
+    Name: "Syncytium"
+    Episode: 19
+    Runes:
+      - Id: 1263063
+      - Id: 1263070
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 1550
+      - Item: Imperfect_Rune
+        Amount: 200
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 2
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 3
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 4
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 5
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 28
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 6
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 31
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+      - Level: 7
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 34
+          - Item: Ep19_Snow_Flower
+            Amount: 10
+      - Level: 8
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 37
+          - Item: Ep19_Snow_Flower
+            Amount: 11
+      - Level: 9
+        Rate: 13500
+        RateGain: 8100
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 40
+          - Item: Ep19_Snow_Flower
+            Amount: 12
+      - Level: 10
+        Rate: 9000
+        RateGain: 5400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 43
+          - Item: Ep19_Snow_Flower
+            Amount: 13
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts magiques +{} %"
+        Values: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+        Script: "bonus2 bMagicAddClass,Class_All,{};"
+      - Runes: 2
+        Text: "Résistance à tous les éléments {} %"
+        Values: [-7, -7, -7, -6, -6, -6, -4, -4, -4, -3, -3]
+        Script: "bonus2 bSubEle,Ele_All,{};"
+      - Runes: 2
+        Text: "Dégâts magiques de poison et de fantôme +{} %"
+        Values: [0, 0, 0, 2, 2, 2, 4, 4, 4, 6, 6]
+        Script: "bonus2 bMagicAtkEle,Ele_Poison,{}; bonus2 bMagicAtkEle,Ele_Ghost,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_Juncea_A
+      - Slot: 1
+        Item: Perfect_Rune
+      - Slot: 6
+        Item: Rt_Ep19_Juncea_C
+  - Id: 1260027
+    Name: "Champ de neige"
+    Episode: 19
+    Runes:
+      - Id: 1263064
+      - Id: 1263065
+      - Id: 1263066
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 850
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep19_Snow_Flower
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep19_Snow_Flower
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep19_Snow_Flower
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddClass,Class_All,{};"
+      - Runes: 2
+        Text: "Coût en SP des compétences +{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus bUseSPrate,{};"
+      - Runes: 2
+        Text: "Dégâts physiques à distance +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]
+        Script: "bonus bLongAtkRate,{};"
+      - Runes: 3
+        Text: "Dégâts physiques à distance +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bLongAtkRate,{};"
+      - Runes: 3
+        Text: "Coût en SP des compétences -{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus bUseSPrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_snowfield_A
+      - Slot: 1
+        Item: Rt_Ep19_snowfield_2
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep19_snowfield_C
+  - Id: 1260028
+    Name: "Famille"
+    Episode: 19
+    Runes:
+      - Id: 1263066
+      - Id: 1263067
+      - Id: 1263068
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 850
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep19_Snow_Flower
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep19_Snow_Flower
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep19_Snow_Flower
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "PV max et SP max +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bMaxHPrate,{}; bonus bMaxSPrate,{};"
+      - Runes: 3
+        Text: "PV max et SP max +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bMaxHPrate,{}; bonus bMaxSPrate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_Family_A
+      - Slot: 1
+        Item: Rt_Ep19_Family_2
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep19_Family_C
+  - Id: 1260029
+    Name: "Corps étranger"
+    Episode: 19
+    Runes:
+      - Id: 1263064
+      - Id: 1263065
+      - Id: 1263069
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 850
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep19_Snow_Flower
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep19_Snow_Flower
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep19_Snow_Flower
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Critique {}"
+        Values: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        Script: "bonus bCritical,{};"
+      - Runes: 2
+        Text: "Dégâts critiques {} %"
+        Values: [-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2]
+        Script: "bonus bCritAtkRate,{};"
+      - Runes: 3
+        Text: "Critique +{}"
+        Values: [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3]
+        Script: "bonus bCritical,{};"
+      - Runes: 3
+        Text: "Dégâts critiques +{} %"
+        Values: [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4]
+        Script: "bonus bCritAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_Irritation_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep19_Irritation_C
+  - Id: 1260030
+    Name: "Demi-sous-sol"
+    Episode: 19
+    Runes:
+      - Id: 1263067
+      - Id: 1263068
+      - Id: 1263070
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 850
+      - Item: Imperfect_Rune
+        Amount: 150
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep19_Snow_Flower
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep19_Snow_Flower
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep19_Snow_Flower
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts magiques +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bMagicAddClass,Class_All,{};"
+      - Runes: 2
+        Text: "Coût en SP des compétences +{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus bUseSPrate,{};"
+      - Runes: 2
+        Text: "Dégâts magiques d'eau, de poison, d'ombre et de fantôme +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bMagicAtkEle,Ele_Water,{}; bonus2 bMagicAtkEle,Ele_Poison,{}; bonus2 bMagicAtkEle,Ele_Dark,{}; bonus2 bMagicAtkEle,Ele_Ghost,{};"
+      - Runes: 3
+        Text: "Dégâts magiques d'eau, de poison, d'ombre et de fantôme +{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus2 bMagicAtkEle,Ele_Water,{}; bonus2 bMagicAtkEle,Ele_Poison,{}; bonus2 bMagicAtkEle,Ele_Dark,{}; bonus2 bMagicAtkEle,Ele_Ghost,{};"
+      - Runes: 3
+        Text: "Coût en SP des compétences -{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus bUseSPrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_Basement_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep19_Basement_C
+  - Id: 1260031
+    Name: "Rgan"
+    Episode: 19
+    Runes:
+      - Id: 1263070
+      - Id: 1263068
+      - Id: 1263069
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 1050
+      - Item: Imperfect_Rune
+        Amount: 175
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep19_Snow_Flower
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep19_Snow_Flower
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep19_Snow_Flower
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddClass,Class_All,{};"
+      - Runes: 2
+        Text: "Coût en SP des compétences +{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus bUseSPrate,{};"
+      - Runes: 2
+        Text: "Dégâts physiques de mêlée +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]
+        Script: "bonus bShortAtkRate,{};"
+      - Runes: 3
+        Text: "Dégâts physiques de mêlée +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bShortAtkRate,{};"
+      - Runes: 3
+        Text: "Coût en SP des compétences -{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus bUseSPrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_Rgan_A
+      - Slot: 1
+        Item: Rt_Ep19_Rgan_2
+      - Slot: 2
+        Item: Blacksmith_Blessing
+      - Slot: 6
+        Item: Rt_Ep19_Rgan_C
+  - Id: 1260032
+    Name: "Collecteur de Rabre"
+    Episode: 19
+    Runes:
+      - Id: 1263065
+      - Id: 1263064
+      - Id: 1263067
+      - Id: 1263066
+    Cost:
+      - Item: Ep19_Snow_Flower
+        Amount: 450
+      - Item: Imperfect_Rune
+        Amount: 75
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep19_Snow_Flower
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep19_Snow_Flower
+            Amount: 4
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 19
+          - Item: Ep19_Snow_Flower
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep19_Snow_Flower
+            Amount: 6
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 23
+          - Item: Ep19_Snow_Flower
+            Amount: 7
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 25
+          - Item: Ep19_Snow_Flower
+            Amount: 8
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 27
+          - Item: Ep19_Snow_Flower
+            Amount: 9
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les plantes +{} %"
+        Values: [3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 6]
+        Script: "bonus2 bAddRace,RC_Plant,{}; bonus2 bMagicAddRace,RC_Plant,{};"
+      - Runes: 3
+        Text: "Dégâts physiques et magiques contre les poissons +{} %"
+        Values: [3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 6]
+        Script: "bonus2 bAddRace,RC_Fish,{}; bonus2 bMagicAddRace,RC_Fish,{};"
+      - Runes: 4
+        Text: "Dégâts physiques et magiques contre les insectes +{} %"
+        Values: [3, 3, 3, 3, 3, 5, 5, 5, 5, 5, 6]
+        Script: "bonus2 bAddRace,RC_Insect,{}; bonus2 bMagicAddRace,RC_Insect,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep19_Rabre_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep19_Rabre_3
+      - Slot: 3
+        Item: Blacksmith_Blessing
+      - Slot: 6
+        Item: Rt_Ep19_Rabre_C
+  - Id: 1260037
+    Name: "Glacier"
+    Episode: 20
+    Runes:
+      - Id: 1263080
+      - Id: 1263081
+      - Id: 1263082
+    Cost:
+      - Item: Ep20_Cat_Whiskers
+        Amount: 100
+      - Item: Imperfect_Rune
+        Amount: 100
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques et magiques contre les monstres de l'épisode 20 +{} %"
+        Values: [0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2]
+        Script: "bonus2 bAddRace2,RC2_EP20,{}; bonus2 bMagicAddRace2,RC2_EP20,{};"
+      - Runes: 3
+        Text: "Dégâts physiques et magiques contre les monstres de l'épisode 20 +{} %"
+        Values: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+        Script: "bonus2 bAddRace2,RC2_EP20,{}; bonus2 bMagicAddRace2,RC2_EP20,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep20_Glacier_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Imperfect_Rune
+      - Slot: 6
+        Item: Rt_Ep20_Glacier_C
+  - Id: 1260038
+    Name: "Nettoyage du sanctuaire"
+    Episode: 20
+    Runes:
+      - Id: 1263089
+      - Id: 1263091
+      - Id: 1263088
+    Cost:
+      - Item: Ep20_Cat_Whiskers
+        Amount: 350
+      - Item: Imperfect_Rune
+        Amount: 250
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 2
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 3
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 4
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 5
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 6
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 7
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 8
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 9
+        Rate: 13500
+        RateGain: 8100
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+      - Level: 10
+        Rate: 9000
+        RateGain: 5400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+    Bonuses:
+      - Runes: 2
+        Text: "PV max +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bMaxHPrate,{};"
+      - Runes: 2
+        Text: "STR et DEX +{}"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bStr,{}; bonus bDex,{};"
+      - Runes: 2
+        Text: "PV max et SP max +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bMaxHPrate,{}; bonus bMaxSPrate,{};"
+      - Runes: 3
+        Text: "PV max +{} %"
+        Values: [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+        Script: "bonus bMaxHPrate,{};"
+      - Runes: 3
+        Text: "STR et DEX +{}"
+        Values: [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+        Script: "bonus bStr,{}; bonus bDex,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep20_Sanctuary_A
+      - Slot: 1
+        Item: Rt_Ep20_Sanctuary_2
+      - Slot: 2
+        Item: Perfect_Rune
+      - Slot: 6
+        Item: Rt_Ep20_Sanctuary_C
+  - Id: 1260039
+    Name: "Prédateur"
+    Episode: 20
+    Runes:
+      - Id: 1263087
+      - Id: 1263092
+    Cost:
+      - Item: Ep20_Cat_Whiskers
+        Amount: 350
+      - Item: Imperfect_Rune
+        Amount: 300
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 2
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 3
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 4
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 5
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 6
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 7
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 8
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 9
+        Rate: 13500
+        RateGain: 8100
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+      - Level: 10
+        Rate: 9000
+        RateGain: 5400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques +{} %"
+        Values: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+        Script: "bonus2 bAddClass,Class_All,{};"
+      - Runes: 2
+        Text: "Résistance à tous les éléments {} %"
+        Values: [-7, -7, -7, -6, -6, -6, -5, -5, -5, -4, -4]
+        Script: "bonus2 bSubEle,Ele_All,{};"
+      - Runes: 2
+        Text: "Dégâts physiques de mêlée et à distance +{} %"
+        Values: [0, 0, 0, 2, 2, 2, 4, 4, 4, 6, 6]
+        Script: "bonus bShortAtkRate,{}; bonus bLongAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep20_Predator_A
+      - Slot: 1
+        Item: Perfect_Rune
+      - Slot: 6
+        Item: Rt_Ep20_Predator_C
+  - Id: 1260040
+    Name: "Gardiens"
+    Episode: 20
+    Runes:
+      - Id: 1263086
+      - Id: 1263090
+      - Id: 1263089
+    Cost:
+      - Item: Ep20_Cat_Whiskers
+        Amount: 150
+      - Item: Imperfect_Rune
+        Amount: 100
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+    Bonuses:
+      - Runes: 2
+        Text: "Incantation variable -{} %"
+        Values: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5]
+        Script: "bonus bVariableCastrate,-{};"
+      - Runes: 2
+        Text: "Dégâts physiques +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bAddClass,Class_All,{};"
+      - Runes: 3
+        Text: "Dégâts physiques de mêlée et à distance +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bShortAtkRate,{}; bonus bLongAtkRate,{};"
+      - Runes: 3
+        Text: "Coût en SP des compétences -{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bUseSPrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep20_Guardian_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Rt_Ep20_Guardian_3
+      - Slot: 6
+        Item: Rt_Ep20_Guardian_C
+  - Id: 1260041
+    Name: "Escargot angélique"
+    Episode: 20
+    Runes:
+      - Id: 1263085
+      - Id: 1263087
+      - Id: 1263088
+    Cost:
+      - Item: Ep20_Cat_Whiskers
+        Amount: 300
+      - Item: Imperfect_Rune
+        Amount: 250
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 2
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 3
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 4
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 5
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 6
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 7
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 8
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 9
+        Rate: 13500
+        RateGain: 8100
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+      - Level: 10
+        Rate: 9000
+        RateGain: 5400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+    Bonuses:
+      - Runes: 2
+        Text: "PV max +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bMaxHPrate,{};"
+      - Runes: 2
+        Text: "INT et DEX +{}"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bInt,{}; bonus bDex,{};"
+      - Runes: 2
+        Text: "PV max et SP max +{} %"
+        Values: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+        Script: "bonus bMaxHPrate,{}; bonus bMaxSPrate,{};"
+      - Runes: 3
+        Text: "PV max +{} %"
+        Values: [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+        Script: "bonus bMaxHPrate,{};"
+      - Runes: 3
+        Text: "INT et DEX +{}"
+        Values: [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+        Script: "bonus bInt,{}; bonus bDex,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep20_Sangel_A
+      - Slot: 1
+        Item: Rt_Ep20_Sangel_2
+      - Slot: 2
+        Item: Perfect_Rune
+      - Slot: 6
+        Item: Rt_Ep20_Sangel_C
+  - Id: 1260042
+    Name: "Quotidien du glacier"
+    Episode: 20
+    Runes:
+      - Id: 1263083
+      - Id: 1263084
+      - Id: 1263086
+    Cost:
+      - Item: Ep20_Cat_Whiskers
+        Amount: 150
+      - Item: Imperfect_Rune
+        Amount: 100
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+    Bonuses:
+      - Runes: 2
+        Text: "Incantation variable -{} %"
+        Values: [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5]
+        Script: "bonus bVariableCastrate,-{};"
+      - Runes: 2
+        Text: "Dégâts magiques +{} %"
+        Values: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        Script: "bonus2 bMagicAddClass,Class_All,{};"
+      - Runes: 3
+        Text: "Dégâts magiques de feu, vent, sacré et neutres +{} %"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus2 bMagicAtkEle,Ele_Fire,{}; bonus2 bMagicAtkEle,Ele_Wind,{}; bonus2 bMagicAtkEle,Ele_Holy,{}; bonus2 bMagicAtkEle,Ele_Neutral,{};"
+      - Runes: 3
+        Text: "Coût en SP des compétences -{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bUseSPrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep20_Day_A
+      - Slot: 1
+        Item: Imperfect_Rune
+      - Slot: 2
+        Item: Cubic_Dia
+      - Slot: 6
+        Item: Rt_Ep20_Day_C
+  - Id: 1260043
+    Name: "Quille"
+    Episode: 20
+    Runes:
+      - Id: 1263086
+      - Id: 1263090
+      - Id: 1263083
+      - Id: 1263088
+    Cost:
+      - Item: Ep20_Cat_Whiskers
+        Amount: 200
+      - Item: Imperfect_Rune
+        Amount: 100
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 2
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 3
+        Rate: 45000
+        RateGain: 27000
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 4
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 15
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 5
+        Rate: 40500
+        RateGain: 24300
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 6
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 7
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 8
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 16
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 9
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 10
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 17
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+    Bonuses:
+      - Runes: 2
+        Text: "Critique +{}"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bCritical,{};"
+      - Runes: 2
+        Text: "Dégâts critiques +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bCritAtkRate,{};"
+      - Runes: 4
+        Text: "Critique +{}"
+        Values: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        Script: "bonus bCritical,{};"
+      - Runes: 4
+        Text: "Dégâts critiques +{} %"
+        Values: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+        Script: "bonus bCritAtkRate,{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep20_Retire_A
+      - Slot: 1
+        Item: Rt_Ep20_Retire_2
+      - Slot: 2
+        Item: Blacksmith_Blessing
+      - Slot: 3
+        Item: Rt_Ep20_Retire_4
+      - Slot: 6
+        Item: Rt_Ep20_Retire_C
+  - Id: 1260044
+    Name: "Racines"
+    Episode: 20
+    Runes:
+      - Id: 1263083
+      - Id: 1263084
+      - Id: 1263085
+      - Id: 1263089
+      - Id: 1263090
+    Cost:
+      - Item: Ep20_Cat_Whiskers
+        Amount: 200
+      - Item: Imperfect_Rune
+        Amount: 100
+      - Item: Perfect_Rune
+        Amount: 1
+    Levels:
+      - Level: 1
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 2
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 3
+        Rate: 36000
+        RateGain: 21600
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 4
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 20
+          - Item: Ep20_Cat_Whiskers
+            Amount: 3
+      - Level: 5
+        Rate: 31500
+        RateGain: 18900
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 6
+        Rate: 27000
+        RateGain: 16200
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 7
+        Rate: 22500
+        RateGain: 13500
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 8
+        Rate: 18000
+        RateGain: 10800
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 21
+          - Item: Ep20_Cat_Whiskers
+            Amount: 5
+      - Level: 9
+        Rate: 13500
+        RateGain: 8100
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+      - Level: 10
+        Rate: 9000
+        RateGain: 5400
+        Cost:
+          - Item: Imperfect_Rune
+            Amount: 22
+          - Item: Ep20_Cat_Whiskers
+            Amount: 6
+    Bonuses:
+      - Runes: 2
+        Text: "Dégâts physiques de mêlée et à distance +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus bShortAtkRate,{}; bonus bLongAtkRate,{};"
+      - Runes: 2
+        Text: "Dégâts magiques +{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        Script: "bonus2 bMagicAtkEle,Ele_All,{};"
+      - Runes: 4
+        Text: "Dégâts physiques et magiques subis -{} %"
+        Values: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3]
+        Script: "bonus3 bSubRace,RC_All,{},BF_WEAPON; bonus3 bSubRace,RC_All,{},BF_MAGIC;"
+      - Runes: 5
+        Text: "Délai après compétence -{} %"
+        Values: [3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4]
+        Script: "bonus bDelayrate,-{};"
+    Rewards:
+      - Slot: 0
+        Item: Rt_Ep20_Roots_A
+      - Slot: 1
+        Item: Perfect_Rune
+      - Slot: 2
+        Item: Rt_Ep20_Roots_3
+      - Slot: 3
+        Item: Blacksmith_Blessing
+      - Slot: 4
+        Item: Rt_Ep20_Roots_5
+      - Slot: 6
+        Item: Rt_Ep20_Roots_C
   - Id: 1260048
     Name: "Gaebolg"
     Episode: 21

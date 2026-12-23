@@ -51,6 +51,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Fish
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 2
     WalkSpeed: 175
@@ -90,6 +92,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Fish
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 200
@@ -129,6 +133,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Plant
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 2
     WalkSpeed: 150
@@ -168,6 +174,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Fish
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 1
     WalkSpeed: 200
@@ -207,6 +215,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Plant
+    RaceGroups:
+      Ep19: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 125
@@ -246,6 +256,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Insect
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 1
     WalkSpeed: 100
@@ -287,6 +299,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Poison
     ElementLevel: 1
     WalkSpeed: 150
@@ -324,6 +338,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Earth
     ElementLevel: 2
     WalkSpeed: 200
@@ -363,6 +379,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Neutral
     ElementLevel: 3
     WalkSpeed: 125
@@ -402,6 +420,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 150
@@ -441,6 +461,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 150
@@ -468,6 +490,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Neutral
     ElementLevel: 3
     WalkSpeed: 150
@@ -519,6 +543,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Demihuman
+    RaceGroups:
+      Ep19: true
     Element: Poison
     ElementLevel: 4
     WalkSpeed: 150
@@ -551,6 +577,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Poison
     ElementLevel: 4
     WalkSpeed: 150
@@ -604,6 +632,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Earth
     ElementLevel: 1
     WalkSpeed: 150
@@ -631,6 +661,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 150
@@ -658,6 +690,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep19: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 150
@@ -687,6 +721,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Fish
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 150
@@ -744,6 +780,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Poison
     ElementLevel: 3
     WalkSpeed: 150
@@ -785,6 +823,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Wind
     ElementLevel: 3
     WalkSpeed: 150
@@ -826,6 +866,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Plant
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 150
@@ -865,6 +907,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Fish
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 200
@@ -904,6 +948,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Insect
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 3
     WalkSpeed: 100
@@ -947,6 +993,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Insect
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 2
     WalkSpeed: 100
@@ -988,6 +1036,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Fish
+    RaceGroups:
+      Ep19: true
     Element: Dark
     ElementLevel: 3
     WalkSpeed: 150
@@ -1029,6 +1079,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Fish
+    RaceGroups:
+      Ep19: true
     Element: Earth
     ElementLevel: 3
     WalkSpeed: 125
@@ -1068,6 +1120,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 150
@@ -1099,6 +1153,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Fish
+    RaceGroups:
+      Ep19: true
     Element: Water
     ElementLevel: 2
     WalkSpeed: 175
@@ -1126,6 +1182,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Earth
     ElementLevel: 2
     WalkSpeed: 150
@@ -1155,6 +1213,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep19: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 200
@@ -1198,6 +1258,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Earth
     ElementLevel: 3
     WalkSpeed: 175
@@ -1237,6 +1299,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep19: true
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 175

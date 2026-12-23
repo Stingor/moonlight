@@ -3560,6 +3560,9 @@
 	export_constant(RC2_DESTROYED_VALKYRIE_REALM);
 	export_constant(RC2_ENCROACHED_GEPHENIA);
 	export_constant(RC2_EP21);
+	export_constant(RC2_EP18);
+	export_constant(RC2_EP19);
+	export_constant(RC2_EP20);
 	export_deprecated_constant(RC2_MAX);	// Mar. 2025
 
 	/* monster ai */

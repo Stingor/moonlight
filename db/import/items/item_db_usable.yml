@@ -13359,3 +13359,1812 @@ Body:
       NoAuction: true
     Script: |
       getgroupitem(IG_RT_EP21_TAN_C);
+  # Tablettes de runes, episodes 17 a 20 : les boites de recompense.
+  - Id: 102767
+    AegisName: R_Ep17_Album
+    Name: Episode 17-18 Card Album
+    Type: Usable
+    Flags:
+      Container: true
+    Script: |
+      getgroupitem(IG_R_EP17_ALBUM);
+  - Id: 102813
+    AegisName: R_Ep178_boss
+    Name: Episode 17-18 Boss Card Album
+    Type: Usable
+    Flags:
+      Container: true
+    Script: |
+      getgroupitem(IG_R_EP178_BOSS);
+  - Id: 103335
+    AegisName: Rt_Ep17_Doubt_A
+    Name: Doubtful Components Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_DOUBT_A);
+  - Id: 103339
+    AegisName: Rt_Ep17_Doubt_3
+    Name: Doubtful Components 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_DOUBT_3);
+  - Id: 103340
+    AegisName: Rt_Ep17_Doubt_C
+    Name: Doubtful Components Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_DOUBT_C);
+  - Id: 103347
+    AegisName: Rt_Ep17_Auto_A
+    Name: Automatic Armor Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_AUTO_A);
+  - Id: 103348
+    AegisName: Rt_Ep17_Auto_C
+    Name: Automatic Armor Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_AUTO_C);
+  - Id: 103349
+    AegisName: Rt_Ep17_Secret_A
+    Name: Secret Facility Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_SECRET_A);
+  - Id: 103350
+    AegisName: Rt_Ep17_Secret_C
+    Name: Secret Facility Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_SECRET_C);
+  - Id: 103351
+    AegisName: Rt_Ep17_Mutant_A
+    Name: Mutant Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_MUTANT_A);
+  - Id: 103352
+    AegisName: Rt_Ep17_Mutant_C
+    Name: Mutant Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_MUTANT_C);
+  - Id: 103353
+    AegisName: Rt_Ep17_Miguel_A
+    Name: Secret Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_MIGUEL_A);
+  - Id: 103354
+    AegisName: Rt_Ep17_Miguel_C
+    Name: Secret Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_MIGUEL_C);
+  - Id: 103355
+    AegisName: Rt_Ep17_Miguel_2
+    Name: Secret 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_MIGUEL_2);
+  - Id: 103356
+    AegisName: Rt_Ep17_Overload_A
+    Name: Spell Addict Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_OVERLOAD_A);
+  - Id: 103357
+    AegisName: Rt_Ep17_Overload_C
+    Name: Spell Addict Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_OVERLOAD_C);
+  - Id: 103358
+    AegisName: Rt_Ep17_Overload_3
+    Name: Spell Addict 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_OVERLOAD_3);
+  - Id: 103359
+    AegisName: Rt_Ep17_Bath_A
+    Name: Baths Administration Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_BATH_A);
+  - Id: 103360
+    AegisName: Rt_Ep17_Bath_C
+    Name: Baths Administration Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_BATH_C);
+  - Id: 103361
+    AegisName: Rt_Ep17_Garden_A
+    Name: Garden Administration Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_GARDEN_A);
+  - Id: 103362
+    AegisName: Rt_Ep17_Garden_C
+    Name: Garden Administration Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_GARDEN_C);
+  - Id: 103364
+    AegisName: Rt_Ep17_Garden_3
+    Name: Garden Administration 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_GARDEN_3);
+  - Id: 103365
+    AegisName: Rt_Ep17_Garden_5
+    Name: Garden Administration 5 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_GARDEN_5);
+  - Id: 103366
+    AegisName: Rt_Ep17_Green_A
+    Name: Greenhouse Administration Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_GREEN_A);
+  - Id: 103367
+    AegisName: Rt_Ep17_Green_C
+    Name: Greenhouse Administration Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_GREEN_C);
+  - Id: 103368
+    AegisName: Rt_Ep17_Green_2
+    Name: Greenhouse Administration 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_GREEN_2);
+  - Id: 103369
+    AegisName: Rt_Ep17_Green_4
+    Name: Greenhouse Administration 4 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_GREEN_4);
+  - Id: 103370
+    AegisName: Rt_Ep17_Wing_A
+    Name: Wing Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_WING_A);
+  - Id: 103371
+    AegisName: Rt_Ep17_Wing_C
+    Name: Wing Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_WING_C);
+  - Id: 103372
+    AegisName: Rt_Ep17_Wing_2
+    Name: Wing 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_WING_2);
+  - Id: 103373
+    AegisName: Rt_Ep17_Wing_4
+    Name: Wing 4 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_WING_4);
+  - Id: 103374
+    AegisName: Rt_Ep17_Harmful_A
+    Name: Toxic Symptom Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_HARMFUL_A);
+  - Id: 103375
+    AegisName: Rt_Ep17_Harmful_C
+    Name: Toxic Symptom Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_HARMFUL_C);
+  - Id: 103376
+    AegisName: Rt_Ep17_Harmful_2
+    Name: Toxic Symptom 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_HARMFUL_2);
+  - Id: 103377
+    AegisName: Rt_Ep17_Harmful_4
+    Name: Toxic Symptom 4 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_HARMFUL_4);
+  - Id: 103378
+    AegisName: Rt_Ep17_Boss_A
+    Name: Strongest Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_BOSS_A);
+  - Id: 103379
+    AegisName: Rt_Ep17_Boss_C
+    Name: Strongest Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_BOSS_C);
+  - Id: 103381
+    AegisName: Rt_Ep17_Boss_3
+    Name: Strongest 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_BOSS_3);
+  - Id: 103383
+    AegisName: Rt_Ep17_Boss_5
+    Name: Strongest 5 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_BOSS_5);
+  - Id: 103385
+    AegisName: Rt_Ep17_Malfun_A
+    Name: Malfunction Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_MALFUN_A);
+  - Id: 103386
+    AegisName: Rt_Ep17_Malfun_C
+    Name: Malfunction Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_MALFUN_C);
+  - Id: 103387
+    AegisName: Rt_Ep17_Malfun_3
+    Name: Malfunction 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP17_MALFUN_3);
+  - Id: 103437
+    AegisName: Rt_Ep18_Armor_A
+    Name: Gray Wolf Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_ARMOR_A);
+  - Id: 103438
+    AegisName: Rt_Ep18_Armor_C
+    Name: Gray Wolf Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_ARMOR_C);
+  - Id: 103439
+    AegisName: Rt_Ep18_Melee_A
+    Name: False Warrior Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_MELEE_A);
+  - Id: 103440
+    AegisName: Rt_Ep18_Magic_C
+    Name: False Magician Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_MAGIC_C);
+  - Id: 103441
+    AegisName: Rt_Ep18_Melee_C
+    Name: False Warrior Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_MELEE_C);
+  - Id: 103442
+    AegisName: Rt_Ep18_Magic_A
+    Name: False Magician Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_MAGIC_A);
+  - Id: 103443
+    AegisName: Rt_Ep18_Range_A
+    Name: False Shooter Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_RANGE_A);
+  - Id: 103444
+    AegisName: Rt_Ep18_Range_C
+    Name: False Shooter Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_RANGE_C);
+  - Id: 103445
+    AegisName: Rt_Ep18_Field_A
+    Name: Ashy Forest Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_FIELD_A);
+  - Id: 103446
+    AegisName: Rt_Ep18_Field_C
+    Name: Ashy Forest Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_FIELD_C);
+  - Id: 103447
+    AegisName: Rt_Ep18_Field_3
+    Name: Ashy Forest 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_FIELD_3);
+  - Id: 103449
+    AegisName: Rt_Ep18_Lava_A
+    Name: Lava Zone Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_LAVA_A);
+  - Id: 103450
+    AegisName: Rt_Ep18_Lava_C
+    Name: Lava Zone Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_LAVA_C);
+  - Id: 103451
+    AegisName: Rt_Ep18_Lava_2
+    Name: Lava Zone 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_LAVA_2);
+  - Id: 103452
+    AegisName: Rt_Ep18_Total_A
+    Name: Grey Wilderness Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_TOTAL_A);
+  - Id: 103453
+    AegisName: Rt_Ep18_Total_C
+    Name: Grey Wilderness Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_TOTAL_C);
+  - Id: 103454
+    AegisName: Rt_Ep18_Total_3
+    Name: Grey Wilderness 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_TOTAL_3);
+  - Id: 103455
+    AegisName: Rt_Ep18_Total_6
+    Name: Grey Wilderness 6 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_TOTAL_6);
+  - Id: 103456
+    AegisName: Rt_Ep18_Fang_A
+    Name: Burning Fang Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_FANG_A);
+  - Id: 103457
+    AegisName: Rt_Ep18_Fang_C
+    Name: Burning Fang Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_FANG_C);
+  - Id: 103458
+    AegisName: Rt_Ep18_Demi_A
+    Name: Demigod Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_DEMI_A);
+  - Id: 103459
+    AegisName: Rt_Ep18_Demi_C
+    Name: Demigod Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_DEMI_C);
+  - Id: 103460
+    AegisName: Rt_Ep18_Demi_2
+    Name: Demigod 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP18_DEMI_2);
+  - Id: 104451
+    AegisName: Rt_Ep19_SnowFlower_A
+    Name: Snow Flower Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_SNOWFLOWER_A);
+  - Id: 104452
+    AegisName: Rt_Ep19_SnowFlower_C
+    Name: Snow Flower Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_SNOWFLOWER_C);
+  - Id: 104453
+    AegisName: Rt_Ep19_Glacier_A
+    Name: Glacier Weapon Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_GLACIER_A);
+  - Id: 104454
+    AegisName: Rt_Ep19_Glacier_C
+    Name: Glacier Weapon Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_GLACIER_C);
+  - Id: 104455
+    AegisName: Rt_Ep19_Glacier_3
+    Name: Glacier Weapon 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_GLACIER_3);
+  - Id: 104456
+    AegisName: Rt_Ep19_Glacier_5
+    Name: Glacier Weapon 5 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_GLACIER_5);
+  - Id: 104457
+    AegisName: Rt_Ep19_Ulrali_A
+    Name: Ulra Limacina Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_ULRALI_A);
+  - Id: 104458
+    AegisName: Rt_Ep19_Ulrali_C
+    Name: Ulra Limacina Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_ULRALI_C);
+  - Id: 104459
+    AegisName: Rt_Ep19_Juncea_A
+    Name: Syncytium Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_JUNCEA_A);
+  - Id: 104460
+    AegisName: Rt_Ep19_Juncea_C
+    Name: Syncytium Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_JUNCEA_C);
+  - Id: 104461
+    AegisName: Rt_Ep19_snowfield_A
+    Name: Snow Field Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_SNOWFIELD_A);
+  - Id: 104462
+    AegisName: Rt_Ep19_snowfield_C
+    Name: Snow Field Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_SNOWFIELD_C);
+  - Id: 104463
+    AegisName: Rt_Ep19_snowfield_2
+    Name: Snow Field 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_SNOWFIELD_2);
+  - Id: 104464
+    AegisName: Rt_Ep19_Family_A
+    Name: Family Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_FAMILY_A);
+  - Id: 104465
+    AegisName: Rt_Ep19_Family_C
+    Name: Family Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_FAMILY_C);
+  - Id: 104466
+    AegisName: Rt_Ep19_Family_2
+    Name: Family 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_FAMILY_2);
+  - Id: 104467
+    AegisName: Rt_Ep19_Irritation_A
+    Name: Foreign Object Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_IRRITATION_A);
+  - Id: 104468
+    AegisName: Rt_Ep19_Irritation_C
+    Name: Foreign Object Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_IRRITATION_C);
+  - Id: 104469
+    AegisName: Rt_Ep19_Basement_A
+    Name: Semi-basement Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_BASEMENT_A);
+  - Id: 104470
+    AegisName: Rt_Ep19_Basement_C
+    Name: Semi-basement Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_BASEMENT_C);
+  - Id: 104471
+    AegisName: Rt_Ep19_Rgan_A
+    Name: Rgan Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_RGAN_A);
+  - Id: 104472
+    AegisName: Rt_Ep19_Rgan_C
+    Name: Rgan Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_RGAN_C);
+  - Id: 104473
+    AegisName: Rt_Ep19_Rgan_2
+    Name: Rgan 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_RGAN_2);
+  - Id: 104474
+    AegisName: Rt_Ep19_Rabre_A
+    Name: Rabre Collector Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_RABRE_A);
+  - Id: 104475
+    AegisName: Rt_Ep19_Rabre_C
+    Name: Rabre Collector Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_RABRE_C);
+  - Id: 104476
+    AegisName: Rt_Ep19_Rabre_3
+    Name: Rabre Collector 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP19_RABRE_3);
+  - Id: 104477
+    AegisName: Rt_Ep20_Glacier_A
+    Name: Glacier Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_GLACIER_A);
+  - Id: 104478
+    AegisName: Rt_Ep20_Glacier_C
+    Name: Glacier Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_GLACIER_C);
+  - Id: 104479
+    AegisName: Rt_Ep20_Sanctuary_A
+    Name: Sanctuary Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_SANCTUARY_A);
+  - Id: 104480
+    AegisName: Rt_Ep20_Sanctuary_C
+    Name: Sanctuary Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_SANCTUARY_C);
+  - Id: 104481
+    AegisName: Rt_Ep20_Sanctuary_2
+    Name: Sanctuary 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_SANCTUARY_2);
+  - Id: 104482
+    AegisName: Rt_Ep20_Predator_A
+    Name: Predator Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_PREDATOR_A);
+  - Id: 104483
+    AegisName: Rt_Ep20_Predator_C
+    Name: Predator Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_PREDATOR_C);
+  - Id: 104484
+    AegisName: Rt_Ep20_Guardian_A
+    Name: Guardian Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_GUARDIAN_A);
+  - Id: 104485
+    AegisName: Rt_Ep20_Guardian_C
+    Name: Guardian Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_GUARDIAN_C);
+  - Id: 104486
+    AegisName: Rt_Ep20_Guardian_3
+    Name: Guardian 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_GUARDIAN_3);
+  - Id: 104487
+    AegisName: Rt_Ep20_Sangel_A
+    Name: Angel Snail Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_SANGEL_A);
+  - Id: 104488
+    AegisName: Rt_Ep20_Sangel_C
+    Name: Angel Snail Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_SANGEL_C);
+  - Id: 104489
+    AegisName: Rt_Ep20_Sangel_2
+    Name: Angel Snail 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_SANGEL_2);
+  - Id: 104490
+    AegisName: Rt_Ep20_Day_A
+    Name: Glacial Daily Life Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_DAY_A);
+  - Id: 104491
+    AegisName: Rt_Ep20_Day_C
+    Name: Glacial Daily Life Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_DAY_C);
+  - Id: 104492
+    AegisName: Rt_Ep20_Retire_A
+    Name: Retire Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_RETIRE_A);
+  - Id: 104493
+    AegisName: Rt_Ep20_Retire_C
+    Name: Retire Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_RETIRE_C);
+  - Id: 104494
+    AegisName: Rt_Ep20_Retire_2
+    Name: Retire 2 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_RETIRE_2);
+  - Id: 104495
+    AegisName: Rt_Ep20_Retire_4
+    Name: Retire 4 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_RETIRE_4);
+  - Id: 104496
+    AegisName: Rt_Ep20_Roots_A
+    Name: Roots Activation Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_ROOTS_A);
+  - Id: 104497
+    AegisName: Rt_Ep20_Roots_C
+    Name: Roots Completion Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_ROOTS_C);
+  - Id: 104498
+    AegisName: Rt_Ep20_Roots_3
+    Name: Roots 3 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_ROOTS_3);
+  - Id: 104499
+    AegisName: Rt_Ep20_Roots_5
+    Name: Roots 5 Set Reward
+    Type: Usable
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_RT_EP20_ROOTS_5);

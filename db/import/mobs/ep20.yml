@@ -29,6 +29,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Brute
+    RaceGroups:
+      Ep20: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 130
@@ -66,6 +68,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Brute
+    RaceGroups:
+      Ep20: true
     Element: Dark
     ElementLevel: 3
     WalkSpeed: 170
@@ -105,6 +109,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep20: true
     Element: Wind
     ElementLevel: 3
     WalkSpeed: 150
@@ -144,6 +150,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Brute
+    RaceGroups:
+      Ep20: true
     Element: Wind
     ElementLevel: 1
     WalkSpeed: 140
@@ -176,6 +184,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Water
     ElementLevel: 1
     WalkSpeed: 140
@@ -217,6 +227,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Fish
+    RaceGroups:
+      Ep20: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 170
@@ -258,6 +270,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Insect
+    RaceGroups:
+      Ep20: true
     Element: Fire
     ElementLevel: 2
     WalkSpeed: 120
@@ -299,6 +313,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Demon
+    RaceGroups:
+      Ep20: true
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 150
@@ -342,6 +358,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Demon
+    RaceGroups:
+      Ep20: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150
@@ -387,6 +405,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 140
@@ -421,6 +441,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Earth
     ElementLevel: 2
     WalkSpeed: 140
@@ -429,6 +451,8 @@ Body:
     DamageMotion: 864
     Ai: 01
     Drops:
+      - Item: Ep20_Iwin_Private_C
+        Rate: 1388
       - Item: Fake_Iwin_S_Card
         Rate: 1
         StealProtected: true
@@ -454,6 +478,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Water
     ElementLevel: 2
     WalkSpeed: 150
@@ -489,6 +515,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 150
@@ -497,6 +525,8 @@ Body:
     DamageMotion: 864
     Ai: 01
     Drops:
+      - Item: Ep20_Iwin_Corporal_C
+        Rate: 1388
       - Item: Ep19_Rgan_Core_F
         Rate: 1041
       - Item: Ep20_Broken_Trident
@@ -528,6 +558,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Fire
     ElementLevel: 2
     WalkSpeed: 180
@@ -565,6 +597,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Undead
+    RaceGroups:
+      Ep20: true
     Element: Poison
     ElementLevel: 4
     WalkSpeed: 170
@@ -597,6 +631,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Poison
     ElementLevel: 4
     WalkSpeed: 170
@@ -650,6 +686,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Undead
+    RaceGroups:
+      Ep20: true
     Element: Poison
     ElementLevel: 4
     AttackMotion: 1476
@@ -708,6 +746,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Angel
+    RaceGroups:
+      Ep20: true
     Element: Water
     ElementLevel: 4
     WalkSpeed: 130
@@ -761,6 +801,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Angel
+    RaceGroups:
+      Ep20: true
     Element: Holy
     ElementLevel: 1
     WalkSpeed: 150
@@ -802,6 +844,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 1000
@@ -838,6 +882,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Poison
     ElementLevel: 1
     WalkSpeed: 160
@@ -879,6 +925,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 140
@@ -922,6 +970,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 160
@@ -967,6 +1017,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Holy
     ElementLevel: 2
     WalkSpeed: 160
@@ -1008,6 +1060,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Dark
     ElementLevel: 2
     WalkSpeed: 160
@@ -1053,6 +1107,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Earth
     ElementLevel: 2
     WalkSpeed: 170
@@ -1094,6 +1150,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Demon
+    RaceGroups:
+      Ep20: true
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 150
@@ -1123,6 +1181,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Demon
+    RaceGroups:
+      Ep20: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150
@@ -1152,6 +1212,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep20: true
     Element: Wind
     ElementLevel: 2
     WalkSpeed: 160
@@ -1181,6 +1243,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep20: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 150
@@ -1239,6 +1303,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Angel
+    RaceGroups:
+      Ep20: true
     Element: Holy
     ElementLevel: 4
     WalkSpeed: 170
@@ -1292,6 +1358,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Demon
+    RaceGroups:
+      Ep20: true
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 150
@@ -1323,6 +1391,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Demon
+    RaceGroups:
+      Ep20: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150
@@ -1354,6 +1424,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Angel
+    RaceGroups:
+      Ep20: true
     Element: Holy
     ElementLevel: 1
     WalkSpeed: 150
@@ -1441,6 +1513,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Brute
+    RaceGroups:
+      Ep20: true
     Element: Water
     ElementLevel: 1
     WalkSpeed: 170

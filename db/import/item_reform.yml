@@ -2552,7 +2552,7 @@ Body:
         Amount: 100
       ResultItem: Yorscalp_Necklace
   # Tablettes de runes : graver une piece. L'objet n'est a personne, il nomme la fenetre
-  # que le PNJ des runes ouvre. Raffinage, cartes et enchantements sont perdus.
+  # que l'onglet des runes ouvre. Raffinage, cartes et enchantements sont perdus.
   - Item: R_Ep17_Box
     BaseItems:
       - BaseItem: Gaebolg_Armor
@@ -2641,6 +2641,1299 @@ Body:
           - Material: Imperfect_Rune
             Amount: 10
         ResultItem: R_Gaebolg_Necklace
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Saphir_Hall_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Saphir_Hall_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Rutilus_Stick_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Rutilus_Stick_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Circuit_Board_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Circuit_Board_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Boost_Lance_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Boost_Lance_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Blasti_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Blasti_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Beam_Claymore_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Beam_Claymore_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Cannon_Rapier_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Cannon_Rapier_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: AC_B44_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_AC_B44_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Virtual_Bow_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Virtual_Bow_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: HR_S55_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_HR_S55_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: MH_P89_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_MH_P89_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Kuroiro_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Kuroiro_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Meuchler_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Meuchler_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Burning_Knuckle_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Burning_Knuckle_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ultio_Spes_OS
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ultio_Spes_OS
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_BC_R
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_BC_R
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_B_R
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_B_R
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_Armor_A
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_Armor_A
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_Engine_A
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_Engine_A
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_Leg_A
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_Leg_A
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_BC_L
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_BC_L
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_B_L
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_B_L
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_Armor_B
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_Armor_B
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_Engine_B
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_Engine_B
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Auto_Leg_B
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Auto_Leg_B
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Sword
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Sword
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Wand
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Wand
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Book
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Book
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Sword2
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Sword2
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_Bow
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_Bow
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_Bow2
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_Bow2
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_knuck
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_knuck
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Spear
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Spear
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_Spear
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_Spear
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Dagger
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Dagger
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_Katar
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_Katar
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_Staff
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_Staff
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Book2
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Book2
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Dagger2
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Dagger2
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Whip
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Whip
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Inst
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Inst
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_Huuma
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_Huuma
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Rifle
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Rifle
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Shotgun
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Shotgun
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Gatling
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Gatling
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Grenade
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Grenade
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Axe
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Axe
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_Sword
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_Sword
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_Bh_Bow3
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_Bh_Bow3
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Ep172_1h_Hammer
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Ep172_1h_Hammer
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Card_Coin
+        MaximumRefine: 0
+        ResultItem: R_Recycle_Card
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_A_Bow
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_A_Bow
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_T_Sword
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_T_Sword
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Lance
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Lance
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_G_Sword
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_G_Sword
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_G_Spear
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_G_Spear
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Axe
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Axe
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Mace
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Mace
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Lapier
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Lapier
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Hall
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Hall
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Cakram
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Cakram
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Katar
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Katar
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Dagger
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Dagger
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_C_Bow
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_C_Bow
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_T_Staff
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_T_Staff
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Rod
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Rod
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_M_Book
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_M_Book
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_P_Book
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_P_Book
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Bible
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Bible
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Wand
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Wand
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Knuckle
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Knuckle
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Claw
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Claw
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Ballista
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Ballista
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Violin
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Violin
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_C_Rope
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_C_Rope
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Harp
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Harp
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Ribbon
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Ribbon
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Humma
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Humma
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_C_Humma
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_C_Humma
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Revolver
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Revolver
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Shotgun
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Shotgun
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Rifle
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Rifle
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Gatling
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Gatling
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Launcher
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Launcher
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Moon_B
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Moon_B
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_Star_B
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_Star_B
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_S_Stick
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_S_Stick
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Adulter_F_D_Wand
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Adulter_F_D_Wand
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Suits
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Suits
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Robe
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Robe
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Muffler
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Muffler
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Manteau
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Manteau
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Boots
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Boots
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Shoes
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Shoes
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Pendant
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Pendant
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Ring
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Ring
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Earing
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Earing
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Gray_W_Necklace
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Gray_W_Necklace
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Armor
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Armor
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Manteau
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Manteau
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Boots
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Boots
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Pendant
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Pendant
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Necklace
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Necklace
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Robe
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Robe
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Muffler
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Muffler
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Shoes
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Shoes
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Ring
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Ring
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Snowflower_Earring
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Snowflower_Earring
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_T_Sword
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_T_Sword
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Lance
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Lance
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Sword
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Sword
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_B_Sword
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_B_Sword
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Spear
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Spear
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_T_Axe
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_T_Axe
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Axe
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Axe
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Mace
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Mace
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_M_Mace
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_M_Mace
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_R_Knife
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_R_Knife
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_B_Knife
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_B_Knife
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Knuckle
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Knuckle
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Katar
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Katar
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Bow
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Bow
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Violin
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Violin
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Whip
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Whip
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Humma
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Humma
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Book
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Book
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Wand
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Wand
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Staff
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Staff
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Revolver
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Revolver
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Rifle
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Rifle
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Shotgun
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Shotgun
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Gatling
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Gatling
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Launcher
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Launcher
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Armor
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Armor
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Manteau
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Manteau
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Ring
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Ring
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Boots
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Boots
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Robe
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Robe
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Muffler
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Muffler
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Earring
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Earring
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Shoes
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Shoes
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Pendant
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Pendant
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Necklace
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Necklace
+        ChangeRefine: -10
+        RandomOptionGroup: Group_0
+        ClearSlots: true
+        RemoveEnchantgrade: true
+      - BaseItem: Glacier_Guard
+        Materials:
+          - Material: Imperfect_Rune
+            Amount: 10
+        ResultItem: R_Glacier_Guard
         ChangeRefine: -10
         RandomOptionGroup: Group_0
         ClearSlots: true

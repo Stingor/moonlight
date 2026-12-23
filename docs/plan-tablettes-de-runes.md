@@ -1,11 +1,7 @@
 # Plan — les tablettes de runes (*Rune Tablet System*)
 
-État (2026-12-22) : **l'épisode 21 est écrit (lots 0 à 4), pas encore essayé en jeu.**
-Il se compile et se charge ; `sql-files/rune_tablet.sql` est à jouer avant de démarrer.
-La fenêtre moonclient (lot 6) est écrite ; **elle est le seul accès**, le PNJ du lot 3 est
-retiré. Restent l'essai en jeu (lot 5) et les
-épisodes 17 à 20.
-rAthena amont ne porte que les objets (`db/re`).
+État (2026-12-23) : **les épisodes 17 à 21 sont écrits.** L'épisode 21 (10 ensembles) a été
+essayé en jeu ; les épisodes 17 à 20 (40 ensembles, 80 runes) ne l'ont pas encore été.
 
 ## Pourquoi c'est un chantier
 
@@ -143,6 +139,24 @@ Coût moyen d'un ensemble de +0 à +10, échecs compris, hors activation :
 
 Les bonus s'écrivent comme les scripts d'objets (`bonus bAddRace,…`), le niveau de
 raffinage de l'ensemble lu par une fonction de script (`getrunesetlevel()`).
+
+### Lot 1 bis — Épisodes 17 à 20 (fait le 2026-12-23)
+
+Mêmes règles que le 21 : bonus divisés par deux, +10 au plus, chances triplées. En plus :
+
+- **Conversions.** DEF 100 et MDEF 25 de l'Armure automatique valent 8 et 4 (l'écart de nos
+  armures à celles de kRO) avant la division ; RES et MRES passent par la formule des
+  équipements ; ATK en pourcentage devient des dégâts physiques.
+- **Paliers +15.** Les deux drains (*Symptômes d'intoxication*, *Les plus forts*) viennent à +10.
+- **Matières retirées des coûts** (`HORS_JEU` dans `gen_rune_db.py`) : les pièces gravées des
+  cinq armes Doram et `Beta_Baths_A_Card`, dont le monstre n'est posé nulle part.
+- **Casquettes Iwin.** `Ep20_Iwin_Private_C` et `Ep20_Iwin_Corporal_C` n'avaient aucune
+  source : les faux Iwin de ces deux grades les lâchent (13,88 %, comme le première classe).
+- **Groupes de race** `RC2_EP18` (34 monstres), `RC2_EP19` (32) et `RC2_EP20` (35), PNJ et
+  coffres exclus. L'épisode 17 n'a pas de bonus « monstres de l'épisode ».
+- **Autobonus.** Le SP rendu par *Croc ardent* est un `autobonus2` : `status.cpp` le rattache
+  à tout l'équipement porté, et un personnage sans équipement ne le reçoit pas.
+- Les pièces gravées *Entwined* et *Dimension* (chapitre 1) restent hors du périmètre.
 
 ### Lot 2 — Serveur (fait)
 

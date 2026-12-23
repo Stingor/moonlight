@@ -28,6 +28,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Insect
+    RaceGroups:
+      Ep18: true
     Element: Dark
     ElementLevel: 4
     WalkSpeed: 130
@@ -73,6 +75,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Formless
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 200
@@ -116,6 +120,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 150
@@ -159,6 +165,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Plant
+    RaceGroups:
+      Ep18: true
     Element: Poison
     ElementLevel: 2
     WalkSpeed: 100
@@ -204,6 +212,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Fire
     ElementLevel: 2
     WalkSpeed: 120
@@ -245,6 +255,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150
@@ -286,6 +298,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Plant
+    RaceGroups:
+      Ep18: true
     Element: Earth
     ElementLevel: 2
     WalkSpeed: 1000
@@ -329,6 +343,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Fire
     ElementLevel: 2
     WalkSpeed: 150
@@ -374,6 +390,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Formless
+    RaceGroups:
+      Ep18: true
     Element: Fire
     ElementLevel: 2
     WalkSpeed: 150
@@ -417,6 +435,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Formless
+    RaceGroups:
+      Ep18: true
     Element: Fire
     ElementLevel: 3
     WalkSpeed: 250
@@ -462,6 +482,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Fire
     ElementLevel: 3
     WalkSpeed: 170
@@ -513,6 +535,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 130
@@ -563,6 +587,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Fire
     ElementLevel: 4
     WalkSpeed: 200

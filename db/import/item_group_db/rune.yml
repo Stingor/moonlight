@@ -589,3 +589,1503 @@ Body:
             Amount: 5
           - Index: 3
             Item: R_Ep1921_Boss
+  - Group: R_EP17_ALBUM
+    SubGroups:
+      - SubGroup: 6
+        Algorithm: Random
+        List:
+          - Index: 0
+            Item: Bellare_Card
+            Rate: 162
+          - Index: 1
+            Item: High_Bellare_Card
+            Rate: 162
+          - Index: 2
+            Item: Sanare_Card
+            Rate: 162
+          - Index: 3
+            Item: High_Sanare_Card
+            Rate: 162
+          - Index: 4
+            Item: Plaga_Card
+            Rate: 162
+          - Index: 5
+            Item: Mutant_Plaga_Card
+            Rate: 162
+          - Index: 6
+            Item: Venenum_Card
+            Rate: 162
+          - Index: 7
+            Item: Mt_Venenum_Card
+            Rate: 162
+          - Index: 8
+            Item: Dolor_Card
+            Rate: 162
+          - Index: 9
+            Item: Mt_Dolor_Card
+            Rate: 162
+          - Index: 10
+            Item: Caput_Card
+            Rate: 161
+          - Index: 11
+            Item: E_EA1L_Card
+            Rate: 161
+          - Index: 12
+            Item: E_EA2S_Card
+            Rate: 161
+          - Index: 13
+            Item: Assistant_Card
+            Rate: 161
+          - Index: 14
+            Item: Assistant_H_Card
+            Rate: 161
+          - Index: 15
+            Item: Plaga3_Card
+            Rate: 161
+          - Index: 16
+            Item: Sanare3_Card
+            Rate: 161
+          - Index: 17
+            Item: Plasma_R_Card
+            Rate: 161
+          - Index: 18
+            Item: Plasma_R2_Card
+            Rate: 161
+          - Index: 19
+            Item: Dolor3_Card
+            Rate: 161
+          - Index: 20
+            Item: Plasma_Y_Card
+            Rate: 161
+          - Index: 21
+            Item: Beta_Cleaner_Card
+            Rate: 161
+          - Index: 22
+            Item: Bath_Mermaid_Card
+            Rate: 161
+          - Index: 23
+            Item: Papila_Ruba_H_Card
+            Rate: 161
+          - Index: 24
+            Item: Papila_Cae_H_Card
+            Rate: 161
+          - Index: 25
+            Item: Papila_H_Card
+            Rate: 161
+          - Index: 26
+            Item: Bookworm_Card
+            Rate: 161
+          - Index: 27
+            Item: Roaming_Splbook_Card
+            Rate: 161
+          - Index: 28
+            Item: B_Scissore_Ng_H_Card
+            Rate: 161
+          - Index: 29
+            Item: Beta_Scissore_Ng_Card
+            Rate: 161
+          - Index: 30
+            Item: Bellare3_Card
+            Rate: 161
+          - Index: 31
+            Item: Venenum3_Card
+            Rate: 161
+          - Index: 32
+            Item: EP17_2_Cramp_Card
+            Rate: 161
+          - Index: 33
+            Item: Waterfall_Card
+            Rate: 161
+          - Index: 34
+            Item: EP17_2_Phen_Card
+            Rate: 161
+          - Index: 35
+            Item: EP17_2_Sword_Fish_Card
+            Rate: 161
+          - Index: 36
+            Item: EP17_2_Piranha_Card
+            Rate: 161
+          - Index: 37
+            Item: EP17_2_Marc_Card
+            Rate: 161
+          - Index: 38
+            Item: Pitaya_R_Card
+            Rate: 161
+          - Index: 39
+            Item: Pitaya_Y_Card
+            Rate: 161
+          - Index: 40
+            Item: Pitaya_B_Card
+            Rate: 161
+          - Index: 41
+            Item: Pitaya_V_Card
+            Rate: 162
+          - Index: 42
+            Item: Pitaya_G_Card
+            Rate: 162
+          - Index: 43
+            Item: Verporte_H_Card
+            Rate: 162
+          - Index: 44
+            Item: Verporta_Card
+            Rate: 161
+          - Index: 45
+            Item: Aries_Card
+            Rate: 161
+          - Index: 46
+            Item: Aries_H_Card
+            Rate: 161
+          - Index: 47
+            Item: Beta_Guards_Ng_Card
+            Rate: 161
+          - Index: 48
+            Item: O_Cleaner_Ng_Card
+            Rate: 161
+          - Index: 49
+            Item: EP18_Rakehand_Card
+            Rate: 161
+          - Index: 50
+            Item: EP18_Spark_Card
+            Rate: 161
+          - Index: 51
+            Item: EP18_Ashhopper_Card
+            Rate: 161
+          - Index: 52
+            Item: EP18_Ashring_Card
+            Rate: 161
+          - Index: 53
+            Item: EP18_Tumble_Ring_Card
+            Rate: 161
+          - Index: 54
+            Item: EP18_Firewind_Kite_Card
+            Rate: 161
+          - Index: 55
+            Item: EP18_Phantom_Wolf_Card
+            Rate: 161
+          - Index: 56
+            Item: EP18_Grey_Wolf_Card
+            Rate: 161
+          - Index: 57
+            Item: EP18_Lava_Toad_Card
+            Rate: 161
+          - Index: 58
+            Item: EP18_Ash_Toad_Card
+            Rate: 161
+          - Index: 59
+            Item: EP18_Hot_Molar_Card
+            Rate: 161
+          - Index: 60
+            Item: EP18_Volcaring_Card
+            Rate: 161
+          - Index: 61
+            Item: R_Ep178_boss
+            Rate: 5
+            Announced: true
+  - Group: R_EP178_BOSS
+    SubGroups:
+      - SubGroup: 6
+        Algorithm: Random
+        List:
+          - Index: 0
+            Item: R48_85_Bestia_Card
+            Rate: 909
+            Announced: true
+          - Index: 1
+            Item: EL_A17T_Card
+            Rate: 909
+            Announced: true
+          - Index: 2
+            Item: Redpepper_Card
+            Rate: 909
+            Announced: true
+          - Index: 3
+            Item: Silva_Papilia_Card
+            Rate: 909
+            Announced: true
+          - Index: 4
+            Item: Gran_Papilia_Card
+            Rate: 909
+            Announced: true
+          - Index: 5
+            Item: Sweety_Card
+            Rate: 909
+            Announced: true
+          - Index: 6
+            Item: Pitaya_Boss_Card
+            Rate: 910
+            Announced: true
+          - Index: 7
+            Item: Miguel_Card
+            Rate: 909
+            Announced: true
+          - Index: 8
+            Item: EP18_Burning_Fang_Card
+            Rate: 909
+            Announced: true
+          - Index: 9
+            Item: EP18_Demi_Freyja_Card
+            Rate: 909
+            Announced: true
+          - Index: 10
+            Item: EP18_Schulang_Card
+            Rate: 909
+            Announced: true
+  - Group: RT_EP17_DOUBT_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 60
+  - Group: RT_EP17_DOUBT_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 70
+  - Group: RT_EP17_DOUBT_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP17_AUTO_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 60
+  - Group: RT_EP17_AUTO_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP17_SECRET_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 75
+  - Group: RT_EP17_SECRET_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 300
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 300
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 2
+          - Index: 3
+            Item: Brown_Dia
+  - Group: RT_EP17_MUTANT_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 90
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 2
+  - Group: RT_EP17_MUTANT_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP17_MIGUEL_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 3
+  - Group: RT_EP17_MIGUEL_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 500
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 3
+          - Index: 3
+            Item: Brown_Dia
+  - Group: RT_EP17_MIGUEL_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 100
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 3
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 100
+  - Group: RT_EP17_OVERLOAD_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 90
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 3
+  - Group: RT_EP17_OVERLOAD_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 350
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 350
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 2
+          - Index: 3
+            Item: Brown_Dia
+  - Group: RT_EP17_OVERLOAD_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 100
+          - Index: 1
+            Item: R_Ep17_Album
+            Amount: 100
+          - Index: 2
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP17_BATH_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 105
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 2
+  - Group: RT_EP17_BATH_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP17_GARDEN_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 105
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 2
+  - Group: RT_EP17_GARDEN_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 600
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 4
+          - Index: 3
+            Item: Brown_Dia
+  - Group: RT_EP17_GARDEN_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 200
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP17_GARDEN_5
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: R_Ep17_Album
+          - Index: 1
+            Item: Perfect_Rune
+          - Index: 2
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP17_GREEN_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 105
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 3
+  - Group: RT_EP17_GREEN_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 350
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 350
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 2
+          - Index: 3
+            Item: Brown_Dia
+  - Group: RT_EP17_GREEN_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP17_GREEN_4
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: R_Ep17_Album
+          - Index: 1
+            Item: Perfect_Rune
+          - Index: 2
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP17_WING_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 3
+  - Group: RT_EP17_WING_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 150
+  - Group: RT_EP17_WING_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 80
+  - Group: RT_EP17_WING_4
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP17_HARMFUL_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 180
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 3
+  - Group: RT_EP17_HARMFUL_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 100
+          - Index: 1
+            Item: Blacksmith_Blessing
+  - Group: RT_EP17_HARMFUL_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 80
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP17_HARMFUL_4
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP17_BOSS_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 210
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 3
+  - Group: RT_EP17_BOSS_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 800
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 8
+          - Index: 2
+            Item: Brown_Dia
+            Amount: 5
+          - Index: 3
+            Item: R_Ep178_boss
+            Amount: 2
+  - Group: RT_EP17_BOSS_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 300
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 300
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 3
+          - Index: 3
+            Item: Brown_Dia
+  - Group: RT_EP17_BOSS_5
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 500
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 5
+          - Index: 3
+            Item: Brown_Dia
+            Amount: 5
+  - Group: RT_EP17_MALFUN_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 3
+  - Group: RT_EP17_MALFUN_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 250
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 250
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 2
+          - Index: 3
+            Item: Brown_Dia
+  - Group: RT_EP17_MALFUN_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 3
+  - Group: RT_EP18_ARMOR_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 60
+  - Group: RT_EP18_ARMOR_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP18_MELEE_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 60
+  - Group: RT_EP18_MAGIC_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP18_MELEE_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP18_MAGIC_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 60
+  - Group: RT_EP18_RANGE_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 60
+  - Group: RT_EP18_RANGE_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP18_FIELD_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP18_FIELD_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: R_Ep17_Album
+          - Index: 1
+            Item: Perfect_Rune
+          - Index: 2
+            Item: Cubic_Dia
+  - Group: RT_EP18_FIELD_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP18_LAVA_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP18_LAVA_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP18_LAVA_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 80
+  - Group: RT_EP18_TOTAL_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP18_TOTAL_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 2
+            Item: Cubic_Dia
+            Amount: 3
+  - Group: RT_EP18_TOTAL_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 100
+          - Index: 1
+            Item: R_Ep17_Album
+            Amount: 2
+          - Index: 2
+            Item: Cubic_Dia
+  - Group: RT_EP18_TOTAL_6
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP18_FANG_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP18_FANG_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 450
+          - Index: 1
+            Item: Perfect_Rune
+          - Index: 2
+            Item: Brown_Dia
+            Amount: 3
+  - Group: RT_EP18_DEMI_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP18_DEMI_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 500
+          - Index: 1
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 2
+            Item: Brown_Dia
+            Amount: 5
+          - Index: 3
+            Item: R_Ep178_boss
+  - Group: RT_EP18_DEMI_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 200
+          - Index: 2
+            Item: R_Ep17_Album
+            Amount: 2
+          - Index: 3
+            Item: Cubic_Dia
+            Amount: 5
+  - Group: RT_EP19_SNOWFLOWER_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 60
+  - Group: RT_EP19_SNOWFLOWER_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP19_GLACIER_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 60
+  - Group: RT_EP19_GLACIER_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP19_GLACIER_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+  - Group: RT_EP19_GLACIER_5
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP19_ULRALI_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 80
+  - Group: RT_EP19_ULRALI_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+            Amount: 5
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 2
+            Item: Brown_Dia
+            Amount: 5
+  - Group: RT_EP19_JUNCEA_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 120
+  - Group: RT_EP19_JUNCEA_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 250
+          - Index: 2
+            Item: Brown_Dia
+            Amount: 5
+  - Group: RT_EP19_SNOWFIELD_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP19_SNOWFIELD_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+          - Index: 2
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP19_SNOWFIELD_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP19_FAMILY_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP19_FAMILY_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 2
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP19_FAMILY_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 80
+  - Group: RT_EP19_IRRITATION_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP19_IRRITATION_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 100
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP19_BASEMENT_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP19_BASEMENT_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+            Amount: 2
+          - Index: 1
+            Item: Perfect_Rune
+  - Group: RT_EP19_RGAN_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP19_RGAN_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+            Amount: 3
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 2
+            Item: Blacksmith_Blessing
+  - Group: RT_EP19_RGAN_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 100
+  - Group: RT_EP19_RABRE_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 90
+  - Group: RT_EP19_RABRE_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 2
+            Item: Blacksmith_Blessing
+            Amount: 150
+  - Group: RT_EP19_RABRE_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 100
+  - Group: RT_EP20_GLACIER_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 70
+  - Group: RT_EP20_GLACIER_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Blacksmith_Blessing
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP20_SANCTUARY_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 120
+  - Group: RT_EP20_SANCTUARY_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 250
+          - Index: 2
+            Item: Brown_Dia
+            Amount: 5
+  - Group: RT_EP20_SANCTUARY_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 1
+            Item: Brown_Dia
+  - Group: RT_EP20_PREDATOR_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 120
+  - Group: RT_EP20_PREDATOR_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 200
+          - Index: 2
+            Item: Brown_Dia
+            Amount: 5
+  - Group: RT_EP20_GUARDIAN_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 70
+  - Group: RT_EP20_GUARDIAN_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+  - Group: RT_EP20_GUARDIAN_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 80
+  - Group: RT_EP20_SANGEL_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 110
+  - Group: RT_EP20_SANGEL_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 220
+          - Index: 2
+            Item: Brown_Dia
+            Amount: 5
+  - Group: RT_EP20_SANGEL_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 150
+          - Index: 1
+            Item: Brown_Dia
+  - Group: RT_EP20_DAY_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 70
+  - Group: RT_EP20_DAY_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Cubic_Dia
+            Amount: 2
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 120
+  - Group: RT_EP20_RETIRE_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 70
+  - Group: RT_EP20_RETIRE_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+          - Index: 2
+            Item: Blacksmith_Blessing
+  - Group: RT_EP20_RETIRE_2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 70
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP20_RETIRE_4
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 100
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP20_ROOTS_A
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Perfect_Rune
+          - Index: 1
+            Item: Imperfect_Rune
+            Amount: 70
+  - Group: RT_EP20_ROOTS_C
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 120
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2
+          - Index: 2
+            Item: Blacksmith_Blessing
+  - Group: RT_EP20_ROOTS_3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 70
+          - Index: 1
+            Item: Cubic_Dia
+  - Group: RT_EP20_ROOTS_5
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: Imperfect_Rune
+            Amount: 100
+          - Index: 1
+            Item: Cubic_Dia
+            Amount: 2

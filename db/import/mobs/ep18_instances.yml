@@ -86,6 +86,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Formless
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 150
@@ -113,6 +115,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 150
@@ -140,6 +144,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Formless
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 150
@@ -169,6 +175,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 200
@@ -198,6 +206,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 150
@@ -227,6 +237,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 150
@@ -256,6 +268,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 140
@@ -285,6 +299,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 150
@@ -314,6 +330,8 @@ Body:
     ChaseRange: 12
     Size: Large
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 200
@@ -343,6 +361,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep18: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150
@@ -389,6 +409,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Angel
+    RaceGroups:
+      Ep18: true
     Element: Holy
     ElementLevel: 2
     WalkSpeed: 150
@@ -423,6 +445,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep18: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150
@@ -464,6 +488,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Angel
+    RaceGroups:
+      Ep18: true
     Element: Holy
     ElementLevel: 2
     WalkSpeed: 150
@@ -505,6 +531,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Holy
     ElementLevel: 2
     WalkSpeed: 150
@@ -538,6 +566,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 150
@@ -614,6 +644,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 165
@@ -660,6 +692,8 @@ Body:
     ChaseRange: 12
     Size: Small
     Race: Brute
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 1
     WalkSpeed: 150
@@ -773,6 +807,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demon
+    RaceGroups:
+      Ep18: true
     Element: Ghost
     ElementLevel: 2
     WalkSpeed: 150
@@ -816,6 +852,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Angel
+    RaceGroups:
+      Ep18: true
     Element: Holy
     ElementLevel: 2
     WalkSpeed: 150
@@ -887,6 +925,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Holy
     ElementLevel: 2
     WalkSpeed: 150
@@ -916,6 +956,8 @@ Body:
     ChaseRange: 12
     Size: Medium
     Race: Demihuman
+    RaceGroups:
+      Ep18: true
     Element: Neutral
     ElementLevel: 2
     WalkSpeed: 150
