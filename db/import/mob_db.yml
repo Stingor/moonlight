@@ -30662,6 +30662,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Valhalla_Flower
+        Rate: 10000
+      - Item: Valhalla_Flower
+        Rate: 10000
+      - Item: Valhalla_Flower
+        Rate: 10000
     Drops:
       - Item: Nipper
         Rate: 5000
@@ -31334,6 +31341,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 2000
+      - Item: Baphomet_Doll
+        Rate: 5000
+      - Item: Baphomet_Doll
+        Rate: 5000
   - Id: 2101
     AegisName: E_LORD_OF_DEATH2
     Name: Lord of the Dead
@@ -31366,6 +31380,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5500
+      - Item: Crystal_Jewel__
+        Rate: 5000
+      - Item: Crystal_Jewel__
+        Rate: 5000
   - Id: 2102
     AegisName: E_DARKLORD
     Name: Dark Lord
@@ -31397,6 +31418,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Skull
+        Rate: 6000
+      - Item: Blue_Coif_
+        Rate: 2000
+      - Item: Blue_Coif_
+        Rate: 2000
   - Id: 2103
     AegisName: E_KTULLANUX
     Name: Ktullanux
@@ -31428,6 +31456,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5500
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Old_Violet_Box
+        Rate: 5000
   - Id: 2104
     AegisName: E_DARK_SNAKE_LORD
     Name: Evil Snake Lord
@@ -31460,6 +31495,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5500
+      - Item: Old_Violet_Box
+        Rate: 5500
+      - Item: Old_Violet_Box
+        Rate: 5500
   - Id: 2105
     AegisName: E_TURTLE_GENERAL
     Name: Turtle General
@@ -31491,6 +31533,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Turtle_Shell
+        Rate: 5500
+      - Item: Yggdrasilberry
+        Rate: 2000
+      - Item: Yggdrasilberry
+        Rate: 2000
   - Id: 2106
     AegisName: E_APOCALIPS_H
     Name: Vesper
@@ -31522,6 +31571,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
+      - Item: Old_Blue_Box
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 2000
   - Id: 2107
     AegisName: E_FALLINGBISHOP
     Name: Fallen Bishop Hibram
@@ -31554,6 +31610,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5500
+      - Item: Seed_Of_Yggdrasil
+        Rate: 2000
+      - Item: Seed_Of_Yggdrasil
+        Rate: 2000
   - Id: 2108
     AegisName: E_GLOOMUNDERNIGHT
     Name: Gloom Under Night
@@ -31585,6 +31648,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5500
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Old_Violet_Box
+        Rate: 5000
   - Id: 2109
     AegisName: E_RANDGRIS
     Name: Valkyrie Randgris1
@@ -31617,6 +31687,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
+      - Item: Old_Blue_Box
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 2000
   - Id: 2110
     AegisName: E_IFRIT
     Name: Ifrit
@@ -31648,6 +31725,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
+      - Item: Carnium
+        Rate: 2000
+      - Item: Carnium
+        Rate: 2000
   - Id: 2111
     AegisName: E_B_HARWORD
     Name: Whitesmith Howard
@@ -31680,6 +31764,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
+      - Item: Old_Blue_Box
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 2000
   - Id: 2112
     AegisName: E_B_SEYREN
     Name: Lord Knight Seyren
@@ -31711,6 +31802,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
+      - Item: Old_Blue_Box
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 2000
   - Id: 2113
     AegisName: E_B_EREMES
     Name: Assassin Cross Eremes
@@ -31742,6 +31840,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
+      - Item: Old_Blue_Box
+        Rate: 2000
+      - Item: Old_Blue_Box
+        Rate: 2000
   - Id: 2126
     AegisName: M_ANOPHELES
     Name: Anopheles

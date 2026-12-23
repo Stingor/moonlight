@@ -539,6 +539,9 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
     Drops:
       - Item: Old_Card_Album
         Rate: 5000
@@ -587,6 +590,9 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
     Drops:
       - Item: Old_Card_Album
         Rate: 5000

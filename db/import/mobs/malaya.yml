@@ -517,6 +517,11 @@ Body:
     DamageMotion: 432
     Ai: 10
     Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
     Drops:
       - Item: Bakonawa_Card
         Rate: 1
@@ -554,6 +559,9 @@ Body:
       IgnoreMisc: true
       IgnoreRanged: true
       KnockBackImmune: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
     Drops:
       - Item: Bangungot_Doll
         Rate: 4000
