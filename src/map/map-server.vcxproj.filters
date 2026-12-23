@@ -290,6 +290,9 @@
     <ClInclude Include="pc_attendance.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="survivors_coop_pace.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="survivors_ranking_rules.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>

@@ -43,6 +43,7 @@
 #include "packets.hpp"
 #include "party.hpp"
 #include "pc.hpp"
+#include "survivors_coop_pace.hpp"
 
 namespace {
 
@@ -90,19 +91,15 @@ constexpr uint8 SURVIVORS_COOP_INPUT_DELAY_TICKS = 4;
 // attend un coéquipier gelé : le serveur coupe celui-ci après `stall_time` (60 s).
 // Au-delà de cette durée sans trame, le bouclier d'arène du joueur tombe.
 constexpr t_tick SURVIVORS_COOP_SHIELD_SILENCE_MS = 2 * 60 * 1000;
-// UN JOUEUR FIGÉ MAIS CONNECTÉ retient toute l'équipe : chacun s'arrête à son avance
-// maximale, faute de ses entrées. Tout le monde se tait alors, et seul le retard sur
-// les autres désigne le fautif. Il sort de la partie, et les autres reprennent avec le
-// robot. Un joueur qui n'a encore rien envoyé peut monter son arène plus longtemps.
-constexpr t_tick SURVIVORS_COOP_STALLED_MS = 15 * 1000;
-constexpr t_tick SURVIVORS_COOP_FIRST_FRAME_MS = 60 * 1000;
-constexpr uint32 SURVIVORS_COOP_STALLED_BEHIND_TICKS = 10;
+// UN JOUEUR QUI RETIENT TOUTE L'ÉQUIPE, figé ou au ralenti, sort de la partie, et les
+// autres reprennent sans lui. survivors_coop_pace.hpp le désigne.
 constexpr t_tick SURVIVORS_COOP_WATCH_EVERY_MS = 1000;
 // CE QUE LE SERVEUR LIT D'UNE TRAME, et rien de plus : [through_tick:4][count:1], puis
 // `count` entrées de 3 octets, puis éventuellement une empreinte de 12 octets. Le retard
 // qui désigne un joueur figé se lit de through_tick : une trame compte si elle apporte
 // des tics neufs qu'elle porte vraiment. Seule la première peut sauter, de la longueur
-// du délai d'entrée et de ce qui a pu être bridé.
+// du délai d'entrée et de ce qui a pu être bridé. Les tics d'avant ce délai se jouent
+// sans entrée : une trame qui n'irait pas au-delà n'apporte rien.
 constexpr size_t SURVIVORS_COOP_FRAME_HEAD_BYTES = sizeof(uint32) + sizeof(uint8);
 constexpr size_t SURVIVORS_COOP_INPUT_BYTES = 3;
 constexpr size_t SURVIVORS_COOP_CHOICE_BYTES = 2 * sizeof(uint16);
@@ -128,6 +125,7 @@ struct s_survivors_coop_group {
 	uint32 told_refusals = 0;
 	// Dans l'ordre des places du groupe dès qu'un paquet les a énumérés.
 	std::vector<s_survivors_coop_member> members;
+	c_survivors_coop_pace pace;
 };
 
 // Par party_id.
@@ -368,6 +366,7 @@ void coop_drop(int32 party_id, uint32 char_id, bool tell_leaver, const map_sessi
 	if (leaver != nullptr)
 		coop_tell_closed(*leaver, 0);
 	if (group.state == SURVIVORS_COOP_PLAYING) {
+		group.pace.restart();
 		PACKET_ZC_MOONLIGHT_SURVIVORS_COOP_LEFT packet{};
 		packet.packetType   = HEADER_ZC_MOONLIGHT_SURVIVORS_COOP_LEFT;
 		packet.packetLength = static_cast<int16>(sizeof(packet));
@@ -406,6 +405,14 @@ void coop_dissolve(int32 party_id) {
 		if (const map_session_data* tsd = map_charid2sd(static_cast<int32>(char_id)); tsd != nullptr)
 			coop_tell_closed(*tsd, 0);
 	}
+}
+
+// Où en est chaque joueur, pour le guet.
+std::vector<s_survivors_coop_seat> coop_seats(const s_survivors_coop_group& group, t_tick now) {
+	std::vector<s_survivors_coop_seat> seats;
+	for (const s_survivors_coop_member& member : group.members)
+		seats.push_back({member.char_id, member.through_tick, DIFF_TICK(now, member.heard_at)});
+	return seats;
 }
 
 // Le groupe de `char_id` en salon ou en partie ; 0 sans.
@@ -523,20 +530,11 @@ void survivors_coop_party_broken(int32 party_id) {
 
 void survivors_coop_drop_stalled(t_tick now) {
 	std::vector<std::pair<int32, uint32>> stalled;
-	for (const auto& [party_id, group] : survivors_coop_groups) {
+	for (auto& [party_id, group] : survivors_coop_groups) {
 		if (group.state != SURVIVORS_COOP_PLAYING)
 			continue;
-		uint32 furthest = 0;
-		for (const s_survivors_coop_member& member : group.members)
-			furthest = std::max(furthest, member.through_tick);
-		for (const s_survivors_coop_member& member : group.members) {
-			const t_tick silent = DIFF_TICK(now, member.heard_at);
-			const bool holds_back = member.through_tick == 0
-				? furthest != 0 && silent >= SURVIVORS_COOP_FIRST_FRAME_MS
-				: silent >= SURVIVORS_COOP_STALLED_MS && member.through_tick + SURVIVORS_COOP_STALLED_BEHIND_TICKS < furthest;
-			if (holds_back)
-				stalled.emplace_back(party_id, member.char_id);
-		}
+		if (const uint32 char_id = group.pace.watch(now, coop_seats(group, now)); char_id != 0)
+			stalled.emplace_back(party_id, char_id);
 	}
 	for (const auto& [party_id, char_id] : stalled)
 		coop_drop(party_id, char_id, true, nullptr);
@@ -641,11 +639,12 @@ void clif_parse_moonlight_survivors_coop_frame(int32 fd, map_session_data* sd) {
 	if (payload_bytes != inputs_end && payload_bytes != inputs_end + SURVIVORS_COOP_DIGEST_BYTES)
 		return;
 	const bool first = sender->through_tick == 0;
-	if (input_count == 0 || through_tick <= sender->through_tick ||
+	if (input_count == 0 || through_tick < SURVIVORS_COOP_INPUT_DELAY_TICKS || through_tick <= sender->through_tick ||
 		through_tick - sender->through_tick > (first ? SURVIVORS_COOP_MOST_FIRST_THROUGH_TICK : input_count))
 		return;
 	sender->through_tick = through_tick;
 	sender->heard_at = gettick();
+	group.pace.observe(sender->heard_at, coop_seats(group, sender->heard_at));
 
 	PACKET_ZC_MOONLIGHT_SURVIVORS_COOP_FRAME head{};
 	head.packetType   = HEADER_ZC_MOONLIGHT_SURVIVORS_COOP_FRAME;
