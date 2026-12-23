@@ -1796,6 +1796,11 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5000
+      - Item: Seed_Of_Yggdrasil
+        Rate: 5000
     Drops:
       - Item: Cap_Of_G_Ship_Card
         Rate: 1

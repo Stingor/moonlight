@@ -479,6 +479,11 @@ Body:
     Modes:
       Mvp: true
       CanMove: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 2000
+      - Item: Seed_Of_Yggdrasil
+        Rate: 2000
     Drops:
       - Item: Yggdrasilberry
         Rate: 500

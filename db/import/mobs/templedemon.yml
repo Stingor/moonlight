@@ -321,6 +321,11 @@ Body:
     Modes:
       Mvp: true
       Detector: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5000
+      - Item: Seed_Of_Yggdrasil
+        Rate: 5000
     Drops:
       - Item: DespairGodMorocc_Card
         Rate: 1

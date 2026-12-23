@@ -567,6 +567,13 @@ Body:
     Modes:
       Mvp: true
       CanMove: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Old_Violet_Box
+        Rate: 100
+      - Item: Old_Violet_Box
+        Rate: 100
     Drops:
       - Item: Fenrir_Card__
         Rate: 100

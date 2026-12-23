@@ -35121,6 +35121,9 @@ Body:
       CastSensorIdle: true
       ChangeChase: true
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
     Drops:
       - Item: Armlet_Of_Prisoner
         Rate: 2500
@@ -35172,6 +35175,9 @@ Body:
       CastSensorIdle: true
       ChangeChase: true
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5500
     Drops:
       - Item: Armlet_Of_Prisoner
         Rate: 2500
@@ -52704,6 +52710,13 @@ Body:
     Class: Boss
     Modes:
       Mvp: true
+    MvpDrops:
+      - Item: Old_Violet_Box
+        Rate: 5000
+      - Item: Old_Blue_Box
+        Rate: 5000
+      - Item: Royal_Jelly
+        Rate: 5000
     Drops:
       - Item: Big_Eggring_Card
         Rate: 10
