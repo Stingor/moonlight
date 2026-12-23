@@ -55,7 +55,7 @@ function	script	MissionMVP	{
 	// --- Killer ---
 	if( getarg(0,0) ) // Compte pour le classement ? (par défaut non)
 		query_sql("UPDATE `char` SET mvp_count = mvp_count + 1 WHERE `char_id` = '" + .@killer_cid + "'");
-	if( Mission_MVP != #Mission_Count_MVP && .@killed_mob == Mission_MVP_ID ) {
+	if( !Mission_MVP && .@killed_mob == Mission_MVP_ID ) {
 		Mission_MVP = 1;
 		dispbottom "[Chasse MVP] Vous avez tué le MVP de votre mission, retournez voir Chuck !";
 	}
@@ -73,7 +73,7 @@ function	script	MissionMVP	{
 			attachrid($@partymembercid[.@i]);
 			if( !playerattached() ) continue;                     // hors-ligne
 			if( strcharinfo(3) != .@killer_map$ ) continue;       // pas dans l'instance
-			if( Mission_MVP == #Mission_Count_MVP ) continue;     // pas de mission ou déjà validée
+			if( Mission_MVP ) continue;                           // déjà validée
 			if( Mission_MVP_ID != .@killed_mob ) continue;        // mission différente
 			Mission_MVP = 1;
 			dispbottom "[Chasse MVP] Votre party a tué le MVP de votre mission, retournez voir Chuck !";

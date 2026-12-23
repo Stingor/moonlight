@@ -44,7 +44,7 @@ OnMvpDead:
 			$sting_mvp_ev_mvp_dead = 1;
 		}
 		query_sql("UPDATE `char` SET mvp_count = mvp_count + 1 WHERE `char_id` = '"+getcharid(0,strcharinfo(0))+"'");
-		if( Mission_MVP != #Mission_Count_MVP && Mission_MVP_ID > 1 ) {
+		if( !Mission_MVP && Mission_MVP_ID > 1 ) {
 			.@mobid = killedrid;
 			if( .@mobid == MOB_BEELZEBUB )
 				.@mobid = MOB_BEELZEBUB_;
@@ -364,7 +364,7 @@ OnInit:
 
 OnLoDDead:
 	query_sql("UPDATE `char` SET mvp_count = mvp_count + 1 WHERE `char_id` = '"+getcharid(0,strcharinfo(0))+"'");
-	if( Mission_MVP != #Mission_Count_MVP && Mission_MVP_ID > 1) {
+	if( !Mission_MVP && Mission_MVP_ID > 1) {
 		if( killedrid == Mission_MVP_ID ) {
 			Mission_MVP = 1;
 			dispbottom "[Chasse MVP] Vous avez tué le MVP pour votre mission retournez voir Chuck !";

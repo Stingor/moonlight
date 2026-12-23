@@ -42,7 +42,12 @@ gonryun,152,119,6	script	Chuck Testa::huntmission	806,{
 		goto L_main;
 	}
     
-	if( #Mission_Count ) {
+	// Une mission en cours sur CE personnage fait foi : la base ne la connait qu'a la
+	// prochaine sauvegarde, et la requete ci-dessous la prendrait pour celle d'un
+	// personnage efface.
+	if( Mission0 )
+		#Mission_Count = 50;
+	else if( #Mission_Count ) {
         if( !@hm_char_del_check_1 ) {  // check for deleted character
             query_sql("SELECT 1 FROM `char_reg_num` WHERE `key` = 'Mission0' AND `char_id` IN(SELECT `char_id` FROM `char` WHERE `account_id` = " + getcharid(3) + ")", .@i);
             if( !.@i ) #Mission_Count = 0;
@@ -50,7 +55,9 @@ gonryun,152,119,6	script	Chuck Testa::huntmission	806,{
         }
     }
 
-    if( #Mission_Count_MVP ) {
+    if( Mission_MVP_ID )
+        #Mission_Count_MVP = 1;
+    else if( #Mission_Count_MVP ) {
         if( !@hm_char_del_check_2 ) {  // check for deleted character
             query_sql("SELECT 1 FROM `char_reg_num` WHERE `key` = 'Mission_MVP_ID' AND `char_id` IN(SELECT `char_id` FROM `char` WHERE `account_id` = " + getcharid(3) + ")", .@i);
             if( !.@i ) #Mission_Count_MVP = 0;
