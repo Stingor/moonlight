@@ -2800,6 +2800,90 @@ Body:
       Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
       TitleId: 1024
     Score: 10
+  # [Stingor] Pas de `Dependents` de 21 a 30 : la condition est deja croissante, et
+  # une chaine ferait tomber les paliers un par un au fil des connexions (la base
+  # se parcourt dans l'ordre d'une table de hachage).
+  - Id: 240021
+    Group: Goal_Achieve
+    Name: Reaching Level 21
+    Condition: " AchievementLevel >= 21 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240022
+    Group: Goal_Achieve
+    Name: Reaching Level 22
+    Condition: " AchievementLevel >= 22 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240023
+    Group: Goal_Achieve
+    Name: Reaching Level 23
+    Condition: " AchievementLevel >= 23 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240024
+    Group: Goal_Achieve
+    Name: Reaching Level 24
+    Condition: " AchievementLevel >= 24 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240025
+    Group: Goal_Achieve
+    Name: Reaching Level 25
+    Condition: " AchievementLevel >= 25 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240026
+    Group: Goal_Achieve
+    Name: Reaching Level 26
+    Condition: " AchievementLevel >= 26 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240027
+    Group: Goal_Achieve
+    Name: Reaching Level 27
+    Condition: " AchievementLevel >= 27 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240028
+    Group: Goal_Achieve
+    Name: Reaching Level 28
+    Condition: " AchievementLevel >= 28 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240029
+    Group: Goal_Achieve
+    Name: Reaching Level 29
+    Condition: " AchievementLevel >= 29 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+    Score: 10
+  - Id: 240030
+    Group: Goal_Achieve
+    Name: Reaching Level 30
+    Condition: " AchievementLevel >= 30 "
+    Rewards:
+      Item: Gift_Box
+      Script: " specialeffect2 EF_INCAGILITY; sc_start SC_INCREASEAGI,30000,10; "
+      TitleId: 1111
+    Score: 10
 
 # ── [Stingor] ALBUM DE CARTES : les paliers de collection ────────────────────
 #

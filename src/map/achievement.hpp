@@ -95,12 +95,13 @@ enum e_achievement_info {
 //   1000..1046  titres kRO (ROenglishRE)
 //   1100..1105  titres du client -- album de cartes
 //   1106..1110  titres du client -- collection de looks de l'armurerie
+//   1111        titre du client -- niveau de succes 30
 //
 // Ajouter un titre maison = l'ecrire dans titletable.lub ET remonter TITLE_MAX.
 enum e_title_table : uint16 {
 	TITLE_NONE = 0,
 	TITLE_BASE = 1000,
-	TITLE_MAX = 1110,
+	TITLE_MAX = 1111,
 };
 
 struct achievement_target {

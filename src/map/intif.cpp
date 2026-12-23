@@ -2241,6 +2241,9 @@ void intif_parse_achievements(int32 fd)
 	}
 
 	achievement_level(sd, false); // Calculate level info but don't give any AG_GOAL_ACHIEVE achievements
+	// [Stingor] Le niveau n'est connu qu'ici : un personnage dont les points depassent
+	// deja un palier recoit son succes sans attendre le niveau suivant.
+	achievement_update_objective( sd, AG_GOAL_ACHIEVE, 0 );
 	achievement_get_titles(sd->status.char_id); // Populate the title list for completed achievements
 	clif_achievement_update(sd, nullptr, 0);
 	clif_achievement_list_all(sd);

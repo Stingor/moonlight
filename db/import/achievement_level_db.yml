@@ -30,3 +30,28 @@
 Header:
   Type: ACHIEVEMENT_LEVEL_DB
   Version: 1
+
+# [Stingor] Niveaux 21 a 30, dans la suite des 20 premiers : chaque niveau coute
+# un peu plus que le precedent, avec un palier plus cher tous les cinq niveaux.
+# Points est un cumul.
+Body:
+  - Level: 21
+    Points: 6656
+  - Level: 22
+    Points: 7392
+  - Level: 23
+    Points: 8188
+  - Level: 24
+    Points: 9046
+  - Level: 25
+    Points: 10101
+  - Level: 26
+    Points: 11023
+  - Level: 27
+    Points: 12011
+  - Level: 28
+    Points: 13065
+  - Level: 29
+    Points: 14187
+  - Level: 30
+    Points: 15562
