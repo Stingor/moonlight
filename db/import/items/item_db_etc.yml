@@ -17656,6 +17656,8 @@ Body:
     Name: Union Insignia
     Type: Etc
     Buy: 1
+    Flags:
+      QuestItem: true
     Trade:
       NoDrop: true
       NoTrade: true
