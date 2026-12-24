@@ -5764,6 +5764,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_survivors_coop();
 	do_init_survivors_reward();
 	do_init_account_save();
+	do_init_minigame_ranking();
 	do_init_dps_log();
 	if (log_config.sql_logs)
 		log_sql_init();

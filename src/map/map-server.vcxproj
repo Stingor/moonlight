@@ -260,6 +260,7 @@
     <ClInclude Include="survivors_coop_pace.hpp" />
     <ClInclude Include="survivors_ranking_rules.hpp" />
     <ClInclude Include="account_save_rules.hpp" />
+    <ClInclude Include="minigame_ranking_rules.hpp" />
     <ClInclude Include="trade.hpp" />
     <ClInclude Include="unit.hpp" />
     <ClInclude Include="voice_bridge.hpp" />
@@ -1589,6 +1590,8 @@
     <ClCompile Include="survivors_reward.cpp" />
     <ClCompile Include="account_save.cpp" />
     <ClCompile Include="account_save_rules.cpp" />
+    <ClCompile Include="minigame_ranking.cpp" />
+    <ClCompile Include="minigame_ranking_rules.cpp" />
     <ClCompile Include="trade.cpp" />
     <ClCompile Include="unit.cpp" />
     <ClCompile Include="voice_bridge.cpp" />

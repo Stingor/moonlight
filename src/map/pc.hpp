@@ -370,6 +370,10 @@ enum e_moonlight_throttle : uint8 {
 	MOONLIGHT_THROTTLE_ARMORY_LOOKS, ///< la collection de looks (une lecture SQL, 7 octets par look du catalogue)
 	MOONLIGHT_THROTTLE_ACCOUNT_CARD, ///< fiche de compte du staff (trois lectures SQL synchrones)
 	MOONLIGHT_THROTTLE_RUNE_TABLET,  ///< une commande de la fenêtre des runes (SQL synchrone)
+	MOONLIGHT_THROTTLE_MINIGAME_TICKET, ///< partie de mini-jeu demandée (SQL synchrone)
+	MOONLIGHT_THROTTLE_MINIGAME_END,    ///< partie de mini-jeu rendue (SQL synchrone)
+	MOONLIGHT_THROTTLE_MINIGAME_BOARD,  ///< tableaux et carnet des mini-jeux (SQL synchrone)
+	MOONLIGHT_THROTTLE_MINIGAME_REFUSAL, ///< refus rendu à une demande de mini-jeu hors cadence
 	MOONLIGHT_THROTTLE_MAX
 };
 

@@ -2160,6 +2160,14 @@ parseable_packet(HEADER_CZ_MOONLIGHT_ACCOUNT_SAVE_PUT, -1, clif_parse_moonlight_
 // vérifiée, longueur et cadence DANS le handler.
 parseable_packet(HEADER_CZ_MOONLIGHT_RUNE_CMD, -1, clif_parse_moonlight_rune_cmd, 0);
 
+// [Stingor] moonclient : le classement des mini-jeux (minigame_ranking.cpp). Gate
+// session vérifiée DANS les handlers — fixed, sauf END, VARIABLE : sa queue porte
+// les coups de la partie.
+parseable_packet(HEADER_CZ_MOONLIGHT_MINIGAME_BEGIN, sizeof(PACKET_CZ_MOONLIGHT_MINIGAME_BEGIN), clif_parse_moonlight_minigame_begin, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_MINIGAME_END, -1, clif_parse_moonlight_minigame_end, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_MINIGAME_BOARD, sizeof(PACKET_CZ_MOONLIGHT_MINIGAME_BOARD), clif_parse_moonlight_minigame_board, 0);
+parseable_packet(HEADER_CZ_MOONLIGHT_MINIGAME_NOTEBOOK, sizeof(PACKET_CZ_MOONLIGHT_MINIGAME_NOTEBOOK), clif_parse_moonlight_minigame_notebook, 0);
+
 // [Stingor] moonclient : les éditions de carte (map_edits.cpp). Gate
 // session vérifiée DANS les handlers, et moonclient_map_edit_level pour
 // l'envoi — VARIABLE : la queue de PUT porte un morceau du document compressé.

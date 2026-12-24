@@ -299,6 +299,9 @@
     <ClInclude Include="account_save_rules.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="minigame_ranking_rules.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="trade.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -491,6 +494,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="account_save_rules.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="minigame_ranking.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="minigame_ranking_rules.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="trade.cpp">

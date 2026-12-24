@@ -400,6 +400,10 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{ 5000, 2 },  // MOONLIGHT_THROTTLE_ARMORY_LOOKS : l'onglet s'ouvre à la main ; la collection pèse 7 octets par look du catalogue
 	{ 1000, 3 },  // MOONLIGHT_THROTTLE_ACCOUNT_CARD : une fiche s'ouvre d'un clic sur une ligne, trois lectures SQL chacune
 	{  200, 6 },  // MOONLIGHT_THROTTLE_RUNE_TABLET : un clic, cinq requêtes SQL au plus et une sauvegarde du sac
+	{ 3000, 4 },  // MOONLIGHT_THROTTLE_MINIGAME_TICKET : une partie se commence d'un clic, quatre requêtes SQL au plus ; vingt par minute, comme sur le site
+	{ 2000, 3 },  // MOONLIGHT_THROTTLE_MINIGAME_END : une partie finie, et de quoi redire celles qu'une coupure a retenues
+	{ 1000, 4 },  // MOONLIGHT_THROTTLE_MINIGAME_BOARD : deux tableaux et le carnet s'ouvrent ensemble, trois requêtes SQL au plus chacun
+	{ 1000, 2 },  // MOONLIGHT_THROTTLE_MINIGAME_REFUSAL
 };
 
 // [Stingor] Vrai si la famille `family` peut encore recevoir une demande qui
@@ -9725,6 +9729,8 @@ void clif_moonclient_server_rules(map_session_data& sd) {
 		{ MOONCLIENT_RULE_ACCOUNT_SAVE, account_save_enabled() ? MOONLIGHT_ACCOUNT_SAVE_PROTOCOL : 0 },
 		// La fenêtre des tablettes de runes ; 0 quand leurs tables manquent.
 		{ MOONCLIENT_RULE_RUNE_TABLET, rune_tablet_enabled() ? MOONLIGHT_RUNE_TABLET_PROTOCOL : 0 },
+		// Le classement des mini-jeux ; 0 quand ses tables manquent.
+		{ MOONCLIENT_RULE_MINIGAME_RANKING, minigame_ranking_ruleset() },
 	};
 	const size_t len = sizeof(PACKET_ZC_MOONLIGHT_SERVER_RULES) + sizeof(rules);
 

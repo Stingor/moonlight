@@ -7941,6 +7941,10 @@ enum e_moonclient_server_rule : uint16 {
 	// version de son protocole. 0 quand ses tables manquent. moonclient n'envoie
 	// pas de 0x0F93 avant de l'avoir lue.
 	MOONCLIENT_RULE_RUNE_TABLET                = 44, ///< MOONLIGHT_RUNE_TABLET_PROTOCOL
+	// 🔴 PREUVE que le serveur classe les mini-jeux, et la version des règles qu'il
+	// classe. 0 quand ses tables manquent. moonclient n'envoie ni 0x0F96, ni 0x0F98,
+	// ni 0x0F9A, ni 0x0F9C avant de l'avoir lue.
+	MOONCLIENT_RULE_MINIGAME_RANKING           = 45, ///< MOONLIGHT_MINIGAME_RULESET
 };
 
 /// La version du protocole des tablettes de runes (0x0F93 et 0x0F94).
@@ -10421,12 +10425,147 @@ struct PACKET_ZC_MOONLIGHT_RUNE_STATE {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_RUNE_STATE, 0x0f94);
 
+// ── [Stingor] Le classement des mini-jeux (0x0F96 à 0x0F9D) ─────────────────
+//
+// Rojeweled et Roggle se jouent entièrement dans le client. Une partie CLASSÉE
+// part d'un jeton et d'une graine que le serveur délivre (BEGIN -> TICKET), et
+// finit par ses coups (END -> RESULT). Le serveur les range dans la table que le
+// site partage (sql-files/moonlight_minigames.sql) ; le site les rejoue dans la
+// minute et en trouve le score. Un score du client ne se lit jamais : aucun champ
+// n'en porte. Voir minigame_ranking.cpp, et l'ADR 0178 de moonclient.
+//
+// 🔴 Le client n'émet rien avant d'avoir lu MOONCLIENT_RULE_MINIGAME_RANKING, et le
+// serveur n'émet qu'en réponse.
+//
+// Tout est petit-boutiste ; `len` compte la trame entière, en-tête compris.
+//   game  : 0 Rojeweled, 1 Roggle.
+//   mode  : 0 partie libre, 1 défi du jour (Roggle), 2 rejouer le dessin de la
+//           dernière partie libre (Roggle), hors classement.
+//   board : 0 parties libres, 1 défi du jour (Roggle).
+
+/// La version des règles que le site sait rejouer (MinigameScores::RULESET de
+/// moonlight-web) : à monter avec elle quand une même partie finit à un autre score.
+#define MOONLIGHT_MINIGAME_RULESET 1
+
+// CZ : demande d'une partie. Fixe 9.
+//   flags : MOONLIGHT_MINIGAME_SKIP_REVEALED, MOONLIGHT_MINIGAME_DRAWN_BOARD.
+/// Écarte les objets du carnet d'une partie libre.
+#define MOONLIGHT_MINIGAME_SKIP_REVEALED 0x01
+/// Un plateau dessiné, sans objet : l'image du client n'est pas celle du serveur.
+#define MOONLIGHT_MINIGAME_DRAWN_BOARD 0x02
+struct PACKET_CZ_MOONLIGHT_MINIGAME_BEGIN {
+	int16  packetType;
+	int16  packetLength;
+	uint16 ruleset;
+	uint8  game;
+	uint8  mode;
+	uint8  flags;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_MINIGAME_BEGIN, 0x0f96);
+
+// ZC : le jeton. Fixe 63. Une demande accordée abandonne la partie que le compte
+// avait ouverte au même jeu, en jeu ou sur le site.
+//   result       : 0 accordé, 1 version, jeu ou mode inconnu, 2 compte non
+//                  rattaché, 3 trop tôt, 4 défi du jour pas encore tiré, 5 base en
+//                  panne. Tout le reste est à 0 hors de 0, sauf game, mode et
+//                  server_utc.
+//   mode         : celui de la partie OUVERTE : 0 quand il n'y avait rien à rejouer.
+//   item_id      : l'objet dont l'image trace le plateau, 0 pour un plateau dessiné.
+//   day          : le jour UTC du défi depuis 1970, 0 pour une partie libre.
+//   image_sha256 : somme du fichier BMP de l'image de collection ; des zéros quand
+//                  le serveur ne la connaît pas. Une autre image trace un autre
+//                  plateau : le client compare avant de jouer.
+struct PACKET_ZC_MOONLIGHT_MINIGAME_TICKET {
+	int16  packetType;
+	int16  packetLength;
+	uint8  result;
+	uint8  game;
+	uint8  mode;
+	uint32 ticket;
+	uint32 seed;
+	uint32 item_id;
+	uint32 day;
+	int64  server_utc;
+	uint8  image_sha256[32];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_MINIGAME_TICKET, 0x0f97);
+
+// CZ : les coups d'une partie finie. VARIABLE : 9, puis les coups.
+//   Rojeweled : 60 octets, deux cases (0 à 63) par échange.
+//   Roggle    : 8 octets par tir, 200 au plus : le pas de physique où il part
+//               (uint32) et le point visé en seizièmes de pixel (deux int16).
+struct PACKET_CZ_MOONLIGHT_MINIGAME_END {
+	int16  packetType;
+	int16  packetLength;
+	uint32 ticket;
+	uint8  game;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_MINIGAME_END, 0x0f98);
+
+// ZC : ce que le serveur a fait de la partie. Fixe 9.
+//   verdict : 0 rangée (ou déjà rangée), le site la rejoue ; 1 jeton inconnu,
+//             abandonné ou déjà jugé ; 2 refusée ; 3 à redire plus tard.
+struct PACKET_ZC_MOONLIGHT_MINIGAME_RESULT {
+	int16  packetType;
+	int16  packetLength;
+	uint32 ticket;
+	uint8  verdict;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_MINIGAME_RESULT, 0x0f99);
+
+// CZ : demande d'un tableau. Fixe 6.
+struct PACKET_CZ_MOONLIGHT_MINIGAME_BOARD {
+	int16 packetType;
+	int16 packetLength;
+	uint8 game;
+	uint8 board;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_MINIGAME_BOARD, 0x0f9a);
+
+// ZC : un tableau, du premier au dixième. VARIABLE : 16, puis 68 par ligne.
+//   pending  : 1 quand une partie du compte attend le site.
+//   own_rank : 0 quand le compte n'y est pas.
+//   name     : le pseudo du forum, terminé par un zéro, dans l'encodage de la
+//              connexion SQL du serveur, comme celui de la fiche de compte (0x0F8D).
+struct PACKET_ZC_MOONLIGHT_MINIGAME_BOARD_entry {
+	uint32 score;
+	char   name[64];
+} __attribute__((packed));
+struct PACKET_ZC_MOONLIGHT_MINIGAME_BOARD {
+	int16  packetType;
+	int16  packetLength;
+	uint8  game;
+	uint8  board;
+	uint8  pending;
+	uint32 own_score;
+	uint32 own_rank;
+	uint8  count;
+	PACKET_ZC_MOONLIGHT_MINIGAME_BOARD_entry entries[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_MINIGAME_BOARD, 0x0f9b);
+
+// CZ : demande du carnet de Roggle. Fixe 4.
+struct PACKET_CZ_MOONLIGHT_MINIGAME_NOTEBOOK {
+	int16 packetType;
+	int16 packetLength;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_MINIGAME_NOTEBOOK, 0x0f9c);
+
+// ZC : le carnet. VARIABLE : 8, puis un uint32 par objet dévoilé, croissants.
+//   total : combien d'objets se jouent.
+struct PACKET_ZC_MOONLIGHT_MINIGAME_NOTEBOOK {
+	int16  packetType;
+	int16  packetLength;
+	uint32 total;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_MINIGAME_NOTEBOOK, 0x0f9d);
+
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F95 au 2026-12-22).
+// dans ce fichier (0x0F9E au 2026-12-24).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)
