@@ -8921,8 +8921,8 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ATTACK_ELEMENT, 0x0f4a);
 //   Rojeweled et Roggle de 0 à 7, le mode survivors de 8 à 28, Roggle de 29
 //   à 35, le Chevalier du mode survivors de 36 à 43, son Voleur de 44 à 51,
 //   son Archer de 52 à 59, son Alchemist de 60 à 70, son Paladin de 71 à 78, sa
-//   Nuit sans fin de 79 à 81.
-static constexpr uint8 MOONLIGHT_MINIGAME_TROPHY_COUNT = 82;
+//   Nuit sans fin de 79 à 81, le Siège de Prontera de 82 à 101.
+static constexpr uint8 MOONLIGHT_MINIGAME_TROPHY_COUNT = 102;
 struct PACKET_CZ_MOONLIGHT_MINIGAME_TROPHY {
 	int16 packetType;
 	int16 packetLength;

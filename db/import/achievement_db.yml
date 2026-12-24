@@ -3868,6 +3868,86 @@ Body:
     Group: Adventure
     Name: Jusqu'a l'aube
     Score: 50
+  - Id: 910083
+    Group: Adventure
+    Name: L'aube se leve
+    Score: 10
+  - Id: 910084
+    Group: Adventure
+    Name: Defenseur aguerri
+    Score: 20
+  - Id: 910085
+    Group: Adventure
+    Name: Legende des remparts
+    Score: 50
+  - Id: 910086
+    Group: Adventure
+    Name: Cinquante aubes
+    Score: 10
+  - Id: 910087
+    Group: Adventure
+    Name: Gardien des nuits
+    Score: 50
+  - Id: 910088
+    Group: Adventure
+    Name: Au-dela de l'aube
+    Score: 20
+  - Id: 910089
+    Group: Adventure
+    Name: Citadelle imprenable
+    Score: 50
+  - Id: 910090
+    Group: Adventure
+    Name: Rempart de Geffen
+    Score: 20
+  - Id: 910091
+    Group: Adventure
+    Name: Sentinelle d'Al De Baran
+    Score: 20
+  - Id: 910092
+    Group: Adventure
+    Name: Terre inconnue
+    Score: 20
+  - Id: 910093
+    Group: Adventure
+    Name: Sur trois fronts
+    Score: 20
+  - Id: 910094
+    Group: Adventure
+    Name: Promotion
+    Score: 10
+  - Id: 910095
+    Group: Adventure
+    Name: Garde d'elite
+    Score: 20
+  - Id: 910096
+    Group: Adventure
+    Name: Ecole de guerre
+    Score: 50
+  - Id: 910097
+    Group: Adventure
+    Name: Plus haut que le ciel
+    Score: 10
+  - Id: 910098
+    Group: Adventure
+    Name: Pantheon
+    Score: 50
+  - Id: 910099
+    Group: Adventure
+    Name: Nul ne passe
+    Score: 50
+  - Id: 910100
+    Group: Adventure
+    Name: Ils sont legion
+    Score: 20
+  - Id: 910101
+    Group: Adventure
+    Name: Maree noire
+    Score: 50
+  - Id: 910102
+    Group: Adventure
+    Name: Freres d'armes
+    Score: 20
 # Succes Taming maison (2026-11-19) : un par familier capturable sans succes officiel,
 # reunis en six series sur le modele de 230100-230147.
   - Id: 900100
