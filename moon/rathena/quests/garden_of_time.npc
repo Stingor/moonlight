@@ -1313,6 +1313,7 @@ OnTouch:
 	cloakoffnpcself( "Subspace vending machine#1" );
 	cloakoffnpcself( "Subspace vending machine#2" );
 	cloakoffnpcself( "Subspace vending machine#3" );
+	cloakoffnpcself( "Subspace vending machine#4" );
 	cloakoffnpcself( "Spirit Complaint Terminal#1" );
 	end;
 }
