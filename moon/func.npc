@@ -633,3 +633,27 @@ function	script	F_AchieveMark	{
 	achievementcomplete(.@id);
 	return;
 }
+
+function	script	F_HuntAchieve	{
+	// [Stingor] Met a jour les cinq paliers d'une sorte de missions de Chuck Testa.
+	// getarg(0) : la variable de personnage qui compte ces missions ; getarg(1) : le premier succes.
+	// Le compte est la somme de tous les personnages du compte Moonlight. La base est a jour :
+	// Chuck y ecrit la variable des la mission rendue.
+	.@aid = getcharid(3);
+	query_sql("SELECT COALESCE(SUM(r.`value`),0) FROM `char_reg_num` r JOIN `char` c ON c.`char_id` = r.`char_id` JOIN `login` l ON l.`account_id` = c.`account_id` JOIN `login` me ON me.`account_id` = " + .@aid + " WHERE r.`key` = '" + getarg(0) + "' AND (l.`account_id` = me.`account_id` OR (me.`user_id` > 0 AND l.`user_id` = me.`user_id`))", .@total);
+	// Les missions MVP s'enchainent bien plus vite que les autres : leurs paliers montent plus haut.
+	if (getarg(0) == "Mission_Total_MVP")
+		setarray .@goal[0], 10, 50, 150, 500, 1000;
+	else
+		setarray .@goal[0], 1, 10, 50, 100, 150;
+	for (.@i = 0; .@i < getarraysize(.@goal); .@i++) {
+		.@id = getarg(1) + .@i;
+		if (achievementinfo(.@id, ACHIEVEINFO_COMPLETE) == 1)
+			continue;
+		if (.@total >= .@goal[.@i])
+			achievementcomplete(.@id);
+		else if (.@total > 0 && .@total > achievementinfo(.@id, ACHIEVEINFO_COUNT1))
+			achievementupdate(.@id, ACHIEVEINFO_COUNT1, .@total);
+	}
+	return;
+}

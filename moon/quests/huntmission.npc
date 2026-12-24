@@ -5,6 +5,14 @@ gonryun,152,119,6	script	Chuck Testa::huntmission	806,{
 		#Mission_Total = Mission_Total + Mission_Total_MVP;
 	function Chk;
 
+	// Les missions rendues avant l'arrivee de leurs succes, ou par un autre personnage.
+	if( !@hm_achieve ) {
+		@hm_achieve = true;
+		callfunc "F_HuntAchieve", "Mission_Total", 900301;
+		callfunc "F_HuntAchieve", "Mission_Total_MVP", 900311;
+		callfunc "F_HuntAchieve", "Mission_Total_DB", 900321;
+	}
+
 
 	if( !#Mission_Delay ) {
 		mes "[Chuck Testa]";
@@ -421,6 +429,7 @@ Mission_Status:
 		query_sql("INSERT INTO `char_reg_num` (`char_id`,`key`,`index`,`value`) VALUES (" + getcharid(0) + ",'Mission_Total','0',1)");
 	else
 		query_sql("UPDATE `char_reg_num` SET `value` = " + Mission_Total + " WHERE `char_id` = " + getcharid(0) + " AND `key` = 'Mission_Total'");
+	callfunc "F_HuntAchieve", "Mission_Total", 900301;
 	end;
 
 Mission_Status_MVP:
@@ -470,6 +479,7 @@ Mission_Status_MVP:
 		query_sql("INSERT INTO `char_reg_num` (`char_id`,`key`,`index`,`value`) VALUES (" + getcharid(0) + ",'Mission_Total_MVP','0',1)");
 	else
 		query_sql("UPDATE `char_reg_num` SET `value` = " + Mission_Total_MVP + " WHERE `char_id` = " + getcharid(0) + " AND `key` = 'Mission_Total_MVP'");
+	callfunc "F_HuntAchieve", "Mission_Total_MVP", 900311;
 
 	#KAFRAPOINTS += .@pts;
 	if( #Mission_MVP_Reset > 2 )
@@ -534,6 +544,7 @@ Mission_DB_Status:
 		query_sql("INSERT INTO `char_reg_num` (`char_id`,`key`,`index`,`value`) VALUES (" + getcharid(0) + ",'Mission_Total_DB','0',1)");
 	else
 		query_sql("UPDATE `char_reg_num` SET `value` = " + Mission_Total_DB + " WHERE `char_id` = " + getcharid(0) + " AND `key` = 'Mission_Total_DB'");
+	callfunc "F_HuntAchieve", "Mission_Total_DB", 900321;
 	end;
 
 Mission_Info:

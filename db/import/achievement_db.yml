@@ -2554,7 +2554,7 @@ Body:
         Mob: PORING
         Count: 10
       - Id: 1
-        MobID: LITTLE_PORING
+        Mob: LITTLE_PORING
         Count: 10
       - Id: 2
         Mob: DROPS
@@ -2888,8 +2888,7 @@ Body:
 # ── [Stingor] ALBUM DE CARTES : les paliers de collection ────────────────────
 #
 # Une pochette s'ouvre au SACRIFICE de la premiere copie d'une carte (voir
-# src/map/card_album.hpp). Ces neuf succes comptent les pochettes ouvertes, sur
-# les 905 cartes de monstre du serveur.
+# src/map/card_album.hpp). Ces dix succes comptent les pochettes ouvertes.
 #
 # 🔴 Le groupe Card_Album lit sd->card_album LUI-MEME, il n'accumule rien : le
 # compteur ne peut donc pas deriver de l'album, et la boucle de rattrapage du
@@ -3004,6 +3003,138 @@ Body:
       Amount: 40
       TitleId: 1105
     Score: 500
+  - Id: 900010
+    Group: Card_Album
+    Name: Gardien des mille cartes
+    Targets:
+      - Id: 0
+        Count: 1000
+    Rewards:
+      Item: Magic_Card_Album
+      Amount: 40
+    Score: 500
+
+# [Stingor] MISSIONS DE CHUCK TESTA : cinq paliers pour chacune des trois sortes.
+#
+# F_HuntAchieve (moon/func.npc) les compte : la somme des missions de tous les
+# personnages du compte Moonlight, passees comprises.
+  - Id: 900301
+    Group: Adventure
+    Name: Premier contrat
+    Targets:
+      - Id: 0
+        Count: 1
+    Score: 10
+  - Id: 900302
+    Group: Adventure
+    Name: Chasseur de Chuck
+    Targets:
+      - Id: 0
+        Count: 10
+    Score: 10
+  - Id: 900303
+    Group: Adventure
+    Name: Chasseur assidu
+    Targets:
+      - Id: 0
+        Count: 50
+    Score: 50
+  - Id: 900304
+    Group: Adventure
+    Name: Maitre chasseur
+    Targets:
+      - Id: 0
+        Count: 100
+    Rewards:
+      Item: Old_Card_Album
+    Score: 100
+  - Id: 900305
+    Group: Adventure
+    Name: Legende de la chasse
+    Targets:
+      - Id: 0
+        Count: 150
+    Rewards:
+      Item: Magic_Card_Album
+    Score: 150
+  - Id: 900311
+    Group: Adventure
+    Name: Chasseur de MVP
+    Targets:
+      - Id: 0
+        Count: 10
+    Score: 10
+  - Id: 900312
+    Group: Adventure
+    Name: Tueur de MVP
+    Targets:
+      - Id: 0
+        Count: 50
+    Score: 10
+  - Id: 900313
+    Group: Adventure
+    Name: Terreur des MVP
+    Targets:
+      - Id: 0
+        Count: 150
+    Score: 50
+  - Id: 900314
+    Group: Adventure
+    Name: Fleau des MVP
+    Targets:
+      - Id: 0
+        Count: 500
+    Rewards:
+      Item: Old_Card_Album
+    Score: 100
+  - Id: 900315
+    Group: Adventure
+    Name: Legende des MVP
+    Targets:
+      - Id: 0
+        Count: 1000
+    Rewards:
+      Item: Magic_Card_Album
+    Score: 150
+  - Id: 900321
+    Group: Adventure
+    Name: Premiere branche
+    Targets:
+      - Id: 0
+        Count: 1
+    Score: 10
+  - Id: 900322
+    Group: Adventure
+    Name: Casseur de branches
+    Targets:
+      - Id: 0
+        Count: 10
+    Score: 10
+  - Id: 900323
+    Group: Adventure
+    Name: Bucheron
+    Targets:
+      - Id: 0
+        Count: 50
+    Score: 50
+  - Id: 900324
+    Group: Adventure
+    Name: Maitre des branches
+    Targets:
+      - Id: 0
+        Count: 100
+    Rewards:
+      Item: Old_Card_Album
+    Score: 100
+  - Id: 900325
+    Group: Adventure
+    Name: Legende des branches
+    Targets:
+      - Id: 0
+        Count: 150
+    Rewards:
+      Item: Magic_Card_Album
+    Score: 150
 
 # ── [Stingor] ARMURERIE : la collection de looks ─────────────────────────────
 #
