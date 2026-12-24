@@ -2,7 +2,7 @@
 // For more information, see LICENCE in the main folder
 
 // [Stingor] LE CLASSEMENT DES MINI-JEUX, commun à moonclient et au site (0x0F96 à
-// 0x0F9D, voir packets_struct.hpp ; ADR 0178 de moonclient).
+// 0x0F9F, voir packets_struct.hpp ; ADR 0178 de moonclient).
 //
 // Rojeweled et Roggle se jouent entièrement dans le client. Une partie classée
 // part d'un JETON et d'une GRAINE que ce fichier délivre (BEGIN -> TICKET) et
@@ -14,6 +14,10 @@
 // une seule partie ouverte par compte et par jeu — en ouvrir une abandonne la
 // précédente, où qu'elle se joue —, rendue dans les 24 h et pas plus vite qu'elle
 // ne se joue. Changer l'un sans l'autre avantage un des deux côtés.
+//
+// LE CARNET DU PC (IMPORT) : avant ces tables, chaque client tenait seul son carnet
+// de Roggle. Un compte le verse une fois, et `minigame_import` s'en souvient. Ces
+// objets-là, rien ne les prouve.
 //
 // La partie ouverte vit EN BASE : un redémarrage du serveur n'en perd aucune.
 // Seul le dessin de la dernière partie libre, que « rejouer » redonne, est en
@@ -56,7 +60,9 @@ static_assert(sizeof(PACKET_CZ_MOONLIGHT_MINIGAME_BOARD) == 6);
 static_assert(sizeof(PACKET_ZC_MOONLIGHT_MINIGAME_BOARD) == 16);
 static_assert(sizeof(PACKET_ZC_MOONLIGHT_MINIGAME_BOARD_entry) == 68);
 static_assert(sizeof(PACKET_CZ_MOONLIGHT_MINIGAME_NOTEBOOK) == 4);
-static_assert(sizeof(PACKET_ZC_MOONLIGHT_MINIGAME_NOTEBOOK) == 8);
+static_assert(sizeof(PACKET_ZC_MOONLIGHT_MINIGAME_NOTEBOOK) == 9);
+static_assert(sizeof(PACKET_CZ_MOONLIGHT_MINIGAME_IMPORT) == 5);
+static_assert(sizeof(PACKET_ZC_MOONLIGHT_MINIGAME_IMPORTED) == 9);
 
 // Les verdicts et résultats du fil. ⚠ Valeurs sur le fil : on AJOUTE en fin.
 enum e_minigame_ticket_result : uint8 {
@@ -74,6 +80,13 @@ enum e_minigame_verdict : uint8 {
 	MINIGAME_VERDICT_RETRY    = 3, ///< hors cadence, ou la base ne répond pas : à redire
 };
 
+enum e_minigame_import_verdict : uint8 {
+	MINIGAME_IMPORT_RECEIVED = 0, ///< ce morceau est au carnet
+	MINIGAME_IMPORT_CLOSED   = 1, ///< ce compte a fini de verser, à l'instant ou autrefois
+	MINIGAME_IMPORT_REFUSED  = 2, ///< morceau mal formé, ou user_id 0
+	MINIGAME_IMPORT_RETRY    = 3, ///< hors cadence, base muette, ou liste des objets pas encore dressée
+};
+
 // Les tableaux du fil (champ `board`).
 enum e_minigame_board : uint8 {
 	MINIGAME_BOARD_FREE  = 0,
@@ -87,7 +100,7 @@ constexpr int32 MINIGAME_ITEM_BOARD_THIRDS = 2;
 // Les objets d'un carnet qui tiennent dans une trame.
 constexpr uint32 MINIGAME_NOTEBOOK_MOST = 8000;
 // Les tables sans lesquelles le service se tait.
-constexpr uint32 MINIGAME_TABLES = 4;
+constexpr uint32 MINIGAME_TABLES = 5;
 
 bool minigame_tables_ready = false;
 
@@ -240,6 +253,74 @@ bool minigame_find(uint32 user_id, const std::string& id, bool& found, uint8& ga
 	return true;
 }
 
+void minigame_send_imported(const map_session_data& sd, uint32 first, e_minigame_import_verdict verdict) {
+	PACKET_ZC_MOONLIGHT_MINIGAME_IMPORTED packet{};
+	packet.packetType   = HEADER_ZC_MOONLIGHT_MINIGAME_IMPORTED;
+	packet.packetLength = static_cast<int16>(sizeof(packet));
+	packet.first        = first;
+	packet.verdict      = verdict;
+	minigame_send(sd, packet);
+}
+
+// Combien d'objets se jouent. Faux si la base ne répond pas.
+bool minigame_count_items(uint32& total) {
+	total = 0;
+	if (SQL_SUCCESS != Sql_QueryStr(mmysql_handle, "SELECT COUNT(*) FROM `minigame_item`")) {
+		Sql_ShowDebug(mmysql_handle);
+		return false;
+	}
+	if (SQL_SUCCESS == Sql_NextRow(mmysql_handle))
+		total = minigame_column_u32(0);
+	Sql_FreeResult(mmysql_handle);
+	return true;
+}
+
+// Ce compte a déjà versé le carnet de son PC. Faux si la base ne répond pas.
+bool minigame_import_closed(uint32 user_id, bool& closed) {
+	closed = false;
+	if (SQL_SUCCESS != Sql_Query(mmysql_handle, "SELECT 1 FROM `minigame_import` WHERE `user_id` = '%u'", user_id)) {
+		Sql_ShowDebug(mmysql_handle);
+		return false;
+	}
+	closed = SQL_SUCCESS == Sql_NextRow(mmysql_handle);
+	Sql_FreeResult(mmysql_handle);
+	return true;
+}
+
+// Verse un morceau, et ferme le versement sur le dernier. Un morceau redit ne
+// change rien. Un objet qui ne se joue pas n'entre pas.
+e_minigame_import_verdict minigame_import(uint32 user_id, const std::vector<uint32>& items, bool last) {
+	bool closed = false;
+	uint32 total = 0;
+	if (!minigame_import_closed(user_id, closed))
+		return MINIGAME_IMPORT_RETRY;
+	if (closed)
+		return MINIGAME_IMPORT_CLOSED;
+	// ⚠ SANS LISTE, tout serait écarté et le versement perdu : le site la dresse.
+	if (!minigame_count_items(total) || total == 0)
+		return MINIGAME_IMPORT_RETRY;
+	std::string list;
+	for (const uint32 item_id : items) {
+		if (!list.empty())
+			list += ',';
+		list += std::to_string(item_id);
+	}
+	if (SQL_SUCCESS != Sql_Query(mmysql_handle,
+		"INSERT IGNORE INTO `minigame_revealed` (`user_id`, `item_id`, `revealed_at`)"
+		" SELECT '%u', `item_id`, %" PRId64 " FROM `minigame_item` WHERE `item_id` IN (%s)", user_id, minigame_now_utc(), list.c_str())) {
+		Sql_ShowDebug(mmysql_handle);
+		return MINIGAME_IMPORT_RETRY;
+	}
+	if (!last)
+		return MINIGAME_IMPORT_RECEIVED;
+	if (SQL_SUCCESS != Sql_Query(mmysql_handle,
+		"INSERT IGNORE INTO `minigame_import` (`user_id`, `imported_at`) VALUES ('%u', %" PRId64 ")", user_id, minigame_now_utc())) {
+		Sql_ShowDebug(mmysql_handle);
+		return MINIGAME_IMPORT_RETRY;
+	}
+	return MINIGAME_IMPORT_CLOSED;
+}
+
 // La clause WHERE d'un tableau : le jeu, puis le jour ou les parties libres.
 std::string minigame_board_where(uint8 game, uint8 board) {
 	std::string where = "`game` = '";
@@ -262,7 +343,7 @@ void do_init_minigame_ranking() {
 	uint32 found = 0;
 	if (SQL_SUCCESS != Sql_QueryStr(mmysql_handle,
 		"SELECT COUNT(*) FROM `information_schema`.`TABLES` WHERE `TABLE_SCHEMA` = DATABASE()"
-		" AND `TABLE_NAME` IN ('minigame_game', 'minigame_day', 'minigame_item', 'minigame_revealed')")) {
+		" AND `TABLE_NAME` IN ('minigame_game', 'minigame_day', 'minigame_item', 'minigame_revealed', 'minigame_import')")) {
 		Sql_ShowDebug(mmysql_handle);
 	} else if (SQL_SUCCESS == Sql_NextRow(mmysql_handle)) {
 		found = minigame_column_u32(0);
@@ -466,17 +547,14 @@ void clif_parse_moonlight_minigame_notebook(int32 fd, map_session_data* sd) {
 	nullpo_retv(sd);
 	if (!minigame_heard(*sd) || !clif_moonlight_throttle_pass(*sd, MOONLIGHT_THROTTLE_MINIGAME_BOARD))
 		return;
+	const uint32 user_id = sd->status.user_id;
 	uint32 total = 0;
-	if (SQL_SUCCESS != Sql_QueryStr(mmysql_handle, "SELECT COUNT(*) FROM `minigame_item`")) {
-		Sql_ShowDebug(mmysql_handle);
+	bool closed = false;
+	if (!minigame_count_items(total) || !minigame_import_closed(user_id, closed))
 		return;
-	}
-	if (SQL_SUCCESS == Sql_NextRow(mmysql_handle))
-		total = minigame_column_u32(0);
-	Sql_FreeResult(mmysql_handle);
 
 	if (SQL_SUCCESS != Sql_Query(mmysql_handle,
-		"SELECT `item_id` FROM `minigame_revealed` WHERE `user_id` = '%u' ORDER BY `item_id` LIMIT %u", sd->status.user_id, MINIGAME_NOTEBOOK_MOST)) {
+		"SELECT `item_id` FROM `minigame_revealed` WHERE `user_id` = '%u' ORDER BY `item_id` LIMIT %u", user_id, MINIGAME_NOTEBOOK_MOST)) {
 		Sql_ShowDebug(mmysql_handle);
 		return;
 	}
@@ -494,7 +572,31 @@ void clif_parse_moonlight_minigame_notebook(int32 fd, map_session_data* sd) {
 	packet->packetType   = HEADER_ZC_MOONLIGHT_MINIGAME_NOTEBOOK;
 	packet->packetLength = static_cast<int16>(len);
 	packet->total        = total;
+	packet->import_open  = user_id != 0 && total != 0 && !closed ? 1 : 0;
 	if (!items.empty())
 		memcpy(WFIFOP(out, sizeof(*packet)), items.data(), items.size() * sizeof(uint32));
 	WFIFOSET(out, len);
+}
+
+void clif_parse_moonlight_minigame_import(int32 fd, map_session_data* sd) {
+	nullpo_retv(sd);
+	if (!minigame_heard(*sd))
+		return;
+	const PACKET_CZ_MOONLIGHT_MINIGAME_IMPORT* p = reinterpret_cast<const PACKET_CZ_MOONLIGHT_MINIGAME_IMPORT*>(RFIFOP(fd, 0));
+	if (p->packetLength < static_cast<int16>(sizeof(*p)))
+		return;
+	std::vector<uint32> items;
+	const bool readable = minigame_read_items(RFIFOP(fd, sizeof(*p)), static_cast<size_t>(p->packetLength) - sizeof(*p),
+		MOONLIGHT_MINIGAME_IMPORT_MOST, items);
+	const uint32 first = readable ? items.front() : 0;
+	if (!clif_moonlight_throttle_pass(*sd, MOONLIGHT_THROTTLE_MINIGAME_IMPORT)) {
+		if (clif_moonlight_throttle_pass(*sd, MOONLIGHT_THROTTLE_MINIGAME_REFUSAL))
+			minigame_send_imported(*sd, first, MINIGAME_IMPORT_RETRY);
+		return;
+	}
+	if (!readable || sd->status.user_id == 0) {
+		minigame_send_imported(*sd, first, MINIGAME_IMPORT_REFUSED);
+		return;
+	}
+	minigame_send_imported(*sd, first, minigame_import(sd->status.user_id, items, p->last != 0));
 }

@@ -373,6 +373,7 @@ enum e_moonlight_throttle : uint8 {
 	MOONLIGHT_THROTTLE_MINIGAME_TICKET, ///< partie de mini-jeu demandée (SQL synchrone)
 	MOONLIGHT_THROTTLE_MINIGAME_END,    ///< partie de mini-jeu rendue (SQL synchrone)
 	MOONLIGHT_THROTTLE_MINIGAME_BOARD,  ///< tableaux et carnet des mini-jeux (SQL synchrone)
+	MOONLIGHT_THROTTLE_MINIGAME_IMPORT, ///< un morceau du carnet de Roggle d'un PC (SQL synchrone)
 	MOONLIGHT_THROTTLE_MINIGAME_REFUSAL, ///< refus rendu à une demande de mini-jeu hors cadence
 	MOONLIGHT_THROTTLE_MAX
 };

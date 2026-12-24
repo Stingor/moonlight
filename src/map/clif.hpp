@@ -2043,7 +2043,7 @@ void account_save_logout(const map_session_data& sd);
 void do_init_account_save();
 void clif_parse_moonlight_account_save_get(int32 fd, map_session_data* sd);
 void clif_parse_moonlight_account_save_put(int32 fd, map_session_data* sd);
-// [Stingor] Le classement des mini-jeux, commun au site (0x0F96 à 0x0F9D, voir
+// [Stingor] Le classement des mini-jeux, commun au site (0x0F96 à 0x0F9F, voir
 // packets_struct.hpp), tenu par minigame_ranking.cpp. `_ruleset` : la version des
 // règles qu'il classe, 0 quand ses tables manquent.
 uint16 minigame_ranking_ruleset();
@@ -2052,6 +2052,7 @@ void clif_parse_moonlight_minigame_begin(int32 fd, map_session_data* sd);
 void clif_parse_moonlight_minigame_end(int32 fd, map_session_data* sd);
 void clif_parse_moonlight_minigame_board(int32 fd, map_session_data* sd);
 void clif_parse_moonlight_minigame_notebook(int32 fd, map_session_data* sd);
+void clif_parse_moonlight_minigame_import(int32 fd, map_session_data* sd);
 // [Stingor] Les tablettes de runes (CZ 0x0F93 -> ZC 0x0F94), tenues par rune_tablet.cpp.
 void clif_parse_moonlight_rune_cmd(int32 fd, map_session_data* sd);
 // La part du bouclier d'arène que tient la coop : voir survivors_in_arena.

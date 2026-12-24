@@ -403,6 +403,7 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{ 3000, 4 },  // MOONLIGHT_THROTTLE_MINIGAME_TICKET : une partie se commence d'un clic, quatre requêtes SQL au plus ; vingt par minute, comme sur le site
 	{ 2000, 3 },  // MOONLIGHT_THROTTLE_MINIGAME_END : une partie finie, et de quoi redire celles qu'une coupure a retenues
 	{ 1000, 4 },  // MOONLIGHT_THROTTLE_MINIGAME_BOARD : deux tableaux et le carnet s'ouvrent ensemble, trois requêtes SQL au plus chacun
+	{ 1000, 4 },  // MOONLIGHT_THROTTLE_MINIGAME_IMPORT : une fois par compte, quatorze morceaux pour un carnet complet, quatre requêtes SQL au plus chacun
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_MINIGAME_REFUSAL
 };
 

@@ -15,6 +15,7 @@
 
 #include <cstddef>
 #include <string>
+#include <vector>
 
 #include <common/cbasetypes.hpp>
 
@@ -63,6 +64,10 @@ struct s_minigame_moves {
 // LIT LES COUPS `bytes` d'une partie de `game`. Faux s'ils n'ont pas la forme
 // d'une partie : rien n'est alors à ranger.
 bool minigame_read_moves(uint8 game, const uint8* bytes, size_t size, s_minigame_moves& moves);
+
+// LIT UN MORCEAU DE CARNET : un à `most` objets, des uint32 strictement croissants.
+// Faux, et `items` vide, sinon.
+bool minigame_read_items(const uint8* bytes, size_t size, size_t most, std::vector<uint32>& items);
 
 // L'IDENTIFIANT d'une partie du client dans `minigame_game` : son compte et son
 // jeton. Aucun jeton ne se garde donc en mémoire, et un redémarrage n'en perd

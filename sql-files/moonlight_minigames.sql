@@ -89,3 +89,14 @@ CREATE TABLE IF NOT EXISTS `minigame_revealed` (
   `revealed_at` bigint(20)       NOT NULL,
   PRIMARY KEY (`user_id`, `item_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Les comptes qui ont verse le carnet de leur PC (CZ 0x0F9E), une seule fois.
+-- Avant ces tables, chaque client tenait seul son carnet : ces objets ne sont
+-- pas prouves. Effacer la ligne d'un compte lui rouvre le versement.
+--
+CREATE TABLE IF NOT EXISTS `minigame_import` (
+  `user_id`     int(11) unsigned NOT NULL,
+  `imported_at` bigint(20)       NOT NULL,
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

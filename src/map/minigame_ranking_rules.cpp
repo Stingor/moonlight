@@ -80,6 +80,21 @@ bool minigame_read_moves(uint8 game, const uint8* bytes, size_t size, s_minigame
 	return game == MINIGAME_ROGGLE && minigame_read_roggle(bytes, size, moves);
 }
 
+bool minigame_read_items(const uint8* bytes, size_t size, size_t most, std::vector<uint32>& items) {
+	items.clear();
+	if (size == 0 || size % sizeof(uint32) != 0 || size / sizeof(uint32) > most)
+		return false;
+	for (size_t at = 0; at < size; at += sizeof(uint32)) {
+		const uint32 item_id = minigame_u32(bytes + at);
+		if (item_id == 0 || (!items.empty() && item_id <= items.back())) {
+			items.clear();
+			return false;
+		}
+		items.push_back(item_id);
+	}
+	return true;
+}
+
 std::string minigame_game_id(uint32 user_id, uint32 ticket) {
 	char id[27];
 	std::snprintf(id, sizeof(id), "C%010u-%010u", user_id, ticket);

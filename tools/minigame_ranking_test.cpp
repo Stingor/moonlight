@@ -91,6 +91,22 @@ void roggle() {
 	CHECK(!read(2, bytes, moves));
 }
 
+void notebook() {
+	std::vector<uint32> items;
+	const std::vector<uint8> two = { 0xF5, 1, 0, 0, 0, 0, 1, 0 };
+	CHECK(minigame_read_items(two.data(), two.size(), 2, items));
+	CHECK((items == std::vector<uint32>{ 501, 65536 }));
+	CHECK(!minigame_read_items(two.data(), two.size(), 1, items));
+	CHECK(items.empty());
+	CHECK(!minigame_read_items(two.data(), 7, 2, items));
+	CHECK(!minigame_read_items(two.data(), 0, 2, items));
+	const std::vector<uint8> twice = { 5, 0, 0, 0, 5, 0, 0, 0 };
+	CHECK(!minigame_read_items(twice.data(), twice.size(), 2, items));
+	CHECK(items.empty());
+	const std::vector<uint8> zero(4, 0);
+	CHECK(!minigame_read_items(zero.data(), zero.size(), 2, items));
+}
+
 void names() {
 	CHECK(minigame_game_id(2, 7) == "C0000000002-0000000007");
 	CHECK(minigame_game_id(UINT32_MAX, UINT32_MAX).size() == 22);
@@ -111,6 +127,7 @@ int main() {
 	modes();
 	rojeweled();
 	roggle();
+	notebook();
 	names();
 	if (failures == 0)
 		std::printf("Tout est vert.\n");

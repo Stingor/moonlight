@@ -10425,7 +10425,7 @@ struct PACKET_ZC_MOONLIGHT_RUNE_STATE {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_RUNE_STATE, 0x0f94);
 
-// ── [Stingor] Le classement des mini-jeux (0x0F96 à 0x0F9D) ─────────────────
+// ── [Stingor] Le classement des mini-jeux (0x0F96 à 0x0F9F) ─────────────────
 //
 // Rojeweled et Roggle se jouent entièrement dans le client. Une partie CLASSÉE
 // part d'un jeton et d'une graine que le serveur délivre (BEGIN -> TICKET), et
@@ -10551,21 +10551,52 @@ struct PACKET_CZ_MOONLIGHT_MINIGAME_NOTEBOOK {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_MINIGAME_NOTEBOOK, 0x0f9c);
 
-// ZC : le carnet. VARIABLE : 8, puis un uint32 par objet dévoilé, croissants.
-//   total : combien d'objets se jouent.
+// ZC : le carnet. VARIABLE : 9, puis un uint32 par objet dévoilé, croissants.
+//   total       : combien d'objets se jouent.
+//   import_open : 1 tant que ce compte peut encore verser le carnet de son PC.
 struct PACKET_ZC_MOONLIGHT_MINIGAME_NOTEBOOK {
 	int16  packetType;
 	int16  packetLength;
 	uint32 total;
+	uint8  import_open;
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_MINIGAME_NOTEBOOK, 0x0f9d);
+
+// CZ : LE CARNET DU PC, versé une seule fois par compte. VARIABLE : 5, puis un
+// uint32 par objet, croissants, MOONLIGHT_MINIGAME_IMPORT_MOST au plus.
+//   last : 1 sur le dernier morceau, qui ferme le versement pour ce compte.
+//
+// 🔴 RIEN NE PROUVE CES OBJETS : le client les tenait seul avant le carnet commun.
+// Ils n'entrent qu'au carnet, jamais au classement, et n'y valent aucune récompense.
+//
+// ⚠ PAR MORCEAUX : le tampon de réception d'une session fait 2 Kio, et une trame
+// plus grande la couperait.
+#define MOONLIGHT_MINIGAME_IMPORT_MOST 400
+struct PACKET_CZ_MOONLIGHT_MINIGAME_IMPORT {
+	int16 packetType;
+	int16 packetLength;
+	uint8 last;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(CZ_MOONLIGHT_MINIGAME_IMPORT, 0x0f9e);
+
+// ZC : ce que le serveur a fait d'un morceau. Fixe 9.
+//   first   : le premier objet du morceau, pour le reconnaître ; 0 s'il est illisible.
+//   verdict : 0 pris, au suivant ; 1 le versement est clos ; 2 refusé, ne pas le
+//             redire ; 3 à redire plus tard.
+struct PACKET_ZC_MOONLIGHT_MINIGAME_IMPORTED {
+	int16  packetType;
+	int16  packetLength;
+	uint32 first;
+	uint8  verdict;
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_MINIGAME_IMPORTED, 0x0f9f);
 
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0F9E au 2026-12-24).
+// dans ce fichier (0x0FA0 au 2026-12-24).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)
