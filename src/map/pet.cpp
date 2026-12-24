@@ -1164,6 +1164,8 @@ int32 pet_birth_process(map_session_data *sd, struct s_pet *pet)
 		clif_moonlight_equip_pet( *sd, true );
 	}
 
+	achievement_advance( sd, ACHIEVEMENT_PET_HATCH, 0, 1 );
+
 	Assert((sd->status.pet_id == 0 || sd->pd == 0) || sd->pd->master == sd);
 
 	return 0;
@@ -1739,6 +1741,9 @@ int32 pet_food(map_session_data *sd, pet_data *pd)
 		pd->pet.hungry = 100;
 
 	log_feeding(sd, LOG_FEED_PET, pet_db_ptr->FoodID);
+
+	for( int32 id = ACHIEVEMENT_PET_FEED_FIRST; id <= ACHIEVEMENT_PET_FEED_LAST; id++ )
+		achievement_advance( sd, id, 0, 1 );
 
 	clif_send_petdata( sd, *pd, CHANGESTATEPET_HUNGER );
 	clif_send_petdata( sd, *pd, CHANGESTATEPET_INTIMACY );
@@ -2413,6 +2418,9 @@ void pet_evolution(map_session_data *sd, int16 pet_id) {
 	intif_save_petdata(sd->status.account_id, &sd->pd->pet);
 	if (save_settings&CHARSAVE_PET)
 		chrif_save(sd, CSAVE_INVENTORY);
+
+	for( int32 id = ACHIEVEMENT_PET_EVOLVE_FIRST; id <= ACHIEVEMENT_PET_EVOLVE_LAST; id++ )
+		achievement_advance( sd, id, 0, 1 );
 
 	// Spawn it
 	if (map_addblock(sd->pd))

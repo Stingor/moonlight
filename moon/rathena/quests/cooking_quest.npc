@@ -1493,6 +1493,9 @@ L_End:
 		//EnableItemMove
 		end;
 	}
+	// [Stingor] Succes 220036 : ses premiers Outdoor Cooking Kits, recus avant que le succes existe.
+	if (cooking_q >= 8 && !achievementexists(220036))
+		achievementcomplete(220036);
 	if (cooking_q == 0) {
 		mes "[Madeleine Chu]";
 		mes "Oh, hello~";
@@ -1702,6 +1705,7 @@ L_End:
 		mes "these cooking kits to practice.";
 		mes "You can have these for free, and you can buy more from me later~";
 		getitem 12125,10; //Outdoor_Cooking_Kits
+		achievementcomplete(220036);
 		close;
 	}
 	else if (cooking_q == 8) {

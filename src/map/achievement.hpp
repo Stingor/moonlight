@@ -170,6 +170,23 @@ public:
 
 extern AchievementLevelDatabase achievement_level_db;
 
+// [Stingor] Succes de la cuisine, de la fabrication et des familiers, que le code
+// fait avancer un par un avec achievement_advance (db/import/achievement_db.yml).
+enum e_achievement_crafting : int32 {
+	ACHIEVEMENT_FIRST_DISH = 220037,
+	ACHIEVEMENT_DISHES_LEVEL_1 = 900401, // puis un par niveau de plat, jusqu'a 900410
+	ACHIEVEMENT_FORGE_ANY = 900421,
+	ACHIEVEMENT_FORGE_LEVEL_3_FIRST = 900422,
+	ACHIEVEMENT_FORGE_LEVEL_3_LAST = 900423,
+	ACHIEVEMENT_PHARMACY_FIRST = 900431,
+	ACHIEVEMENT_PHARMACY_LAST = 900433,
+	ACHIEVEMENT_PET_HATCH = 900441,
+	ACHIEVEMENT_PET_FEED_FIRST = 900442,
+	ACHIEVEMENT_PET_FEED_LAST = 900443,
+	ACHIEVEMENT_PET_EVOLVE_FIRST = 900444,
+	ACHIEVEMENT_PET_EVOLVE_LAST = 900446,
+};
+
 void achievement_get_reward(map_session_data *sd, int32 achievement_id, time_t rewarded);
 struct achievement *achievement_add(map_session_data *sd, int32 achievement_id);
 bool achievement_remove(map_session_data *sd, int32 achievement_id);
@@ -181,6 +198,7 @@ int32 *achievement_level(map_session_data *sd, bool flag);
 bool achievement_check_condition(struct script_code* condition, map_session_data* sd);
 void achievement_get_titles(uint32 char_id);
 void achievement_update_objective(map_session_data *sd, enum e_achievement_group group, uint8 arg_count, ...);
+void achievement_advance(map_session_data *sd, int32 achievement_id, uint16 objective, int32 amount);
 int32 achievement_update_objective_sub(block_list *bl, va_list ap);
 void achievement_read_db(void);
 void achievement_db_reload(void);

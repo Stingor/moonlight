@@ -1220,6 +1220,60 @@ void achievement_update_objective(map_session_data *sd, enum e_achievement_group
 }
 
 /**
+ * [Stingor] Fait avancer un seul objectif d'un succes nomme, et l'acheve quand
+ * tous ses objectifs sont remplis. Le compteur ne depasse jamais son but.
+ * @param sd: Player data
+ * @param achievement_id: Achievement to advance
+ * @param objective: Target index
+ * @param amount: How much to add to the counter
+ */
+void achievement_advance(map_session_data *sd, int32 achievement_id, uint16 objective, int32 amount)
+{
+	if (!battle_config.feature_achievement || sd == nullptr || sd->state.spectator || amount <= 0)
+		return;
+
+	std::shared_ptr<s_achievement_db> adb = achievement_db.find( achievement_id );
+
+	if (adb == nullptr)
+		return;
+
+	const auto target = adb->targets.find( objective );
+
+	if (target == adb->targets.end())
+		return;
+
+	int32 i;
+
+	ARR_FIND(0, sd->achievement_data.count, i, sd->achievement_data.achievements[i].achievement_id == achievement_id);
+
+	struct achievement *entry;
+
+	if (i < sd->achievement_data.count) {
+		entry = &sd->achievement_data.achievements[i];
+	} else {
+		if (!achievement_check_dependent(sd, achievement_id))
+			return;
+
+		entry = achievement_add(sd, achievement_id);
+	}
+
+	if (entry == nullptr || entry->completed > 0)
+		return;
+
+	const int32 missing = target->second->count - entry->count[objective];
+
+	if (missing <= 0)
+		return;
+
+	entry->count[objective] += std::min(amount, missing);
+
+	std::array<int32, MAX_ACHIEVEMENT_OBJECTIVES> current_count = {};
+
+	memcpy(current_count.data(), entry->count, sizeof(current_count));
+	achievement_update_achievement(sd, achievement_id, achievement_target_complete(adb, current_count));
+}
+
+/**
  * Map iterator subroutine to update achievement objectives for a party after killing a monster.
  * @see map_foreachinrange
  * @param ap: Argument list, expecting:

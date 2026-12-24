@@ -2306,6 +2306,17 @@ Body:
     Name: Rich King (6)
     Condition: " ARG0 >= 1000000000 "
     Score: 40
+  - Id: 220036
+    Group: Eat
+    Name: The beginning of outdoor
+    Score: 20
+  - Id: 220037
+    Group: Eat
+    Name: The first step to become a chef
+    Targets:
+      - Id: 0
+        Count: 1
+    Score: 20
   - Id: 230100
     Group: Taming
     Name: Poring is Love
@@ -3135,6 +3146,291 @@ Body:
     Rewards:
       Item: Magic_Card_Album
     Score: 150
+
+# [Stingor] CUISINE, FORGE, PHARMACIE ET FAMILIERS.
+#
+# Le code les compte un par un (achievement_advance) : e_achievement_crafting, dans
+# src/map/achievement.hpp, nomme ces identifiants. Un plat rapporte UN point a SON
+# objectif, dans l'ordre STR, INT, VIT, AGI, DEX, LUK.
+  - Id: 900401
+    Group: Adventure
+    Name: Commis de cuisine
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 10
+  - Id: 900402
+    Group: Adventure
+    Name: Aide-cuisinier
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 10
+  - Id: 900403
+    Group: Adventure
+    Name: Cuisinier
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 20
+  - Id: 900404
+    Group: Adventure
+    Name: Saucier
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 20
+  - Id: 900405
+    Group: Adventure
+    Name: Rotisseur
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 30
+  - Id: 900406
+    Group: Adventure
+    Name: Chef de partie
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 30
+  - Id: 900407
+    Group: Adventure
+    Name: Sous-chef
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 40
+  - Id: 900408
+    Group: Adventure
+    Name: Chef de cuisine
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 40
+  - Id: 900409
+    Group: Adventure
+    Name: Grand chef
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Score: 50
+  - Id: 900410
+    Group: Adventure
+    Name: Chef legendaire
+    Targets:
+      - Id: 0
+        Count: 1
+      - Id: 1
+        Count: 1
+      - Id: 2
+        Count: 1
+      - Id: 3
+        Count: 1
+      - Id: 4
+        Count: 1
+      - Id: 5
+        Count: 1
+    Rewards:
+      Item: Old_Card_Album
+    Score: 50
+  - Id: 900411
+    Group: Adventure
+    Name: L'Atlas des saveurs
+    Dependents:
+      900401: true
+      900402: true
+      900403: true
+      900404: true
+      900405: true
+      900406: true
+      900407: true
+      900408: true
+      900409: true
+      900410: true
+    Rewards:
+      Item: Magic_Card_Album
+    Score: 100
+  - Id: 900421
+    Group: Adventure
+    Name: Premier coup de marteau
+    Targets:
+      - Id: 0
+        Count: 1
+    Score: 10
+  - Id: 900422
+    Group: Adventure
+    Name: Forgeron confirme
+    Targets:
+      - Id: 0
+        Count: 25
+    Score: 30
+  - Id: 900423
+    Group: Adventure
+    Name: Maitre de forge
+    Targets:
+      - Id: 0
+        Count: 100
+    Rewards:
+      Item: Old_Card_Album
+    Score: 100
+  - Id: 900431
+    Group: Adventure
+    Name: Apprenti preparateur
+    Targets:
+      - Id: 0
+        Count: 100
+    Score: 10
+  - Id: 900432
+    Group: Adventure
+    Name: Preparateur emerite
+    Targets:
+      - Id: 0
+        Count: 1000
+    Score: 50
+  - Id: 900433
+    Group: Adventure
+    Name: Maitre apothicaire
+    Targets:
+      - Id: 0
+        Count: 10000
+    Rewards:
+      Item: Old_Card_Album
+    Score: 100
+  - Id: 900441
+    Group: Adventure
+    Name: Bienvenue au monde
+    Targets:
+      - Id: 0
+        Count: 1
+    Score: 10
+  - Id: 900442
+    Group: Adventure
+    Name: A table !
+    Targets:
+      - Id: 0
+        Count: 1
+    Score: 10
+  - Id: 900443
+    Group: Adventure
+    Name: Nounou devouee
+    Targets:
+      - Id: 0
+        Count: 500
+    Score: 50
+  - Id: 900444
+    Group: Adventure
+    Name: Premiere evolution
+    Targets:
+      - Id: 0
+        Count: 1
+    Score: 10
+  - Id: 900445
+    Group: Adventure
+    Name: Eleveur
+    Targets:
+      - Id: 0
+        Count: 5
+    Score: 50
+  - Id: 900446
+    Group: Adventure
+    Name: Maitre eleveur
+    Targets:
+      - Id: 0
+        Count: 15
+    Rewards:
+      Item: Magic_Card_Album
+    Score: 100
 
 # ── [Stingor] ARMURERIE : la collection de looks ─────────────────────────────
 #

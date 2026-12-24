@@ -13135,6 +13135,47 @@ int16 skill_can_produce_mix(map_session_data *sd, t_itemid nameid, int32 trigger
  * @param produce_idx Index of produce entry in skill_produce_db[]. (Optional. Assumed the requirements are complete, checked somewhere)
  * @return True is success, False if failed
  */
+/**
+ * [Stingor] Fait avancer les succes de la cuisine, de la forge et de la pharmacie.
+ * La RECETTE dit la sorte de fabrication, pas la competence annoncee par le client.
+ * @param sd: Player who crafted
+ * @param recipe: Recipe that succeeded
+ * @param amount: Amount obtained
+ */
+static void skill_produce_achievements(map_session_data *sd, const s_skill_produce_db &recipe, int32 amount)
+{
+	// Niveau de recette, dans produce_db : 1 a 3 pour une arme, 11 a 20 pour un plat.
+	constexpr int32 WEAPON_LEVEL_MAX = 3;
+	constexpr int32 DISH_LEVEL_FIRST = 11;
+	constexpr int32 DISH_LEVEL_LAST = 20;
+	// Les 60 plats se suivent : 30 pour les niveaux 1 a 5, puis 30 pour les niveaux
+	// 6 a 10, et dans chaque moitie cinq niveaux de suite pour chacune des six stats.
+	constexpr t_itemid DISH_FIRST = 12041;
+	constexpr t_itemid DISH_LAST = 12100;
+	constexpr t_itemid DISHES_PER_HALF = 30;
+	constexpr t_itemid DISH_LEVELS_PER_HALF = 5;
+
+	if (recipe.itemlv >= DISH_LEVEL_FIRST && recipe.itemlv <= DISH_LEVEL_LAST) {
+		if (recipe.nameid < DISH_FIRST || recipe.nameid > DISH_LAST)
+			return;
+
+		const uint16 stat = static_cast<uint16>((recipe.nameid - DISH_FIRST) % DISHES_PER_HALF / DISH_LEVELS_PER_HALF);
+
+		if (recipe.itemlv == DISH_LEVEL_FIRST)
+			achievement_advance(sd, ACHIEVEMENT_FIRST_DISH, 0, 1);
+		achievement_advance(sd, ACHIEVEMENT_DISHES_LEVEL_1 + recipe.itemlv - DISH_LEVEL_FIRST, stat, 1);
+	} else if (recipe.itemlv >= 1 && recipe.itemlv <= WEAPON_LEVEL_MAX) {
+		achievement_advance(sd, ACHIEVEMENT_FORGE_ANY, 0, 1);
+		if (recipe.itemlv == WEAPON_LEVEL_MAX) {
+			for (int32 id = ACHIEVEMENT_FORGE_LEVEL_3_FIRST; id <= ACHIEVEMENT_FORGE_LEVEL_3_LAST; id++)
+				achievement_advance(sd, id, 0, 1);
+		}
+	} else if (recipe.req_skill == AM_PHARMACY) {
+		for (int32 id = ACHIEVEMENT_PHARMACY_FIRST; id <= ACHIEVEMENT_PHARMACY_LAST; id++)
+			achievement_advance(sd, id, 0, amount);
+	}
+}
+
 bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, int32 slot1, int32 slot2, int32 slot3, int32 qty, int16 produce_idx)
 {
 	int32 slot[3];
@@ -13709,6 +13750,7 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 					map_addflooritem(&tmp_item,tmp_item.amount,sd->m,sd->x,sd->y,0,0,0,4,0);
 				}
 			}
+			skill_produce_achievements(sd, skill_produce_db[idx], tmp_item.amount);
 			switch (skill_id) {
 				case RK_RUNEMASTERY:
 					clif_produceeffect(sd, 4, nameid);
