@@ -20,7 +20,7 @@
 // objets-là, rien ne les prouve.
 //
 // La partie ouverte vit EN BASE : un redémarrage du serveur n'en perd aucune.
-// Seul le dessin de la dernière partie libre, que « rejouer » redonne, est en
+// Seul le dessin de la dernière partie libre, que « rejouer » reprend, est en
 // mémoire.
 //
 // 🔴 RIEN NE PART, RIEN N'EST ENTENDU, sans une session vérifiée et chargée. Le
@@ -220,15 +220,15 @@ std::string minigame_sql_or_null(uint32 number) {
 
 // Ouvre la partie, et abandonne celle que ce compte avait ouverte à ce jeu : on ne
 // met pas de graines de côté pour choisir la meilleure.
-bool minigame_open(uint32 user_id, uint8 game, uint32 ticket, const s_minigame_board& board, bool replayed) {
+bool minigame_open(uint32 user_id, uint8 game, uint32 ticket, const s_minigame_board& board) {
 	const char* name = minigame_name(game);
 	if (SQL_SUCCESS != Sql_Query(mmysql_handle,
 		"DELETE FROM `minigame_game` WHERE `user_id` = '%u' AND `game` = '%s' AND `status` = 'open'", user_id, name)
 	||  SQL_SUCCESS != Sql_Query(mmysql_handle,
-		"INSERT INTO `minigame_game` (`id`, `user_id`, `game`, `ruleset`, `source`, `seed`, `item_id`, `day`, `replayed`, `started_at`)"
-		" VALUES ('%s', '%u', '%s', '%u', 'client', '%u', %s, %s, '%u', %" PRId64 ")",
+		"INSERT INTO `minigame_game` (`id`, `user_id`, `game`, `ruleset`, `source`, `seed`, `item_id`, `day`, `started_at`)"
+		" VALUES ('%s', '%u', '%s', '%u', 'client', '%u', %s, %s, %" PRId64 ")",
 		minigame_game_id(user_id, ticket).c_str(), user_id, name, static_cast<uint32>(MOONLIGHT_MINIGAME_RULESET), board.seed,
-		minigame_sql_or_null(board.item_id).c_str(), minigame_sql_or_null(board.day).c_str(), replayed ? 1u : 0u, minigame_now_utc())) {
+		minigame_sql_or_null(board.item_id).c_str(), minigame_sql_or_null(board.day).c_str(), minigame_now_utc())) {
 		Sql_ShowDebug(mmysql_handle);
 		return false;
 	}
@@ -395,7 +395,8 @@ void clif_parse_moonlight_minigame_begin(int32 fd, map_session_data* sd) {
 	} else if (game == MINIGAME_ROGGLE) {
 		const auto last = minigame_last_boards.find(user_id);
 		if (mode == MINIGAME_MODE_AGAIN && last != minigame_last_boards.end()) {
-			board = last->second;
+			board.item_id = last->second.item_id;
+			board.seed = minigame_seed_again(last->second.seed, rnd_value<uint32>(0, MINIGAME_AGAIN_SEEDS - 1));
 		} else {
 			// Sans dessin à redonner, « rejouer » est une partie neuve, et le dit.
 			mode = MINIGAME_MODE_FREE;
@@ -411,7 +412,7 @@ void clif_parse_moonlight_minigame_begin(int32 fd, map_session_data* sd) {
 	}
 
 	const uint32 ticket = rnd_value<uint32>(1, UINT32_MAX);
-	if (!minigame_open(user_id, game, ticket, board, mode == MINIGAME_MODE_AGAIN)) {
+	if (!minigame_open(user_id, game, ticket, board)) {
 		minigame_send_ticket(*sd, MINIGAME_TICKET_FAILED, game, mode);
 		return;
 	}

@@ -30,7 +30,7 @@
 --   `source`      : 'site' ou 'client'.
 --   `item_id`     : l'objet dont l'image trace le plateau, NULL s'il est dessine.
 --   `day`         : le jour du defi, NULL pour une partie libre.
---   `replayed`    : 1 pour un dessin libre deja joue ; il ne se classe pas.
+--   `replayed`    : toujours 0 ; plus rien ne la lit.
 --   `status`      : open, pending (rendue, a rejouer), ranked ou refused.
 --   `moves`       : les coups, des entiers separes par des virgules.
 --   `player_name` : le pseudo du forum, ecrit au classement.

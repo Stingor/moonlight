@@ -14,6 +14,7 @@
 #define MAP_MINIGAME_RANKING_RULES_HPP
 
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -29,7 +30,7 @@ enum e_minigame : uint8 {
 enum e_minigame_mode : uint8 {
 	MINIGAME_MODE_FREE  = 0, ///< une partie libre
 	MINIGAME_MODE_DAILY = 1, ///< le défi du jour, à Roggle
-	MINIGAME_MODE_AGAIN = 2, ///< le dessin de la dernière partie libre, à Roggle ; hors classement
+	MINIGAME_MODE_AGAIN = 2, ///< le dessin de la dernière partie libre, à Roggle, sur une graine neuve
 };
 
 // Une partie rendue plus de 24 h après son ouverture ne compte plus.
@@ -51,6 +52,14 @@ static constexpr uint32 MINIGAME_ROGGLE_MOST_STEPS = 3600 * MINIGAME_ROGGLE_STEP
 
 // Les plus longs coups que le fil porte.
 static constexpr size_t MINIGAME_MOST_MOVE_BYTES = MINIGAME_ROGGLE_SHOT_BYTES * MINIGAME_ROGGLE_MOST_SHOTS;
+
+// Roggle a cinq figures dessinées ; la graine choisit la sienne par son reste.
+static constexpr uint32 MINIGAME_ROGGLE_FIGURES = 5;
+// `drawn` se tire sous ce compte pour minigame_seed_again.
+static constexpr uint32 MINIGAME_AGAIN_SEEDS = UINT32_MAX / MINIGAME_ROGGLE_FIGURES;
+
+// LA GRAINE D'UN DESSIN REJOUÉ : neuve, mais de la même figure que `last_seed`.
+uint32 minigame_seed_again(uint32 last_seed, uint32 drawn);
 
 // Vrai si ce jeu connaît ce mode.
 bool minigame_mode_known(uint8 game, uint8 mode);

@@ -10440,12 +10440,12 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_RUNE_STATE, 0x0f94);
 // Tout est petit-boutiste ; `len` compte la trame entière, en-tête compris.
 //   game  : 0 Rojeweled, 1 Roggle.
 //   mode  : 0 partie libre, 1 défi du jour (Roggle), 2 rejouer le dessin de la
-//           dernière partie libre (Roggle), hors classement.
+//           dernière partie libre (Roggle), sur une graine neuve.
 //   board : 0 parties libres, 1 défi du jour (Roggle).
 
 /// La version des règles que le site sait rejouer (MinigameScores::RULESET de
 /// moonlight-web) : à monter avec elle quand une même partie finit à un autre score.
-#define MOONLIGHT_MINIGAME_RULESET 1
+#define MOONLIGHT_MINIGAME_RULESET 2
 
 // CZ : demande d'une partie. Fixe 9.
 //   flags : MOONLIGHT_MINIGAME_SKIP_REVEALED, MOONLIGHT_MINIGAME_DRAWN_BOARD.

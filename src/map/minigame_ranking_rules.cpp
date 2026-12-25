@@ -67,6 +67,10 @@ bool minigame_read_roggle(const uint8* bytes, size_t size, s_minigame_moves& mov
 
 } // namespace
 
+uint32 minigame_seed_again(uint32 last_seed, uint32 drawn) {
+	return drawn % MINIGAME_AGAIN_SEEDS * MINIGAME_ROGGLE_FIGURES + last_seed % MINIGAME_ROGGLE_FIGURES;
+}
+
 bool minigame_mode_known(uint8 game, uint8 mode) {
 	if (game == MINIGAME_ROJEWELED)
 		return mode == MINIGAME_MODE_FREE;

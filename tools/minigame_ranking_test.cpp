@@ -41,6 +41,16 @@ void modes() {
 	CHECK(!minigame_mode_known(2, MINIGAME_MODE_FREE));
 }
 
+void again() {
+	for (const uint32 last : { 0u, 7u, 123456789u, UINT32_MAX }) {
+		for (const uint32 drawn : { 0u, 1u, MINIGAME_AGAIN_SEEDS - 1 }) {
+			const uint32 seed = minigame_seed_again(last, drawn);
+			CHECK(seed % MINIGAME_ROGGLE_FIGURES == last % MINIGAME_ROGGLE_FIGURES);
+			CHECK(seed / MINIGAME_ROGGLE_FIGURES == drawn);
+		}
+	}
+}
+
 void rojeweled() {
 	s_minigame_moves moves;
 	std::vector<uint8> cells(60, 63);
@@ -125,6 +135,7 @@ void names() {
 
 int main() {
 	modes();
+	again();
 	rojeweled();
 	roggle();
 	notebook();
