@@ -1159,6 +1159,9 @@ end;
 
 1@spa2,186,61,3	script	#rms_stone_0	1908,{
 	.@id = atoi(replacestr(strnpcinfo(2),"rms_stone_",""));
+	// progressbar_npc fige le joueur sans ouvrir de fenetre : on le lui dit.
+	// Pas de progressbar ici, les coups de Sakray l'annuleraient.
+	dispbottom "You are breaking the magic pillar. You cannot act for 10 seconds.";
 	progressbar_npc "00FF00",10;
 	.@v = get_instance_var("pillar");
 	switch(.@v){
@@ -1167,6 +1170,7 @@ end;
 		case 1: .@mes$ = "The third magic pillar has been destroyed, the pillars damage absorbtion has now been completely nullified."; break;
 	}
 	set_instance_var("pillar",.@v - 1);
+	mapannounce get_instance_var("map$"),.@mes$,bc_map,0x00FFFF;
 	if(unitexists(get_instance_var("gid_" + .@id)))
 		unitskilluseid get_instance_var("gid_" + .@id),"NPC_EARTHQUAKE",10;
 	instance_enable(strnpcinfo(0),false);
