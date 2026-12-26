@@ -837,97 +837,6 @@ Body:
     Type: Cash
     Buy: 20
     Weight: 10
-  - Id: 13502
-    AegisName: Drooping_Kitty_Box
-    Name: Refined Drooping Cat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5279,604800;\n"
-  - Id: 13503
-    AegisName: Magestic_Goat_Box
-    Name: Baphomet Horns Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5280,604800;\n"
-  - Id: 13504
-    AegisName: Deviruchi_Cap_Box
-    Name: Refined Deviruchi Hat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5281,604800;\n"
-  - Id: 13505
-    AegisName: Executioner_Box
-    Name: Executioner Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1174,604800;\n"
-  - Id: 13506
-    AegisName: Brood_Axe_Box
-    Name: Refined Bloody Axe Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1373,604800;\n"
-  - Id: 13507
-    AegisName: Tomahawk_Box
-    Name: Tomahawk Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1374,604800;\n"
-  - Id: 13508
-    AegisName: Bow_Of_Rudra_Box
-    Name: Rudra Bow Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1729,604800;\n"
-  - Id: 13509
-    AegisName: Cutlas_Box
-    Name: Cutlus Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13402,604800;\n"
-  - Id: 13510
-    AegisName: Solar_Sword_Box
-    Name: Solar Sword Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13403,604800;\n"
-  - Id: 13511
-    AegisName: Sword_Breaker_Box
-    Name: Refined Swordbreaker Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13024,604800;\n"
-  - Id: 13512
-    AegisName: Mail_Breaker_Box
-    Name: Refined Mailbreaker Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13025,604800;\n"
-  - Id: 13513
-    AegisName: Moonlight_Sword_Box
-    Name: Moonlight Dagger Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13026,604800;\n"
-  - Id: 13514
-    AegisName: Spanner_Box
-    Name: Wrench Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1534,604800;\n"
   - Id: 13515
     AegisName: Grape_Box
     Name: Grape Box
@@ -1712,307 +1621,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Vigorgra_Package12);\n"
-  - Id: 13646
-    AegisName: Infiltrator_Box1
-    Name: Refined Infiltrator Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1267,604800;\n"
-  - Id: 13647
-    AegisName: Muramasa_Box1
-    Name: Refined Muramasa Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1173,604800;\n"
-  - Id: 13648
-    AegisName: Excalibur_Box1
-    Name: Refined Excalibur Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13401,604800;\n"
-  - Id: 13649
-    AegisName: Combat_Knife_Box1
-    Name: Refined Combat Knife Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13021,604800;\n"
-  - Id: 13650
-    AegisName: Counter_Dagger_Box1
-    Name: Refined Dagger of Counter Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13022,604800;\n"
-  - Id: 13651
-    AegisName: Kaiser_Knuckle_Box1
-    Name: Refined Kaiser Knuckle Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1817,604800;\n"
-  - Id: 13652
-    AegisName: Pole_Axe_Box1
-    Name: Refined Pole Axe Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1419,604800;\n"
-  - Id: 13653
-    AegisName: Mighty_Staff_Box1
-    Name: Refined Mighty Staff Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1623,604800;\n"
-  - Id: 13654
-    AegisName: Right_Epsilon_Box1
-    Name: Refined Light Epsilon Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1372,604800;\n"
-  - Id: 13655
-    AegisName: Balistar_Box1
-    Name: Refined Ballista Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1728,604800;\n"
-  - Id: 13656
-    AegisName: Diary_Of_Sage_Box1
-    Name: Refined Sage's Diary Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1563,604800;\n"
-  - Id: 13657
-    AegisName: Asura_Box1
-    Name: Refined Ashura Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13023,604800;\n"
-  - Id: 13658
-    AegisName: Apple_Of_Archer_Box1
-    Name: Refined Apple of Archer Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5265,1209600;\n"
-  - Id: 13659
-    AegisName: Bunny_Band_Box1
-    Name: Refined Bunny Band Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5266,1209600;\n"
-  - Id: 13660
-    AegisName: Sahkkat_Box1
-    Name: Refined Sakkat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5267,1209600;\n"
-  - Id: 13661
-    AegisName: Lord_Circlet_Box1
-    Name: Refined Grand Circlet Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5268,1209600;\n"
-  - Id: 13662
-    AegisName: Elven_Ears_Box1
-    Name: Refined Elven Ears Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2686,1209600;\n"
-  - Id: 13663
-    AegisName: Steel_Flower_Box1
-    Name: Refined Romantic Flower Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2687,1209600;\n"
-  - Id: 13664
-    AegisName: Critical_Ring_Box1
-    Name: Refined Critical Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2688,604800;\n"
-  - Id: 13665
-    AegisName: Earring_Box1
-    Name: Refined Earring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2689,604800;\n"
-  - Id: 13666
-    AegisName: Ring_Box1
-    Name: Refined Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2690,604800;\n"
-  - Id: 13667
-    AegisName: Necklace_Box1
-    Name: Refined Necklace Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2691,604800;\n"
-  - Id: 13668
-    AegisName: Glove_Box1
-    Name: Refined Glove Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2692,604800;\n"
-  - Id: 13669
-    AegisName: Brooch_Box1
-    Name: Refined Brooch Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2693,604800;\n"
-  - Id: 13670
-    AegisName: Rosary_Box1
-    Name: Refined Rosary Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2694,604800;\n"
-  - Id: 13671
-    AegisName: Safety_Ring_Box1
-    Name: Refined Safety Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2695,604800;\n"
-  - Id: 13672
-    AegisName: Vesper_Core01_Box1
-    Name: Refined Vesper Core 01 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2696,604800;\n"
-  - Id: 13673
-    AegisName: Vesper_Core02_Box1
-    Name: Refined Vesper Core 02 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2697,604800;\n"
-  - Id: 13674
-    AegisName: Vesper_Core03_Box1
-    Name: Refined Vesper Core 03 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2698,604800;\n"
-  - Id: 13675
-    AegisName: Vesper_Core04_Box1
-    Name: Refined Vesper Core 04 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2699,604800;\n"
-  - Id: 13676
-    AegisName: Drooping_Kitty_Box1
-    Name: Refined Drooping Cat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5279,1209600;\n"
-  - Id: 13677
-    AegisName: Magestic_Goat_Box1
-    Name: Refined Majestic Goat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5280,1209600;\n"
-  - Id: 13678
-    AegisName: Deviruchi_Cap_Box1
-    Name: Refined Deviruchi Hat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5281,1209600;\n"
-  - Id: 13679
-    AegisName: Executioner_Box1
-    Name: Refined Executioner Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1174,604800;\n"
-  - Id: 13680
-    AegisName: Brood_Axe_Box1
-    Name: Refined Bloody Axe Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1373,604800;\n"
-  - Id: 13681
-    AegisName: Tomahawk_Box1
-    Name: Refined Tomahawk Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1374,604800;\n"
-  - Id: 13682
-    AegisName: Bow_Of_Rudra_Box1
-    Name: Refined Rudra Bow Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1729,604800;\n"
-  - Id: 13683
-    AegisName: Cutlas_Box1
-    Name: Refined Cutlus Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13402,604800;\n"
-  - Id: 13684
-    AegisName: Solar_Sword_Box1
-    Name: Refined Solar Sword Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13403,604800;\n"
-  - Id: 13685
-    AegisName: Sword_Breaker_Box1
-    Name: Refined Swordbreaker Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13024,604800;\n"
-  - Id: 13686
-    AegisName: Mail_Breaker_Box1
-    Name: Refined Mailbreaker Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13025,604800;\n"
-  - Id: 13687
-    AegisName: Moonlight_Sword_Box1
-    Name: Refined Moonlight Dagger Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13026,604800;\n"
-  - Id: 13688
-    AegisName: Spanner_Box1
-    Name: Refined Wrench Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1534,604800;\n"
   - Id: 13689
     AegisName: Bok_Choy_Box
     Name: Bok Choy Box
@@ -2027,30 +1635,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 7767,100;\n"
-  - Id: 13691
-    AegisName: Freyja_Overcoat_Box
-    Name: Freya's Clothes Box
-    Type: Cash
-    Weight: 10
-    Script: "rentitem 2369,604800;\n"
-  - Id: 13692
-    AegisName: Freyja_Boots_Box
-    Name: Freya's Boots Box
-    Type: Cash
-    Weight: 10
-    Script: "rentitem 2428,604800;\n"
-  - Id: 13693
-    AegisName: Freyja_Cape_Box
-    Name: Freya's Manteau Box
-    Type: Cash
-    Weight: 10
-    Script: "rentitem 2533,604800;\n"
-  - Id: 13694
-    AegisName: Freyja_Crown_Box
-    Name: Freya's Crown Box
-    Type: Cash
-    Weight: 10
-    Script: "rentitem 5306,604800;\n"
   - Id: 13695
     AegisName: Battle_Manual25_Box
     Name: Field Manual 25% Box
@@ -2461,272 +2045,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "/*getitem 7804,1;*/\n"
-  - Id: 13766
-    AegisName: Nagan_Box
-    Name: Refined Nagan Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13407,604800;\n"
-  - Id: 13767
-    AegisName: Skewer_Box
-    Name: Refined Brocca Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1424,604800;\n"
-  - Id: 13768
-    AegisName: Survival_Rod_Box
-    Name: Refined Survivor's Rod Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1628,604800;\n"
-  - Id: 13769
-    AegisName: Quadrille_Box
-    Name: Refined Quadrille Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1537,604800;\n"
-  - Id: 13770
-    AegisName: Great_Axe_Box
-    Name: Refined Great Axe Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1378,604800;\n"
-  - Id: 13771
-    AegisName: Bloody_Roar_Box
-    Name: Refined Bloody Roar Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1273,604800;\n"
-  - Id: 13772
-    AegisName: Hardback_Box
-    Name: Refined Hardcover Book Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1567,604800;\n"
-  - Id: 13773
-    AegisName: Fire_Brand_Box
-    Name: Refined Fireblend Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Fire_Brand_Box); /*rentitem 13408,604800;*/\n"
-  - Id: 13774
-    AegisName: Immaterial_Sword_Box
-    Name: Refined Immaterial Sword Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13409,604800;\n"
-  - Id: 13775
-    AegisName: Unholy_Touch_Box
-    Name: Refined Unholy Touch Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1274,604800;\n"
-  - Id: 13776
-    AegisName: Cloak_Of_Survival_Box
-    Name: Refined Survivor's Manteau Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2535,1209600;\n"
-  - Id: 13777
-    AegisName: Masquerade_Box
-    Name: Refined Masquerade Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5326,1209600;\n"
-  - Id: 13778
-    AegisName: Orc_Hero_Helm_Box
-    Name: Refined Helmet of Orc Hero Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5327,1209600;\n"
-  - Id: 13779
-    AegisName: Evil_Wing_Ears_Box
-    Name: Refined Wing of Diablo Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5328,1209600;\n"
-  - Id: 13780
-    AegisName: Dark_Blindfold_Box
-    Name: Refined Dark Blinder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5329,1209600;\n"
-  - Id: 13781
-    AegisName: kRO_Drooping_Kitty_Box
-    Name: Refined Drooping Cat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5330,1209600;\n"
-  - Id: 13782
-    AegisName: Corsair_Box
-    Name: Refined Corsair Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5331,1209600;\n"
-  - Id: 13783
-    AegisName: Bloody_Iron_Ball_Box
-    Name: Refined Bloodied Shackle Ball Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2710,604800;\n"
-  - Id: 13784
-    AegisName: Spiritual_Ring_Box
-    Name: Refined Spiritual Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2711,604800;\n"
-  - Id: 13785
-    AegisName: Nagan_Box1
-    Name: Refined Nagan Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13407,86400;\n"
-  - Id: 13786
-    AegisName: Skewer_Box1
-    Name: Refined Brocca Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1424,86400;\n"
-  - Id: 13787
-    AegisName: Survival_Rod_Box1
-    Name: Refined Survivor's Rod Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1628,86400;\n"
-  - Id: 13788
-    AegisName: Quadrille_Box1
-    Name: Refined Quadrille Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1537,86400;\n"
-  - Id: 13789
-    AegisName: Great_Axe_Box1
-    Name: Refined Great Axe Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1378,86400;\n"
-  - Id: 13790
-    AegisName: Bloody_Roar_Box1
-    Name: Refined Bloody Roar Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1273,86400;\n"
-  - Id: 13791
-    AegisName: Hardback_Box1
-    Name: Refined Hardcover Book Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1567,86400;\n"
-  - Id: 13792
-    AegisName: Fire_Brand_Box1
-    Name: Refined Fireblend Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13408,86400;\n"
-  - Id: 13793
-    AegisName: Immaterial_Sword_Box1
-    Name: Refined Immaterial Sword Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13409,86400;\n"
-  - Id: 13794
-    AegisName: Unholy_Touch_Box1
-    Name: Refined Unholy Touch Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1274,86400;\n"
-  - Id: 13795
-    AegisName: Cloak_Of_Survival_Box1
-    Name: Refined Survivor's Manteau Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2535,86400;\n"
-  - Id: 13796
-    AegisName: Masquerade_Box1
-    Name: Refined Masquerade Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5326,86400;\n"
-  - Id: 13797
-    AegisName: Orc_Hero_Helm_Box1
-    Name: Refined Helmet of Orc Hero Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5327,86400;\n"
-  - Id: 13798
-    AegisName: Evil_Wing_Ears_Box1
-    Name: Refined Wing of Diablo Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5328,86400;\n"
-  - Id: 13799
-    AegisName: Dark_Blindfold_Box1
-    Name: Refined Dark Blinder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5329,86400;\n"
-  - Id: 13800
-    AegisName: kRO_Drooping_Kitty_Box1
-    Name: Refined Drooping Cat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5330,86400;\n"
-  - Id: 13801
-    AegisName: Corsair_Box1
-    Name: Refined Corsair Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5331,86400;\n"
-  - Id: 13802
-    AegisName: Bloody_Iron_Ball_Box1
-    Name: Refined Bloodied Shackle Ball Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2710,86400;\n"
-  - Id: 13803
-    AegisName: Spiritual_Ring_Box1
-    Name: Refined Spiritual Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2711,86400;\n"
   - Id: 13804
     AegisName: Fire_Cracker_Love_Box
     Name: I Love You Firecracker Box
@@ -3084,20 +2402,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14521,10; getitem 1002,10; getitem 998,10; getitem 756,10; getitem 999,10;\n"
-  - Id: 13864
-    AegisName: Hockey_Mask_Box
-    Name: Hockey Mask Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5314,604800;\n"
-  - Id: 13865
-    AegisName: Observer_Box
-    Name: Observer Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5315,604800;\n"
   - Id: 13866
     AegisName: Flying_Angel_Box
     Name: Flying Angel Box
@@ -3436,27 +2740,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14590,10;\n"
-  - Id: 13915
-    AegisName: Love_Angel_Box
-    Name: Love Angel Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12287,604800;\n"
-  - Id: 13916
-    AegisName: Squirrel_Box
-    Name: Squirrel Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12288,604800;\n"
-  - Id: 13917
-    AegisName: Gogo_Box
-    Name: Gogo Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12289,604800;\n"
   - Id: 13918
     AegisName: Drooping_W_Kitty_Box
     Name: Koneko Hat Box
@@ -3624,27 +2907,6 @@ Body:
     Type: Cash
     Buy: 20
     Weight: 10
-  - Id: 13942
-    AegisName: Love_Angel_Box_1m
-    Name: Love Angel Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14009,1;\n"
-  - Id: 13943
-    AegisName: Squirrel_Box_1m
-    Name: Squirrel Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14010,1;\n"
-  - Id: 13944
-    AegisName: Gogo_Box_1m
-    Name: Gogo Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14011,1;\n"
   - Id: 13945
     AegisName: Br_SwordPackage
     Name: Swordman Package
@@ -3687,69 +2949,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Br_ThiefPackage);\n"
-  - Id: 13951
-    AegisName: Wasteland_Outlaw_Box
-    Name: Western Outlaw Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13109,604800;\n"
-  - Id: 13952
-    AegisName: Lever_Action_Rifle_Box
-    Name: Lever Action Rifle Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13170,604800;\n"
-  - Id: 13953
-    AegisName: All_In_One_Ring_Box
-    Name: All In One Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_All_In_One_Ring_Box); /*rentitem All_In_One_Ring,604800;*/\n"
-  - Id: 13954
-    AegisName: Spiritual_Tunic_Box
-    Name: Spiritual Tunic Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2384,604800;\n"
-  - Id: 13955
-    AegisName: Recuperative_Armor_Box
-    Name: Recuvative Armor Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2385,604800;\n"
-  - Id: 13956
-    AegisName: Shelter_Resistance_Box
-    Name: Shell Of Resistance Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2132,604800;\n"
-  - Id: 13957
-    AegisName: Sylphid_Manteau_Box
-    Name: Silf Manteau Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2543,604800;\n"
-  - Id: 13958
-    AegisName: Refresh_Shoes_Box
-    Name: Refresh Shoes Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2439,604800;\n"
-  - Id: 13959
-    AegisName: Toast_Box
-    Name: Crunch Toast Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5391,604800;\n"
   - Id: 13960
     AegisName: Name_Change_Coupon_Box
     Name: Identification Box
@@ -3806,20 +3005,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 5345,1;\n"
-  - Id: 13968
-    AegisName: Bubblegum_Lower_Box
-    Name: Bubble Gum Hat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5394,86400;\n"
-  - Id: 13969
-    AegisName: Lucky_Clip_Box
-    Name: Lucky Clip Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2742,86400;\n"
   - Id: 13970
     AegisName: Iron_10_Box
     Name: Iron Box
@@ -3848,90 +3033,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 678,30;\n"
-  - Id: 13975
-    AegisName: Picture_Diary_Box
-    Name: Diary Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12304,604800;\n"
-  - Id: 13976
-    AegisName: Mini_Heart_Box
-    Name: Mini Heart Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12305,604800;\n"
-  - Id: 13977
-    AegisName: Newcomer_Box
-    Name: Freshman Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12306,604800;\n"
-  - Id: 13978
-    AegisName: Kid_Box
-    Name: Kid Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12307,604800;\n"
-  - Id: 13979
-    AegisName: Magic_Castle_Box
-    Name: Magic Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12308,604800;\n"
-  - Id: 13980
-    AegisName: Bulging_Head_Box
-    Name: JJangu Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12309,604800;\n"
-  - Id: 13981
-    AegisName: Picture_Diary_Box_1m
-    Name: Diary Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12304,2592000;\n"
-  - Id: 13982
-    AegisName: Mini_Heart_Box_1m
-    Name: Mini Heart Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12305,2592000;\n"
-  - Id: 13983
-    AegisName: Newcomer_Box_1m
-    Name: Freshman Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12306,2592000;\n"
-  - Id: 13984
-    AegisName: Kid_Box_1m
-    Name: Kid Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12307,2592000;\n"
-  - Id: 13985
-    AegisName: Magic_Castle_Box_1m
-    Name: Magic Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12308,2592000;\n"
-  - Id: 13986
-    AegisName: Bulging_Head_Box_1m
-    Name: JJangu Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12309,2592000;\n"
   - Id: 13987
     AegisName: Ori_Stone_5_Box
     Name: Rough Oridecon 5 Box
@@ -4086,111 +3187,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 5375,1;\n"
-  - Id: 14009
-    AegisName: F_Love_Angel_Box
-    Name: Love Angel Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12287,604800;\n"
-  - Id: 14010
-    AegisName: F_Squirrel_Box
-    Name: Squillroll Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12288,604800;\n"
-  - Id: 14011
-    AegisName: F_Gogo_Box
-    Name: Gogo Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 12289,604800;\n"
-  - Id: 14012
-    AegisName: F_Love_Angel_Box_1m
-    Name: Love Angel Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13915,2592000;\n"
-  - Id: 14013
-    AegisName: F_Squirrel_Box_1m
-    Name: Squillroll Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13916,2592000;\n"
-  - Id: 14014
-    AegisName: F_Gogo_Box_1m
-    Name: Gogo Magic Powder Box 30 Days
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13917,2592000;\n"
-  - Id: 14015
-    AegisName: F_Wasteland_Outlaw_Box
-    Name: Western Outlaw Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13107,604800;\n"
-  - Id: 14016
-    AegisName: F_Lever_Action_Rifle_Box
-    Name: Lever Action Rifle Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13170,604800;\n"
-  - Id: 14017
-    AegisName: F_All_In_One_Ring_Box
-    Name: All In One Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2741,604800;\n"
-  - Id: 14018
-    AegisName: F_Spritual_Tunic_Box
-    Name: Spiritual Tunic Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2384,604800;\n"
-  - Id: 14019
-    AegisName: F_Recuperative_Box
-    Name: Recuvative Armor Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2385,604800;\n"
-  - Id: 14020
-    AegisName: F_Shelter_Resist_Box
-    Name: Shell Of Resistance Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2132,604800;\n"
-  - Id: 14021
-    AegisName: F_Sylphid_Manteau_Box
-    Name: Silf Manteau Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2543,604800;\n"
-  - Id: 14022
-    AegisName: F_Refresh_Shoes_Box
-    Name: Refresh Shoes Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2439,604800;\n"
-  - Id: 14023
-    AegisName: F_Toast_Box
-    Name: Crunch Toast Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5391,604800;\n"
   - Id: 14024
     AegisName: F_Robo_Eye_Box
     Name: Robo Eye Box
@@ -4296,20 +3292,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14521,10; getitem 1002,10; getitem 998,10; getitem 756,10; getitem 999,10;\n"
-  - Id: 14039
-    AegisName: F_Hockey_Mask_Box
-    Name: Hockey Mask Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5314,604800;\n"
-  - Id: 14040
-    AegisName: F_Observer_Box
-    Name: Observer Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5315,604800;\n"
   - Id: 14041
     AegisName: F_WOB_Rune_Box5
     Name: Yellow Butterfly Wing 5 Box
@@ -4408,139 +3390,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 5255,1;\n"
-  - Id: 14055
-    AegisName: F_Nagan_Box
-    Name: Refined Nagan Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13407,604800;\n"
-  - Id: 14056
-    AegisName: F_Skewer_Box
-    Name: Refined Brocca Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1424,604800;\n"
-  - Id: 14057
-    AegisName: F_Survival_Rod_Box
-    Name: Refined Survivor's Rod Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1628,604800;\n"
-  - Id: 14058
-    AegisName: F_Quadrille_Box
-    Name: Refined Quadrille Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1537,604800;\n"
-  - Id: 14059
-    AegisName: F_Great_Axe_Box
-    Name: Refined Great Axe Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1378,604800;\n"
-  - Id: 14060
-    AegisName: F_Bloody_Roar_Box
-    Name: Refined Bloody Roar Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1273,604800;\n"
-  - Id: 14061
-    AegisName: F_Hardback_Box
-    Name: Refined Hardcover Book Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1567,604800;\n"
-  - Id: 14062
-    AegisName: F_Fire_Brand_Box
-    Name: Refined Fireblend Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13408,604800;\n"
-  - Id: 14063
-    AegisName: F_Immaterial_Sword_Box
-    Name: Refined Immaterial Sword Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13409,604800;\n"
-  - Id: 14064
-    AegisName: F_Unholy_Touch_Box
-    Name: Refined Unholy Touch Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1274,604800;\n"
-  - Id: 14065
-    AegisName: F_Clack_Of_Servival_Box
-    Name: Refined Survivor's Manteau Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2535,1209600;\n"
-  - Id: 14066
-    AegisName: F_Masquerade_Box
-    Name: Refined Masquerade Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5326,1209600;\n"
-  - Id: 14067
-    AegisName: F_Orc_Hero_Helm_Box
-    Name: Refined Helmet of Orc Hero Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5327,1209600;\n"
-  - Id: 14068
-    AegisName: F_Ear_Of_Devil_Wing_Box
-    Name: Refined Wing of Diablo Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5328,1209600;\n"
-  - Id: 14069
-    AegisName: F_Dark_Blindfold_Box
-    Name: Refined Dark Blinder Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5329,1209600;\n"
-  - Id: 14070
-    AegisName: F_K_Drooping_Kitty_Box
-    Name: Refined Drooping Cat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5330,1209600;\n"
-  - Id: 14071
-    AegisName: F_Corsair_Box
-    Name: Refined Corsair Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5331,1209600;\n"
-  - Id: 14072
-    AegisName: F_Bloody_Iron_Ball_Box
-    Name: Refined Bloodied Shackle Ball Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2710,604800;\n"
-  - Id: 14073
-    AegisName: F_Spiritual_Ring_Box
-    Name: Refined Spiritual Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2711,604800;\n"
   - Id: 14074
     AegisName: F_G_O_I_Box5
     Name: Wine Glass of Illusion 5 Box
@@ -4800,209 +3649,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14527,10;\n"
-  - Id: 14115
-    AegisName: F_Infiltrator_Box
-    Name: Refined Infiltrator Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1267,604800;\n"
-  - Id: 14116
-    AegisName: F_Muramasa_Box
-    Name: Refined Muramasa Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1173,604800;\n"
-  - Id: 14117
-    AegisName: F_Excalibur_Box
-    Name: Refined Excalibur Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13401,604800;\n"
-  - Id: 14118
-    AegisName: F_Combat_Knife_Box
-    Name: Combat Knife Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13021,604800;\n"
-  - Id: 14119
-    AegisName: F_Counter_Dagger_Box
-    Name: Counter Dagger Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13022,604800;\n"
-  - Id: 14120
-    AegisName: F_Kaiser_Knuckle_Box
-    Name: Refined Kaiser Knuckle Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1817,604800;\n"
-  - Id: 14121
-    AegisName: F_Mighty_Staff_Box
-    Name: Refined Mighty Staff Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1623,604800;\n"
-  - Id: 14122
-    AegisName: F_Right_Epsilon_Box
-    Name: Light Epsilon Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1372,604800;\n"
-  - Id: 14123
-    AegisName: F_Balistar_Box
-    Name: Refined Ballista Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1728,604800;\n"
-  - Id: 14124
-    AegisName: F_Diary_Of_Great_Sage
-    Name: Sage's Diary Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1563,604800;\n"
-  - Id: 14125
-    AegisName: F_Asura_Box
-    Name: Asura Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 13023,604800;\n"
-  - Id: 14126
-    AegisName: F_Apple_Of_Archer_Box
-    Name: Apple of Archer Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5265,1209600;\n"
-  - Id: 14127
-    AegisName: F_Bunny_Band_Box
-    Name: Bunny Band Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5266,1209600;\n"
-  - Id: 14128
-    AegisName: F_Sahkkat_Box
-    Name: Refined Sakkat Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5267,1209600;\n"
-  - Id: 14129
-    AegisName: F_Lord_Circlet_Box
-    Name: Refined Grand Circlet Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 5268,1209600;\n"
-  - Id: 14130
-    AegisName: F_Elven_Ears_Box
-    Name: Elven Ears Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2686,1209600;\n"
-  - Id: 14131
-    AegisName: F_Steel_Flower_Box
-    Name: Steel Flower Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2687,1209600;\n"
-  - Id: 14132
-    AegisName: F_Critical_Ring_Box
-    Name: Critical Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2688,604800;\n"
-  - Id: 14133
-    AegisName: F_Earring_Box
-    Name: Earring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2689,604800;\n"
-  - Id: 14134
-    AegisName: F_Ring_Box
-    Name: Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2690,604800;\n"
-  - Id: 14135
-    AegisName: F_Necklace_Box
-    Name: Necklace Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2691,604800;\n"
-  - Id: 14136
-    AegisName: F_Glove_Box
-    Name: Glove Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2692,604800;\n"
-  - Id: 14137
-    AegisName: F_Brooch_Box
-    Name: Brooch Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2693,604800;\n"
-  - Id: 14138
-    AegisName: F_Rosary_Box
-    Name: Rosary Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2694,604800;\n"
-  - Id: 14139
-    AegisName: F_Safety_Ring_Box
-    Name: Safety Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2695,604800;\n"
-  - Id: 14140
-    AegisName: F_Vesper_Core_Box01
-    Name: Refined Vesper Core 01 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2696,604800;\n"
-  - Id: 14141
-    AegisName: F_Vesper_Core_Box02
-    Name: Refined Vesper Core 02 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2697,604800;\n"
-  - Id: 14142
-    AegisName: F_Vesper_Core_Box03
-    Name: Refined Vesper Core 03 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2698,604800;\n"
-  - Id: 14143
-    AegisName: F_Vesper_Core_Box04
-    Name: Refined Vesper Core 04 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2699,604800;\n"
   - Id: 14144
     AegisName: F_Vigorgra_Package1
     Name: Vigorgra Box1
@@ -5584,20 +4230,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14594,50;\n"
-  - Id: 14227
-    AegisName: Healing_Staff_Box
-    Name: Healing Staff Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 1638,604800;\n"
-  - Id: 14228
-    AegisName: Praxinus_Box
-    Name: Praccsinos Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "rentitem 2752,604800;\n"
   - Id: 14229
     AegisName: Cherry_Blossom_Scroll
     Name: Cherry Blossom Scroll
@@ -5686,76 +4318,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12206,20;\n"
-  - Id: 14242
-    AegisName: Beholder_Ring_Box
-    Name: Beholder Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Beholder_Ring_Box); /*rentitem 2753,604800;*/\n"
-  - Id: 14243
-    AegisName: Hallow_Ring_Box
-    Name: Hallow Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Hallow_Ring_Box); /*rentitem 2754,604800;*/\n"
-  - Id: 14244
-    AegisName: Clamorous_Ring_Box
-    Name: Clamorous Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Clamorous_Ring_Box); /*rentitem 2755,604800;*/\n"
-  - Id: 14245
-    AegisName: Chemical_Ring_Box
-    Name: Chemical Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Chemical_Ring_Box); /*rentitem 2756,604800;*/\n"
-  - Id: 14246
-    AegisName: Insecticide_Ring_Box
-    Name: Insecticide Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Insecticide_Ring_Box); /*rentitem 2757,604800;*/\n"
-  - Id: 14247
-    AegisName: Fisher_Ring_Box
-    Name: Fisher Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Fisher_Ring_Box); /*rentitem 2758,604800;*/\n"
-  - Id: 14248
-    AegisName: Decussate_Ring_Box
-    Name: Decussate Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Decussate_Ring_Box); /*rentitem 2759,604800;*/\n"
-  - Id: 14249
-    AegisName: Bloody_Ring_Box
-    Name: Bloody Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Bloody_Ring_Box); /*rentitem 2760,604800;*/\n"
-  - Id: 14250
-    AegisName: Satanic_Ring_Box
-    Name: Satanic Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Satanic_Ring_Box); /*rentitem 2761,604800;*/\n"
-  - Id: 14251
-    AegisName: Dragoon_Ring_Box
-    Name: Dragon Ring Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Dragoon_Ring_Box); /*rentitem 2762,604800;*/\n"
   - Id: 14252
     AegisName: Beholder_Ring_Box2
     Name: Beholder Ring Box II
@@ -5826,42 +4388,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 2762,1;\n"
-  - Id: 14262
-    AegisName: Diary_Magic_Powder_Box
-    Name: Diary Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Script: "rentitem 12304,604800;\n"
-  - Id: 14263
-    AegisName: Mini_Heart_Magic_Powder_Box
-    Name: Mini Heart Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Script: "rentitem 12305,604800;\n"
-  - Id: 14264
-    AegisName: Freshman_Magic_Powder_Box
-    Name: Freshman Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Script: "rentitem 12306,604800;\n"
-  - Id: 14265
-    AegisName: Kid_Magic_Powder_Box
-    Name: Kid Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Script: "rentitem 12307,604800;\n"
-  - Id: 14266
-    AegisName: Magic_Magic_Powder_Box
-    Name: Magic Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Script: "rentitem 12308,604800;\n"
-  - Id: 14267
-    AegisName: JJangu_Magic_Powder_Box
-    Name: JJangu Magic Powder Box
-    Type: Cash
-    Buy: 20
-    Script: "rentitem 12309,604800;\n"
   - Id: 14268
     AegisName: Diary_Magic_Powder_Box4
     Name: Diary Magic Powder Box
@@ -6530,13 +5056,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getgroupitem(IG_2013_RWC_Scroll);\n"
-  - Id: 14725
-    AegisName: Sealed_Bacsojin_Scroll
-    Name: Sealed Bacsojin Scroll
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "/*TODO: Confirm the rates*/ getitem callfunc(\"F_Rand\",4372,6228,6232,19750,14730,17474),1;\n"
   - Id: 14726
     AegisName: Grid_Shadow_Box
     Name: Grid Shadow Box
@@ -6586,13 +5105,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 24144,1; getitem 24145,1; getitem 24146,1; getitem 24147,1; getitem 24148,1; getitem 24149,1;\n"
-  - Id: 14733
-    AegisName: Sealed_Pharaoh_Scroll
-    Name: Sealed Pharaoh Scroll
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "/*TODO: Confirm the rates*/ getitem callfunc(\"F_Rand\",6228,6232,14726,20034,17474),1;\n"
   - Id: 14735
     AegisName: Costama_Egg22
     Name: Shapeshifter Costume
@@ -6624,13 +5136,6 @@ Body:
     Type: Cash
     Weight: 10
     Script: "getgroupitem(IG_Hero_Midgard_Egg);\n"
-  - Id: 14758
-    AegisName: Safe_To_Smelting_Scroll
-    Name: Safe To Smelting Scroll
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getitem callfunc(\"F_Rand\",6238,6239,6228,6232,24216,17474,969),1;\n"
   - Id: 14765
     AegisName: Limited_Edition_JOB_Battle_Manual
     Name: Limited Edition JOB Battle Manual
@@ -7665,20 +6170,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 12578,10;\n"
-  - Id: 16668
-    AegisName: Kotak_Ketupat_Warna_Warni
-    Name: Kotak Ketupat Warna Warni
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "rentitem 2869,20160000;\n"
-  - Id: 16682
-    AegisName: Boarding_Halter_Box
-    Name: Boarding Halter Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Boarding_Halter_Box); /*rentitem 12622,604800;*/\n"
   - Id: 16864
     AegisName: Siege_Map_Teleport_Scroll_Box_10
     Name: Siege Map Teleport Scroll Box(10)
@@ -8199,12 +6690,6 @@ Body:
     Type: Cash
     Buy: 20
     Weight: 10
-  - Id: 17162
-    AegisName: Boarding_Halter_Box7
-    Name: Boarding Halter Box7
-    Type: Cash
-    Weight: 10
-    Script: "rentitem 12622,604800;\n"
   - Id: 17176
     AegisName: Boarding_Halter_Box3
     Name: Halter Lead Box[Trial]
@@ -8222,34 +6707,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getgroupitem(IG_Shining_Egg);\n"
-  - Id: 17226
-    AegisName: Infinite_Concentration_Potion_
-    Name: Infinite Concentration Potion
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "rentitem 12884,604800;\n"
-  - Id: 17227
-    AegisName: Infinite_Awakening_Potion_
-    Name: Infinite Awakening Potion
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "rentitem 12885,604800;\n"
-  - Id: 17228
-    AegisName: Infinite_Berserk_Potion_
-    Name: Infinite Berserk Potion
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "rentitem 12886,604800;\n"
-  - Id: 17229
-    AegisName: Infinite_Flywing_Box
-    Name: Infinite Flywing Box
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "rentitem 12887,604800;\n"
   - Id: 17230
     AegisName: Valerian_Scroll
     Name: Valerian Egg
@@ -8458,13 +6915,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getgroupitem(IG_Midgard_Scroll);\n"
-  - Id: 17314
-    AegisName: Infinite_Giant_Fly_Wing_Box
-    Name: Infinite Giant Fly Wing Box
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "rentitem 12212,86400;\n"
   - Id: 17315
     AegisName: Lucky_Silvervine_Fruit_Box_10
     Name: Lucky Silvervine Fruit Box(10)
@@ -8629,20 +7079,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 22614,1;\n"
-  - Id: 17456
-    AegisName: Support_Package_II
-    Name: Support Package II
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Support_Package_II);\n"
-  - Id: 17457
-    AegisName: Support_Package_II_10
-    Name: Support Package II(10)
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Support_Package_II_10);\n"
   - Id: 17461
     AegisName: Costama_Egg18
     Name: Frozen Egg Costume
@@ -8690,27 +7126,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getgroupitem(IG_Spring_Festival_Scroll);\n"
-  - Id: 17472
-    AegisName: Support_Package_III
-    Name: Support Package III
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Support_Package_III);\n"
-  - Id: 17473
-    AegisName: Support_Package_III_10
-    Name: Support Package III(10)
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Support_Package_III_10);\n"
-  - Id: 17474
-    AegisName: Infinite_Giant_Fly_Wing_Box_V
-    Name: Infinite Giant Fly Wing Box V
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "rentitem 12212,86400;\n"
   - Id: 17475
     AegisName: Limited_Gym_Membership_Card_Box_10
     Name: (Limited)Gym Membership Card Box(10)
@@ -8718,40 +7133,12 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 17475,10;\n"
-  - Id: 17477
-    AegisName: Unlimited_Box_II
-    Name: Unlimited Box II
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Unlimited_Box_II);\n"
-  - Id: 17478
-    AegisName: Unlimited_Box_II_10
-    Name: Unlimited Box II(10)
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Unlimited_Box_II_10);\n"
   - Id: 17481
     AegisName: Costama_Egg21
     Name: Flower Blossom Scroll
     Type: Cash
     Weight: 10
     Script: "getgroupitem(IG_Costama_Egg21);\n"
-  - Id: 17483
-    AegisName: Three_Master_Package_III
-    Name: Three Master Package III
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Three_Master_Package_III);\n"
-  - Id: 17484
-    AegisName: Three_Master_Package_III_10
-    Name: Three Master Package III(10)
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Three_Master_Package_III_10);\n"
   - Id: 17491
     AegisName: Refinement_Ore_Box_VII
     Name: Refinement Ore Box VII
@@ -8835,20 +7222,6 @@ Body:
     Type: Cash
     Weight: 10
     Script: "getgroupitem(IG_Garnet_Lucky_Scroll);\n"
-  - Id: 17567
-    AegisName: Event_Almighty_Box__
-    Name: Event Almighty Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 22902,1; bonus_script \"{ bonus bAllStats,10; bonus bBaseAtk,30; bonus bMatk,30; }\",1800;\n"
-  - Id: 17568
-    AegisName: Event_Almighty_Box_100_
-    Name: Event Almighty Box(100)
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 22902,11; bonus_script \"{ bonus bAllStats,10; bonus bBaseAtk,30; bonus bMatk,30; }\",1800;\n"
   - Id: 17572
     AegisName: Erzulie_Lucky_Scroll
     Name: Erzulie Lucky Egg
@@ -8939,13 +7312,6 @@ Body:
     Type: Cash
     Weight: 10
     Script: "getgroupitem(IG_Blessing_Scarlet_Scroll);\n"
-  - Id: 22518
-    AegisName: Idn_Wisdom_Egg
-    Name: Egg Of Wisdom
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Idn_Wisdom_Egg);\n"
   - Id: 22521
     AegisName: Level_Up_Box_
     Name: Level Up Box
@@ -9083,12 +7449,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 12803,1; getitem 12802,1; getitem 12809,1;\n"
-  - Id: 22628
-    AegisName: Green_Package
-    Name: Green Package
-    Type: Cash
-    Weight: 100
-    Script: "getitem 17162,1; getitem 14534,5; getitem 12323,20; getitem 12324,20; getitem 12325,10; getitem 14533,2; getitem 22629,1;\n"
   - Id: 22629
     AegisName: Green_Package40
     Name: Green Package 40
@@ -9107,12 +7467,6 @@ Body:
     Type: Cash
     Weight: 100
     Script: "getitem 12213,1; getitem 7676,1; getitem 5883,1;\n"
-  - Id: 22640
-    AegisName: 17173_Green_Package
-    Name: Green Package
-    Type: Cash
-    Weight: 100
-    Script: "getitem 17162,1; getitem 14534,5; getitem 12323,20; getitem 12324,20; getitem 12325,10; getitem 14533,2; getitem 22641,1;\n"
   - Id: 22641
     AegisName: 17173_Green_Package40
     Name: Green Package 40
@@ -9131,12 +7485,6 @@ Body:
     Type: Cash
     Weight: 100
     Script: "getitem 12213,1; getitem 7676,1; getitem 5883,1;\n"
-  - Id: 22644
-    AegisName: S_Green_Package
-    Name: Green Package
-    Type: Cash
-    Weight: 100
-    Script: "getitem 17162,1; getitem 14534,5; getitem 12323,20; getitem 12324,20; getitem 12325,10; getitem 14533,2; getitem 22645,1;\n"
   - Id: 22645
     AegisName: S_Green_Package40
     Name: Green Package 40
@@ -9174,13 +7522,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 6635,2; getitem 6423,1; /*1x Enchanted Letter Introduction*/\n"
-  - Id: 22735
-    AegisName: Sealed_Moonlight_Flower_Scroll
-    Name: Sealed Moonlight Flower Scroll
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "/*TODO: Confirm the rates*/ getitem callfunc(\"F_Rand\",6228,6232,24150,19934,6635,17474),1;\n"
   - Id: 22757
     AegisName: Collection_Of_Scrolls_Magical_Transformation
     Name: Collection Of Scrolls Magical Transformation

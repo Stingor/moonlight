@@ -850,15 +850,6 @@ Body:
             Item: STR_Biscuit_Stick
             Rate: 1130
             Amount: 20
-  - Group: ALL_IN_ONE_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: All_In_One_Ring
-            Duration: 65535
-            UniqueId: true
   - Group: AMORA_LUCKY_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -1077,103 +1068,6 @@ Body:
           - Index: 0
             Item: Apple_Of_Archer_C
             Duration: 10080
-            UniqueId: true
-  - Group: AQUARIUS_DIADEM_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Mask_Of_Ifrit_Box
-            Rate: 1
-            UniqueId: true
-          - Index: 1
-            Item: Aquarius_Diadem
-            Rate: 30
-            UniqueId: true
-          - Index: 2
-            Item: Imp_Hat
-            Rate: 5
-            UniqueId: true
-          - Index: 3
-            Item: Neuralizer_Box
-            Rate: 5
-            UniqueId: true
-          - Index: 4
-            Item: Waterdrop_Brooch
-            Rate: 17
-            UniqueId: true
-          - Index: 5
-            Item: Dice_Hat_Box
-            Rate: 25
-            UniqueId: true
-          - Index: 6
-            Item: B_Def_Potion_Box50
-            Rate: 60
-            UniqueId: true
-          - Index: 7
-            Item: B_Mdef_Potion_Box50
-            Rate: 60
-            UniqueId: true
-          - Index: 8
-            Item: Max_Weight_Up_Box
-            Rate: 100
-            UniqueId: true
-          - Index: 9
-            Item: PhreeoniS
-            Rate: 2
-            UniqueId: true
-          - Index: 10
-            Item: Abrasive_Box5
-            Rate: 155
-            UniqueId: true
-          - Index: 11
-            Item: Guyak_Pudding
-            Rate: 210
-            Amount: 5
-            UniqueId: true
-          - Index: 12
-            Item: BGum_Box_In_Mouth4
-            Rate: 155
-            UniqueId: true
-          - Index: 13
-            Item: Box_Of_Sunlight
-            Rate: 175
-            Amount: 5
-            UniqueId: true
-  - Group: AQUARIUS_DI_SCROLL_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 1
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 2
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 3
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 4
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 5
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 6
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 7
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 8
-            Item: Aquarius_Diadem_Scroll
-            UniqueId: true
-          - Index: 9
-            Item: Aquarius_Diadem_Scroll
             UniqueId: true
   - Group: ARCHER_CARD_BOX
     SubGroups:
@@ -1532,15 +1426,6 @@ Body:
             Item: Siege_Blue_Potion
             Amount: 10
             UniqueId: true
-  - Group: BEHOLDER_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Beholder_Ring
-            Duration: 10080
-            UniqueId: true
   - Group: BGRADE_POCKET
     SubGroups:
       - SubGroup: 0
@@ -1571,24 +1456,6 @@ Body:
           - Index: 1
             Item: Dgrade_Coin
             Rate: 200
-  - Group: BGUM_BOX_IN_MOUTH2
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Bubble_Gum_In_Mouth
-            Duration: 120
-            UniqueId: true
-  - Group: BGUM_BOX_IN_MOUTH4
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Bubble_Gum_In_Mouth
-            Duration: 240
-            UniqueId: true
   - Group: BI_HWANG_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -1977,15 +1844,6 @@ Body:
           - Index: 10
             Item: Holy_Scroll_1_5
             Rate: 1
-  - Group: BLOODY_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Bloody_Ring
-            Duration: 10080
-            UniqueId: true
   - Group: BLUEBOX
     SubGroups:
       - SubGroup: 1
@@ -5140,15 +4998,6 @@ Body:
             Item: Black_Devil_Mask_
             Rate: 2
             Announced: true
-  - Group: BOARDING_HALTER_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Boarding_Halter
-            Duration: 10080
-            UniqueId: true
   - Group: BOITATA_SCROLL
     SubGroups:
       - SubGroup: 0
@@ -5385,81 +5234,6 @@ Body:
             UniqueId: true
           - Index: 8
             Item: Apple_Of_Archer
-            UniqueId: true
-  - Group: BR_INDEPENDENCE_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Brazilian_Emblem
-            Rate: 5
-            UniqueId: true
-          - Index: 1
-            Item: Acaraje
-            Rate: 50
-            Amount: 10
-            UniqueId: true
-          - Index: 2
-            Item: Br_Twin_Ribbon
-            Rate: 20
-            UniqueId: true
-          - Index: 3
-            Item: HE_Battle_Manual
-            Rate: 100
-            Amount: 10
-            UniqueId: true
-          - Index: 4
-            Item: Navel_Ring
-            Rate: 30
-            UniqueId: true
-          - Index: 5
-            Item: Br_Beret
-            Rate: 20
-            UniqueId: true
-          - Index: 6
-            Item: Ragged_Zombie_Card
-            Rate: 1
-            UniqueId: true
-          - Index: 7
-            Item: Job_Manual50
-            Rate: 100
-            Amount: 10
-            UniqueId: true
-          - Index: 8
-            Item: Token_Of_Siegfried_Box
-            Rate: 100
-            UniqueId: true
-          - Index: 9
-            Item: Big_Bun_Box
-            Rate: 100
-            UniqueId: true
-          - Index: 10
-            Item: Gold_Pill_1
-            Rate: 94
-            Amount: 10
-            UniqueId: true
-          - Index: 11
-            Item: Int_Dish10_
-            Rate: 50
-            Amount: 10
-            UniqueId: true
-          - Index: 12
-            Item: Durian
-            Rate: 100
-            Amount: 10
-            UniqueId: true
-          - Index: 13
-            Item: B_Mdef_Potion
-            Rate: 100
-            Amount: 10
-            UniqueId: true
-          - Index: 14
-            Item: All_In_One_Ring_Box
-            Rate: 100
-            UniqueId: true
-          - Index: 15
-            Item: Carmen_Mirandas_Hat
-            Rate: 30
             UniqueId: true
   - Group: BR_MAGEPACKAGE
     SubGroups:
@@ -5878,14 +5652,6 @@ Body:
           - Index: 9
             Item: Capri_Crown_Scroll
             UniqueId: true
-  - Group: CARACAS_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Caracas_Ring
-            Duration: 4500
   - Group: CASH_FOOD
     SubGroups:
       - SubGroup: 1
@@ -5950,15 +5716,6 @@ Body:
           - Index: 1
             Item: Inc_Agi_10_Scroll
             Amount: 20
-            UniqueId: true
-  - Group: CHEMICAL_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Chemical_Ring
-            Duration: 10080
             UniqueId: true
   - Group: CHERISH_BOX
     SubGroups:
@@ -6132,15 +5889,6 @@ Body:
             Item: Tao_Gunka_Card
             Rate: 1
             Announced: true
-  - Group: CLAMOROUS_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Clamorous_Ring
-            Duration: 10080
-            UniqueId: true
   - Group: COMBAT_KNIFE_BOX
     SubGroups:
       - SubGroup: 0
@@ -6211,22 +5959,6 @@ Body:
           - Index: 15
             Item: Rainbow_Cake
             Rate: 1
-  - Group: COOL_FB_HAT_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Cool_FB_Hat
-            Duration: 60
-  - Group: COOL_HAT_BOX2
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Cool_FB_Hat
-            Duration: 3600
   - Group: COSTAMA_EGG18
     SubGroups:
       - SubGroup: 1
@@ -6663,15 +6395,6 @@ Body:
             Item: C_Wing_Of_Fly
             Duration: 4320
             UniqueId: true
-  - Group: DECUSSATE_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Decussate_Ring
-            Duration: 10080
-            UniqueId: true
   - Group: DEVIL_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -6765,15 +6488,6 @@ Body:
         List:
           - Index: 0
             Item: Diary_Of_Great_Sage_C
-            Duration: 10080
-            UniqueId: true
-  - Group: DRAGOON_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Dragoon_Ring
             Duration: 10080
             UniqueId: true
   - Group: EARRING_BOX
@@ -7413,15 +7127,6 @@ Body:
           - Index: 1
             Item: RWC_Scroll_2012
             UniqueId: true
-  - Group: FIRE_BRAND_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Fire_Brand_C
-            Duration: 10080
-            UniqueId: true
   - Group: FIRE_TYPE_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -7566,15 +7271,6 @@ Body:
           - Index: 1
             Item: Shusi
             Rate: 1
-  - Group: FISHER_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Fisher_Ring
-            Duration: 10080
-            UniqueId: true
   - Group: FLAMEL_CARD
     SubGroups:
       - SubGroup: 1
@@ -7955,42 +7651,6 @@ Body:
           - Index: 4
             Item: Sweet_Potato
             Rate: 1
-  - Group: F_CLOVER_BOX_MOUTH
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: 4Leaf_Clover_In_Mouth
-            Duration: 60
-            UniqueId: true
-  - Group: F_CLOVER_BOX_MOUTH2
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: 4Leaf_Clover_In_Mouth
-            Duration: 120
-            UniqueId: true
-  - Group: F_CLOVER_BOX_MOUTH4
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: 4Leaf_Clover_In_Mouth
-            Duration: 240
-            UniqueId: true
-  - Group: F_UMBALA_SPIRIT_BOX2
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Umbala_Spirit
-            Duration: 10080
-            UniqueId: true
   - Group: GANYMEDE_LUCKY_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -10339,14 +9999,6 @@ Body:
           - Index: 2
             Item: GM_Handwriting
             Amount: 30
-  - Group: GLORY_FB_HAT_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Glory_FB_Hat
-            Duration: 1440
   - Group: GLOVE_BOX
     SubGroups:
       - SubGroup: 0
@@ -10518,66 +10170,6 @@ Body:
           - Index: 14
             Item: Old_Violet_Box
             Rate: 1
-  - Group: HALLOW_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Hallow_Ring
-            Duration: 10080
-            UniqueId: true
-  - Group: HALLO_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Witchs_Hat
-            Rate: 50
-          - Index: 1
-            Item: Red_Deviruchi_Cap
-            Rate: 350
-          - Index: 2
-            Item: Insurance_Package
-            Rate: 1350
-          - Index: 3
-            Item: Charm_Of_Happiness
-            Rate: 1350
-          - Index: 4
-            Item: Magic_Card_Album
-            Rate: 220
-          - Index: 5
-            Item: Holy_Celestial_Axe_Box
-            Rate: 330
-          - Index: 6
-            Item: Glass_Of_Illusion_Box5
-            Rate: 1350
-          - Index: 7
-            Item: Shadow_Armor_S_Box30
-            Rate: 600
-          - Index: 8
-            Item: Alice_Scroll
-            Rate: 1350
-            Amount: 5
-          - Index: 9
-            Item: Ticket_Loli_Ruri
-            Rate: 1350
-          - Index: 10
-            Item: Teddy_Bear_Card
-            Rate: 10
-          - Index: 11
-            Item: Hallow_Ring_Box
-            Rate: 1300
-          - Index: 12
-            Item: Zherlthsh_Mask
-            Rate: 140
-          - Index: 13
-            Item: HE_Battle_Manual
-            Rate: 150
-          - Index: 14
-            Item: Zeny_Scroll
-            Rate: 100
-            Amount: 30
   - Group: HAPPY_TIME_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -11102,90 +10694,6 @@ Body:
           - Index: 7
             Item: Lucky_Rice_Cake
             Rate: 1
-  - Group: HORNED_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Orc_Load_Card
-            Rate: 1
-            Announced: true
-          - Index: 1
-            Item: Sealed_Atroce_Card
-            Rate: 5
-            Announced: true
-          - Index: 2
-            Item: Sealed_Kiel_Card
-            Rate: 3
-            Announced: true
-          - Index: 3
-            Item: Sealed_D_Lord_Card
-            Rate: 30
-            Announced: true
-          - Index: 4
-            Item: Black_Devil_Mask_
-            Rate: 2
-            Announced: true
-          - Index: 5
-            Item: Horn_Of_Ancient
-            Rate: 10
-            Announced: true
-          - Index: 6
-            Item: Love_Rabbit_Hood
-            Rate: 130
-            Announced: true
-          - Index: 7
-            Item: Remover_Hat
-            Rate: 150
-            Announced: true
-          - Index: 8
-            Item: Inccubus_Horn
-            Rate: 50
-            Announced: true
-          - Index: 9
-            Item: Horn_Of_Succubus
-            Rate: 50
-            Announced: true
-          - Index: 10
-            Item: Majestic_Evil_Horn
-            Rate: 50
-            Announced: true
-          - Index: 11
-            Item: Bloody_Dead_Branch
-            Rate: 100
-            Announced: true
-          - Index: 12
-            Item: F_Clover_Box_Mouth4
-            Rate: 950
-          - Index: 13
-            Item: All_In_One_Ring_Box
-            Rate: 169
-          - Index: 14
-            Item: Max_Weight_Up_Box
-            Rate: 250
-          - Index: 15
-            Item: Boarding_Halter_Box
-            Rate: 550
-          - Index: 16
-            Item: Convex_Mirror_Box5
-            Rate: 800
-          - Index: 17
-            Item: Yggdrasilberry_Box_
-            Rate: 1200
-          - Index: 18
-            Item: Underripe_Yggseed
-            Rate: 1250
-            Amount: 10
-          - Index: 19
-            Item: Psychic_ArmorS
-            Rate: 1250
-            Amount: 5
-          - Index: 20
-            Item: White_Slim_Pot_Box2
-            Rate: 1500
-          - Index: 21
-            Item: Dead_Tree_Branch_Box2
-            Rate: 1500
   - Group: IDN_HEART_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -11349,83 +10857,6 @@ Body:
             Item: Berzebub_Card
             Rate: 1
             Announced: true
-  - Group: IDN_WISDOM_EGG
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Boarding_Halter_Box
-            Rate: 1400
-            UniqueId: true
-          - Index: 1
-            Item: Megaphone_Box
-            Rate: 1400
-            UniqueId: true
-          - Index: 2
-            Item: Str_Dish_Box
-            Rate: 1200
-            UniqueId: true
-          - Index: 3
-            Item: Dex_Dish_Box
-            Rate: 1200
-            UniqueId: true
-          - Index: 4
-            Item: Vit_Dish_Box
-            Rate: 1200
-            UniqueId: true
-          - Index: 5
-            Item: Token_Of_Siegfried_Box
-            Rate: 1200
-            UniqueId: true
-          - Index: 6
-            Item: Storm_10_Scroll_Box
-            Rate: 1200
-            UniqueId: true
-          - Index: 7
-            Item: Guyak_Pudding
-            Rate: 500
-            Amount: 3
-            UniqueId: true
-          - Index: 8
-            Item: Miracle_Medicine
-            Rate: 200
-            UniqueId: true
-          - Index: 9
-            Item: Asara_Fairy_Hat
-            Rate: 150
-            UniqueId: true
-          - Index: 10
-            Item: Magic_Card_Album
-            Rate: 99
-            UniqueId: true
-          - Index: 11
-            Item: Guarantee_Weapon_7Up
-            Rate: 50
-            UniqueId: true
-          - Index: 12
-            Item: Guarantee_Armor_7Up
-            Rate: 50
-            UniqueId: true
-          - Index: 13
-            Item: Gang_Scarf
-            Rate: 50
-            UniqueId: true
-          - Index: 14
-            Item: Neuralizer
-            Rate: 50
-            UniqueId: true
-          - Index: 15
-            Item: Guarantee_Weapon_8Up
-            Rate: 25
-            UniqueId: true
-          - Index: 16
-            Item: Guarantee_Armor_8Up
-            Rate: 25
-            UniqueId: true
-          - Index: 17
-            Item: Incant_Samurai_Card
-            Rate: 1
-            UniqueId: true
   - Group: IDRO10TH_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -11868,15 +11299,6 @@ Body:
           - Index: 13
             Item: Hometown_Gift
             Rate: 933
-  - Group: INSECTICIDE_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Insecticide_Ring
-            Duration: 10080
-            UniqueId: true
   - Group: JEWEL
     SubGroups:
       - SubGroup: 1
@@ -12388,73 +11810,6 @@ Body:
             Item: Kiel_Card
             Rate: 1
             Announced: true
-  - Group: LEO_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Fallen_Bishop_Card
-            Rate: 1
-            Announced: true
-          - Index: 1
-            Item: Wind_Sprits_Armor
-            Rate: 3
-            Announced: true
-          - Index: 2
-            Item: Skin_Of_Ventus
-            Rate: 5
-            Announced: true
-          - Index: 3
-            Item: Satanic_Chain_P
-            Rate: 17
-            Announced: true
-          - Index: 4
-            Item: Leo_Crown
-            Rate: 17
-            Announced: true
-          - Index: 5
-            Item: Leo_Diadem
-            Rate: 17
-            Announced: true
-          - Index: 6
-            Item: Angeling_Wanna_Fly
-            Rate: 40
-            Announced: true
-          - Index: 7
-            Item: Max_Weight_Up_Box
-            Rate: 300
-            Announced: true
-          - Index: 8
-            Item: F_Clover_Box_Mouth4
-            Rate: 500
-            Announced: true
-          - Index: 9
-            Item: Guyak_Pudding
-            Rate: 700
-            Amount: 3
-          - Index: 10
-            Item: Siroma_Icetea_To_Throw
-            Rate: 900
-          - Index: 11
-            Item: Siegfried_Box5
-            Rate: 1000
-          - Index: 12
-            Item: HE_Battle_Manual
-            Rate: 1700
-            Amount: 2
-          - Index: 13
-            Item: Regeneration_Box5
-            Rate: 1600
-          - Index: 14
-            Item: Zeny_Scroll
-            Rate: 1400
-            Amount: 5
-          - Index: 15
-            Item: Yggdrasilberry_Box_
-            Rate: 1300
-          - Index: 16
-            Item: Vermilion_10_Scroll_Box
-            Rate: 500
   - Group: LEVEL_UP_BOX100
     SubGroups:
       - SubGroup: 0
@@ -12568,69 +11923,6 @@ Body:
           - Index: 4
             Item: Guarantee_Armor_8Up
             Amount: 2
-  - Group: LIBRA_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: B_Katrinn_Card
-            Rate: 1
-            Announced: true
-          - Index: 1
-            Item: Earth_Sprits_Armor_
-            Rate: 3
-            Announced: true
-          - Index: 2
-            Item: Bravery_Bag
-            Rate: 12
-            Announced: true
-          - Index: 3
-            Item: Libra_Crown
-            Rate: 17
-            Announced: true
-          - Index: 4
-            Item: Libra_Diadem
-            Rate: 17
-            Announced: true
-          - Index: 5
-            Item: Angeling_Hairpin
-            Rate: 30
-            Announced: true
-          - Index: 6
-            Item: Magic_Card_Album
-            Rate: 70
-            Announced: true
-          - Index: 7
-            Item: Max_Weight_Up_Box
-            Rate: 400
-            Announced: true
-          - Index: 8
-            Item: Orc_LoadS_Box
-            Rate: 50
-            Announced: true
-          - Index: 9
-            Item: Boarding_Halter_Box
-            Rate: 600
-          - Index: 10
-            Item: HE_Battle_Manual
-            Rate: 1000
-            Amount: 5
-          - Index: 11
-            Item: Guyak_Pudding
-            Rate: 1100
-            Amount: 4
-          - Index: 12
-            Item: Light_White_Pot_Box
-            Rate: 1200
-          - Index: 13
-            Item: 17Carat_Dia
-            Rate: 1300
-          - Index: 14
-            Item: Drocera_Herb_Stew
-            Rate: 1700
-          - Index: 15
-            Item: Branch_Of_Dead_Tree_Box
-            Rate: 2500
   - Group: LIFE_RIBBON_BOX
     SubGroups:
       - SubGroup: 0
@@ -12866,103 +12158,6 @@ Body:
           - Index: 1
             Item: Cool_Summer_Outfit
             Rate: 2
-  - Group: LOVELY_AQUARIUS_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 1
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 2
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 3
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 4
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 5
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 6
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 7
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 8
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-          - Index: 9
-            Item: Lovely_Aquarius_Scroll
-            UniqueId: true
-  - Group: LOVELY_AQUARIUS_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Bradium_Brooch
-            Rate: 1
-            UniqueId: true
-          - Index: 1
-            Item: Neuralizer_Box
-            Rate: 4
-            UniqueId: true
-          - Index: 2
-            Item: Sleepr_Hat
-            Rate: 9
-            UniqueId: true
-          - Index: 3
-            Item: Aquarius_Crown
-            Rate: 50
-            UniqueId: true
-          - Index: 4
-            Item: Tucan_Hat_Box
-            Rate: 35
-            UniqueId: true
-          - Index: 5
-            Item: GhostringS
-            Rate: 1
-            UniqueId: true
-          - Index: 6
-            Item: Mysterious_Dyestuff
-            Rate: 50
-            UniqueId: true
-          - Index: 7
-            Item: Max_Weight_Up_Box
-            Rate: 100
-            UniqueId: true
-          - Index: 8
-            Item: Spark_Candy_Box5
-            Rate: 140
-            UniqueId: true
-          - Index: 9
-            Item: Glass_Of_Illusion_Box5
-            Rate: 130
-            UniqueId: true
-          - Index: 10
-            Item: F_Clover_Box_Mouth4
-            Rate: 150
-            UniqueId: true
-          - Index: 11
-            Item: Guyak_Pudding
-            Rate: 170
-            Amount: 5
-            UniqueId: true
-          - Index: 12
-            Item: Bubble_Gum_Box5
-            Rate: 140
-            UniqueId: true
-          - Index: 13
-            Item: Fire_Cracker_Love_Box
-            Rate: 20
-            Amount: 2
-            UniqueId: true
   - Group: LOW_COIN_POCKET
     SubGroups:
       - SubGroup: 1
@@ -14836,75 +14031,6 @@ Body:
           - Index: 19
             Item: Emveretarcon
             Rate: 1
-  - Group: MOUTH_BUBBLE_GUM_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Bubble_Gum_In_Mouth
-            Duration: 60
-            UniqueId: true
-  - Group: MS_CANCER_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Garm_Card
-            Rate: 2
-            Announced: true
-          - Index: 1
-            Item: Flame_Sprits_Armor_
-            Rate: 4
-            Announced: true
-          - Index: 2
-            Item: Beach_Towel
-            Rate: 10
-            Announced: true
-          - Index: 3
-            Item: Cancer_Diadem
-            Rate: 17
-            Announced: true
-          - Index: 4
-            Item: Cancer_Crown
-            Rate: 17
-            Announced: true
-          - Index: 5
-            Item: Flying_Angel
-            Rate: 50
-            Announced: true
-          - Index: 6
-            Item: Bloody_Dead_Branch
-            Rate: 100
-            Announced: true
-          - Index: 7
-            Item: Max_Weight_Up_Box
-            Rate: 500
-            Announced: true
-          - Index: 8
-            Item: Boarding_Halter_Box
-            Rate: 1000
-          - Index: 9
-            Item: BGum_Box_In_Mouth4
-            Rate: 1500
-          - Index: 10
-            Item: HE_Battle_Manual
-            Rate: 1200
-            Amount: 3
-          - Index: 11
-            Item: Guyak_Pudding
-            Rate: 1400
-            Amount: 3
-          - Index: 12
-            Item: Kafra_Card
-            Rate: 1700
-            Amount: 5
-          - Index: 13
-            Item: Megaphone_Box5
-            Rate: 2000
-          - Index: 14
-            Item: Storm_10_Scroll_Box
-            Rate: 500
   - Group: MS_SCORPIO_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -15994,22 +15120,6 @@ Body:
             Rate: 5
             Announced: true
             UniqueId: true
-  - Group: PASSION_FB_HAT_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Passion_FB_Hat
-            Duration: 60
-  - Group: PASSION_HAT_BOX2
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Passion_FB_Hat
-            Duration: 3600
   - Group: PATRON_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -18492,15 +17602,6 @@ Body:
             Item: Fallen_Bishop_Card
             Rate: 1
             Announced: true
-  - Group: SATANIC_RING_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Satanic_Ring
-            Duration: 10080
-            UniqueId: true
   - Group: SAUREL_BOX1
     SubGroups:
       - SubGroup: 0
@@ -21272,99 +20373,6 @@ Body:
             Item: Scroll_Sealed_Dark_Lord
             Rate: 1
             Amount: 11
-  - Group: SUPPORT_PACKAGE_II
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Battle_Manual
-            Rate: 1
-            Amount: 2
-          - Index: 1
-            Item: Bubble_Gum
-            Rate: 1
-            Amount: 2
-          - Index: 2
-            Item: Almighty
-            Rate: 1
-            Amount: 2
-          - Index: 3
-            Item: Mental_Potion
-            Rate: 1
-            Amount: 2
-          - Index: 4
-            Item: Sealed_Bacsojin_Scroll
-            Rate: 1
-  - Group: SUPPORT_PACKAGE_III
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Battle_Manual
-            Rate: 1
-            Amount: 2
-          - Index: 1
-            Item: Bubble_Gum
-            Rate: 1
-            Amount: 2
-          - Index: 2
-            Item: Almighty
-            Rate: 1
-            Amount: 2
-          - Index: 3
-            Item: Mental_Potion
-            Rate: 1
-            Amount: 2
-          - Index: 4
-            Item: Sealed_Bacsojin_Scroll
-            Rate: 1
-  - Group: SUPPORT_PACKAGE_III_10
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Battle_Manual
-            Rate: 1
-            Amount: 20
-          - Index: 1
-            Item: Bubble_Gum
-            Rate: 1
-            Amount: 20
-          - Index: 2
-            Item: Almighty
-            Rate: 1
-            Amount: 20
-          - Index: 3
-            Item: Mental_Potion
-            Rate: 1
-            Amount: 20
-          - Index: 4
-            Item: Sealed_Bacsojin_Scroll
-            Rate: 1
-            Amount: 11
-  - Group: SUPPORT_PACKAGE_II_10
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Battle_Manual
-            Rate: 1
-            Amount: 20
-          - Index: 1
-            Item: Bubble_Gum
-            Rate: 1
-            Amount: 20
-          - Index: 2
-            Item: Almighty
-            Rate: 1
-            Amount: 20
-          - Index: 3
-            Item: Mental_Potion
-            Rate: 1
-            Amount: 20
-          - Index: 4
-            Item: Sealed_Bacsojin_Scroll
-            Rate: 1
   - Group: SURPRISE_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -21670,92 +20678,6 @@ Body:
           - Index: 49
             Item: Tantanmen
             Rate: 1
-  - Group: TAURUS_CROWN_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Freyja_Cape
-            Rate: 1
-            Announced: true
-          - Index: 1
-            Item: Centipede_Larva_Card
-            Rate: 50
-            Announced: true
-          - Index: 2
-            Item: Umbala_Spirit_Box2
-            Rate: 100
-            Announced: true
-          - Index: 3
-            Item: Taurus_Crown
-            Rate: 100
-            Announced: true
-          - Index: 4
-            Item: Round_Eyes
-            Rate: 200
-          - Index: 5
-            Item: Sunflower_
-            Rate: 245
-          - Index: 6
-            Item: Poporing_Cap
-            Rate: 400
-          - Index: 7
-            Item: Max_Weight_Up_Box
-            Rate: 500
-          - Index: 8
-            Item: Mental_Potion
-            Rate: 1000
-          - Index: 9
-            Item: Vermilion_10_Scroll_Box
-            Rate: 1000
-          - Index: 10
-            Item: Mysterious_Travel_Sack2
-            Rate: 1100
-          - Index: 11
-            Item: Bubble_Gum_Box5
-            Rate: 1500
-          - Index: 12
-            Item: Small_Life_Potion_Box30
-            Rate: 1800
-          - Index: 13
-            Item: Zeny_Scroll
-            Rate: 2004
-            Amount: 10
-  - Group: TAURUS_CROWN_SCROLL_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 1
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 2
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 3
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 4
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 5
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 6
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 7
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 8
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
-          - Index: 9
-            Item: Taurus_Crown_Scroll
-            UniqueId: true
   - Group: TAURUS_DIADEM_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -21976,37 +20898,6 @@ Body:
           - Index: 4
             Item: Dancing_Dragon_Card
             UniqueId: true
-  - Group: THREE_MASTER_PACKAGE_III
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Small_Life_Potion
-            Rate: 1
-            Amount: 20
-          - Index: 1
-            Item: Med_Life_Potion
-            Rate: 1
-            Amount: 20
-          - Index: 2
-            Item: Sealed_Moonlight_Flower_Scroll
-            Rate: 1
-  - Group: THREE_MASTER_PACKAGE_III_10
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Small_Life_Potion
-            Rate: 1
-            Amount: 200
-          - Index: 1
-            Item: Med_Life_Potion
-            Rate: 1
-            Amount: 200
-          - Index: 2
-            Item: Sealed_Moonlight_Flower_Scroll
-            Rate: 1
-            Amount: 11
   - Group: THROWABLE
     SubGroups:
       - SubGroup: 1
@@ -22978,15 +21869,6 @@ Body:
             Item: RWC2010_Indonesia
             Rate: 3
             Announced: true
-  - Group: UMBALA_SPIRIT_BOX2
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Umbala_Spirit
-            Duration: 10080
-            UniqueId: true
   - Group: UNDINE_LUCKY_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -23084,42 +21966,6 @@ Body:
             Amount: 10
           - Index: 1
             Item: Golden_Treasure_Box
-  - Group: UNLIMITED_BOX_II
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Red_Booster
-            Amount: 10
-          - Index: 1
-            Item: Golden_Treasure_Box
-            Amount: 11
-          - Index: 2
-            Item: Red_Booster
-            Amount: 10
-          - Index: 3
-            Item: Sealed_Pharaoh_Scroll
-  - Group: UNLIMITED_BOX_II_10
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Red_Booster
-            Amount: 100
-          - Index: 1
-            Item: Sealed_Pharaoh_Scroll
-            Amount: 11
-  - Group: VALENTINE_PLEDGE_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Valentine_Pledge
-            Duration: 8760
-            UniqueId: true
   - Group: VALERIAN_SCROLL
     SubGroups:
       - SubGroup: 1
@@ -23410,22 +22256,6 @@ Body:
             Item: Vesper_Core04_C
             Duration: 10080
             UniqueId: true
-  - Group: VICTORY_FB_HAT_BOX
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Victory_FB_Hat
-            Duration: 60
-  - Group: VICTORY_HAT_BOX2
-    SubGroups:
-      - SubGroup: 0
-        Algorithm: All
-        List:
-          - Index: 0
-            Item: Victory_FB_Hat
-            Duration: 3600
   - Group: VIGORGRA_PACKAGE1
     SubGroups:
       - SubGroup: 0
@@ -26693,83 +25523,6 @@ Body:
           - Index: 18
             Item: Maya_Puple_Card
             Rate: 5
-            Announced: true
-  - Group: VOCATION_SCROLL
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: HP_Increase_PotionL
-            Rate: 1200
-            Amount: 30
-          - Index: 1
-            Item: Vit_Dish_Box
-            Rate: 1350
-          - Index: 2
-            Item: Int_Dish_Box
-            Rate: 1350
-          - Index: 3
-            Item: Boarding_Halter_Box
-            Rate: 200
-          - Index: 4
-            Item: Guyak_Pudding
-            Rate: 1100
-            Amount: 10
-          - Index: 5
-            Item: Psychic_ArmorS
-            Rate: 500
-            Amount: 10
-          - Index: 6
-            Item: HD_Ori_Box10
-            Rate: 150
-          - Index: 7
-            Item: Token_Of_Siegfried_Box
-            Rate: 1100
-          - Index: 8
-            Item: Megaphone_Box
-            Rate: 1079
-          - Index: 9
-            Item: Diabolic_Scroll
-            Rate: 1100
-            Amount: 5
-          - Index: 10
-            Item: Bloody_Dead_Branch
-            Rate: 580
-            Announced: true
-          - Index: 11
-            Item: HD_Elu_Box10
-            Rate: 150
-          - Index: 12
-            Item: Gang_Scarf
-            Rate: 45
-            Announced: true
-          - Index: 13
-            Item: Sealed_Orc_Load_Card
-            Rate: 10
-            Announced: true
-          - Index: 14
-            Item: Sealed_B_Magaleta_Card
-            Rate: 10
-            Announced: true
-          - Index: 15
-            Item: Red_Bread_Hat
-            Rate: 5
-            Announced: true
-          - Index: 16
-            Item: Guarantee_Armor_8Up
-            Rate: 10
-            Announced: true
-          - Index: 17
-            Item: Guarantee_Weapon_8Up
-            Rate: 10
-            Announced: true
-          - Index: 18
-            Item: Incant_Samurai_Card
-            Rate: 1
-            Announced: true
-          - Index: 19
-            Item: Neuralizer_Box
-            Rate: 50
             Announced: true
   - Group: WATER_TYPE_SCROLL
     SubGroups:
