@@ -262,13 +262,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12207,10;\n"
-  - Id: 12909
-    AegisName: Kafra_Card_Box
-    Name: Kafra Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12211,10;\n"
   - Id: 12910
     AegisName: Bloody_Branch_Box
     Name: Bloody Branch Box
@@ -773,20 +766,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 7621,20;\n"
-  - Id: 13602
-    AegisName: Kafra_Card_Box30
-    Name: Kafra Card 30 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12211,30;\n"
-  - Id: 13603
-    AegisName: Kafra_Card_Box50
-    Name: Kafra Card 50 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12211,50;\n"
   - Id: 13604
     AegisName: Str_Dish_Box30
     Name: Steamed Tongue 30 Box
@@ -1470,13 +1449,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12255,1;\n"
-  - Id: 13842
-    AegisName: Mbl_Kafra_Card_Box
-    Name: Payment Statement for Kafra Employee Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12249,1;\n"
   - Id: 13843
     AegisName: Mbl_Battle_Manual_Box
     Name: Field Manual Box
@@ -1624,90 +1596,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 7622,1;\n"
-  - Id: 13877
-    AegisName: Clock_Tower_Card_Box
-    Name: Clock Tower Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4244,1; getitem 4299,1; getitem 4313,1; getitem 4229,1;\n"
-  - Id: 13878
-    AegisName: Geffenia_Card_Box
-    Name: Geffenia Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4218,1; getitem 4269,1;\n"
-  - Id: 13879
-    AegisName: Owl_Card_Box
-    Name: Owl Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4237,1; getitem 4238,1;\n"
-  - Id: 13880
-    AegisName: Ghost_Card_Box
-    Name: Ghost Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4193,1; getitem 4294,1;\n"
-  - Id: 13881
-    AegisName: Nightmare_Card_Box
-    Name: Nightmare Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4127,1; getitem 4166,1;\n"
-  - Id: 13882
-    AegisName: Curse_Card_Box
-    Name: Curse Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4076,4;\n"
-  - Id: 13883
-    AegisName: Sleep_Card_Box
-    Name: Sleep Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4024,4;\n"
-  - Id: 13884
-    AegisName: Freeze_Card_Box
-    Name: Freeze Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4055,4;\n"
-  - Id: 13885
-    AegisName: Stun_Card_Box
-    Name: Stun Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4017,4;\n"
-  - Id: 13886
-    AegisName: Silence_Card_Box
-    Name: Silence Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4057,4;\n"
-  - Id: 13887
-    AegisName: Blind_Card_Box
-    Name: Blind Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4020,4;\n"
-  - Id: 13888
-    AegisName: Chaos_Card_Box
-    Name: Chaos Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4104,4;\n"
   - Id: 13889
     AegisName: Elunium_Box_
     Name: Elunium Box
@@ -1892,48 +1780,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 5375,1;\n"
-  - Id: 13926
-    AegisName: Crusader_Card_Box
-    Name: Crusader Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4371,1; getitem 4311,1; getitem 4319,1; getitem 4331,1;\n"
-  - Id: 13927
-    AegisName: Alchemist_Card_Box
-    Name: Alchemist Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4281,1; getitem 4233,1; getitem 4343,1; getitem 4186,1; getitem 4036,1;\n"
-  - Id: 13928
-    AegisName: Rogue_Card_Box
-    Name: Rogue Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4039,1; getitem 4210,1; getitem 4257,1; getitem 4230,1; getitem 4348,1;\n"
-  - Id: 13929
-    AegisName: Bard_Dancer_Card_Box
-    Name: Bard Dancer Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4297,1; getitem 4234,1; getitem 4178,1; getitem 4381,1; getitem 4252,1;\n"
-  - Id: 13930
-    AegisName: Sage_Card_Box
-    Name: Sage card box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4382,1; getitem 4258,1; getitem 4325,1; getitem 4208,1; getitem 4327,1;\n"
-  - Id: 13931
-    AegisName: Monk_Card_Box
-    Name: Monk Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 4312,1; getitem 4332,1; getitem 4185,1; getitem 4293,1;\n"
   - Id: 13932
     AegisName: Sylph_Box
     Name: Sylph Box
@@ -4319,18 +4165,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 6114,10;\n"
-  - Id: 17159
-    AegisName: Change_Name_Card_Box
-    Name: Name Change Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-  - Id: 17160
-    AegisName: Character_Name_Change_Card_Box
-    Name: Character Name Change Card Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
   - Id: 17176
     AegisName: Boarding_Halter_Box3
     Name: Halter Lead Box[Trial]
@@ -4556,13 +4390,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "/*getgroupitem(Lucky_Silvervine_Fruit_Box_II110);*/ getitem 6417,110; getitem 14705,11;\n"
-  - Id: 17440
-    AegisName: Name_Change_Card_Box
-    Name: Name Change Card Box
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getitem 12790,1;\n"
   - Id: 17441
     AegisName: Halter_Lead_Box
     Name: Halter Lead Box
@@ -4605,13 +4432,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 6833,50;\n"
-  - Id: 17475
-    AegisName: Limited_Gym_Membership_Card_Box_10
-    Name: (Limited)Gym Membership Card Box(10)
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getitem 17475,10;\n"
   - Id: 17481
     AegisName: Costama_Egg21
     Name: Flower Blossom Scroll

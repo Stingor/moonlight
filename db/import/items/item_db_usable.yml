@@ -7653,13 +7653,6 @@ Body:
     Type: Usable
     Weight: 10
     Script: "getitem 2573,1;\n"
-  - Id: 17013
-    AegisName: Malang_Woe_Encard_Box
-    Name: Malang Woe Encard Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "/*getgroupitem(IG_Malang_Woe_Encard_Box);*/ getitem 16740,1; getitem 16765,1;\n"
   - Id: 17018
     AegisName: Libra_Scroll2
     Name: Libra Scroll2
