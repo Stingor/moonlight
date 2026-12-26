@@ -1620,36 +1620,6 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 33
     Refineable: true
-  - Id: 1173
-    AegisName: Muramasa_C
-    Name: Muramasa
-    Type: Weapon
-    SubType: 2hSword
-    Attack: 204
-    Range: 1
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bCritical,30; bonus bAspdRate,8;\n"
-  - Id: 1174
-    AegisName: Executioner_C
-    Name: Executioner
-    Type: Weapon
-    SubType: 2hSword
-    Attack: 190
-    Range: 1
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bIgnoreDefRace,RC_DemiHuman; bonus bIgnoreDefRace,RC_PLAYER_HUMAN; bonus2 bAddRace,RC_DemiHuman,20; bonus2 bAddRace,RC_PLAYER_HUMAN,20; bonus2 bSubRace,RC_DemiHuman,-10; bonus2 bSubRace,RC_PLAYER_HUMAN,-10; bonus bAtkEle,Ele_Dark;\n"
   - Id: 1175
     AegisName: Altas_Weapon
     Name: Atlas Weapon [1]
@@ -1933,20 +1903,6 @@ Body:
     EquipLevelMin: 50
     Refineable: true
     Script: "if(readparam(bStr)>=95) { bonus bBaseAtk,20; }\n"
-  - Id: 1190
-    AegisName: Claymore_C
-    Name: Claymore
-    Type: Weapon
-    SubType: 2hSword
-    Attack: 220
-    Range: 1
-    Jobs:
-      Crusader: true
-      Knight: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddSize,Size_All,40;\n"
   - Id: 1191
     AegisName: Alca_Bringer
     Name: Alca Bringer
@@ -2005,36 +1961,6 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
-  - Id: 1194
-    AegisName: F_Executioner_C
-    Name: Executioner
-    Type: Weapon
-    SubType: 2hSword
-    Attack: 190
-    Range: 1
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Dark; bonus2 bAddRace,RC_DemiHuman,20; bonus2 bSubRace,RC_DemiHuman,-10; bonus bIgnoreDefRace,RC_DemiHuman; bonus2 bAddRace,RC_PLAYER_HUMAN,20; bonus2 bSubRace,RC_PLAYER_HUMAN,-10; bonus bIgnoreDefRace,RC_PLAYER_HUMAN;\n"
-  - Id: 1195
-    AegisName: E_Executioner_C
-    Name: Executioner
-    Type: Weapon
-    SubType: 2hSword
-    Attack: 190
-    Range: 1
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Dark;\n"
   - Id: 1196
     AegisName: Chrome_Twohand_Sword
     Name: Chrome Two-Handed Sword
@@ -3849,19 +3775,6 @@ Body:
     EquipLevelMin: 75
     Refineable: true
     Script: "bonus2 bAddRace,RC_DemiHuman,50; bonus2 bAddRace,RC_PLAYER_HUMAN,50; bonus bDef,3; bonus bFlee,5; bonus bFlee2,2;\n"
-  - Id: 1267
-    AegisName: Infiltrator_C
-    Name: Infiltrator
-    Type: Weapon
-    SubType: Katar
-    Attack: 189
-    Range: 1
-    Jobs:
-      Assassin: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus2 bAddRace,RC_DemiHuman,70; bonus2 bAddRace,RC_PLAYER_HUMAN,70; bonus bDef,3; bonus bFlee,5; bonus bFlee2,2; bonus bAspdRate,8;\n"
   - Id: 1268
     AegisName: Wild_Beast_Claw
     Name: Wild Beast Claw [1]
@@ -3950,32 +3863,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus2 bAddClass,Class_All,50;\n"
-  - Id: 1273
-    AegisName: Bloody_Roar_C
-    Name: Refined Bloody Roar
-    Type: Weapon
-    SubType: Katar
-    Attack: 148
-    Range: 1
-    Jobs:
-      Assassin: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bIgnoreDefRace,RC_DemiHuman; bonus bIgnoreDefRace,RC_PLAYER_HUMAN; bonus2 bHPRegenRate,3,5000;\n"
-  - Id: 1274
-    AegisName: Unholy_Touch_C
-    Name: Refined Unholy Touch
-    Type: Weapon
-    SubType: Katar
-    Attack: 179
-    Range: 1
-    Jobs:
-      Assassin: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Dark; bonus2 bAddEff,Eff_Curse,5000; bonus bUnbreakableWeapon;\n"
   - Id: 1275
     AegisName: Katar_Of_Cold_Icicle_
     Name: Katar of Frozen Icicle [3]
@@ -4151,19 +4038,6 @@ Body:
     EquipLevelMin: 50
     Refineable: true
     Script: "if(getskilllv(\"AS_KATAR\")==10) { bonus bHit,10; } bonus2 bSkillAtk,\"ASC_METEORASSAULT\",20;\n"
-  - Id: 1286
-    AegisName: Jamadhar_C
-    Name: Jamadhar
-    Type: Weapon
-    SubType: Katar
-    Attack: 200
-    Range: 1
-    Jobs:
-      Assassin: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bUnbreakableWeapon; bonus2 bAddSize,Size_All,40;\n"
   - Id: 1287
     AegisName: Durga
     Name: Durga [1]
@@ -4180,19 +4054,6 @@ Body:
     WeaponLevel: 3
     EquipLevelMin: 100
     Refineable: true
-  - Id: 1288
-    AegisName: Bloody_Fear_C
-    Name: Bloody Fear
-    Type: Weapon
-    SubType: Katar
-    Attack: 145
-    Range: 1
-    Jobs:
-      Assassin: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bIgnoreDefRace,RC_DemiHuman; bonus bIgnoreDefRace,RC_PLAYER_HUMAN; bonus2 bAddEff,Eff_Bleeding,100;\n"
   - Id: 1289
     AegisName: P_Katar1
     Name: Eden Katar I
@@ -4640,29 +4501,6 @@ Body:
     EquipLevelMin: 50
     Refineable: true
     Script: "if(readparam(bLuk)>=90) { bonus bBaseAtk,20; } if(readparam(bDex)>=90) { bonus bCritical,5; } if(readparam(bDex)>=90&&readparam(bLuk)>=90) { bonus2 bSkillAtk,\"MC_MAMMONITE\",15; }\n"
-  - Id: 1312
-    AegisName: Orcish_Axe_C
-    Name: Orcish Axe
-    Type: Weapon
-    SubType: 1hAxe
-    Attack: 110
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Novice: true
-      Rogue: true
-      SuperNovice: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddSize,Size_All,70;\n"
   - Id: 1313
     AegisName: Tourist_Axe
     Name: Tourist Axe
@@ -4687,42 +4525,6 @@ Body:
       Right_Hand: true
     WeaponLevel: 1
     Script: "bonus bStr,2;\n"
-  - Id: 1314
-    AegisName: F_Tomahawk_C
-    Name: Tomahawk
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 200
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Wind; skill \"ITM_TOMAHAWK\",1;\n"
-  - Id: 1315
-    AegisName: F_Right_Epsilon_C
-    Name: Light Epsilon
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 229
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Holy; bonus bStr,10; bonus2 bAddRace,RC_Demon,3; skill \"AL_HEAL\",3;\n"
   - Id: 1316
     AegisName: Adventure_Axe
     Name: Adventure Axe
@@ -5394,60 +5196,6 @@ Body:
     EquipLevelMin: 80
     Refineable: true
     Script: "bonus bAspdRate,-40; bonus bUseSPrate,100; if(readparam(bStr)>=95){ bonus bBaseAtk,340; bonus2 bAddEff,Eff_Stun,3000; bonus bBreakArmorRate,500; }\n"
-  - Id: 1372
-    AegisName: Right_Epsilon_C
-    Name: Light Epsilon
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 229
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Holy; skill \"AL_HEAL\",3; bonus2 bAddRace,RC_Demon,3; bonus bStr,10; bonus bSpeedRate,25; /*Gold PC Room: bonus bBaseAtk,10; bonus bMatk,10; */\n"
-  - Id: 1373
-    AegisName: Brood_Axe_C
-    Name: Refined Bloody Axe
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 205
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bStr,20; bonus bMatkRate,20; bonus bAspdRate,5;\n"
-  - Id: 1374
-    AegisName: Tomahawk_C
-    Name: Tomahawk
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 200
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Wind; skill \"ITM_TOMAHAWK\",1;\n"
   - Id: 1375
     AegisName: Berdysz
     Name: Berdysz [2]
@@ -5514,24 +5262,6 @@ Body:
     EquipLevelMin: 80
     Refineable: true
     Script: ".@r = getrefine(); bonus2 bSubSize,Size_Medium,10+.@r; bonus bAspdRate,.@r; bonus3 bAutoSpell,\"NPC_PULSESTRIKE\",5,20;\n"
-  - Id: 1378
-    AegisName: Great_Axe_C
-    Name: Refined Great Axe
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 215
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bStr,5; bonus bHit,20; bonus2 bSkillAtk,\"MC_MAMMONITE\",20; bonus2 bAddEff,Eff_Stun,2000;\n"
   - Id: 1379
     AegisName: BF_Two_Handed_Axe1
     Name: Valorous Insane Battle Axe
@@ -5720,60 +5450,6 @@ Body:
     EquipLevelMin: 50
     Refineable: true
     Script: "bonus2 bSkillAtk,\"WS_CARTTERMINATION\",15; if(readparam(bStr)>=95) { bonus bHit,10; bonus bAspdRate,3; }\n"
-  - Id: 1388
-    AegisName: Two_Handed_Axe_C
-    Name: Two-Handed Axe
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 220
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddSize,Size_All,40;\n"
-  - Id: 1389
-    AegisName: E_Tomahawk_C
-    Name: Tomahawk
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 200
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Wind;\n"
-  - Id: 1390
-    AegisName: E_Right_Epsilon_C
-    Name: Light Epsilon
-    Type: Weapon
-    SubType: 2hAxe
-    Attack: 229
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Holy; bonus bStr,10;\n"
   - Id: 1391
     AegisName: P_Two_Handed_Axe1
     Name: Eden Two-Handed Axe I
@@ -6302,22 +5978,6 @@ Body:
     EquipLevelMin: 4
     Refineable: true
     Script: "bonus bAtkEle,Ele_Wind; bonus bPerfectHitRate,25; bonus bHit,30;\n"
-  - Id: 1419
-    AegisName: Pole_Axe_C
-    Name: Pole Axe
-    Type: Weapon
-    SubType: 1hSpear
-    Weight: 4800
-    Attack: 195
-    Range: 3
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bStr,1; bonus bInt,2; bonus bDex,1;\n"
   - Id: 1420
     AegisName: Long_Horn
     Name: Long Horn [1]
@@ -6398,21 +6058,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus2 bAddClass,Class_All,50;\n"
-  - Id: 1424
-    AegisName: Skewer_C
-    Name: Refined Brocca
-    Type: Weapon
-    SubType: 1hSpear
-    Attack: 149
-    Range: 3
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bIgnoreDefClass,Class_Normal; bonus2 bAddSize,Size_Medium,20;\n"
   - Id: 1425
     AegisName: BF_Spear1
     Name: Assaulter Spear
@@ -6500,53 +6145,6 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     Script: "bonus bIgnoreDefRace,RC_Brute; bonus3 bAddMonsterDropItem,517,RC_Brute,1000; bonus3 bAutoSpell,\"LK_JOINTBEAT\",3,100;\n"
-  - Id: 1430
-    AegisName: Pike_C
-    Name: Pike
-    Type: Weapon
-    SubType: 1hSpear
-    Attack: 74
-    Range: 3
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 1
-    Script: "bonus2 bAddSize,Size_All,70;\n"
-  - Id: 1431
-    AegisName: F_Pole_Axe_C
-    Name: Pole Axe
-    Type: Weapon
-    SubType: 1hSpear
-    Weight: 4800
-    Attack: 195
-    Range: 3
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bStr,1; bonus bInt,2; bonus bDex,1;\n"
-  - Id: 1432
-    AegisName: E_Pole_Axe_C
-    Name: Pole Axe
-    Type: Weapon
-    SubType: 1hSpear
-    Weight: 4800
-    Attack: 195
-    Range: 3
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bStr,1; bonus bInt,2; bonus bDex,1;\n"
   - Id: 1433
     AegisName: Imperial_Spear
     Name: Imperial Spear [1]
@@ -7448,36 +7046,6 @@ Body:
     EquipLevelMin: 80
     Refineable: true
     Script: "bonus2 bAddRace,RC_DemiHuman,70; bonus2 bAddRace,RC_PLAYER_HUMAN,70; bonus2 bIgnoreDefRaceRate,RC_DemiHuman,25; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,25; bonus bUnbreakableWeapon; .@r = getrefine(); if(.@r>5) { bonus2 bAddRace,RC_DemiHuman,pow(min(14,.@r)-4,2); bonus2 bAddRace,RC_PLAYER_HUMAN,pow(min(14,.@r)-4,2); bonus2 bIgnoreDefRaceRate,RC_DemiHuman,5; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,5; } if(.@r>8) { if(BaseJob==Job_Knight) bonus4 bAutoSpellOnSkill,\"KN_PIERCE\",\"NPC_CRITICALWOUND\",2,200; else if(BaseJob==Job_Crusader) bonus3 bAutoSpell,\"PA_PRESSURE\",5,200; }\n"
-  - Id: 1487
-    AegisName: Lance_C
-    Name: Lance
-    Type: Weapon
-    SubType: 2hSpear
-    Attack: 220
-    Range: 3
-    Jobs:
-      Crusader: true
-      Knight: true
-      Swordman: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddSize,Size_All,50;\n"
-  - Id: 1488
-    AegisName: Ahlspiess_C
-    Name: Ahlspiess
-    Type: Weapon
-    SubType: 2hSpear
-    Attack: 135
-    Range: 3
-    Jobs:
-      Crusader: true
-      Knight: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Refineable: true
-    Script: "bonus bIgnoreDefClass,Class_Normal; bonus bIgnoreDefClass,Class_Boss; bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_PLAYER_HUMAN,10; bonus3 bAutoSpell,\"KN_PIERCE\",5,30;\n"
   - Id: 1489
     AegisName: Spearfish_
     Name: Marlin
@@ -8418,21 +7986,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus bAllStats,5;\n"
-  - Id: 1534
-    AegisName: Spanner_C
-    Name: Wrench
-    Type: Weapon
-    SubType: Mace
-    Attack: 150
-    Range: 1
-    Jobs:
-      Acolyte: true
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddEff,Eff_Blind,100; bonus2 bAddEff,Eff_Stun,100; bonus2 bAddEff,Eff_Poison,100; bonus2 bAddEff,Eff_Freeze,100;\n"
   - Id: 1535
     AegisName: Hollgrehenn_Hammer
     Name: Hollgrehenn's Hammer [1]
@@ -8487,21 +8040,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus2 bAddClass,Class_All,50;\n"
-  - Id: 1537
-    AegisName: Quadrille_C
-    Name: Refined Quadrille
-    Type: Weapon
-    SubType: Mace
-    Attack: 193
-    Range: 1
-    Jobs:
-      Acolyte: true
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus2 bAddRace,RC_DemiHuman,30; bonus2 bAddRace,RC_PLAYER_HUMAN,30; bonus2 bAddRace,RC_Demon,40; bonus2 bAddRace,RC_Undead,40;\n"
   - Id: 1538
     AegisName: Spike_
     Name: Spike [2]
@@ -8993,21 +8531,6 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 80
     Script: "bonus bInt,3; bonus3 bAutoSpell,\"AL_BLESSING\",3+(getskilllv(\"AL_BLESSING\")>3)*(getskilllv(\"AL_BLESSING\")-3),20;\n"
-  - Id: 1563
-    AegisName: Diary_Of_Great_Sage_C
-    Name: Sage's Diary
-    Type: Weapon
-    SubType: Book
-    Attack: 135
-    Range: 1
-    Jobs:
-      Priest: true
-      Sage: true
-      StarGladiator: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bMatk,140; bonus bAspdRate,5; /*Gold PC Room: bonus bBaseAtk,10; bonus bMatk,10;*/\n"
   - Id: 1564
     AegisName: Encyclopedia
     Name: Encyclopedia [2]
@@ -9069,21 +8592,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus bMatk,125; bonus2 bAddClass,Class_All,50;\n"
-  - Id: 1567
-    AegisName: Hardback_C
-    Name: Refined Hardcover Book
-    Type: Weapon
-    SubType: Book
-    Attack: 168
-    Range: 1
-    Jobs:
-      Priest: true
-      Sage: true
-      StarGladiator: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bMatk,100; bonus bStr,5; bonus bDex,2; bonus bMatkRate,20;\n"
   - Id: 1568
     AegisName: Book_Of_Billows_
     Name: Book of Billows [3]
@@ -9300,52 +8808,6 @@ Body:
     EquipLevelMin: 85
     Refineable: true
     Script: "bonus bMatkRate,15; bonus bStr,3; bonus bInt,3; bonus bLuk,-20; bonus2 bComaRace,RC_DemiHuman,100; bonus2 bComaRace,RC_PLAYER_HUMAN,100; bonus bAspdRate,getrefine(); if(BaseJob==Job_Sage) bonus3 bAutoSpell,\"NPC_HELLJUDGEMENT\",5,20;\n"
-  - Id: 1580
-    AegisName: Encyclopedia_C
-    Name: Giant Encyclopedia
-    Type: Weapon
-    SubType: Book
-    Attack: 145
-    Range: 1
-    Jobs:
-      Priest: true
-      Sage: true
-      StarGladiator: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bMatk,100; bonus bMatkRate,15; bonus bInt,3; bonus bDex,2; bonus bCritical,20+((readparam(bLuk)*2)/10); bonus2 bAddSize,Size_All,40;\n"
-  - Id: 1581
-    AegisName: F_Diary_Of_Great_Sage_C
-    Name: Diary Of Great Sage [2]
-    Type: Weapon
-    SubType: Book
-    Attack: 135
-    Range: 1
-    Slots: 2
-    Jobs:
-      Priest: true
-      Sage: true
-      StarGladiator: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bMatkRate,20; bonus bAspdRate,5;\n"
-  - Id: 1582
-    AegisName: E_Diary_Of_Great_Sage_C
-    Name: Diary Of Great Sage [2]
-    Type: Weapon
-    SubType: Book
-    Attack: 135
-    Range: 1
-    Slots: 2
-    Jobs:
-      Priest: true
-      Sage: true
-      StarGladiator: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
   - Id: 1583
     AegisName: P_Dic1
     Name: Eden Book I
@@ -10097,25 +9559,6 @@ Body:
     EquipLevelMin: 30
     Refineable: true
     Script: "bonus bMatk,120; bonus bInt,1;\n"
-  - Id: 1623
-    AegisName: Mighty_Staff_C
-    Name: Mighty Staff
-    Type: Weapon
-    SubType: Staff
-    Attack: 165
-    Range: 9
-    Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bMatk,120; bonus bStr,10; bonus bInt,4; bonus bMatkRate,20; bonus bSPDrainValue,-1;\n"
   - Id: 1624
     AegisName: Lich_Bone_Wand
     Name: Lich's Bone Wand [2]
@@ -10204,25 +9647,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus bMatk,120; bonus bInt,4; bonus bMatkRate,15; bonus2 bAddClass,Class_All,50;\n"
-  - Id: 1628
-    AegisName: Survival_Rod_C
-    Name: Refined Survivor's Rod
-    Type: Weapon
-    SubType: Staff
-    Attack: 71
-    Range: 9
-    Jobs:
-      Acolyte: true
-      Mage: true
-      Monk: true
-      Priest: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bMatk,145; bonus bDex,4; bonus bMatkRate,20; bonus bMaxHP,500;\n"
   - Id: 1629
     AegisName: Walking_Stick
     Name: Gentleman's Staff [1]
@@ -10409,27 +9833,6 @@ Body:
     EquipLevelMin: 70
     Refineable: true
     Script: "bonus bMatk,170; bonus bInt,3; bonus bDex,2; bonus bSPrecovRate,8; bonus5 bAutoSpell,\"NPC_WIDESOULDRAIN\",(getrefine()>9?3:1),5,BF_MAGIC,0;\n"
-  - Id: 1638
-    AegisName: Healing_Staff_C
-    Name: Staff Of Healing
-    Type: Weapon
-    SubType: Staff
-    Attack: 10
-    Range: 9
-    Jobs:
-      Acolyte: true
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Refineable: true
-    Trade:
-      Override: 100
-      NoDrop: true
-      NoTrade: true
-      NoGuildStorage: true
-    Script: "bonus bMatk,125; bonus bAtkEle,Ele_Holy; bonus bMatkRate,15; bonus bHealPower,(getrefine()*3/2);\n"
   - Id: 1639
     AegisName: N_Rod
     Name: Novice Rod [3]
@@ -10734,21 +10137,6 @@ Body:
       Right_Hand: true
     WeaponLevel: 1
     Script: "bonus bMatkRate,15; bonus bInt,2; bonus bAgi,1;\n"
-  - Id: 1653
-    AegisName: Staff_Of_Healing_C
-    Name: Staff of Healing
-    Type: Weapon
-    SubType: Staff
-    Attack: 10
-    Range: 9
-    Jobs:
-      Acolyte: true
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bMatk,100; bonus bAtkEle,Ele_Holy; bonus bHealPower,18;\n"
   - Id: 1654
     AegisName: Mental_Stick
     Name: Mental Stick [1]
@@ -12041,36 +11429,6 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 77
     Refineable: true
-  - Id: 1728
-    AegisName: Balistar_C
-    Name: Ballista
-    Type: Weapon
-    SubType: Bow
-    Attack: 194
-    Range: 5
-    Jobs:
-      BardDancer: true
-      Hunter: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bLongAtkRate,20;\n"
-  - Id: 1729
-    AegisName: Bow_Of_Rudra_C
-    Name: Rudra Bow
-    Type: Weapon
-    SubType: Bow
-    Attack: 185
-    Range: 5
-    Jobs:
-      Archer: true
-      BardDancer: true
-      Hunter: true
-      Rogue: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Holy; bonus bInt,5; bonus2 bResEff,Eff_Poison,5000; bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Confusion,5000; bonus2 bResEff,Eff_Blind,5000; skill \"AL_CURE\",1; skill \"AL_HEAL\",1; bonus2 bAddRace,RC_Undead,20; bonus2 bAddRace,RC_Demon,20;\n"
   - Id: 1730
     AegisName: Burning_Bow
     Name: Burning Bow [1]
@@ -12749,20 +12107,6 @@ Body:
     EquipLevelMin: 36
     Refineable: true
     Script: "bonus bAspdRate,12;\n"
-  - Id: 1817
-    AegisName: Kaiser_Knuckle_C
-    Name: Kaiser Knuckle
-    Type: Weapon
-    SubType: Knuckle
-    Attack: 159
-    Range: 1
-    Jobs:
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Wind; bonus2 bAddRace,RC_Undead,5; bonus2 bAddEle,Ele_Water,10; bonus2 bAddEle,Ele_Earth,10; bonus2 bAddEle,Ele_Fire,10; bonus2 bAddEle,Ele_Wind,10; bonus bAspdRate,5;\n"
   - Id: 1818
     AegisName: Magma_Fist
     Name: Magma Fist [3]
@@ -12948,20 +12292,6 @@ Body:
       Right_Hand: true
     WeaponLevel: 4
     Script: "bonus bInt,2; bonus2 bSkillAtk,\"MO_FINGEROFFENSIVE\",25;\n"
-  - Id: 1829
-    AegisName: Fist_C
-    Name: Fist
-    Type: Weapon
-    SubType: Knuckle
-    Attack: 150
-    Range: 1
-    Jobs:
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddSize,Size_All,40;\n"
   - Id: 1830
     AegisName: Sura_Rampage
     Name: Sura Rampage [1]
@@ -13735,20 +13065,6 @@ Body:
       Right_Hand: true
     WeaponLevel: 4
     Script: "bonus bAspdRate,100; bonus bHPrecovRate,-100; bonus2 bHPLossRate,50,5000; bonus bDex,-readparam(bDex);\n"
-  - Id: 1929
-    AegisName: Guitar_C
-    Name: Guitar
-    Type: Weapon
-    SubType: Musical
-    Attack: 177
-    Range: 1
-    Jobs:
-      BardDancer: true
-    Gender: Male
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddSize,Size_All,40;\n"
   - Id: 1930
     AegisName: Green_Whistle
     Name: Green Whistle [1]
@@ -14559,20 +13875,6 @@ Body:
       Right_Hand: true
     WeaponLevel: 4
     Script: "bonus bDex,2; bonus2 bSkillAtk,\"DC_THROWARROW\",25;\n"
-  - Id: 1983
-    AegisName: Rante_C
-    Name: Rante Whip
-    Type: Weapon
-    SubType: Whip
-    Attack: 170
-    Range: 2
-    Jobs:
-      BardDancer: true
-    Gender: Female
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddSize,Size_All,40;\n"
   - Id: 1984
     AegisName: Stem_Whip
     Name: Stem Whip [1]
@@ -15955,151 +15257,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus bAllStats,5;\n"
-  - Id: 13021
-    AegisName: Combat_Knife_C
-    Name: Combat Knife
-    Type: Weapon
-    SubType: Dagger
-    Attack: 129
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bIgnoreDefRace,RC_DemiHuman; bonus bIgnoreDefRace,RC_PLAYER_HUMAN; bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_PLAYER_HUMAN,10; bonus2 bSubRace,RC_Demon,-10; bonus bMaxSPrate,10; bonus bSPDrainValue,3; /*Gold PC Room: bonus bBaseAtk,10; bonus bMatk,10;*/\n"
-  - Id: 13022
-    AegisName: Counter_Dagger_C
-    Name: Dagger of Counter
-    Type: Weapon
-    SubType: Dagger
-    Attack: 209
-    Range: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bCriticalRate,90; /*Gold PC Room: bonus bBaseAtk,10; bonus bMatk,10;*/\n"
-  - Id: 13023
-    AegisName: Asura_C
-    Name: Ashura
-    Type: Weapon
-    SubType: Dagger
-    Attack: 120
-    Range: 1
-    Jobs:
-      Ninja: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 1
-    Script: "bonus bMatk,98; /*Gold PC Room: bonus bBaseAtk,10; bonus bMatk,10; */\n"
-  - Id: 13024
-    AegisName: Sword_Breaker_C
-    Name: Refined Swordbreaker
-    Type: Weapon
-    SubType: Dagger
-    Attack: 105
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bBreakWeaponRate,500;\n"
-  - Id: 13025
-    AegisName: Mail_Breaker_C
-    Name: Refined Mailbreaker
-    Type: Weapon
-    SubType: Dagger
-    Attack: 105
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bBreakArmorRate,500;\n"
-  - Id: 13026
-    AegisName: Moonlight_Sword_C
-    Name: Moonlight Dagger
-    Type: Weapon
-    SubType: Dagger
-    Attack: 85
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bMaxSPrate,10; bonus bSPDrainValue,3;\n"
   - Id: 13027
     AegisName: Scalpel
     Name: Scalpel [3]
@@ -16682,35 +15839,6 @@ Body:
     EquipLevelMin: 50
     Refineable: true
     Script: "autobonus \"{ bonus2 bAddClass,Class_All,10; }\",5,5000,BF_WEAPON|BF_SHORT,\"{ specialeffect2 EF_POTION_BERSERK; }\";\n"
-  - Id: 13048
-    AegisName: Damascus_C
-    Name: Damascus
-    Type: Weapon
-    SubType: Dagger
-    Attack: 153
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddSize,Size_All,40;\n"
   - Id: 13049
     AegisName: Lacma
     Name: Lacma [1]
@@ -16866,186 +15994,6 @@ Body:
       Right_Hand: true
     WeaponLevel: 1
     Script: "bonus bAgi,2;\n"
-  - Id: 13053
-    AegisName: F_Moonlight_Sword_C
-    Name: Moonlight Sword
-    Type: Weapon
-    SubType: Dagger
-    Attack: 85
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: |
-      bonus bSPDrainValue,3;
-      bonus bMaxSPrate,10;
-  - Id: 13054
-    AegisName: F_Combat_Knife_C
-    Name: Combat Knife
-    Type: Weapon
-    SubType: Dagger
-    Attack: 129
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: |
-      bonus bIgnoreDefRace,RC_DemiHuman;
-      bonus bIgnoreDefRace,RC_Player_Human;
-      bonus2 bSubRace,RC_DemiHuman,10;
-      bonus2 bSubRace,RC_Player_Human,10;
-      bonus bSPDrainValue,3;
-      bonus bMaxSPrate,10;
-  - Id: 13055
-    AegisName: F_Asura_C
-    Name: Asura
-    Type: Weapon
-    SubType: Dagger
-    Attack: 120
-    Range: 1
-    Jobs:
-      Ninja: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 1
-    Script: |
-      bonus bMatkRate,15;
-  - Id: 13056
-    AegisName: F_Counter_Dagger_C
-    Name: Counter Dagger
-    Type: Weapon
-    SubType: Dagger
-    Attack: 209
-    Range: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: |
-      bonus bCritical,90;
-  - Id: 13057
-    AegisName: E_Moonlight_Sword_C
-    Name: Moonlight Sword
-    Type: Weapon
-    SubType: Dagger
-    Attack: 85
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-  - Id: 13058
-    AegisName: E_Combat_Knife_C
-    Name: Combat Knife
-    Type: Weapon
-    SubType: Dagger
-    Attack: 129
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Archer: true
-      Assassin: true
-      BardDancer: true
-      Blacksmith: true
-      Crusader: true
-      Hunter: true
-      Knight: true
-      Mage: true
-      Merchant: true
-      Ninja: true
-      Rogue: true
-      Sage: true
-      SoulLinker: true
-      Swordman: true
-      Thief: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-  - Id: 13059
-    AegisName: E_Asura_C
-    Name: Asura
-    Type: Weapon
-    SubType: Dagger
-    Attack: 120
-    Range: 1
-    Jobs:
-      Ninja: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 1
-  - Id: 13060
-    AegisName: E_Counter_Dagger_C
-    Name: Counter Dagger
-    Type: Weapon
-    SubType: Dagger
-    Attack: 209
-    Range: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
   - Id: 13061
     AegisName: Black_Wing
     Name: Black Wing [1]
@@ -18012,19 +16960,6 @@ Body:
     EquipLevelMin: 80
     Refineable: true
     Script: "bonus bDex,2; bonus bHit,-10; bonus2 bAddRace,RC_DemiHuman,55; bonus2 bAddRace,RC_PLAYER_HUMAN,55; bonus2 bIgnoreDefRaceRate,RC_DemiHuman,20; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,20; autobonus \"{ bonus bAspdRate,100; }\",10,3000,BF_WEAPON,\"{ specialeffect2 EF_POTION_BERSERK; }\"; bonus bUnbreakableWeapon;\n"
-  - Id: 13109
-    AegisName: Wasteland_Outlaw_C
-    Name: Wasteland Outlaw
-    Type: Weapon
-    SubType: Revolver
-    Attack: 100
-    Range: 7
-    Jobs:
-      Gunslinger: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bHit,readparam(bAgi)/10; bonus bAspdRate,readparam(bAgi)/14; bonus2 bAddClass,Class_All,40;\n"
   - Id: 13110
     AegisName: Krieger_Pistol1
     Name: Glorious Pistol
@@ -18753,19 +17688,6 @@ Body:
     EquipLevelMin: 80
     Refineable: true
     Script: "bonus bDex,2; bonus bSplashRange,1; bonus2 bAddRace,RC_DemiHuman,55; bonus2 bAddRace,RC_PLAYER_HUMAN,55; bonus2 bIgnoreDefRaceRate,RC_DemiHuman,20; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,20; autobonus \"{ bonus bBaseAtk,300; bonus2 bHPLossRate,120,1000; }\",30,9000,BF_WEAPON,\"{ specialeffect2 EF_BASH3D; }\"; bonus bUnbreakableWeapon;\n"
-  - Id: 13175
-    AegisName: Lever_Action_Rifle_C
-    Name: Lever Action Rifle
-    Type: Weapon
-    SubType: Rifle
-    Attack: 170
-    Range: 9
-    Jobs:
-      Gunslinger: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bHit,20; bonus bCritical,50; bonus bAspdRate,-5; bonus2 bAddClass,Class_All,40;\n"
   - Id: 13176
     AegisName: Krieger_Rifle1
     Name: Glorious Rifle
@@ -19254,19 +18176,6 @@ Body:
       Both_Hand: true
     WeaponLevel: 4
     Script: "bonus bUnbreakableWeapon; bonus bAtkEle,Ele_Fire; bonus bDex,2;\n"
-  - Id: 13309
-    AegisName: Huuma_Giant_Wheel_C
-    Name: Huuma Giant Wheel Shuriken
-    Type: Weapon
-    SubType: Huuma
-    Attack: 99
-    Range: 1
-    Jobs:
-      Ninja: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus2 bAddSize,Size_All,80;\n"
   - Id: 13310
     AegisName: P_Huuma_Shuriken1
     Name: P.Huuma Suriken I
@@ -19583,69 +18492,6 @@ Body:
     EquipLevelMin: 40
     Refineable: true
     Script: "skill \"SM_BASH\",5; bonus bStr,2; bonus bDef,1;\n"
-  - Id: 13401
-    AegisName: Excalibur_C
-    Name: Excalibur
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 199
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bInt,10; bonus bLuk,10; bonus bAtkEle,Ele_Holy;\n"
-  - Id: 13402
-    AegisName: Cutlas_C
-    Name: Cutlus
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 185
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "skill \"SM_BASH\",5; bonus bStr,2; bonus bDef,1;\n"
-  - Id: 13403
-    AegisName: Solar_Sword_C
-    Name: Solar Sword
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 120
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Fire; bonus2 bSPLossRate,15,10; bonus2 bHPDrainRate,1000,1;\n"
   - Id: 13404
     AegisName: Platinum_Shotel
     Name: Platinum Shotel [1]
@@ -19735,69 +18581,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus2 bAddClass,Class_All,50;\n"
-  - Id: 13407
-    AegisName: Nagan_C
-    Name: Refined Nagan
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 148
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "skill \"TF_DOUBLE\",5; bonus bDoubleRate,25; bonus2 bAddRace,RC_DemiHuman,40; bonus2 bAddRace,RC_PLAYER_HUMAN,40;\n"
-  - Id: 13408
-    AegisName: Fire_Brand_C
-    Name: Refined Fireblend
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 120
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Fire; bonus bInt,2; skill \"MG_FIREBOLT\",5; bonus3 bAutoSpell,\"MG_FIREBOLT\",5,100;\n"
-  - Id: 13409
-    AegisName: Immaterial_Sword_C
-    Name: Refined Immaterial Sword
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 160
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Ghost; bonus3 bSPVanishRate,80,45,BF_WEAPON|BF_MAGIC|BF_MISC; bonus bUnbreakableWeapon;\n"
   - Id: 13410
     AegisName: BF_Sword1
     Name: Valorous Gladiator Blade
@@ -20090,20 +18873,6 @@ Body:
     EquipLevelMin: 50
     Refineable: true
     Script: "autobonus \"{ bonus2 bSkillAtk,\\\"KN_BOWLINGBASH\\\",20; bonus2 bSkillAtk,\\\"SM_BASH\\\",20; }\",5,15000,BF_WEAPON,\"{ specialeffect2 EF_ENHANCE; }\";\n"
-  - Id: 13422
-    AegisName: Flamberge_C
-    Name: Flamberge
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 185
-    Range: 1
-    Jobs:
-      Crusader: true
-      Knight: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus bUnbreakableWeapon; bonus2 bAddSize,Size_All,40;\n"
   - Id: 13423
     AegisName: P_Sabre1
     Name: Eden Sabre I
@@ -20180,48 +18949,6 @@ Body:
       Right_Hand: true
     WeaponLevel: 1
     Script: "bonus bStr,1; bonus bDex,1;\n"
-  - Id: 13426
-    AegisName: F_Cutlas_C
-    Name: Cutlus
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 185
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bStr,2;\n"
-  - Id: 13427
-    AegisName: F_Solar_Sword_C
-    Name: Solar Sword
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 120
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Fire;\n"
   - Id: 13428
     AegisName: Priest_Sword
     Name: Priest Sword [3]
@@ -20246,48 +18973,6 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 50
     Refineable: true
-  - Id: 13429
-    AegisName: E_Cutlas_C
-    Name: Cutlus
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 185
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bStr,2;\n"
-  - Id: 13430
-    AegisName: E_Solar_Sword_C
-    Name: Solar Sword
-    Type: Weapon
-    SubType: 1hSword
-    Attack: 120
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Assassin: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Rogue: true
-      Swordman: true
-      Thief: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Fire;\n"
   - Id: 13431
     AegisName: Chrome_Sword
     Name: Chrome Sword
@@ -20926,21 +19611,6 @@ Body:
     EquipLevelMin: 50
     Refineable: true
     Script: "bonus bMaxHP,200; bonus2 bSkillAtk,\"AM_ACIDTERROR\",20; bonus2 bSkillAtk,\"AM_DEMONSTRATION\",20; bonus2 bAddMonsterDropItem,501,50; bonus2 bAddMonsterDropItem,502,20; bonus2 bAddMonsterDropItem,503,20; bonus2 bAddMonsterDropItem,504,20; bonus2 bAddMonsterDropItem,505,10; if(readparam(bStr)>=95) bonus2 bAddEff,Eff_Stun,500;\n"
-  - Id: 16002
-    AegisName: Stunner_C
-    Name: Stunner
-    Type: Weapon
-    SubType: Mace
-    Attack: 175
-    Range: 1
-    Jobs:
-      Acolyte: true
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-    Script: "bonus2 bAddEff,Eff_Stun,1000; bonus2 bAddSize,Size_All,40;\n"
   - Id: 16003
     AegisName: Carga_Mace
     Name: Carga Mace [2]
@@ -21041,53 +19711,6 @@ Body:
       Right_Hand: true
     WeaponLevel: 1
     Script: "bonus bInt,1; bonus bAgi,1;\n"
-  - Id: 16007
-    AegisName: Mjolnir_C
-    Name: Mjolnir
-    Type: Weapon
-    SubType: Mace
-    Attack: 250
-    Range: 1
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 4
-    EquipLevelMin: 95
-    Script: "bonus bAtkEle,Ele_Wind; bonus bStr,15; bonus bDex,40;\n"
-  - Id: 16008
-    AegisName: F_Spanner_C
-    Name: Spanner
-    Type: Weapon
-    SubType: Mace
-    Attack: 150
-    Range: 1
-    Jobs:
-      Acolyte: true
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
-  - Id: 16009
-    AegisName: E_Spanner_C
-    Name: Spanner
-    Type: Weapon
-    SubType: Mace
-    Attack: 150
-    Range: 1
-    Jobs:
-      Acolyte: true
-      Monk: true
-      Priest: true
-    Locations:
-      Right_Hand: true
-    WeaponLevel: 3
   - Id: 16010
     AegisName: Red_Ether_Bag
     Name: Red Ether Bag [1]
@@ -22057,55 +20680,6 @@ Body:
     EquipLevelMin: 170
     Refineable: true
     Script: ".@r = getrefine(); bonus bUnbreakableWeapon; bonus bBaseAtk,4*.@r; bonus bVariableCastrate,-10; if (.@r>=9) { bonus2 bSkillAtk,\"MO_FINGEROFFENSIVE\",50; bonus2 bSkillAtk,\"MO_INVESTIGATE\",50; } if (getallrefine() >= 22) bonus2 bAddClass,Class_All,10;\n"
-  - Id: 18100
-    AegisName: Shooting_Star_C
-    Name: Shooting Star
-    Type: Weapon
-    SubType: Bow
-    Attack: 190
-    Range: 5
-    Jobs:
-      BardDancer: true
-      Hunter: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Refineable: true
-    Script: "bonus bLongAtkRate,20;\n"
-  - Id: 18101
-    AegisName: F_Bow_Of_Rudra_C
-    Name: Rudra Bow
-    Type: Weapon
-    SubType: Bow
-    Attack: 185
-    Range: 5
-    Jobs:
-      Archer: true
-      BardDancer: true
-      Hunter: true
-      Rogue: true
-      Thief: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Holy; bonus bInt,5; skill \"AL_CURE\",1; skill \"AL_HEAL\",1; bonus2 bResEff,Eff_Poison,5000; bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Confusion,5000; bonus2 bResEff,Eff_Blind,5000;\n"
-  - Id: 18102
-    AegisName: E_Bow_Of_Rudra_C
-    Name: Rudra Bow
-    Type: Weapon
-    SubType: Bow
-    Attack: 185
-    Range: 5
-    Jobs:
-      Archer: true
-      BardDancer: true
-      Hunter: true
-      Rogue: true
-      Thief: true
-    Locations:
-      Both_Hand: true
-    WeaponLevel: 4
-    Script: "bonus bAtkEle,Ele_Holy; bonus bInt,5; skill \"AL_CURE\",1; skill \"AL_HEAL\",1; bonus2 bResEff,Eff_Poison,5000; bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Confusion,5000; bonus2 bResEff,Eff_Blind,5000;\n"
   - Id: 18103
     AegisName: Mystic_Bow
     Name: Mystic Bow

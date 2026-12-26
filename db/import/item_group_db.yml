@@ -11857,66 +11857,6 @@ Body:
           - Index: 2
             Item: Egrade_Coin
             Rate: 200
-  - Group: LUCKY_EGG_C
-    SubGroups:
-      - SubGroup: 1
-        List:
-          - Index: 0
-            Item: Sealed_Mistress_Card
-            Rate: 1
-            Announced: true
-          - Index: 1
-            Item: Magic_Card_Album
-            Rate: 50
-            Announced: true
-          - Index: 2
-            Item: White_Slim_Pot_Box2
-            Rate: 1500
-          - Index: 3
-            Item: Poison_Bottle_Box2
-            Rate: 1500
-          - Index: 4
-            Item: Blue_Herb_Box2
-            Rate: 1500
-          - Index: 5
-            Item: Chung_E_Pet_Coupon
-            Rate: 1200
-          - Index: 6
-            Item: Succu_Pet_Coupon
-            Rate: 1200
-          - Index: 7
-            Item: Imp_Pet_Coupon
-            Rate: 1200
-          - Index: 8
-            Item: Guarantee_Weapon_5Up
-            Rate: 200
-          - Index: 9
-            Item: Guarantee_Armor_5Up
-            Rate: 200
-          - Index: 10
-            Item: Crown_
-            Rate: 290
-          - Index: 11
-            Item: Sharp_Gear_
-            Rate: 250
-          - Index: 12
-            Item: Ribbon_Of_Bride
-            Rate: 50
-            Announced: true
-          - Index: 13
-            Item: Odins_Blessing
-            Rate: 599
-          - Index: 14
-            Item: Archangel_Wing
-            Rate: 50
-            Announced: true
-          - Index: 15
-            Item: Elven_Ears_
-            Rate: 10
-            Announced: true
-          - Index: 16
-            Item: Rabbit_Earplug
-            Rate: 200
   - Group: LUCKY_EGG_C10
     SubGroups:
       - SubGroup: 1
@@ -20351,9 +20291,6 @@ Body:
     SubGroups:
       - SubGroup: 1
         List:
-          - Index: 0
-            Item: F_Token_Of_Siegfried
-            Rate: 1
           - Index: 1
             Item: E_Token_Of_Siegfried
             Rate: 1

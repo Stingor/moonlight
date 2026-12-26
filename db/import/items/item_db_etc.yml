@@ -3394,47 +3394,6 @@ Body:
     Weight: 10
     Flags:
       BuyingStore: true
-  - Id: 6286
-    AegisName: F_Max_Weight_Up_Scroll
-    Name: F Max Weight Up Scroll
-    Weight: 10
-  - Id: 6287
-    AegisName: F_Clothing_Dye_Coupon
-    Name: Omni Clothing Dye
-  - Id: 6288
-    AegisName: F_Happy_Box
-    Name: F Happy Box
-    Buy: 10
-  - Id: 6289
-    AegisName: F_Mysterious_Dyestuff
-    Name: F Mysterious Dyestuff
-    Weight: 10
-  - Id: 6290
-    AegisName: F_New_Style_Coupon
-    Name: F New Style Coupon
-    Weight: 10
-  - Id: 6291
-    AegisName: F_Enriched_Elunium
-    Name: F Enriched Elunium
-    Buy: 2
-    Weight: 10
-  - Id: 6292
-    AegisName: F_Enriched_Oridecon
-    Name: F Enriched Oridecon
-    Buy: 2
-    Weight: 10
-  - Id: 6293
-    AegisName: F_Token_Of_Siegfried
-    Name: F Token Of Siegfried
-    Buy: 2
-    Weight: 10
-  - Id: 6294
-    AegisName: F_Marriage_Covenant
-    Name: F Marriage Covenant
-    Weight: 10
-  - Id: 6295
-    AegisName: F_Clothing_Dye_Coupon2
-    Name: F Clothing Dye Coupon2
   - Id: 6296
     AegisName: RF_Taining_Notice
     Name: Training Notice

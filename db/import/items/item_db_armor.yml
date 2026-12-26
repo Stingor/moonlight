@@ -649,20 +649,6 @@ Body:
       Left_Hand: true
     View: 2
     Script: "bonus bAgi,2; bonus2 bSubEle,Ele_Neutral,10; bonus3 bAutoSpellWhenHit,\"PR_KYRIE\",10,10; bonus bMdef,1;\n"
-  - Id: 2137
-    AegisName: Valkyrjas_Shield_C
-    Name: Neo Valkyrja's Shield
-    Type: Armor
-    Defense: 5
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Left_Hand: true
-    EquipLevelMin: 95
-    View: 4
-    Script: "bonus2 bSubEle,Ele_Water,20; bonus2 bSubEle,Ele_Fire,20; bonus2 bSubEle,Ele_Dark,20; bonus2 bSubEle,Ele_Undead,20; bonus bMdef,5;\n"
   - Id: 2138
     AegisName: Bradium_Shield
     Name: Bradium Shield [1]
@@ -869,15 +855,6 @@ Body:
     Refineable: true
     View: 3
     Script: "bonus bMaxHPrate,3;\n"
-  - Id: 2152
-    AegisName: Anti_Demon_Shield_C
-    Name: Anti-Demon Shield
-    Type: Armor
-    Defense: 8
-    Locations:
-      Left_Hand: true
-    View: 3
-    Script: "bonus2 bSubRace,RC_DemiHuman,25; bonus2 bSubRace,RC_PLAYER_HUMAN,25; bonus2 bSubRace,RC_Demon,25; bonus bMaxHP,400;\n"
   - Id: 2153
     AegisName: Imperial_Guard
     Name: Imperial Guard [1]
@@ -5062,15 +5039,6 @@ Body:
       Shoes: true
     Refineable: true
     Script: "bonus bMaxHPrate,3;\n"
-  - Id: 2462
-    AegisName: Sleipnir_C
-    Name: Sleipnir
-    Type: Armor
-    Defense: 6
-    Locations:
-      Shoes: true
-    EquipLevelMin: 94
-    Script: "bonus bMdef,10; bonus bMaxHPrate,20; bonus bMaxSPrate,20; bonus bSPrecovRate,15; bonus bSpeedRate,25;\n"
   - Id: 2463
     AegisName: Feral_Boots
     Name: Feral Boots
@@ -6085,19 +6053,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "bonus2 bSubEle,Ele_Neutral,17; bonus bFlee,17;\n"
-  - Id: 2535
-    AegisName: Cloak_Of_Survival_C
-    Name: Cloak Of Survival
-    Type: Armor
-    Defense: 5
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Garment: true
-    Script: "bonus bVit,10; bonus bMdef,10;\n"
   - Id: 2536
     AegisName: Skin_Of_Ventus
     Name: Skin of Ventus [1]
@@ -6293,19 +6248,6 @@ Body:
       Garment: true
     Refineable: true
     Script: "bonus bDex,2; bonus bFlee,10; bonus2 bSubEle,Ele_Neutral,10; bonus bMdef,1;\n"
-  - Id: 2548
-    AegisName: Muffler_C
-    Name: Neo Muffler
-    Type: Armor
-    Defense: 5
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Garment: true
-    EquipLevelMin: 95
-    Script: "bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_PLAYER_HUMAN,10; bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,5; bonus2 bSubEle,Ele_Fire,5; bonus2 bSubEle,Ele_Holy,5; bonus2 bSubEle,Ele_Dark,5;\n"
   - Id: 2549
     AegisName: Krieger_Muffler1
     Name: Glorious Muffler
@@ -8008,161 +7950,6 @@ Body:
       Both_Accessory: true
     EquipLevelMin: 20
     Script: "bonus2 bSubDefEle,Ele_Earth,5;\n"
-  - Id: 2686
-    AegisName: Elven_Ears_C
-    Name: Elven Ears
-    Type: Armor
-    Defense: 2
-    Locations:
-      Head_Mid: true
-    View: 73
-    Script: "bonus bInt,1;\n"
-  - Id: 2687
-    AegisName: Steel_Flower_C
-    Name: Steel Flower
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Low: true
-    View: 56
-    Script: "bonus2 bSubRace,RC_Plant,3; bonus3 bAutoSpellWhenHit,\"PR_STRECOVERY\",1,30;\n"
-  - Id: 2688
-    AegisName: Critical_Ring_C
-    Name: Critical Ring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bCriticalRate,10;\n"
-  - Id: 2689
-    AegisName: Earring_C
-    Name: Earring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bInt,3;\n"
-  - Id: 2690
-    AegisName: Ring_C
-    Name: Ring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bStr,4;\n"
-  - Id: 2691
-    AegisName: Necklace_C
-    Name: Necklace
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bVit,4;\n"
-  - Id: 2692
-    AegisName: Glove_C
-    Name: Glove
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bDex,4;\n"
-  - Id: 2693
-    AegisName: Brooch_C
-    Name: Brooch
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bAgi,4; /*Gold PC Room bonus bAllStats,1;*/\n"
-  - Id: 2694
-    AegisName: Rosary_C
-    Name: Rosary
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bMdef,5; bonus bLuk,4;\n"
-  - Id: 2695
-    AegisName: Safety_Ring_C
-    Name: Safety Ring
-    Type: Armor
-    Defense: 5
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bMdef,5; bonus bDef,5; /*Gold PC Room bonus bAllStats,1;*/\n"
-  - Id: 2696
-    AegisName: Vesper_Core01_C
-    Name: Vesper Core 01
-    Type: Armor
-    Defense: 1
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bMdef,3; bonus bInt,2; bonus bMaxSPrate,5;\n"
-  - Id: 2697
-    AegisName: Vesper_Core02_C
-    Name: Vesper Core 02
-    Type: Armor
-    Defense: 1
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bMdef,3; bonus bStr,3; bonus bBaseAtk,10;\n"
-  - Id: 2698
-    AegisName: Vesper_Core03_C
-    Name: Vesper Core 03
-    Type: Armor
-    Defense: 1
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bMdef,3; bonus bAgi,3; bonus bFlee,5;\n"
-  - Id: 2699
-    AegisName: Vesper_Core04_C
-    Name: Vesper Core 04
-    Type: Armor
-    Defense: 1
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bMdef,3; bonus bDex,3; bonus bHit,10;\n"
   - Id: 2700
     AegisName: Red_Silk_Seal
     Name: Red Silk Seal
@@ -8284,24 +8071,6 @@ Body:
     Locations:
       Both_Accessory: true
     Script: "bonus2 bAddClass,Class_All,5; bonus bMatkRate,5;\n"
-  - Id: 2710
-    AegisName: Bloody_Iron_Ball_C
-    Name: Bloody Iron Ball
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bBaseAtk,30;\n"
-  - Id: 2711
-    AegisName: Spiritual_Ring_C
-    Name: Spiritual Ring
-    Type: Armor
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bInt,2; bonus bDex,2;\n"
   - Id: 2712
     AegisName: Ragnarok_Limited_Ed
     Name: Ragnarok Limited Edition
@@ -8902,18 +8671,6 @@ Body:
       NoTrade: true
       NoGuildStorage: true
     Script: "if(BaseLevel<80) { bonus bMaxHP,400; bonus bMaxSP,200; }\n"
-  - Id: 2752
-    AegisName: Praxinus_C
-    Name: Praccsinos
-    Type: Armor
-    Locations:
-      Both_Accessory: true
-    Trade:
-      Override: 100
-      NoDrop: true
-      NoTrade: true
-      NoGuildStorage: true
-    Script: "bonus2 bAddClass,Class_All,5; bonus bMatkrate,5;\n"
   - Id: 2753
     AegisName: Beholder_Ring
     Name: Beholder Ring
@@ -8984,18 +8741,6 @@ Body:
     Locations:
       Both_Accessory: true
     Script: "bonus2 bExpAddRace,RC_Dragon,15;\n"
-  - Id: 2763
-    AegisName: Skul_Ring_C
-    Name: Neo Skull Ring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    EquipLevelMin: 95
-    Script: "bonus2 bAddClass,Class_All,5; bonus bMatkrate,5; bonus bMaxHPrate,5; skill \"MG_SIGHT\",1;\n"
   - Id: 2764
     AegisName: Small_Fishing_Rod
     Name: Small Fishing Rod
@@ -9713,24 +9458,6 @@ Body:
       Both_Accessory: true
     EquipLevelMin: 10
     Script: "skill \"BS_GREED\",1;\n"
-  - Id: 2830
-    AegisName: Magingiorde_C
-    Name: Megingjard
-    Type: Armor
-    Defense: 2
-    Locations:
-      Both_Accessory: true
-    EquipLevelMin: 94
-    Script: "bonus bStr,40; bonus bMdef,7;\n"
-  - Id: 2831
-    AegisName: Brysinggamen_C
-    Name: Brisingamen
-    Type: Armor
-    Defense: 1
-    Locations:
-      Both_Accessory: true
-    EquipLevelMin: 94
-    Script: "bonus bStr,6; bonus bInt,6; bonus bVit,6; bonus bAgi,6; bonus bLuk,10; bonus bMdef,5;\n"
   - Id: 2832
     AegisName: Freyja_Ring
     Name: Freyja's Ring
@@ -9747,80 +9474,6 @@ Body:
     Locations:
       Both_Accessory: true
     Script: "bonus bAllStats,1; skill \"ALL_ODINS_RECALL\",1;\n"
-  - Id: 2834
-    AegisName: F_All_In_One_Ring
-    Name: All In One Ring
-    Type: Armor
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bAllStats,1; bonus bNoCastCancel; bonus bVariableCastrate,10; skill \"AL_HEAL\",1; skill \"AL_TELEPORT\",1;\n"
-  - Id: 2835
-    AegisName: F_Critical_Ring_C
-    Name: Critical Ring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bCritical,10;\n"
-  - Id: 2836
-    AegisName: F_Glove_C
-    Name: Glove
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bDex,4;\n"
-  - Id: 2837
-    AegisName: F_Safety_Ring_C
-    Name: Safety Ring
-    Type: Armor
-    Defense: 5
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bMdef,5;\n"
-  - Id: 2838
-    AegisName: F_Necklace_C
-    Name: Necklace
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bVit,4;\n"
-  - Id: 2839
-    AegisName: F_Ring_C
-    Name: Ring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bStr,4;\n"
-  - Id: 2840
-    AegisName: F_Rosary_C
-    Name: Rosary
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bLuk,4; bonus bMdef,5;\n"
   - Id: 2841
     AegisName: Caracas_Ring
     Name: Caracas Ring
@@ -9834,17 +9487,6 @@ Body:
       Both_Accessory: true
     EquipLevelMin: 99
     Script: "bonus bInt,2; bonus bDex,2; bonus bMdef,2; bonus2 bExpAddRace,RC_All,10; bonus2 bDropAddRace,RC_All,10;\n"
-  - Id: 2842
-    AegisName: F_Earing_C
-    Name: Earring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bInt,3;\n"
   - Id: 2843
     AegisName: Gold_Trickle
     Name: Gold Trickle
@@ -9878,73 +9520,6 @@ Body:
     Locations:
       Both_Accessory: true
     Script: "bonus bAllStats,1;\n"
-  - Id: 2847
-    AegisName: E_Critical_Ring_C
-    Name: Critical Ring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bCritical,10;\n"
-  - Id: 2848
-    AegisName: E_Glove_C
-    Name: Glove
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bDex,4;\n"
-  - Id: 2849
-    AegisName: E_Safety_Ring_C
-    Name: Safety Ring
-    Type: Armor
-    Defense: 5
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bMdef,5;\n"
-  - Id: 2850
-    AegisName: E_Ring_C
-    Name: Ring
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bVit,4;\n"
-  - Id: 2851
-    AegisName: E_Necklace_C
-    Name: Necklace
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bStr,4;\n"
-  - Id: 2852
-    AegisName: E_Rosary_C
-    Name: Rosary
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bLuk,4; bonus bMdef,5;\n"
   - Id: 2853
     AegisName: Telekinetic_Orb
     Name: Telekinetic Orb
@@ -14442,42 +14017,6 @@ Body:
     View: 304
     Script: "bonus bAllStats,2;\n"
     EquipScript: "specialeffect2 EF_GHOST; specialeffect2 EF_BAT; specialeffect2 EF_BAT2;\n"
-  - Id: 5265
-    AegisName: Apple_Of_Archer_C
-    Name: Apple of Archer
-    Type: Armor
-    Defense: 7
-    Locations:
-      Head_Top: true
-    View: 72
-    Script: "bonus bDex,4;\n"
-  - Id: 5266
-    AegisName: Bunny_Band_C
-    Name: Bunny Band
-    Type: Armor
-    Defense: 8
-    Locations:
-      Head_Top: true
-    View: 15
-    Script: "bonus bMdef,5; bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_PLAYER_HUMAN,10;\n"
-  - Id: 5267
-    AegisName: Sahkkat_C
-    Name: Sakkat
-    Type: Armor
-    Defense: 8
-    Locations:
-      Head_Top: true
-    View: 67
-    Script: "bonus bAgi,3;\n"
-  - Id: 5268
-    AegisName: Lord_Circlet_C
-    Name: Grand Circlet
-    Type: Armor
-    Defense: 8
-    Locations:
-      Head_Top: true
-    View: 93
-    Script: "bonus bStr,3; bonus bInt,3; bonus bLuk,3; bonus bMdef,4;\n"
   - Id: 5269
     AegisName: Flying_Angel_
     Name: Flapping Angel Wing
@@ -14602,33 +14141,6 @@ Body:
     Refineable: true
     View: 310
     Script: "bonus bLuk,2; bonus bVit,2; bonus bLongAtkDef,10;\n"
-  - Id: 5279
-    AegisName: Drooping_Kitty_C
-    Name: Refined Drooping Cat
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Top: true
-    View: 142
-    Script: "bonus bMdef,15; bonus2 bResEff,Eff_Curse,3000;\n"
-  - Id: 5280
-    AegisName: Magestic_Goat_C
-    Name: Baphomet Horns
-    Type: Armor
-    Defense: 5
-    Locations:
-      Head_Top: true
-    View: 41
-    Script: "bonus bStr,1;\n"
-  - Id: 5281
-    AegisName: Deviruchi_Cap_C
-    Name: Refined Deviruchi Hat
-    Type: Armor
-    Defense: 2
-    Locations:
-      Head_Top: true
-    View: 123
-    Script: "bonus bStr,1; bonus bInt,1;\n"
   - Id: 5282
     AegisName: euRO_Baseball_Cap
     Name: Europe Baseball Cap [1]
@@ -15163,61 +14675,6 @@ Body:
     EquipLevelMin: 10
     View: 345
     Script: "bonus2 bAddClass,Class_All,2; bonus bMatkRate,2; bonus bDex,1;\n"
-  - Id: 5326
-    AegisName: Masquerade_C
-    Name: Masquerade C
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Mid: true
-    View: 78
-    Script: "bonus2 bAddRace,RC_DemiHuman,7; bonus2 bAddRace,RC_PLAYER_HUMAN,7;\n"
-  - Id: 5327
-    AegisName: Orc_Hero_Helm_C
-    Name: Refined Helmet of Orc Hero
-    Type: Armor
-    Defense: 8
-    Locations:
-      Head_Mid: true
-      Head_Top: true
-    View: 178
-    Script: "bonus bStr,5; bonus bVit,3;\n"
-  - Id: 5328
-    AegisName: Evil_Wing_Ears_C
-    Name: Evil Wing Ears C
-    Type: Armor
-    Defense: 2
-    Locations:
-      Head_Mid: true
-    View: 152
-    Script: "bonus bStr,1;\n"
-  - Id: 5329
-    AegisName: Dark_Blindfold_C
-    Name: Dark Blindfold C
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Mid: true
-    View: 187
-    Script: "bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Stun,500;\n"
-  - Id: 5330
-    AegisName: kRO_Drooping_Kitty_C
-    Name: kRO Drooping Kitty C
-    Type: Armor
-    Defense: 6
-    Locations:
-      Head_Top: true
-    View: 142
-    Script: "bonus bMdef,15; bonus2 bResEff,Eff_Curse,4000; bonus2 bResEff,Eff_Stun,1000;\n"
-  - Id: 5331
-    AegisName: Corsair_C
-    Name: Corsair C
-    Type: Armor
-    Defense: 8
-    Locations:
-      Head_Top: true
-    View: 105
-    Script: "bonus bVit,3; bonus bInt,3;\n"
   - Id: 5332
     AegisName: Loki_Mask
     Name: Loki Mask
@@ -15934,15 +15391,6 @@ Body:
     Refineable: true
     View: 395
     Script: "bonus2 bResEff,Eff_Freeze,3000;\n"
-  - Id: 5391
-    AegisName: Toast_C
-    Name: Toast
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Low: true
-    View: 188
-    Script: "bonus bMaxHP,100; bonus2 bAddMonsterDropItem,617,10;\n"
   - Id: 5392
     AegisName: Louyang_Cap
     Name: Luoyang NewYear Hat [1]
@@ -17431,14 +16879,6 @@ Body:
     Refineable: true
     View: 515
     Script: "bonus2 bAddClass,Class_All,4; bonus bMatkRate,4;\n"
-  - Id: 5521
-    AegisName: Angry_Mouth_C
-    Name: Angry Mouth
-    Type: Armor
-    Locations:
-      Head_Low: true
-    View: 194
-    Script: "bonus bDelayRate,-3;\n"
   - Id: 5522
     AegisName: Fanta_Zero_Lemon_Hat
     Name: Fanta Zero Lemon Hat [1]
@@ -18479,396 +17919,6 @@ Body:
     Refineable: true
     View: 585
     Script: "bonus bAgi,1; bonus3 bAutoSpellWhenHit,\"AL_DECAGI\",3,5;\n"
-  - Id: 5612
-    AegisName: F_Blue_Drooping_Kitty
-    Name: F Blue Drooping Kitty
-    Type: Armor
-    Weight: 500
-    Defense: 1
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 277
-    Script: "bonus bMdef,15;\n"
-  - Id: 5613
-    AegisName: F_Flying_Angel
-    Name: F Flying Angel
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 10
-    Refineable: true
-    View: 264
-    Script: "bonus bInt,1; bonus bAgi,1;\n"
-  - Id: 5614
-    AegisName: F_Smoking_Pipe_
-    Name: F Smoking Pipe
-    Type: Armor
-    Weight: 100
-    Locations:
-      Head_Low: true
-    View: 55
-    Script: "bonus bVit,1;\n"
-  - Id: 5615
-    AegisName: F_Pair_Of_Red_Ribbon_
-    Name: F Pair Of Red Ribbon
-    Type: Armor
-    Weight: 100
-    Defense: 1
-    Locations:
-      Head_Mid: true
-    EquipLevelMin: 45
-    View: 169
-    Script: |
-      bonus bFlee,5;
-  - Id: 5616
-    AegisName: F_Fish_On_Head_
-    Name: F Fish On Head
-    Type: Armor
-    Weight: 500
-    Defense: 2
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 50
-    Refineable: true
-    View: 149
-    Script: "bonus bDex,1; bonus bAgi,1;\n"
-  - Id: 5617
-    AegisName: F_Hibiscus
-    Name: F Hibiscus
-    Type: Armor
-    Weight: 200
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 10
-    View: 210
-    Script: "bonus bInt,1; bonus bDex,1; bonus bMdef,5;\n"
-  - Id: 5618
-    AegisName: F_Cat_Hat
-    Name: F Cat Hat
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 182
-    Script: "bonus bLuk,2; bonus bMdef,10;\n"
-  - Id: 5619
-    AegisName: F_Bunny_Band_
-    Name: F Bunny Band
-    Type: Armor
-    Weight: 100
-    Defense: 2
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 15
-    Script: "bonus bInt,2;\n"
-  - Id: 5620
-    AegisName: F_Magestic_Goat_TW
-    Name: F Magestic Goat TW
-    Type: Armor
-    Weight: 800
-    Defense: 5
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      StarGladiator: true
-      Swordman: true
-      Taekwon: true
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 41
-    Script: "bonus bStr,2;\n"
-  - Id: 5621
-    AegisName: F_Sheep_Hat
-    Name: F Sheep Hat
-    Type: Armor
-    Weight: 150
-    Defense: 1
-    Jobs:
-      Acolyte: true
-      Monk: true
-      Priest: true
-    Locations:
-      Head_Top: true
-    View: 205
-  - Id: 5622
-    AegisName: F_Mini_Propeller_
-    Name: F Mini Propeller
-    Type: Armor
-    Weight: 200
-    Defense: 2
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 270
-    Script: "bonus bDex,1; bonus bAgi,2;\n"
-  - Id: 5623
-    AegisName: F_Alice_Doll
-    Name: F Alice Doll [1]
-    Type: Armor
-    Weight: 500
-    Slots: 1
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 30
-    View: 208
-    Script: "bonus bStr,1;\n"
-  - Id: 5624
-    AegisName: F_Red_Glasses
-    Name: F Red Glasses
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Mid: true
-    View: 316
-    Script: "bonus bInt,1;\n"
-  - Id: 5625
-    AegisName: F_Chick_Hat
-    Name: F Chick Hat
-    Type: Armor
-    Weight: 100
-    Defense: 1
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 10
-    View: 311
-    Script: "bonus bLuk,2;\n"
-  - Id: 5626
-    AegisName: F_White_Deviruchi_Cap
-    Name: F White Deviruchi Cap
-    Type: Armor
-    Weight: 800
-    Defense: 2
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 64
-    Refineable: true
-    View: 272
-    Script: "bonus bStr,1; bonus bInt,1;\n"
-  - Id: 5627
-    AegisName: F_Vane_Hairpin
-    Name: F Vane Hairpin [1]
-    Type: Armor
-    Weight: 300
-    Defense: 2
-    Slots: 1
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 30
-    View: 313
-    Script: "bonus bAgi,2;\n"
-  - Id: 5628
-    AegisName: F_Pecopeco_Hairband
-    Name: F Pecopeco Hairband
-    Type: Armor
-    Defense: 3
-    Locations:
-      Head_Top: true
-    View: 314
-    Script: |
-      bonus bSpeedRate,25;
-      bonus bAspdRate,10;
-      bonus bVariableCastrate,-25;
-  - Id: 5629
-    AegisName: F_Vacation_Hat
-    Name: F Vacation Hat [1]
-    Type: Armor
-    Weight: 200
-    Defense: 1
-    Slots: 1
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 30
-    View: 315
-    Script: "bonus bVit,1;\n"
-  - Id: 5630
-    AegisName: F_Charming_Ribbon
-    Name: F Charming Ribbon [1]
-    Type: Armor
-    Weight: 400
-    Defense: 1
-    Slots: 1
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 10
-    Refineable: true
-    View: 211
-    Script: |
-      bonus2 bSubRace,RC_Demon,5;
-      bonus2 bSubRace,RC_Undead,5;
-  - Id: 5631
-    AegisName: F_Water_Lily_Crown
-    Name: F Water Lily Crown [1]
-    Type: Armor
-    Weight: 200
-    Slots: 1
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 30
-    View: 312
-    Script: "bonus bDex,1; bonus bAgi,1; bonus bMdef,3;\n"
-  - Id: 5632
-    AegisName: F_Vanilmirth_Hat
-    Name: F Vanilmirth Hat
-    Type: Armor
-    Weight: 1000
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 30
-    View: 317
-    Script: "bonus bMdef,5;\n"
-  - Id: 5633
-    AegisName: F_Drooping_Bunny_
-    Name: F Drooping Bunny
-    Type: Armor
-    Weight: 100
-    Defense: 1
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 249
-    Script: "bonus bDex,1;\n"
-  - Id: 5634
-    AegisName: F_Kettle_Hat
-    Name: F Kettle Hat
-    Type: Armor
-    Weight: 600
-    Defense: 4
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 30
-    Refineable: true
-    View: 318
-    Script: |
-      bonus4 bAutoSpell,"SA_DELUGE",2,30,0;
-      bonus4 bAutoSpell,"WZ_WATERBALL",3,30,1;
-  - Id: 5635
-    AegisName: F_Dragon_Skull
-    Name: F Dragon Skull
-    Type: Armor
-    Weight: 800
-    Defense: 5
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 50
-    Refineable: true
-    View: 319
-    Script: |
-      bonus2 bSubRace,RC_Dragon,5;
-  - Id: 5636
-    AegisName: F_Ramen_Hat
-    Name: F Ramen Hat
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Top: true
-    View: 320
-    Script: "bonus bDex,4;\n"
-  - Id: 5637
-    AegisName: F_Pink_Fur_Hat
-    Name: F Pink Fur Hat
-    Type: Armor
-    Weight: 350
-    Defense: 2
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 281
-    Script: "bonus bLuk,1;\n"
-  - Id: 5638
-    AegisName: F_Puppy_Hat
-    Name: F Puppy Hat
-    Type: Armor
-    Weight: 500
-    Defense: 2
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 30
-    View: 234
-    Script: "bonus bAgi,1;\n"
-  - Id: 5639
-    AegisName: F_Magic_Eyes
-    Name: F Magic Eyes
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Head_Top: true
-    EquipLevelMin: 30
-    Refineable: true
-    View: 209
-    Script: "bonus bMdef,5;\n"
-  - Id: 5640
-    AegisName: F_Jumping_Poring
-    Name: F Jumping Poring
-    Type: Armor
-    Weight: 300
-    Defense: 2
-    Locations:
-      Head_Top: true
-    View: 349
-    Script: "bonus bLuk,1;\n"
-  - Id: 5641
-    AegisName: F_Robo_Eye
-    Name: F Robo Eye
-    Type: Armor
-    Weight: 200
-    Defense: 1
-    Locations:
-      Head_Mid: true
-    EquipLevelMin: 10
-    View: 345
-    Script: "bonus bDex,1;\n"
-  - Id: 5642
-    AegisName: F_Yellow_Wizardry_Hat
-    Name: F Yellow Wizardry Hat
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 286
-    Script: "bonus bInt,2;\n"
-  - Id: 5643
-    AegisName: F_Crescent_Helm
-    Name: F Crescent Helm
-    Type: Armor
-    Weight: 3000
-    Defense: 8
-    Jobs:
-      Alchemist: true
-      Blacksmith: true
-      Crusader: true
-      Knight: true
-      Merchant: true
-      Swordman: true
-    Locations:
-      Head_Mid: true
-      Head_Top: true
-    EquipLevelMin: 50
-    Refineable: true
-    View: 213
-    Script: "bonus bVit,1;\n"
   - Id: 5644
     AegisName: F_Tiger_Mask
     Name: Tiger Mask
@@ -18881,82 +17931,6 @@ Body:
     EquipLevelMin: 50
     View: 181
     Script: "bonus bUnbreakableHelm; bonus bStr,3; bonus bMaxHP,100;\n"
-  - Id: 5645
-    AegisName: F_Fantastic_Wig
-    Name: F Fantastic Wig
-    Type: Armor
-    Weight: 100
-    Defense: 1
-    Locations:
-      Head_Mid: true
-      Head_Top: true
-    Refineable: true
-    View: 308
-  - Id: 5646
-    AegisName: F_Whisper_Mask
-    Name: F Whisper Mask
-    Type: Armor
-    Locations:
-      Head_Low: true
-      Head_Mid: true
-      Head_Top: true
-    View: 321
-    Script: "bonus bAgi,3;\n"
-  - Id: 5647
-    AegisName: F_Bunny_Band_C
-    Name: F Bunny Band C
-    Type: Armor
-    Defense: 8
-    Locations:
-      Head_Top: true
-    View: 15
-    Script: "bonus bMdef,5;\n"
-  - Id: 5648
-    AegisName: F_Centimental_Flower_C
-    Name: F Centimental Flower C
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Low: true
-    View: 56
-  - Id: 5649
-    AegisName: F_Apple_Of_Archer_C
-    Name: F Apple Of Archer C
-    Type: Armor
-    Defense: 7
-    Locations:
-      Head_Top: true
-    View: 72
-    Script: "bonus bDex,4;\n"
-  - Id: 5650
-    AegisName: F_Elven_Ears_C
-    Name: F Elven Ears C
-    Type: Armor
-    Defense: 2
-    Locations:
-      Head_Mid: true
-    View: 73
-    Script: "bonus bInt,1;\n"
-  - Id: 5651
-    AegisName: F_Brooch_C
-    Name: F Brooch C
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bAgi,4;\n"
-  - Id: 5652
-    AegisName: F_Magestic_Goat_C
-    Name: F Magestic Goat C
-    Type: Armor
-    Defense: 5
-    Locations:
-      Head_Top: true
-    View: 41
-    Script: "bonus bStr,1;\n"
   - Id: 5653
     AegisName: Darkness_Helm_J
     Name: Darkness Helm [1]
@@ -19277,18 +18251,6 @@ Body:
     EquipLevelMin: 10
     View: 609
     Script: "bonus bHit,10;\n"
-  - Id: 5681
-    AegisName: F_Ribbon_Green
-    Name: Green Ribbon
-    Type: Armor
-    Weight: 100
-    Defense: 1
-    Gender: Female
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 244
-    Script: "bonus bMdef,3;\n"
   - Id: 5682
     AegisName: Triangle_Rune_Cap
     Name: Triangle Rune Cap [1]
@@ -19826,61 +18788,6 @@ Body:
       Head_Top: true
     Refineable: true
     View: 308
-  - Id: 5729
-    AegisName: E_Bunny_Band_C
-    Name: E Bunny Band C
-    Type: Armor
-    Defense: 8
-    Locations:
-      Head_Top: true
-    View: 15
-    Script: "bonus bMdef,5;\n"
-  - Id: 5730
-    AegisName: E_Centimental_Flower_C
-    Name: E Centimental Flower C
-    Type: Armor
-    Defense: 1
-    Locations:
-      Head_Low: true
-    View: 56
-  - Id: 5731
-    AegisName: E_Apple_OE_Archer_C
-    Name: E Apple OE Archer C
-    Type: Armor
-    Defense: 7
-    Locations:
-      Head_Top: true
-    View: 72
-    Script: "bonus bDex,4;\n"
-  - Id: 5732
-    AegisName: E_Elven_Ears_C
-    Name: E Elven Ears C
-    Type: Armor
-    Defense: 2
-    Locations:
-      Head_Mid: true
-    View: 73
-    Script: "bonus bInt,1;\n"
-  - Id: 5733
-    AegisName: E_Brooch_C
-    Name: E Brooch C
-    Type: Armor
-    Jobs:
-      All: true
-      Novice: false
-      SuperNovice: false
-    Locations:
-      Both_Accessory: true
-    Script: "bonus bAgi,4;\n"
-  - Id: 5734
-    AegisName: E_Magestic_Goat_C
-    Name: E Magestic Goat C
-    Type: Armor
-    Defense: 5
-    Locations:
-      Head_Top: true
-    View: 41
-    Script: "bonus bStr,1;\n"
   - Id: 5735
     AegisName: E_Ribbon_Green
     Name: Green Ribbon
@@ -21477,86 +20384,6 @@ Body:
     Refineable: true
     View: 1079
     Script: "bonus bMaxHPrate,3; bonus bMaxSPrate,3; bonus bDex,10; if(getrefine()>6){ bonus bMaxHPrate,5; bonus bMaxSPrate,5; bonus bDex,5; }\n"
-  - Id: 5882
-    AegisName: Red_Wizardry_Hat_C
-    Name: Red Mage Hat C
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 282
-    Script: "bonus bInt,2; bonus bMaxSP,150;\n"
-  - Id: 5883
-    AegisName: White_Wizardry_Hat_C
-    Name: Gray Mage Hat C
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 283
-    Script: "bonus bInt,2; bonus bMaxSP,150;\n"
-  - Id: 5884
-    AegisName: Gray_Wizardry_Hat_C
-    Name: Brown Mage Hat C
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 284
-    Script: "bonus bInt,2; bonus bMaxSP,150;\n"
-  - Id: 5885
-    AegisName: Blue_Wizardry_Hat_C
-    Name: Blue Mage Hat C
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 285
-    Script: "bonus bInt,2; bonus bMaxSP,150;\n"
-  - Id: 5886
-    AegisName: Yellow_Wizardry_Hat_C
-    Name: Yellow Mage Hat C
-    Type: Armor
-    Weight: 300
-    Defense: 1
-    Jobs:
-      Mage: true
-      Sage: true
-      SoulLinker: true
-      Wizard: true
-    Locations:
-      Head_Top: true
-    Refineable: true
-    View: 286
-    Script: "bonus bInt,2; bonus bMaxSP,150;\n"
   - Id: 5887
     AegisName: Half_L_Magestic_Goat
     Name: Half L Majestic Goat

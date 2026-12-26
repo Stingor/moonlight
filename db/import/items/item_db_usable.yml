@@ -2224,12 +2224,6 @@ Body:
     Buy: 20
     Weight: 50
     Script: "percentheal 5,0; itemskill \"PR_MAGNIFICAT\",3;\n"
-  - Id: 12201
-    AegisName: Red_Box_C
-    Name: Commonplace Red Box
-    Type: Usable
-    Buy: 20
-    Weight: 200
   - Id: 12208
     AegisName: Battle_Manual
     Name: Battle Manual
@@ -3515,12 +3509,6 @@ Body:
     Type: Delayconsume
     Weight: 10
     Script: "if(strcharinfo(3)==\"job3_rune02\") { itemskill \"RK_MILLENNIUMSHIELD\",1; }\n"
-  - Id: 12391
-    AegisName: Lucky_Egg_C
-    Name: Lucky Egg C
-    Type: Usable
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C);\n"
   - Id: 12392
     AegisName: RepairA
     Name: Repair A
@@ -3848,201 +3836,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "sc_start SC_EXTRACT_SALAMINE_JUICE,500000,10;\n"
-  - Id: 12438
-    AegisName: F_Giant_Fly_Wing
-    Name: F Giant Fly Wing
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12439
-    AegisName: F_Battle_Manual
-    Name: F Old Battle Manual
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12440
-    AegisName: F_Insurance
-    Name: F Insurance
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12441
-    AegisName: F_Bubble_Gum
-    Name: F Old Bubble Gum
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12442
-    AegisName: F_Kafra_Card
-    Name: F Kafra Card
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12443
-    AegisName: F_Neuralizer
-    Name: F Neuralizer
-    Type: Usable
-    Buy: 2
-  - Id: 12444
-    AegisName: F_Dun_Tele_Scroll1
-    Name: WoE Telport Scroll
-    Type: Usable
-    Weight: 10
-    Script: "callfunc \"F_CashSiegeTele\";\n"
-  - Id: 12445
-    AegisName: F_Str_Dish10_
-    Name: F Str Dish10
-    Type: Usable
-    Buy: 2
-    Weight: 10
-    Script: "sc_start SC_STRFOOD,1800000,10;\n"
-  - Id: 12446
-    AegisName: F_Agi_Dish10_
-    Name: F Agi Dish10
-    Type: Usable
-    Buy: 2
-    Weight: 10
-    Script: "sc_start SC_AGIFOOD,1800000,10;\n"
-  - Id: 12447
-    AegisName: F_Int_Dish10_
-    Name: F Int Dish10
-    Type: Usable
-    Buy: 2
-    Weight: 10
-    Script: "sc_start SC_INTFOOD,1800000,10;\n"
-  - Id: 12448
-    AegisName: F_Dex_Dish10_
-    Name: F Dex Dish10
-    Type: Usable
-    Buy: 2
-    Weight: 10
-    Script: "sc_start SC_DEXFOOD,1800000,10;\n"
-  - Id: 12449
-    AegisName: F_Luk_Dish10_
-    Name: F Luk Dish10
-    Type: Usable
-    Buy: 2
-    Weight: 10
-    Script: "sc_start SC_LUKFOOD,1800000,10;\n"
-  - Id: 12450
-    AegisName: F_Vit_Dish10_
-    Name: F Vit Dish10
-    Type: Usable
-    Buy: 2
-    Weight: 10
-    Script: "sc_start SC_VITFOOD,1800000,10;\n"
-  - Id: 12451
-    AegisName: F_WOB_Rune
-    Name: F WOB Rune
-    Type: Usable
-    Weight: 10
-  - Id: 12452
-    AegisName: F_WOB_Schwaltz
-    Name: F WOB Schwarz
-    Type: Usable
-    Weight: 10
-  - Id: 12453
-    AegisName: F_WOB_Rachel
-    Name: F WOB Rachel
-    Type: Usable
-    Weight: 10
-  - Id: 12454
-    AegisName: F_WOB_Local
-    Name: F WOB Local
-    Type: Usable
-    Weight: 10
-  - Id: 12456
-    AegisName: F_Greed_Scroll
-    Name: F Greed Scroll
-    Type: Usable
-    Weight: 10
-  - Id: 12457
-    AegisName: F_Glass_Of_Illusion
-    Name: F Glass Of Illusion
-    Type: Usable
-    Weight: 10
-  - Id: 12458
-    AegisName: F_Abrasive
-    Name: F Abrasive
-    Type: Usable
-    Weight: 10
-  - Id: 12459
-    AegisName: F_Med_Life_Potion
-    Name: F Med Life Potion
-    Type: Usable
-    Weight: 10
-    Script: "specialeffect2 EF_HEAL3; sc_start2 SC_L_LIFEPOTION,600000,-7,4;\n"
-  - Id: 12460
-    AegisName: F_Small_Life_Potion
-    Name: F Small Life Potion
-    Type: Usable
-    Weight: 10
-    Script: "specialeffect2 EF_HEAL3; sc_start2 SC_S_LIFEPOTION,600000,-5,5;\n"
-  - Id: 12461
-    AegisName: F_Regeneration_Potion
-    Name: F Regeneration Potion
-    Type: Usable
-    Weight: 10
-  - Id: 12462
-    AegisName: F_B_Mdef_Potion
-    Name: F B Mdef Potion
-    Type: Usable
-    Weight: 10
-    Script: "specialeffect EF_SPELLBREAKER; bonus_script \"{ bonus3 bSubEle,Ele_All,3,BF_MAGIC; }\",180,0,0,EFST_PROTECT_MDEF;\n"
-  - Id: 12463
-    AegisName: F_S_Mdef_Potion
-    Name: F S Mdef Potion
-    Type: Usable
-    Weight: 10
-    Script: "specialeffect EF_SPELLBREAKER; bonus_script \"{ bonus3 bSubEle,Ele_All,3,BF_MAGIC; }\",60,0,0,EFST_PROTECT_MDEF;\n"
-  - Id: 12464
-    AegisName: F_B_Def_Potion
-    Name: F B Def Potion
-    Type: Usable
-    Weight: 10
-    Script: "specialeffect EF_GUARD; bonus_script \"{ bonus3 bSubEle,Ele_All,3,BF_SHORT; }\",180,0,0,EFST_PROTECT_DEF;\n"
-  - Id: 12465
-    AegisName: F_S_Def_Potion
-    Name: F S Def Potion
-    Type: Usable
-    Weight: 10
-    Script: "specialeffect EF_GUARD; bonus_script \"{ bonus3 bSubEle,Ele_All,3,BF_SHORT; }\",60,0,0,EFST_PROTECT_DEF;\n"
-  - Id: 12466
-    AegisName: F_Blessing_10_Scroll
-    Name: F Blessing 10 Scroll
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12467
-    AegisName: F_Inc_Agi_10_Scroll
-    Name: F Inc Agi 10 Scroll
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12468
-    AegisName: F_Aspersio_5_Scroll
-    Name: F Aspersio 5 Scroll
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12470
-    AegisName: F_Wind_Walk_10_Scroll
-    Name: F Wind Walk 10 Scroll
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12471
-    AegisName: F_Adrenaline_Scroll
-    Name: F Adrenaline Scroll
-    Type: Usable
-    Buy: 2
-    Weight: 10
-  - Id: 12472
-    AegisName: F_Convex_Mirror
-    Name: F Convex Mirror
-    Type: Usable
-    Buy: 2
-    Weight: 10
   - Id: 12473
     AegisName: RWC_Parti_Box
     Name: RWC Parti Box
@@ -4819,12 +4612,6 @@ Body:
     Buy: 20
     Weight: 100
     Script: "getgroupitem(IG_Old_Ore_Box);\n"
-  - Id: 12610
-    AegisName: Mysterious_Egg
-    Name: Mysterious Egg
-    Type: Usable
-    Weight: 10
-    Script: "getitem callfunc(\"F_Rand\",12545,12493,12577,12391,12403,12416),1;\n"
   - Id: 12612
     AegisName: Old_Coin_Pocket
     Name: Old Coin Bag
@@ -7405,12 +7192,6 @@ Body:
     Type: Usable
     Weight: 10
     Script: "sc_start2 SC_ITEMSCRIPT,60000,4047,EFST_ARMOR_PROPERTY;\n"
-  - Id: 14599
-    AegisName: Greed_Scroll_C
-    Name: Greed Scroll
-    Type: Usable
-    Weight: 10
-    Script: "itemskill \"BS_GREED\",1;\n"
   - Id: 14600
     AegisName: Mental_Potion
     Name: Mental Potion
@@ -7657,20 +7438,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 6225,10;\n"
-  - Id: 16262
-    AegisName: F_HD_Bradium_Box5
-    Name: HD Bradium 5 Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getitem 6226,5;\n"
-  - Id: 16263
-    AegisName: F_HD_Carnium_Box5
-    Name: HD Carnium 5 Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getitem 6225,5;\n"
   - Id: 16264
     AegisName: HD_Bradium_10_Box2
     Name: HD Bradium 10 Box
@@ -7713,20 +7480,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Tw_Aug_Scroll);\n"
-  - Id: 16381
-    AegisName: WoE_Teleport_Scroll_100_Box
-    Name: WoE Teleport Scroll 100 Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12444,100;\n"
-  - Id: 16382
-    AegisName: WoE_Teleport_Scroll_30_Box
-    Name: WoE Teleport Scroll 30 Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12444,30;\n"
   - Id: 16393
     AegisName: HD_Ori_Box5
     Name: HD Oridecon 5 Box
@@ -7776,13 +7529,6 @@ Body:
     Buy: 20
     Weight: 1
     Script: "getitem 14529,30;\n"
-  - Id: 16420
-    AegisName: Adventurer_Pack
-    Name: Adventurer Pack
-    Type: Usable
-    Buy: 20
-    Weight: 1
-    Script: "getitem 12208,10; getitem 12210,10; getitem 12216,20; getitem 12215,20; getitem 7621,10; getitem 12209,10; getitem 12211,5; getitem 12445,10; getitem 12446,10; getitem 12447,10; getitem 12448,10; getitem 12449,10; getitem 12450,10;\n"
   - Id: 16421
     AegisName: Written_Oath_Of_Marriage_Box
     Name: Written Oath Of Marriage Box
@@ -7790,13 +7536,6 @@ Body:
     Buy: 20
     Weight: 1
     Script: "getitem 6026,1;\n"
-  - Id: 16423
-    AegisName: F_Pet_Egg_Scroll3
-    Name: Episode 13.1 Key Package
-    Type: Usable
-    Buy: 20
-    Weight: 1
-    Script: "getitem 7782,1; getitem 12208,2; getitem 14582,10;\n"
   - Id: 16446
     AegisName: Tw_October_Scroll
     Name: Tw October Scroll
@@ -8249,13 +7988,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 5098,1;\n"
-  - Id: 16721
-    AegisName: Vaccation_Hat_Box
-    Name: Vacation Hat Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getitem 5629,1;\n"
   - Id: 16722
     AegisName: Vane_Hairpin_Box
     Name: Vane Hairpin Box
@@ -8480,22 +8212,8 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 6438,1;\n"
-  - Id: 16754
-    AegisName: F_Unbreak_Weap_Box
-    Name: Unbreakable Weapon Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getitem 6438,1;\n"
   - Id: 16755
     AegisName: Unbreak_Def_Box
-    Name: Unbreakable Armor Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getitem 6439,1;\n"
-  - Id: 16756
-    AegisName: F_Unbreak_Def_Box
     Name: Unbreakable Armor Box
     Type: Usable
     Buy: 20

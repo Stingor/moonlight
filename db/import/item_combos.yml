@@ -453,20 +453,8 @@ Body:
       bonus bMatkRate,6; bonus bDex,2; bonus bCastrate,-getequiprefinerycnt(EQI_HAND_R);
   - Combos:
       - Combo:
-          - Staff_Of_Soul
-          - Spiritual_Ring_C
-    Script: |
-      bonus bMatkRate,6; bonus bDex,2; bonus bCastrate,-getequiprefinerycnt(EQI_HAND_R);
-  - Combos:
-      - Combo:
           - Wizardy_Staff
           - Spiritual_Ring
-    Script: |
-      bonus bMatkRate,6; bonus bDex,2; bonus bCastrate,-getequiprefinerycnt(EQI_HAND_R);
-  - Combos:
-      - Combo:
-          - Wizardy_Staff
-          - Spiritual_Ring_C
     Script: |
       bonus bMatkRate,6; bonus bDex,2; bonus bCastrate,-getequiprefinerycnt(EQI_HAND_R);
   - Combos:
@@ -565,12 +553,6 @@ Body:
       bonus bInt,5; bonus bMaxHP,700; bonus bAspdRate,5;
   - Combos:
       - Combo:
-          - Encyclopedia_C
-          - Encyclopedia_Revision
-    Script: |
-      bonus bAspdRate,15;
-  - Combos:
-      - Combo:
           - Bone_Wand
           - Skull_Cap
     Script: |
@@ -600,12 +582,6 @@ Body:
           - SurviveOrb
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R); bonus bMatkRate,1; if (.@r >= 5) { bonus bMatkRate,2; if (.@r >= 7) { bonus bMatkRate,2; } }
-  - Combos:
-      - Combo:
-          - Survival_Rod_
-          - Cloak_Of_Survival_C
-    Script: |
-      bonus bMatkRate,5; bonus2 bSubEle,Ele_Neutral,25;
   - Combos:
       - Combo:
           - Survival_Rod_
@@ -643,12 +619,6 @@ Body:
           - SurviveOrb
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R); bonus bMatkRate,1; if (.@r >= 5) { bonus bMatkRate,2; if (.@r >= 7) { bonus bMatkRate,2; } }
-  - Combos:
-      - Combo:
-          - Survival_Rod2_
-          - Cloak_Of_Survival_C
-    Script: |
-      bonus bMatkRate,5; bonus2 bSubEle,Ele_Neutral,25;
   - Combos:
       - Combo:
           - Survival_Rod2_
@@ -906,12 +876,6 @@ Body:
       bonus bMatkRate,10; bonus bDex,2; bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10;
   - Combos:
       - Combo:
-          - Divine_Cross
-          - Spiritual_Ring_C
-    Script: |
-      bonus bMatkRate,10; bonus bDex,2; bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10;
-  - Combos:
-      - Combo:
           - Golden_Rod_Staff
           - Golden_Rod_Shoes
           - Golden_Rod_Orb
@@ -1073,13 +1037,6 @@ Body:
           - Shadow_Walk
     Script: |
       bonus2 bAddEff,Eff_Blind,500; autobonus "{ bonus bFlee,20; }",200,10000,BF_WEAPON,"{ specialeffect2 EF_INCAGILITY; }";
-  - Combos:
-      - Combo:
-          - Valkyrjas_Shield_C
-          - Odins_Blessing
-          - Fricca_Circlet
-    Script: |
-      bonus bDef,2-getequiprefinerycnt(EQI_HAND_L)-getequiprefinerycnt(EQI_HEAD_TOP); bonus bMdef,5+getequiprefinerycnt(EQI_HAND_L)+getequiprefinerycnt(EQI_HEAD_TOP);
   - Combos:
       - Combo:
           - Imperial_Guard
@@ -1735,12 +1692,6 @@ Body:
       bonus2 bAddRace,RC_Dragon,5;
   - Combos:
       - Combo:
-          - Cloak_Of_Survival_C
-          - Fictitious_Robe
-    Script: |
-      bonus5 bAutoSpell,"AL_HEAL",1,(10*getequiprefinerycnt(EQI_ARMOR)),BF_MAGIC,0;
-  - Combos:
-      - Combo:
           - Wanderer_Outer
           - Wanderers_Sakkat
     Script: |
@@ -1760,12 +1711,6 @@ Body:
   - Combos:
       - Combo:
           - Clip
-          - Spiritual_Ring_C
-    Script: |
-      bonus2 bSkillAtk,"AL_HEAL",50; bonus2 bSkillAtk,"PR_MAGNUS",30; bonus bSPrecovRate,9;
-  - Combos:
-      - Combo:
-          - Clip
           - Spiritual_Ring_M
     Script: |
       bonus2 bSkillAtk,"AL_HEAL",50; bonus2 bSkillAtk,"PR_MAGNUS",30; bonus bSPrecovRate,9;
@@ -1773,12 +1718,6 @@ Body:
       - Combo:
           - Rosary
           - Spiritual_Ring
-    Script: |
-      bonus2 bSkillAtk,"AL_HEAL",50; bonus2 bSkillAtk,"PR_MAGNUS",30; bonus bSPrecovRate,9;
-  - Combos:
-      - Combo:
-          - Rosary
-          - Spiritual_Ring_C
     Script: |
       bonus2 bSkillAtk,"AL_HEAL",50; bonus2 bSkillAtk,"PR_MAGNUS",30; bonus bSPrecovRate,9;
   - Combos:
@@ -1803,12 +1742,6 @@ Body:
       - Combo:
           - Rosary_
           - Spiritual_Ring
-    Script: |
-      bonus2 bSkillAtk,"AL_HEAL",50; bonus2 bSkillAtk,"PR_MAGNUS",30; bonus bSPrecovRate,9;
-  - Combos:
-      - Combo:
-          - Rosary_
-          - Spiritual_Ring_C
     Script: |
       bonus2 bSkillAtk,"AL_HEAL",50; bonus2 bSkillAtk,"PR_MAGNUS",30; bonus bSPrecovRate,9;
   - Combos:
@@ -2076,12 +2009,6 @@ Body:
           - Cuffs
     Script: |
       bonus bBaseAtk,getequiprefinerycnt(EQI_SHOES);
-  - Combos:
-      - Combo:
-          - Thief_Handcuff
-          - Bloody_Iron_Ball_C
-    Script: |
-      bonus bBaseAtk,10;
   - Combos:
       - Combo:
           - Thief_Handcuff
@@ -3278,12 +3205,6 @@ Body:
       bonus bAgi,1; bonus bFlee,3;
   - Combos:
       - Combo:
-          - Toast_C
-          - Amistr_Cap
-    Script: |
-      bonus bMaxHP,100; .@r = getrefine(); if(.@r>=7) bonus bMaxHP,100; if(.@r>=9) bonus bMaxHP,200;
-  - Combos:
-      - Combo:
           - Black_Glasses
           - Darkness_Helm_J
     Script: |
@@ -3300,12 +3221,6 @@ Body:
           - Wit_Pumpkin_Hat
     Script: |
       bonus bBaseAtk,30; bonus bMatk,30; bonus2 bAddMonsterDropItem,529,400; bonus2 bAddMonsterDropItem,530,400; bonus2 bAddMonsterDropItem,538,400; bonus2 bAddMonsterDropItem,12192,400;
-  - Combos:
-      - Combo:
-          - Wondering_Wolf_Helm
-          - Angry_Mouth_C
-    Script: |
-      .@r = getequiprefinerycnt(EQI_HEAD_TOP); if(.@r>=7) bonus bCritAtkRate,10; if(.@r>=9) bonus bAspd,1;
   - Combos:
       - Combo:
           - Scarlet_Rose
@@ -8170,16 +8085,6 @@ Body:
       bonus bInt,5;
       bonus bMaxHP,700;
       bonus bAspdRate,5;
-  - Combos:
-      - Combo:
-          - Survival_Rod_C
-          - Clack_Of_Servival
-      - Combo:
-          - Survival_Rod_C
-          - Cloak_Of_Survival_C
-    Script: |
-      bonus bMatkRate,5;
-      bonus2 bSubEle,Ele_Neutral,25;
   - Combos:
       - Combo:
           - Survival_Rod2_
