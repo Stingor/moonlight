@@ -14555,12 +14555,22 @@ TIMER_FUNC(status_change_timer){
 				sce->val2 = 0;
 				clif_bossmapinfo( *sd, boss_md, BOSS_INFO_ALIVE );
 			// Boss is dead
-			}else if( boss_md->spawn_timer != INVALID_TIMER && sce->val2 == 0 ){
-				sce->val2 = 1;
-				clif_bossmapinfo( *sd, boss_md, BOSS_INFO_DEAD );
-				// [Stingor] MVP tracker : second et dernier appelant légitime —
-				// le boss est mort pendant le buff, sans réutiliser de miroir.
-				mvp_tracker_earn_exact( *sd, *boss_md );
+			}else{
+				if( boss_md->spawn_timer != INVALID_TIMER && sce->val2 == 0 ){
+					sce->val2 = 1;
+					clif_bossmapinfo( *sd, boss_md, BOSS_INFO_DEAD );
+					// [Stingor] MVP tracker : second et dernier appelant légitime —
+					// le boss est mort pendant le buff, sans réutiliser de miroir.
+					mvp_tracker_earn_exact( *sd, *boss_md );
+				}
+
+				// [Stingor] Un autre MVP de la carte est vivant : le miroir le suit.
+				mob_data* other_md = map_getmob_boss( sd->m );
+
+				if( other_md != nullptr && other_md != boss_md && other_md->prev != nullptr ){
+					sce->val1 = other_md->id;
+					sce->val2 = 0;
+				}
 			}
 		}
 		break;

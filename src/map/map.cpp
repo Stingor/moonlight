@@ -2681,24 +2681,44 @@ bool map_blid_exists( int32 id ) {
 /*==========================================
  * Convex Mirror
  *------------------------------------------*/
+// [Stingor] Une carte peut porter plusieurs MVP (odin_past) : le vivant d'abord,
+// sinon celui qui revient le premier, sinon n'importe lequel.
 mob_data * map_getmob_boss(int16 m)
 {
-	DBIterator* iter;
-	mob_data *md = nullptr;
-	bool found = false;
+	mob_data* next = nullptr;
+	t_tick next_tick = 0;
+	mob_data* any = nullptr;
+	mob_data* alive = nullptr;
 
-	iter = db_iterator(bossid_db);
-	for( md = (mob_data*)dbi_first(iter); dbi_exists(iter); md = (mob_data*)dbi_next(iter) )
+	DBIterator* iter = db_iterator(bossid_db);
+	for( mob_data* md = (mob_data*)dbi_first(iter); dbi_exists(iter); md = (mob_data*)dbi_next(iter) )
 	{
-		if( md->m == m )
+		if( md->m != m )
+			continue;
+
+		if( md->prev != nullptr )
 		{
-			found = true;
+			alive = md;
 			break;
+		}
+
+		if( any == nullptr )
+			any = md;
+
+		const struct TimerData* timer = md->spawn_timer != INVALID_TIMER ? get_timer( md->spawn_timer ) : nullptr;
+
+		if( timer != nullptr && ( next == nullptr || DIFF_TICK( timer->tick, next_tick ) < 0 ) )
+		{
+			next = md;
+			next_tick = timer->tick;
 		}
 	}
 	dbi_destroy(iter);
 
-	return (found)? md : nullptr;
+	if( alive != nullptr )
+		return alive;
+
+	return next != nullptr ? next : any;
 }
 
 mob_data * map_id2boss(int32 id)
