@@ -23,17 +23,39 @@ gonryun,159,116,4	script	Cartman::sting_IA	MVP_STING,{
 	}
 	close;
 
+L_ecoute:
+	// Un message sans declencheur : Sting ne l'ecoute que s'il vient de parler,
+	// a ce joueur ou, a defaut, a tout le monde. Le service juge ensuite si le
+	// message est pour lui.
+	.@cle = getcharid(3);
+	if (.ecoute_fin[.@cle] < gettimetick(2)) {
+		.@cle = 0;
+		if (.ecoute_fin[0] < gettimetick(2)) end;
+		getmapxy(.@pj_map$, .@pj_x, .@pj_y, BL_PC);
+		getmapxy(.@st_map$, .@st_x, .@st_y, BL_NPC);
+		if (distance(.@pj_x, .@pj_y, .@st_x, .@st_y) > .scanr) end;
+	}
+	.@ecoute = 1;
+	// suite dans L_chat
 L_chat:
 	if(.online != 1) end;
 	.veille_chat = gettimetick(2);       // parler a Sting compte comme une activite
 	if (.veille) callsub S_Veille, 0;   // on lui parle : il se reveille
 	if(.trip != 0) end;
-	if(gettimetick(2) - .cooldown < 5) end;
-	.cooldown = gettimetick(2);
-
 	.@player$ = $@p1$;
 	.@msg$    = $@p2$;
 	.@aid     = getcharid(3);
+	if (.@ecoute) {
+		.@msg$ = "[ECOUTE] "+.@msg$;
+	} else {
+		if(gettimetick(2) - .cooldown < 5) end;
+		.cooldown = gettimetick(2);
+		.@cle = .@aid;
+	}
+	// Un message a la fois : l'ecoute se ferme le temps d'y repondre.
+	.@fin = .ecoute_fin[.@cle];
+	.ecoute_fin[.@cle] = 0;
+
 	.@reqid$  = ""+.@aid+gettimetick(2);
 
 	// Joueurs a proximite (6 cases, limite 5 pour eviter overflow player_ctx)
@@ -49,16 +71,21 @@ L_chat:
 	}
 	.@pctx$ = .@player$+"|"+BaseLevel+"|"+JobLevel+"|"+Class+"|"+Zeny+"|"+Weight+"|"+MaxWeight+"|"+.@nearby$;
 	query_sql "INSERT INTO chatbot_queue (reqid, player, message, player_ctx) VALUES ('"+ .@reqid$ +"','"+ escape_sql(.@player$) +"','"+ escape_sql(.@msg$) +"','"+ escape_sql(.@pctx$) +"')";
-	emotion 0;	// /! : le NPC remarque qu'on lui parle
+	if (!.@ecoute) emotion 0;	// /! : le NPC remarque qu'on lui parle
 	// Attente adaptative : check toutes les 1s jusqu'a 60s max
 	.@tries = 0;
 	while(.@response$ == "" && .@tries < 60) {
 		sleep 1000;
 		query_sql "SELECT response FROM chatbot_queue WHERE reqid='"+ .@reqid$ +"' AND status='done'", .@response$;
 		.@tries++;
-		if (.@response$ == "" && .@tries % 3 == 1) emotion 9;	// /... en train de reflechir
+		if (.@response$ == "" && !.@ecoute && .@tries % 3 == 1) emotion 9;	// /... en train de reflechir
 	}
 
+	if (.@response$ == "" || .@response$ == "@SILENCE@") {
+		// Pas de replique : l'ecoute reprend la ou elle en etait.
+		if (.ecoute_fin[.@cle] == 0) .ecoute_fin[.@cle] = .@fin;
+		end;
+	}
 	if(.@response$ != "") {
 		explode(.@parts$, .@response$, "|");
 		.@i = 0;
@@ -80,7 +107,7 @@ L_chat:
 			.@i = 1;
 		}
 		while(.@parts$[.@i] != "") {
-			callsub S_Speak, .@parts$[.@i];
+			callsub S_Speak, .@parts$[.@i], .@aid;
 			.@i++;
 			sleep 200;
 			if(.@parts$[.@i] != "") sleep 1200;
@@ -110,6 +137,11 @@ S_SayEvent:
 	.@ev_fb$   = getarg(1);
 	.@ev_pl$   = getarg(2, "");
 	.@ev_ctx$  = getarg(3, "");
+	.@ev_aid   = 0;   // a tout le monde
+	if (.@ev_pl$ != "") {
+		.@ev_aid = getcharid(3, .@ev_pl$);
+		if (.@ev_aid == 0) .@ev_aid = -1;   // joueur parti : personne a ecouter
+	}
 	.@ev_resp$ = "";
 	.@ev_reqid$ = "EV"+getnpcid(0)+gettimetick(2)+rand(1000);
 	query_sql "INSERT INTO chatbot_queue (reqid, player, message, player_ctx) VALUES ('"+ .@ev_reqid$ +"','"+ escape_sql(.@ev_pl$) +"','"+ escape_sql(.@ev_msg$) +"','"+ escape_sql(.@ev_ctx$) +"')";
@@ -123,7 +155,7 @@ S_SayEvent:
 	explode(.@ev_parts$, .@ev_resp$, "|");
 	.@ev_i = 0;
 	while (.@ev_parts$[.@ev_i] != "") {
-		callsub S_Speak, .@ev_parts$[.@ev_i];
+		callsub S_Speak, .@ev_parts$[.@ev_i], .@ev_aid;
 		.@ev_i++;
 		sleep 200;
 		if (.@ev_parts$[.@ev_i] != "") sleep 1200;
@@ -134,6 +166,10 @@ S_Speak:
 	// Une replique : ecrite au-dessus du PNJ, et deposee pour sa voix
 	// (tools/sting_voice_service.py) avec la position du PNJ. Sans service
 	// de voix, la table se remplit sans lecteur et la replique ecrite part.
+	// getarg(1) = a qui il parle, donc qui il ecoute ensuite sans declencheur :
+	// un account_id, 0 pour tout le monde, absent pour personne.
+	.@sp_aid = getarg(1, -1);
+	if (.ecoute_duree > 0 && .@sp_aid >= 0) .ecoute_fin[.@sp_aid] = gettimetick(2) + .ecoute_duree;
 	.@sp_mes$ = strnpcinfo(0)+" : "+getarg(0);
 	npctalk .@sp_mes$; logchat .@sp_mes$;
 	getmapxy(.@sp_map$, .@sp_x, .@sp_y, BL_NPC);
@@ -447,6 +483,7 @@ OnTimer3000:
 			if (.@mhp > 0) {
 				if (.@hp * 100 / .@mhp <= 5) {
 					.@found$ = strcharinfo(0);
+					.@found_aid = getcharid(3);
 					.@pct    = .@hp * 100 / .@mhp;
 					.@pctx$  = .@found$+"|"+BaseLevel+"|"+JobLevel+"|"+Class+"|"+Zeny+"|"+Weight+"|"+MaxWeight+"|";
 					detachrid;
@@ -471,6 +508,7 @@ OnTimer3000:
 				while (.@rp$[.@j] != "") {
 					.@mes$ = strnpcinfo(0)+" : "+.@rp$[.@j];
 					npctalk .@mes$; logchat .@mes$;
+					if (.ecoute_duree > 0) .ecoute_fin[.@found_aid] = gettimetick(2) + .ecoute_duree;
 					.@j++;
 					sleep 200;
 					if (.@rp$[.@j] != "") sleep 1200;
@@ -749,6 +787,7 @@ OnInit:
 	.mvp_ev_dummy_gid = 0;
 	.wr = 5;
 	.scanr = 6;      // rayon de scan pour les events automatiques (moqueries HP bas, buffs)
+	.ecoute_duree = 30; // apres une replique, ecoute sans declencheur le joueur vise (s, 0 = jamais)
 	.tick = 0;       // pour le mouvement aléatoire
 	.mockcd = 0;     // cooldown des moqueries HP basées sur le scan
 	.mvp_cd = 14400; // 4h de cooldown entre les plaintes de Sting après un kill de MVP (si le killer est le même joueur)
@@ -808,6 +847,7 @@ OnInit:
 	.pvp_lose$[7] = "Dix points bien mérités... à une chance près. Savoure, ça durera pas.";
 	defpattern 2, "(?i)([^:]+) *: *(.*(?:cartman|\\bbot\\b).*)", "L_chat";
 	defpattern 2, "([^:]+) *: *(².*)", "L_chat";
+	defpattern 2, "([^:]+) *: *(.*)", "L_ecoute";   // en dernier : les declencheurs passent d'abord
 	$sting_dbg_forcepvp  = 0;  // flag debug GM : force declenchement event PvP
 	// [Persist] Restauration des cooldowns apres reload ou redemarrage
 	// Les timestamps > 0 indiquent une valeur sauvegardee (gettimetick(2) ~ 1.7e9)

@@ -288,7 +288,8 @@ ECHO_OPENING   = _TUNED["ECHO_OPENING"]
 
 SSL_CTX   = ssl.create_default_context(cafile=certifi.where())
 # Les échanges de tous les joueurs, du plus ancien au plus récent :
-# {"player", "message", "reply"}. Un seul fil, parce que la scène est
+# {"player", "message", "reply"}, "player" vide quand il a parlé à la
+# cantonade. Un seul fil, parce que la scène est
 # commune : jeu et Discord se relaient, chacun lit ce que le bot dit aux autres.
 exchanges    = []
 def _set_bot_status(cursor, online: int, resume_epoch: float = 0.0, note: str = ""):
@@ -1368,6 +1369,33 @@ def _event_prompt_body(tag: str, player: str, rest: str) -> str:
     return None
 
 
+# Ce que le fil retient d'un événement, à la place du message du joueur : sans
+# lui, le bot ne sait pas de quoi on lui parle quand on répond à sa réplique.
+_EVENT_MEMORY = {
+    "EVENT_TRIP_GO":      "(tu pars farmer un donjon)",
+    "EVENT_TRIP_BACK":    "(tu reviens de ton donjon)",
+    "EVENT_PVP_TAUNT":    "(tu défies tout le monde au PvP)",
+    "EVENT_PVP_WIN":      "(personne n'est venu t'affronter au PvP)",
+    "EVENT_PVP_LOSE":     "(vient de te battre au PvP)",
+    "EVENT_MVP":          "(vient de tuer le MVP {rest} que tu convoitais)",
+    "EVENT_MVP_SPAWNING": "(tu pars attendre le respawn du boss {rest})",
+}
+# Ceux dont le champ « player » porte bien le joueur à qui le bot s'adresse.
+_EVENTS_TO_PLAYER = {"EVENT_PVP_LOSE", "EVENT_MVP"}
+
+
+def _remember_event(tag: str, player: str, rest: str, reply: str):
+    """Range la réplique d'un événement dans le fil commun. Des répliques lancées
+    à la cantonade, seule la dernière est gardée : une nuit sans joueur
+    remplirait sinon le fil des monologues du bot."""
+    if BLANK_MODE or tag not in _EVENT_MEMORY:
+        return
+    target = player if tag in _EVENTS_TO_PLAYER else ""
+    if not target:
+        exchanges[:] = [e for e in exchanges if e["player"]]
+    _remember(target, _EVENT_MEMORY[tag].format(rest=rest or "?"), reply)
+
+
 def _get_player_memory(player: str, conn, is_auto: bool = False) -> str:
     """Lit/met à jour la mémoire inter-sessions du joueur dans chatbot_memory.
     Retourne une ligne de contexte si le joueur est un habitué, "" sinon.
@@ -1457,14 +1485,60 @@ def _remember(player: str, message: str, reply: str):
 
 def _scene_note(player: str, scene: list) -> str:
     """Dit au modèle qu'il parle à plusieurs, et à qui il vient de répondre."""
-    others = list(dict.fromkeys(e["player"] for e in scene if e["player"] != player))
+    others = list(dict.fromkeys(e["player"] for e in scene if e["player"] not in ("", player)))
     note = (f"[CONVERSATION À PLUSIEURS] Tu parles avec {', '.join(others)} et {player}, qui lisent tous tes réponses. "
             f"Chaque message commence par le nom de son auteur ; toi, n'écris pas le tien.")
     last = scene[-1]["player"]
-    if last != player:
+    if last and last != player:
         note += (f" Ta dernière réplique était pour {last}. C'est {player} qui parle maintenant : "
                  f"il peut réagir à ce que tu as dit à {last}, ou parler d'autre chose.")
     return note
+
+
+# Le PNJ pose ce préfixe sur un message écrit sans déclencheur, juste après une
+# réplique du bot, et n'affiche rien quand la réponse est SILENCE.
+LISTEN_PREFIX = "[ECOUTE] "
+SILENCE = "@SILENCE@"
+
+# Juge à part, et non une consigne dans le prompt maître : dans la peau du
+# personnage, le modèle se tait devant des réponses et répond à des tiers.
+# Sans exemples, il prend pour lui un message qui nomme un autre joueur.
+_ADDRESSED_PROMPT = [{"role": "system", "content": (
+    "Tu observes le chat public d'une ville de jeu en ligne. Le PNJ vient de parler, puis un joueur près de lui "
+    "écrit un message. Le joueur répond-il au PNJ ? "
+    "OUI : il réagit à ce que le PNJ a dit, l'insulte, se défend, rit, ou lui demande quelque chose. "
+    "NON : il interpelle un autre joueur par son nom, organise un groupe ou une instance, vend, achète, "
+    "ou salue tout le monde. Réponds par un seul mot : OUI ou NON.")}]
+for _said, _who, _text, _verdict in (
+        ("T'as vraiment un équipement de clochard, Aldo !", "Aldo", "parle pour toi", "OUI"),
+        ("T'as vraiment un équipement de clochard, Aldo !", "Aldo", "Bruno t'es dispo pour la quête ?", "NON"),
+        ("Personne n'ose venir me défier, bande de lâches !", "Carla", "t'étais où d'abord ?", "OUI"),
+        ("Personne n'ose venir me défier, bande de lâches !", "Carla", "il reste une place dans le groupe ?", "NON"),
+        ("Aldo, tu vas crever au premier poring.", "Aldo", "Carla viens voir mon nouveau casque", "NON"),
+        ("Aldo, tu vas crever au premier poring.", "Aldo", "j'avoue", "OUI")):
+    _ADDRESSED_PROMPT += [{"role": "user", "content": f"PNJ : {_said}\n{_who} : {_text}"},
+                          {"role": "assistant", "content": _verdict}]
+
+
+def _is_addressed(player: str, message: str) -> bool:
+    """Un message écrit sans déclencheur répond-il à la dernière réplique du bot ?
+    Dans le doute, non : se taire se remarque moins que répondre à côté."""
+    said = next((e["reply"] for e in reversed(exchanges) if e["player"] in ("", player)), "")
+    if BLANK_MODE or not said:
+        said = _RECENT_REPLIES[-1] if _RECENT_REPLIES else ""
+    if not said or not message:
+        return False
+    try:
+        verdict, _, _ = _llm_request(
+            _ADDRESSED_PROMPT + [{"role": "user", "content": f"PNJ : {said}\n{player} : {message}"}],
+            max_tokens=3, temperature=0.0, presence_penalty=0.0, frequency_penalty=0.0, repeat_penalty=1.0)
+    except Exception as e:
+        print(f"[MoonBot] ÉCOUTE : juge injoignable ({e})", file=sys.stderr)
+        return False
+    addressed = verdict.upper().startswith("OUI")
+    print(f"[MoonBot] ÉCOUTE | {player}: {message[:60]!r} -> {'pour lui' if addressed else 'pas pour lui'}",
+          file=sys.stderr)
+    return addressed
 
 
 # Le nom du bot en tête de réplique : il imite les messages signés qu'il relit.
@@ -1540,18 +1614,25 @@ def _called_rambling(message: str) -> bool:
 def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> str:
     player = player.strip()
 
+    if message.startswith(LISTEN_PREFIX):
+        message = message[len(LISTEN_PREFIX):].strip()
+        if not _is_addressed(player, message):
+            return SILENCE
+
     message = message.lstrip("²").strip()
     print(f"[MoonBot] === requête player={player!r} message[:80]={message[:80]!r}", file=sys.stderr)
 
-    # Événements scriptés du NPC (trip, PvP, MVP) : génération one-shot, HORS historique
-    # de conversation (un event ne doit pas polluer la mémoire du chat joueur).
+    # Événements scriptés du NPC (trip, PvP, MVP) : génération one-shot, sans relire
+    # le fil, mais la réplique y entre : un joueur peut y répondre.
     if message.startswith("[EVENT_"):
         m = re.match(r"\[(EVENT_[A-Z_]+)\]\s*(.*)", message)
         ev = _event_prompt(m.group(1), player, m.group(2).strip()) if m else None
         if ev:
             print(f"[MoonBot] EVENT {m.group(1)} | player={player!r} rest={m.group(2)!r}", file=sys.stderr)
-            return _strip_skill_tokens(moonbot_chat([{"role": "system", "content": SYSTEM_PROMPT},
-                                                     {"role": "user", "content": ev}]))
+            reply = _strip_skill_tokens(moonbot_chat([{"role": "system", "content": SYSTEM_PROMPT},
+                                                      {"role": "user", "content": ev}]))
+            _remember_event(m.group(1), player, m.group(2).strip(), reply)
+            return reply
         # Tag d'event non reconnu (ou regex KO) : surtout NE PAS retomber dans le chemin chat
         # normal, sinon le modèle reçoit le tag brut "[EVENT_XXX]" et le récite tel quel
         # ("Trip go ? ..."). Retour vide -> le NPC affiche sa réplique hardcodée (getarg(1)).
@@ -1589,9 +1670,9 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
             notes += "\n[VARIÉTÉ] On te reproche de radoter : réponds-y, et passe à autre chose."
         # HISTORY_MAX se change à chaud : le fil peut être plus long que lui.
         scene = exchanges[max(0, len(exchanges) - HISTORY_MAX // 2):]
-        shared = any(e["player"] != player for e in scene)
+        shared = any(e["player"] not in ("", player) for e in scene)
         # Seul avec le bot, un joueur n'a pas besoin d'être nommé à chaque ligne.
-        signed = (lambda name, text: f"{name} : {' '.join(text.split())}") if shared else (lambda name, text: text)
+        signed = lambda name, text: f"{name} : {' '.join(text.split())}" if shared and name else text
         if shared:
             notes += "\n" + _scene_note(player, scene)
             print(f"[MoonBot] SCÈNE | {', '.join(dict.fromkeys(e['player'] for e in scene))}", file=sys.stderr)
@@ -3076,6 +3157,8 @@ def process_pending(conn):
                         _age = f" [lat {(datetime.datetime.now() - row['created_at']).total_seconds():.1f}s]"
                     except Exception:
                         pass
+                if response == SILENCE:
+                    continue
                 _note_reply(row.get("created_at"))
                 print(f"[MoonBot] {row['player']}: {row['message'][:60]!r}{_age}")
                 print(f"       -> {response!r}")
@@ -3653,7 +3736,7 @@ def _consume_forget():
         print(f"[MoonBot] {moonbot_settings.FORGET_FILE} illisible : {e}", file=sys.stderr)
         return
     if moonbot_settings.FORGET_ALL in names:
-        count = len({e["player"] for e in exchanges})
+        count = len({e["player"] for e in exchanges} - {""})
         exchanges.clear()
         _RECENT_REPLIES.clear()
         print(f"[MoonBot] mémoire vidée : {count} conversations oubliées")
@@ -3676,7 +3759,7 @@ def _write_state():
         "prompt_source": SYSTEM_PROMPT_SOURCE,
         "prompt_chars": len(SYSTEM_PROMPT),
         "figures_source": _FIGURE_NOTES_SOURCE,
-        "conversations": {p: 2 * n for p, n in collections.Counter(e["player"] for e in exchanges).items()},
+        "conversations": {p: 2 * n for p, n in collections.Counter(e["player"] for e in exchanges if e["player"]).items()},
         "latency_avg_s": (sum(_latencies) / len(_latencies)) if _latencies else None,
         "tunables": {t.key: globals()[t.key] for t in moonbot_settings.TUNABLES},
         **_stats,
