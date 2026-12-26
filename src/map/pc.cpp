@@ -1134,7 +1134,8 @@ bool pc_can_sell_item( const map_session_data* sd, const item* item, enum npc_su
 
 	switch (shoptype) {
 		case NPCTYPE_SHOP:
-			if (item->bound && battle_config.allow_bound_sell&ISR_BOUND_SELLABLE && (
+			// [Stingor] Un objet lié marqué NoSell reste invendable.
+			if (item->bound && battle_config.allow_bound_sell&ISR_BOUND_SELLABLE && itemdb_cansell(item, pc_get_group_level(sd)) && (
 				item->bound != BOUND_GUILD ||
 				(sd->guild && sd->status.char_id == sd->guild->guild.member[0].char_id) ||
 				(item->bound == BOUND_GUILD && !(battle_config.allow_bound_sell&ISR_BOUND_GUILDLEADER_ONLY))

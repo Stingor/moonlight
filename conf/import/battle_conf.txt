@@ -304,7 +304,7 @@ allow_equip_restricted_item: yes
 item_enabled_npc: yes
 item_flooritem_check: yes
 default_bind_on_equip: 4
-allow_bound_sell: 0x0
+allow_bound_sell: 0x4
 broadcast_hide_name: 2
 rental_transaction: yes
 min_shop_buy: 1
