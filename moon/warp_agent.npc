@@ -287,7 +287,7 @@ L_Instance:
 					"Central Laboratory",
 					"Charleston in Distess",
 					"Devil's Tower",
-					"EDDA - Somatology Laboratory",
+					"EDDA - Somatology Laboratory (HM sur place)",
 					"Endless Cellar (HM, Custom)",
 					"Endless Tower (HM)",
 					"Faceworms Nest (Solo)",
@@ -597,7 +597,7 @@ L_InstMenu:
 		case INST_HEART_HUNTER_WAR_BASE_1: { // Heart Hunter War Base 1 et 2 : le commandant, ein_fild04 (episode 16.2)
 			warp_fct("ein_fild04", 275, 339);
 		}
-		case INST_JOURNEY_OF_EXPEDITION: { // EDDA: Somatology Laboratory (instance Journey of Expedition) : Sierra, a Juno
+		case INST_JOURNEY_OF_EXPEDITION: { // EDDA: Somatology Laboratory (instance Journey of Expedition) : Sierra, a Juno, qui fait choisir la difficulté du mode Combat
 			warp_fct("yuno", 216, 342);
 		}
 		case INST_OLD_GLAST_HEIM_HARD: { // Old Glast Heim Hard : Another Hugin, glast_01

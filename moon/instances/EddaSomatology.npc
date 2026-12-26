@@ -12,6 +12,7 @@
 //= moon/rathena/other/hayakawakaki_functions.npc, appel a
 //= instance_points (systeme propre a l'auteur) retire, recompense
 //= du mode Exploration corrigee (25786 au lieu d'un second 25787).
+//= Hard mode Moonlight ('hm) sur le mode Combat seul.
 //============================================================
 
 yuno,214,347,5	script	Nina#somatology_instance	4_DR_F_01,{
@@ -395,6 +396,9 @@ yuno,216,345,3	script	Sierra#somatology_instance	4_F_SCIENCE,{
 			end;
 			
 		case 2:
+			// La difficulté se choisit à la création et l'instance la garde ('hm).
+			.@hardmode = callfunc("hardmode_menu", "[ Nina ]");
+			clear;
 			mes "[ Nina ]";
 			mes "Alright! The synchronization for the Combat Mode is in progress!";
 			mes "When the synchronization is complete, ^0000CDyou can talk to Sierra and start interpreting it!^000000";
@@ -402,7 +406,10 @@ yuno,216,345,3	script	Sierra#somatology_instance	4_F_SCIENCE,{
 				setquest 16400;
 			if(isbegin_quest(16399) > 0)
 				erasequest 16399;
-			instance_create(.@md_name$);
+			if(instance_create(.@md_name$, IM_PARTY, getcharid(1), .@hardmode) < 1)
+				end;
+			if(.@hardmode > 1)
+				logmes "Création de l'instance: " + .@md_name$ + " niveau " + .@hardmode;
 			set getinstancevar('type, instance_id(IM_PARTY)),1;
 			end;
 			
@@ -479,7 +486,8 @@ yuno,220,353,3	script	Ravian#rgsr_lab_enchant	4_DR_F_02,{
 			mes "The cost varies depending of the type of enchant.";
 			mes "What type of enchant do you want to take a look at?";
 			next;
-			switch(select("General Enchant:Advanced Enchant:Specific Enchant")){
+			.@s = select("General Enchant:Advanced Enchant:Specific Enchant");
+			switch(.@s){
 				case 1:
 					setarray .@cost,25786,50,25787,50;
 					break;
@@ -501,10 +509,10 @@ yuno,220,353,3	script	Ravian#rgsr_lab_enchant	4_DR_F_02,{
 			switch(.@s){
 				case 1:
 					mes "[ Ravian ]";
-					mes "The general enchant has a ^0000CD35% chance of failure for the 4th slot.^000000 And ^FF0000There is a 5% chance of the weapon being destroyed^000000 in the process.";
+					mes "The general enchant has a ^0000CD34% chance of failure for the 4th slot.^000000 And ^FF0000there is a 1.4% chance of the weapon being destroyed^000000 in the process.";
 					next;
 					mes "[ Ravian ]";
-					mes "For the 3rd slot, it has a ^0000CD70% chance of failure^000000 and ^FF0000a 5% chance of the weapon being destroyed^000000 in the process.";
+					mes "For the 3rd slot, it has a ^0000CD90.7% chance of failure^000000 and ^FF0000a 17.2% chance of the weapon being destroyed^000000 in the process.";
 					next;
 					mes "[ Ravian ]";
 					mes "The enchants are the same regardless of the enchant method you use.";
@@ -514,10 +522,10 @@ yuno,220,353,3	script	Ravian#rgsr_lab_enchant	4_DR_F_02,{
 					
 				case 2:
 					mes "[ Ravian ]";
-					mes "The advanced enchant has a ^0000CD10% chance of failure for the 4th slot.^000000 And no chance of the weapon being destroyed in the process.";
+					mes "The advanced enchant has a ^0000CD9% chance of failure for the 4th slot.^000000 And no chance of the weapon being destroyed in the process.";
 					next;
 					mes "[ Ravian ]";
-					mes "For the 3rd slot, it has a ^0000CD30% chance of failure^000000. Of course, because of the high cost, there is not chance that the weapon is going to be destroyed.";
+					mes "For the 3rd slot, it has a ^0000CD50.3% chance of failure^000000. Of course, because of the high cost, there is not chance that the weapon is going to be destroyed.";
 					next;
 					mes "[ Ravian ]";
 					mes "If you want to enchant the 3rd slot securely and at a low cost, this option may be your choice.";
@@ -599,8 +607,14 @@ yuno,220,353,3	script	Ravian#rgsr_lab_enchant	4_DR_F_02,{
 	mes "Enchant Cost :";
 	for(.@i = 0; .@i < getarraysize(.@cost); .@i += 2)
 		mes "<ITEM>"+getitemname(.@cost[.@i])+"<INFO>"+.@cost[.@i]+"</INFO></ITEM> x " + .@cost[.@i+1];
-	mes "^0000CDSuccess chance is " + (100-.@chance[0]) + "%^000000";
-	mes "^FF0000Destroyed chance is " + .@chance[1] + "%^000000";
+	// Les chances réelles, en millièmes : au 3e slot, un second tirage (.@chance[2]) décide de
+	// l'enchant, et la destruction ne se tire qu'après un échec.
+	.@success = cap_value(101-.@chance[0],0,100) * 10;
+	if(.@slot == 2 && !.@select)
+		.@success = .@success * .@chance[2] / 100;
+	.@destroyed = (1000-.@success) * cap_value(.@chance[1]-1,0,100) / 100;
+	mes "^0000CDSuccess chance is " + (.@success/10) + "." + (.@success%10) + "%^000000";
+	mes "^FF0000Destroyed chance is " + (.@destroyed/10) + "." + (.@destroyed%10) + "%^000000";
 	if(.@select)
 		mes "^0000CDYou selected the " + getitemname(.special_enchant[.@s]) + " as your special enchant.^000000";
 	mes "Do you want to proceed?";
@@ -680,6 +694,8 @@ function	weapon_check	{
 OnInstanceInit:
 	set_instance_var("first_floor$",instance_mapname("1@gol1"));
 	set_instance_var("second_floor$",instance_mapname("1@gol2"));
+	setmapflag instance_mapname("1@gol1"),mf_bexp,('hm * 100);	// difficulté N : expérience de base x N
+	setmapflag instance_mapname("1@gol2"),mf_bexp,('hm * 100);
 	.@map$ = get_instance_var("first_floor$");
 	instance_enable("Sierra#edda_lab_start-1",false);
 	instance_enable("Sierra#edda_lab_0-1",false);
@@ -3204,8 +3220,8 @@ end;
 		if(isbegin_quest(16392) == 0){
 			setquest 16392;
 			completequest 16392;
-			getitem 25787,5;
-			getitem 25786,5;
+			getitem 25787,10;
+			getitem 25786,10;
 		}
 		next;
 		cutin "",255;
@@ -5064,7 +5080,7 @@ OnSpawn00:
 	setarray .@xy,161,190,20542,160,189,20542,159,188,20542,156,188,20542,171,200,20542,175,202,20542,176,201,20542,177,202,20542,
 	158,203,20541,159,204,20541,160,203,20541,161,203,20541,173,189,20543,175,189,20543,176,188,20543,176,187,20543;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;	
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);	
 end;
 
 OnMobKill00:
@@ -5087,7 +5103,7 @@ OnSpawn01:
 	62,310,20538,64,310,20538,65,308,20541,65,306,20542,67,306,20542,69,308,20542,71,308,20541,73,307,20542,63,307,20542,
 	8,317,20542,10,317,20542,13,317,20542,15,317,20542,14,319,20543,12,319,20543,10,319,20541,8,319,20541,10,321,20542,13,321,20542;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);
 end;
 
 OnMobKill01:
@@ -5109,7 +5125,7 @@ OnSpawn02:
 	setarray .@xy,104,187,20542,104,189,20542,106,190,20542,127,195,20542,128,195,20542,129,194,20542,110,202,20543,111,202,20543,111,203,20543,127,207,20541,129,207,20541,131,207,20541,
 	121,221,20543,118,221,20543,114,221,20541,114,218,20541,118,218,20541,121,218,20541,89,224,20542,89,221,20542,89,218,20542,92,218,20542,92,221,20542,92,224,20542;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;	
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);	
 end;
 
 OnMobKill02:
@@ -5136,7 +5152,7 @@ OnSpawn03:
 	91,141,20543,94,141,20543,97,141,20543,97,138,20541,91,138,20541,91,135,20542,94,135,20542,97,137,20542,
 	53,139,20542,53,136,20542,53,133,20542,48,138,20541,48,135,20538,48,132,20538,87,93,20538,87,88,20538,83,93,20542,83,101,20542,83,86,20541;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;	
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);	
 end;
 
 OnMobKill03:
@@ -5176,7 +5192,7 @@ OnSpawn04:
 	.@event$ = instance_npcname(strnpcinfo(0))+"::OnMobKill04";
 	setarray .@xy,100,29,20542,100,16,20542,103,17,20541,117,31,20542,127,32,20542,125,28,20542,131,28,20541;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;	
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);	
 end;
 
 OnMobKill04:
@@ -5214,7 +5230,7 @@ OnSpawn05:
 	142,109,20539,143,109,20539,145,109,20539,142,112,20543,142,110,20542,147,119,20541,149,121,20538,149,119,20538,
 	155,139,20537,155,137,20537,155,135,20537,155,133,20537,153,133,20539,153,135,20539,153,137,20539,153,139,20539,159,139,20542,159,137,20543,159,135,20542,159,133,20543,156,140,20542;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);
 end;
 
 OnMobKill05:
@@ -5241,7 +5257,7 @@ OnSpawn06:
 	setarray .@xy,173,303,20537,172,302,20537,172,301,20537,173,301,20537,174,301,20537,174,302,20537,154,299,20541,154,301,20541,153,301,20541,153,300,20541,151,298,20543,151,296,20543,151,295,20543,150,295,20543,
 	150,304,20542,149,306,20542,147,304,20542,146,305,20542;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);
 end;
 
 OnMobKill06:
@@ -5394,8 +5410,8 @@ OnSpawn:
 
 	instance_event(strnpcinfo(0),"OnWarp",false);
 	.@map$ = get_instance_var("second_floor$");
-	monster .@map$,49,63,"Nameless Swordsman",20536,1,instance_npcname(strnpcinfo(0)) + "::OnBossKill";
 	set_instance_var("edda_boss",1);
+	mobhm('hm,0,.@map$,49,63,"Nameless Swordsman",20536,1,instance_npcname(strnpcinfo(0)) + "::OnBossKill");
 	for(.@i = 0; .@i < 2; .@i++)
 		instance_enable("#edda_c_wall_4-" + .@i,true);
 	setcell .@map$,50,44,52,44,CELL_WALKABLE,false;
@@ -5455,7 +5471,7 @@ OnSlave:
 		setarray .@mob,56,70,20538,56,56,20539,44,56,20542,44,68,20543;
 		for(.@i = 0; .@i < getarraysize(.@mob); .@i += 3){
 			if(get_instance_var("edda_boss") == 1)
-				monster .@map$,.@mob[.@i],.@mob[.@i+1],"--ja--",.@mob[.@i+2],1,instance_npcname(strnpcinfo(0)) + "::OnSlaveDie";
+				mobhm('hm,0,.@map$,.@mob[.@i],.@mob[.@i+1],"--ja--",.@mob[.@i+2],1,instance_npcname(strnpcinfo(0)) + "::OnSlaveDie");
 			if(get_instance_var("edda_boss") == 0){
 				killmonster .@map$,instance_npcname(strnpcinfo(0)) + "::OnSlaveDie";
 				break;
@@ -5569,8 +5585,16 @@ end;
 		if(isbegin_quest(16392) == 0){
 			setquest 16392;
 			completequest 16392;
-			getitem 25787,10;
-			getitem 25786,10;
+			getitem 25787,20;
+			getitem 25786,20;
+			if('hm > 1){
+				// La difficulté N ajoute 10 x (N - 1) de chaque matériau, N millions de zeny et,
+				// dès 7, un Mystical Card Album. La quête 16392 ne laisse toucher la fin qu'une fois.
+				setarray .@item$[0],25787,25786,12246;	// Bio_Test_Fragment, Bio_Reseearch_Docu, Magic_Card_Album
+				setarray .@amount$[0],10*('hm-1),10*('hm-1),('hm >= 7?1:0);
+				logmes "Fin d'instance " + instance_live_info(ILI_NAME) + " niveau " + 'hm + " Owner: " + getpartyleader(instance_live_info(ILI_OWNER));
+				callfunc "instancereward",'hm,instance_live_info(ILI_NAME),1000000*'hm,implode(.@item$,":"),implode(.@amount$,":");
+			}
 		}
 		next;
 		cutin "",255;
@@ -5770,7 +5794,7 @@ OnSpawn00:
 	setcell .@map$,100,72,100,76,CELL_SHOOTABLE,false;
 	setarray .@xy,93,68,20541,92,69,20542,92,71,20542,95,71,20542,94,70,20542,95,70,20537,94,69,20537,93,70,20537,94,72,20537;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;	
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);	
 end;
 
 OnMobKill00:
@@ -5801,7 +5825,7 @@ OnSpawn01:
 	setcell .@map$,84,31,95,31,CELL_SHOOTABLE,false;
 	setarray .@xy,89,18,20542,88,17,20542,88,16,20542,91,14,20542,91,13,20542,92,14,20541,89,14,20537,88,16,20537,88,15,20537,88,12,20537;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;	
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);	
 end;
 
 OnMobKill01:
@@ -5832,7 +5856,7 @@ OnSpawn02:
 	setcell .@map$,135,71,135,75,CELL_SHOOTABLE,false;
 	setarray .@xy,144,70,20542,143,71,20542,143,72,20542,141,69,20542,142,69,20537,141,70,20537,141,71,20537,144,71,20537,142,73,20541;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);
 end;
 
 OnMobKill02:
@@ -5863,7 +5887,7 @@ OnSpawn03:
 	setcell .@map$,140,31,151,31,CELL_SHOOTABLE,false;
 	setarray .@xy,145,18,20542,145,17,20542,146,17,20542,148,18,20542,144,17,20541,146,16,20537,148,16,20537,145,15,20537,144,14,20537;
 	for(.@i = 0; .@i < getarraysize(.@xy); .@i += 3)
-		monster .@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$;	
+		mobhm('hm,0,.@map$,.@xy[.@i],.@xy[.@i+1],"--ja--",.@xy[.@i+2],1,.@event$);	
 end;
 
 OnMobKill03:

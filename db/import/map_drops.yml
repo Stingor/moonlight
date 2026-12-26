@@ -2063,10 +2063,10 @@ Body:
             Rate: 20000
           - Index: 19
             Item: Pontifex_Courage
-            Rate: 10000
+            Rate: 25000
           - Index: 20
             Item: Pontifex_Wisdom
-            Rate: 10000
+            Rate: 25000
           - Index: 21
             Item: Vila_Basement_Key
             Rate: 10000
@@ -2134,10 +2134,10 @@ Body:
             Rate: 20000
           - Index: 20
             Item: Pontifex_Courage
-            Rate: 10000
+            Rate: 25000
           - Index: 21
             Item: Pontifex_Wisdom
-            Rate: 10000
+            Rate: 25000
           - Index: 22
             Item: Vila_Basement_Key
             Rate: 10000
@@ -2148,7 +2148,7 @@ Body:
             Rate: 2000
           - Index: 1
             Item: Pontifex_Courage
-            Rate: 500
+            Rate: 1500
       - Monster: EP18_MD_HEARTHUNTER_R2
         Drops:
           - Index: 0
@@ -2156,7 +2156,7 @@ Body:
             Rate: 2000
           - Index: 1
             Item: Pontifex_Wisdom
-            Rate: 500
+            Rate: 1500
       - Monster: EP18_MD_SCHULANG_L
         Drops:
           - Index: 0
@@ -2315,7 +2315,7 @@ Body:
             Rate: 2000
           - Index: 1
             Item: Pontifex_Tenacity
-            Rate: 500
+            Rate: 1500
           - Index: 2
             Item: Purificatory_Holy_O
             Rate: 2000
@@ -2335,7 +2335,7 @@ Body:
             Rate: 2000
           - Index: 1
             Item: Pontifex_Belief
-            Rate: 500
+            Rate: 1500
           - Index: 2
             Item: Purificatory_Holy_O
             Rate: 2000

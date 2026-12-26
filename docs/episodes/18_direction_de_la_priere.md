@@ -167,7 +167,7 @@ scripts d'instance lisent `ep18_main`.
 | Loup Gris | 10 pièces `Gray_W_*` (DEF 12 pour l'armure, 6 pour la cape et les chaussures, `bAtkRate` en `bAddClass`), le troc contre des Fragments d'Améthyste (`barter_ep18_1` à `3`, appelés par la chaîne) et les tickets +7 et +9 (recettes Lapine) ; les variantes `_JP` ne sont pas reprises |
 | Villa de la Tromperie | **74 armes** : 37 Adulter Fides (mode normal) et 37 Vivatus Fides (mode avancé, qui les fait tomber directement), règles habituelles : `Classes` retiré, Rebellion au Gunslinger, Kagerou et Oboro au Ninja, `MagicAttack` en `bMatk`, paliers +11 et +12 en `getallrefine() >= 22` et `>= 24`, `bAtkRate` en `bAddClass`, délais en `bDelayrate` plafonnés à -25 %, compétences fermées par la table (`SO_POISON_BUSTER` → `WZ_HEAVENDRIVE`) ; les 4 armes Doram sont écartées |
 | Pontifex | Courage, Wisdom, Belief, Tenacity : options aléatoires sur les armes Fides (recettes Lapine, groupes `PONTIFEX_*` déjà en local) |
-| Drops de carte | `1@advs` : MVP inchangés (armes Fides à 1,5 %, Pontifex Belief et Tenacity) ; Fragments d'Améthyste des mobs normaux à 2 % |
+| Drops de carte | `1@advs` : MVP inchangés (armes Fides à 1,5 %, Pontifex Belief et Tenacity) ; Fragments d'Améthyste des mobs normaux à 2 %. Pontifex relevés le 2026‑12‑26 : 1,5 % sur Sanare et Heart Hunter dans les deux modes, 25 % sur les MVP du mode normal (40 % en avancé, inchangé) |
 
 **Réforme : écartée de ce lot, portée au lot B4 (§5e).** Le Blue Prints Scroll (plans
 `Conse_F_*`) et le coffret de Demi Freyja suivent au lot B5 (§5f).
