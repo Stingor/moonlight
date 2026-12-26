@@ -311,41 +311,6 @@ Body:
       NoMail: true
       NoAuction: true
     Script: "getitem 12214,10;\n"
-  - Id: 12913
-    AegisName: Blessing_10_Scroll_Box
-    Name: Blessing 10 Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12215,10;\n"
-  - Id: 12914
-    AegisName: Inc_Agi_10_Scroll_Box
-    Name: Increase AGI 10 scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12216,10;\n"
-  - Id: 12916
-    AegisName: Assumptio_5_Scroll_Box
-    Name: Assumptio 5 Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12218,10;\n"
-  - Id: 12917
-    AegisName: Wind_Walk_10_Scroll_Box
-    Name: Wind Walk 10 Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12219,10;\n"
-  - Id: 12918
-    AegisName: Adrenaline_Scroll_Box
-    Name: Adrenaline 5 Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12220,10;\n"
   - Id: 12919
     AegisName: Megaphone_Box
     Name: Megaphone Box
@@ -374,13 +339,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 7621,10;\n"
-  - Id: 12927
-    AegisName: J_Aspersio_5_Scroll_Box
-    Name: Aspersio Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12928,10;\n"
   - Id: 12965
     AegisName: Emergency_Box1
     Name: Emergency Level 1 Scroll Box
@@ -486,12 +444,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14500,10;\n"
-  - Id: 13501
-    AegisName: Assorted_Scroll_Box
-    Name: Experience Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
   - Id: 13515
     AegisName: Grape_Box
     Name: Grape Box
@@ -513,62 +465,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 607,3;\n"
-  - Id: 13518
-    AegisName: Weapon_Card_Scroll_Box
-    Name: Weapon Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13558,1;\n"
-  - Id: 13519
-    AegisName: Armor_Card_Scroll_Box
-    Name: Armor Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13559,1;\n"
-  - Id: 13520
-    AegisName: Helmet_Card_Scroll_Box
-    Name: Helmet Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13560,1;\n"
-  - Id: 13521
-    AegisName: Hood_Card_Scroll_Box
-    Name: Garment Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13561,1;\n"
-  - Id: 13522
-    AegisName: Hood_Card_Scroll_Box2
-    Name: Shield Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13562,1;\n"
-  - Id: 13523
-    AegisName: Shoes_Card_Scroll_Box
-    Name: Shoes Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13563,1;\n"
-  - Id: 13524
-    AegisName: Accy_Card_Scroll_Box
-    Name: Accessory Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13564,1;\n"
-  - Id: 13525
-    AegisName: Zeny_Scroll_Box
-    Name: Zeny Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14508,1;\n"
   - Id: 13531
     AegisName: Light_Red_Pot_Box
     Name: Light Red Potion Box
@@ -618,41 +514,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14511,20;\n"
-  - Id: 13538
-    AegisName: Meteor_10_Scroll_Box
-    Name: Meteor Storm Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14512,10;\n"
-  - Id: 13539
-    AegisName: Storm_10_Scroll_Box
-    Name: Storm Gust Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14513,10;\n"
-  - Id: 13540
-    AegisName: Vermilion_10_Scroll_Box
-    Name: Lord of Vermilion Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14514,10;\n"
-  - Id: 13541
-    AegisName: Lex_Aeterna_Scroll_Box
-    Name: Lex Aeterna Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14515,10;\n"
-  - Id: 13542
-    AegisName: Magnificat_5_Scroll_Box
-    Name: Magnificat Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14516,10;\n"
   - Id: 13548
     AegisName: Big_Bun_Box
     Name: Big Bun Box
@@ -688,48 +549,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14526,10;\n"
-  - Id: 13553
-    AegisName: Dun_Tele_Scroll1_Box
-    Name: Dungeon Teleport Scroll 5 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14527,5;\n"
-  - Id: 13554
-    AegisName: Weapon_Card_Scroll_Box2
-    Name: Weapon Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13565,1;\n"
-  - Id: 13555
-    AegisName: Weapon_Card_Scroll_Box3
-    Name: Weapon Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13566,1;\n"
-  - Id: 13556
-    AegisName: Armor_Card_Scroll_Box2
-    Name: Armor Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13567,1;\n"
-  - Id: 13557
-    AegisName: Accy_Card_Scroll_Box2
-    Name: Accessory Card Pet Egg Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 13568,1;\n"
-  - Id: 13569
-    AegisName: PVP_Tele_Scroll_Box
-    Name: PVP Teleport Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14528,10;\n"
   - Id: 13570
     AegisName: Giant_Fly_Wing_Box50
     Name: Giant Fly Wing 50 Box
@@ -1080,20 +899,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14529,100;\n"
-  - Id: 13624
-    AegisName: Flee_30_Scroll_Box
-    Name: Evasion Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14530,1;\n"
-  - Id: 13625
-    AegisName: Accuracy_30_Scroll_Box
-    Name: Concentration Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14531,1;\n"
   - Id: 13626
     AegisName: Super_Card_Pet_Egg_Box1
     Name: Super Card Pet Egg Box 1
@@ -1333,13 +1138,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14537,10;\n"
-  - Id: 13721
-    AegisName: Dun_Tele_Scroll_Box10
-    Name: Dungeon Teleport Scroll 10 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14527,10;\n"
   - Id: 13722
     AegisName: Pecopeco_Hairband_Box
     Name: Peco Peco Hairband Box
@@ -1770,20 +1568,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 7824,10;\n"
-  - Id: 13834
-    AegisName: Dun_Tele_Scroll2_Box5
-    Name: Dungeon Teleport Scroll II 5 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14581,5;\n"
-  - Id: 13835
-    AegisName: Dun_Tele_Scroll2_Box10
-    Name: Dungeon Teleport Scroll II 10 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14581,10;\n"
   - Id: 13836
     AegisName: Mbl_Str_Dish_Box
     Name: Steamed Tongue Box
@@ -1847,34 +1631,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 7825,1;\n"
-  - Id: 13845
-    AegisName: Mysterious_Travel_Sack1
-    Name: Mystery Travel Sack A
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Mysterious_Travel_Sack1);\n"
-  - Id: 13846
-    AegisName: Mysterious_Travel_Sack2
-    Name: Mystery Travel Sack B
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Mysterious_Travel_Sack2);\n"
-  - Id: 13847
-    AegisName: Mysterious_Travel_Sack3
-    Name: Mystery Travel Sack C
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Mysterious_Travel_Sack3);\n"
-  - Id: 13848
-    AegisName: Mysterious_Travel_Sack4
-    Name: Mystery Travel Sack D
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Mysterious_Travel_Sack4);\n"
   - Id: 13849
     AegisName: WOB_Box_Rune5
     Name: Yellow Butterfly Wing 5 Box
@@ -1973,13 +1729,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12208,2; getitem 12215,15; getitem 12216,15;\n"
-  - Id: 13863
-    AegisName: Repair_Scroll_Box10
-    Name: Repair Weapon Scroll 10 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14521,10; getitem 1002,10; getitem 998,10; getitem 756,10; getitem 999,10;\n"
   - Id: 13866
     AegisName: Flying_Angel_Box
     Name: Flying Angel Box
@@ -2465,13 +2214,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 5313,1;\n"
-  - Id: 13940
-    AegisName: Siege_Tele_Scroll_Box
-    Name: WoE Teleport Scroll 100 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14591,100;\n"
   - Id: 13941
     AegisName: Valentine_Scroll_TW
     Name: Taiwan Valentine Scroll
@@ -2821,48 +2563,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14544,50;\n"
-  - Id: 14221
-    AegisName: MP_Scroll_Box
-    Name: Mystical Amplification Scroll 10 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14593,10;\n"
-  - Id: 14222
-    AegisName: MP_Scroll_Box30
-    Name: Mystical Amplification Scroll 30 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14593,30;\n"
-  - Id: 14223
-    AegisName: MP_Scroll_Box50
-    Name: Mystical Amplification Scroll 50 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14593,50;\n"
-  - Id: 14224
-    AegisName: Quagmire_Scroll_Box
-    Name: Quagmire Scroll 10 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14594,10;\n"
-  - Id: 14225
-    AegisName: Quagmire_Scroll_Box30
-    Name: Quagmire Scroll 30 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14594,30;\n"
-  - Id: 14226
-    AegisName: Quagmire_Scroll_Box50
-    Name: Quagmire Scroll 50 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14594,50;\n"
   - Id: 14230
     AegisName: Note_Headphones_Box
     Name: Note Headphones Box
@@ -3050,48 +2750,6 @@ Body:
     Type: Cash
     Buy: 20
     Weight: 10
-  - Id: 14274
-    AegisName: Amplification_10_Scroll_Box2
-    Name: Mystical Amplification Scroll 10 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14593,10;\n"
-  - Id: 14275
-    AegisName: Amplification_30_Scroll_Box2
-    Name: Mystical Amplification Scroll 30 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14593,30;\n"
-  - Id: 14276
-    AegisName: Amplification_50_Scroll_Box2
-    Name: Mystical Amplification Scroll 50 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14593,50;\n"
-  - Id: 14277
-    AegisName: Quagmire_10_Scroll_Box2
-    Name: Quagmire Scroll 10 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14594,10;\n"
-  - Id: 14278
-    AegisName: Quagmire_30_Scroll_Box2
-    Name: Quagmire Scroll 30 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14594,30;\n"
-  - Id: 14279
-    AegisName: Quagmire_50_Scroll_Box2
-    Name: Quagmire Scroll 50 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14594,50;\n"
   - Id: 14282
     AegisName: Emperium_Box
     Name: Emperium Box
@@ -4091,27 +3749,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 5598,1;\n"
-  - Id: 16378
-    AegisName: Siege_Tele_Scroll_Box_30
-    Name: Siege Teleport Scroll 30 Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14591,30;\n"
-  - Id: 16379
-    AegisName: Siege_Teleport_Scroll_Silver_10Box
-    Name: Siege Teleport Scroll Silver 10Box
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getitem 12415,10;\n"
-  - Id: 16380
-    AegisName: Siege_Teleport_Scroll_Silver_30Box
-    Name: Siege Teleport Scroll Silver 30Box
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getitem 12415,30;\n"
   - Id: 16397
     AegisName: Virgo_Diadem_Box
     Name: Virgo Diadem Box
@@ -4322,20 +3959,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12506,10;\n"
-  - Id: 16514
-    AegisName: Blessing_Scroll_Box_10
-    Name: Blessing Scroll Box (10)
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12522,10;\n"
-  - Id: 16515
-    AegisName: Increase_Agility_Scroll_Box_10
-    Name: Increase Agility Scroll Box (10)
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12523,10;\n"
   - Id: 16543
     AegisName: Snowman_Hat_Box
     Name: Snowman Hat Box
@@ -4544,34 +4167,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 12578,10;\n"
-  - Id: 16864
-    AegisName: Siege_Map_Teleport_Scroll_Box_10
-    Name: Siege Map Teleport Scroll Box(10)
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14591,10;\n"
-  - Id: 16865
-    AegisName: Siege_Map_Teleport_Scroll_Box_30
-    Name: Siege Map Teleport Scroll Box(30)
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14591,30;\n"
-  - Id: 16866
-    AegisName: Siege_Map_Teleport_Scroll_II_Box_10
-    Name: Siege Map Teleport Scroll II Box(10)
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14591,10;\n"
-  - Id: 16867
-    AegisName: Siege_Map_Teleport_Scroll_II_Box_30
-    Name: Siege Map Teleport Scroll II Box(30)
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 14591,30;\n"
   - Id: 16973
     AegisName: Yellow_Hat_Box
     Name: Yellow Hat Box
@@ -4645,20 +4240,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12627,10;\n"
-  - Id: 17004
-    AegisName: Kasa_Scroll_Box5
-    Name: Kasa Scroll Box5
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12628,5;\n"
-  - Id: 17005
-    AegisName: Kasa_Scroll_Box10
-    Name: Kasa Scroll Box10
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12628,10;\n"
   - Id: 17006
     AegisName: Salamander_Box5
     Name: Salamander Box5
@@ -5067,13 +4648,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getgroupitem(IG_Shining_Egg);\n"
-  - Id: 17242
-    AegisName: Immortal_Egg
-    Name: Immortal Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Immortal_Egg);\n"
   - Id: 17245
     AegisName: Idn_Independ_Scroll
     Name: Idn Independ Scroll
@@ -5093,13 +4667,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 2968,1;\n"
-  - Id: 17255
-    AegisName: Sapphire_Egg
-    Name: Sapphire Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Sapphire_Egg);\n"
   - Id: 17256
     AegisName: Good_Student_Gift_Box
     Name: Good Student Gift Box

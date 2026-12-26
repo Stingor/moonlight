@@ -6386,34 +6386,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Super_Card_Pet_Egg4);\n"
-  - Id: 13704
-    AegisName: Super_Pet_Egg5
-    Name: Super Pet Egg 5
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg5);\n"
-  - Id: 13705
-    AegisName: Super_Pet_Egg6
-    Name: Super Pet Egg 6
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg6);\n"
-  - Id: 13706
-    AegisName: Super_Pet_Egg7
-    Name: Super Pet Egg 7
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg7);\n"
-  - Id: 13707
-    AegisName: Super_Pet_Egg8
-    Name: Super Pet Egg 8
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg8);\n"
   - Id: 13709
     AegisName: BRO_Package_1
     Name: BRO Package Box
@@ -7313,13 +7285,6 @@ Body:
     Buy: 20
     Weight: 1
     Script: "getitem 12212,500;\n"
-  - Id: 16419
-    AegisName: Greed_Scroll_Box_30
-    Name: Greed Scroll Box 30
-    Type: Usable
-    Buy: 20
-    Weight: 1
-    Script: "getitem 14529,30;\n"
   - Id: 16421
     AegisName: Written_Oath_Of_Marriage_Box
     Name: Written Oath Of Marriage Box
@@ -7528,13 +7493,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_RWC2010_SuitcaseA);\n"
-  - Id: 16688
-    AegisName: RWC2010_SuitcaseB
-    Name: RWC2010 SuitcaseB
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC2010_SuitcaseB);\n"
   - Id: 16691
     AegisName: Scorpius_Scroll
     Name: Scorpius Scroll
@@ -8029,30 +7987,6 @@ Body:
     Type: Usable
     Weight: 10
     Script: "getitem 12581,50;\n"
-  - Id: 16821
-    AegisName: Dungeon_Teleport_Scroll_Box_5
-    Name: Dungeon Teleport Scroll Box(5)
-    Type: Usable
-    Buy: 20
-    Weight: 10
-  - Id: 16822
-    AegisName: Dungeon_Teleport_Scroll_Box_10
-    Name: Dungeon Teleport Scroll Box(10)
-    Type: Usable
-    Buy: 20
-    Weight: 10
-  - Id: 16837
-    AegisName: Dungeon_Teleport_Scroll_II_Box_5
-    Name: Dungeon Teleport Scroll II Box(5)
-    Type: Usable
-    Buy: 20
-    Weight: 10
-  - Id: 16838
-    AegisName: Dungeon_Teleport_Scroll_II_Box_10
-    Name: Dungeon Teleport Scroll II Box(10)
-    Type: Usable
-    Buy: 20
-    Weight: 10
   - Id: 16972
     AegisName: Weather_Report_Box
     Name: Weather Report Box
