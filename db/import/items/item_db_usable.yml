@@ -5277,15 +5277,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 12714
-    AegisName: Easter_Scroll
-    Name: Easter Scroll
-    Type: Usable
-    Buy: 1
-    Weight: 10
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_Easter_Scroll,1);\n"
   - Id: 12715
     AegisName: Black_Treasure_Box
     Name: Black Treasure Box
@@ -5934,34 +5925,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "mercenary_create 2351,1800000;\n"
-  - Id: 12826
-    AegisName: Wind_Type_Scroll
-    Name: Wind Type Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Wind_Type_Scroll);\n"
-  - Id: 12827
-    AegisName: Water_Type_Scroll
-    Name: Water Type Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Water_Type_Scroll);\n"
-  - Id: 12828
-    AegisName: Fire_Type_Scroll
-    Name: Fire Type Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Fire_Type_Scroll);\n"
-  - Id: 12829
-    AegisName: Earth_Type_Scroll
-    Name: Earth Type Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Earth_Type_Scroll);\n"
   - Id: 12831
     AegisName: Potion_Box
     Name: Potion Box
@@ -6048,27 +6011,6 @@ Body:
     Buy: 40
     Weight: 10
     Script: "cooking 30;\n"
-  - Id: 12850
-    AegisName: Heaven_Scroll
-    Name: Heaven Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Heaven_Scroll);\n"
-  - Id: 12852
-    AegisName: Wisdom_Scroll
-    Name: Wisdom Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Wisdom_Scroll);\n"
-  - Id: 12853
-    AegisName: Patron_Scroll
-    Name: Patron Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Patron_Scroll);\n"
   - Id: 12860
     AegisName: Mommy_Day_Cake
     Name: Mommy Day Cake
@@ -6444,24 +6386,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Super_Card_Pet_Egg4);\n"
-  - Id: 13701
-    AegisName: Pet_Egg_Scroll12
-    Name: Pet Egg Scroll 12
-    Type: Usable
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll12);\n"
-  - Id: 13702
-    AegisName: Pet_Egg_Scroll13
-    Name: Pet Egg Scroll 13
-    Type: Usable
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll13);\n"
-  - Id: 13703
-    AegisName: Pet_Egg_Scroll14
-    Name: Pet Egg Scroll 14
-    Type: Usable
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll14);\n"
   - Id: 13704
     AegisName: Super_Pet_Egg5
     Name: Super Pet Egg 5
@@ -6490,13 +6414,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Super_Pet_Egg8);\n"
-  - Id: 13708
-    AegisName: Pet_Egg_Scroll_E
-    Name: Pet Egg Scroll E
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_E);\n"
   - Id: 13709
     AegisName: BRO_Package_1
     Name: BRO Package Box
@@ -6565,13 +6482,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "sc_start SC_INCINT,60000,5; sc_start SC_INCVIT,60000,5; sc_start SC_INCDEX,60000,5;\n"
-  - Id: 13911
-    AegisName: Xmas_Pet_Scroll
-    Name: Christmas Pet Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Xmas_Pet_Scroll);\n"
   - Id: 13974
     AegisName: TW_Scroll01
     Name: Fisherman Scroll
@@ -6608,95 +6518,18 @@ Body:
     Type: Usable
     Weight: 10
     Script: "getitem 6050,10;\n"
-  - Id: 14296
-    AegisName: Angel_Scroll
-    Name: Angel Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Angel_Scroll);\n"
-  - Id: 14297
-    AegisName: Devil_Scroll
-    Name: Devil Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Devil_Scroll);\n"
-  - Id: 14298
-    AegisName: Surprise_Scroll
-    Name: Surprise Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Surprise_Scroll);\n"
-  - Id: 14306
-    AegisName: RWC_Special_Scroll
-    Name: RWC Special Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC_Special_Scroll);\n"
-  - Id: 14307
-    AegisName: RWC_Limited_Scroll
-    Name: RWC Limited Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC_Limited_Scroll);\n"
   - Id: 14308
     AegisName: Ardor_Scroll
     Name: Ardor Scroll
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 14316
-    AegisName: July7_Scroll
-    Name: July7 Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_July7_Scroll);\n"
-  - Id: 14317
-    AegisName: Bacsojin_Scroll
-    Name: Bacsojin Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Bacsojin_Scroll);\n"
-  - Id: 14345
-    AegisName: Animal_Scroll
-    Name: Animal Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Animal_Scroll);\n"
-  - Id: 14363
-    AegisName: Heart_Scroll
-    Name: Heart Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Heart_Scroll);\n"
   - Id: 14407
     AegisName: Xmas_Scroll
     Name: Xmas Scroll
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 14408
-    AegisName: New_Year_Scroll
-    Name: New Year Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_New_Year_Scroll);\n"
-  - Id: 14469
-    AegisName: Ox_Tail_Scroll
-    Name: Ox Tail Egg
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Ox_Tail_Scroll);\n"
   - Id: 14500
     AegisName: Insurance60
     Name: Life Insurrance Certificate
@@ -7266,13 +7099,6 @@ Body:
     Type: Delayconsume
     Weight: 10
     Script: "specialeffect2 EF_SPELLBREAKER; sc_start SC_MDEF_RATE,120000,3;\n"
-  - Id: 14613
-    AegisName: RWC_Scroll_2012
-    Name: RWC Scroll 2012
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC_Scroll_2012);\n"
   - Id: 14614
     AegisName: Ex_Def_Potion
     Name: Ex Def Potion
@@ -7321,13 +7147,6 @@ Body:
     Buy: 1
     Weight: 10
     Script: "sc_start SC_FOOD_LUK_CASH,1800000,15; sc_start SC_CRIFOOD,600000,rand(11,33);\n"
-  - Id: 14624
-    AegisName: Blue_Scroll
-    Name: Blue Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Blue_Scroll);\n"
   - Id: 14627
     AegisName: Christmas_Scroll
     Name: Christmas Scroll
@@ -7380,13 +7199,6 @@ Body:
     Type: Delayconsume
     Buy: 2
     Script: "callfunc \"F_CashReset\";\n"
-  - Id: 16245
-    AegisName: Tw_April_Scroll
-    Name: Tw April Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_April_Scroll);\n"
   - Id: 16249
     AegisName: Knight_Gift_Box
     Name: Knight Gift Box
@@ -7403,13 +7215,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 16257
-    AegisName: Buddah_Scroll
-    Name: Buddah Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Buddah_Scroll);\n"
   - Id: 16258
     AegisName: HD_Bradium_Box5
     Name: HD Bradium 5 Box
@@ -7473,13 +7278,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Evil_Incarnation);\n"
-  - Id: 16371
-    AegisName: Tw_Aug_Scroll
-    Name: Tw Aug Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_Aug_Scroll);\n"
   - Id: 16393
     AegisName: HD_Ori_Box5
     Name: HD Oridecon 5 Box
@@ -7508,13 +7306,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 6241,10;\n"
-  - Id: 16409
-    AegisName: Tw_Sep_Scroll
-    Name: Tw Sep Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_Sep_Scroll);\n"
   - Id: 16418
     AegisName: Giant_Fly_Wing_Box_500
     Name: Giant Fly Wing Box 500
@@ -7536,34 +7327,6 @@ Body:
     Buy: 20
     Weight: 1
     Script: "getitem 6026,1;\n"
-  - Id: 16446
-    AegisName: Tw_October_Scroll
-    Name: Tw October Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_October_Scroll);\n"
-  - Id: 16456
-    AegisName: My_Scroll1
-    Name: My Scroll1
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_My_Scroll1);\n"
-  - Id: 16457
-    AegisName: Tw_Nov_Scroll
-    Name: Tw Nov Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_Nov_Scroll);\n"
-  - Id: 16466
-    AegisName: My_Scroll2
-    Name: My Scroll2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_My_Scroll2);\n"
   - Id: 16481
     AegisName: Small_Life_Potion_Box_10
     Name: Small Life Potion Box (10)
@@ -7611,13 +7374,6 @@ Body:
     Name: CP Scroll Package
     Type: Usable
     Weight: 10
-  - Id: 16562
-    AegisName: Majestic_Devil_Scroll
-    Name: Majestic Devil Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Majestic_Devil_Scroll);\n"
   - Id: 16569
     AegisName: Summer_Scroll
     Name: Summer Scroll
@@ -7716,13 +7472,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14532,10; if (!rand(10)) getitem callfunc(\"F_Rand\",603,617),1;\n"
-  - Id: 16675
-    AegisName: Splash_Scroll
-    Name: Splash Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Splash_Scroll);\n"
   - Id: 16676
     AegisName: Zodiac_Crown_Pack
     Name: Zodiac Crown Box
@@ -8268,20 +8017,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "/*getgroupitem(IG_Silvervine_Fruit_Box40);*/ getitem 6417,40; getitem 12636,120;\n"
-  - Id: 16774
-    AegisName: Asgard_Scroll
-    Name: Asgard Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Asgard_Scroll);\n"
-  - Id: 16775
-    AegisName: Sagittarius_Scroll
-    Name: Sagittarius Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Sagittarius_Scroll);\n"
   - Id: 16776
     AegisName: Universal_Catalog_Gold_Box10__
     Name: Universal Catalog Gold 10 Box
@@ -8306,13 +8041,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 16826
-    AegisName: Sagittarius_Scr_Box
-    Name: Sagittarius Scr Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Sagittarius_Scr_Box);\n"
   - Id: 16837
     AegisName: Dungeon_Teleport_Scroll_II_Box_5
     Name: Dungeon Teleport Scroll II Box(5)
@@ -8353,54 +8081,12 @@ Body:
     Buy: 20
     Weight: 10
     Script: "/*getgroupitem(IG_Silvervine_Fruit_Box4);*/ getitem 6417,4; getitem 12636,12;\n"
-  - Id: 16990
-    AegisName: Sagittar_Diadem_Scroll
-    Name: Sagittar Diadem Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Sagittar_Diadem_Scroll);\n"
-  - Id: 16991
-    AegisName: Sagittar_Di_Scroll_Box
-    Name: Sagittar Di Scroll Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Sagittar_Di_Scroll_Box);\n"
-  - Id: 16996
-    AegisName: Capri_Crown_Scroll
-    Name: Capri Crown Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Capri_Crown_Scroll);\n"
-  - Id: 16997
-    AegisName: Capri_Crown_Scroll_Box
-    Name: Capri Crown Scroll Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Capri_Crown_Scroll_Box);\n"
   - Id: 16998
     AegisName: Archangel_Wing_Box
     Name: Archangel Wings Box
     Type: Usable
     Weight: 10
     Script: "getitem 2573,1;\n"
-  - Id: 17011
-    AegisName: Capricon_Di_Scroll
-    Name: Capricon Di Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Capricon_Di_Scroll);\n"
-  - Id: 17012
-    AegisName: Capricon_Di_Scroll_Box
-    Name: Capricon Di Scroll Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Capricon_Di_Scroll_Box);\n"
   - Id: 17013
     AegisName: Malang_Woe_Encard_Box
     Name: Malang Woe Encard Box
@@ -8420,20 +8106,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 17020
-    AegisName: Tw_Nov_Scroll2
-    Name: Tw Nov Scroll2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_Nov_Scroll2);\n"
-  - Id: 17021
-    AegisName: Summer_Scroll3
-    Name: Summer Scroll3
-    Type: Usable
-    Buy: 20
-    Weight: 100
-    Script: "getgroupitem(IG_Summer_Scroll3);\n"
   - Id: 17022
     AegisName: Super_Pet_Egg1_2
     Name: Super Pet Egg1 2
@@ -8448,13 +8120,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Super_Pet_Egg4_2);\n"
-  - Id: 17026
-    AegisName: Boitata_Scroll
-    Name: Boitata Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Boitata_Scroll);\n"
   - Id: 17037
     AegisName: Trans_Box_Devi
     Name: Trans Box Devi
@@ -8497,20 +8162,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12664,10;\n"
-  - Id: 17050
-    AegisName: Aries_Scroll_
-    Name: Aries Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Aries_Scroll);\n"
-  - Id: 17051
-    AegisName: Aries_Scroll_Box
-    Name: Aries Scroll Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Aries_Scroll_Box);\n"
   - Id: 17056
     AegisName: Wiz_Card_Album
     Name: Wiz Card Album
@@ -8547,20 +8198,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 17062
-    AegisName: Taurus_Diadem_Scroll
-    Name: Taurus Diadem Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Taurus_Diadem_Scroll);\n"
-  - Id: 17063
-    AegisName: Taurus_Di_Scroll_Box
-    Name: Taurus Di Scroll Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Taurus_Di_Scroll_Box);\n"
   - Id: 17064
     AegisName: Tw_Sagitt_Scroll
     Name: Tw Sagitt Scroll
@@ -8594,20 +8231,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 17082
-    AegisName: Gemi_Diadem_Scroll
-    Name: Gemi Diadem Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Gemi_Diadem_Scroll);\n"
-  - Id: 17083
-    AegisName: Gemi_Diadem_Scroll_Box
-    Name: Gemi Diadem Scroll Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Gemi_Diadem_Scroll_Box);\n"
   - Id: 17109
     AegisName: Capri_Scroll
     Name: Capri Scroll
@@ -8656,26 +8279,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 17139
-    AegisName: RWC_Super_Scroll
-    Name: RWC Super Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC_Super_Scroll);\n"
-  - Id: 17143
-    AegisName: Ms_Scorpio_Scroll
-    Name: Ms Scorpio Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Ms_Scorpio_Scroll);\n"
-  - Id: 17156
-    AegisName: TCG_Card_Scroll
-    Name: Bossnia Ticket Scroll
-    Type: Usable
-    Buy: 20
-    Script: "getgroupitem(IG_TCG_Card_Scroll);\n"
   - Id: 17165
     AegisName: Challenge_Kit
     Name: Challenge Kit
@@ -8695,41 +8298,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 17207
-    AegisName: Idn_Heart_Scroll
-    Name: Idn Heart Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Idn_Heart_Scroll);\n"
-  - Id: 17209
-    AegisName: Tw_Rainbow_Scroll
-    Name: Tw Rainbow Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_Rainbow_Scroll);\n"
-  - Id: 17210
-    AegisName: Tw_Red_Scroll
-    Name: Tw Red Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_Red_Scroll);\n"
-  - Id: 17211
-    AegisName: Tw_Orange_Scroll
-    Name: Tw Orange Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_Orange_Scroll);\n"
-  - Id: 17212
-    AegisName: Tw_Yellow_Scroll
-    Name: Tw Yellow Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Tw_Yellow_Scroll);\n"
   - Id: 17231
     AegisName: Refinement_Ore_Box
     Name: Refinement Ore Box
@@ -8744,48 +8312,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 6230,1; getitem 6234,1;\n"
-  - Id: 17233
-    AegisName: Scroll_Of_Death
-    Name: Scroll Of Death
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Scroll_Of_Death);\n"
-  - Id: 17235
-    AegisName: Scroll_Of_Magic
-    Name: Scroll Of Magic
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Scroll_Of_Magic);\n"
-  - Id: 17236
-    AegisName: Scroll_Of_Thews
-    Name: Scroll Of Thews
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Scroll_Of_Thews);\n"
-  - Id: 17237
-    AegisName: Scroll_Of_Darkness
-    Name: Scroll Of Darkness
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Scroll_Of_Darkness);\n"
-  - Id: 17238
-    AegisName: Scroll_Of_Holiness
-    Name: Scroll Of Holiness
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Scroll_Of_Holiness);\n"
-  - Id: 17240
-    AegisName: Mercury_Scroll
-    Name: Mercury Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Mercury_Scroll);\n"
   - Id: 17241
     AegisName: Amistr_Cap_Box
     Name: Amistir Cap Box
@@ -8849,27 +8375,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 14723,1;\n"
-  - Id: 17479
-    AegisName: Midgard_Fes_Scroll
-    Name: Midgard Festival Egg
-    Type: Usable
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Midgard_Fes_Scroll);\n"
-  - Id: 17482
-    AegisName: Solaris_Festival_Scroll
-    Name: Solaris Festival Scroll
-    Type: Usable
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Solaris_Festival_Scroll);\n"
-  - Id: 17490
-    AegisName: Time_Travel_Scroll
-    Name: Time Travel Lucky Egg
-    Type: Usable
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Time_Travel_Scroll);\n"
   - Id: 17501
     AegisName: Support_Package_IV
     Name: Support Package IV

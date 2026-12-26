@@ -325,13 +325,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12216,10;\n"
-  - Id: 12915
-    AegisName: Aspersio_5_Scroll_Box
-    Name: Aspersio 5 Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Aspersio_5_Scroll_Box);\n"
   - Id: 12916
     AegisName: Assumptio_5_Scroll_Box
     Name: Assumptio 5 Scroll Box
@@ -381,34 +374,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 7621,10;\n"
-  - Id: 12923
-    AegisName: Pet_Egg_Scroll_Box1
-    Name: December Lucky Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box1);\n"
-  - Id: 12924
-    AegisName: Pet_Egg_Scroll_Box2
-    Name: Pet Egg Box 2
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box2);\n"
-  - Id: 12925
-    AegisName: Pet_Egg_Scroll1
-    Name: Kafra Item Mall Prize Package
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll1);\n"
-  - Id: 12926
-    AegisName: Pet_Egg_Scroll2
-    Name: December Lucky Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll2);\n"
   - Id: 12927
     AegisName: J_Aspersio_5_Scroll_Box
     Name: Aspersio Scroll Box
@@ -416,48 +381,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12928,10;\n"
-  - Id: 12929
-    AegisName: Pet_Egg_Scroll_Box3
-    Name: Pet Egg Box 3
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box3);\n"
-  - Id: 12930
-    AegisName: Pet_Egg_Scroll_Box4
-    Name: Pet Egg Box 4
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box4);\n"
-  - Id: 12931
-    AegisName: Pet_Egg_Scroll_Box5
-    Name: Pet Egg Box 5
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box5);\n"
-  - Id: 12932
-    AegisName: Pet_Egg_Scroll3
-    Name: Episode 13.2 Key Package
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll3);\n"
-  - Id: 12933
-    AegisName: Pet_Egg_Scroll4
-    Name: Summer Hat Pack
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll4);\n"
-  - Id: 12934
-    AegisName: Pet_Egg_Scroll5
-    Name: Pet Egg Scroll5
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll5);\n"
   - Id: 12965
     AegisName: Emergency_Box1
     Name: Emergency Level 1 Scroll Box
@@ -521,84 +444,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12982,10;\n"
-  - Id: 12983
-    AegisName: Pet_Egg_Scroll_Box6
-    Name: Pet Egg Scroll Box 6
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box6);\n"
-  - Id: 12984
-    AegisName: Pet_Egg_Scroll_Box7
-    Name: Pet Egg Scroll Box 7
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box7);\n"
-  - Id: 12985
-    AegisName: Pet_Egg_Scroll_Box8
-    Name: Pet Egg Scroll Box 8
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box8);\n"
-  - Id: 12986
-    AegisName: Pet_Egg_Scroll_Box9
-    Name: Adventurer Pack Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box9);\n"
-  - Id: 12987
-    AegisName: Pet_Egg_Scroll_Box10
-    Name: Pet Egg Scroll Box 10
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box10);\n"
-  - Id: 12988
-    AegisName: Pet_Egg_Scroll_Box11
-    Name: Pet Egg Scroll Box 11
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll_Box11);\n"
-  - Id: 12989
-    AegisName: Pet_Egg_Scroll6
-    Name: Pet Egg Scroll 6
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll6);\n"
-  - Id: 12990
-    AegisName: Pet_Egg_Scroll7
-    Name: Pet Egg Scroll 7
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll7);\n"
-  - Id: 12991
-    AegisName: Pet_Egg_Scroll8
-    Name: Party Hard Pack
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll8);\n"
-  - Id: 12992
-    AegisName: Pet_Egg_Scroll9
-    Name: Adventurer Pack
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll9);\n"
-  - Id: 12993
-    AegisName: Pet_Egg_Scroll10
-    Name: Pet Egg Scroll 10
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll10);\n"
-  - Id: 12994
-    AegisName: Pet_Egg_Scroll11
-    Name: Pet Egg Scroll 11
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Pet_Egg_Scroll11);\n"
   - Id: 12995
     AegisName: White_Herb_Box
     Name: White Herb Box
@@ -724,41 +569,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14508,1;\n"
-  - Id: 13526
-    AegisName: Pet_Egg_Scroll_Box1_
-    Name: Pet Egg Scroll Box 12
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12925,30;\n"
-  - Id: 13527
-    AegisName: Pet_Egg_Scroll_Box2_
-    Name: Pet Egg Scroll Box 13
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12926,30;\n"
-  - Id: 13528
-    AegisName: Pet_Egg_Scroll_Box3_
-    Name: Pet Egg Scroll Box 14
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12932,30;\n"
-  - Id: 13529
-    AegisName: Pet_Egg_Scroll_Box4_
-    Name: Pet Egg Scroll Box 15
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12933,30;\n"
-  - Id: 13530
-    AegisName: Pet_Egg_Scroll_Box5_
-    Name: Pet Egg Scroll Box 16
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getitem 12934,30;\n"
   - Id: 13531
     AegisName: Light_Red_Pot_Box
     Name: Light Red Potion Box
@@ -843,41 +653,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14516,10;\n"
-  - Id: 13543
-    AegisName: CP_Helm_Scroll_Box
-    Name: Chemical Protection Helm Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_CP_Helm_Scroll_Box);\n"
-  - Id: 13544
-    AegisName: CP_Shield_Scroll_Box
-    Name: Chemical Protection Shield Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_CP_Shield_Scroll_Box);\n"
-  - Id: 13545
-    AegisName: CP_Armor_Scroll_Box
-    Name: Chemical Protection Armor Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_CP_Armor_Scroll_Box);\n"
-  - Id: 13546
-    AegisName: CP_Weapon_Scroll_Box
-    Name: Chemical Protection Weapon Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_CP_Weapon_Scroll_Box);\n"
-  - Id: 13547
-    AegisName: Repair_Scroll_Box
-    Name: Repair Weapon Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Repair_Scroll_Box);\n"
   - Id: 13548
     AegisName: Big_Bun_Box
     Name: Big Bun Box
@@ -2592,13 +2367,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 5375,1;\n"
-  - Id: 13925
-    AegisName: Lucky_Scroll08
-    Name: Lucky Scroll08
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Scroll08);\n"
   - Id: 13926
     AegisName: Crusader_Card_Box
     Name: Crusader Card Box
@@ -3095,13 +2863,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 14594,50;\n"
-  - Id: 14229
-    AegisName: Cherry_Blossom_Scroll
-    Name: Cherry Blossom Scroll
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Sakura_Scroll);\n"
   - Id: 14230
     AegisName: Note_Headphones_Box
     Name: Note Headphones Box
@@ -3772,12 +3533,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "/*getitem callfunc(\"F_Rand\",Devilring card, Angeling card, 11 weapons smelting ticket, armor smelting 11 ticket , horns of the buffalo, ring of recovery, pink bunny costume hair band)*/\n"
-  - Id: 14643
-    AegisName: Violet_Scroll
-    Name: Violet Scroll
-    Type: Cash
-    Buy: 20
-    Script: "getgroupitem(IG_Violet_Scroll);\n"
   - Id: 14663
     AegisName: Scroll_Sealed_Dark_Lord
     Name: Scroll Sealed Dark Lord
@@ -3785,30 +3540,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "/*TODO: Confirm the rates*/ getitem callfunc(\"F_Rand\",6228,6232,4488,4169,19739,24032,24033,24031,24030,24028,24029,24028,24027),1;\n"
-  - Id: 14664
-    AegisName: Bi_Hwang_Scroll
-    Name: Bi Hwang Scroll
-    Type: Cash
-    Buy: 20
-    Script: "getgroupitem(IG_Bi_Hwang_Scroll);\n"
-  - Id: 14665
-    AegisName: Jung_Bi_Scroll
-    Name: Jung Bi Scroll
-    Type: Cash
-    Buy: 20
-    Script: "getgroupitem(IG_Jung_Bi_Scroll);\n"
-  - Id: 14666
-    AegisName: Je_Un_Scroll
-    Name: Je Un Scroll
-    Type: Cash
-    Buy: 20
-    Script: "getgroupitem(IG_Je_Un_Scroll);\n"
-  - Id: 14667
-    AegisName: Yong_Kwang_Scroll
-    Name: Yong Kwang Scroll
-    Type: Cash
-    Buy: 20
-    Script: "getgroupitem(IG_Yong_Kwang_Scroll);\n"
   - Id: 14675
     AegisName: Shadow_Box_II
     Name: Shadow Box II
@@ -3851,20 +3582,6 @@ Body:
     Type: Cash
     Weight: 10
     Script: "/* getitem callfunc(\"F_Rand\",Sealed Cards Gloom Under Night, 9 weapons smelting ticket, Armor 9 smelting ticket, medium armor Shadow, Shadow Weapon Medium, costume Wings of the Kirin, costume enchant stone box); */\n"
-  - Id: 14699
-    AegisName: Garuda_Scroll
-    Name: Memorial Garuda Lucky Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Garuda_Scroll);\n"
-  - Id: 14701
-    AegisName: TW_13y_Lucky_Egg_06
-    Name: Rune Midgard Imortal Lucky Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_TW_13y_Lucky_Egg_06);\n"
   - Id: 14704
     AegisName: Gemstone_Shadow_Box
     Name: Gemstone Shadow Box
@@ -3954,12 +3671,6 @@ Body:
     Type: Cash
     Buy: 10
     Weight: 10
-  - Id: 14741
-    AegisName: Imortal_Midgard_Scroll
-    Name: Midgard Celebration Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Imortal_Midgard_Scroll);\n"
   - Id: 14753
     AegisName: Hero_Midgard_Egg
     Name: Hero Midgard Egg
@@ -3980,12 +3691,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "bonus_script \"{ bonus bBaseAtk,30; bonus bMatk,30; bonus2 bAddClass,Class_All,1; bonus bMatkRate,1; bonus bHit,30; bonus bFlee,30; bonus bAspd,1; bonus bUseSPrate,-5; bonus bVariableCastrate,-6; }\",1800,1,1;\n"
-  - Id: 14805
-    AegisName: July_Lucky_Scroll
-    Name: Almighty Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_July_Lucky_Scroll);\n"
   - Id: 16131
     AegisName: Lady_Tanee_Doll_Box
     Name: Lady Tanee Doll Box
@@ -5237,20 +4942,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 7776,10;\n"
-  - Id: 17107
-    AegisName: Gemi_Crown_Scroll
-    Name: Gemi Crown Scroll
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Gemi_Crown_Scroll);\n"
-  - Id: 17108
-    AegisName: Gemi_Crown_Scroll_Box
-    Name: Gemi Crown Scroll Box
-    Type: Cash
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Gemi_Crown_Scroll_Box);\n"
   - Id: 17114
     AegisName: Horn_Of_Ancient_Box
     Name: Horn Of Ancient Box
@@ -5376,13 +5067,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getgroupitem(IG_Shining_Egg);\n"
-  - Id: 17230
-    AegisName: Valerian_Scroll
-    Name: Valerian Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Valerian_Scroll);\n"
   - Id: 17242
     AegisName: Immortal_Egg
     Name: Immortal Egg
@@ -5428,12 +5112,6 @@ Body:
     Type: Cash
     Buy: 20
     Script: "getgroupitem(IG_Bad_Student_Gift_Box);\n"
-  - Id: 17262
-    AegisName: Ex_Def_Potion_Box
-    Name: Special Defense Potion Box
-    Type: Cash
-    Buy: 20
-    Script: "getgroupitem(IG_Ex_Def_Potion_Box); /*getitem Ex_Def_Potion,5; getitem RWC_Scroll_2012,1;*/\n"
   - Id: 17270
     AegisName: STR_Biscuit_Stick_Box
     Name: Bar Cookie Of Strength Box
@@ -5577,13 +5255,6 @@ Body:
     Type: Cash
     Buy: 10
     Script: "getitem callfunc(\"F_Rand\",6720,6721),1;\n"
-  - Id: 17307
-    AegisName: Midgard_Scroll
-    Name: Midgard Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Midgard_Scroll);\n"
   - Id: 17315
     AegisName: Lucky_Silvervine_Fruit_Box_10
     Name: Lucky Silvervine Fruit Box(10)
@@ -5598,20 +5269,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 6417,110;\n"
-  - Id: 17317
-    AegisName: Sweet_Midgard_Scroll
-    Name: Sweet Midgard Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Sweet_Midgard_Scroll);\n"
-  - Id: 17320
-    AegisName: IdRO10th_Scroll
-    Name: Birthday IdRO10th Scroll
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_IdRO10th_Scroll);\n"
   - Id: 17321
     AegisName: Three_Master_Package
     Name: Three Master Package
@@ -5630,13 +5287,6 @@ Body:
     Classes:
       All: false
     Script: "/*TODO: Confirm the items and rates*/ getitem 14534,200; getitem 14535,200;\n"
-  - Id: 17326
-    AegisName: Requiem_Scroll
-    Name: Requiem Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Requiem_Scroll);\n"
   - Id: 17331
     AegisName: Event_Almighty_Box_
     Name: Event Almighty Box
@@ -5651,13 +5301,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getgroupitem(IG_Event_Almighty_Box_100);\n"
-  - Id: 17337
-    AegisName: Holy_Spirit_Scroll
-    Name: Holy Spirit Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Holy_Spirit_Scroll);\n"
   - Id: 17338
     AegisName: Ore_Box_V
     Name: Ore Box V
@@ -5686,13 +5329,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "/* getitem Ritual's Flute (weapon, earrings, pendants),1; getitem every risyeo's (shields, armor, shoes)),1; */\n"
-  - Id: 17431
-    AegisName: Thanks_Giving_Scroll
-    Name: Miracle Lucky Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Thanks_Giving_Scroll);\n"
   - Id: 17432
     AegisName: Lucky_Silvervine_Fruit_Box_II_10
     Name: Lucky Silvervine Fruit Box II(10)
@@ -5707,13 +5343,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "/*getgroupitem(Lucky_Silvervine_Fruit_Box_II110);*/ getitem 6417,110; getitem 14705,11;\n"
-  - Id: 17435
-    AegisName: Idn_Legend_Hero_Scroll
-    Name: Legend Hero Lucky Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Idn_Legend_Hero_Scroll);\n"
   - Id: 17440
     AegisName: Name_Change_Card_Box
     Name: Name Change Card Box
@@ -5735,12 +5364,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 2150,1;\n"
-  - Id: 17447
-    AegisName: Blessing_Midgard_Scroll
-    Name: Blessing Midgard Lucky Egg
-    Type: Cash
-    Buy: 10
-    Script: "getgroupitem(IG_Blessing_Midgard_Scroll);\n"
   - Id: 17455
     AegisName: Premium_Battle_Manual_Box
     Name: Premium Battle Manual Box
@@ -5754,13 +5377,6 @@ Body:
     Type: Cash
     Weight: 10
     Script: "getgroupitem(IG_Costama_Egg18);\n"
-  - Id: 17464
-    AegisName: Winter_Midgard_Scroll
-    Name: Winter Midgard Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Winter_Midgard_Scroll);\n"
   - Id: 17465
     AegisName: Refinement_Ore_Box_VI
     Name: Refinement Ore Box VI
@@ -5788,13 +5404,6 @@ Body:
     Type: Cash
     Weight: 10
     Script: "getgroupitem(IG_Costama_Egg19);\n"
-  - Id: 17471
-    AegisName: Spring_Festival_Scroll
-    Name: Spring Festival Lucky Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Spring_Festival_Scroll);\n"
   - Id: 17475
     AegisName: Limited_Gym_Membership_Card_Box_10
     Name: (Limited)Gym Membership Card Box(10)
@@ -5828,13 +5437,6 @@ Body:
     Type: Cash
     Weight: 10
     Script: "getgroupitem(IG_Costama_Egg23);\n"
-  - Id: 17494
-    AegisName: Happy_Time_Scroll
-    Name: Rise Midgard Lucky Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Happy_Time_Scroll);\n"
   - Id: 17495
     AegisName: Lucky_Silvervine_Fruit_Box_III10
     Name: Lucky Silvervine Fruit Box III(10)
@@ -5873,114 +5475,6 @@ Body:
     Type: Cash
     Weight: 10
     Script: "getgroupitem(IG_Costama_Egg29);\n"
-  - Id: 17526
-    AegisName: Majestic_Lucky_Scroll
-    Name: Majestic Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Majestic_Lucky_Scroll);\n"
-  - Id: 17532
-    AegisName: Blessing_Lucky_Scroll
-    Name: Blessing Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Blessing_Lucky_Scroll);\n"
-  - Id: 17552
-    AegisName: Garnet_Lucky_Scroll
-    Name: Garnet Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Garnet_Lucky_Scroll);\n"
-  - Id: 17572
-    AegisName: Erzulie_Lucky_Scroll
-    Name: Erzulie Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Erzulie_Lucky_Scroll);\n"
-  - Id: 17584
-    AegisName: Venus_Lucky_Scroll
-    Name: Venus Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Venus_Lucky_Scroll);\n"
-  - Id: 17588
-    AegisName: Amora_Lucky_Scroll
-    Name: Amora Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Amora_Lucky_Scroll);\n"
-  - Id: 17598
-    AegisName: Sograt_Lucky_Scroll
-    Name: Sograt Lucky Scroll
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Sograt_Lucky_Scroll);\n"
-  - Id: 17607
-    AegisName: Sanctuary_Lucky_Scroll
-    Name: Sanctuary Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Sanctuary_Lucky_Scroll);\n"
-  - Id: 17613
-    AegisName: Chronosian_Lucky_Scroll
-    Name: Chronosian Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Chronosian_Lucky_Scroll);\n"
-  - Id: 17628
-    AegisName: Cyborg_Lucky_Scroll
-    Name: Cyborg Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Cyborg_Lucky_Scroll);\n"
-  - Id: 17633
-    AegisName: Undine_Lucky_Scroll
-    Name: Undine Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Undine_Lucky_Scroll);\n"
-  - Id: 17648
-    AegisName: Smithy_Lucky_Scroll
-    Name: Smithy Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Smithy_Lucky_Scroll);\n"
-  - Id: 17659
-    AegisName: Ganymede_Lucky_Scroll
-    Name: Ganymede Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Ganymede_Lucky_Scroll);\n"
-  - Id: 17665
-    AegisName: LastAngel_LuckyScroll
-    Name: LastAngel LuckyScroll
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_LastAngel_LuckyScroll);\n"
-  - Id: 17671
-    AegisName: Valkyrie_Lucky_Scroll
-    Name: Valkyrie Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Valkyrie_Lucky_Scroll);\n"
-  - Id: 17674
-    AegisName: Rainbow_Lucky_Scroll
-    Name: Splash Rainbow Lucky Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Splash_Rainbow_Lucky_Scroll);\n"
-  - Id: 17681
-    AegisName: Midgard_Lucky_Scroll
-    Name: Midgard Lucky Scroll
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Midgard_Lucky_Scroll);\n"
-  - Id: 17692
-    AegisName: June_Lucky_Scroll
-    Name: Blessing Scarlet Egg
-    Type: Cash
-    Weight: 10
-    Script: "getgroupitem(IG_Blessing_Scarlet_Scroll);\n"
   - Id: 22521
     AegisName: Level_Up_Box_
     Name: Level Up Box
@@ -6164,13 +5658,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "/*TODO: Confirm the allowed pet_id and chance*/ getitem callfunc(\"F_Rand\",6116,6117,6118,6129,6130,6130,6132,6133,6134,6135,6136,6137,6138,6139,6140,6141,6142,6143),1;\n"
-  - Id: 23196
-    AegisName: Agust_Lucky_Scroll
-    Name: Shining Blue Lucky Egg
-    Type: Cash
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Agust_Lucky_Scroll);\n"
   - Id: 200009
     AegisName: Costama_Egg79
     Name: Costama Egg Monsters VII
