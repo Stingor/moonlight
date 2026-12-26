@@ -1059,15 +1059,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "delitem 12020,1;sc_start SC_SHADOWWEAPON,1200000,1;\n"
-  - Id: 12023
-    AegisName: Giftbox_China
-    Name: Wrapped Box
-    Type: Usable
-    Buy: 1000
-    Weight: 200
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_GiftBoxChina,1);\n"
   - Id: 12024
     AegisName: Red_Pouch_Of_Surprise
     Name: Red Pouch
@@ -1077,24 +1068,6 @@ Body:
     Flags:
       DeadBranch: true
     Script: "monster \"this\",-1,-1,\"--ja--\",-1-MOBG_Red_Pouch_Of_Surprise,1,\"\";\n"
-  - Id: 12025
-    AegisName: Egg_Boy
-    Name: Dano Festival Egg
-    Type: Usable
-    Buy: 1000
-    Weight: 200
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_EggBoy,1);\n"
-  - Id: 12026
-    AegisName: Egg_Girl
-    Name: Dano Festival Egg
-    Type: Usable
-    Buy: 1000
-    Weight: 200
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_EggGirl,1);\n"
   - Id: 12027
     AegisName: Giggling_Box
     Name: Giggling Box
@@ -1167,38 +1140,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "percentheal 0,9; sc_start SC_SILENCE,30000,0,3000,0;\n"
-  - Id: 12035
-    AegisName: Lotto_Box01
-    Name: Lotto Box 01
-    Type: Usable
-    Weight: 20
-    Script: "getrandgroupitem(IG_LottoBox1,1);\n"
-  - Id: 12036
-    AegisName: Lotto_Box02
-    Name: Lotto Box 02
-    Type: Usable
-    Weight: 20
-    Script: "getrandgroupitem(IG_LottoBox2,1);\n"
-  - Id: 12037
-    AegisName: Lotto_Box03
-    Name: Lotto Box 03
-    Type: Usable
-    Weight: 20
-    Script: "getrandgroupitem(IG_LottoBox3,1);\n"
-  - Id: 12038
-    AegisName: Lotto_Box04
-    Name: Lotto Box 04
-    Type: Usable
-    Weight: 20
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_LottoBox4,1);\n"
-  - Id: 12039
-    AegisName: Lotto_Box05
-    Name: Lotto Box 05
-    Type: Usable
-    Weight: 20
-    Script: "getrandgroupitem(IG_LottoBox5,1);\n"
   - Id: 12040
     AegisName: Stone_Of_Intelligence_
     Name: Stone of Sage
@@ -1623,12 +1564,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "getitem 13201,500;\n"
-  - Id: 12152
-    AegisName: Special_Box
-    Name: Special Present
-    Type: Usable
-    Weight: 100
-    Script: "getgroupitem(IG_Special_Box);\n"
   - Id: 12153
     AegisName: Bow_Mercenary_Scroll1
     Name: Bowman Scroll 1
@@ -2441,15 +2376,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "mercenary_sc_start SC_ASPDPOTION2,1800000,0;\n"
-  - Id: 12244
-    AegisName: Old_Gift_Box
-    Name: Old Gift Box
-    Type: Usable
-    Buy: 20
-    Weight: 200
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_OldGiftBox,1);\n"
   - Id: 12246
     AegisName: Magic_Card_Album
     Name: Mystical Card Album
@@ -2468,15 +2394,6 @@ Body:
     Weight: 100
     EquipLevelMin: 20
     Script: "sc_start SC_INCALLSTATUS,600000,3;\n"
-  - Id: 12248
-    AegisName: Masquerade_Ball_Box
-    Name: Fancy Ball Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_Masquerade,1);\n"
   - Id: 12249
     AegisName: Payroll_Of_Kafra_
     Name: Payment Statement for Kafra Employee
@@ -2779,14 +2696,6 @@ Body:
     Type: Usable
     Weight: 10
     Script: "sc_start SC_INCDEX,5400000,8; sc_start SC_INCLUK,5400000,4; sc_start SC_INCAGI,5400000,6; sc_start SC_ATKPOTION,5400000,24; sc_start SC_MATKPOTION,5400000,24;\n"
-  - Id: 12286
-    AegisName: Masquerade_Ball_Box2
-    Name: Masquerade Ball Box2
-    Type: Usable
-    Weight: 10
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_Masquerade_2,1);\n"
   - Id: 12287
     AegisName: Love_Angel
     Name: Love Angel Magic Powder
@@ -3053,14 +2962,6 @@ Body:
       Amount: 3
       Inventory: true
     Script: "percentheal 0,15; sc_start SC_ANCILLA,60000,1;\n"
-  - Id: 12334
-    AegisName: Cherish_Box
-    Name: Treasure Edition Helm Box
-    Type: Usable
-    Weight: 10
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_Cherish_Box,1);\n"
   - Id: 12338
     AegisName: Grilled_Corn
     Name: Grilled Corn
@@ -3068,14 +2969,6 @@ Body:
     Buy: 100
     Weight: 100
     Script: "sc_start SC_INCSTR,180000,2; sc_start SC_INCINT,180000,2; sc_start SC_INCAGI,180000,2;\n"
-  - Id: 12339
-    AegisName: Cherish_Box_Ori
-    Name: Treasure Edition Box
-    Type: Usable
-    Weight: 10
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_Cherish_Box_Ori,1);\n"
   - Id: 12340
     AegisName: Mysterious_Rice_Powder
     Name: Chewy Rice Powder
@@ -3226,26 +3119,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "specialeffect2 EF_ANGELUS; bonus_script \"{ bonus bHPrecovRate,3; bonus bSPrecovRate,3; bonus bHit,3; bonus bCritical,7; }\",600,0,0,EFST_BUCHEDENOEL;\n"
-  - Id: 12355
-    AegisName: Xmas_Gift
-    Name: Xmas Gift
-    Type: Usable
-    Buy: 2
-    Weight: 100
-    Flags:
-      BuyingStore: true
-      Container: true
-    Script: "getrandgroupitem(IG_Xmas_Gift,1);\n"
-  - Id: 12356
-    AegisName: Louise_Costume_Box
-    Name: Louise Costume Box
-    Type: Usable
-    Buy: 2
-    Weight: 100
-    Flags:
-      BuyingStore: true
-      Container: true
-    Script: "getrandgroupitem(IG_Louise_Costume_Box,1);\n"
   - Id: 12357
     AegisName: Shiny_Wing_Gown
     Name: Shiny Wing Gown
@@ -3594,13 +3467,6 @@ Body:
     Name: 29Fruit
     Type: Usable
     Script: "percentheal 5,5;\n"
-  - Id: 12403
-    AegisName: Lucky_Egg_C2
-    Name: Lucky Egg C2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C2);\n"
   - Id: 12404
     AegisName: Acti_Potion
     Name: Acti Potion
@@ -3673,13 +3539,6 @@ Body:
     Name: Siege Teleport Scroll Silver
     Type: Usable
     Weight: 10
-  - Id: 12416
-    AegisName: Lucky_Egg_C3
-    Name: Lucky Egg C3
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C3);\n"
   - Id: 12417
     AegisName: Boost500
     Name: Boost500
@@ -3836,20 +3695,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "sc_start SC_EXTRACT_SALAMINE_JUICE,500000,10;\n"
-  - Id: 12473
-    AegisName: RWC_Parti_Box
-    Name: RWC Parti Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC_Parti_Box);\n"
-  - Id: 12474
-    AegisName: RWC_Final_Comp_Box
-    Name: RWC Final Comp Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC_Final_Comp_Box);\n"
   - Id: 12475
     AegisName: Cure_Free
     Name: Cure Free
@@ -3947,12 +3792,6 @@ Body:
     Buy: 2
     Weight: 10
     Script: "getrandgroupitem(IG_Crumpled_Paper,1);\n"
-  - Id: 12493
-    AegisName: Lucky_Egg_C4
-    Name: Lucky Egg C4
-    Type: Usable
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C4);\n"
   - Id: 12494
     AegisName: E_Giant_Fly_Wing
     Name: E Giant Fly Wing
@@ -4231,47 +4070,12 @@ Body:
     Weight: 100
     Flags:
       BuyingStore: true
-  - Id: 12540
-    AegisName: GM_Warp_Box
-    Name: GM Warp Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_GM_Warp_Box);\n"
-  - Id: 12541
-    AegisName: Fortune_Cookie1
-    Name: Fortune Cookie1
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getrandgroupitem(IG_Fortune_Cookie1,1);\n"
-  - Id: 12542
-    AegisName: Fortune_Cookie2
-    Name: Fortune Cookie2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Fortune_Cookie2);\n"
-  - Id: 12543
-    AegisName: Fortune_Cookie3
-    Name: Fortune Cookie3
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Fortune_Cookie3);\n"
   - Id: 12544
     AegisName: Mystic_Tree_Branch
     Name: Mystic Tree Branch
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 12545
-    AegisName: Lucky_Egg_C5
-    Name: Lucky Egg C5
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C5);\n"
   - Id: 12546
     AegisName: Suspicious_Dish
     Name: Suspicious Dish
@@ -4458,13 +4262,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "getitem 1774,500;\n"
-  - Id: 12577
-    AegisName: Lucky_Egg_C6
-    Name: Lucky Egg C6
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C6);\n"
   - Id: 12578
     AegisName: Rapid_Life_Water
     Name: Rapid Life Water
@@ -4492,16 +4289,6 @@ Body:
     Flags:
       NoConsume: true
     Script: "searchstores 10,1;\n"
-  - Id: 12582
-    AegisName: Siege_Supply_Box
-    Name: WoE Supply Box
-    Type: Usable
-    Weight: 100
-    Flags:
-      BuyingStore: true
-      Container: true
-    Script: |
-      getgroupitem(IG_SIEGE_SUPPLY_BOX);
   - Id: 12591
     AegisName: Uni_Catalog_Bz
     Name: Universal Catalog Bronze
@@ -4528,13 +4315,6 @@ Body:
     Type: Delayconsume
     Buy: 20
     Weight: 10
-  - Id: 12595
-    AegisName: Lucky_Egg_C7
-    Name: Lucky Egg C7
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C7);\n"
   - Id: 12596
     AegisName: Magic_Candy
     Name: Magic Candy
@@ -4605,13 +4385,6 @@ Body:
     Type: Delayconsume
     Buy: 20
     Weight: 100
-  - Id: 12609
-    AegisName: Old_Ore_Box
-    Name: Old Ore Box
-    Type: Usable
-    Buy: 20
-    Weight: 100
-    Script: "getgroupitem(IG_Old_Ore_Box);\n"
   - Id: 12612
     AegisName: Old_Coin_Pocket
     Name: Old Coin Bag
@@ -4801,13 +4574,6 @@ Body:
     Buy: 20
     Weight: 500
     Script: "getitem 13291,200;\n"
-  - Id: 12641
-    AegisName: Lucky_Egg_C8
-    Name: Lucky Egg C8
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C8);\n"
   - Id: 12642
     AegisName: Fruit_Of_Mastela_Box2
     Name: Fruit Of Mastela 100 Box
@@ -4838,13 +4604,6 @@ Body:
     Buy: 20
     Weight: 30
     Script: "percentheal 5,5; sc_start SC_LUKFOOD,600000,9; sc_start SC_ATKPOTION,600000,20; sc_start SC_MATKPOTION,600000,20;\n"
-  - Id: 12647
-    AegisName: Ink_Ball
-    Name: Sea Ink
-    Type: Usable
-    Buy: 20
-    Weight: 30
-    Script: "getgroupitem(IG_Ink_Ball);\n"
   - Id: 12648
     AegisName: Special_Potion_Set
     Name: Comprehensive Set Of Potions
@@ -4887,13 +4646,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 16740,1; getitem 16740,1; getitem 16740,1; getitem 5364,1;\n"
-  - Id: 12654
-    AegisName: Lucky_Egg_C9
-    Name: Lucky Egg C9
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C9);\n"
   - Id: 12655
     AegisName: Brain_Powder
     Name: Brain Powder
@@ -5012,13 +4764,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 617,2; getitem 12263,2; getitem 12329,3; getitem 12330,2;\n"
-  - Id: 12673
-    AegisName: Lucky_Egg_C10
-    Name: Lucky Egg C10
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Lucky_Egg_C10);\n"
   - Id: 12674
     AegisName: God_Material_Box
     Name: God Material Box
@@ -5538,13 +5283,6 @@ Body:
     Buy: 2
     Weight: 10
     Script: "specialeffect2 EF_POK_JAP;\n"
-  - Id: 12756
-    AegisName: New_Gift_Envelope
-    Name: Chinese New Year Envelope
-    Type: Usable
-    Buy: 2
-    Weight: 10
-    Script: "getrandgroupitem(IG_New_Gift_Envelope,0);\n"
   - Id: 12757
     AegisName: Loyal_Ring1_Box
     Name: Loyal Ring1 Box
@@ -6330,62 +6068,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 13617
-    AegisName: Super_Pet_Egg1
-    Name: Super Pet Egg 1
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg1);\n"
-  - Id: 13618
-    AegisName: Super_Pet_Egg2
-    Name: Super Pet Egg 2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg2);\n"
-  - Id: 13619
-    AegisName: Super_Pet_Egg3
-    Name: Super Pet Egg 3
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg3);\n"
-  - Id: 13620
-    AegisName: Super_Pet_Egg4
-    Name: Super Pet Egg 4
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg4);\n"
-  - Id: 13630
-    AegisName: Super_Card_Pet_Egg1
-    Name: Super Card Pet Egg 1
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Card_Pet_Egg1);\n"
-  - Id: 13631
-    AegisName: Super_Card_Pet_Egg2
-    Name: Super Card Pet Egg 2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Card_Pet_Egg2);\n"
-  - Id: 13632
-    AegisName: Super_Card_Pet_Egg3
-    Name: Super Card Pet Egg 3
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Card_Pet_Egg3);\n"
-  - Id: 13633
-    AegisName: Super_Card_Pet_Egg4
-    Name: Super Card Pet Egg 4
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Card_Pet_Egg4);\n"
   - Id: 13709
     AegisName: BRO_Package_1
     Name: BRO Package Box
@@ -6977,14 +6659,6 @@ Body:
     Name: Unsealed Magic Spell
     Type: Usable
     Script: "warp \"yuno_fild09\",255,127;\n"
-  - Id: 14596
-    AegisName: Pierre_Treasurebox
-    Name: Pierre's Treasure Box
-    Type: Usable
-    Weight: 100
-    Flags:
-      Container: true
-    Script: "getrandgroupitem(IG_Pierre_Treasurebox,1); getrandgroupitem(IG_Pierre_Treasurebox,1); getrandgroupitem(IG_Pierre_Treasurebox,1); getrandgroupitem(IG_Pierre_Treasurebox,1); getrandgroupitem(IG_Pierre_Treasurebox,1); getrandgroupitem(IG_Pierre_Treasurebox,1);\n"
   - Id: 14597
     AegisName: PhreeoniS
     Name: Phreeoni Scroll
@@ -7243,13 +6917,6 @@ Body:
     Buy: 20
     Weight: 1
     Script: "getitem 12412,10;\n"
-  - Id: 16304
-    AegisName: Evil_Incarnation_Disable
-    Name: Evil Incarnation
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Evil_Incarnation);\n"
   - Id: 16393
     AegisName: HD_Ori_Box5
     Name: HD Oridecon 5 Box
@@ -7306,13 +6973,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getitem 12514,10;\n"
-  - Id: 16542
-    AegisName: Xmas_Bless
-    Name: Xmas Bless
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Xmas_Bless);\n"
   - Id: 16554
     AegisName: Elven_Sunglasses_Box
     Name: Elven Sunglasses Box
@@ -7345,13 +7005,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 100
-  - Id: 16576
-    AegisName: Illusion_Nothing
-    Name: Illusion Nothing
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Illusion_Nothing);\n"
   - Id: 16577
     AegisName: Dragon_Captain
     Name: Dragon Captain
@@ -7391,13 +7044,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 16652
-    AegisName: Flame_Light
-    Name: Flame Light
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Flame_Light);\n"
   - Id: 16654
     AegisName: Valiant_Will
     Name: Valiant Will
@@ -7423,13 +7069,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 16666
-    AegisName: Magic_Candy_Box10
-    Name: Magic Candy Box10
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Magic_Candy_Box10); /*getitem Magic_Candy,10;*/\n"
   - Id: 16670
     AegisName: Field_Manual_Box_A
     Name: Field Manual Box A
@@ -7486,13 +7125,6 @@ Body:
     Type: Usable
     Buy: 20
     Script: "getitem 601,100;\n"
-  - Id: 16687
-    AegisName: RWC2010_SuitcaseA
-    Name: RWC2010 SuitcaseA
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC2010_SuitcaseA);\n"
   - Id: 16691
     AegisName: Scorpius_Scroll
     Name: Scorpius Scroll
@@ -8040,20 +7672,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 17022
-    AegisName: Super_Pet_Egg1_2
-    Name: Super Pet Egg1 2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg1_2);\n"
-  - Id: 17023
-    AegisName: Super_Pet_Egg4_2
-    Name: Super Pet Egg4 2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Super_Pet_Egg4_2);\n"
   - Id: 17037
     AegisName: Trans_Box_Devi
     Name: Trans Box Devi
@@ -8213,13 +7831,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 17165
-    AegisName: Challenge_Kit
-    Name: Challenge Kit
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Challenge_Kit); /*getitem Blessing_10_Scroll,20; getitem Inc_Agi_10_Scroll,20;*/\n"
   - Id: 17181
     AegisName: Jan_Groove_Box
     Name: Jan Groove Box
@@ -8697,12 +8308,6 @@ Body:
     Buy: 10000
     Weight: 50
     Script: "/* TODO */\n"
-  - Id: 22669
-    AegisName: HALLOWEEN_G_BOX
-    Name: Halloween Box
-    Type: Usable
-    Weight: 200
-    Script: "getgroupitem(IG_HALLOWEEN_G_BOX);\n"
   - Id: 22670
     AegisName: DARK_INVITATION
     Name: Invitation of Darkness
@@ -8717,13 +8322,6 @@ Body:
     Buy: 10
     Weight: 100
     Script: "/*2 Lucky Eggs*/\n"
-  - Id: 22673
-    AegisName: May_Gift_Box
-    Name: May Gift Box
-    Type: Usable
-    Buy: 10
-    Weight: 100
-    Script: "getitem 22777,2;\n"
   - Id: 22674
     AegisName: June_Gift_Box
     Name: June Gift Box
@@ -8752,11 +8350,6 @@ Body:
     Flags:
       BuyingStore: true
     Script: "getitem rand(6814,6819),1;\n"
-  - Id: 22685
-    AegisName: Solo_Christmas_Gift
-    Name: Single Union Christmas Gift
-    Type: Usable
-    Script: "getgroupitem(IG_Solo_Christmas_Gift);\n"
   - Id: 22687
     AegisName: Pieces_Of_Sentiment
     Name: Sentimental Fragment
@@ -8982,13 +8575,6 @@ Body:
     Type: Usable
     Buy: 10
     Script: "/*No Info*/\n"
-  - Id: 22777
-    AegisName: Gift_Buff_Set
-    Name: Gift Buff Set
-    Type: Usable
-    Buy: 10
-    Weight: 100
-    Script: "getgroupitem(IG_Gift_Buff_Set);\n"
   - Id: 22781
     AegisName: PC_Bang_Normal_Box
     Name: PC Bang Normal Box
@@ -9082,13 +8668,6 @@ Body:
     Buy: 10
     Weight: 50
     Script: "getitem 673,5;\n"
-  - Id: 22838
-    AegisName: Something_Candy_Holder
-    Name: Something Candy Holders
-    Type: Usable
-    Buy: 10
-    Weight: 10
-    Script: "getgroupitem(IG_Something_Candy_Holder);\n"
   - Id: 22843
     AegisName: Superstar_Snack
     Name: Superstar Snack
@@ -9155,13 +8734,6 @@ Body:
     Buy: 10
     Weight: 100
     Script: "/*2 Lucky Eggs*/\n"
-  - Id: 22854
-    AegisName: May_Gift_Box_
-    Name: May Gift Box
-    Type: Usable
-    Buy: 10
-    Weight: 100
-    Script: "getitem 22777,2;\n"
   - Id: 22855
     AegisName: June_Gift_Box_
     Name: June Gift Box
