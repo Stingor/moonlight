@@ -2946,12 +2946,6 @@ Body:
     Name: Guardian Angel
     Type: Usable
     Script: "/* itemskill \"ALL_ANGEL_PROTECT\",1; */\n"
-  - Id: 12314
-    AegisName: Noive_Box
-    Name: Adventurer Returns Support Box
-    Type: Usable
-    Weight: 10
-    Script: "getgroupitem(IG_Noive_Box);\n"
   - Id: 12315
     AegisName: Goddess_Bless
     Name: Goddess Of Blessing
@@ -7553,12 +7547,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Blue_Scroll);\n"
-  - Id: 14626
-    AegisName: Indigo_Scroll
-    Name: Indigo Scroll
-    Type: Usable
-    Buy: 20
-    Script: "getgroupitem(IG_Indigo_Scroll);\n"
   - Id: 14627
     AegisName: Christmas_Scroll
     Name: Christmas Scroll
@@ -7943,27 +7931,6 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
-  - Id: 16638
-    AegisName: Ribbon_Of_Life_Box
-    Name: Life Ribbon Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Life_Ribbon_Box);\n"
-  - Id: 16639
-    AegisName: Ribbon_Of_Life_Box2
-    Name: Life Ribbon Box2
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Life_Ribbon_Box2);\n"
-  - Id: 16640
-    AegisName: Ribbon_Of_Life_Box3
-    Name: Life Ribbon Box3
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Life_Ribbon_Box3);\n"
   - Id: 16652
     AegisName: Flame_Light
     Name: Flame Light
@@ -8770,34 +8737,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Boitata_Scroll);\n"
-  - Id: 17028
-    AegisName: Pisces_Diadem_Scroll
-    Name: Pisces Diadem Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pisces_Diadem_Scroll);\n"
-  - Id: 17029
-    AegisName: Pisces_Diadem_Box_
-    Name: Pisces Diadem Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Pisces_Diadem_Box);\n"
-  - Id: 17035
-    AegisName: Energetic_Pisces_Scroll
-    Name: Energetic Pisces Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Energetic_Pisces_Scroll);\n"
-  - Id: 17036
-    AegisName: Energetic_Pisces_Box
-    Name: Energetic Pisces Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Energetic_Pisces_Box);\n"
   - Id: 17037
     AegisName: Trans_Box_Devi
     Name: Trans Box Devi
@@ -9006,13 +8945,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_RWC_Super_Scroll);\n"
-  - Id: 17141
-    AegisName: Ms_Virgo_Scroll
-    Name: Ms Virgo Scroll
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Ms_Virgo_Scroll);\n"
   - Id: 17143
     AegisName: Ms_Scorpio_Scroll
     Name: Ms Scorpio Scroll
@@ -9101,13 +9033,6 @@ Body:
     Buy: 20
     Weight: 10
     Script: "getgroupitem(IG_Scroll_Of_Death);\n"
-  - Id: 17234
-    AegisName: Scroll_Of_Life
-    Name: Scroll Of Life
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_Scroll_Of_Life);\n"
   - Id: 17235
     AegisName: Scroll_Of_Magic
     Name: Scroll Of Magic
@@ -9171,20 +9096,6 @@ Body:
     Buy: 10
     Weight: 10
     Script: "getitem 6240,30;\n"
-  - Id: 17251
-    AegisName: C_Wing_Of_Fly_3Day_Box
-    Name: C Wing Of Fly 3Day Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_C_Wing_Of_Fly_3Day_Box);\n"
-  - Id: 17252
-    AegisName: RWC_2012_Set_Box
-    Name: RWC 2012 Set Box
-    Type: Usable
-    Buy: 20
-    Weight: 10
-    Script: "getgroupitem(IG_RWC_2012_Set_Box);\n"
   - Id: 17394
     AegisName: Event_Old_Headgear_Box
     Name: Event Old Headgear Box
