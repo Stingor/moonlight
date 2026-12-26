@@ -395,7 +395,7 @@ function	script	end_invasion	{
 			logmes "1er invasion (" + $@Score1 + " kills) malus " + #maluswininvasion;
 		}
 		announce $@Winn1$ + " termine 1er avec " + $@Score1 + " kills !",bc_all|bc_npc,0xFFFF00;
-		announce $@Winn1$ + " gagne 5 Bloody Branch, 1 Bubble Gum X2, 30 Lucky Candy et " + getitemname(.@item1) + " !",bc_all|bc_npc,0xFFFF00;
+		announce $@Winn1$ + " gagne 5 Bloody Branch, 1 Bubble Gum X3, 30 Lucky Candy et " + getitemname(.@item1) + " !",bc_all|bc_npc,0xFFFF00;
 	}
 
 	$@Score1 = 0; $@Score2 = 0; $@Score3 = 0;

@@ -2249,7 +2249,7 @@ Body:
     Script: "sc_start SC_LIFEINSURANCE,1800000,0;\n"
   - Id: 12210
     AegisName: Bubble_Gum
-    Name: Bubble Gum X2
+    Name: Bubble Gum X3
     Type: Usable
     Buy: 2
     Weight: 10
@@ -2609,7 +2609,7 @@ Body:
     Script: "sc_start SC_EXPBOOST,1800000,200;\n"
   - Id: 12264
     AegisName: Comp_Bubble_Gum
-    Name: Bubble Gum X4
+    Name: Bubble Gum X5
     Type: Usable
     Buy: 2
     Weight: 10
