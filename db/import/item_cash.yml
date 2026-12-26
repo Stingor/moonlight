@@ -56,6 +56,8 @@ Body:
       - Item: C_Wing_Of_Fly  # Id: 12887
         Price: 7
       - Item: Magic_Card_Album  # Id: 12246
+      - Item: Token_Of_Siegfried  # Id: 7621
+        Price: 10
   - Tab: Other
     Items:
       - Item: Costume_Festival_Box  # Id: 14628
