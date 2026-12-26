@@ -3347,7 +3347,7 @@ harboro1,357,163,3	script	Food Distributer	4_COOK,{
 		mes "Sweet potato croquettes are on the menu today, and I can't make them because I didn't get the regular shipment from the mainland.";
 		next;
 		mes "[Food Distributer]";
-		mes "Bring me 160 " + mesitemlink( 516, false, "Sweet Potatoes" ) + " from Midgard. You can buy them from merchants in big cities.";
+		mes "Bring me 160 " + mesitemlink( 516, false, "Potatoes" ) + " from Midgard. You can buy them from merchants in big cities.";
 		close;
 	case 12384:
 		setquest 12384;// Meat Delivery
