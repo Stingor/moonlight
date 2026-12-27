@@ -19,6 +19,12 @@
 // Le site lit la table `survivors_presence` (sql-files/moonclient_survivors.sql),
 // écrite à l'entrée, vidée à la sortie et au démarrage du serveur de carte.
 //
+// D'AUTRES JEUX passent par le même fil, que `arena` distingue :
+//   - une ville du Siège de Midgard, qui vaut une arène, avec ses propres textes ;
+//   - un jeu en fenêtre, Roggle ou Rojeweled : le joueur garde son personnage en
+//     main. Il n'a ni bouclier, ni salon, ni message de guilde, ni ligne sur le
+//     site ; il joue partout, et un changement de carte ne l'en sort pas.
+//
 // Les présences vivent EN MÉMOIRE, par char_id. Une déconnexion ou un changement
 // de carte font sortir de l'arène sans rien attendre du client : un client qui
 // plante en partie n'enverrait jamais sa sortie.
@@ -80,6 +86,11 @@ constexpr t_tick SURVIVORS_PRESENCE_MS_PER_S = 1000;
 // Le client redit sa présence toutes les 5 minutes : le bouclier d'un client
 // silencieux s'arrête après trois silences.
 constexpr t_tick SURVIVORS_SHIELD_HOLD_MS = 15 * 60 * 1000;
+// Les lieux par jeu. ⚠ Valeurs sur le fil, communes avec le client.
+constexpr uint16 SURVIVORS_PRESENCE_SIEGE_FIRST = 1000;
+constexpr uint16 SURVIVORS_PRESENCE_WINDOWED_FIRST = 2000;
+// Ce que l'annonce porte à la place de l'arène : 1, le serveur distingue ces jeux.
+constexpr uint16 SURVIVORS_PRESENCE_VERSION = 1;
 constexpr uint8 SURVIVORS_PRESENCE_HIDDEN = 0x04;
 // L'horloge de la partie est arrêtée sans pause : choix de niveau, coffre,
 // arrivée. Ce temps ne compte pas, et ne se dit ni aux autres ni au site.
@@ -88,6 +99,15 @@ constexpr uint8 SURVIVORS_PRESENCE_CLOCK_HELD = 0x08;
 constexpr int32 SURVIVORS_PRESENCE_ROOM_LIMIT = 1;
 // En latin-1, comme tout texte que le client natif affiche.
 const char SURVIVORS_PRESENCE_ROOM_TITLE[] = "En ar\xE8" "ne survivors";
+const char SURVIVORS_PRESENCE_SIEGE_ROOM_TITLE[] = "Au Si\xE8" "ge de Midgard";
+
+enum class e_presence_game : uint8 { SURVIVORS, SIEGE, WINDOWED };
+
+e_presence_game presence_game(uint16 arena) {
+	if (arena >= SURVIVORS_PRESENCE_WINDOWED_FIRST)
+		return e_presence_game::WINDOWED;
+	return arena >= SURVIVORS_PRESENCE_SIEGE_FIRST ? e_presence_game::SIEGE : e_presence_game::SURVIVORS;
+}
 
 // La partie en cours d'un personnage.
 struct s_survivors_presence {
@@ -120,6 +140,8 @@ struct s_survivors_hidden_arena {
 	bool walked = false;
 };
 std::unordered_map<uint32, s_survivors_hidden_arena> survivors_hidden_arenas;
+// Ceux qui sont sortis d'une partie depuis le démarrage : une sortie ne se dit qu'à qui est là.
+std::unordered_set<uint32> survivors_past_players;
 
 // Une session moonclient vérifiée, chargée, qui a reçu l'annonce.
 bool presence_heard(const map_session_data& sd) {
@@ -225,11 +247,15 @@ void presence_count(map_session_data& sd, s_survivors_presence& presence) {
 	if (presence.state == SURVIVORS_PRESENCE_PLAYING && !presence.clock_held)
 		presence.played += DIFF_TICK(now, presence.counted_at);
 	presence.counted_at = now;
-	if (presence.hold_told || presence.played < SURVIVORS_PRESENCE_HOLD_MS)
+	const e_presence_game game = presence_game(presence.arena);
+	if (game == e_presence_game::WINDOWED || presence.hold_told || presence.played < SURVIVORS_PRESENCE_HOLD_MS)
 		return;
 	presence.hold_told = true;
 	char message[CHAT_SIZE_MAX];
-	safesnprintf(message, sizeof(message), "[Survivors] %s a tenu 15 minutes dans l'ar\xE8" "ne.", sd.status.name);
+	if (game == e_presence_game::SIEGE)
+		safesnprintf(message, sizeof(message), "[Si\xE8" "ge] %s tient le si\xE8" "ge depuis 15 minutes.", sd.status.name);
+	else
+		safesnprintf(message, sizeof(message), "[Survivors] %s a tenu 15 minutes dans l'ar\xE8" "ne.", sd.status.name);
 	presence_guild_say(sd, message);
 }
 
@@ -279,6 +305,7 @@ bool survivors_in_arena(const map_session_data& sd) {
 	if (presence_heard(sd)) {
 		const auto found = survivors_presences.find(sd.status.char_id);
 		if (found != survivors_presences.end() && !found->second.walked &&
+			presence_game(found->second.arena) != e_presence_game::WINDOWED &&
 			DIFF_TICK(gettick(), found->second.heard_at) < SURVIVORS_SHIELD_HOLD_MS)
 			return true;
 		const auto hidden = survivors_hidden_arenas.find(sd.status.char_id);
@@ -311,7 +338,9 @@ void do_init_survivors_presence() {
 void clif_moonlight_survivors_presence_announce(map_session_data& sd) {
 	if (!presence_listens(sd))
 		return;
-	presence_send(sd, presence_packet(0, 0, nullptr));
+	PACKET_ZC_MOONLIGHT_SURVIVORS_PRESENCE service = presence_packet(0, 0, nullptr);
+	service.arena = SURVIVORS_PRESENCE_VERSION;
+	presence_send(sd, service);
 	for (const auto& [char_id, presence] : survivors_presences) {
 		const map_session_data* owner = map_charid2sd(static_cast<int32>(char_id));
 		if (owner == nullptr || owner == &sd || !presence_known_to(*owner, sd))
@@ -324,8 +353,12 @@ void clif_moonlight_survivors_presence_seen(const map_session_data& owner, map_s
 	if (&owner == &viewer || !presence_listens(viewer))
 		return;
 	const auto found = survivors_presences.find(owner.status.char_id);
-	if (found == survivors_presences.end())
+	if (found == survivors_presences.end()) {
+		// `viewer` a pu le croiser en partie, et manquer sa sortie.
+		if (survivors_past_players.count(owner.status.char_id) != 0)
+			presence_send(viewer, presence_packet(owner.status.account_id, owner.status.char_id, nullptr));
 		return;
+	}
 	presence_send(viewer, presence_packet(owner.status.account_id, owner.status.char_id, &found->second));
 }
 
@@ -338,9 +371,19 @@ void survivors_presence_leave(map_session_data& sd) {
 	// Le salon qu'elle a ouvert se referme ; celui qu'il tient lui-même reste.
 	if (found->second.room_id != 0 && sd.chatID == found->second.room_id)
 		chat_leavechat(&sd, false);
+	const bool stored = presence_game(found->second.arena) != e_presence_game::WINDOWED;
 	survivors_presences.erase(found);
-	presence_store(sd, nullptr);
+	survivors_past_players.insert(sd.status.char_id);
+	if (stored)
+		presence_store(sd, nullptr);
 	presence_relay(sd, nullptr);
+}
+
+void survivors_presence_map_left(map_session_data& sd) {
+	const auto found = survivors_presences.find(sd.status.char_id);
+	if (found != survivors_presences.end() && presence_game(found->second.arena) == e_presence_game::WINDOWED)
+		return;
+	survivors_presence_leave(sd);
 }
 
 void survivors_presence_ranked_best(map_session_data& sd, uint32 survived_steps) {
@@ -366,14 +409,23 @@ void clif_parse_moonlight_survivors_presence(int32 fd, map_session_data* sd) {
 		survivors_presence_leave(*sd);
 		return;
 	}
-	if (!survivors_arena_place(sd->m))
+	const e_presence_game game = presence_game(p->arena);
+	if (game != e_presence_game::WINDOWED && !survivors_arena_place(sd->m))
 		return;
+	// D'un jeu à l'autre, une sortie puis une entrée : la durée et le salon sont ceux du jeu.
+	if (const auto other = survivors_presences.find(sd->status.char_id);
+		other != survivors_presences.end() && (presence_game(other->second.arena) != game ||
+		(game == e_presence_game::WINDOWED && other->second.arena != p->arena)))
+		survivors_presence_leave(*sd);
 
 	if (p->flags & SURVIVORS_PRESENCE_HIDDEN) {
 		// Une marche déjà demandée reste : se redire ne rend pas le bouclier.
 		const auto hidden = survivors_hidden_arenas.find(sd->status.char_id);
 		const bool walked = hidden != survivors_hidden_arenas.end() && hidden->second.walked;
 		survivors_presence_leave(*sd);
+		// Un jeu en fenêtre n'a rien à protéger.
+		if (game == e_presence_game::WINDOWED)
+			return;
 		survivors_hidden_arenas[sd->status.char_id] = s_survivors_hidden_arena{gettick(), walked};
 		return;
 	}
@@ -395,8 +447,8 @@ void clif_parse_moonlight_survivors_presence(int32 fd, map_session_data* sd) {
 		// chat_createpcchat rend 0 dans tous les cas : le salon se juge à chatID.
 		const status_change_entry* no_chat = sd->sc.getSCE(SC_NOCHAT);
 		const bool room_barred = npc_isnear(sd) || (no_chat != nullptr && (no_chat->val1 & MANNER_NOROOM));
-		if (sd->chatID == 0 && !room_barred) {
-			chat_createpcchat(sd, SURVIVORS_PRESENCE_ROOM_TITLE, "", SURVIVORS_PRESENCE_ROOM_LIMIT, true);
+		if (game != e_presence_game::WINDOWED && sd->chatID == 0 && !room_barred) {
+			chat_createpcchat(sd, game == e_presence_game::SIEGE ? SURVIVORS_PRESENCE_SIEGE_ROOM_TITLE : SURVIVORS_PRESENCE_ROOM_TITLE, "", SURVIVORS_PRESENCE_ROOM_LIMIT, true);
 			presence.room_id = sd->chatID;
 		}
 	} else {
@@ -412,6 +464,7 @@ void clif_parse_moonlight_survivors_presence(int32 fd, map_session_data* sd) {
 	presence.arena    = p->arena;
 	presence.class_id = p->class_id;
 	presence.flags    = flags;
-	presence_store(*sd, &presence);
+	if (game != e_presence_game::WINDOWED)
+		presence_store(*sd, &presence);
 	presence_relay(*sd, &presence);
 }

@@ -9183,7 +9183,9 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_VOICE_SERVICE, 0x0f55);
 //
 // Valeurs communes :
 //   state   : 0 sorti, 1 en partie, 2 en pause. Toute autre valeur se lit 0.
-//   arena   : ArenaRule::arena_id du catalogue du client.
+//   arena   : le lieu, qui dit aussi le jeu : jusqu'à 999, ArenaRule::arena_id du
+//             catalogue du client ; de 1000 à 1999, une ville du Siège de Midgard ;
+//             à partir de 2000, un jeu en fenêtre (2000 Rojeweled, 2001 Roggle).
 //   class_id: ClassRule::class_id du catalogue du client.
 
 // CZ : l'état du joueur. Fixe 10. Il part à l'entrée, à la pause, à la reprise
@@ -9205,6 +9207,7 @@ struct PACKET_CZ_MOONLIGHT_SURVIVORS_PRESENCE {
 DEFINE_PACKET_HEADER(CZ_MOONLIGHT_SURVIVORS_PRESENCE, 0x0f56);
 
 // ZC : l'état d'un joueur, ou l'annonce du service (`account_id` nul). Fixe 21.
+// L'annonce porte dans `arena` la version du service : 1, il distingue les jeux ci-dessus.
 // Layout: [type:2][len:2][account_id:4][char_id:4][state:1][arena:2][class:2]
 //         [elapsed_s:4]
 //   elapsed_s : secondes écoulées depuis l'entrée, à l'heure de l'envoi. Une

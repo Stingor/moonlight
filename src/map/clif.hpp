@@ -1991,6 +1991,9 @@ bool clif_hidden_unit_withheld(const block_list& bl, const map_session_data& sd)
 void clif_moonlight_survivors_presence_announce(map_session_data& sd);
 void clif_moonlight_survivors_presence_seen(const map_session_data& owner, map_session_data& viewer);
 void survivors_presence_leave(map_session_data& sd);
+//   `_map_left` : `sd` change de carte, et sort de l'arène ou du Siège ; un jeu en
+//     fenêtre continue ;
+void survivors_presence_map_left(map_session_data& sd);
 void survivors_presence_ranked_best(map_session_data& sd, uint32 survived_steps);
 void do_init_survivors_presence();
 // [Stingor] Le bouclier d'arène (survivors_presence.cpp), lu par tout ce qu'un
