@@ -343,6 +343,9 @@ int32 chrif_save(map_session_data *sd, int32 flag) {
 	// autre.
 	const bool unloaded = sd->state.load_refused;
 
+	if( !unloaded )
+		clif_moonclient_alootid_flush( sd );
+
 	pc_makesavestatus(sd);
 
 	if ( (flag&CSAVE_QUITTING) && sd->state.active) { //Store player data which is quitting

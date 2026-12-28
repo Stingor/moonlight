@@ -7441,6 +7441,13 @@ ACMD_FUNC(autolootitem)
 		}
 		else if (!strcmp(message,"reset"))
 			action = 4;
+		// [Stingor] Pour le script d'@alootid2, qui tient les listes nommees.
+		else if (!strncmp(message, "load ", 5))
+			return clif_moonclient_alootid_load(sd, static_cast<uint8>(cap_value(atoi(message + 5), 0, UINT8_MAX))) ? 0 : -1;
+		else if (!strcmp(message, "reload")) {
+			clif_moonclient_alootid_reload(sd);
+			return 0;
+		}
 	}
 
 	if (action < 3) // add or remove
@@ -7474,6 +7481,7 @@ ACMD_FUNC(autolootitem)
 		sprintf(atcmd_output, msg_txt(sd,1192), item_data->name.c_str(), item_db.create_item_link( item_data ).c_str(), item_data->nameid); // Autolooting item: '%s'/'%s' {%u}
 		clif_displaymessage(fd, atcmd_output);
 		sd->state.autolooting = 1;
+		clif_moonclient_alootid_changed(sd);
 		clif_moonclient_sync_alootid(sd);
 		break;
 	case 2:
@@ -7489,6 +7497,7 @@ ACMD_FUNC(autolootitem)
 		if (i == AUTOLOOTITEM_SIZE) {
 			sd->state.autolooting = 0;
 		}
+		clif_moonclient_alootid_changed(sd);
 		clif_moonclient_sync_alootid(sd);
 		break;
 	case 3:
@@ -7521,6 +7530,7 @@ ACMD_FUNC(autolootitem)
 		memset(sd->state.autolootid, 0, sizeof(sd->state.autolootid));
 		clif_displaymessage(fd, msg_txt(sd,1200)); // Your autolootitem list has been reset.
 		sd->state.autolooting = 0;
+		clif_moonclient_alootid_changed(sd);
 		clif_moonclient_sync_alootid(sd);
 		break;
 	}

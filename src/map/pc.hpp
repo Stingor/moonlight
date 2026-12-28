@@ -375,6 +375,7 @@ enum e_moonlight_throttle : uint8 {
 	MOONLIGHT_THROTTLE_MINIGAME_BOARD,  ///< tableaux et carnet des mini-jeux (SQL synchrone)
 	MOONLIGHT_THROTTLE_MINIGAME_IMPORT, ///< un morceau du carnet de Roggle d'un PC (SQL synchrone)
 	MOONLIGHT_THROTTLE_MINIGAME_REFUSAL, ///< refus rendu à une demande de mini-jeu hors cadence
+	MOONLIGHT_THROTTLE_ALOOTID_SAVE, ///< enregistrement de la liste d'@alootid (SQL synchrone)
 	MOONLIGHT_THROTTLE_MAX
 };
 
@@ -513,6 +514,7 @@ public:
 		uint16 autoloot;
 		t_itemid autolootid[AUTOLOOTITEM_SIZE]; // [Zephyrus]
 		uint8 alootid_active_preset; // 0 = none, 1-10 = preset currently loaded
+		bool alootid_dirty; // [Stingor] la liste a changé depuis sa dernière écriture SQL
 		uint16 autoloottype;
 		uint32 autolooting : 1; //performance-saver, autolooting state for @alootid
 		uint32 gmaster_flag : 1;

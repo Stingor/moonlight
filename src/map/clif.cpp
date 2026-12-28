@@ -405,6 +405,7 @@ static constexpr s_moonlight_throttle_rule MOONLIGHT_THROTTLE_RULES[MOONLIGHT_TH
 	{ 1000, 4 },  // MOONLIGHT_THROTTLE_MINIGAME_BOARD : deux tableaux et le carnet s'ouvrent ensemble, trois requêtes SQL au plus chacun
 	{ 1000, 4 },  // MOONLIGHT_THROTTLE_MINIGAME_IMPORT : une fois par compte, quatorze morceaux pour un carnet complet, quatre requêtes SQL au plus chacun
 	{ 1000, 2 },  // MOONLIGHT_THROTTLE_MINIGAME_REFUSAL
+	{ 1000, 3 },  // MOONLIGHT_THROTTLE_ALOOTID_SAVE : trois requêtes SQL ; hors cadence, la liste s'écrit plus tard
 };
 
 // [Stingor] Vrai si la famille `family` peut encore recevoir une demande qui
@@ -7038,35 +7039,186 @@ void clif_moonlight_equip_pet( map_session_data& sd, bool equipped ){
 	clif_moonlight_equip_attributes_send( sd, equipped, MOONLIGHT_EQUIP_ATTRIBUTES_PET, sd.pd->pet.egg_id, bonuses );
 }
 
-// Loads the preset marked auto=1 for this character into sd->state.autolootid.
-// Called before clif_moonclient_settings so the initial alootid sync includes it.
-static void clif_moonclient_autoload_preset(map_session_data* sd) {
-	nullpo_retv(sd);
-	if (Sql_Query(mmysql_handle,
-	    "SELECT `no`, `nameid` FROM `alootid`"
-	    " WHERE `cid`=%d AND `auto`=1 LIMIT %d",
-	    sd->status.char_id, AUTOLOOTITEM_SIZE) != SQL_SUCCESS) {
+// ── listes d'@alootid ───────────────────────────────────────────────
+//
+// [Stingor] La liste de ramassage d'un personnage EST celle de l'emplacement
+// `alootid_active_preset` : chaque changement s'écrit dans la table `alootid`,
+// et la dernière employée (`auto` = 1) revient à la connexion.
+//
+// Une liste VIDE tient en une ligne d'objet ALOOTID_EMPTY_ROW : sans elle, son
+// nom et son emplacement disparaîtraient avec son dernier item.
+static constexpr uint32 ALOOTID_EMPTY_ROW = 0;
+static constexpr uint8 ALOOTID_LIST_MAX = 10;
+
+static bool clif_moonclient_alootid_keeps(const map_session_data& sd) {
+	return sd.state.client_verified && !sd.state.spectator;
+}
+
+// Remplit la mémoire depuis le résultat SQL en cours : `no`, `nameid`.
+// Rend l'emplacement lu, zéro si aucune ligne.
+static uint8 clif_moonclient_alootid_fill(map_session_data& sd) {
+	char *no_s, *nameid_s;
+	uint8 no = 0;
+	int32 slot = 0;
+
+	memset(sd.state.autolootid, 0, sizeof(sd.state.autolootid));
+	while (SQL_SUCCESS == Sql_NextRow(mmysql_handle)) {
+		Sql_GetData(mmysql_handle, 0, &no_s, nullptr);
+		Sql_GetData(mmysql_handle, 1, &nameid_s, nullptr);
+		if (!no_s || !nameid_s)
+			continue;
+		no = (uint8)atoi(no_s);
+		const t_itemid id = (t_itemid)strtoul(nameid_s, nullptr, 10);
+		if (id != ALOOTID_EMPTY_ROW && slot < AUTOLOOTITEM_SIZE)
+			sd.state.autolootid[slot++] = id;
+	}
+	Sql_FreeResult(mmysql_handle);
+	sd.state.autolooting = slot > 0 ? 1 : 0;
+	return no;
+}
+
+// Écrit la liste en mémoire sous l'emplacement `no`. `name` nul : garde le nom
+// que la liste porte déjà.
+static void clif_moonclient_alootid_write(map_session_data& sd, uint8 no, const char* name) {
+	const uint32 cid = sd.status.char_id;
+	char kept[256] = {};
+
+	if (name != nullptr) {
+		safestrncpy(kept, name, sizeof(kept));
+	} else {
+		if (SQL_SUCCESS != Sql_Query(mmysql_handle,
+		    "SELECT `name` FROM `alootid` WHERE `cid`=%u AND `no`=%u LIMIT 1", cid, no)) {
+			// Le nom ne se lit pas : ne rien effacer. La liste reste à écrire.
+			Sql_ShowDebug(mmysql_handle);
+			return;
+		}
+		char* data = nullptr;
+		if (SQL_SUCCESS == Sql_NextRow(mmysql_handle))
+			Sql_GetData(mmysql_handle, 0, &data, nullptr);
+		if (data)
+			safestrncpy(kept, data, sizeof(kept));
+		Sql_FreeResult(mmysql_handle);
+	}
+
+	char esc_name[sizeof(kept) * 2 + 1] = {};
+	Sql_EscapeStringLen(mmysql_handle, esc_name, kept, strnlen(kept, sizeof(kept)));
+
+	std::string rows;
+	const auto add_row = [&](uint32 nameid) {
+		if (!rows.empty())
+			rows += ',';
+		rows += '(' + std::to_string(cid) + ',' + std::to_string(no) + ',' + std::to_string(nameid) + ",'" + esc_name + "',1)";
+	};
+	for (const t_itemid id : sd.state.autolootid)
+		if (id != 0)
+			add_row(id);
+	if (rows.empty())
+		add_row(ALOOTID_EMPTY_ROW);
+
+	if (SQL_SUCCESS != Sql_Query(mmysql_handle, "DELETE FROM `alootid` WHERE `cid`=%u AND `no`=%u", cid, no)
+	 || SQL_SUCCESS != Sql_QueryStr(mmysql_handle, ("INSERT INTO `alootid` (`cid`,`no`,`nameid`,`name`,`auto`) VALUES " + rows).c_str())) {
 		Sql_ShowDebug(mmysql_handle);
 		return;
 	}
-	char *no_s, *nameid_s;
-	uint8 preset_no = 0;
-	int slot = 0;
-	memset(sd->state.autolootid, 0, sizeof(sd->state.autolootid));
-	while (SQL_SUCCESS == Sql_NextRow(mmysql_handle) && slot < AUTOLOOTITEM_SIZE) {
-		Sql_GetData(mmysql_handle, 0, &no_s,    nullptr);
-		Sql_GetData(mmysql_handle, 1, &nameid_s, nullptr);
-		if (!nameid_s) continue;
-		const t_itemid id = (t_itemid)strtoul(nameid_s, nullptr, 10);
-		if (id == 0) continue;
-		preset_no = (uint8)atoi(no_s ? no_s : "0");
-		sd->state.autolootid[slot++] = id;
+	sd.state.alootid_dirty = false;
+}
+
+// `no` devient la liste employée, celle qui reviendra à la connexion.
+static void clif_moonclient_alootid_mark_used(map_session_data& sd, uint8 no) {
+	sd.state.alootid_active_preset = no;
+	if (SQL_SUCCESS != Sql_Query(mmysql_handle,
+	    "UPDATE `alootid` SET `auto`=(`no`=%u) WHERE `cid`=%u", no, sd.status.char_id))
+		Sql_ShowDebug(mmysql_handle);
+}
+
+// Le premier emplacement libre, zéro si les dix sont pris.
+static uint8 clif_moonclient_alootid_free_slot(const map_session_data& sd) {
+	uint8 nos[10]; char names[10][51]; uint8 autos[10];
+	const int count = clif_moonclient_query_presets(sd.status.char_id, nos, names, autos);
+
+	for (uint8 no = 1; no <= ALOOTID_LIST_MAX; ++no)
+		if (std::find(nos, nos + count, no) == nos + count)
+			return no;
+	return 0;
+}
+
+// Écrit ce que la cadence a retenu. Appelée avant tout changement de liste et à
+// chaque sauvegarde du personnage.
+void clif_moonclient_alootid_flush(map_session_data* sd) {
+	nullpo_retv(sd);
+	if (sd->state.alootid_dirty && sd->state.alootid_active_preset != 0 && clif_moonclient_alootid_keeps(*sd))
+		clif_moonclient_alootid_write(*sd, sd->state.alootid_active_preset, nullptr);
+}
+
+// La liste en mémoire vient de changer : elle s'enregistre d'elle-même. Hors
+// cadence, elle attend le prochain changement ou la sauvegarde du personnage.
+void clif_moonclient_alootid_changed(map_session_data* sd) {
+	nullpo_retv(sd);
+	if (!clif_moonclient_alootid_keeps(*sd))
+		return;
+
+	if (sd->state.alootid_active_preset == 0) {
+		// Aucune liste employée : le premier item en ouvre une. Rien si les dix
+		// emplacements sont pris, le client le dit au joueur.
+		if (!sd->state.autolooting || !clif_moonlight_throttle_pass(*sd, MOONLIGHT_THROTTLE_ALOOTID_SAVE))
+			return;
+		const uint8 no = clif_moonclient_alootid_free_slot(*sd);
+		if (no == 0)
+			return;
+		clif_moonclient_alootid_write(*sd, no, "");
+		clif_moonclient_alootid_mark_used(*sd, no);
+		clif_moonclient_send_preset_list(sd);
+		return;
 	}
-	Sql_FreeResult(mmysql_handle);
-	if (slot > 0) {
-		sd->state.alootid_active_preset = preset_no;
-		sd->state.autolooting = 1;
+
+	sd->state.alootid_dirty = true;
+	if (clif_moonlight_throttle_pass(*sd, MOONLIGHT_THROTTLE_ALOOTID_SAVE))
+		clif_moonclient_alootid_flush(sd);
+}
+
+// Emploie la liste `no`. Faux si elle n'existe pas.
+bool clif_moonclient_alootid_load(map_session_data* sd, uint8 no) {
+	nullpo_retr(false, sd);
+	if (!clif_moonclient_alootid_keeps(*sd) || no < 1 || no > ALOOTID_LIST_MAX)
+		return false;
+
+	clif_moonclient_alootid_flush(sd);
+	if (SQL_SUCCESS != Sql_Query(mmysql_handle,
+	    "SELECT `no`, `nameid` FROM `alootid` WHERE `cid`=%u AND `no`=%u ORDER BY `id`", sd->status.char_id, no)) {
+		Sql_ShowDebug(mmysql_handle);
+		return false;
 	}
+	if (Sql_NumRows(mmysql_handle) == 0) {
+		Sql_FreeResult(mmysql_handle);
+		return false;
+	}
+	clif_moonclient_alootid_fill(*sd);
+	sd->state.alootid_dirty = false;
+	clif_moonclient_alootid_mark_used(*sd, no);
+	clif_moonclient_sync_alootid(sd);
+	clif_moonclient_send_preset_list(sd);
+	return true;
+}
+
+// Accorde la mémoire et la table, que le script d'@alootid2 écrit de son côté :
+// appelée avant qu'il écrive, elle enregistre l'attente ; après, elle relit.
+void clif_moonclient_alootid_reload(map_session_data* sd) {
+	nullpo_retv(sd);
+	if (!clif_moonclient_alootid_load(sd, sd->state.alootid_active_preset))
+		clif_moonclient_send_preset_list(sd);
+}
+
+// La liste employée à la dernière session. Appelée avant
+// clif_moonclient_settings, qui la dit au client.
+static void clif_moonclient_autoload_preset(map_session_data* sd) {
+	nullpo_retv(sd);
+	if (SQL_SUCCESS != Sql_Query(mmysql_handle,
+	    "SELECT `no`, `nameid` FROM `alootid` WHERE `cid`=%u AND `auto`=1 ORDER BY `id`", sd->status.char_id)) {
+		Sql_ShowDebug(mmysql_handle);
+		return;
+	}
+	sd->state.alootid_active_preset = clif_moonclient_alootid_fill(*sd);
+	sd->state.alootid_dirty = false;
 }
 
 // Handles CZ_MOONLIGHT_PRESET_CMD (0x0F06): preset list/save/load/delete/set-autoload.
@@ -7100,71 +7252,44 @@ void clif_parse_moonlight_preset_cmd(int32 fd, map_session_data* sd) {
 		clif_moonclient_send_preset_list(sd);
 		break;
 
-	case 2: {  // SAVE(no, name) — overwrite preset no with current alootid list
-		if (no < 1 || no > 10) break;
-		// Read auto flag BEFORE deleting so it is preserved across saves.
-		uint8 preserve_auto = 0;
-		if (Sql_Query(mmysql_handle,
-		    "SELECT `auto` FROM `alootid` WHERE `cid`=%d AND `no`=%d LIMIT 1", cid, no)
-		    == SQL_SUCCESS) {
-			char* row_auto = nullptr;
-			if (Sql_NextRow(mmysql_handle) == SQL_SUCCESS)
-				Sql_GetData(mmysql_handle, 0, &row_auto, nullptr);
-			if (row_auto) preserve_auto = (uint8)atoi(row_auto);
-			Sql_FreeResult(mmysql_handle);
-		}
-		Sql_Query(mmysql_handle,
-		    "DELETE FROM `alootid` WHERE `cid`=%d AND `no`=%d", cid, no);
-		bool any = false;
-		std::string vals;
-		for (int i = 0; i < AUTOLOOTITEM_SIZE; ++i) {
-			if (sd->state.autolootid[i] == 0) continue;
-			if (any) vals += ',';
-			char entry[128];
-			snprintf(entry, sizeof(entry), "(%d,%d,%u,'%s',%d)",
-			         cid, (int)no, (unsigned)sd->state.autolootid[i], esc_name, (int)preserve_auto);
-			vals += entry;
-			any = true;
-		}
-		if (any) {
-			Sql_Query(mmysql_handle,
-			    "INSERT INTO `alootid` (`cid`,`no`,`nameid`,`name`,`auto`) VALUES %s",
-			    vals.c_str());
-			sd->state.alootid_active_preset = no;
-		}
+	case 2:  // SAVE(no, name) : la liste en mémoire se copie sous `no`, employé dès lors
+		if (no < 1 || no > ALOOTID_LIST_MAX) break;
+		clif_moonclient_alootid_flush(sd);
+		clif_moonclient_alootid_write(*sd, no, name);
+		clif_moonclient_alootid_mark_used(*sd, no);
 		clif_moonclient_send_preset_list(sd);
 		break;
-	}
 
-	case 3:  // LOAD(no) — replace active alootid list with preset no
-		if (no < 1 || no > 10) break;
-		if (Sql_Query(mmysql_handle,
-		    "SELECT `nameid` FROM `alootid` WHERE `cid`=%d AND `no`=%d LIMIT %d",
-		    cid, (int)no, AUTOLOOTITEM_SIZE) == SQL_SUCCESS) {
+	case 3:  // LOAD(no)
+		if (!clif_moonclient_alootid_load(sd, no))
+			clif_moonclient_send_preset_list(sd);
+		break;
+
+	case 4:  // DELETE(no)
+		if (no < 1 || no > ALOOTID_LIST_MAX) break;
+		Sql_Query(mmysql_handle,
+		    "DELETE FROM `alootid` WHERE `cid`=%d AND `no`=%d", cid, (int)no);
+		if (sd->state.alootid_active_preset == no) {
+			// La liste employée part avec ses items : gardés en mémoire, le prochain
+			// ajout la recréerait.
+			sd->state.alootid_active_preset = 0;
+			sd->state.alootid_dirty = false;
 			memset(sd->state.autolootid, 0, sizeof(sd->state.autolootid));
-			int slot = 0;
-			char* data;
-			while (SQL_SUCCESS == Sql_NextRow(mmysql_handle) && slot < AUTOLOOTITEM_SIZE) {
-				if (SQL_SUCCESS == Sql_GetData(mmysql_handle, 0, &data, nullptr) && data)
-					sd->state.autolootid[slot++] = (t_itemid)strtoul(data, nullptr, 10);
-			}
-			Sql_FreeResult(mmysql_handle);
-			sd->state.alootid_active_preset = no;
-			bool any_active = false;
-			for (int i = 0; i < AUTOLOOTITEM_SIZE; ++i)
-				if (sd->state.autolootid[i]) { any_active = true; break; }
-			sd->state.autolooting = any_active ? 1 : 0;
+			sd->state.autolooting = 0;
 			clif_moonclient_sync_alootid(sd);
 		}
 		clif_moonclient_send_preset_list(sd);
 		break;
 
-	case 4:  // DELETE(no)
-		if (no < 1 || no > 10) break;
-		Sql_Query(mmysql_handle,
-		    "DELETE FROM `alootid` WHERE `cid`=%d AND `no`=%d", cid, (int)no);
-		if (sd->state.alootid_active_preset == no)
-			sd->state.alootid_active_preset = 0;
+	case 7:  // CREATE(name) : une liste neuve et vide, employée aussitôt
+		clif_moonclient_alootid_flush(sd);
+		if (const uint8 free_no = clif_moonclient_alootid_free_slot(*sd); free_no != 0) {
+			memset(sd->state.autolootid, 0, sizeof(sd->state.autolootid));
+			sd->state.autolooting = 0;
+			clif_moonclient_alootid_write(*sd, free_no, name);
+			clif_moonclient_alootid_mark_used(*sd, free_no);
+			clif_moonclient_sync_alootid(sd);
+		}
 		clif_moonclient_send_preset_list(sd);
 		break;
 
@@ -7242,6 +7367,7 @@ void clif_parse_moonlight_setting(int32 fd, map_session_data* sd) {
 			if (p->value == 0) {
 				memset(sd->state.autolootid, 0, sizeof(sd->state.autolootid));
 				sd->state.autolooting = 0;
+				clif_moonclient_alootid_changed(sd);
 				clif_displaymessage(fd, "@autolootid: liste effacee");
 			} else {
 				const t_itemid item_id = static_cast<t_itemid>(p->value);
@@ -7260,6 +7386,7 @@ void clif_parse_moonlight_setting(int32 fd, map_session_data* sd) {
 					} else {
 						sd->state.autolootid[i] = item_id;
 						sd->state.autolooting = 1;
+						clif_moonclient_alootid_changed(sd);
 						char buf[48];
 						snprintf(buf, sizeof(buf), "@autolootid +%u", (unsigned)item_id);
 						clif_displaymessage(fd, buf);
@@ -7281,6 +7408,7 @@ void clif_parse_moonlight_setting(int32 fd, map_session_data* sd) {
 					ARR_FIND(0, AUTOLOOTITEM_SIZE, i, sd->state.autolootid[i] != 0);
 					if (i == AUTOLOOTITEM_SIZE)
 						sd->state.autolooting = 0;
+					clif_moonclient_alootid_changed(sd);
 				}
 			}
 			break;

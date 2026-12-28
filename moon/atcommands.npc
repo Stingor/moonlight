@@ -519,7 +519,8 @@ OnTimer1800000:
 -	script	#alootid2	-1,{
 
 OnInit:
-	.enable_login_autoload = 1;
+	// Le map-server enregistre et recharge lui-même la dernière liste employée.
+	.enable_login_autoload = 0;
 	.max_alootid_group = 10;
 	.max_alootid_item = 50;
 	bindatcmd("alootid2", strnpcinfo(3)+"::OnCommand");
@@ -551,8 +552,10 @@ OnCommand:
 				dispbottom "Usage: "+.@atcmd_command$+" save <"+.@alootid_group+"> - save failed.";
 			}
 			else {
+				atcommand("@alootid reload");
 				query_sql("DELETE FROM `alootid` WHERE `cid` = "+.@cid+" AND `no` = "+.@alootid_group);
 				query_sql("INSERT INTO `alootid` (`cid`,`no`, `nameid`) VALUES " + .@sql$);
+				atcommand("@alootid reload");
 				dispbottom "Usage: "+.@atcmd_command$+" save <"+.@alootid_group+"> - save successfully.";
 			}
 		}
@@ -567,15 +570,13 @@ OnCommand:
 				dispbottom "Usage: "+.@atcmd_command$+" load <"+.@alootid_group+"> - settings not found.";
 			}
 			else {
-				atcommand("@alootid reset");
-				for (.@i = 0; .@i < .@size; .@i++)
-					atcommand("@alootid +"+.@nameid[.@i]);
+				atcommand("@alootid load "+.@alootid_group);
 				dispbottom "Usage: "+.@atcmd_command$+" load <"+.@alootid_group+"> - loaded successfully.";
 			}
 		}
 	}
 	else if (.@atcmd_parameters$[0] == "list") {
-		.@size = query_sql("SELECT `no`, `name`, `auto`, GROUP_CONCAT(nameid SEPARATOR ', ') FROM `alootid` WHERE `cid` = "+.@cid+" GROUP BY `name`, `no` LIMIT "+.max_alootid_group, .@no, .@name$, .@auto, .@nameid_list$);
+		.@size = query_sql("SELECT `no`, `name`, `auto`, GROUP_CONCAT(NULLIF(nameid, 0) SEPARATOR ', ') FROM `alootid` WHERE `cid` = "+.@cid+" GROUP BY `name`, `no` LIMIT "+.max_alootid_group, .@no, .@name$, .@auto, .@nameid_list$);
 		for (.@i = 0; .@i < .@size; .@i++) {
 			dispbottom "Group <"+.@no[.@i]+"> "+.@name$[.@i]+" - "+.@nameid_list$[.@i] + (.enable_login_autoload && .@auto[.@i]? " (autoload)":"");
 		}
@@ -586,7 +587,9 @@ OnCommand:
 			dispbottom "Usage: "+.@atcmd_command$+" set <"+.@alootid_group+"> - invalid no "+.@alootid_group+".";
 		}
 		else if (.@atcmd_parameters$[2] == "name") {
+			atcommand("@alootid reload");
 			query_sql("UPDATE `alootid` SET `name` = '"+escape_sql(.@atcmd_parameters$[3])+"' WHERE `cid` = "+.@cid+" AND `no` = "+.@alootid_group);
+			atcommand("@alootid reload");
 			dispbottom "Usage: "+.@atcmd_command$+" set <"+.@alootid_group+"> name '"+.@atcmd_parameters$[3]+"' successfully.";
 		}
 		else if (.enable_login_autoload && .@atcmd_parameters$[2] == "autoload") {

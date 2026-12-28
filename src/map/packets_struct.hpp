@@ -5978,7 +5978,8 @@ DEFINE_PACKET_HEADER(ZC_MOONLIGHT_DISCORD_MSG, 0x0f08);  // ex-0x0c1f
 
 // CZ (client -> server): preset management command. Variable-length.
 // Layout: [type:2][len:2][cmd:1][no:1][name:variable, may be empty, not null-terminated]
-// cmd: 1=LIST, 2=SAVE(no,name), 3=LOAD(no), 4=DELETE(no), 5=SET_AUTOLOAD(no, 0=disable all)
+// cmd: 1=LIST, 2=SAVE(no,name), 3=LOAD(no), 4=DELETE(no), 5=SET_AUTOLOAD(no, 0=disable all),
+//      6=RENAME(no,name), 7=CREATE(name; no ignored)
 struct PACKET_CZ_MOONLIGHT_PRESET_CMD {
 	int16 packetType;
 	int16 packetLength;

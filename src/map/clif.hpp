@@ -1705,6 +1705,13 @@ void clif_parse_moonlight_storage_favorite_import(int32 fd, map_session_data* sd
 void clif_moonclient_sync_alootid(map_session_data* sd);
 // [Stingor] Send preset list (ZC 0x0F07) to client — call after any preset DB change
 void clif_moonclient_send_preset_list(map_session_data* sd);
+// [Stingor] Les listes d'@alootid s'enregistrent d'elles-mêmes : `changed` après
+// chaque changement, `flush` à la sauvegarde du personnage, `load` pour employer
+// une autre liste, `reload` autour d'une écriture de la table faite ailleurs.
+void clif_moonclient_alootid_changed(map_session_data* sd);
+void clif_moonclient_alootid_flush(map_session_data* sd);
+bool clif_moonclient_alootid_load(map_session_data* sd, uint8 no);
+void clif_moonclient_alootid_reload(map_session_data* sd);
 // [Stingor] Send equip/card stat breakdown (ZC 0x0F10) — called at end of status_calc_pc
 void clif_moonclient_stat_bonus(map_session_data* sd);
 // [Stingor] ZC 0x0F3D : ce qu'apporte une pièce ou un ensemble qui entre ou sort de
