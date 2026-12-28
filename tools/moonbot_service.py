@@ -26,6 +26,7 @@ import random
 import threading
 import urllib.request
 import urllib.error
+import queue
 import certifi
 import pymysql
 import pymysql.cursors
@@ -50,6 +51,7 @@ if os.path.exists(_env_file):
 # Les réglages retouchables à chaud (onglet « Moonbot » de MoonlightAdmin) :
 # leur liste, leurs défauts et leurs bornes sont dans moonbot_settings.py. Le
 # service les relit quand moonbot.env change (voir _hot_reload).
+import discord_gateway
 import moonbot_settings
 _TUNED = moonbot_settings.tunable_values(
     os.environ, on_error=lambda m: print(f"[MoonBot] moonbot.env : {m}", file=sys.stderr))
@@ -135,7 +137,7 @@ DISCORD_BUGREPORT_WEBHOOK = os.environ.get("DISCORD_BUGREPORT_WEBHOOK", "")  # w
 DISCORD_NO_MENTIONS = {"parse": []}
 DISCORD_BOT_TOKEN    = os.environ.get("DISCORD_BOT_TOKEN",    "")  # token du bot pour lire le channel
 DISCORD_READ_CHANNEL = os.environ.get("DISCORD_READ_CHANNEL", "")  # ID du channel à scruter
-DISCORD_POLL_SEC     = _TUNED["DISCORD_POLL_SEC"]  # intervalle de poll (s)
+DISCORD_POLL_SEC     = _TUNED["DISCORD_POLL_SEC"]  # intervalle de relève, connexion directe coupée (s)
 
 # Le prompt maître du code. tools/moonbot_prompt.txt, s'il existe, le remplace
 # (voir _load_prompt) : c'est lui que l'onglet « Moonbot » édite.
@@ -1180,7 +1182,9 @@ def _trim_truncated(text: str) -> str:
 
 
 _discord_last_msg_id = ""               # curseur : dernier message Discord traité
-_discord_last_poll   = 0.0             # timestamp du dernier poll Discord
+# Les messages Discord qui s'adressent au bot : le relais les dépose, la boucle
+# principale y répond (elle seule parle au modèle).
+_discord_calls = queue.Queue()
 _discord_outbound_last_post = 0.0      # timestamp du dernier webhook outbound
 
 
@@ -2581,14 +2585,13 @@ def _write_discord_relay(conn, author: str, content: str, rich=None):
 _BOT_CALLED_RE = re.compile(r"sting|\bbot\b", re.IGNORECASE)
 
 
+DISCORD_PAGE_MAX = 100   # messages par lecture, le plafond de l'API
+
+
 def _discord_poll(conn):
-    """Lit les nouveaux messages du channel Discord et les traite via Sting-Bot."""
-    global _discord_last_msg_id, _discord_last_poll
-    if not DISCORD_BOT_TOKEN or not DISCORD_READ_CHANNEL:
-        return
-    if time.time() - _discord_last_poll < DISCORD_POLL_SEC:
-        return
-    _discord_last_poll = time.time()
+    """Lit les nouveaux messages du salon Discord, les relaie en jeu, et dépose
+    dans _discord_calls ceux qui s'adressent au bot."""
+    global _discord_last_msg_id
 
     # Purge du miroir, au plus une fois par heure. Accrochée au poll plutôt qu'à
     # un thread : elle n'a aucune urgence, et un balayage de dossier n'a pas à
@@ -2598,7 +2601,7 @@ def _discord_poll(conn):
         _mirror_last_prune = time.time()
         _mirror_prune()
 
-    url = f"https://discord.com/api/v10/channels/{DISCORD_READ_CHANNEL}/messages?limit=10"
+    url = f"https://discord.com/api/v10/channels/{DISCORD_READ_CHANNEL}/messages?limit={DISCORD_PAGE_MAX}"
     if _discord_last_msg_id:
         url += f"&after={_discord_last_msg_id}"
     try:
@@ -2680,19 +2683,63 @@ def _discord_poll(conn):
         if not is_bot_cmd and not _BOT_CALLED_RE.search(content):
             continue
         print(f"[Discord] <- {player!r}: {content[:60]!r}", file=sys.stderr)
-        response = get_response(player, content, conn, player_ctx="discord")
-        if response:
-            _discord_post(player, content, response)
-            disp = re.sub(r'^@[A-Z]+@\|?', '', response).replace('|', ' ')
-            _log_discord_chat(conn, "(Discord)Sting-Bot", disp)
-            # Bot response → discord_relay (client, checkbox-gated)
-            _write_discord_relay(conn, "Sting-Bot", disp, rich={
-                "user_id": 0,
-                "name":    "Sting-Bot",
-                "avatar":  "",
-                "text":    disp,
-                "flags":   DISCORD_RICH_FLAG_BOT,
-            })
+        _discord_calls.put((player, content))
+
+
+def _answer_discord_call(conn):
+    """Répond au plus ancien message Discord adressé au bot, s'il y en a un."""
+    try:
+        player, content = _discord_calls.get_nowait()
+    except queue.Empty:
+        return
+    response = get_response(player, content, conn, player_ctx="discord")
+    if response:
+        _discord_post(player, content, response)
+        disp = re.sub(r'^@[A-Z]+@\|?', '', response).replace('|', ' ')
+        _log_discord_chat(conn, "(Discord)Sting-Bot", disp)
+        # Bot response → discord_relay (client, checkbox-gated)
+        _write_discord_relay(conn, "Sting-Bot", disp, rich={
+            "user_id": 0,
+            "name":    "Sting-Bot",
+            "avatar":  "",
+            "text":    disp,
+            "flags":   DISCORD_RICH_FLAG_BOT,
+        })
+
+
+def _discord_relay_loop():
+    """Le relais, dans son propre fil et sur sa propre connexion MySQL : une
+    réponse du modèle, qui prend des secondes, ne retient aucun message."""
+    reads_channel = bool(DISCORD_BOT_TOKEN and DISCORD_READ_CHANNEL)
+    gateway = discord_gateway.DiscordGateway(
+        DISCORD_BOT_TOKEN, DISCORD_READ_CHANNEL, ssl_context=SSL_CTX,
+        log=lambda text: print(text, file=sys.stderr))
+    if reads_channel and not gateway.start():
+        print("[Discord] bibliothèque websockets absente : relève périodique", file=sys.stderr)
+    pacer = discord_gateway.PollPacer()
+    conn = None
+    while True:
+        gateway.wait(POLL_INTERVAL)
+        try:
+            if conn is None or not conn.open:
+                # autocommit : sans lui, la première lecture figerait la vue de
+                # discord_outbound et les messages suivants n'y paraîtraient plus.
+                conn = pymysql.connect(autocommit=True, **DB_CONFIG)
+            if reads_channel and pacer.due(
+                    time.monotonic(), gateway.connected, gateway.latest_message_id,
+                    int(_discord_last_msg_id or 0), DISCORD_POLL_SEC):
+                pacer.polled(time.monotonic())
+                _discord_poll(conn)
+            _discord_outbound_poll(conn)
+        except Exception as e:
+            print(f"[Discord] relais ERREUR : {e}", file=sys.stderr)
+            if conn is not None:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+                conn = None
+            time.sleep(2)
 
 
 def _discord_post(player: str, message: str, response: str):
@@ -3817,9 +3864,10 @@ def main():
     else:
         print("Discord webhook : DÉSACTIVÉ (DISCORD_WEBHOOK absent de moonbot.env)")
     if DISCORD_BOT_TOKEN and DISCORD_READ_CHANNEL:
-        print(f"Discord poll    : activé (channel {DISCORD_READ_CHANNEL}, toutes les {DISCORD_POLL_SEC}s)")
+        print(f"Discord lecture : activée (channel {DISCORD_READ_CHANNEL}, en direct, "
+              f"ou toutes les {DISCORD_POLL_SEC}s si la connexion est coupée)")
     else:
-        print("Discord poll    : DÉSACTIVÉ (DISCORD_BOT_TOKEN / DISCORD_READ_CHANNEL absents)")
+        print("Discord lecture : DÉSACTIVÉE (DISCORD_BOT_TOKEN / DISCORD_READ_CHANNEL absents)")
     # Les emotes ne sont pas configurées : elles sont DÉCOUVERTES. On le dit au
     # démarrage parce qu'une table vide n'a pas de symptôme visible côté joueur —
     # « :best: » part en clair et personne ne saurait dire pourquoi.
@@ -3855,13 +3903,14 @@ def main():
                 _ensure_discord_relay_table(conn)
                 _ensure_chatbot_broadcast_table(conn)
                 _ensure_discord_outbound_table(conn)
+                threading.Thread(target=_discord_relay_loop, name="discord-relay",
+                                 daemon=True).start()
                 # Statut initial : online
                 with conn.cursor() as _cur:
                     _set_bot_status(_cur, 1, 0, "")
                 conn.commit()
             process_pending(conn)
-            _discord_poll(conn)
-            _discord_outbound_poll(conn)
+            _answer_discord_call(conn)
         except pymysql.Error as exc:
             print(f"[MoonBot] Erreur DB: {exc}", file=sys.stderr)
             conn = None

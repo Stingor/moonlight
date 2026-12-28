@@ -883,7 +883,7 @@ OnStingDead:
 -	script	#sting_discord_relay	-1,{
 	end;
 
-OnTimer3000:
+OnTimer500:
 	// Sting-Bot en veille sans aucun client connecte : personne pour lire, on ne
 	// sonde pas la table. Les messages en attente sont ecartes au reveil.
 	if (getvariableofnpc(.veille, "sting_IA") == 2) { initnpctimer; end; }

@@ -142,7 +142,7 @@ TUNABLES = (
     Tunable("CLEANUP_HOURS", KIND_INT, 1, GROUP_MEMORY,
             "Rétention de la file (h)", "Les requêtes plus vieilles s'effacent de chatbot_queue.", 1, 720),
     Tunable("DISCORD_POLL_SEC", KIND_FLOAT, 2.0, GROUP_MEMORY,
-            "Relève Discord (s)", "Intervalle de lecture du salon Discord.", 0.5, 60),
+            "Relève Discord (s)", "Intervalle de lecture du salon, quand la connexion directe est coupée.", 0.5, 60),
     Tunable("BLANK_MODE", KIND_SWITCH, False, GROUP_CONTEXT,
             "Mode blank", "Le modèle ne reçoit que le prompt maître et le message du joueur."),
 )
