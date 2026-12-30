@@ -1,4 +1,4 @@
-"""Page « Moonbot » de MoonlightAdmin : Sting-Bot, son caractère et sa machine.
+"""Page « Moonbot » de MoonlightAdmin : Moon-Bot, son caractère et sa machine.
 
 En tête, l'état d'un coup d'œil : le service sur pc-serv (et ses boutons
 ./start), ce qu'il publie de lui-même (modèle, prompt en vigueur, réponses,
@@ -42,7 +42,7 @@ from tables_panel import NO_WINDOW, ProcessRunner
 from tabs_host import PageSpec
 
 SETTINGS_SECTION = "moonbot"
-PAGE = PageSpec("moonbot", "Moonbot", "Moonlight - Moonbot (Sting-Bot)", 860, 640)
+PAGE = PageSpec("moonbot", "Moonbot", "Moonlight - Moon-Bot", 860, 640)
 SERVICE = "moonbot"
 CTL_SCRIPT = "tools/moonbot_ctl.py"
 CTL_PYTHON = "tools/.venv/bin/python"
@@ -239,7 +239,7 @@ class MoonbotWindow:
         self.tunables_canvas.configure(background=colors["bg"])
 
     def _build_header(self):
-        head = ttk.LabelFrame(self.win, text="Sting-Bot")
+        head = ttk.LabelFrame(self.win, text="Moon-Bot")
         head.pack(fill="x", padx=6, pady=(6, 2))
         row = ttk.Frame(head)
         row.pack(fill="x", padx=4, pady=(4, 2))

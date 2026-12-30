@@ -1,4 +1,4 @@
-"""Les réglages de Sting-Bot (moonbot_service.py) que l'on retouche à chaud.
+"""Les réglages de Moon-Bot (moonbot_service.py) que l'on retouche à chaud.
 
 Partagé par trois programmes, qui doivent lire la même chose :
 

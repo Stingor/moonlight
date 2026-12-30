@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pilotage de Sting-Bot pour l'onglet « Moonbot » de MoonlightAdmin.
+"""Pilotage de Moon-Bot pour l'onglet « Moonbot » de MoonlightAdmin.
 
 Tourne sur pc-serv, dans le dépôt, avec le Python du service :
 
@@ -284,7 +284,7 @@ COMMANDS = {
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Pilotage de Sting-Bot (onglet Moonbot de MoonlightAdmin).")
+    parser = argparse.ArgumentParser(description="Pilotage de Moon-Bot (onglet Moonbot de MoonlightAdmin).")
     parser.add_argument("command", choices=sorted(COMMANDS))
     parser.add_argument("--limit", type=int, default=DEFAULT_RECENT_LIMIT,
                         help="status : nombre de requêtes récentes")

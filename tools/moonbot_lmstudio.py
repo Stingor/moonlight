@@ -364,7 +364,7 @@ class LmStudioTab:
             self.console.append(f"lms impossible : {exc}", "fail")
 
     def _stop_server(self):
-        if messagebox.askyesno("Arrêter LM Studio", "Arrêter le serveur LM Studio ?\n\nSting-Bot ne pourra plus "
+        if messagebox.askyesno("Arrêter LM Studio", "Arrêter le serveur LM Studio ?\n\nMoon-Bot ne pourra plus "
                                "répondre tant qu'il n'est pas relancé.", parent=self.frame, icon="warning",
                                default="no"):
             self._lms_action(["server", "stop"], "lms server stop")
@@ -375,7 +375,7 @@ class LmStudioTab:
             self._lms_action(["unload", selection[0]], f"lms unload {selection[0]}")
 
     def _unload_all(self):
-        if messagebox.askyesno("Tout décharger", "Décharger tous les modèles ?\n\nSting-Bot restera muet "
+        if messagebox.askyesno("Tout décharger", "Décharger tous les modèles ?\n\nMoon-Bot restera muet "
                                "jusqu'au prochain chargement.", parent=self.frame, icon="warning", default="no"):
             self._lms_action(["unload", "--all"], "lms unload --all")
 
@@ -599,7 +599,7 @@ class SandboxTab:
             reply = (choice["message"].get("content") or "").strip()
             reasoning = choice["message"].get("reasoning_content") or choice["message"].get("reasoning") or ""
             usage = data.get("usage", {})
-            self._write(f"Sting-Bot › {reply or '(réponse vide)'}", "output")
+            self._write(f"Moon-Bot › {reply or '(réponse vide)'}", "output")
             details = [f"{elapsed:.1f} s", f"fin : {choice.get('finish_reason')}",
                        f"{usage.get('prompt_tokens', '?')} tokens de prompt",
                        f"{usage.get('completion_tokens', '?')} tokens de réponse", f"{len(reply)} caractères",
