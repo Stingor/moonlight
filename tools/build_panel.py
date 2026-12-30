@@ -23,6 +23,10 @@ qu'un preset utilisateur qui hérite de `windows` se bâtit par `windows-release
 Les chemins (dépôt, installation, Python) sont ceux du panneau Tables : une
 seule saisie pour les deux fenêtres. Le reste se retient dans la section
 [build] de MoonlightAdmin.ini.
+
+Une bâtisse de main lancée par un agent (build_main.py) s'affiche ici comme
+celles du panneau, et « Arrêter » l'arrête (agent_build.py). Fermer l'outil, lui,
+la laisse tourner.
 """
 import json
 import os
@@ -35,12 +39,14 @@ from dataclasses import dataclass
 from datetime import datetime
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
+import agent_build
 from tables_panel import (CONSOLE_COLORS, DRAIN_MS, PUSH_MIRROR, ProcessRunner, confirm_mirror_publish,
                           mirror_argv)
 from tabs_host import PageSpec
 
 SETTINGS_SECTION = "build"
 PAGE = PageSpec("build", "Build client", "Moonlight - Build client", 720, 600)
+AGENT_POLL_MS = 500          # relevé d'une bâtisse lancée par un agent
 PRESET_FILES = ("CMakePresets.json", "CMakeUserPresets.json")
 SOURCE_DIR_MACRO = "${sourceDir}"
 PRESET_NAME_MACRO = "${presetName}"
@@ -217,6 +223,8 @@ class BuildWindow:
         self._results = []        # (libellé, code, secondes) des étapes passées
         self._step_started = None
         self._chain_started = None
+        self._agent = agent_build.AgentBuildFollower(self._repo())
+        self._agent_running = False
         self.win = None
 
     # ---- réglages -----------------------------------------------------------
@@ -316,9 +324,8 @@ class BuildWindow:
             radio = ttk.Radiobutton(play, text=label, value=value, variable=self.launch_patch)
             radio.pack(side="left", padx=4)
             self._patch_radios[value] = radio
-        play_btn = ttk.Button(play, text="▶ Jouer", command=self._launch_client)
-        play_btn.pack(side="left", padx=(12, 4))
-        self.tool_btns.append(play_btn)
+        self.play_btn = ttk.Button(play, text="▶ Jouer", command=self._launch_client)
+        self.play_btn.pack(side="left", padx=(12, 4))
         self._sync_patch_choice()
 
         out = ttk.LabelFrame(body, text="Sortie")
@@ -336,6 +343,7 @@ class BuildWindow:
         self._bind_copy_menu(self.console)
 
         self.win.after(DRAIN_MS, self._drain)
+        self._follow_agent()
 
     def _browse(self, key):
         current = self.paths[key].get().strip()
@@ -454,9 +462,17 @@ class BuildWindow:
                 return f"Installation introuvable : {dest or '(vide)'}"
         return None
 
-    def _run_chain(self):
+    def _refuse_if_running(self):
         if self.busy():
             self._write("Une chaîne tourne déjà.", "fail")
+            return True
+        if self._agent.running(self._repo()):
+            self._write("Un agent bâtit déjà main : le laisser finir, ou l'arrêter.", "fail")
+            return True
+        return False
+
+    def _run_chain(self):
+        if self._refuse_if_running():
             return
         self._reload_presets()
         steps = self._steps()
@@ -479,8 +495,7 @@ class BuildWindow:
         self._next_step()
 
     def _run_single(self, step):
-        if self.busy():
-            self._write("Une chaîne tourne déjà.", "fail")
+        if self._refuse_if_running():
             return
         if not os.path.isdir(step.cwd):
             self._write(f"Dépôt moonclient introuvable : {step.cwd}", "fail")
@@ -536,13 +551,49 @@ class BuildWindow:
         if self.runner.busy:
             self._write("Arrêt demandé.", "fail")
             self.runner.stop()
+        elif self._agent.stop(self._repo()):
+            self._write("Arrêt de la bâtisse de l'agent demandé.", "fail")
+
+    # ---- bâtisse lancée par un agent ----------------------------------------
+    def _follow_agent(self):
+        """Montre l'avancée d'une bâtisse d'agent. Pendant une chaîne du
+        panneau, elle attend : les deux sorties ne se mêlent pas."""
+        try:
+            if not self.busy():
+                self._show_agent(self._agent.poll(self._repo()))
+        finally:
+            self.win.after(AGENT_POLL_MS, self._follow_agent)
+
+    def _show_agent(self, update):
+        for line in update.lines:
+            self._write(line, agent_build.tag_of(line) or classify(line, "out"))
+        if update.ended:
+            if update.status == agent_build.SUCCEEDED:
+                text = "réussi (agent)"
+            elif update.status == agent_build.INTERRUPTED:
+                text = "interrompu (agent)"
+                self._write("══ Bâtisse de l'agent interrompue", "fail")
+            else:
+                text = f"échec (agent) : {update.label}"
+            self.run_lbl.config(text=text)
+            if update.status != agent_build.SUCCEEDED:
+                self.win.bell()
+        elif update.status:
+            self.run_lbl.config(text=f"en cours (agent) : {update.label}")
+        running = bool(update.status) and not update.ended
+        if running != self._agent_running:
+            self._agent_running = running
+            self._update_buttons()
 
     def _update_buttons(self):
-        state = "disabled" if self.busy() else "normal"
+        occupied = self.busy() or self._agent_running
+        state = "disabled" if occupied else "normal"
         self.run_btn.config(state=state)
         for b in self.tool_btns:
             b.config(state=state)
-        self.stop_btn.config(state="normal" if self.busy() else "disabled")
+        # Un agent ne dépose rien dans l'installation : on peut jouer pendant sa bâtisse.
+        self.play_btn.config(state="disabled" if self.busy() else "normal")
+        self.stop_btn.config(state="normal" if occupied else "disabled")
 
     # ---- outils ponctuels ---------------------------------------------------
     def _mirror(self, publish):
