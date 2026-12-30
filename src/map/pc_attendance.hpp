@@ -54,8 +54,9 @@ void moonlight_attendance_request_claim( map_session_data& sd );
 /// se livrent à ce personnage, présence fermée ou non, puis l'état part.
 void moonlight_attendance_request_collect( map_session_data& sd );
 
-/// À l'entrée en jeu : ouvre la fenêtre si le jour n'est pas encore réclamé ou
-/// qu'une récompense réclamée sur le site attend. Rien ne se livre ici.
+/// À l'entrée en jeu : ouvre la fenêtre si le jour peut encore se réclamer (un
+/// cycle complet attend le mois suivant) ou qu'une récompense réclamée sur le
+/// site attend. Rien ne se livre ici.
 void moonlight_attendance_login( map_session_data& sd );
 
 #endif /* PC_ATTENDANCE_HPP */

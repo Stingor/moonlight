@@ -306,6 +306,13 @@ static bool moonlight_attendance_cycle_to_open( const s_moonlight_attendance_row
 		row.cycle_start / MOONLIGHT_ATTENDANCE_DAY_OF_MONTH_SCALE < row.today / MOONLIGHT_ATTENDANCE_DAY_OF_MONTH_SCALE;
 }
 
+/// Vrai si une réclamation est possible aujourd'hui : le jour n'est pas pris, et
+/// le cycle du mois n'est pas complet.
+static bool moonlight_attendance_claimable( const s_moonlight_attendance_row& row ){
+	return row.last_claim != row.today &&
+		( moonlight_attendance_cycle_to_open( row ) || row.claimed < MOONLIGHT_ATTENDANCE_CYCLE_DAYS );
+}
+
 /// Lit l'état du compte sans verrou. Un compte sans ligne rend un état vide,
 /// avec le jour et le délai jusqu'au prochain.
 static bool moonlight_attendance_read_state( uint32 user_id, s_moonlight_attendance_row& row ){
@@ -990,16 +997,16 @@ void moonlight_attendance_login( map_session_data& sd ){
 		return;
 	}
 
-	// La fenêtre s'ouvre quand le jour reste à prendre, ou qu'une récompense
-	// réclamée sur le site attend que le joueur la récupère, avec le
-	// personnage de son choix.
+	// La fenêtre s'ouvre quand le jour reste à prendre dans un cycle qui n'est
+	// pas complet, ou qu'une récompense réclamée sur le site attend que le
+	// joueur la récupère, avec le personnage de son choix.
 	s_moonlight_attendance_row row;
 
 	if( !moonlight_attendance_read_state( sd.status.user_id, row ) ){
 		return;
 	}
 
-	if( row.last_claim != row.today || moonlight_attendance_web_pending_count( sd.status.user_id ) > 0 ){
+	if( moonlight_attendance_claimable( row ) || moonlight_attendance_web_pending_count( sd.status.user_id ) > 0 ){
 		moonlight_attendance_send( sd, true, MOONLIGHT_ATTENDANCE_STATE );
 	}
 }
