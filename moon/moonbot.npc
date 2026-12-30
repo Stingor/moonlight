@@ -1,6 +1,6 @@
 //===== Moonlight-Destiny ====================================
 
-gonryun,159,116,4	script	Cartman::sting_IA	MVP_STING,{
+gonryun,159,116,4	script	Cartman le bot (LLM)::sting_IA	MVP_STING,{
 	.@st = 1;
 	query_sql "SELECT online, note, info_display FROM chatbot_status WHERE id=1",
 	          .@st, .@note$, .@info$;
@@ -365,7 +365,7 @@ OnTimer3000:
 					}
 					$sting_mvp_ev_active = 2;
 					announce $sting_mvp_ev_name$+" a respawn sur "+$sting_mvp_ev_map$+" ! PVP actif ! +5 pts event pour le tueur (et +5 pour niquer le bot 1er) !", bc_blue|bc_all;
-					monster $sting_mvp_ev_map$, $sting_mvp_ev_x, $sting_mvp_ev_y, "Sting-Bot", 20500, 1, "classement::OnMvpEvStingDead";
+					monster $sting_mvp_ev_map$, $sting_mvp_ev_x, $sting_mvp_ev_y, "Cartman", 20500, 1, "classement::OnMvpEvStingDead";
 					setmapflag $sting_mvp_ev_map$, mf_pvp;
 					initnpctimer;
 					end;
@@ -777,7 +777,7 @@ OnStingSay:
 	}
 	.@say$ = implode(.@atcmd_parameters$, " ");
 	callsub S_Speak, .@say$;
-	message strcharinfo(0), "Sting-Bot : replique deposee pour la voix.";
+	message strcharinfo(0), "Cartman : replique deposee pour la voix.";
 	end;
 
 OnInit:
@@ -872,7 +872,7 @@ OnStingDead:
 	$sting_pvp_killer$ = strcharinfo(0);
 	#KAFRAPOINTS += 10;
 	dispbottom "Vous gagnez 10 points d'évent pour avoir tué Sting au PvP !";
-	announce strcharinfo(0)+" a tué Sting-Bot au PvP et empoche 10 points d'évent !", bc_blue|bc_all;
+	announce strcharinfo(0)+" a tué Cartman au PvP et empoche 10 points d'évent !", bc_blue|bc_all;
 	// Sting-Bot est disablenpc : donpcevent le pilote quand meme (ignore le garde is_invisible).
 	donpcevent "sting_IA::OnPvpReturn";
 	end;
