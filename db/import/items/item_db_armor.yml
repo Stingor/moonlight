@@ -45446,6 +45446,7 @@ Body:
     ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
+    Gradable: true
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
@@ -45466,6 +45467,8 @@ Body:
       }
       if (.@g>=ENCHANTGRADE_D) {
          if (.@g>=ENCHANTGRADE_C) {
+            bonus bShortAtkRate,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@g>=ENCHANTGRADE_B) {
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddClass,Class_All,5;
@@ -45490,6 +45493,7 @@ Body:
     ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
+    Gradable: true
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
@@ -45510,6 +45514,8 @@ Body:
       }
       if (.@g>=ENCHANTGRADE_D) {
          if (.@g>=ENCHANTGRADE_C) {
+            bonus bLongAtkRate,7;
+            bonus2 bAddClass,Class_All,7;
             if (.@g>=ENCHANTGRADE_B) {
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddClass,Class_All,5;
@@ -45534,6 +45540,7 @@ Body:
     ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
+    Gradable: true
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
@@ -45555,6 +45562,8 @@ Body:
       }
       if (.@g>=ENCHANTGRADE_D) {
          if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bMagicAtkEle,Ele_All,7;
+            bonus bMatkRate,7;
             if (.@g>=ENCHANTGRADE_B) {
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bMagicAddClass,Class_All,5;
@@ -45579,6 +45588,7 @@ Body:
     ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
+    Gradable: true
     Script: |
       .@g = getenchantgrade();
       .@r = getrefine();
@@ -45601,6 +45611,9 @@ Body:
       }
       if (.@g>=ENCHANTGRADE_D) {
          if (.@g>=ENCHANTGRADE_C) {
+            bonus bShortAtkRate,7;
+            bonus bLongAtkRate,7;
+            bonus bCritical,7;
             if (.@g>=ENCHANTGRADE_B) {
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bCritAtkRate,3;
@@ -45707,6 +45720,7 @@ Body:
     ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
+    Gradable: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -45734,6 +45748,8 @@ Body:
       }
       if (.@g>=ENCHANTGRADE_D) {
          if (.@g>=ENCHANTGRADE_C) {
+            bonus bShortAtkRate,7;
+            bonus2 bAddClass,Class_All,10;
             if (.@g>=ENCHANTGRADE_B) {
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddClass,Class_All,9;
@@ -45758,6 +45774,7 @@ Body:
     ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
+    Gradable: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -45785,6 +45802,8 @@ Body:
       }
       if (.@g>=ENCHANTGRADE_D) {
          if (.@g>=ENCHANTGRADE_C) {
+            bonus bLongAtkRate,7;
+            bonus2 bAddClass,Class_All,10;
             if (.@g>=ENCHANTGRADE_B) {
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddClass,Class_All,9;
@@ -45809,6 +45828,7 @@ Body:
     ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
+    Gradable: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -45837,6 +45857,8 @@ Body:
       }
       if (.@g>=ENCHANTGRADE_D) {
          if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bMagicAtkEle,Ele_All,7;
+            bonus bMatkRate,10;
             if (.@g>=ENCHANTGRADE_B) {
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bMagicAddClass,Class_All,9;
@@ -45861,6 +45883,7 @@ Body:
     ArmorLevel: 2
     EquipLevelMin: 250
     Refineable: true
+    Gradable: true
     Trade:
       NoDrop: true
       NoTrade: true
@@ -45890,6 +45913,9 @@ Body:
       }
       if (.@g>=ENCHANTGRADE_D) {
          if (.@g>=ENCHANTGRADE_C) {
+            bonus bShortAtkRate,7;
+            bonus bLongAtkRate,7;
+            bonus bCritical,10;
             if (.@g>=ENCHANTGRADE_B) {
                if (.@g>=ENCHANTGRADE_A) {
                   bonus bCritAtkRate,7;

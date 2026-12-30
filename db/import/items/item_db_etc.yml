@@ -8048,6 +8048,8 @@ Body:
     AegisName: File01
     Name: File Folder
     Buy: 20
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true
@@ -8062,6 +8064,8 @@ Body:
     AegisName: File02
     Name: Sealed File Folder
     Buy: 20
+    Flags:
+      QuestItem: true
     Trade:
       Override: 100
       NoDrop: true

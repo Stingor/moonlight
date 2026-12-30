@@ -4156,6 +4156,448 @@ Body:
           - Index: 2
             Item: Winter_Material_3
             Amount: 3
+  # [Stingor] Lake of Fire : trois materiaux d'une saison contre le meme d'une autre, avec 60 de chacune
+  # des deux gemmes de la saison donnee. Une boutique par saison voulue.
+  - Name: barter_t_garden_6
+    Items:
+      - Index: 0
+        Item: Spring_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 1
+        Item: Spring_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 2
+        Item: Spring_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 3
+        Item: Spring_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 4
+        Item: Spring_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 5
+        Item: Spring_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 6
+        Item: Spring_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+      - Index: 7
+        Item: Spring_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+      - Index: 8
+        Item: Spring_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+  - Name: barter_t_garden_7
+    Items:
+      - Index: 0
+        Item: Summer_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 1
+        Item: Summer_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 2
+        Item: Summer_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 3
+        Item: Summer_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 4
+        Item: Summer_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 5
+        Item: Summer_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 6
+        Item: Summer_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+      - Index: 7
+        Item: Summer_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+      - Index: 8
+        Item: Summer_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+  - Name: barter_t_garden_8
+    Items:
+      - Index: 0
+        Item: Autumn_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 1
+        Item: Autumn_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 2
+        Item: Autumn_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 3
+        Item: Autumn_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 4
+        Item: Autumn_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 5
+        Item: Autumn_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 6
+        Item: Autumn_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+      - Index: 7
+        Item: Autumn_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+      - Index: 8
+        Item: Autumn_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Winter_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Ice_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Blue_Flame_Heart_Gem
+            Amount: 60
+  - Name: barter_t_garden_9
+    Items:
+      - Index: 0
+        Item: Winter_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 1
+        Item: Winter_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 2
+        Item: Winter_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Spring_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Green_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Storm_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 3
+        Item: Winter_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 4
+        Item: Winter_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 5
+        Item: Winter_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Summer_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Hot_Water_Drop_Gem
+            Amount: 60
+          - Index: 2
+            Item: Red_Flame_Heart_Gem
+            Amount: 60
+      - Index: 6
+        Item: Winter_Material_1
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_1
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 7
+        Item: Winter_Material_2
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_2
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
+      - Index: 8
+        Item: Winter_Material_3
+        RequiredItems:
+          - Index: 0
+            Item: Autumn_Material_3
+            Amount: 3
+          - Index: 1
+            Item: Firm_Land_Crystal
+            Amount: 60
+          - Index: 2
+            Item: Dry_Wind_Leaf_Gem
+            Amount: 60
   # Episode 21 (hayakawakaki) : boutiques de Lunaforma, ouvertes par les PNJ de la chaine (lot E). Noms de la
   # source. Marteau +10 retire (non porte) ; EP21_Store3 vend le +11 d'origine, devenu un +8 (+8 -> +10) ;
   # EP21_STORE5 (fragments -> cartes de heros) attend la table des competences.

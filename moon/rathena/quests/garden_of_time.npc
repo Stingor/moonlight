@@ -1456,7 +1456,7 @@ t_garden,129,123,2	script(CLOAKED)	Subspace vending machine#1	HEROS_IN_ORB_1,{
 		close;
 	}
 	npctalk "Everything you want is here. What deal do you want?", "", bc_self;
-	switch( select( "Cancel", "Energy transaction by attribute", "Energy transaction by season", "Various consumable transaction" ) ) {
+	switch( select( "Cancel", "Energy transaction by attribute", "Energy transaction by season", "Various consumable transaction", "Trade 3 seasonal materials for 1" ) ) {
 	case 1:
 		end;
 	case 2:
@@ -1467,6 +1467,13 @@ t_garden,129,123,2	script(CLOAKED)	Subspace vending machine#1	HEROS_IN_ORB_1,{
 		break;
 	case 4:
 		callshop( "barter_t_garden_3" );
+		break;
+	case 5:
+		// [Stingor] Trois materiaux d'une saison contre un de la saison voulue.
+		npctalk "Which season do you want? You give 3 matching materials of another season and its gems.", "", bc_self;
+		.@season = select( "Cancel", "Get Spring materials", "Get Summer materials", "Get Autumn materials", "Get Winter materials" );
+		if (.@season > 1)
+			callshop( "barter_t_garden_" + (.@season + 4) );
 		break;
 	}
 	end;
