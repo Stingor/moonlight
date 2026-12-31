@@ -1623,7 +1623,18 @@ def _called_rambling(message: str) -> bool:
     return bool(_RAMBLING_RE.search(_normalize_for_echo(message)))
 
 
-def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> str:
+def _quote_note(player: str, quoted: str) -> str:
+    """La réplique du bot que le joueur cite, sauf si c'est la dernière du fil :
+    le modèle l'a déjà sous les yeux."""
+    quoted = " ".join(quoted.split())
+    if not quoted or (exchanges and " ".join(exchanges[-1]["reply"].split()) == quoted):
+        return ""
+    return (f"\n[RÉPONSE CITÉE] Le prochain message de {player} répond à cette réplique précise de toi, "
+            f"pas à ta dernière : « {quoted} »")
+
+
+def get_response(player: str, message: str, conn=None, player_ctx: str = "", quoted: str = "") -> str:
+    """`quoted` : la réplique du bot à laquelle le joueur répond sur Discord."""
     player = player.strip()
 
     if message.startswith(LISTEN_PREFIX):
@@ -1695,6 +1706,7 @@ def get_response(player: str, message: str, conn=None, player_ctx: str = "") -> 
         system, past = f"{SYSTEM_PROMPT}\n\n{notes}", _without_repeats(past)
         if not is_auto:
             message = signed(player, message)
+        system += _quote_note(player, quoted)
 
     messages = [{"role": "system", "content": system}] + past + [{"role": "user", "content": message}]
     reply = _OWN_NAME_RE.sub("", moonbot_chat(messages).lstrip('²')).strip()
@@ -2619,12 +2631,25 @@ def _write_discord_relay(conn, author: str, content: str, rich=None):
         print(f"[Discord] relay ERREUR : {e}", file=sys.stderr)
 
 
-# Ce qui appelle le bot : « sting » où qu'il soit, « bot » en mot entier (ni
-# « bottes » ni « robot »). Même règle en jeu : defpattern de moon/moonbot.npc.
-_BOT_CALLED_RE = re.compile(r"sting|\bbot\b", re.IGNORECASE)
+# Ce qui appelle Moon-Bot : « sting » ou « moonbot » où qu'il soit, « bot » en mot entier (ni
+# « bottes » ni « robot »). En jeu : defpattern de moon/moonbot.npc.
+_BOT_CALLED_RE = re.compile(r"sting|moonbot|\bbot\b", re.IGNORECASE)
 
 
 DISCORD_PAGE_MAX = 100   # messages par lecture, le plafond de l'API
+
+
+_WEBHOOK_ID_RE = re.compile(r"/webhooks/(\d+)/")
+
+
+def _quoted_bot_reply(msg) -> str:
+    """La réplique du bot à laquelle ce message Discord répond, "" sinon. Elle se
+    reconnaît au webhook qui l'a postée : les messages des joueurs en ont un autre."""
+    webhook = _WEBHOOK_ID_RE.search(DISCORD_WEBHOOK)
+    quoted = msg.get("referenced_message") or {}
+    if not webhook or quoted.get("webhook_id") != webhook.group(1):
+        return ""
+    return (quoted.get("content") or "").strip()
 
 
 def _discord_poll(conn):
@@ -2718,20 +2743,22 @@ def _discord_poll(conn):
         })
 
         _log_discord_chat(conn, f"(Discord){player}", content)
-        # On parle au bot en le nommant, ou avec le préfixe ².
-        if not is_bot_cmd and not _BOT_CALLED_RE.search(content):
+        # On parle au bot en le nommant, avec le préfixe ², ou en répondant à l'un
+        # de ses messages (une image seule n'est pas une réponse à lire).
+        quoted = _quoted_bot_reply(msg) if raw_content else ""
+        if not is_bot_cmd and not quoted and not _BOT_CALLED_RE.search(content):
             continue
-        print(f"[Discord] <- {player!r}: {content[:60]!r}", file=sys.stderr)
-        _discord_calls.put((player, content))
+        print(f"[Discord] <- {player!r}{' (réponse)' if quoted else ''}: {content[:60]!r}", file=sys.stderr)
+        _discord_calls.put((player, content, quoted))
 
 
 def _answer_discord_call(conn):
     """Répond au plus ancien message Discord adressé au bot, s'il y en a un."""
     try:
-        player, content = _discord_calls.get_nowait()
+        player, content, quoted = _discord_calls.get_nowait()
     except queue.Empty:
         return
-    response = get_response(player, content, conn, player_ctx="discord")
+    response = get_response(player, content, conn, player_ctx="discord", quoted=quoted)
     if response:
         _discord_post(player, content, response)
         disp = re.sub(r'^@[A-Z]+@\|?', '', response).replace('|', ' ')
