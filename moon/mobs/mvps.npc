@@ -15,8 +15,9 @@ OnMvpDead:
 		$sting_mvp_done      = 0;
 		// [Event Sting MVP] Stocke ce MVP pour un event de respawn (si cooldown OK et pas d'event en cours)
 		if ($sting_pvpevent == 0 && $sting_mvp_ev_active == 0) {
-			if ($sting_mvp_ev_cd == 0 || gettimetick(2) - $sting_mvp_ev_cd >= 10800) {
-				if (killedrid != 20500) {
+			// Delai et chance : onglet Moonbot > Evenements de MoonlightAdmin (moonbot.npc)
+			if ($sting_mvp_ev_cd == 0 || gettimetick(2) - $sting_mvp_ev_cd >= $@sting_mvp_cooldown) {
+				if (killedrid != 20500 && rand(1000) < $@sting_mvp_chance) {
 					getmapxy(.@mv_map$, .@mx, .@my, BL_PC);
 					// Exclure maps a spawn script : pas de mvp_respawn_cache C++ pour ces mobs
 					// (biolab lhz_dun03/04 spawnes par timer NPC, LoD niflheim par invasion script)
@@ -36,9 +37,9 @@ OnMvpDead:
 		}
 		// [Event Sting MVP] Recompense le tueur du MVP cible si l'event est actif
 		if ($sting_mvp_ev_active == 2 && killedrid == $sting_mvp_ev_mob_id) {
-			#KAFRAPOINTS += 5;
-			dispbottom "[Event Sting MVP] "+$sting_mvp_ev_name$+" éliminé ! +5 points d'event.";
-			announce strcharinfo(0)+" a tué "+$sting_mvp_ev_name$+" pendant l'event Sting MVP ! +5 points d'event !", bc_blue|bc_all;
+			#KAFRAPOINTS += $@sting_mvp_points;
+			dispbottom "[Event Sting MVP] "+$sting_mvp_ev_name$+" éliminé ! +"+$@sting_mvp_points+" points d'event.";
+			announce strcharinfo(0)+" a tué "+$sting_mvp_ev_name$+" pendant l'event Sting MVP ! +"+$@sting_mvp_points+" points d'event !", bc_blue|bc_all;
 			// Memorise le vainqueur de l'event (pour le dialogue de retour de Sting)
 			$sting_mvp_ev_killer$  = strcharinfo(0);
 			$sting_mvp_ev_mvp_dead = 1;
@@ -61,9 +62,9 @@ OnMvpEvStingDead:
 	// Pas de court-circuit en script : killedrid ne se lit qu'avec un joueur attache.
 	if (playerattached()) {
 		if ($sting_mvp_ev_active == 2 && killedrid == 20500) { // Sting-Bot
-			#KAFRAPOINTS += 5;
-			dispbottom "[Event Sting MVP] Sting-Bot éliminé ! +5 points d'event.";
-			announce strcharinfo(0)+" a tué Sting-Bot pendant l'event Sting MVP ! +5 points d'event !", bc_blue|bc_all;
+			#KAFRAPOINTS += $@sting_mvp_bot_points;
+			dispbottom "[Event Sting MVP] Sting-Bot éliminé ! +"+$@sting_mvp_bot_points+" points d'event.";
+			announce strcharinfo(0)+" a tué Sting-Bot pendant l'event Sting MVP ! +"+$@sting_mvp_bot_points+" points d'event !", bc_blue|bc_all;
 		}
 	}
 OnMvpBBDead:

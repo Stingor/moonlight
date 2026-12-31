@@ -105,6 +105,137 @@ def duration_label(seconds):
     return f"{seconds // SECONDS_PER_HOUR} h {seconds % SECONDS_PER_HOUR // SECONDS_PER_MINUTE:02d}"
 
 
+class TunablesForm:
+    """Un onglet de réglages de moonbot.env, groupés, avec ce qui diffère de
+    pc-serv marqué ligne à ligne. `save(changes)` reçoit {clé: texte ou None}."""
+
+    def __init__(self, tabs, tunables, groups, save, say):
+        self.tunables = tunables
+        self._save, self._say = save, say
+        outer = self.frame = ttk.Frame(tabs)
+        canvas = self.canvas = tk.Canvas(outer, highlightthickness=0)
+        scroll = ttk.Scrollbar(outer, orient="vertical", command=canvas.yview)
+        inner = ttk.Frame(canvas)
+        inner.bind("<Configure>", lambda _e: canvas.configure(scrollregion=canvas.bbox("all")))
+        window = canvas.create_window((0, 0), window=inner, anchor="nw")
+        canvas.bind("<Configure>", lambda e: canvas.itemconfigure(window, width=e.width))
+        canvas.configure(yscrollcommand=scroll.set)
+        bar = ttk.Frame(outer)
+        bar.pack(side="bottom", fill="x", padx=6, pady=4)
+        scroll.pack(side="right", fill="y")
+        canvas.pack(side="left", fill="both", expand=True)
+        ttk.Button(bar, text="Enregistrer (pris à chaud)", command=self.save).pack(side="right")
+        ttk.Button(bar, text="Annuler les modifications", command=self.revert).pack(side="right", padx=4)
+        ttk.Button(bar, text="Tout aux défauts", command=self.to_defaults).pack(side="right")
+        self.summary = ttk.Label(bar, text="", anchor="w")
+        self.summary.pack(side="left", fill="x", expand=True)
+
+        self.vars = {}
+        self._marks = {}
+        self._server_values = {}
+        used = {t.group for t in tunables}
+        for group in (g for g in groups if g in used):
+            box = ttk.LabelFrame(inner, text=group)
+            box.pack(fill="x", padx=6, pady=4)
+            box.columnconfigure(3, weight=1)
+            for row, tunable in enumerate(t for t in tunables if t.group == group):
+                var = tk.StringVar()
+                var.trace_add("write", lambda *_: self.check())
+                self.vars[tunable.key] = var
+                ttk.Label(box, text=tunable.label).grid(row=row, column=0, padx=4, pady=2, sticky="w")
+                if tunable.kind == ms.KIND_CHOICE:
+                    widget = ttk.Combobox(box, textvariable=var, values=tunable.choices, state="readonly", width=12)
+                else:
+                    width = 44 if tunable.kind == ms.KIND_TEXT else 10
+                    widget = ttk.Entry(box, textvariable=var, width=width)
+                widget.grid(row=row, column=1, padx=4, sticky="w")
+                bounds = (f"  [{tunable.minimum} – {tunable.maximum}]"
+                          if tunable.minimum is not None else "")
+                mark = ttk.Label(box, text="", width=2)
+                mark.grid(row=row, column=2)
+                self._marks[tunable.key] = mark
+                ttk.Label(box, text=f"{tunable.help}  (défaut {tunable.default!r}{bounds}, {tunable.key})",
+                          foreground="#888", wraplength=520, justify="left").grid(
+                    row=row, column=3, padx=4, sticky="w")
+
+    def fill(self, values):
+        """Les valeurs de pc-serv. Un dépôt plus ancien là-bas ne connaît pas
+        tous les réglages : rien ne s'édite alors."""
+        if all(t.key in values for t in self.tunables):
+            self._server_values = {t.key: t.format(values[t.key]) for t in self.tunables}
+        else:
+            self._server_values = {}
+        self.revert()
+
+    def revert(self):
+        for key, text in self._server_values.items():
+            self.vars[key].set(text)
+        self.check()
+
+    def to_defaults(self):
+        for tunable in self.tunables:
+            self.vars[tunable.key].set(tunable.format(tunable.default))
+        self.check()
+
+    def changes(self):
+        """{clé: texte ou None} de ce qui diffère de pc-serv ; None : retour au
+        défaut, l'affectation sort de moonbot.env."""
+        changes = {}
+        for tunable in self.tunables:
+            text = self.vars[tunable.key].get().strip()
+            if text == self._server_values.get(tunable.key):
+                continue
+            try:
+                is_default = tunable.parse(text) == tunable.default
+            except ValueError:
+                is_default = False
+            changes[tunable.key] = None if is_default else text
+        return changes
+
+    def values(self):
+        """{clé: valeur} du formulaire, ou None si l'un des champs ne se lit pas."""
+        values = {}
+        for tunable in self.tunables:
+            try:
+                values[tunable.key] = tunable.parse(self.vars[tunable.key].get())
+            except ValueError:
+                return None
+        return values
+
+    def errors(self):
+        return ms.validate_changes(self.changes()) or ms.conflicts(self.values() or {})
+
+    def check(self):
+        if not self._server_values:
+            self.summary.config(text="pas encore lu, ou pc-serv n'a pas ces réglages (git pull là-bas)",
+                                foreground=STATUS_COLORS["warn"])
+            return
+        changes, errors = self.changes(), self.errors()
+        bad = {e.split(" :")[0] for e in errors}
+        for key, mark in self._marks.items():
+            mark.config(text="✗" if key in bad else ("•" if key in changes else ""),
+                        foreground=STATUS_COLORS["fail"] if key in bad else STATUS_COLORS["warn"])
+        if errors:
+            self.summary.config(text="; ".join(errors), foreground=STATUS_COLORS["fail"])
+        elif changes:
+            self.summary.config(text=f"{len(changes)} réglage(s) modifié(s), pas encore enregistré(s)",
+                                foreground=STATUS_COLORS["warn"])
+        else:
+            self.summary.config(text="identique à pc-serv", foreground=STATUS_COLORS["idle"])
+
+    def save(self):
+        if not self._server_values:
+            self._say("Réglages de pc-serv pas lus : rien n'est enregistré.", "fail")
+            return
+        changes, errors = self.changes(), self.errors()
+        if errors:
+            self._say("; ".join(errors), "fail")
+        elif not changes:
+            self._say("Aucun réglage modifié.")
+        else:
+            self._save(changes)
+
+
 class MoonbotWindow:
     """Page « Moonbot » (tabs_host.py), construite à sa première apparition."""
 
@@ -206,11 +337,11 @@ class MoonbotWindow:
         self.tabs.pack(fill="both", expand=True, padx=6, pady=(2, 6))
         self._build_prompt_tab()
         self._build_figures_tab()
-        self._build_tunables_tab()
+        self._build_tunables_tabs()
         self._build_conversations_tab()
         self.sandbox = SandboxTab(self.tabs, self.settings, SETTINGS_SECTION, self._bind_copy_menu,
                                   get_prompt=lambda: self.prompt_text.get("1.0", "end").strip(),
-                                  get_tunables=self.form_tunables)
+                                  get_tunables=self.tunables.values)
         self.tabs.add(self.sandbox.frame, text="Bac à sable")
         self.lmstudio = LmStudioTab(self.tabs, self.settings, SETTINGS_SECTION, self._bind_copy_menu)
         self.tabs.add(self.lmstudio.frame, text="LM Studio")
@@ -236,7 +367,8 @@ class MoonbotWindow:
         for widget in (self.prompt_text, self.detail, self.sandbox.context):
             widget.configure(background=colors["field"], foreground=colors["fg"],
                              insertbackground=colors["fg"], selectbackground=colors["select"])
-        self.tunables_canvas.configure(background=colors["bg"])
+        for form in (self.tunables, self.events):
+            form.canvas.configure(background=colors["bg"])
 
     def _build_header(self):
         head = ttk.LabelFrame(self.win, text="Moon-Bot")
@@ -453,7 +585,8 @@ class MoonbotWindow:
         self.figures_src_lbl.config(text=f"origine : {result['figures_source']}"
                                          + (f"  ·  fichier fautif : {result['figures_error']}"
                                             if result.get("figures_error") else ""))
-        self._fill_tunables(result["values"], result["explicit"])
+        self.tunables.fill(result["values"])
+        self.events.fill(result["values"])
         if result.get("env_errors"):
             self._say("moonbot.env : " + "; ".join(result["env_errors"]), "warn")
 
@@ -633,122 +766,20 @@ class MoonbotWindow:
                                                                    reload_config=True))
 
     # ---- réglages -------------------------------------------------------------------
-    def _build_tunables_tab(self):
-        outer = ttk.Frame(self.tabs)
-        self.tabs.add(outer, text="Réglages")
-        canvas = self.tunables_canvas = tk.Canvas(outer, highlightthickness=0)
-        scroll = ttk.Scrollbar(outer, orient="vertical", command=canvas.yview)
-        inner = ttk.Frame(canvas)
-        inner.bind("<Configure>", lambda _e: canvas.configure(scrollregion=canvas.bbox("all")))
-        window = canvas.create_window((0, 0), window=inner, anchor="nw")
-        canvas.bind("<Configure>", lambda e: canvas.itemconfigure(window, width=e.width))
-        canvas.configure(yscrollcommand=scroll.set)
-        bar = ttk.Frame(outer)
-        bar.pack(side="bottom", fill="x", padx=6, pady=4)
-        scroll.pack(side="right", fill="y")
-        canvas.pack(side="left", fill="both", expand=True)
-        ttk.Button(bar, text="Enregistrer (pris à chaud)", command=self._save_tunables).pack(side="right")
-        ttk.Button(bar, text="Annuler les modifications", command=self._revert_tunables).pack(side="right", padx=4)
-        ttk.Button(bar, text="Tout aux défauts", command=self._defaults_tunables).pack(side="right")
-        self.tunables_lbl = ttk.Label(bar, text="", anchor="w")
-        self.tunables_lbl.pack(side="left", fill="x", expand=True)
+    def _build_tunables_tabs(self):
+        self.tunables = TunablesForm(
+            self.tabs, ms.FORM_TUNABLES, ms.GROUPS,
+            lambda changes: self._save_tunables(changes, "repris par le bot sous deux secondes"), self._say)
+        self.tabs.add(self.tunables.frame, text="Réglages")
+        self.events = TunablesForm(
+            self.tabs, ms.NPC_TUNABLES, ms.NPC_GROUPS,
+            lambda changes: self._save_tunables(changes, "repris par le PNJ en vingt secondes, ou à son retour "
+                                                         "s'il est parti"), self._say)
+        self.tabs.add(self.events.frame, text="Événements")
 
-        self.tunable_vars = {}
-        self._tunable_marks = {}
-        form_groups = {t.group for t in ms.FORM_TUNABLES}
-        for group in (g for g in ms.GROUPS if g in form_groups):
-            box = ttk.LabelFrame(inner, text=group)
-            box.pack(fill="x", padx=6, pady=4)
-            box.columnconfigure(3, weight=1)
-            for row, tunable in enumerate(t for t in ms.FORM_TUNABLES if t.group == group):
-                var = tk.StringVar()
-                var.trace_add("write", lambda *_: self._check_tunables())
-                self.tunable_vars[tunable.key] = var
-                ttk.Label(box, text=tunable.label).grid(row=row, column=0, padx=4, pady=2, sticky="w")
-                if tunable.kind == ms.KIND_CHOICE:
-                    widget = ttk.Combobox(box, textvariable=var, values=tunable.choices, state="readonly", width=12)
-                else:
-                    width = 44 if tunable.kind == ms.KIND_TEXT else 10
-                    widget = ttk.Entry(box, textvariable=var, width=width)
-                widget.grid(row=row, column=1, padx=4, sticky="w")
-                bounds = (f"  [{tunable.minimum} – {tunable.maximum}]"
-                          if tunable.minimum is not None else "")
-                mark = ttk.Label(box, text="", width=2)
-                mark.grid(row=row, column=2)
-                self._tunable_marks[tunable.key] = mark
-                ttk.Label(box, text=f"{tunable.help}  (défaut {tunable.default!r}{bounds}, {tunable.key})",
-                          foreground="#888", wraplength=520, justify="left").grid(
-                    row=row, column=3, padx=4, sticky="w")
-        self._server_values = {}
-
-    def _fill_tunables(self, values, explicit):
-        self._server_values = {t.key: t.format(values[t.key]) for t in ms.FORM_TUNABLES if t.key in values}
-        self._explicit = set(explicit)
-        self._revert_tunables()
-
-    def _revert_tunables(self):
-        for key, text in self._server_values.items():
-            self.tunable_vars[key].set(text)
-        self._check_tunables()
-
-    def _defaults_tunables(self):
-        for tunable in ms.FORM_TUNABLES:
-            self.tunable_vars[tunable.key].set(tunable.format(tunable.default))
-        self._check_tunables()
-
-    def _tunable_changes(self):
-        """{clé: texte ou None} de ce qui diffère de pc-serv ; None : retour au
-        défaut, l'affectation sort de moonbot.env."""
-        changes = {}
-        for tunable in ms.FORM_TUNABLES:
-            text = self.tunable_vars[tunable.key].get().strip()
-            if text == self._server_values.get(tunable.key):
-                continue
-            try:
-                is_default = tunable.parse(text) == tunable.default
-            except ValueError:
-                is_default = False
-            changes[tunable.key] = None if is_default else text
-        return changes
-
-    def _check_tunables(self):
-        if not self._server_values:
-            return
-        changes = self._tunable_changes()
-        errors = ms.validate_changes(changes)
-        bad = {e.split(" :")[0] for e in errors}
-        for key, mark in self._tunable_marks.items():
-            mark.config(text="✗" if key in bad else ("•" if key in changes else ""),
-                        foreground=STATUS_COLORS["fail"] if key in bad else STATUS_COLORS["warn"])
-        if errors:
-            self.tunables_lbl.config(text="; ".join(errors), foreground=STATUS_COLORS["fail"])
-        elif changes:
-            self.tunables_lbl.config(text=f"{len(changes)} réglage(s) modifié(s), pas encore enregistré(s)",
-                                     foreground=STATUS_COLORS["warn"])
-        else:
-            self.tunables_lbl.config(text="identique à pc-serv", foreground=STATUS_COLORS["idle"])
-
-    def form_tunables(self):
-        """{clé: valeur} du formulaire, ou None si l'un des champs ne se lit pas."""
-        values = {}
-        for tunable in ms.FORM_TUNABLES:
-            try:
-                values[tunable.key] = tunable.parse(self.tunable_vars[tunable.key].get())
-            except ValueError:
-                return None
-        return values
-
-    def _save_tunables(self):
-        changes = self._tunable_changes()
-        if not changes:
-            self._say("Aucun réglage modifié.")
-            return
-        errors = ms.validate_changes(changes)
-        if errors:
-            self._say("; ".join(errors), "fail")
-            return
+    def _save_tunables(self, changes, taken):
         self._ctl("set-env", lambda r: self._after_write(
-            r, f"moonbot.env réécrit ({', '.join(sorted(changes))}), repris par le bot sous deux secondes",
+            r, f"moonbot.env réécrit ({', '.join(sorted(changes))}), {taken}",
             reload_config=True), json.dumps(changes))
 
     # ---- conversations ------------------------------------------------------------

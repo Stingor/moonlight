@@ -56,6 +56,12 @@ class Tunable:
     minimum: float = None
     maximum: float = None
     choices: tuple = ()
+    npc_var: str = ""     # NPC_TUNABLES : la variable de moonbot.npc qu'il règle
+    npc_scale: int = 1    # et ce qui convertit l'unité du formulaire en la sienne
+
+    def npc_value(self, value):
+        """`value` dans l'unité du PNJ, dont les variables sont entières."""
+        return round(value * self.npc_scale)
 
     def parse(self, raw):
         """La valeur que porte `raw` (texte de moonbot.env), ou ValueError."""
@@ -146,7 +152,97 @@ TUNABLES = (
     Tunable("BLANK_MODE", KIND_SWITCH, False, GROUP_CONTEXT,
             "Mode blank", "Le modèle ne reçoit que le prompt maître et le message du joueur."),
 )
-TUNABLE_BY_KEY = {t.key: t for t in TUNABLES}
+
+GROUP_EVT_CHAT = "Conversation et présence"
+GROUP_EVT_LOWHP = "Moquerie sur un joueur à peu de PV"
+GROUP_EVT_TRIP = "Départ en donjon"
+GROUP_EVT_PVP = "Défi PvP"
+GROUP_EVT_MVP = "Chasse au MVP"
+GROUP_EVT_GRUDGE = "Reproche au tueur d'un MVP"
+NPC_GROUPS = (GROUP_EVT_CHAT, GROUP_EVT_LOWHP, GROUP_EVT_TRIP, GROUP_EVT_PVP, GROUP_EVT_MVP, GROUP_EVT_GRUDGE)
+
+MINUTE_S = 60
+MINUTE_MS = 60_000
+PERMILLE = 10            # un pourcentage à une décimale, tiré sur 1000
+DAY_MIN = 1440
+DRAW_HELP = ("Tirage toutes les 3 s, une fois le délai passé : à 1 %, l'attente moyenne est de 5 min. "
+             "0 : jamais.")
+
+# Les réglages du PNJ. Le service les dépose dans NPC_TABLE, que moonbot.npc
+# relit ; leurs défauts sont aussi dans son OnInit (moonbot_settings_test.py
+# vérifie qu'ils concordent).
+NPC_TABLE = "chatbot_settings"
+NPC_TUNABLES = (
+    Tunable("EVT_CHAT_COOLDOWN_S", KIND_INT, 5, GROUP_EVT_CHAT,
+            "Délai entre deux appels (s)", "Un joueur qui nomme le bot avant la fin du délai est ignoré.",
+            0, 600, npc_var=".chat_cooldown"),
+    Tunable("EVT_LISTEN_S", KIND_INT, 30, GROUP_EVT_CHAT,
+            "Écoute après une réplique (s)", "Le joueur à qui il vient de parler lui répond sans le nommer. "
+            "0 : jamais.", 0, 600, npc_var=".ecoute_duree"),
+    Tunable("EVT_RANGE", KIND_INT, 6, GROUP_EVT_CHAT,
+            "Rayon de détection (cases)", "Joueurs à peu de PV, et premier voisin écouté après une annonce.",
+            1, 14, npc_var=".scanr"),
+    Tunable("EVT_WANDER_S", KIND_INT, 60, GROUP_EVT_CHAT,
+            "Balade toutes les (s)", "0 : il reste assis.", 0, 3600, npc_var=".balade"),
+    Tunable("EVT_WANDER_RADIUS", KIND_INT, 5, GROUP_EVT_CHAT,
+            "Rayon de balade (cases)", "Autour de sa place à Gonryun.", 1, 15, npc_var=".wr"),
+    Tunable("EVT_IDLE_MIN", KIND_INT, 15, GROUP_EVT_CHAT,
+            "Mise en veille (min)", "Sans joueur actif depuis ce temps, il s'endort : ni événement ni balade.",
+            1, DAY_MIN, npc_var=".veille_idle", npc_scale=MINUTE_S),
+    Tunable("EVT_LOWHP_PCT", KIND_INT, 5, GROUP_EVT_LOWHP,
+            "Seuil de PV (%)", "Il se moque d'un joueur proche à ce pourcentage ou moins. 0 : jamais.",
+            0, 100, npc_var=".lowhp_pct"),
+    Tunable("EVT_LOWHP_COOLDOWN_MIN", KIND_INT, 15, GROUP_EVT_LOWHP,
+            "Délai entre deux moqueries (min)", "Tous joueurs confondus.",
+            1, DAY_MIN, npc_var=".lowhp_cooldown", npc_scale=MINUTE_S),
+    Tunable("EVT_TRIP_CHANCE", KIND_FLOAT, 1.5, GROUP_EVT_TRIP,
+            "Chance de départ (%)", DRAW_HELP, 0, 100, npc_var=".trip_chance", npc_scale=PERMILLE),
+    Tunable("EVT_TRIP_COOLDOWN_MIN", KIND_INT, 120, GROUP_EVT_TRIP,
+            "Délai entre deux départs (min)", "Compté depuis le départ précédent.",
+            0, DAY_MIN, npc_var=".trip_cooldown", npc_scale=MINUTE_S),
+    Tunable("EVT_TRIP_MIN_MIN", KIND_INT, 10, GROUP_EVT_TRIP,
+            "Absence la plus courte (min)", "La durée est tirée entre les deux.",
+            1, DAY_MIN, npc_var=".trip_sleep_min", npc_scale=MINUTE_MS),
+    Tunable("EVT_TRIP_MAX_MIN", KIND_INT, 30, GROUP_EVT_TRIP,
+            "Absence la plus longue (min)", "Au moins la plus courte.",
+            1, DAY_MIN, npc_var=".trip_sleep_max", npc_scale=MINUTE_MS),
+    Tunable("EVT_PVP_CHANCE", KIND_FLOAT, 1.0, GROUP_EVT_PVP,
+            "Chance de défi (%)", DRAW_HELP, 0, 100, npc_var=".pvp_chance", npc_scale=PERMILLE),
+    Tunable("EVT_PVP_COOLDOWN_MIN", KIND_INT, 180, GROUP_EVT_PVP,
+            "Délai entre deux défis (min)", "Compté depuis le défi précédent.",
+            0, DAY_MIN, npc_var=".pvpcd", npc_scale=MINUTE_S),
+    Tunable("EVT_PVP_DURATION_MIN", KIND_INT, 5, GROUP_EVT_PVP,
+            "Durée du défi (min)", "Au-delà, il rentre invaincu.",
+            1, 120, npc_var=".pvp_duree", npc_scale=MINUTE_MS),
+    Tunable("EVT_PVP_POINTS", KIND_INT, 10, GROUP_EVT_PVP,
+            "Points d'event pour l'avoir tué", "Au joueur qui porte le coup fatal.",
+            1, 1000, npc_var="$@sting_pvp_points"),
+    Tunable("EVT_MVP_CHANCE", KIND_FLOAT, 100.0, GROUP_EVT_MVP,
+            "Chance de chasse (%)", "Tirée une fois à chaque MVP tué, le délai passé. 0 : jamais.",
+            0, 100, npc_var="$@sting_mvp_chance", npc_scale=PERMILLE),
+    Tunable("EVT_MVP_COOLDOWN_MIN", KIND_INT, 180, GROUP_EVT_MVP,
+            "Délai entre deux chasses (min)", "Compté depuis la fin de la précédente.",
+            0, DAY_MIN, npc_var="$@sting_mvp_cooldown", npc_scale=MINUTE_S),
+    Tunable("EVT_MVP_LEAD_MIN", KIND_INT, 2, GROUP_EVT_MVP,
+            "Départ avant la réapparition (min)", "Il part surveiller la tombe ce temps avant.",
+            0, 60, npc_var=".mvp_avance", npc_scale=MINUTE_S),
+    Tunable("EVT_MVP_TIMEOUT_MIN", KIND_INT, 180, GROUP_EVT_MVP,
+            "Abandon si le MVP survit (min)", "Compté depuis sa réapparition. La carte reste en PvP jusque-là.",
+            5, DAY_MIN, npc_var=".mvp_abandon", npc_scale=MINUTE_S),
+    Tunable("EVT_MVP_POINTS", KIND_INT, 5, GROUP_EVT_MVP,
+            "Points d'event pour le MVP", "Au joueur qui tue le MVP pendant la chasse.",
+            1, 1000, npc_var="$@sting_mvp_points"),
+    Tunable("EVT_MVP_BOT_POINTS", KIND_INT, 5, GROUP_EVT_MVP,
+            "Points d'event pour le bot", "Au joueur qui tue le bot pendant la chasse.",
+            1, 1000, npc_var="$@sting_mvp_bot_points"),
+    Tunable("EVT_GRUDGE_WINDOW_MIN", KIND_INT, 10, GROUP_EVT_GRUDGE,
+            "Rancune (min)", "Il s'en prend au tueur qui revient en ville dans ce délai. 0 : jamais.",
+            0, DAY_MIN, npc_var=".mvp_rancune", npc_scale=MINUTE_S),
+    Tunable("EVT_GRUDGE_COOLDOWN_MIN", KIND_INT, 240, GROUP_EVT_GRUDGE,
+            "Délai entre deux reproches (min)", "Tous joueurs confondus.",
+            0, DAY_MIN, npc_var=".mvp_cd", npc_scale=MINUTE_S),
+)
+TUNABLE_BY_KEY = {t.key: t for t in TUNABLES + NPC_TUNABLES}
 # Le formulaire « Réglages » : les interrupteurs sont en tête de l'onglet et
 # s'appliquent au clic, sans passer par « Enregistrer ».
 FORM_TUNABLES = tuple(t for t in TUNABLES if t.kind != KIND_SWITCH)
@@ -165,12 +261,12 @@ def parse_env_text(text):
     return values
 
 
-def tunable_values(env, on_error=None):
-    """{clé: valeur} de chaque réglage, lu dans `env` (moonbot.env ou
+def tunable_values(env, on_error=None, tunables=TUNABLES):
+    """{clé: valeur} de chaque réglage de `tunables`, lu dans `env` (moonbot.env ou
     os.environ) ; défaut si absent ou illisible. `on_error(message)` apprend
     chaque valeur écartée."""
     values = {}
-    for tunable in TUNABLES:
+    for tunable in tunables:
         raw = env.get(tunable.key)
         if raw is None:
             values[tunable.key] = tunable.default
@@ -261,6 +357,14 @@ def validate_changes(changes):
         except ValueError as exc:
             errors.append(f"{key} : {exc}")
     return errors
+
+
+def conflicts(values):
+    """Les réglages lisibles un à un mais incompatibles entre eux."""
+    shortest, longest = values.get("EVT_TRIP_MIN_MIN"), values.get("EVT_TRIP_MAX_MIN")
+    if shortest is not None and longest is not None and shortest > longest:
+        return [f"EVT_TRIP_MAX_MIN : {longest} min, sous l'absence la plus courte ({shortest} min)"]
+    return []
 
 
 def missing_canaries(prompt):

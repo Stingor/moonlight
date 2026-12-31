@@ -48,7 +48,7 @@ L_chat:
 	if (.@ecoute) {
 		.@msg$ = "[ECOUTE] "+.@msg$;
 	} else {
-		if(gettimetick(2) - .cooldown < 5) end;
+		if(gettimetick(2) - .cooldown < .chat_cooldown) end;
 		.cooldown = gettimetick(2);
 		.@cle = .@aid;
 	}
@@ -176,6 +176,17 @@ S_Speak:
 	query_sql "INSERT INTO chatbot_voice (line, map, x, y) VALUES ('"+ escape_sql(getarg(0)) +"','"+ escape_sql(.@sp_map$) +"',"+ .@sp_x +","+ .@sp_y +")";
 	return;
 
+S_Reglages:
+	// Les reglages de l'onglet Moonbot > Evenements de MoonlightAdmin, que
+	// moonbot_service.py depose en base. Le nom est celui de la variable, la
+	// valeur est deja dans son unite. Le service doit avoir tourne une fois.
+	query_sql "SELECT name, value FROM chatbot_settings", .@rg_nom$, .@rg_val;
+	.@rg_n = getarraysize(.@rg_nom$);
+	for (.@rg_i = 0; .@rg_i < .@rg_n; .@rg_i++)
+		setd .@rg_nom$[.@rg_i], .@rg_val[.@rg_i];
+	.reglages_tick = gettimetick(2);
+	return;
+
 S_JoueursActifs:
 	// 0 = aucun client connecte (personne, ou seulement des autotrades),
 	// 1 = des joueurs connectes mais tous inactifs depuis plus de .veille_idle s,
@@ -235,6 +246,7 @@ OnTimer3000:
 		callsub S_Veille, .@nv;
 	}
 	if (.veille) { initnpctimer; end; }
+	if (gettimetick(2) - .reglages_tick >= .reglages_check) callsub S_Reglages;
 
 	// --- Relay Discord -> in-game : bot responses via npctalk (chatbot_broadcast) ---
 	query_sql "SELECT id, message FROM chatbot_broadcast WHERE sent=0 ORDER BY id LIMIT 3", .@bids, .@bmsgs$;
@@ -282,8 +294,8 @@ OnTimer3000:
 	// Etats inactifs : deco (cache) ou afk (immobile) -> on ne scanne/bouge pas
 	if (.online != 1) { initnpctimer; end; }
 
-	// --- Faux depart en donjon (rare : ~1.5%/tick, cooldown .trip_cooldown s) ---
-	if (.trip == 0 && gettimetick(2) - .tripcd > .trip_cooldown && rand(1000) < 15) {
+	// --- Faux depart en donjon (tirage .trip_chance pour 1000 par tick, cooldown .trip_cooldown s) ---
+	if (.trip == 0 && gettimetick(2) - .tripcd > .trip_cooldown && rand(1000) < .trip_chance) {
 		.trip = 1;
 		.tripcd = gettimetick(2);
 		callsub S_SayEvent, "[EVENT_TRIP_GO]", .trip_go$[rand(size(.trip_go$))], "", "";
@@ -291,7 +303,10 @@ OnTimer3000:
 		sleep 6000;                // laisse le temps d'arriver
 		disablenpc strnpcinfo(3);   // disparait (parti farm)
 		.trip = 2;
-		sleep rand(.trip_sleep_min, .trip_sleep_max); // durée configurable dans OnInit
+		// rand arrete le script quand ses deux bornes sont egales
+		.@absence = .trip_sleep_min;
+		if (.trip_sleep_max > .trip_sleep_min) .@absence = rand(.trip_sleep_min, .trip_sleep_max);
+		sleep .@absence;
 		movenpc strnpcinfo(3), .ox, .oy;
 		npcstop;
 		enablenpc strnpcinfo(3);
@@ -310,7 +325,7 @@ OnTimer3000:
 		}
 		if (.@do_pvp == 0) {
 			if (gettimetick(2) - .pvpcdtick > .pvpcd) {
-				if (rand(1000) < 10) { .@do_pvp = 1; }
+				if (rand(1000) < .pvp_chance) { .@do_pvp = 1; }
 			}
 		}
 	}
@@ -329,9 +344,9 @@ OnTimer3000:
 		disablenpc strnpcinfo(3);   // disparait (parti au PvP)
 		// Spawn du boss tuable sur la map PvP, mort -> OnStingDead
 		monster "pvp_n_3-5", 100, 100, "Stingor", 20500, 1, "#sting_pvp::OnStingDead";
-		announce strnpcinfo(0)+" vous attend en carnage room ! Tuez-le (killing blow) pour 10 points d'évent !", bc_blue|bc_all;
-		// Timeout 5 min : si toujours vivant, personne ne l'a eu
-		sleep 300000;
+		announce strnpcinfo(0)+" vous attend en carnage room ! Tuez-le (killing blow) pour "+$@sting_pvp_points+" points d'évent !", bc_blue|bc_all;
+		// Timeout : si toujours vivant, personne ne l'a eu
+		sleep .pvp_duree;
 		if (.pvpevent == 1) {
 			killmonster "pvp_n_3-5", "#sting_pvp::OnStingDead";
 			.pvpevent = 0;
@@ -364,7 +379,7 @@ OnTimer3000:
 						.mvp_ev_dummy_gid = 0;
 					}
 					$sting_mvp_ev_active = 2;
-					announce $sting_mvp_ev_name$+" a respawn sur "+$sting_mvp_ev_map$+" ! PVP actif ! +5 pts event pour le tueur (et +5 pour niquer le bot 1er) !", bc_blue|bc_all;
+					announce $sting_mvp_ev_name$+" a respawn sur "+$sting_mvp_ev_map$+" ! PVP actif ! +"+$@sting_mvp_points+" pts event pour le tueur (et +"+$@sting_mvp_bot_points+" pour niquer le bot 1er) !", bc_blue|bc_all;
 					monster $sting_mvp_ev_map$, $sting_mvp_ev_x, $sting_mvp_ev_y, "Cartman", 20500, 1, "classement::OnMvpEvStingDead";
 					setmapflag $sting_mvp_ev_map$, mf_pvp;
 					initnpctimer;
@@ -400,8 +415,8 @@ OnTimer3000:
 						npcstop;
 						movenpc strnpcinfo(3), .ox, .oy;
 					}
-					// Dans la fenetre (<= 2 min avant ou < 5 min apres) : Sting part
-					if (.@_delta >= -300 && .@_delta <= 120) {
+					// Dans la fenetre (<= .mvp_avance s avant ou < 5 min apres) : Sting part
+					if (.@_delta >= -300 && .@_delta <= .mvp_avance) {
 						// Spawn dummy Sting a la tombe (une seule fois, coordonnees disponibles)
 						if ($sting_mvp_ev_tomb_x > 0 && $sting_mvp_ev_tomb_y > 0 && .mvp_ev_dummy_gid == 0) {
 							.mvp_ev_dummy_gid = addtempnpc($sting_mvp_ev_map$, $sting_mvp_ev_tomb_x, $sting_mvp_ev_tomb_y, 20500, strnpcinfo(0), DIR_SOUTHEAST);
@@ -410,7 +425,7 @@ OnTimer3000:
 						.trip = 1;
 						.@_t2$ = strnpcinfo(0)+" : Je file sur "+$sting_mvp_ev_map$+" surveiller "+$sting_mvp_ev_name$+". Il va pas respawn sans moi.";
 						npctalk .@_t2$; logchat .@_t2$;
-						announce strnpcinfo(0)+" part surveiller "+$sting_mvp_ev_name$+" sur "+$sting_mvp_ev_map$+" ! Rejoignez-le pour 5 points d'event et un peu d'action!", bc_blue|bc_all;
+						announce strnpcinfo(0)+" part surveiller "+$sting_mvp_ev_name$+" sur "+$sting_mvp_ev_map$+" ! Rejoignez-le pour "+$@sting_mvp_points+" points d'event et un peu d'action!", bc_blue|bc_all;
 						sleep 1000;
 						npcwalkto 165, 127;
 						sleep 6000;
@@ -456,9 +471,9 @@ OnTimer3000:
 			initnpctimer;
 			end;
 		}
-		// Timeout : MVP pas tue dans les 3h apres le respawn prevu
+		// Timeout : MVP pas tue dans les .mvp_abandon s apres le respawn prevu
 		if ($sting_mvp_ev_mvp_dead == 0) {
-			if (gettimetick(2) - $sting_mvp_ev_respawn_at > 10800) {
+			if (gettimetick(2) - $sting_mvp_ev_respawn_at > .mvp_abandon) {
 				movenpc strnpcinfo(3), .ox, .oy;
 				npcstop;
 				enablenpc strnpcinfo(3);
@@ -472,8 +487,8 @@ OnTimer3000:
 		}
 	}
 
-	// --- Scan HP : se moque d'un joueur proche en faible vie (cooldown global 900s) ---
-	if (.mockcd == 0 || gettimetick(2) - .mockcd >= 900) {
+	// --- Scan HP : se moque d'un joueur proche en faible vie (cooldown global .lowhp_cooldown s) ---
+	if (.lowhp_pct > 0 && (.mockcd == 0 || gettimetick(2) - .mockcd >= .lowhp_cooldown)) {
 		getareaunits(BL_PC, "gonryun", .ox-.scanr, .oy-.scanr, .ox+.scanr, .oy+.scanr, .@gids);
 		.@found$ = "";
 		for (.@i = 0; .@i < getarraysize(.@gids); .@i++) {
@@ -481,7 +496,7 @@ OnTimer3000:
 			.@hp = Hp;
 			.@mhp = MaxHp;
 			if (.@mhp > 0) {
-				if (.@hp * 100 / .@mhp <= 5) {
+				if (.@hp * 100 / .@mhp <= .lowhp_pct) {
 					.@found$ = strcharinfo(0);
 					.@found_aid = getcharid(3);
 					.@pct    = .@hp * 100 / .@mhp;
@@ -518,9 +533,9 @@ OnTimer3000:
 	}
 
 
-	// --- Wandering toutes les ~60s (20 ticks de 3s) ---
+	// --- Wandering toutes les .balade s (ticks de 3s, 0 = jamais) ---
 	.tick++;
-	if (.tick >= 20) {
+	if (.balade > 0 && .tick * 3 >= .balade) {
 		.tick = 0;
 		.@found = 0; .@attempt = 0;
 		while (.@attempt < 10) {
@@ -546,11 +561,11 @@ OnPCLoginEvent:
 	end;
 
 OnPCLoadMapEvent:
-	// Sting se plaint si le joueur qui arrive a tue un MVP recemment (10min)
+	// Sting se plaint si le joueur qui arrive a tue un MVP recemment (.mvp_rancune s, 0 = jamais)
 	if (.online != 1) end;
 	if ($sting_mvp_done) end;
 	if ($sting_mvp_killer_id != getcharid(0)) end;
-	if (gettimetick(2) - $sting_mvp_time > 600) end;
+	if (.mvp_rancune == 0 || gettimetick(2) - $sting_mvp_time > .mvp_rancune) end;
 	if (gettimetick(2) - $sting_mvp_cd < .mvp_cd) end;
 	$sting_mvp_done = 1;
 	$sting_mvp_cd   = gettimetick(2);
@@ -761,7 +776,7 @@ S_GmShowVars:
 	mes "Tomb: x:" + $sting_mvp_ev_tomb_x + " y:" + $sting_mvp_ev_tomb_y;
 	mes "Respawn: " + ($sting_mvp_ev_respawn_at - gettimetick(2)) + "s (mvp_dead=" + $sting_mvp_ev_mvp_dead + ")";
 	.@cdd = gettimetick(2) - $sting_mvp_ev_cd;
-	mes "  cooldown écoulé : " + .@cdd + "s / 10800s  killer=" + $sting_mvp_ev_killer$;
+	mes "  cooldown écoulé : " + .@cdd + "s / " + $@sting_mvp_cooldown + "s  killer=" + $sting_mvp_ev_killer$;
 	mes "";
 	mes "^0000FFEvent PvP :^000000";
 	mes "  $sting_pvpevent=" + $sting_pvpevent;
@@ -785,6 +800,26 @@ OnInit:
 	.oy = 116;
 	.mvp_ev_started = 0;
 	.mvp_ev_dummy_gid = 0;
+	// Les defauts des reglages de l'onglet Moonbot > Evenements : S_Reglages les
+	// remplace a la fin d'OnInit, puis toutes les .reglages_check secondes. Les
+	// memes sont dans NPC_TUNABLES (tools/moonbot_settings.py).
+	.chat_cooldown = 5;       // entre deux appels par son nom (s)
+	.balade = 60;             // entre deux balades (s, 0 = jamais)
+	.lowhp_pct = 5;           // seuil de PV des moqueries (%, 0 = jamais)
+	.lowhp_cooldown = 900;    // entre deux moqueries (s)
+	.trip_chance = 15;        // depart en donjon, pour 1000 par tick de 3 s
+	.pvp_chance = 10;         // defi PvP, pour 1000 par tick de 3 s
+	.pvp_duree = 300000;      // duree du defi PvP (ms)
+	.mvp_avance = 120;        // depart avant la reapparition du MVP (s)
+	.mvp_abandon = 10800;     // retour si le MVP n'est pas tue (s)
+	.mvp_rancune = 600;       // reproche au tueur revenu en ville dans ce delai (s, 0 = jamais)
+	// Lus aussi par #sting_pvp et moon/mobs/mvps.npc
+	$@sting_pvp_points = 10;
+	$@sting_mvp_chance = 1000;      // chasse au MVP, pour 1000 par MVP tue
+	$@sting_mvp_cooldown = 10800;   // entre deux chasses (s)
+	$@sting_mvp_points = 5;
+	$@sting_mvp_bot_points = 5;
+	.reglages_check = 15;
 	.wr = 5;
 	.scanr = 6;      // rayon de scan pour les events automatiques (moqueries HP bas, buffs)
 	.ecoute_duree = 30; // apres une replique, ecoute sans declencheur le joueur vise (s, 0 = jamais)
@@ -856,6 +891,7 @@ OnInit:
 	if ($sting_persist_mockcd > 0)    { .mockcd    = $sting_persist_mockcd; }
 	bindatcmd "stingsay", strnpcinfo(3)+"::OnStingSay", 99, 99;
 	activatepset 2;
+	callsub S_Reglages;
 	initnpctimer;
 	npcsit;
 	end;
@@ -870,9 +906,9 @@ OnInit:
 OnStingDead:
 	// RID = joueur ayant porté le coup fatal au boss Sting (mob 20500) sur pvp_n_3-5.
 	$sting_pvp_killer$ = strcharinfo(0);
-	#KAFRAPOINTS += 10;
-	dispbottom "Vous gagnez 10 points d'évent pour avoir tué Sting au PvP !";
-	announce strcharinfo(0)+" a tué Cartman au PvP et empoche 10 points d'évent !", bc_blue|bc_all;
+	#KAFRAPOINTS += $@sting_pvp_points;
+	dispbottom "Vous gagnez "+$@sting_pvp_points+" points d'évent pour avoir tué Sting au PvP !";
+	announce strcharinfo(0)+" a tué Cartman au PvP et empoche "+$@sting_pvp_points+" points d'évent !", bc_blue|bc_all;
 	// Sting-Bot est disablenpc : donpcevent le pilote quand meme (ignore le garde is_invisible).
 	donpcevent "sting_IA::OnPvpReturn";
 	end;

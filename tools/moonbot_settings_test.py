@@ -7,6 +7,7 @@ secret ou un commentaire, une affectation doublée dont la seconde l'emporte,
 une valeur fautive acceptée.
 """
 import os
+import re
 import sys
 import unittest
 
@@ -86,6 +87,36 @@ class TunableTest(unittest.TestCase):
         for tunable in ms.TUNABLES:
             self.assertIn(tunable.group, ms.GROUPS)
             self.assertEqual(tunable.parse(tunable.format(tunable.default)), tunable.default)
+
+
+class NpcTunableTest(unittest.TestCase):
+    def setUp(self):
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "moon", "moonbot.npc")
+        with open(path, encoding="cp1252") as f:
+            self.script = f.read()
+
+    def test_defauts_du_pnj_identiques(self):
+        """OnInit pose les défauts tant que la table n'est pas lue."""
+        init = self.script[self.script.index("OnInit:"):]
+        for tunable in ms.NPC_TUNABLES:
+            found = re.search(r"^\t" + re.escape(tunable.npc_var) + r"\s*=\s*(\d+);", init, re.M)
+            self.assertIsNotNone(found, f"{tunable.npc_var} absent d'OnInit")
+            self.assertEqual(int(found.group(1)), tunable.npc_value(tunable.default), tunable.key)
+
+    def test_noms_et_unites(self):
+        names = [t.npc_var for t in ms.NPC_TUNABLES]
+        self.assertEqual(len(names), len(set(names)))
+        for tunable in ms.NPC_TUNABLES:
+            self.assertIn(tunable.group, ms.NPC_GROUPS)
+            self.assertLessEqual(len(tunable.npc_var), 31)
+            self.assertLess(tunable.npc_value(tunable.maximum), 2 ** 31)
+            self.assertEqual(tunable.parse(tunable.format(tunable.default)), tunable.default)
+        self.assertEqual(ms.TUNABLE_BY_KEY["EVT_TRIP_CHANCE"].npc_value(1.5), 15)
+
+    def test_absence_a_l_envers(self):
+        values = ms.tunable_values({"EVT_TRIP_MIN_MIN": "40"}, tunables=ms.NPC_TUNABLES)
+        self.assertEqual(len(ms.conflicts(values)), 1)
+        self.assertEqual(ms.conflicts(ms.tunable_values({}, tunables=ms.NPC_TUNABLES)), [])
 
 
 class FiguresTest(unittest.TestCase):

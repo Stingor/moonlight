@@ -55,6 +55,11 @@ import discord_gateway
 import moonbot_settings
 _TUNED = moonbot_settings.tunable_values(
     os.environ, on_error=lambda m: print(f"[MoonBot] moonbot.env : {m}", file=sys.stderr))
+# Ceux du PNJ : le service ne fait que les lui déposer en base.
+_npc_values = moonbot_settings.tunable_values(
+    os.environ, on_error=lambda m: print(f"[MoonBot] moonbot.env : {m}", file=sys.stderr),
+    tunables=moonbot_settings.NPC_TUNABLES)
+_npc_values_published = False
 
 # ── Config LLM (serveur local OpenAI-compatible : LM Studio, Ollama…) ─────────
 # À renseigner dans moonbot.env :
@@ -1351,7 +1356,7 @@ def _event_prompt_body(tag: str, player: str, rest: str) -> str:
         return ("(ÉVÈNEMENT — tu en as marre des questions et tu défies TOUS les joueurs de venir "
                 "t'affronter au PvP. Provoque-les, promets que personne ne te touchera. 1 phrase cinglante.)")
     if tag == "EVENT_PVP_WIN":
-        return ("(ÉVÈNEMENT — personne n'a osé venir t'affronter au PvP pendant 5 minutes. "
+        return (f"(ÉVÈNEMENT — personne n'a osé venir t'affronter au PvP pendant {_npc_values['EVT_PVP_DURATION_MIN']} minutes. "
                 "Tu rentres invaincu et méprisant, tu te moques de leur lâcheté. 1 phrase.)")
     if tag == "EVENT_PVP_LOSE":
         who = player or "ce joueur"
@@ -1895,6 +1900,23 @@ def _discord_avatar_path(msg) -> str:
     else:
         index = (int(user_id) >> DISCORD_SNOWFLAKE_TIME_SHIFT) % DISCORD_DEFAULT_AVATARS_NEW
     return f"embed/avatars/{index}.png"
+
+
+def _publish_npc_values(conn):
+    """Dépose les réglages du PNJ dans la table que moonbot.npc relit."""
+    global _npc_values_published
+    rows = [(t.npc_var, t.npc_value(_npc_values[t.key])) for t in moonbot_settings.NPC_TUNABLES]
+    with conn.cursor() as cur:
+        cur.execute(
+            f"CREATE TABLE IF NOT EXISTS `{moonbot_settings.NPC_TABLE}` ("
+            "  `name` VARCHAR(31) NOT NULL,"
+            "  `value` INT NOT NULL,"
+            "  PRIMARY KEY (`name`)"
+            ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+        )
+        cur.executemany(f"REPLACE INTO `{moonbot_settings.NPC_TABLE}` (`name`, `value`) VALUES (%s, %s)", rows)
+    conn.commit()
+    _npc_values_published = True
 
 
 def _ensure_chatbot_broadcast_table(conn):
@@ -3730,7 +3752,7 @@ def _log_env_error(message):
 
 
 def _reload_env():
-    global _RECENT_REPLIES, _model_name, _model_at
+    global _RECENT_REPLIES, _model_name, _model_at, _npc_values, _npc_values_published
     try:
         with open(_env_file, encoding="utf-8") as f:
             env = moonbot_settings.parse_env_text(f.read())
@@ -3748,6 +3770,12 @@ def _reload_env():
             _model_name, _model_at = "", 0.0
     if changed:
         print("[MoonBot] réglages rechargés : " + ", ".join(f"{k}={v!r}" for k, v in changed.items()))
+    npc_values = moonbot_settings.tunable_values(
+        env, on_error=_log_env_error, tunables=moonbot_settings.NPC_TUNABLES)
+    if npc_values != _npc_values:
+        print("[MoonBot] réglages du PNJ rechargés : "
+              + ", ".join(f"{k}={v!r}" for k, v in npc_values.items() if v != _npc_values[k]))
+        _npc_values, _npc_values_published = npc_values, False
     # Les autres lignes (base, Discord, clés) ne se prennent qu'au démarrage :
     # on nomme celles qui ont changé, sans en montrer la valeur.
     static = sorted(k for k, v in env.items()
@@ -3912,6 +3940,8 @@ def main():
                 with conn.cursor() as _cur:
                     _set_bot_status(_cur, 1, 0, "")
                 conn.commit()
+            if not _npc_values_published:
+                _publish_npc_values(conn)
             process_pending(conn)
             _answer_discord_call(conn)
         except pymysql.Error as exc:

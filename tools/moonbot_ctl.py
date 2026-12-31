@@ -100,7 +100,7 @@ def cmd_config(_args):
     env_text = read_text(tools_path(ms.ENV_FILE)) or ""
     env = ms.parse_env_text(env_text)
     errors = []
-    values = ms.tunable_values(env, on_error=errors.append)
+    values = ms.tunable_values(env, on_error=errors.append, tunables=ms.TUNABLES + ms.NPC_TUNABLES)
     prompt = (read_text(tools_path(ms.PROMPT_FILE)) or "").strip()
     figures_text = read_text(tools_path(ms.FIGURES_FILE))
     figures, figures_error = None, ""
@@ -200,7 +200,11 @@ def cmd_set_env(_args):
     text = read_text(path)
     if text is None:
         raise CtlError(f"{ms.ENV_FILE} absent : le service n'a pas de configuration à modifier")
-    write_atomic(path, ms.update_env_text(text, changes))
+    updated = ms.update_env_text(text, changes)
+    errors = ms.conflicts(ms.tunable_values(ms.parse_env_text(updated), tunables=ms.NPC_TUNABLES))
+    if errors:
+        raise CtlError("; ".join(errors))
+    write_atomic(path, updated)
     return {"written": sorted(changes)}
 
 
