@@ -1385,7 +1385,8 @@ _EVENT_MEMORY = {
     "EVENT_MVP_SPAWNING": "(tu pars attendre le respawn du boss {rest})",
 }
 # Ceux dont le champ « player » porte bien le joueur à qui le bot s'adresse.
-_EVENTS_TO_PLAYER = {"EVENT_PVP_LOSE", "EVENT_MVP"}
+_EVENTS_TO_PLAYER = {"AUTO_LOWHP", "EVENT_PVP_LOSE", "EVENT_MVP"}
+_EVENT_TAG_RE = re.compile(r"\[((?:AUTO|EVENT)_[A-Z_]+)\]")
 
 
 def _remember_event(tag: str, player: str, rest: str, reply: str):
@@ -2746,8 +2747,10 @@ def _discord_post(player: str, message: str, response: str):
     """Poste un résumé de la conversation sur le webhook Discord (fire-and-forget)."""
     if not DISCORD_WEBHOOK:
         return
-    # Filtre les messages auto/events : seul le vrai chat joueur part sur Discord
-    if message.startswith("[AUTO_") or message.startswith("[EVENT_"):
+    # Ce qui s'adresse à un joueur part sur Discord ; les annonces à la
+    # cantonade (donjon, défi PvP) restent en jeu.
+    event = _EVENT_TAG_RE.match(message)
+    if event and not (player and event.group(1) in _EVENTS_TO_PLAYER):
         return
     # Réponse vide = bot hors-ligne, rien d'intéressant à poster
     if not response or response == "lol":
