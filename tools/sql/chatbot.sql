@@ -42,3 +42,14 @@ CREATE TABLE IF NOT EXISTS `chatbot_voice` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 -- Une table créée quand la colonne valait varchar(300).
 ALTER TABLE `chatbot_voice` MODIFY `line` text NOT NULL;
+
+-- Réglages du PNJ (onglet Moonbot > Événements de MoonlightAdmin) : le service
+-- les dépose, moonbot.npc les relit.
+CREATE TABLE IF NOT EXISTS `chatbot_settings` (
+  `name`  varchar(31) NOT NULL,
+  `value` int(11)     NOT NULL,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Le compte du service (DB_USER de moonbot.env). CREATE lui sert même quand la
+-- table existe : il passe un CREATE TABLE IF NOT EXISTS.
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE ON `chatbot_settings` TO 'moonbot'@'%';

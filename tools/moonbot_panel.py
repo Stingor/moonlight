@@ -207,7 +207,7 @@ class TunablesForm:
 
     def check(self):
         if not self._server_values:
-            self.summary.config(text="pas encore lu, ou pc-serv n'a pas ces réglages (git pull là-bas)",
+            self.summary.config(text="pas lu : pc-serv n'a pas ces réglages. « git pull » là-bas, puis ↻ en haut de la page",
                                 foreground=STATUS_COLORS["warn"])
             return
         changes, errors = self.changes(), self.errors()
@@ -225,7 +225,7 @@ class TunablesForm:
 
     def save(self):
         if not self._server_values:
-            self._say("Réglages de pc-serv pas lus : rien n'est enregistré.", "fail")
+            self._say("Réglages de pc-serv pas lus : rien n'est enregistré. ↻ les relit.", "fail")
             return
         changes, errors = self.changes(), self.errors()
         if errors:

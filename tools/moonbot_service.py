@@ -60,6 +60,8 @@ _npc_values = moonbot_settings.tunable_values(
     os.environ, on_error=lambda m: print(f"[MoonBot] moonbot.env : {m}", file=sys.stderr),
     tunables=moonbot_settings.NPC_TUNABLES)
 _npc_values_published = False
+_npc_publish_retry_at = 0.0
+NPC_PUBLISH_RETRY_SEC = 60
 
 # ── Config LLM (serveur local OpenAI-compatible : LM Studio, Ollama…) ─────────
 # À renseigner dans moonbot.env :
@@ -1900,6 +1902,20 @@ def _discord_avatar_path(msg) -> str:
     else:
         index = (int(user_id) >> DISCORD_SNOWFLAKE_TIME_SHIFT) % DISCORD_DEFAULT_AVATARS_NEW
     return f"embed/avatars/{index}.png"
+
+
+def _try_publish_npc_values(conn):
+    """Un dépôt raté (droits manquants sur la table) laisse le PNJ sur ses
+    réglages précédents : il ne doit pas empêcher le bot de répondre."""
+    global _npc_publish_retry_at
+    if _npc_values_published or time.monotonic() < _npc_publish_retry_at:
+        return
+    try:
+        _publish_npc_values(conn)
+    except pymysql.Error as e:
+        _npc_publish_retry_at = time.monotonic() + NPC_PUBLISH_RETRY_SEC
+        print(f"[MoonBot] réglages du PNJ non déposés, nouvel essai dans {NPC_PUBLISH_RETRY_SEC} s "
+              f"(droits : tools/sql/chatbot.sql) : {e}", file=sys.stderr)
 
 
 def _publish_npc_values(conn):
@@ -3940,8 +3956,7 @@ def main():
                 with conn.cursor() as _cur:
                     _set_bot_status(_cur, 1, 0, "")
                 conn.commit()
-            if not _npc_values_published:
-                _publish_npc_values(conn)
+            _try_publish_npc_values(conn)
             process_pending(conn)
             _answer_discord_call(conn)
         except pymysql.Error as exc:
