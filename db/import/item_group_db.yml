@@ -10562,6 +10562,279 @@ Body:
           - Index: 23
             Item: C_Fate_Of_Black_Hand
             Rate: 1
+  - Group: FRUIT_BASKET
+    SubGroups:
+      - SubGroup: 1
+        List:
+          - Index: 0
+            Item: Hard_Peach
+            Rate: 50
+            Amount: 3
+          - Index: 1
+            Item: Unripe_Apple
+            Rate: 5
+            Amount: 2
+          - Index: 2
+            Item: Tropical_Banana
+            Rate: 2
+            Amount: 2
+          - Index: 3
+            Item: Fatty_Chubby_Earthworm
+            Rate: 2
+          - Index: 4
+            Item: Stone
+            Rate: 20
+          - Index: 5
+            Item: Strawberry
+            Rate: 50
+            Amount: 4
+          - Index: 6
+            Item: Apple
+            Rate: 50
+            Amount: 4
+          - Index: 7
+            Item: Banana
+            Rate: 50
+            Amount: 4
+          - Index: 8
+            Item: Grape
+            Rate: 50
+            Amount: 4
+          - Index: 9
+            Item: Lemon
+            Rate: 50
+            Amount: 4
+          - Index: 10
+            Item: Fruit_Of_Mastela
+            Rate: 20
+            Amount: 2
+          - Index: 11
+            Item: Yggdrasilberry
+            Rate: 10
+          - Index: 12
+            Item: Prickly_Fruit
+            Rate: 20
+            Amount: 2
+          - Index: 13
+            Item: Prickly_Fruit_
+            Rate: 20
+            Amount: 2
+          - Index: 14
+            Item: Mora_Berry
+            Rate: 5
+          - Index: 15
+            Item: Mora_Mandarin
+            Rate: 20
+            Amount: 2
+      - SubGroup: 2
+        List:
+          - Index: 0
+            Item: Hard_Peach
+            Rate: 50
+            Amount: 3
+          - Index: 1
+            Item: Unripe_Apple
+            Rate: 5
+            Amount: 2
+          - Index: 2
+            Item: Tropical_Banana
+            Rate: 2
+            Amount: 2
+          - Index: 3
+            Item: Fatty_Chubby_Earthworm
+            Rate: 2
+          - Index: 4
+            Item: Stone
+            Rate: 20
+          - Index: 5
+            Item: Strawberry
+            Rate: 50
+            Amount: 4
+          - Index: 6
+            Item: Apple
+            Rate: 50
+            Amount: 4
+          - Index: 7
+            Item: Banana
+            Rate: 50
+            Amount: 4
+          - Index: 8
+            Item: Grape
+            Rate: 50
+            Amount: 4
+          - Index: 9
+            Item: Lemon
+            Rate: 50
+            Amount: 4
+          - Index: 10
+            Item: Fruit_Of_Mastela
+            Rate: 20
+            Amount: 2
+          - Index: 11
+            Item: Yggdrasilberry
+            Rate: 10
+          - Index: 12
+            Item: Prickly_Fruit
+            Rate: 20
+            Amount: 2
+          - Index: 13
+            Item: Prickly_Fruit_
+            Rate: 20
+            Amount: 2
+          - Index: 14
+            Item: Mora_Berry
+            Rate: 5
+          - Index: 15
+            Item: Mora_Mandarin
+            Rate: 20
+            Amount: 2
+      - SubGroup: 3
+        List:
+          - Index: 0
+            Item: Hard_Peach
+            Rate: 50
+            Amount: 3
+          - Index: 1
+            Item: Unripe_Apple
+            Rate: 5
+            Amount: 2
+          - Index: 2
+            Item: Tropical_Banana
+            Rate: 2
+            Amount: 2
+          - Index: 3
+            Item: Fatty_Chubby_Earthworm
+            Rate: 2
+          - Index: 4
+            Item: Stone
+            Rate: 20
+          - Index: 5
+            Item: Strawberry
+            Rate: 50
+            Amount: 4
+          - Index: 6
+            Item: Apple
+            Rate: 50
+            Amount: 4
+          - Index: 7
+            Item: Banana
+            Rate: 50
+            Amount: 4
+          - Index: 8
+            Item: Grape
+            Rate: 50
+            Amount: 4
+          - Index: 9
+            Item: Lemon
+            Rate: 50
+            Amount: 4
+          - Index: 10
+            Item: Fruit_Of_Mastela
+            Rate: 20
+            Amount: 2
+          - Index: 11
+            Item: Yggdrasilberry
+            Rate: 10
+          - Index: 12
+            Item: Prickly_Fruit
+            Rate: 20
+            Amount: 2
+          - Index: 13
+            Item: Prickly_Fruit_
+            Rate: 20
+            Amount: 2
+          - Index: 14
+            Item: Mora_Berry
+            Rate: 5
+          - Index: 15
+            Item: Mora_Mandarin
+            Rate: 20
+            Amount: 2
+  - Group: SPLENDID_BOX
+    SubGroups:
+      - SubGroup: 1
+        List:
+          - Index: 0
+            Item: Krasnaya
+            Rate: 1
+          - Index: 1
+            Item: Alca_Bringer
+            Rate: 1
+          - Index: 2
+            Item: Chrome_Twohand_Sword
+            Rate: 1
+          - Index: 3
+            Item: Krishna
+            Rate: 1
+          - Index: 4
+            Item: Cakram
+            Rate: 1
+          - Index: 5
+            Item: Durga
+            Rate: 1
+          - Index: 6
+            Item: Vecer_Axe
+            Rate: 1
+          - Index: 7
+            Item: Giant_Axe
+            Rate: 1
+          - Index: 8
+            Item: Imperial_Spear
+            Rate: 1
+          - Index: 9
+            Item: Rafini_Staff
+            Rate: 1
+          - Index: 10
+            Item: Falken_Blitz
+            Rate: 1
+          - Index: 11
+            Item: Elven_Bow
+            Rate: 1
+          - Index: 12
+            Item: Green_Whistle
+            Rate: 1
+          - Index: 13
+            Item: Stem_Whip
+            Rate: 1
+          - Index: 14
+            Item: Rotha_Shield
+            Rate: 1
+          - Index: 15
+            Item: Imperial_Guard
+            Rate: 1
+          - Index: 16
+            Item: Krieg
+            Rate: 1
+          - Index: 17
+            Item: Weihna
+            Rate: 1
+          - Index: 18
+            Item: Black_Wing
+            Rate: 1
+          - Index: 19
+            Item: Ruber
+            Rate: 1
+          - Index: 20
+            Item: Bone_Plate
+            Rate: 1
+          - Index: 21
+            Item: Ebone_Armor
+            Rate: 1
+          - Index: 22
+            Item: Erde
+            Rate: 1
+          - Index: 23
+            Item: Red_Square_Bag
+            Rate: 1
+          - Index: 24
+            Item: Carga_Mace
+            Rate: 1
+          - Index: 25
+            Item: Red_Ether_Bag
+            Rate: 1
+          - Index: 26
+            Item: Mystic_Bow
+            Rate: 2
 
 Footer:
   Imports:

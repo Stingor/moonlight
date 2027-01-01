@@ -2985,6 +2985,9 @@ Body:
     Name: "[NotForSale]Yggdrasil Seed"
     Type: Healing
     Weight: 300
+    Delay:
+      Duration: 3000
+      Status: Reuse_Limit_G
     Script: "percentheal 50,50;\n"
   - Id: 23228
     AegisName: HazyMooncake

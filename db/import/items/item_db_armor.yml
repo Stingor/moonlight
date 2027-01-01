@@ -4954,6 +4954,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bHPrecovRate,10; bonus bSPrecovRate,2;\n"
   - Id: 2457
     AegisName: Para_Team_Boots2
@@ -4968,6 +4970,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bHPrecovRate,12; bonus bSPrecovRate,4;\n"
   - Id: 2458
     AegisName: Para_Team_Boots3
@@ -4982,6 +4986,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bHPrecovRate,14; bonus bSPrecovRate,6;\n"
   - Id: 2459
     AegisName: Upg_Shoes
@@ -5165,6 +5171,13 @@ Body:
     Locations:
       Shoes: true
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bAgi,1; bonus bVit,1; bonus bHPrecovRate,28; bonus bSPrecovRate,12;\n"
   - Id: 2474
     AegisName: Lehmannza_Shoes
@@ -6397,6 +6410,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus2 bSubEle,Ele_Neutral,10;\n"
   - Id: 2561
     AegisName: Upg_Hood
@@ -6534,6 +6549,13 @@ Body:
     Locations:
       Garment: true
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bFlee,12; bonus2 bSubEle,Ele_Neutral,10;\n"
   - Id: 2572
     AegisName: Katabart_Sholder
@@ -11987,6 +12009,7 @@ Body:
     Locations:
       Head_Mid: true
     View: 184
+    Script: "bonus bInt,2; bonus bDef,1;\n"
   - Id: 5102
     AegisName: Round_Eyes
     Name: Blank Eyes
@@ -17603,6 +17626,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 5584
     AegisName: Majestic_Evil_Horn
     Name: Majestic Evil Horns
@@ -20898,6 +20923,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMaxHP,100; bonus bMaxSP,10;\n"
   - Id: 15010
     AegisName: Para_Team_Uniform2
@@ -20912,6 +20939,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMaxHP,200; bonus bMaxSP,20;\n"
   - Id: 15011
     AegisName: Para_Team_Uniform3
@@ -20926,6 +20955,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMaxHP,300; bonus bMaxSP,30; bonus bMdef,5;\n"
   - Id: 15012
     AegisName: Puente_Robe
@@ -21193,6 +21224,13 @@ Body:
     Locations:
       Armor: true
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMdef,5; bonus bMaxHP,500; bonus bMaxSP,50; bonus bStr,1; bonus bInt,1; bonus bDex,1;\n"
   - Id: 15032
     AegisName: Tidung
@@ -21217,6 +21255,13 @@ Body:
     Defense: 12
     Locations:
       Armor: true
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 15034
     AegisName: Tutorial_Mattle_
     Name: Tutorial Mantle [1]
@@ -21226,6 +21271,13 @@ Body:
     Slots: 1
     Locations:
       Armor: true
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 15035
     AegisName: 2010_Love_Daddy
     Name: 2010 Love Dad [1]
@@ -22718,6 +22770,13 @@ Body:
     EquipLevelMin: 60
     Refineable: true
     View: 682
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "autobonus \"{ bonus bBaseAtk,10; }\",70,5000,BF_WEAPON,\"{ specialeffect2 EF_ENHANCE; }\"; autobonus \"{ bonus bMatk,10; }\",50,5000,BF_MAGIC,\"{ specialeffect2 EF_SPELLBREAKER; }\";\n"
   - Id: 18515
     AegisName: RTC_Winner_Headgear

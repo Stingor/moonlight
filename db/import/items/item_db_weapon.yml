@@ -1941,6 +1941,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1193
     AegisName: P_Slayer2
     Name: Eden Slayer II
@@ -1961,6 +1963,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1196
     AegisName: Chrome_Twohand_Sword
     Name: Chrome Two-Handed Sword
@@ -1994,6 +1998,13 @@ Body:
       Both_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1198
     AegisName: Hairtail
     Name: Cutlass
@@ -4067,6 +4078,13 @@ Body:
       Both_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1290
     AegisName: Agent_Katar
     Name: Agent Katar [1]
@@ -5468,6 +5486,13 @@ Body:
       Both_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1392
     AegisName: Ygnus_Stale
     Name: Ignus Steel [1]
@@ -6179,6 +6204,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1435
     AegisName: Cannon_Spear
     Name: Cannon Spear [1]
@@ -8823,6 +8855,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,110;\n"
   - Id: 1584
     AegisName: Chilly_Spell_Book
@@ -10089,6 +10128,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,125; bonus bInt,2;\n"
   - Id: 1651
     AegisName: P_Staff2
@@ -10114,6 +10155,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,150; bonus bInt,3;\n"
   - Id: 1652
     AegisName: Tourist_Staff
@@ -10234,6 +10277,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,170; bonus bInt,4;\n"
   - Id: 1659
     AegisName: Recovery_Light
@@ -10938,6 +10988,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 2
     EquipLevelMin: 26
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,135; bonus bDex,3; bonus bInt,3; bonus bLongAtkRate,5;\n"
   - Id: 1701
     AegisName: Bow
@@ -11774,6 +11831,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1748
     AegisName: P_Bow2
     Name: Eden Bow II
@@ -11796,6 +11855,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1749
     AegisName: Tourist_Bow
     Name: Tourist Bow
@@ -12324,6 +12385,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1832
     AegisName: Velum_Claw
     Name: Vellum Claw
@@ -13097,6 +13165,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1932
     AegisName: TE_Woe_Guitar
     Name: TE Woe Guitar
@@ -13924,6 +13999,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 1987
     AegisName: TE_Woe_Rope
     Name: TE Woe Rope
@@ -15924,6 +16006,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,60;\n"
   - Id: 13051
     AegisName: P_Dagger2
@@ -15961,6 +16045,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,70;\n"
   - Id: 13052
     AegisName: Tourist_Dagger
@@ -16131,6 +16217,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,80;\n"
   - Id: 13067
     AegisName: Caress
@@ -17007,6 +17100,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bHit,-5;\n"
   - Id: 13113
     AegisName: P_Revolver2
@@ -17026,6 +17121,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bHit,-5;\n"
   - Id: 13114
     AegisName: P_Revolver3
@@ -17040,6 +17137,13 @@ Body:
       Both_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bHit,-5;\n"
   - Id: 13115
     AegisName: Upg_Revolver
@@ -18189,6 +18293,13 @@ Body:
       Both_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,50;\n"
   - Id: 13311
     AegisName: Huuma_Shadow
@@ -18899,6 +19010,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 13424
     AegisName: P_Sabre2
     Name: Eden Sabre II
@@ -18925,6 +19038,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 13425
     AegisName: Tourist_Sword
     Name: Tourist Sword
@@ -19052,6 +19167,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 13438
     AegisName: Magical_Blade
     Name: Magical Blade [2]
@@ -19661,6 +19783,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 16005
     AegisName: P_Mace2
     Name: Eden Mace II
@@ -19687,6 +19811,8 @@ Body:
       NoDrop: true
       NoTrade: true
       NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 16006
     AegisName: Tourist_Mace
     Name: Tourist Mace
@@ -19807,6 +19933,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 16015
     AegisName: Cat_Club
     Name: Cat Club [3]
@@ -20744,6 +20877,13 @@ Body:
       Both_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 18107
     AegisName: Malang_Snow_Crab
     Name: Malangdo Crab
@@ -21912,6 +22052,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 2
     EquipLevelMin: 40
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,165; bonus bDex,4; bonus bInt,4; bonus bLongAtkRate,6;\n"
   - Id: 26101
     AegisName: Paradise_Foxtail_Staff_III
@@ -21925,6 +22072,13 @@ Body:
       Right_Hand: true
     WeaponLevel: 3
     EquipLevelMin: 60
+    Trade:
+      Override: 100
+      NoDrop: true
+      NoTrade: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
     Script: "bonus bMatk,195; bonus bDex,5; bonus bInt,5; bonus bLongAtkRate,7;\n"
   - Id: 26107
     AegisName: Elder_Staff

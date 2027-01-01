@@ -1443,6 +1443,8 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 30
+    Delay:
+      Duration: 3000
     Script: "percentheal 50,50; sc_start SC_CONFUSION,10000,0,1000,0;\n"
   - Id: 12136
     AegisName: Womens_Bundle
@@ -4070,6 +4072,7 @@ Body:
     Weight: 100
     Flags:
       BuyingStore: true
+    Script: "getgroupitem(IG_Splendid_Box);\n"
   - Id: 12544
     AegisName: Mystic_Tree_Branch
     Name: Mystic Tree Branch
@@ -4236,6 +4239,7 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 50
+    Script: "getgroupitem(IG_Fruit_Basket); getgroupitem(IG_Fruit_Basket); getgroupitem(IG_Fruit_Basket);\n"
   - Id: 12574
     AegisName: Mora_Berry
     Name: Mora Berry
@@ -4469,6 +4473,9 @@ Body:
     AegisName: Boarding_Halter
     Name: Reins Of Mount
     Type: Usable
+    Delay:
+      Duration: 3000
+      Status: All_Riding_Reuse_Limit
     Trade:
       Override: 99
       NoDrop: true
@@ -4680,6 +4687,9 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
+    Delay:
+      Duration: 10000
+      Status: Reuse_Limit_Mtf
     Script: "transform 1109,1200000,SC_MTF_ASPD,10,5; showscript \"Traaaansformation-!! Deviruchi form!!\";\n"
   - Id: 12659
     AegisName: Trans_Scroll_Ray_Arch
@@ -4687,6 +4697,9 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
+    Delay:
+      Duration: 10000
+      Status: Reuse_Limit_Mtf
     Script: "transform 1276,1200000,SC_MTF_RANGEATK,25; showscript \"Traaaansformation-!! Raydric form!!\";\n"
   - Id: 12660
     AegisName: Trans_Scroll_Mavka
@@ -4694,6 +4707,9 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
+    Delay:
+      Duration: 10000
+      Status: Reuse_Limit_Mtf
     Script: "transform 1884,1200000,SC_MTF_RANGEATK,25; showscript \"Traaaansformation-!! Mavka form!!\";\n"
   - Id: 12661
     AegisName: Trans_Scroll_Marduk
@@ -4701,6 +4717,9 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
+    Delay:
+      Duration: 10000
+      Status: Reuse_Limit_Mtf
     Script: "transform 1140,1200000,SC_MTF_MATK,25; showscript \"Traaaansformation-!! Marduk form!!\";\n"
   - Id: 12662
     AegisName: Trans_Scroll_Banshee
@@ -4708,6 +4727,9 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
+    Delay:
+      Duration: 10000
+      Status: Reuse_Limit_Mtf
     Script: "transform 1867,1200000,SC_MTF_MATK,25; showscript \"Traaaansformation-!! Banshee form!!\";\n"
   - Id: 12663
     AegisName: Trans_Scroll_Poring
@@ -4715,6 +4737,9 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
+    Delay:
+      Duration: 10000
+      Status: Reuse_Limit_Mtf
     Script: "transform 1002,1200000,SC_MTF_CRIDAMAGE,25; showscript \"Traaaansformation-!! Poring form!!\";\n"
   - Id: 12664
     AegisName: Trans_Scroll_Golem
@@ -4722,6 +4747,9 @@ Body:
     Type: Usable
     Buy: 20
     Weight: 10
+    Delay:
+      Duration: 10000
+      Status: Reuse_Limit_Mtf
     Script: "transform 1040,1200000,SC_MTF_MLEATKED,5,20,2; showscript \"Traaaansformation-!! Golem form!!\";\n"
   - Id: 12665
     AegisName: Grovel_Buff
@@ -4847,6 +4875,9 @@ Body:
     Name: ASPD Potion
     Type: Usable
     Weight: 10
+    Delay:
+      Duration: 900000
+      Status: Reuse_Limit_Aspd_Potion
     Script: "sc_start SC_ATTHASTE_CASH,900000,3;\n"
   - Id: 12685
     AegisName: Gryphon_Egg_Scroll
@@ -5596,24 +5627,36 @@ Body:
     Name: Snow Flip
     Type: Delayconsume
     Weight: 10
+    Delay:
+      Duration: 5000
+      Status: Reuse_Limit_Ecl
     Script: "itemskill \"ECL_SNOWFLIP\",1;\n"
   - Id: 12813
     AegisName: Peony_Mommy
     Name: Peony Mamy
     Type: Delayconsume
     Weight: 10
+    Delay:
+      Duration: 5000
+      Status: Reuse_Limit_Ecl
     Script: "itemskill \"ECL_PEONYMAMY\",1;\n"
   - Id: 12814
     AegisName: Slapping_Herb
     Name: Slapping Herb
     Type: Delayconsume
     Weight: 10
+    Delay:
+      Duration: 5000
+      Status: Reuse_Limit_Ecl
     Script: "itemskill \"ECL_SADAGUI\",1;\n"
   - Id: 12815
     AegisName: Yggdrasil_Dust
     Name: Yggdrasil Dust
     Type: Delayconsume
     Weight: 10
+    Delay:
+      Duration: 5000
+      Status: Reuse_Limit_Ecl
     Script: "itemskill \"ECL_SEQUOIADUST\",1;\n"
   - Id: 12816
     AegisName: Old_Ore_Box_
@@ -8034,6 +8077,7 @@ Body:
     Type: Usable
     Flags:
       NoConsume: true
+      QuestItem: true
     Delay:
       Duration: 1200000
     Trade:
@@ -8377,6 +8421,9 @@ Body:
     Flags:
       BuyingStore: true
       DropEffect: BLUE_PILLAR
+    Delay:
+      Duration: 5000
+      Status: Reuse_Limit_F
     Script: "callfunc(\"F_Pieces_Of_Sentiment\");\n"
   - Id: 22699
     AegisName: Test_Reagent
