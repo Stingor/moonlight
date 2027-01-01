@@ -59,7 +59,7 @@ moro_cav,41,73,4	script	Guardian Nidhogg#epeom01	4_F_NYDHOG,{
 		cutin "ep14_nyd01.bmp",2;
 		next;
 		mes "[Nidhogg]";
-		mes "Please go to Commander Hiva Agip and receive the Demon God Subjugation quest.";
+		mes "Please go to <NAVI>Commander Hibba Agip<INFO>moro_vol,108,88,2,101,0</INFO></NAVI> and receive the Demon God Subjugation quest.";
 		close3;
 	case 0:
 	case 1:
@@ -250,6 +250,7 @@ OnInstanceInit:
 	donpcevent instance_npcname("#demon_god_variables") + "::OnVariableReset";
 
 	'map_eom$ = instance_mapname("1@eom");
+	'leadcid = getpartyleader(getcharid(1),2);
 	'step = 0;
 	'inject_soul = 0;
 
@@ -766,6 +767,10 @@ OnMyMobDead:
 	// stopnpctimer instance_npcname("#icestunami");
 
 	enablenpc instance_npcname("Nidhogg#eomnyd02");
+	if( playerattached() ) {
+		if( getmercinfo(6,'leadcid) > 0)
+			mercenary_delete 'leadcid,0;
+	}
 	enablenpc instance_npcname("#ice_to_center");
 	enablenpc instance_npcname("Morroc#mockid02");
 	mapannounce 'map_eom$, "Nidhogg: Brinaranea's influence has dissipated, and a new warp gate has appeared.", bc_map, 0x00ff00;
@@ -1036,6 +1041,8 @@ OnTouch_:
 	mes "[Morroc]";
 	mes "I'll watch you. Mwa hah hah!";
 	npctalk "Morroc: I'll watch you. Mwa hah hah!";
+	mercenary_create 3087,1800000;// M_NYDHOG
+	mes "^4d4dffGuardian Nidhogg has rejoined your party.^000000";
 	close2;
 	cutin "",255;
 	if ('step == 6) {
@@ -1178,6 +1185,10 @@ OnMobDead:
 	killmonster 'map_eom$, instance_npcname("#skollmaster") + "::OnMobDead";
 	mapannounce 'map_eom$, "Nidhogg: Muspellskoll's influence has dissipated, and a new warp gate has appeared.", bc_map, 0x00ff00;
 
+	if( playerattached() ) {
+		if( getmercinfo(6,'leadcid) > 0)
+			mercenary_delete 'leadcid,0;
+	}
 	enablenpc instance_npcname("Nidhogg#eomnyd03");
 	enablenpc instance_npcname("#fire_to_center");
 	enablenpc instance_npcname("Strange Young Man#mocadt01");
@@ -1607,6 +1618,7 @@ OnTimer12000:
 	stopnpctimer;
 	specialeffect EF_ENTRY;
 	disablenpc instance_npcname("Strange Young Man#mocadt01");
+	mercenary_create 3087,1800000;// M_NYDHOG
 	end;
 }
 
@@ -2045,6 +2057,10 @@ OnMobDead:
 	stopnpctimer instance_npcname("#despair_event_4");
 	stopnpctimer instance_npcname("#despair_event_5");
 	mapannounce 'map_eom$, "D-don't think... th-this... is over.. You're... already... time...", bc_map, 0xff0000;
+	if( playerattached() ) {
+		if( getmercinfo(6,'leadcid) > 0)
+			mercenary_delete 'leadcid,0;
+	}
 	initnpctimer;
 
 	'step = 11;

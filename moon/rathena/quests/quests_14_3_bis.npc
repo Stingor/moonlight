@@ -598,8 +598,9 @@ moro_vol,108,88,5	script	Commander Hibba Agip#14301	4_M_REDSWORD,{
 	end;
 
 OnInit:
-	questinfo( QTYPE_QUEST2, QMARK_NONE, "BaseLevel >= 160 && ep4_3_mockill > 0 && !isbegin_quest(7593) && !isbegin_quest(7597) && !isbegin_quest(7598)" );
-	questinfo( QTYPE_QUEST2, QMARK_NONE, "!isbegin_quest(7598) && !isbegin_quest(7593) && isbegin_quest(7597) == 1" );
+	questinfo( QTYPE_QUEST, QMARK_NONE, "!isbegin_quest(7593) && checkquest(7598,PLAYTIME) == -1" );
+	questinfo( QTYPE_QUEST2, QMARK_NONE, "BaseLevel >= 160 && ep4_3_mockill > 0 && !isbegin_quest(7593) && (checkquest(7598,PLAYTIME) == -1 || checkquest(7598,PLAYTIME) == 2)" );
+	questinfo( QTYPE_QUEST2, QMARK_NONE, "isbegin_quest(7597) == 1" );
 	end;
 }
 
@@ -687,7 +688,8 @@ moro_vol,110,90,3	script	Adjutant Abidal#14302	4_M_SAGE_C,{
 	end;
 
 OnInit:
-	questinfo( QTYPE_QUEST2, QMARK_NONE, "BaseLevel >= 160 && !isbegin_quest(7594) && !isbegin_quest(7599) && isbegin_quest(7593) == 1" );
+	questinfo( QTYPE_QUEST2, QMARK_NONE, "BaseLevel >= 160 && !isbegin_quest(7594) && (checkquest(7599,PLAYTIME) == -1 || checkquest(7599,PLAYTIME) == 2) && isbegin_quest(7593) == 1" );
+	questinfo( QTYPE_QUEST2, QMARK_NONE, "checkquest(7594,HUNTING) == 2" );
 	end;
 }
 
@@ -779,7 +781,7 @@ moro_vol,111,87,1	script	 Instructor Igrid#14303	4_M_CRU,{
 	end;
 
 OnInit:
-	questinfo( QTYPE_QUEST2, QMARK_NONE, "BaseLevel >= 140 && !isbegin_quest(7581) && !isbegin_quest(7582)" );
+	questinfo( QTYPE_QUEST2, QMARK_NONE, "BaseLevel >= 140 && !isbegin_quest(7581) && (!isbegin_quest(7582) || checkquest(7582,PLAYTIME) == -1 || checkquest(7582,PLAYTIME) == 2)" );
 	end;
 }
 
@@ -1023,7 +1025,7 @@ OnInit:
 	// 3650 = [ep13_3_secret]
 	SetQuestItem 1 3650 24
 */
-	questinfo( QTYPE_QUEST2, QMARK_NONE, "BaseLevel >= 140 && BaseLevel <= 160 && ep13_3_secret > 26 && !isbegin_quest(7579) && !isbegin_quest(7580)" );
+	questinfo( QTYPE_QUEST2, QMARK_NONE, "BaseLevel >= 140 && BaseLevel <= 160 && ep13_3_secret > 26 && !isbegin_quest(7579) && (!isbegin_quest(7580) || checkquest(7580,PLAYTIME) == -1 || checkquest(7580,PLAYTIME) == 2)" );
 	end;
 }
 
