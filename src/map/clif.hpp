@@ -1290,6 +1290,7 @@ void clif_moonlight_quest_items_all( const map_session_data& sd, bool with_empty
 void clif_quest_update_status( const map_session_data* sd, int32 quest_id, bool active );
 void clif_quest_update_objective( const map_session_data* sd, const quest* qd );
 void clif_quest_show_event( const map_session_data* sd, const block_list* bl, e_questinfo_types effect, e_questinfo_markcolor color );
+void clif_quest_hide_event( const map_session_data& sd, int32 npc_id );
 void clif_displayexp(const map_session_data* sd, t_exp exp, char type, bool quest, bool lost );
 
 /// [Stingor] @ignore : chat_speaker porte le user_id (compte Moonlight) de qui

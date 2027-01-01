@@ -437,6 +437,7 @@ struct s_combos {
 };
 
 struct s_qi_display {
+	int32 npc_id; // [Stingor] the NPC this entry describes, entries outlive changes of mapdata->qi_npc
 	bool is_active;
 	e_questinfo_types icon;
 	e_questinfo_markcolor color;
@@ -2160,6 +2161,7 @@ void pc_questinfo_watch_condition(int16 m, const char *condition);
 void pc_questinfo_mapreg_changed(void);
 void pc_questinfo_param_changed(map_session_data *sd, int32 type);
 void pc_questinfo_refresh_map(int16 m);
+void pc_questinfo_npc_view_changed(const npc_data& nd, const map_session_data* target);
 
 bool pc_job_can_entermap(enum e_job jobid, int32 m, int32 group_lv);
 

@@ -16312,6 +16312,14 @@ void pc_validate_skill(map_session_data *sd) {
 }
 
 /**
+ * [Stingor] An NPC the player cannot see carries no questinfo: its icon would
+ * stay on the minimap, pointing at an empty cell.
+ **/
+static bool pc_questinfo_npc_visible(const npc_data& nd, const map_session_data& sd) {
+	return !nd.is_invisible && !(nd.sc.option & OPTION_HIDE) && !npc_is_cloaked(&nd, &sd) && !npc_is_hidden_dynamicnpc(nd, sd);
+}
+
+/**
  * Show available NPC Quest / Event Icon Check [Kisuka]
  * @param sd Player
  **/
@@ -16333,12 +16341,17 @@ void pc_show_questinfo(map_session_data *sd) {
 	for (int32 i = 0; i < mapdata->qi_npc.size(); i++) {
 		npc_data *nd = map_id2nd(mapdata->qi_npc[i]);
 
-		if (!nd || nd->qi_data.empty())
+		if (!nd)
 			continue;
+		if (sd->qi_display[i].npc_id != nd->id)
+			return; // entries of another map: init was not called yet
 
 		bool show = false;
+		const bool visible = pc_questinfo_npc_visible(*nd, *sd);
 
 		for (auto &qi : nd->qi_data) {
+			if (!visible)
+				break;
 			if (!qi->condition || achievement_check_condition(qi->condition, sd)) {
 				show = true;
 				// Check if need to be displayed
@@ -16390,7 +16403,10 @@ void pc_show_questinfo_reinit(map_session_data *sd) {
 	sd->qi_display.reserve( mapdata->qi_npc.size() );
 
 	for( int32 i = 0; i < mapdata->qi_npc.size(); i++ ){
-		sd->qi_display.push_back( s_qi_display() );
+		s_qi_display display = {};
+
+		display.npc_id = mapdata->qi_npc[i];
+		sd->qi_display.push_back( display );
 	}
 #endif
 }
@@ -16516,6 +16532,34 @@ void pc_questinfo_mapreg_changed(void) {
 }
 
 /**
+ * An NPC was shown or hidden: schedule a questinfo refresh of those who see the change.
+ * @param nd NPC
+ * @param target Only player concerned, or nullptr for everyone on the map of the NPC
+ **/
+void pc_questinfo_npc_view_changed(const npc_data& nd, const map_session_data* target) {
+#if PACKETVER >= 20090218
+	if (nd.qi_data.empty())
+		return;
+
+	if (target != nullptr) {
+		qi_param_pending.insert(target->id);
+	} else {
+		s_mapiterator *iter = mapit_getallusers();
+
+		for (map_session_data *sd = (map_session_data *)mapit_first(iter); mapit_exists(iter); sd = (map_session_data *)mapit_next(iter)) {
+			if (sd->m == nd.m)
+				qi_param_pending.insert(sd->id);
+		}
+
+		mapit_free(iter);
+	}
+
+	if (!qi_param_pending.empty())
+		pc_questinfo_schedule();
+#endif
+}
+
+/**
  * A character parameter changed: schedule a questinfo refresh of the player
  * if a questinfo condition of his map reads that parameter.
  * @param sd Player
@@ -16537,7 +16581,7 @@ void pc_questinfo_param_changed(map_session_data *sd, int32 type) {
 }
 
 /**
- * Rebuild and resend the questinfo of every player on a map.
+ * Rebuild the questinfo of every player on a map, and withdraw the icons of the NPCs that are gone.
  * Needed whenever mapdata->qi_npc changes while players are on the map (script reload/unload).
  * @param m Map ID
  **/
@@ -16552,7 +16596,25 @@ void pc_questinfo_refresh_map(int16 m) {
 		if (sd->m != m)
 			continue;
 
+		const std::vector<s_qi_display> previous = sd->qi_display;
+
 		pc_show_questinfo_reinit(sd);
+
+		// The client keeps an icon until told otherwise: what it shows must either be remembered or withdrawn.
+		for (const s_qi_display& shown : previous) {
+			if (!shown.is_active)
+				continue;
+
+			auto kept = std::find_if(sd->qi_display.begin(), sd->qi_display.end(), [&shown](const s_qi_display& display) {
+				return display.npc_id == shown.npc_id;
+			});
+
+			if (kept != sd->qi_display.end())
+				*kept = shown;
+			else
+				clif_quest_hide_event(*sd, shown.npc_id);
+		}
+
 		pc_show_questinfo(sd);
 	}
 

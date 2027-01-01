@@ -1128,6 +1128,7 @@ bool npc_enable_target(npc_data& nd, uint32 char_id, e_npcv_status flag)
 				clif_spawn(&nd);
 		}
 		nd.sc.option = option;
+		pc_questinfo_npc_view_changed(nd, sd);
 	}
 	else {
 		if (flag & NPCVIEW_ENABLE) {
@@ -1159,6 +1160,7 @@ bool npc_enable_target(npc_data& nd, uint32 char_id, e_npcv_status flag)
 				clif_spawn(&nd);
 		}
 		map_foreachinmap(npc_cloaked_sub, nd.m, BL_PC, nd.id);	// Because npc option has been updated we remove the npc id from sd->cloaked_npc
+		pc_questinfo_npc_view_changed(nd, nullptr);
 	}
 
 	if (flag & NPCVIEW_VISIBLE) {	// check if player standing on a OnTouchArea

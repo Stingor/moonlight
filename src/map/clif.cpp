@@ -28973,6 +28973,19 @@ void clif_quest_show_event( const map_session_data* sd, const block_list* bl, e_
 #endif
 }
 
+/// [Stingor] Withdraws the quest icon of an NPC that may no longer exist.
+void clif_quest_hide_event( const map_session_data& sd, int32 npc_id )
+{
+	block_list gone = {};
+
+	gone.id = npc_id;
+#if PACKETVER >= 20120410
+	clif_quest_show_event( &sd, &gone, QTYPE_NONE, QMARK_NONE );
+#else
+	clif_quest_show_event( &sd, &gone, QTYPE_QUEST, QMARK_NONE );
+#endif
+}
+
 
 /// Mercenary System
 ///
