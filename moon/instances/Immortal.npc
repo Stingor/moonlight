@@ -134,7 +134,7 @@ jor_twig,114,147,4	script	Branches of the World Tree#ls	CLEAR_NPC,{
 	end;
 
 OnInit:
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(12591) > -1 && BaseLevel >= 215 && ep20_main >= 100" );	// never disappear?
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(12591) == 0 && BaseLevel >= 215 && ep20_main >= 100 && (checkquest(12588,PLAYTIME) == -1 || checkquest(12588,PLAYTIME) == 2) && (checkquest(12589,PLAYTIME) == -1 || checkquest(12589,PLAYTIME) == 2)" );
 	end;
 }
 
