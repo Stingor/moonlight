@@ -48,8 +48,8 @@ moc_para01,27,35,5	script	Secretary Lime Evenor	4_F_EDEN_OFFICER,{
 			mes "What possible reason would you have... to not exchange?";
 			close;
 		}
-		delitem 6219,1;
-		getitem 22508,1;
+		delitem Para_Team_Mark,1;
+		getitem Para_Team_Mark_,1;
 		mes "[Lime Evenor]";
 		mes "There you go. Come back again~";
 		close;
@@ -116,7 +116,7 @@ moc_para01,27,35,5	script	Secretary Lime Evenor	4_F_EDEN_OFFICER,{
 					next;
 					mes "[Lime Evenor]";
 					mes "Hopefully you can do great work as an Eden's member.";
-					getitem 22508,1; //Para_Team_Mark_
+					getitem Para_Team_Mark_,1;
 					next;
 					break;
 				case 2:
