@@ -1934,19 +1934,25 @@ void clif_parse_moonlight_attendance_collect(int32 fd, map_session_data* sd);
 // ── Ce que le client annonce (CZ 0x0F24) ─────────────────────────────────────
 //
 // Le client annonce, par un masque, tout ce qu'il sait lire. Seul moonclient parle
-// au serveur, et il sait tout lire : le serveur n'en retient qu'un bit, un
-// ABONNEMENT que le joueur allume ou éteint. La valeur est celle du fil, partagée
-// avec `kUiCapMvpTracker` côté client ; les autres bits du masque sont ignorés.
+// au serveur : le serveur ne retient que les bits ci-dessous. Leur valeur est celle
+// du fil, partagée avec les `kUiCap…` du client ; les autres bits sont ignorés.
 enum e_moonlight_ui_cap : uint32 {
 	// Le carnet de chasse MVP est allumé : les observations du groupe lui sont
 	// diffusées. Éteint, le serveur cesse de lui en envoyer ; ses kills continuent
 	// d'alimenter le groupe.
 	MOONLIGHT_UI_MVP_TRACKER = 0x00000004,
+	// Ce client sait lire les délais de réutilisation des items (ZC 0x0FA0). Un
+	// client plus ancien perdrait sa session sur cet opcode.
+	MOONLIGHT_UI_ITEM_DELAYS = 0x08000000,
 };
 
 // [Stingor] Le rappel de fair-play en guerre de guilde (ZC 0x0F6A), à une
 // session vérifiée. Faux pour une session qui ne l'est pas.
 bool clif_moonlight_fair_play(map_session_data& sd, const char* tool_name);
+
+// [Stingor] Tous les délais de réutilisation d'items en cours (ZC 0x0FA0), à une
+// session vérifiée qui sait les lire.
+void clif_moonlight_item_delays(map_session_data& sd);
 
 // [Stingor] Les réglages du serveur utiles au client (ZC 0x0F38), à une session
 // vérifiée, ou à toutes celles en ligne.

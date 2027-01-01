@@ -9547,6 +9547,57 @@ bool clif_moonlight_fair_play(map_session_data& sd, const char* tool_name) {
 	return true;
 }
 
+void clif_moonlight_item_delays(map_session_data& sd) {
+	if (!sd.state.client_verified || !(sd.moonclient_ui_caps & MOONLIGHT_UI_ITEM_DELAYS))
+		return;
+	const int32 fd = sd.fd;
+	if (!session_isActive(fd))
+		return;
+
+	const t_tick now = gettick();
+	std::vector<PACKET_ZC_MOONLIGHT_ITEM_DELAYS_entry> entries;
+	const auto add = [&entries](t_itemid item_id, t_tick remaining_ms, t_tick total_ms) {
+		if (remaining_ms <= 0)
+			return;
+		PACKET_ZC_MOONLIGHT_ITEM_DELAYS_entry entry = {};
+		entry.item_id      = static_cast<uint32>(item_id);
+		entry.remaining_ms = static_cast<uint32>(remaining_ms);
+		entry.total_ms     = static_cast<uint32>(std::max(remaining_ms, total_ms));
+		entries.push_back(entry);
+	};
+
+	// Qui use des items sans condition n'attend jamais : aucun délai à montrer.
+	if (!pc_has_permission(&sd, PC_PERM_ITEM_UNCONDITIONAL)) {
+		for (const auto& delay : sd.item_delay) {
+			if (delay.nameid == 0)
+				continue;
+			const std::shared_ptr<item_data> id = item_db.find(delay.nameid);
+			add(delay.nameid, DIFF_TICK(delay.tick, now), id != nullptr ? id->delay.duration : 0);
+		}
+		for (const auto& [type, item_ids] : item_db.delay_groups()) {
+			const status_change_entry* sce = sd.sc.getSCE(type);
+			if (sce == nullptr)
+				continue;
+			const TimerData* timer = get_timer(sce->timer);
+			if (timer == nullptr)
+				continue;
+			// val1 : l'item dont l'usage a posé le statut (pc_itemcd_check).
+			const std::shared_ptr<item_data> used = item_db.find(static_cast<t_itemid>(sce->val1));
+			for (const t_itemid item_id : item_ids)
+				add(item_id, DIFF_TICK(timer->tick, now), used != nullptr ? used->delay.duration : 0);
+		}
+	}
+
+	const size_t length = sizeof(PACKET_ZC_MOONLIGHT_ITEM_DELAYS) + entries.size() * sizeof(PACKET_ZC_MOONLIGHT_ITEM_DELAYS_entry);
+	WFIFOHEAD(fd, length);
+	PACKET_ZC_MOONLIGHT_ITEM_DELAYS* p = reinterpret_cast<PACKET_ZC_MOONLIGHT_ITEM_DELAYS*>(WFIFOP(fd, 0));
+	p->packetType   = HEADER_ZC_MOONLIGHT_ITEM_DELAYS;
+	p->packetLength = static_cast<int16>(length);
+	for (size_t i = 0; i < entries.size(); i++)
+		p->entries[i] = entries[i];
+	WFIFOSET(fd, length);
+}
+
 // Ce que la zone apprend de l'élément d'un joueur.
 enum e_moonlight_attack_element_send : int32 {
 	// Il a changé : ceux à qui il est caché n'apprennent rien, pas même qu'il a
@@ -9710,8 +9761,8 @@ void clif_parse_moonlight_ui_caps(int32 fd, map_session_data* sd) {
 	if (p->packetLength < static_cast<int16>(sizeof(PACKET_CZ_MOONLIGHT_UI_CAPS)))
 		return;
 
-	// 🔴 SEUL MOONCLIENT PARLE AU SERVEUR, ET IL SAIT TOUT LIRE : le masque n'est
-	// plus lu bit à bit, sauf MOONLIGHT_UI_MVP_TRACKER, un abonnement. Ce qui
+	// 🔴 SEUL MOONCLIENT PARLE AU SERVEUR : du masque, le serveur ne retient que
+	// les bits d'e_moonlight_ui_cap. Ce qui
 	// compte encore, c'est la PREMIÈRE annonce de la session : elle suit l'entrée en
 	// carte, et c'est elle que les envois de départ ci-dessous attendent. Une
 	// annonce suivante ne redit que l'abonnement au carnet, et les services
@@ -9730,7 +9781,7 @@ void clif_parse_moonlight_ui_caps(int32 fd, map_session_data* sd) {
 	if (!sd->state.client_verified) return;
 
 	sd->state.ui_caps_announced = true;
-	sd->moonclient_ui_caps = p->caps & MOONLIGHT_UI_MVP_TRACKER;
+	sd->moonclient_ui_caps = p->caps & (MOONLIGHT_UI_MVP_TRACKER | MOONLIGHT_UI_ITEM_DELAYS);
 
 	if (first) {
 		// Les Flag Graffiti, les maîtres des monstres et des compagnons, l'habit du
@@ -9767,6 +9818,8 @@ void clif_parse_moonlight_ui_caps(int32 fd, map_session_data* sd) {
 		// [Stingor] Les items que ses quêtes demandent : le journal est parti à
 		// l'entrée en carte, avant la vérification.
 		clif_moonlight_quest_items_all(*sd, false);
+		// [Stingor] Les délais d'items encore en cours depuis la session d'avant.
+		clif_moonlight_item_delays(*sd);
 	}
 
 	// [Stingor] Les services survivors (classement, présence en arène, coop)

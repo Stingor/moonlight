@@ -3596,6 +3596,9 @@ private:
 
 	std::unordered_map<t_itemid, s_pricevalue> hasPriceValue;
 
+	// [Stingor] Les items que bloque chaque statut de délai (Delay: Status).
+	std::unordered_map<sc_type, std::vector<t_itemid>> delayGroups;
+
 public:
 	ItemDatabase() : TypesafeCachedYamlDatabase("ITEM_DB", 3, 1) {
 
@@ -3609,6 +3612,10 @@ public:
 
 		this->nameToItemDataMap.clear();
 		this->aegisNameToItemDataMap.clear();
+		this->delayGroups.clear();
+	}
+	const std::unordered_map<sc_type, std::vector<t_itemid>>& delay_groups() const{
+		return this->delayGroups;
 	}
 
 	// Additional

@@ -789,9 +789,8 @@ public:
 	t_tick moonclient_stylelasttime = 0;
 
 	// [Stingor] Les bits de CZ_MOONLIGHT_UI_CAPS (0x0F24) que le serveur retient :
-	// le seul MOONLIGHT_UI_MVP_TRACKER, un abonnement que le joueur allume ou éteint.
-	// Le client annonce aussi tout ce qu'il sait lire, mais seul moonclient parle
-	// au serveur, et il sait tout lire : ces bits-là ne se gardent pas.
+	// les seuls bits d'e_moonlight_ui_cap.
+	// Le client en annonce d'autres, que rien ne lit ici : ils ne se gardent pas.
 	//
 	// 🔴 État de SESSION, jamais persisté : le client réannonce quand le joueur
 	// change d'avis.

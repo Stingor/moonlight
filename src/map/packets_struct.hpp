@@ -10595,12 +10595,38 @@ struct PACKET_ZC_MOONLIGHT_MINIGAME_IMPORTED {
 } __attribute__((packed));
 DEFINE_PACKET_HEADER(ZC_MOONLIGHT_MINIGAME_IMPORTED, 0x0f9f);
 
+// ── [Stingor] LES DÉLAIS DE RÉUTILISATION DES ITEMS (ZC 0x0FA0) ─────────────
+//
+// Tous les items que ce joueur ne peut pas réutiliser encore (nœud Delay
+// d'item_db). Un délai porté par un statut partagé bloque tous les items qui le
+// nomment : chacun a son entrée.
+//
+// 🔴 LA LISTE EST ENTIÈRE : elle REMPLACE celle que le client tenait, et un
+// paquet sans entrée les lève tous. Part après un usage qui pose un délai, à la
+// première annonce de la session et au rechargement d'item_db. Une échéance ne
+// se dit pas : le client la compte.
+//
+// 🔴 NE PART QU'À QUI ANNONCE MOONLIGHT_UI_ITEM_DELAYS.
+//
+// Layout : [type:2][len:2], puis { item_id:4, remaining_ms:4, total_ms:4 }
+struct PACKET_ZC_MOONLIGHT_ITEM_DELAYS_entry {
+	uint32 item_id;
+	uint32 remaining_ms;
+	uint32 total_ms;
+} __attribute__((packed));
+struct PACKET_ZC_MOONLIGHT_ITEM_DELAYS {
+	int16 packetType;
+	int16 packetLength;
+	PACKET_ZC_MOONLIGHT_ITEM_DELAYS_entry entries[];
+} __attribute__((packed));
+DEFINE_PACKET_HEADER(ZC_MOONLIGHT_ITEM_DELAYS, 0x0fa0);
+
 // NOTE: there is no ZC_MOONLIGHT_MAP packet. The client reads the
 // current map name from the standard 0x0091 ZC_NPCACK_MAPMOVE packet instead.
 // Historique : les anciens opcodes 0x0BFx/0x0C2x partageaient des entrées du
 // client Ragexe (longueurs fixes) et pouvaient désync le flux. Tous migrés dans
 // la zone sûre 0x0F00+ (2026-07-03). Le prochain opcode libre se lit
-// dans ce fichier (0x0FA0 au 2026-12-24).
+// dans ce fichier (0x0FA1 au 2027-01-01).
 
 #if !defined(sun) && (!defined(__NETBSD__) || __NetBSD_Version__ >= 600000000) // NetBSD 5 and Solaris don't like pragma pack but accept the packed attribute
 #pragma pack(pop)

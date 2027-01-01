@@ -1380,6 +1380,13 @@ void ItemDatabase::loadingFinished(){
 		script_set_constant(item->name.c_str(), (int64)item->nameid, false, false);
 	}
 
+	// [Stingor] Un statut de délai partagé bloque tous les items qui le nomment.
+	this->delayGroups.clear();
+	for( const auto& [nameid, item] : *this ){
+		if( item->delay.duration > 0 && item->delay.sc > SC_NONE && item->delay.sc < SC_MAX )
+			this->delayGroups[item->delay.sc].push_back( nameid );
+	}
+
 	TypesafeCachedYamlDatabase::loadingFinished();
 	hasPriceValue.clear();
 }
@@ -5170,6 +5177,7 @@ void itemdb_reload(void) {
 		pc_check_available_item(sd, ITMCHK_ALL); // Check for invalid(ated) items.
 		pc_load_combo(sd); // Check to see if new combos are available
 		status_calc_pc(sd, SCO_FORCE); // 
+		clif_moonlight_item_delays( *sd ); // [Stingor]
 	}
 	mapit_free(iter);
 }
