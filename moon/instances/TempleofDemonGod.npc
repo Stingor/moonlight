@@ -17,6 +17,33 @@ moro_cav,41,73,4	script	Guardian Nidhogg#epeom01	4_F_NYDHOG,{
 		cutin "ep14_nyd01.bmp",2;
 		close3;
 	}
+	.@md_name$ = "Temple of the Demon God";
+	.@quest_state = checkquest(7593,HUNTING);
+	// Entrance already open: any party member on the quest can enter from here, as through the tree.
+	if ((.@quest_state == 0 || .@quest_state == 1) && instance_live_info(ILI_NAME,instance_id(IM_PARTY)) == .@md_name$) {
+		mes "[Nidhogg]";
+		mes "The entrance is open for your party.";
+		mes "I can guide you inside, or you can go through the tree right beside me.";
+		cutin "ep14_nyd04.bmp",2;
+		next;
+		if (select( "Enter now.", "Do not enter." ) == 2) {
+			mes "[Nidhogg]";
+			mes "Okay.";
+			mes "I understand if you need time.";
+			mes "Take your time. I can wait as long as you want me to.";
+			close3;
+		}
+		if (instance_enter(.@md_name$) != IE_OK) {
+			mes "[Nidhogg]";
+			mes "The flow of mana is unstable, I can't let you through at the moment.";
+			mes "Please try again in a little while.";
+			cutin "ep14_nyd01.bmp",2;
+			close3;
+		}
+		cutin "",255;
+		mapannounce "moro_cav", "" + strcharinfo(0) + " of the party " + getpartyname( getcharid(1) ) + ", is entering " + .@md_name$ + ".",bc_map;
+		end;
+	}
 	if (is_party_leader() == false) {
 		mes "[Nidhogg]";
 		mes "Only party leaders can control access to the Temple of the Demon God.";
@@ -60,17 +87,20 @@ moro_cav,41,73,4	script	Guardian Nidhogg#epeom01	4_F_NYDHOG,{
 			cutin "ep14_nyd04.bmp",2;
 			close3;
 		}
-		if (instance_create("Temple of the Demon God") < 1) {	// todo, custom text
-			mes "Party Name: " + getpartyname(.@party_id);
+		.@created = instance_create(.@md_name$);
+		if (.@created < 1) {
+			mes "Party Name: " + getpartyname( getcharid(1) );
 			mes "Party Leader: " + strcharinfo(0);
-			mes "^0000ff" + .@md_name$ + " ^000000 - Reservation Failed.";
-			close;
+			mes "^0000ff" + .@md_name$ + "^000000 - Reservation Failed.";
+			if (.@created == -3)
+				mes "Your party already has an active instance.";
+			close3;
 		}
 		if (isbegin_quest(7596) == 1)
 			erasequest 7596;
 		mes "[Nidhogg]";
 		mes "Just wait a while, and the entrance will open.";
-		mes "Enter through the tree.";
+		mes "Enter through the tree, or talk to me again.";
 		mes "Don't be scared, even though it's not an ordinary tree.";
 		cutin "ep14_nyd04.bmp",2;
 		close3;
