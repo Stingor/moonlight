@@ -6115,7 +6115,6 @@ OnInit:
 	questinfo QTYPE_QUEST,QMARK_YELLOW,"isbegin_quest(17018) == 1";
 	questinfo QTYPE_QUEST,QMARK_YELLOW,"checkquest(17034,HUNTING) == 2 && countitem(25666) >= 10";
 	questinfo QTYPE_QUEST,QMARK_YELLOW,"isbegin_quest(17032) == 2 && isbegin_quest(17033) == 0";
-	questinfo QTYPE_QUEST,QMARK_YELLOW,"isbegin_quest(17032) == 2 && isbegin_quest(17033) == 0";
 	questinfo QTYPE_DAILYQUEST,QMARK_YELLOW,"isbegin_quest(17033) == 2 && checkquest(17035,PLAYTIME) == -1 && checkquest(17034,HUNTING) == -1";
 	questinfo QTYPE_DAILYQUEST,QMARK_YELLOW,"isbegin_quest(17033) == 2 && checkquest(17035,PLAYTIME) == 2 && checkquest(17034,HUNTING) == -1";
 	end;

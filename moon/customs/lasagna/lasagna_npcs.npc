@@ -2538,7 +2538,7 @@ lasa_fild01,353,370,5	script	Shepherd#dorcon	4_DR_KID_01,{
 		close;
 	}
 OnInit:
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14546) && !isbegin_quest(14592) && BaseLevel >= 6 && BaseLevel <= 9" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14546) && (checkquest(14592,PLAYTIME) == -1 || checkquest(14592,PLAYTIME) == 2) && BaseLevel >= 6 && BaseLevel <= 9" );
 	end;
 }
 
@@ -2685,7 +2685,7 @@ lasa_fild02,102,372,5	script	Florin#dorcon	4_DR_F_01,{
 	}
 
 OnInit:
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14588) && !isbegin_quest(14592) && BaseLevel >= 10 && BaseLevel <= 13" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14588) && (checkquest(14592,PLAYTIME) == -1 || checkquest(14592,PLAYTIME) == 2) && BaseLevel >= 10 && BaseLevel <= 13" );
 	end;
 }
 
@@ -2827,7 +2827,7 @@ lasa_fild02,177,241,5	script	Prok#dorcon	4_DR_M_02,{
 	}
 
 OnInit:
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14589) && !isbegin_quest(14592) && (BaseLevel == 14 || BaseLevel == 15)" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14589) && (checkquest(14592,PLAYTIME) == -1 || checkquest(14592,PLAYTIME) == 2) && (BaseLevel == 14 || BaseLevel == 15)" );
 	end;
 }
 
@@ -2953,7 +2953,7 @@ lasa_fild02,326,170,5	script	Fisher#dorcon	4_CAT_ADV2,{
 	}
 
 OnInit:
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14590) && !isbegin_quest(14592) && BaseLevel >= 16 && BaseLevel <= 19" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14590) && (checkquest(14592,PLAYTIME) == -1 || checkquest(14592,PLAYTIME) == 2) && BaseLevel >= 16 && BaseLevel <= 19" );
 	end;
 }
 
@@ -3140,7 +3140,7 @@ lasa_fild02,331,251,5	script	Sleepy meow#dorcon	4_CAT_REST,{
 	}
 
 OnInit:
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14591) && !isbegin_quest(14592) && BaseLevel == 20" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "!isbegin_quest(14591) && (checkquest(14592,PLAYTIME) == -1 || checkquest(14592,PLAYTIME) == 2) && BaseLevel == 20" );
 	end;
 }
 
@@ -3634,7 +3634,7 @@ lasagna,222,187,3	script	Chef#dorcon	4_CAT_CHEF,{
 
 OnInit:
 	questinfo( QTYPE_QUEST, QMARK_YELLOW,
-		"BaseLevel >= 6 && BaseLevel <= 19 && !isbegin_quest(14546) && !isbegin_quest(14592) && !isbegin_quest(14588) && !isbegin_quest(14589) && !isbegin_quest(14590)" );
+		"BaseLevel >= 6 && BaseLevel <= 19 && !isbegin_quest(14546) && (checkquest(14592,PLAYTIME) == -1 || checkquest(14592,PLAYTIME) == 2) && !isbegin_quest(14588) && !isbegin_quest(14589) && !isbegin_quest(14590)" );
 	end;
 }
 
