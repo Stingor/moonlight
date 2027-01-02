@@ -51071,7 +51071,7 @@ Body:
         Rate: 251
       - Item: Oridecon
         Rate: 101
-      - Item: Old_Fuel
+      - Item: OldTank
         Rate: 101
   - Id: 3154
     AegisName: RECON_ROBOT

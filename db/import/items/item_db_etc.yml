@@ -5712,7 +5712,7 @@ Body:
     Buy: 10
     Weight: 1000
   - Id: 6962
-    AegisName: Old_Fuel
+    AegisName: OldTank
     Name: Old Fuel
     Buy: 10
     Weight: 100

@@ -1074,13 +1074,13 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 			.@item_id = .@id[1];
 			break;
 		}
-		if (countitem(6961) < 10 || countitem(6962) < 5) {
+		if (countitem(6961) < 10 || countitem(OldTank) < 5) {
 			mes "[PLUTO_09]";
-			mes "I have already talked about the production equipment needs ^0000ff10 " + getitemname(6961) + " and 5 " + getitemname(6962) + "^000000, you don't have enough.";
+			mes "I have already talked about the production equipment needs 10 " + mesitemcell(Huge_Metal_Scrap) + " and 5 " + mesitemcell(OldTank) + ", you don't have enough.";
 			close;
 		}
 		specialeffect EF_SPELLBREAKER;
-		delitem 6962,5;// OldTank
+		delitem OldTank,5;
 		delitem 6961,10;// LargeScrap
 		getitem .@item_id,1;
 		mes "[PLUTO_09]";
@@ -1088,12 +1088,12 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 		close;
 	case 3:
 		while(1) {
-			if (countitem(6962) < 5)
+			if (countitem(OldTank) < 5)
 				.@string$ = "^aaaaaaInsufficient fuel for making design drawings.^000000";
 			else
 				.@string$ = "Production design (^ff0000 success rate 30%^000000)";
 			mes "[PLUTO_09]";
-			mes "If you give me 5 " + getitemname(6962) + ", I can do the production of design drawings look!";
+			mes "If you give me 5 " + mesitemcell(OldTank) + ", I can do the production of design drawings look!";
 			mes "----------";
 			mes "^0000ffLittle dinosaur running around on the screen.^000000";
 			next;
@@ -1139,11 +1139,11 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 				else
 					.@en_name = 7054;	// Brigan
 			}
-			if (countitem(6962) < 5)
+			if (countitem(OldTank) < 5)
 				mes "^0000ffThe picture shows the dinosaur silently looking at the empty bowl, it may be an error message when the material is insufficient!^000000";
 			else {
 				specialeffect EF_SPELLBREAKER;
-				delitem 6962,5;// OldTank
+				delitem OldTank,5;
 				getitem .@en_name,1;
 				mes "[PLUTO_09]";
 				if (.@fail)
@@ -1190,9 +1190,9 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 		setquest 12368;	// Operate the old robot
 		close;
 	case 1:
-		if (countitem(6962) < 1) {
+		if (countitem(OldTank) < 1) {
 			mes "[MARS_01]";
-			mes "If you find 1 " + getitemname(6962) + ", please insert the fuel into the mouth of the bottom of the screen, so you can lift the hibernation mode.";
+			mes "If you find 1 " + mesitemcell(OldTank) + ", please insert the fuel into the mouth of the bottom of the screen, so you can lift the hibernation mode.";
 			close;
 		}
 		mes "Maybe we ran out of power when we went looking for fuel. should we put in the fuel?";
@@ -1221,7 +1221,7 @@ verus04,165,217,4	script	MARS_01#pa0829	4_SCR_MT_ROBOTS,{
 		mes "[MARS_01]";
 		mes "" + strcharinfo(0) + ",";
 		mes "Hello! The fuel has been fully charged.";
-		delitem 6962,1;// OldTank
+		delitem OldTank,1;
 		completequest 12368;
 		close;
 	case 2:

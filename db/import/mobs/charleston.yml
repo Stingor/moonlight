@@ -102,7 +102,7 @@ Body:
         Rate: 400
       - Item: Huge_Metal_Scrap
         Rate: 50
-      - Item: Old_Fuel
+      - Item: OldTank
         Rate: 50
       - Item: Step_Card
         Rate: 1
@@ -146,7 +146,7 @@ Body:
         Rate: 500
       - Item: Huge_Metal_Scrap
         Rate: 50
-      - Item: Old_Fuel
+      - Item: OldTank
         Rate: 50
       - Item: Rock_Step_Card
         Rate: 1
