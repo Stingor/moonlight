@@ -3122,3 +3122,4 @@ ggpro,28,35,6	duplicate(warp_agent)	Warp Agent::warpa_ggpro	4_F_01
 wolfvill,156,116,3	duplicate(warp_agent)	Warp Agent::warpa_wolfvill	4_F_01
 icecastle,30,121,1	duplicate(warp_agent)	Warp Agent::warpa_icecastle	4_F_01
 jor_mbase,213,192,3	duplicate(warp_agent)	Warp Agent::warpa_lunaforma	4_F_01
+moc_para01,38,22,3	duplicate(warp_agent)	Warp Agent::warpa_eden	4_F_01
