@@ -32,13 +32,15 @@ ne changent rien pour les joueurs.
      `map_conf.txt` : ce sont les adresses annoncées aux joueurs.
 4. **Contrôler** : un client actuel, en clair, entre en jeu ; l'IP vue par le
    serveur est celle du joueur et non 127.0.0.1.
-5. **Publier le client** avec `tls: true` sous le serveur, dans `moonclient.yml`.
+5. **Publier le client** : il se connecte en TLS sans réglage. Un serveur sans
+   relais demande `tls: false` dans `moonclient.yml`.
 6. **Plus tard**, quand tous les clients ont suivi, fermer le clair (voir
    `haproxy.cfg`).
 
 Retour en arrière : `./start stop relais`, `sudo systemctl disable haproxy`,
-retirer les réglages de l'étape 3, `./start restart tout`. Si le client `tls: true` est déjà publié, le retirer d'abord : il ne
-se rabat pas sur le clair.
+retirer les réglages de l'étape 3, `./start restart tout`. ⚠ Plus possible
+une fois le client TLS publié : il ne se rabat pas sur le clair, et il faudrait
+d'abord republier le précédent.
 
 ## Certificat
 
