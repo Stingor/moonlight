@@ -27,6 +27,9 @@ seule saisie pour les deux fenêtres. Le reste se retient dans la section
 Une bâtisse de main lancée par un agent (build_main.py) s'affiche ici comme
 celles du panneau, et « Arrêter » l'arrête (agent_build.py). Fermer l'outil, lui,
 la laisse tourner.
+
+« Resynchroniser les tables » régénère depuis la base du serveur les tables YAML
+du client (item_db.yml, mob_db.yml…), dans le dépôt moonclient (sync_steps).
 """
 import json
 import os
@@ -74,6 +77,39 @@ TEST_SERVER = "test"
 LAUNCH_PATCHES = (("patch", "Avec patch"), ("no_patch", "Sans patch"))
 DEFAULT_LAUNCH_PATCH = "patch"
 NO_PATCH = "no_patch"
+
+# Les tables YAML du client, et les convertisseurs qui les tirent du SEUL dépôt
+# serveur. Ceux qui lisent aussi les archives du client, et navigation.py, qui
+# demande une génération de navigenerator.bat, n'en sont pas.
+TABLES_DIR = os.path.join("dist", "data", "yaml_files")
+CONVERTERS_DIR = os.path.join("scripts", "yaml_tables")
+SERVER_SCRIPTS_CONF = os.path.join("moon", "scripts_moon.conf")
+SERVER_ARGS = ("--serveur", "{server}")
+# L'ordre compte : server_db.py écrit l'item_db.yml que lit navi_scrolls.py, et
+# quest_cooldowns.py marque le quests.yml avant quest_atlas.py.
+SYNC_CONVERTERS = (
+    # (script, arguments) ; {server} et {tables} : les deux dossiers
+    ("server_db.py", SERVER_ARGS + ("--sortie", "{tables}")),
+    ("navi_scrolls.py", ("--item-db", "{tables}/item_db.yml", "--navigation", "{tables}/navigation.yml",
+                         "--sortie", "{tables}/navi_scrolls.yml")),
+    ("item_groups.py", SERVER_ARGS + ("--sortie", "{tables}/item_groups.yml")),
+    ("item_properties.py", SERVER_ARGS + ("--sortie", "{tables}/item_properties.yml")),
+    ("item_enchant.py", SERVER_ARGS + ("--sortie", "{tables}/item_enchant.yml")),
+    ("item_reform.py", SERVER_ARGS + ("--sortie", "{tables}/item_reform.yml")),
+    ("laphine.py", SERVER_ARGS + ("--sortie", "{tables}/laphine.yml")),
+    ("craft_recipes.py", SERVER_ARGS + ("--sortie", "{tables}/craft_recipes.yml")),
+    ("monster_list.py", SERVER_ARGS + ("--sortie", "{tables}/monster_list.yml")),
+    ("pets.py", SERVER_ARGS + ("--sortie", "{tables}/pets.yml")),
+    ("skill_trees.py", SERVER_ARGS + ("--sortie", "{tables}/skill_trees.yml")),
+    ("reputation.py", SERVER_ARGS + ("--sortie", "{tables}/reputation.yml")),
+    ("warp_agents.py", SERVER_ARGS + ("--sortie", "{tables}/warp_agents.yml")),
+    ("navi_spawn_areas.py", SERVER_ARGS + ("--navigation", "{tables}/navigation.yml",
+                                           "--sortie", "{tables}/navi_spawn_areas.yml")),
+    ("town_info.py", SERVER_ARGS + ("--sortie", "{tables}/town_info.yml")),
+    ("quest_cooldowns.py", SERVER_ARGS + ("--client-yaml", "{tables}/quests.yml", "--appliquer")),
+    ("quest_atlas.py", SERVER_ARGS + ("--sortie", "{tables}/quest_atlas.yml")),
+    ("recommended_guides.py", SERVER_ARGS + ("--sortie", "{tables}/recommended_guides.yml")),
+)
 
 BOOL_OPTIONS = {
     # clé .ini : (défaut, libellé)
@@ -195,6 +231,22 @@ def preset_configuration(presets, kind, name):
     return (table.get(name) or {}).get("configuration") or DEFAULT_CONFIGURATION
 
 
+def sync_steps(repo, server, python):
+    """Les étapes qui régénèrent les tables du client depuis le serveur, puis
+    le relevé de celles qui diffèrent du dernier commit."""
+    tables = os.path.join(repo, TABLES_DIR)
+    steps = []
+    for name, arguments in SYNC_CONVERTERS:
+        filled = tuple(os.path.normpath(a.format(server=server, tables=tables)) if "{" in a else a
+                       for a in arguments)
+        steps.append(Step(name.removesuffix(".py"),
+                          (python, os.path.join(repo, CONVERTERS_DIR, name)) + filled, repo))
+    steps.append(Step("Tables à engager",
+                      ("git", "--no-pager", "diff", "HEAD", "--stat", "--", TABLES_DIR.replace(os.sep, "/")),
+                      repo))
+    return steps
+
+
 class BuildWindow:
     """Page « Build client » (tabs_host.py), construite à sa première apparition."""
 
@@ -304,7 +356,7 @@ class BuildWindow:
         self.stop_btn.pack(side="left", padx=4)
         self.tool_btns = [
             ttk.Button(actions, text="Symboles archivés", command=self._list_symbols),
-            ttk.Button(actions, text="Vérifier les tables générées", command=self._verify_tables),
+            ttk.Button(actions, text="Resynchroniser les tables", command=self._sync_tables),
             ttk.Button(actions, text="Miroir (à blanc)", command=lambda: self._mirror(False)),
             ttk.Button(actions, text="Publier le miroir…", command=lambda: self._mirror(True)),
         ]
@@ -487,10 +539,13 @@ class BuildWindow:
                 f"Le client ne doit pas y tourner pendant le dépôt.\nLancer ?",
                 parent=self.win, icon="question"):
             return
-        self._queue = steps
+        self._start_chain(steps, "chaîne")
+
+    def _start_chain(self, steps, title):
+        self._queue = list(steps)
         self._results = []
         self._chain_started = time.monotonic()
-        self._write(f"══ {datetime.now():%H:%M:%S}  chaîne : "
+        self._write(f"══ {datetime.now():%H:%M:%S}  {title} : "
                     + " → ".join(s.label for s in steps), "step")
         self._next_step()
 
@@ -615,11 +670,23 @@ class BuildWindow:
         self._run_single(Step("Symboles archivés",
                               (python, os.path.join(repo, "scripts", "archive_symbols.py"), "--lister"), repo))
 
-    def _verify_tables(self):
-        python = self.paths["python"].get().strip() or "python"
+    def _sync_tables(self):
+        """Régénère les tables du client depuis la base du serveur. Elles
+        s'écrivent dans le dépôt moonclient ; l'étape « Déposer » les porte
+        ensuite dans l'installation."""
+        if self._refuse_if_running():
+            return
         repo = self._repo()
-        self._run_single(Step("Tables générées",
-                              (python, os.path.join(repo, "scripts", "regen_all.py"), "--verifier"), repo))
+        server = self.paths["server"].get().strip()
+        # Un convertisseur lancé sur un autre dossier peut réussir et vider sa
+        # table : on exige ce qui fait de chacun le bon dépôt.
+        for path, what, mark in ((repo, "Dépôt moonclient", CONVERTERS_DIR),
+                                 (server, "Dépôt serveur", SERVER_SCRIPTS_CONF)):
+            if not path or not os.path.exists(os.path.join(path, mark)):
+                self._write(f"{what} introuvable : {path or '(vide)'}", "fail")
+                return
+        python = self.paths["python"].get().strip() or "python"
+        self._start_chain(sync_steps(repo, server, python), "resynchronisation des tables")
 
     def _sync_patch_choice(self):
         """Le serveur test impose « Sans patch » et grise « Avec patch »."""
@@ -729,6 +796,13 @@ def _self_test():
         if sys.platform == "win32":
             assert "linux" not in usable and "windows-jeu" in usable
         assert preset_configuration(p, "build", "windows-debug") == "Debug"
+    steps = sync_steps("R", "S", "py")
+    assert steps[0].argv == ("py", os.path.join("R", CONVERTERS_DIR, "server_db.py"), "--serveur", "S",
+                             "--sortie", os.path.join("R", TABLES_DIR)), steps[0]
+    order = [name for name, _arguments in SYNC_CONVERTERS]
+    assert order.index("server_db.py") < order.index("navi_scrolls.py")
+    assert order.index("quest_cooldowns.py") < order.index("quest_atlas.py")
+    assert not any("{" in a for s in steps for a in s.argv), "un dossier non rempli"
     assert classify("x.cpp(3): error C2065: 'y'", "out") == "fail"
     assert classify("x.cpp(3): warning C4100: 'y'", "out") == "warn"
     assert classify("  moonclient.vcxproj -> x.exe", "out") == "out"
