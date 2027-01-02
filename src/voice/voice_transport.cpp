@@ -1,5 +1,7 @@
 #include "voice_transport.hpp"
 
+#include "../common/proxy_header.hpp"
+
 #include <algorithm>
 #include <chrono>
 #include <system_error>
@@ -262,14 +264,47 @@ void App::accept_loop() {
     }
 }
 
+bool App::read_proxy_header(void* conn, SOCKET s) {
+    sockaddr_in peer{};
+    socklen_t peer_size = sizeof(peer);
+    if (getpeername(s, reinterpret_cast<sockaddr*>(&peer), &peer_size) != 0)
+        return false;
+    if (!proxy_header::is_trusted_peer(ntohl(peer.sin_addr.s_addr)))
+        return true;
+
+    // Une trame vocale commence par RAW_MAGIC : le premier octet suffit a trancher.
+    uint8_t first = 0;
+    if (::recv(s, reinterpret_cast<char*>(&first), 1, MSG_PEEK) != 1)
+        return false;
+    if (first != proxy_header::SIGNATURE[0])
+        return true;
+
+    uint8_t bytes[proxy_header::FIXED_SIZE + proxy_header::MAX_BODY_SIZE] = {};
+    if (!recv_all(s, bytes, proxy_header::FIXED_SIZE))
+        return false;
+    const size_t body = read_u16_be(bytes + proxy_header::FIXED_SIZE - sizeof(uint16_t));
+    if (body > proxy_header::MAX_BODY_SIZE || !recv_all(s, bytes + proxy_header::FIXED_SIZE, body))
+        return false;
+
+    const proxy_header::s_parsed parsed = proxy_header::parse(bytes, proxy_header::FIXED_SIZE + body);
+    if (parsed.result == proxy_header::e_result::ADDRESS) {
+        sockaddr_in player{};
+        player.sin_addr.s_addr = htonl(parsed.source_ip);
+        set_address_cb_(conn, sockaddr_to_ip(player));
+        return true;
+    }
+    return parsed.result == proxy_header::e_result::LOCAL;
+}
+
 void App::client_loop(void* conn) {
     int close_code = 1006;
+    SOCKET s = socket_cb_ ? socket_cb_(conn) : INVALID_SOCKET;
+    const bool usable = s == INVALID_SOCKET || !trust_local_proxy_ || read_proxy_header(conn, s);
     if (open_cb_)
         open_cb_(conn);
 
-    SOCKET s = socket_cb_ ? socket_cb_(conn) : INVALID_SOCKET;
     bool first_frame = true;
-    while (running_.load() && s != INVALID_SOCKET) {
+    while (usable && running_.load() && s != INVALID_SOCKET) {
         uint8_t header[8] = {};
         if (!recv_all(s, header, sizeof(header)))
             break;

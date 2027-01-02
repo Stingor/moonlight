@@ -2,6 +2,7 @@
 // For more information, see LICENCE in the main folder
 
 #include "socket.hpp"
+#include "proxy_header.hpp"
 
 #include <cstdlib>
 
@@ -277,6 +278,10 @@ static int32 create_session(int32 fd, RecvFunc func_recv, SendFunc func_send, Pa
 #ifndef MINICORE
 	int32 ip_rules = 1;
 	static int32 connect_check(uint32 ip);
+	// [Stingor] Un relais TLS local annonce-t-il l'adresse des joueurs ? Voir proxy_header.hpp.
+	static bool proxy_protocol = false;
+	static int32 proxy_pending_recv( int32 fd );
+	static int32 proxy_pending_parse( int32 fd );
 #endif
 
 const char* error_msg(void)
@@ -472,7 +477,8 @@ void flush_fifos(void)
 /*======================================
  *	CORE : Connection functions
  *--------------------------------------*/
-int32 connect_client(int32 listen_fd)
+/// @param behind_proxy: un pair local peut annoncer l'adresse du joueur
+static int32 accept_client( int32 listen_fd, bool behind_proxy )
 {
 	int32 fd;
 	struct sockaddr_in client_address;
@@ -502,7 +508,9 @@ int32 connect_client(int32 listen_fd)
 	set_nonblocking(fd, 1);
 
 #ifndef MINICORE
-	if( ip_rules && !connect_check(ntohl(client_address.sin_addr.s_addr)) ) {
+	const bool awaits_header = behind_proxy && proxy_header::is_trusted_peer( ntohl( client_address.sin_addr.s_addr ) );
+
+	if( !awaits_header && ip_rules && !connect_check(ntohl(client_address.sin_addr.s_addr)) ) {
 		do_close(fd);
 		return -1;
 	}
@@ -528,7 +536,76 @@ int32 connect_client(int32 listen_fd)
 	create_session(fd, recv_to_fifo, send_from_fifo, default_func_parse);
 	session[fd]->client_addr = ntohl(client_address.sin_addr.s_addr);
 
+#ifndef MINICORE
+	if( awaits_header ){
+		session[fd]->func_recv = proxy_pending_recv;
+		session[fd]->func_parse = proxy_pending_parse;
+	}
+#endif
+
 	return fd;
+}
+
+int32 connect_client( int32 listen_fd ){
+	return accept_client( listen_fd, false );
+}
+
+#ifndef MINICORE
+/// [Stingor] Ferme ce que le relais laisse en plan, tant que l'en-tête n'est pas lu.
+static int32 proxy_pending_parse( int32 fd ){
+	if( session[fd]->flag.eof ){
+		do_close( fd );
+	}
+	return 0;
+}
+
+/// [Stingor] Lit l'adresse du joueur en tête de connexion, puis rend la session au
+/// serveur. Les règles d'IP passent ici : à l'accueil, l'adresse était celle du relais.
+static int32 proxy_pending_recv( int32 fd ){
+	recv_to_fifo( fd );
+
+	if( !session_isActive( fd ) || RFIFOREST( fd ) == 0 ){
+		return 0;
+	}
+
+	const proxy_header::s_parsed parsed = proxy_header::parse( RFIFOP( fd, 0 ), RFIFOREST( fd ) );
+
+	switch( parsed.result ){
+		case proxy_header::e_result::INCOMPLETE:
+			return 0;
+		case proxy_header::e_result::INVALID:
+			ShowWarning( "proxy_pending_recv: unreadable PROXY header, closing connection #%d.\n", fd );
+			set_eof( fd );
+			return 0;
+		case proxy_header::e_result::ADDRESS:
+			session[fd]->client_addr = parsed.source_ip;
+			break;
+		case proxy_header::e_result::LOCAL:
+		case proxy_header::e_result::ABSENT:
+			break;
+	}
+
+	if( ip_rules && !connect_check( session[fd]->client_addr ) ){
+		set_eof( fd );
+		return 0;
+	}
+
+	if( parsed.size > 0 ){
+		RFIFOSKIP( fd, parsed.size );
+	}
+	session[fd]->func_recv = recv_to_fifo;
+	session[fd]->func_parse = default_func_parse;
+	return 0;
+}
+#endif
+
+/// [Stingor] Accueil des ports de jeu. Le canal d'administration garde connect_client.
+static int32 connect_game_client( int32 listen_fd ){
+#ifndef MINICORE
+	return accept_client( listen_fd, proxy_protocol );
+#else
+	return connect_client( listen_fd );
+#endif
 }
 
 int32 make_listen_bind(uint32 ip, uint16 port)
@@ -592,7 +669,7 @@ int32 make_listen_bind(uint32 ip, uint16 port)
 
 	if(fd_max <= fd) fd_max = fd + 1;
 
-	create_session(fd, connect_client, null_send, null_parse);
+	create_session(fd, connect_game_client, null_send, null_parse);
 	session[fd]->client_addr = 0; // just listens
 	session[fd]->rdata_tick = 0; // disable timeouts on this socket
 	session[fd]->wdata_tick = 0;
@@ -1321,6 +1398,8 @@ int32 socket_config_read(const char* cfgName)
 #ifndef MINICORE
 		else if (!strcmpi(w1, "enable_ip_rules")) {
 			ip_rules = config_switch(w2);
+		} else if (!strcmpi(w1, "proxy_protocol")) {
+			proxy_protocol = config_switch(w2) != 0;
 		} else if (!strcmpi(w1, "order")) {
 			if (!strcmpi(w2, "deny,allow"))
 				access_order = ACO_DENY_ALLOW;

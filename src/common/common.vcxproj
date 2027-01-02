@@ -37,6 +37,7 @@
     <ClInclude Include="nullpo.hpp" />
     <ClInclude Include="packets.hpp" />
     <ClInclude Include="random.hpp" />
+    <ClInclude Include="proxy_header.hpp" />
     <ClInclude Include="showmsg.hpp" />
     <ClInclude Include="socket.hpp" />
     <ClInclude Include="sql.hpp" />

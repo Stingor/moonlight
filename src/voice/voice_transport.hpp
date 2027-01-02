@@ -67,6 +67,8 @@ public:
 
     UserData* getUserData() { return &user_data_; }
     std::string_view getRemoteAddressAsText() const { return remote_ip_; }
+    // Avant l'appel d'ouverture seulement : aucun autre fil ne lit encore l'adresse.
+    void setRemoteAddress(std::string ip) { remote_ip_ = std::move(ip); }
     unsigned int getBufferedAmount() const {
         const size_t bytes = queued_bytes_.load();
         return bytes > 0xFFFFFFFFu ? 0xFFFFFFFFu : static_cast<unsigned int>(bytes);
@@ -128,7 +130,14 @@ public:
         delete_cb_ = [](void* conn) { delete static_cast<Conn*>(conn); };
         socket_cb_ = [](void* conn) { return static_cast<Conn*>(conn)->socket(); };
         close_conn_cb_ = [](void* conn) { static_cast<Conn*>(conn)->close_socket(); };
+        set_address_cb_ = [](void* conn, std::string ip) { static_cast<Conn*>(conn)->setRemoteAddress(std::move(ip)); };
         make_conn_cb_ = [](SOCKET s, std::string ip) -> void* { return new Conn(s, std::move(ip)); };
+        return *this;
+    }
+
+    // Un relais TLS local annonce-t-il l'adresse des joueurs ? Voir common/proxy_header.hpp.
+    App& trust_local_proxy(bool trusted) {
+        trust_local_proxy_ = trusted;
         return *this;
     }
 
@@ -139,6 +148,8 @@ public:
 private:
     void accept_loop();
     void client_loop(void* conn);
+    // Lit l'en-tete du relais, s'il y en a un. Faux : la connexion est a fermer.
+    bool read_proxy_header(void* conn, SOCKET s);
 
     SOCKET listen_socket_ = INVALID_SOCKET;
     std::atomic<bool> running_{false};
@@ -155,6 +166,8 @@ private:
     uint32_t max_payload_ = 1024 * 1024;
     std::function<void*(SOCKET, std::string)> make_conn_cb_;
     std::function<SOCKET(void*)> socket_cb_;
+    std::function<void(void*, std::string)> set_address_cb_;
+    bool trust_local_proxy_ = false;
     std::function<void(void*)> open_cb_;
     std::function<void(void*, std::string_view, OpCode)> message_cb_;
     std::function<void(void*, int, std::string_view)> close_cb_;

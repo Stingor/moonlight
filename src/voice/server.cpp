@@ -44,6 +44,10 @@ using json = nlohmann::json;
 // ── Config ────────────────────────────────────────────────────────────────────
 struct SrvConfig {
 	std::string voice_ip = "0.0.0.0";
+	// [Stingor] L'adresse du TCP seul, quand un relais TLS local le sert ; vide : voice_ip.
+	// L'UDP, lui, ne passe pas par le relais et reste sur voice_ip.
+	std::string voice_tcp_ip;
+	bool        voice_proxy_protocol = false;
 	int         voice_port = 7000;
 	std::string voice_api_ip = "127.0.0.1";
 	int         voice_api_port = 7001;
@@ -146,6 +150,11 @@ static void load_voice_conf(const char* path) {
 
 	int n = parse_kv_file(path, [](const std::string& key, const std::string& val) -> bool {
 		if (key == "voice_ip") { if (!val.empty()) g_cfg.voice_ip = val; return true; }
+		if (key == "voice_tcp_ip") { g_cfg.voice_tcp_ip = val; return true; }
+		if (key == "voice_proxy_protocol") {
+			if (!val.empty()) g_cfg.voice_proxy_protocol = (std::stoi(val) != 0);
+			return true;
+		}
 		else if (key == "voice_port") { if (!val.empty()) g_cfg.voice_port = std::stoi(val); return true; }
 		else if (key == "voice_api_ip" || key == "voice_api_bind_ip") {
 			if (!val.empty()) g_cfg.voice_api_ip = val; return true;
@@ -1482,6 +1491,10 @@ static void set_session_speaking_hat(ClientSession* s, bool speaking) {
 	bool expected = !speaking;
 	if (s->speaking_hat_on.compare_exchange_strong(expected, speaking))
 		send_map_speaking_hat(s->char_id, speaking);
+}
+
+static const std::string& voice_tcp_ip() {
+	return g_cfg.voice_tcp_ip.empty() ? g_cfg.voice_ip : g_cfg.voice_tcp_ip;
 }
 
 static std::string udp_addr_to_ip(const sockaddr_in& addr) {
@@ -3418,7 +3431,7 @@ void run_server() {
 	printf("%s ==========================================%s\n", con::CYAN, con::RESET);
 	printf("\n");
 
-	LOG_STATUS("Raw TCP     %s:%d", g_cfg.voice_ip.c_str(), g_cfg.voice_port);
+	LOG_STATUS("Raw TCP     %s:%d", voice_tcp_ip().c_str(), g_cfg.voice_port);
 	LOG_STATUS("Bridge API  %s:%d  secret=%s",
 		g_cfg.voice_api_ip.c_str(), g_cfg.voice_api_port,
 		g_cfg.voice_bridge_secret.empty() ? "disabled" : "enabled");
@@ -4331,9 +4344,10 @@ if (opCode == VoiceTcp::OpCode::BINARY) {
 	LOG_INFO("(char_id=%d aid=%d sid=%llu ip=%s) disconnected [%s]  [online: %d]",
 			 log_char_id, log_account_id, static_cast<unsigned long long>(log_session_id), log_ip.c_str(), reason, log_online);
 }
-		}).listen(g_cfg.voice_ip.c_str(), g_cfg.voice_port, [](auto* token) {
-			if (token) LOG_STATUS("Listening on %s:%d", g_cfg.voice_ip.c_str(), g_cfg.voice_port);
-			else       LOG_ERROR("Failed to listen on %s:%d", g_cfg.voice_ip.c_str(), g_cfg.voice_port);
+		}).trust_local_proxy(g_cfg.voice_proxy_protocol)
+		.listen(voice_tcp_ip().c_str(), g_cfg.voice_port, [](auto* token) {
+			if (token) LOG_STATUS("Listening on %s:%d", voice_tcp_ip().c_str(), g_cfg.voice_port);
+			else       LOG_ERROR("Failed to listen on %s:%d", voice_tcp_ip().c_str(), g_cfg.voice_port);
 			}).run();
 	stop_voice_udp_receiver();
 	stop_udp_receiver();
