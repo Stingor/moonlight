@@ -12,12 +12,15 @@ L'ordre compte : le serveur d'abord, le client en dernier. Les étapes 1 et 2
 ne changent rien pour les joueurs.
 
 1. **Serveurs bâtis avec la lecture de l'en-tête**, réglages encore éteints.
-2. **Installer HAProxy** (`apt install haproxy`), poser `haproxy.cfg` dans
+2. **Installer HAProxy**, sans le laisser démarrer (`systemctl mask haproxy`,
+   `apt install haproxy`, `systemctl unmask haproxy`, `systemctl disable
+   haproxy`). Fait sur pc-serv le 2027-01-02. Poser `haproxy.cfg` dans
    `/etc/haproxy/`, puis le certificat (voir plus bas). Vérifier sans démarrer :
    `haproxy -c -f /etc/haproxy/haproxy.cfg`. Le laisser arrêté : il ne peut pas
    prendre les ports tant que les serveurs les tiennent.
-3. **Pendant un redémarrage des serveurs**, régler puis relancer, serveurs
-   d'abord, HAProxy ensuite :
+3. **Lors d'une maintenance**, poser les réglages ci-dessous, puis
+   `sudo systemctl enable haproxy` et `./start restart tout`. Une fois activé, le
+   relais fait partie de « tout » et démarre après les serveurs.
    - `conf/import/packet_conf.txt` : `proxy_protocol: yes`
    - `conf/import/login_conf.txt`, `char_conf.txt`, `map_conf.txt` :
      `bind_ip: 127.0.0.1`
@@ -33,8 +36,8 @@ ne changent rien pour les joueurs.
 6. **Plus tard**, quand tous les clients ont suivi, fermer le clair (voir
    `haproxy.cfg`).
 
-Retour en arrière : arrêter HAProxy, retirer les réglages de l'étape 3, relancer
-les serveurs. Si le client `tls: true` est déjà publié, le retirer d'abord : il ne
+Retour en arrière : `./start stop relais`, `sudo systemctl disable haproxy`,
+retirer les réglages de l'étape 3, `./start restart tout`. Si le client `tls: true` est déjà publié, le retirer d'abord : il ne
 se rabat pas sur le clair.
 
 ## Certificat
@@ -49,6 +52,8 @@ d=/etc/letsencrypt/live/moonlight-destiny.fr
 install -d -m 700 /etc/haproxy/certs
 umask 077
 cat "$d/fullchain.pem" "$d/privkey.pem" > /etc/haproxy/certs/moonlight-destiny.pem
+# Sans la clé, lisible de tous : MoonlightAdmin y lit l'échéance.
+install -m 644 "$d/fullchain.pem" /etc/haproxy/moonlight-destiny.crt
 if systemctl is-active --quiet haproxy; then systemctl reload haproxy; fi
 ```
 
@@ -56,6 +61,15 @@ Le lancer une fois à la main pour la première pose. Le rechargement ne coupe p
 les parties : l'ancien processus garde les siennes jusqu'à leur fin.
 
 ⚠ Un certificat expiré empêche TOUS les joueurs d'entrer.
+
+## Au quotidien
+
+Dans MoonlightAdmin, le relais est un service comme les autres : pastille
+« relais » (grise tant qu'il n'est pas activé), `./start … relais`, source du
+journal, et jours restants du certificat, avec une alerte sous 14 jours.
+
+`./start reload relais` relit la configuration et le certificat sans couper
+personne. `stop` et `restart` déconnectent tous les joueurs.
 
 ## À savoir
 

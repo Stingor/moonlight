@@ -144,7 +144,10 @@ MAKE_COMMANDS = (MAKE_CLEAN, MAKE_SERVER)
 
 # Cibles de ./start, dans l'ordre de sa table ; « tout » et « rathena » sont
 # ses groupes. Jamais sous sudo : les services tournent sous le compte ssh.
-START_TARGETS = ("tout", "rathena", "login", "char", "map", "web", "voice", "moonbot", "survivors")
+# HAProxy, le relais TLS devant les serveurs de jeu (doc/tls_relay) : « tout »
+# ne le prend qu'une fois mis en service.
+RELAY = "relais"
+START_TARGETS = ("tout", "rathena", "login", "char", "map", "web", "voice", RELAY, "moonbot", "survivors")
 DEFAULT_START_TARGET = "tout"
 START_ACTIONS = (
     # (action, question avant de lancer : vide, aucune ; {effet} vient de STOP_EFFECTS)
@@ -165,9 +168,13 @@ STOP_EFFECTS = {
     "login": "Les joueurs en jeu restent connectés ; personne ne peut se connecter entre-temps.",
     "web": "Le site est indisponible le temps du redémarrage ; le jeu n'est pas touché.",
     "voice": "Le chat vocal coupe le temps du redémarrage ; le jeu n'est pas touché.",
+    RELAY: "Tous les joueurs, en jeu comme à la connexion, seront déconnectés. "
+           "Pour un nouveau certificat ou une nouvelle configuration, « Recharger » suffit.",
     "moonbot": "Le bot Discord se reconnecte ; le jeu n'est pas touché.",
     "survivors": "La file de vérification s'interrompt ; le jeu n'est pas touché.",
 }
+
+RELAY_RELOAD = RemoteCommand("Recharger le relais", f"./start reload {RELAY}")
 
 # Le pare-feu est un service systemd, hors de ./start. `sudo` sans -n : s'il
 # demande un mot de passe, la ligne du bas y répond (case « masquer »).

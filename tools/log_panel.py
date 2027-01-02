@@ -2,7 +2,8 @@
 
 Suit en direct, par ssh, la console des services que lance ./start sur
 pc-serv : `tail -F log/<service>.console.log` pour ceux du dépôt (écrite
-par leur session screen), `journalctl -f` pour l'unité systemd survivors.
+par leur session screen), `journalctl -f` pour les unités systemd survivors
+et haproxy (le relais TLS : une ligne par liaison).
 
 Chaque source cochée est un processus ssh à elle ; la décocher la masque
 sans arrêter son suivi, qui ne cesse qu'à la fermeture de la fenêtre. Un
@@ -48,6 +49,7 @@ ALERT_SHOWN_CHARS = 160
 SEARCH_DEBOUNCE_MS = 250
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b[()][A-Za-z0-9]")
 SURVIVORS_UNIT = "survivors-verify-queue"
+RELAY_UNIT = "haproxy"
 
 
 @dataclass(frozen=True)
@@ -62,15 +64,19 @@ def console_tail(service):
     return f"tail -n {BACKLOG_LINES} -F log/{service}.console.log"
 
 
+def unit_tail(unit):
+    return f"sudo -n journalctl -u {unit} -f -n {BACKLOG_LINES} --no-pager -o short-iso"
+
+
 LOG_SOURCES = (
     LogSource("login", "login", "#8cf", console_tail("login")),
     LogSource("char", "char", "#8fc", console_tail("char")),
     LogSource("map", "map", "#fc8", console_tail("map")),
     LogSource("web", "web", "#c9f", console_tail("web")),
     LogSource("voice", "voice", "#f9c", console_tail("voice")),
+    LogSource("relais", "relais", "#8ee", unit_tail(RELAY_UNIT)),
     LogSource("moonbot", "moonbot", "#9df", console_tail("moonbot")),
-    LogSource("survivors", "survivors", "#dd8",
-              f"sudo -n journalctl -u {SURVIVORS_UNIT} -f -n {BACKLOG_LINES} --no-pager -o short-iso"),
+    LogSource("survivors", "survivors", "#dd8", unit_tail(SURVIVORS_UNIT)),
 )
 # Ouvertes d'office : les consoles que la fenêtre principale ne montre pas
 # déjà par le canal admin (login, char et map y ont la leur).

@@ -2,13 +2,14 @@
 
 Toutes les `intervalle_s` secondes (section [etat] de MoonlightAdmin.ini),
 ssh lance tools/server_health.py dans le dépôt du serveur. Le bandeau montre
-une pastille par service — vert en marche, rouge arrêté, gris inconnu —, puis
-la charge, la mémoire, les disques et l'âge de la dernière sauvegarde. Un
+une pastille par service — vert en marche, rouge arrêté, gris inconnu ou pas
+mis en service —, puis la charge, la mémoire, les disques, l'âge de la dernière
+sauvegarde et, relais en marche, les jours qui restent à son certificat. Un
 clic sur une pastille ouvre le menu ./start de ce service, lancé dans la
 fenêtre « Serveur (SSH) ».
 
 Alertes : un service qui tombe, un disque plein, une sauvegarde trop vieille,
-pc-serv injoignable. Chacune s'écrit une fois au journal, quand l'état
+un certificat près d'expirer, pc-serv injoignable. Chacune s'écrit une fois au journal, quand l'état
 change, et non à chaque relevé ; elle sonne et fait clignoter la barre des
 tâches si la case « Alertes » de la console est cochée.
 """
@@ -20,7 +21,7 @@ import tkinter as tk
 from datetime import datetime
 from tkinter import ttk
 
-from ssh_panel import START_ACTIONS, start_command
+from ssh_panel import RELAY, RELAY_RELOAD, START_ACTIONS, start_command
 from tables_panel import NO_WINDOW
 
 SETTINGS_SECTION = "etat"
@@ -41,11 +42,14 @@ LOAD_WARN_PER_CPU = 1.0
 # /home/dump.sh tourne chaque nuit : au-delà d'un jour et deux heures, une
 # nuit a été manquée.
 BACKUP_ALERT_H = 26
+# certbot renouvelle à trente jours de la fin : en deçà, il a échoué.
+CERTIFICATE_WARN_DAYS = 25
+CERTIFICATE_ALERT_DAYS = 14
 MINUTES_PER_HOUR = 60
 GIB_PER_TIB = 1024
 HOURS_PER_DAY = 24
 COLORS = {"up": "#3b3", "down": "#e44", "unknown": "#888", "warn": "#d90", "alert": "#e44", "ok": ""}
-SERVICES = ("login", "char", "map", "web", "voice", "moonbot", "survivors")
+SERVICES = ("login", "char", "map", "web", "voice", RELAY, "moonbot", "survivors")
 
 
 def format_size(gib):
@@ -99,7 +103,7 @@ class StatusBar:
         metrics = ttk.Frame(self.frame)
         metrics.pack(fill="x", padx=4, pady=(0, 2))
         self.metrics = {}
-        for key in ("load", "memory", "disks", "backup"):
+        for key in ("load", "memory", "disks", "backup", "certificate"):
             lbl = ttk.Label(metrics, text="")
             lbl.pack(side="left", padx=(0, 14))
             self.metrics[key] = lbl
@@ -176,8 +180,9 @@ class StatusBar:
         seen = {s["name"]: s for s in services}
         for name, pill in self.pills.items():
             service = seen.get(name)
-            if service is None:
+            if service is None or service.get("disabled"):
                 pill.config(foreground=COLORS["unknown"])
+                self._running.pop(name, None)
                 continue
             running = service["running"]
             pill.config(foreground=COLORS["up"] if running else COLORS["down"])
@@ -236,6 +241,31 @@ class StatusBar:
                 self._clear(key)
         self.metrics["backup"].config(text=text, foreground=COLORS["alert" if late or missing else "ok"])
 
+        self._show_certificate(data)
+
+    def _show_certificate(self, data):
+        """Muet tant que le relais ne sert pas : son certificat n'engage personne."""
+        label = self.metrics["certificate"]
+        if not any(s["name"] == RELAY and s["running"] for s in data["services"]):
+            label.config(text="")
+            self._clear("certificate")
+            return
+        days = data.get("relay_certificate_days")
+        if days is None:
+            label.config(text="certificat TLS illisible", foreground=COLORS["alert"])
+            self._raise("certificate", "Certificat du relais TLS illisible : échéance inconnue.", urgent=True)
+            return
+        expired = days <= 0
+        text = "certificat TLS expiré" if expired else f"certificat TLS {int(days)} j"
+        level = "alert" if days < CERTIFICATE_ALERT_DAYS else "warn" if days < CERTIFICATE_WARN_DAYS else "ok"
+        label.config(text=text, foreground=COLORS[level])
+        if level == "alert":
+            self._raise("certificate", "Certificat du relais TLS expiré : plus personne ne peut entrer en jeu."
+                        if expired else f"Certificat du relais TLS : plus que {int(days)} jours, "
+                        "le renouvellement a échoué.", urgent=True)
+        else:
+            self._clear("certificate")
+
     def _raise(self, key, text, urgent):
         if key not in self._alerted:
             self._alerted.add(key)
@@ -250,6 +280,9 @@ class StatusBar:
         for action, confirm in START_ACTIONS:
             menu.add_command(label=f"./start {action} {name}",
                              command=lambda a=action, c=confirm: self._run_start(a, name, c))
+        if name == RELAY:
+            menu.add_command(label="Recharger sans couper les joueurs",
+                             command=lambda: self.ssh.run_chain([RELAY_RELOAD]))
         menu.tk_popup(event.x_root, event.y_root)
 
     def _run_start(self, action, name, confirm):

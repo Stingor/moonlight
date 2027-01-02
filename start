@@ -5,10 +5,11 @@
 #   ./start stop    [service...]
 #   ./start restart [--enlog] [service...]
 #   ./start status  [--machine] [service...]
+#   ./start reload  relais
 #   ./start watch   [intervalle_s] [relances_max]
 #   ./start help
 #
-# Services : login char map web voice moonbot survivors.
+# Services : login char map web voice relais moonbot survivors.
 # Groupes  : rathena (login char map), tout (défaut : tous les services).
 #
 # Chaque service du dépôt tourne dans sa session screen détachée, nommée
@@ -28,10 +29,18 @@
 # tools/server_debug.py les lit.
 #
 # status --machine écrit une ligne par service, champs séparés par une
-# tabulation : nom, running ou stopped, pid (vide pour systemd ou arrêté).
+# tabulation : nom, running, stopped ou disabled, pid (vide pour systemd ou
+# arrêté). disabled : le relais, tant qu'il n'est pas mis en service.
 #
 # survivors est une unité systemd : il se pilote par `sudo -n systemctl`, et
 # son journal se lit par `journalctl -u survivors-verify-queue`.
+#
+# relais est HAProxy, qui déchiffre devant login, char, map et voice
+# (doc/tls_relay). Une unité systemd aussi. « tout » et watch ne s'en occupent
+# qu'une fois mis en service par `sudo systemctl enable haproxy` : avant, les
+# serveurs tiennent les ports publics et il ne peut pas démarrer. L'arrêter
+# déconnecte tous les joueurs ; « reload » relit sa configuration et son
+# certificat sans couper personne.
 #
 # Un service se reconnaît à son processus lancé depuis CE dossier : aucun
 # fichier .pid à tenir à jour, et la copie d'un autre dossier (nhtest) n'est
@@ -40,9 +49,10 @@
 cd "$(dirname "$0")" || exit 1
 REPO_DIR=$(pwd -P)
 LOG_DIR=./log
-ALL_SERVICES="login char map web voice moonbot survivors"
+ALL_SERVICES="login char map web voice relais moonbot survivors"
 RATHENA_SERVICES="login char map"
 SURVIVORS_UNIT=survivors-verify-queue
+RELAY_UNIT=haproxy
 # Arrêt : un rappel toutes les STOP_REPORT_S secondes ; aucune limite, le
 # map-server sauvegarde tous les personnages avant de rendre la main.
 STOP_REPORT_S=5
@@ -82,7 +92,27 @@ service_pattern() {
 	esac
 }
 
-is_systemd() { [ "$1" = survivors ]; }
+# L'unité systemd d'un service ; vide pour ceux du dépôt.
+service_unit() {
+	case $1 in
+		survivors) echo "${SURVIVORS_UNIT}" ;;
+		relais) echo "${RELAY_UNIT}" ;;
+	esac
+}
+
+is_systemd() { [ -n "$(service_unit "$1")" ]; }
+
+# Le relais est-il mis en service ? Voir l'en-tête.
+relay_enabled() { systemctl is-enabled --quiet "${RELAY_UNIT}" 2>/dev/null; }
+
+# Ce que « tout » désigne : l'état montre aussi un relais hors service.
+every_service() {
+	if [ "${action}" = status ] || relay_enabled; then
+		echo "${ALL_SERVICES}"
+	else
+		echo "${ALL_SERVICES}" | sed 's/ relais / /'
+	fi
+}
 
 is_known() {
 	for known in ${ALL_SERVICES}; do
@@ -97,7 +127,7 @@ resolve_services() {
 	resolved=""
 	for name in "$@"; do
 		case ${name} in
-			tout | all) resolved="${resolved} ${ALL_SERVICES}" ;;
+			tout | all) resolved="${resolved} $(every_service)" ;;
 			rathena) resolved="${resolved} ${RATHENA_SERVICES}" ;;
 			*)
 				if ! is_known "${name}"; then
@@ -137,7 +167,7 @@ service_pids() {
 
 is_running() {
 	if is_systemd "$1"; then
-		systemctl is-active --quiet "${SURVIVORS_UNIT}"
+		systemctl is-active --quiet "$(service_unit "$1")"
 	else
 		[ -n "$(service_pids "$1")" ]
 	fi
@@ -150,7 +180,13 @@ screen_session_exists() {
 }
 
 machine_status() {
-	if is_running "$1"; then state=running; else state=stopped; fi
+	if is_running "$1"; then
+		state=running
+	elif [ "$1" = relais ] && ! relay_enabled; then
+		state=disabled
+	else
+		state=stopped
+	fi
 	pids=""
 	is_systemd "$1" || pids=$(service_pids "$1")
 	printf '%s\t%s\t%s\n' "$1" "${state}" "${pids}"
@@ -158,8 +194,12 @@ machine_status() {
 
 status_service() {
 	if is_systemd "$1"; then
-		state=$(systemctl is-active "${SURVIVORS_UNIT}" 2>/dev/null)
-		echo "  $1 : ${state}  (systemd ${SURVIVORS_UNIT})"
+		unit=$(service_unit "$1")
+		state=$(systemctl is-active "${unit}" 2>/dev/null)
+		if [ "$1" = relais ] && ! relay_enabled; then
+			state="${state}, pas mis en service"
+		fi
+		echo "  $1 : ${state}  (systemd ${unit})"
 		return
 	fi
 	pids=$(service_pids "$1")
@@ -206,7 +246,10 @@ start_service() {
 			echo "  ${name} tourne déjà."
 			return 0
 		fi
-		sudo -n systemctl start "${SURVIVORS_UNIT}" || return 1
+		if ! sudo -n systemctl start "$(service_unit "${name}")"; then
+			echo "  ${name} : échec au démarrage, voir journalctl -u $(service_unit "${name}")"
+			return 1
+		fi
 		echo "  ${name} démarré (systemd)."
 		return 0
 	fi
@@ -253,7 +296,7 @@ stop_service() {
 			echo "  ${name} déjà arrêté."
 			return 0
 		fi
-		sudo -n systemctl stop "${SURVIVORS_UNIT}" || return 1
+		sudo -n systemctl stop "$(service_unit "${name}")" || return 1
 		echo "  ${name} arrêté (systemd)."
 		return 0
 	fi
@@ -276,14 +319,32 @@ stop_service() {
 	echo "  ${name} arrêté après ${waited_s} s."
 }
 
+# ---- rechargement -------------------------------------------------------------
+# HAProxy contrôle sa configuration avant de recharger : fautive, elle est
+# refusée et l'ancienne continue de servir.
+reload_service() {
+	if [ "$1" != relais ]; then
+		echo "  $1 ne se recharge pas : seul le relais le sait." >&2
+		return 2
+	fi
+	if ! is_running relais; then
+		echo "  relais arrêté : rien à recharger."
+		return 1
+	fi
+	sudo -n systemctl reload "${RELAY_UNIT}" || return 1
+	echo "  relais rechargé, les liaisons en cours continuent."
+}
+
 # ---- surveillance -----------------------------------------------------------
 watch_services() {
 	interval_s=${1:-${WATCH_INTERVAL_S}}
 	max_restarts=${2:-${WATCH_MAX_RESTARTS}}
 	restarts=0
-	echo "Surveillance de ${RATHENA_SERVICES} toutes les ${interval_s} s, ${max_restarts} relances au plus (-1 : sans limite)."
+	watched=${RATHENA_SERVICES}
+	relay_enabled && watched="${watched} relais"
+	echo "Surveillance de ${watched} toutes les ${interval_s} s, ${max_restarts} relances au plus (-1 : sans limite)."
 	while true; do
-		for name in ${RATHENA_SERVICES}; do
+		for name in ${watched}; do
 			if ! is_running "${name}"; then
 				restarts=$((restarts + 1))
 				echo "$(date '+%Y-%m-%d %H:%M:%S') ${name} est tombé, relance ${restarts}"
@@ -354,6 +415,10 @@ case ${action} in
 		for name in ${services}; do
 			if [ -n "${machine}" ]; then machine_status "${name}"; else status_service "${name}"; fi
 		done
+		;;
+	reload)
+		reload_service "$1"
+		exit $?
 		;;
 	watch)
 		watch_services "$@"
