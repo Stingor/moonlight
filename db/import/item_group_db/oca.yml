@@ -993,7 +993,7 @@ Body:
             Item: Chung_E_Card
             Rate: 1
           - Index: 313
-            Item: Orc_Baby_Card
+            Item: Orc_Baby_Card_Card
             Rate: 1
           - Index: 314
             Item: Green_Iguana_Card
@@ -1308,10 +1308,10 @@ Body:
             Item: Magic_Card_Album
             Rate: 1
           - Index: 419
-            Item: Material_Chimera_Card
+            Item: Matter_Kimera_Card
             Rate: 1
           - Index: 420
-            Item: Humanoid_Chimera_Card
+            Item: Human_Kimera_Card
             Rate: 1
           - Index: 421
             Item: Firm_Lava_G_Card
@@ -1518,7 +1518,7 @@ Body:
             Item: Light_Up_Card1
             Rate: 1
           - Index: 489
-            Item: Enhanced_Skeleton_Card
+            Item: P_Skeleton_Card
             Rate: 1
           - Index: 490
             Item: Light_Up_Card2
@@ -1635,49 +1635,49 @@ Body:
             Item: Arc_Elder_Card
             Rate: 1
           - Index: 528
-            Item: Nightmare_Timer_Keeper_Card
+            Item: Time_Keeper_Card
             Rate: 1
           - Index: 529
-            Item: Immortal_Corps_Card
+            Item: Immotal_Corps_Card
             Rate: 1
           - Index: 530
             Item: Watcher_Card
             Rate: 1
           - Index: 531
-            Item: Taffy_Card
+            Item: Tappy_Card
             Rate: 1
           - Index: 532
-            Item: Frozen_Wolf_Card
+            Item: Frozenwolf_Card
             Rate: 1
           - Index: 533
-            Item: N_Arclouse_Card
+            Item: Grave_Arclouse_Card
             Rate: 1
           - Index: 534
             Item: Zombie_Guard_Card
             Rate: 1
           - Index: 535
-            Item: N_Mimic_Card
+            Item: Grave_Mimic_Card
             Rate: 1
           - Index: 536
-            Item: N_Minorous_Card
+            Item: Grave_Minorous_Card
             Rate: 1
           - Index: 537
-            Item: N_Mummy_Card
+            Item: Grave_Mummy_Card
             Rate: 1
           - Index: 538
-            Item: N_Ancient_Mummy_Card
+            Item: Grave_A_Mummy_Card
             Rate: 1
           - Index: 539
-            Item: N_Verit_Card
+            Item: Grave_Verit_Card
             Rate: 1
           - Index: 540
             Item: Eggring_Card
             Rate: 1
           - Index: 541
-            Item: Scout_Basilisk_Card
+            Item: Basilisk1_Card
             Rate: 1
           - Index: 542
-            Item: Charge_Basilisk_Card
+            Item: Basilisk2_Card
             Rate: 1
           - Index: 543
             Item: Leaf_Lunatic_Card
@@ -1686,10 +1686,10 @@ Body:
             Item: Grass_Fabre_Card
             Rate: 1
           - Index: 545
-            Item: Wild_Hornet_Card
+            Item: Wild_Honet_Card
             Rate: 1
           - Index: 546
-            Item: Sweet_Roda_Frog_Card
+            Item: Sw_Roda_Frog_Card
             Rate: 1
           - Index: 547
             Item: Hunter_Wolf_Card
@@ -1698,19 +1698,19 @@ Body:
             Item: Trance_Spore_Card
             Rate: 1
           - Index: 549
-            Item: Fruit_Pom_Spider_Card
+            Item: Fru_Pom_Spider_Card
             Rate: 1
           - Index: 550
-            Item: Green_Cenere_Card
+            Item: GreenCenere_Card
             Rate: 1
           - Index: 551
-            Item: Repair_Robot_Turbo_Card
+            Item: RepairRobot_T_Card
             Rate: 1
           - Index: 552
-            Item: Exploration_Rover_Turbo_Card
+            Item: ExplorationRover_T_Card
             Rate: 1
           - Index: 553
-            Item: Scrap_Robots_Card
+            Item: Scr_MT_Robots_Card
             Rate: 1
           - Index: 554
             Item: GC109_Card
@@ -1722,7 +1722,7 @@ Body:
             Item: Fire_Condor_Card
             Rate: 1
           - Index: 557
-            Item: Fire_Sandman_Card
+            Item: Fire_Sand_Man_Card
             Rate: 1
           - Index: 558
             Item: Fire_Frilldora_Card
@@ -1734,10 +1734,10 @@ Body:
             Item: Fulbuk_Card
             Rate: 1
           - Index: 561
-            Item: Playing_Pere_Card
+            Item: PlayingPere_Card
             Rate: 1
           - Index: 562
-            Item: Singing_Pere_Card
+            Item: SingingPere_Card
             Rate: 1
           - Index: 563
             Item: Iara_Card
@@ -1749,7 +1749,7 @@ Body:
             Item: Curupira_Card
             Rate: 1
           - Index: 566
-            Item: Tucan_Card
+            Item: Toucan_Card
             Rate: 1
           - Index: 567
             Item: Jaguar_Card
@@ -1779,34 +1779,34 @@ Body:
             Item: Faceworm_Egg_Card
             Rate: 1
           - Index: 576
-            Item: Faceworm_Larva_Card
+            Item: Faceworm_L_Card
             Rate: 1
           - Index: 577
             Item: Payon_Soldier_Card
             Rate: 1
           - Index: 578
-            Item: Shotgun_Buffalo_Bandit_Card
+            Item: Cowraiders1_Card
             Rate: 1
           - Index: 579
-            Item: Revolver_Buffalo_Bandit_Card
+            Item: Cowraiders2_Card
             Rate: 1
           - Index: 580
-            Item: Scimitar_Buffalo_Bandit_Card
+            Item: Cowraiders3_Card
             Rate: 1
           - Index: 581
-            Item: Elite_Shotgun_Buffalo_Bandit_Card
+            Item: E_Cowraiders1_Card
             Rate: 1
           - Index: 582
-            Item: Elite_Revolver_Buffalo_Bandit_Card
+            Item: E_Cowraiders2_Card
             Rate: 1
           - Index: 583
-            Item: Elite_Scimitar_Buffalo_Bandit_Card
+            Item: E_Cowraiders3_Card
             Rate: 1
           - Index: 584
-            Item: Brown_Rat_Card
+            Item: Rr_Cramp_Card
             Rate: 1
           - Index: 585
-            Item: Marsh_Arclouse_Card
+            Item: Rr_Arclouse_Card
             Rate: 1
           - Index: 586
             Item: Gaster_Card
@@ -1818,31 +1818,31 @@ Body:
             Item: Airship_Raid_Card
             Rate: 1
           - Index: 589
-            Item: Decorated_Evil_Tree_Card
+            Item: XM_Tree_Card
             Rate: 1
           - Index: 590
-            Item: Vicious_Cookie_Card
+            Item: XM_Cookie_Card
             Rate: 1
           - Index: 591
-            Item: Evil_Dwelling_Box_Card
+            Item: XM_Mystcase_Card
             Rate: 1
           - Index: 592
-            Item: Creepy_Demon_Card
+            Item: XM_Lude_Card
             Rate: 1
           - Index: 593
-            Item: Malicious_Baby_Ghost_Card
+            Item: XM_Hylozoist_Card
             Rate: 1
           - Index: 594
-            Item: Dancing_Marionette_Card
+            Item: XM_Marionette_Card
             Rate: 1
           - Index: 595
-            Item: Abandoned_Teddy_Bear_Card
+            Item: XM_Teddy_Bear_Card
             Rate: 1
           - Index: 596
             Item: Dark_Priest_Card
             Rate: 1
           - Index: 597
-            Item: Jungle_Mandragora_Card
+            Item: Ju_Mandragora_Card
             Rate: 1
           - Index: 598
             Item: Step_Card
@@ -1908,40 +1908,40 @@ Body:
             Item: Tendrilion_Card
             Rate: 1
           - Index: 619
-            Item: V_B_Trentini_Card
+            Item: Real_Trentini_Card
             Rate: 1
           - Index: 620
-            Item: V_B_Gertie_Card
+            Item: Real_Gertie_Card
             Rate: 1
           - Index: 621
-            Item: V_B_Chen_Card
+            Item: Real_Chen_Card
             Rate: 1
           - Index: 622
-            Item: V_B_Celia_Card
+            Item: Real_Ceila_Card
             Rate: 1
           - Index: 623
-            Item: V_B_Flamel_Card
+            Item: Real_Flamel_Card
             Rate: 1
           - Index: 624
-            Item: V_B_Randel_Card
+            Item: Real_Randel_Card
             Rate: 1
           - Index: 625
-            Item: V_B_Eremes_Card
+            Item: Real_Eremes_Card
             Rate: 1
           - Index: 626
-            Item: V_B_Magaleta_Card
+            Item: Real_Magaleta_Card
             Rate: 1
           - Index: 627
-            Item: V_B_Katrinn_Card
+            Item: Real_Katrinn_Card
             Rate: 1
           - Index: 628
-            Item: V_B_Shecil_Card
+            Item: Real_Shecil_Card
             Rate: 1
           - Index: 629
-            Item: V_B_Harword_Card
+            Item: Real_Harword_Card
             Rate: 1
           - Index: 630
-            Item: V_B_Seyren_Card
+            Item: Real_Seyren_Card
             Rate: 1
           - Index: 631
             Item: Owl_Marquees_Card
@@ -1956,19 +1956,19 @@ Body:
             Item: UndeadKnightM_Card
             Rate: 1
           - Index: 635
-            Item: V_B_Alphoccio_Card
+            Item: Real_Alphoccio_Card
             Rate: 1
           - Index: 636
-            Item: Jitterbug_Card
+            Item: JitterbugCard
             Rate: 1
           - Index: 637
-            Item: Irene_High_Elder_Card
+            Item: Irene_Elder_Card
             Rate: 1
           - Index: 638
-            Item: Dwigh_Card
+            Item: Dy_Card
             Rate: 1
           - Index: 639
-            Item: Fay_Kanavian_Card
+            Item: Fei_Kanabian_Card
             Rate: 1
           - Index: 640
             Item: Ancient_Megalith_Card
@@ -2310,16 +2310,16 @@ Body:
             Item: Plagarion_Card
             Rate: 1
           - Index: 754
-            Item: Enhanced_Soldier_Skeleton_Card
+            Item: P_Soldier_Skeleton_Card
             Rate: 1
           - Index: 755
-            Item: Enhanced_Archer_Skeleton_Card
+            Item: P_Archer_Skeleton_Card
             Rate: 1
           - Index: 756
             Item: Evil_Shadow_Card
             Rate: 1
           - Index: 757
-            Item: Corrupt_Life_Card
+            Item: LivingDeath_Card
             Rate: 1
           - Index: 758
             Item: Alnoldi_Ex_Card

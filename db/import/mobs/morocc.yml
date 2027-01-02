@@ -406,7 +406,7 @@ Body:
     Drops:
       - Item: Monster_Blood
         Rate: 1500
-      - Item: Fire_Sandman_Card
+      - Item: Fire_Sand_Man_Card
         Rate: 1
         StealProtected: true
   - Id: 3022

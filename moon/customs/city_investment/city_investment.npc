@@ -460,19 +460,19 @@ prontera,146,67,4	script	Prontera Merchant Union#iqcs1	726,{
 	.@s = callfunc("F_IQ_UnionCity", .@n, 0);
 	// weapons (1-2), shield, stat type (1 STR, 2 AGI, 3 DEX, 4 INT)
 	switch (.@n) {
-	case 1: setarray .@w[0], 13456 /* Unity_Sword */; .@sh = 0; .@t = 1; break;
+	case 1: setarray .@w[0], 13456 /* Union_Sword */; .@sh = 0; .@t = 1; break;
 	case 2: setarray .@w[0], 2030 /* Union_Twohand_Staff */; .@sh = 0; .@t = 4; break;
-	case 3: setarray .@w[0], 18132 /* Unity_Bow */; .@sh = 0; .@t = 3; break;
-	case 4: setarray .@w[0], 28011 /* Unity_Katar */; .@sh = 0; .@t = 2; break;
-	case 5: setarray .@w[0], 1997 /* Unity_Whip */, 1941 /* Unity_Violin */; .@sh = 0; .@t = 3; break;
-	case 6: setarray .@w[0], 13129 /* Unity_Revolver */, 13329 /* Unity_Huuma_Shuriken */; .@sh = 0; .@t = 2; break;
-	case 7: setarray .@w[0], 28110 /* Union_Twohand_Axe */, 13457 /* Unity_Dagger */; .@sh = 0; .@t = 1; break;
-	case 8: setarray .@w[0], 28606 /* Unity_Bible */; .@sh = 28905 /* Unity_Buckler */; .@t = 4; break;
-	case 9: setarray .@w[0], 16048 /* Unity_Mace */; .@sh = 28904 /* Unity_Guard */; .@t = 3; break;
+	case 3: setarray .@w[0], 18132 /* Union_Bow */; .@sh = 0; .@t = 3; break;
+	case 4: setarray .@w[0], 28011 /* Union_Katar */; .@sh = 0; .@t = 2; break;
+	case 5: setarray .@w[0], 1997 /* Union_Wire */, 1941 /* Union_Viollin */; .@sh = 0; .@t = 3; break;
+	case 6: setarray .@w[0], 13129 /* Union_Revolver */, 13329 /* Union_Huuma */; .@sh = 0; .@t = 2; break;
+	case 7: setarray .@w[0], 28110 /* Union_Twohand_Axe */, 13457 /* Union_Dagger */; .@sh = 0; .@t = 1; break;
+	case 8: setarray .@w[0], 28606 /* Union_Bible */; .@sh = 28905 /* Union_Buckler */; .@t = 4; break;
+	case 9: setarray .@w[0], 16048 /* Union_Mace */; .@sh = 28904 /* Union_Guard */; .@t = 3; break;
 	}
-	setarray .@shoes[1], 22078 /* Unity_STR_Boots */, 22079 /* Unity_AGI_Boots */, 22080 /* Unity_DEX_Boots */, 22081 /* Unity_INT_Boots */;
-	setarray .@armor[1], 15152 /* Unity_Mail */, 15153 /* Unity_Mantle */, 15154 /* Unity_Suit */, 15155 /* Unity_Robe */;
-	setarray .@garm[1], 20780 /* Unity_STR_Manteau */, 20781 /* Unity_AGI_Manteau */, 20787 /* Unity_Exquisite_Muffler */, 20782 /* Unity_INT_Muffler */;
+	setarray .@shoes[1], 22078 /* Union_STR_Boots */, 22079 /* Union_AGI_Boots */, 22080 /* Union_DEX_Shoes */, 22081 /* Union_INT_Shoes */;
+	setarray .@armor[1], 15152 /* Union_Mail */, 15153 /* Union_Mattle */, 15154 /* Union_Suit */, 15155 /* Union_Robe */;
+	setarray .@garm[1], 20780 /* Union_MHP_Manteau */, 20781 /* Union_FLEE_Manteau */, 20787 /* Union_CRI_Muffler */, 20782 /* Union_SP_Muffler */;
 	// what this standing unlocks, and the price
 	.@k = 0;
 	if (.@s >= 1) {

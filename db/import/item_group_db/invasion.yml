@@ -59,15 +59,15 @@ Body:
           - Index: 1
             Item: AngelRibbonWing
           - Index: 2
-            Item: Bag_Of_Antonio
+            Item: Bag_Of_Antonio_Melee
           - Index: 3
-            Item: Balloon_Wing
+            Item: C_Balloon_Wing
           - Index: 4
             Item: Bear_Candy_Cart
           - Index: 5
             Item: Beret_Of_Artist
           - Index: 6
-            Item: BlackCatBag
+            Item: C_BlackCatBag_TW
           - Index: 7
             Item: Brilliant_Golden_Wings
           - Index: 8
@@ -83,9 +83,9 @@ Body:
           - Index: 13
             Item: C_12Grade_Balloon
           - Index: 14
-            Item: C_12_Anniversary_Crown_Of_Saint
+            Item: C12th_Crown
           - Index: 15
-            Item: C_12_Anniversary_Elf_Ears
+            Item: C12th_ElvenEars
           - Index: 16
             Item: C_13Grade_Balloon
           - Index: 17
@@ -151,7 +151,7 @@ Body:
           - Index: 47
             Item: C_5Grade_Balloon
           - Index: 48
-            Item: C_666_Black_Elven_Ears
+            Item: C_666_DevilEar
           - Index: 49
             Item: C_6Grade_Balloon
           - Index: 50
@@ -159,7 +159,7 @@ Body:
           - Index: 51
             Item: C_8Grade_Balloon
           - Index: 52
-            Item: C_93_Style_Bloody_Wings
+            Item: C_93_BloodyWing
           - Index: 53
             Item: C_9Grade_Balloon
           - Index: 54
@@ -183,7 +183,7 @@ Body:
           - Index: 63
             Item: C_AB_Hair_YL
           - Index: 64
-            Item: C_AFK_Hat
+            Item: C_Notice_Board
           - Index: 65
             Item: C_AI_Nabi
           - Index: 66
@@ -191,7 +191,7 @@ Body:
           - Index: 67
             Item: C_Abacus_In_Mouth
           - Index: 68
-            Item: C_Abysmal_Knight_Helm
+            Item: C_Helm_Of_Abyss
           - Index: 69
             Item: C_Academy_Freshman_Hat
           - Index: 70
@@ -207,7 +207,7 @@ Body:
           - Index: 75
             Item: C_Adventurer_Pope_Mini
           - Index: 76
-            Item: C_Adventurers_Hat
+            Item: C_Brabery_Hat
           - Index: 77
             Item: C_Afro_Wig_Black
           - Index: 78
@@ -231,7 +231,7 @@ Body:
           - Index: 87
             Item: C_Alecsander
           - Index: 88
-            Item: C_AliceFriesinger_Hat_69
+            Item: C_AliceFriesinger_Hat69
           - Index: 89
             Item: C_Alice_Broom
           - Index: 90
@@ -253,7 +253,7 @@ Body:
           - Index: 98
             Item: C_Alpha_Long_Pony
           - Index: 99
-            Item: C_Alphonse_Helmet
+            Item: Alphonse_Helmet
           - Index: 100
             Item: C_Altair_Hat
           - Index: 101
@@ -281,7 +281,7 @@ Body:
           - Index: 112
             Item: C_Angel_Fluttering
           - Index: 113
-            Item: C_Angel_Guidance
+            Item: C_Angel_Spirit_Guides
           - Index: 114
             Item: C_Angel_Marcher_Hat
           - Index: 115
@@ -293,7 +293,7 @@ Body:
           - Index: 118
             Item: C_Angel_Spirit
           - Index: 119
-            Item: C_Angel_Stair
+            Item: C_Angel_Stairs
           - Index: 120
             Item: C_Angel_Veil
           - Index: 121
@@ -307,13 +307,13 @@ Body:
           - Index: 125
             Item: C_Angeling_Mini
           - Index: 126
-            Item: C_Angeling_Pin
+            Item: C_Angeling_Hairpin
           - Index: 127
-            Item: C_Angelring_Furhat
+            Item: C_Angeling_KnitCap
           - Index: 128
-            Item: C_Angelring_Hat
+            Item: C_Angeling_Wanna_Fly
           - Index: 129
-            Item: C_Angels_Feather_Cap
+            Item: C_Adv_Ang_SchCap
           - Index: 130
             Item: C_Angry_Fish
           - Index: 131
@@ -327,7 +327,7 @@ Body:
           - Index: 135
             Item: C_Antler_Fedora
           - Index: 136
-            Item: C_Anubis_Helm
+            Item: C_Anubis_Helm_J
           - Index: 137
             Item: C_Apple_Of_Archer
           - Index: 138
@@ -353,9 +353,9 @@ Body:
           - Index: 148
             Item: C_Artist_Hat
           - Index: 149
-            Item: C_Asara_Fairy
+            Item: C_Asara_Fairy_Hat
           - Index: 150
-            Item: C_Ascension_Black_Dragon
+            Item: C_Rising_Black_Dragon
           - Index: 151
             Item: C_Asgard_Circlet_TW
           - Index: 152
@@ -379,11 +379,11 @@ Body:
           - Index: 161
             Item: C_Aurora_On_Clouds
           - Index: 162
-            Item: C_Autumn_Flavor
+            Item: C_Autumnal_Flavor
           - Index: 163
             Item: C_Autumn_Headband
           - Index: 164
-            Item: C_Autumn_Leaves
+            Item: C_Fallen_Leaves
           - Index: 165
             Item: C_Autumn_Piece
           - Index: 166
@@ -403,7 +403,7 @@ Body:
           - Index: 173
             Item: C_B_Thin_Eyes_B_TW
           - Index: 174
-            Item: C_Baby_Dragon_Hat
+            Item: C_B_Dragon_Hat
           - Index: 175
             Item: C_Baby_Gloom
           - Index: 176
@@ -419,7 +419,7 @@ Body:
           - Index: 181
             Item: C_Back_Ribbon_Bell_BU
           - Index: 182
-            Item: C_Bag_of_Adventurer_j
+            Item: C_Bravery_Bag
           - Index: 183
             Item: C_Baldr_Wing_TW
           - Index: 184
@@ -439,7 +439,7 @@ Body:
           - Index: 191
             Item: C_Baphomet_Scythe
           - Index: 192
-            Item: C_Barons_Evil_Eye
+            Item: C_Baron_Evil_Eye
           - Index: 193
             Item: C_Barrel_Helm
           - Index: 194
@@ -455,13 +455,13 @@ Body:
           - Index: 199
             Item: C_Beelzebub_Crown
           - Index: 200
-            Item: C_Beer_Hat
+            Item: C_Beer_Cap
           - Index: 201
             Item: C_Beer_Server
           - Index: 202
-            Item: C_Beginner_Cap
+            Item: C_BeginnerMark
           - Index: 203
-            Item: C_Believers_Mask
+            Item: C_BelieversCap
           - Index: 204
             Item: C_Belka_Strelka
           - Index: 205
@@ -483,7 +483,7 @@ Body:
           - Index: 213
             Item: C_Big_Golden_Bell
           - Index: 214
-            Item: C_Big_Hibiscus
+            Item: C_Large_Hibiscus
           - Index: 215
             Item: C_Big_Hosangto
           - Index: 216
@@ -501,9 +501,9 @@ Body:
           - Index: 222
             Item: C_Big_Treasure_Chest
           - Index: 223
-            Item: C_Bijofnil_Wings
+            Item: C_Bizofnil_Wing_Deco
           - Index: 224
-            Item: C_Bijou_Hat
+            Item: C_BIJOUHAT
           - Index: 225
             Item: C_Binit_Doll_Hat
           - Index: 226
@@ -555,11 +555,11 @@ Body:
           - Index: 249
             Item: C_Black_Rabbit_Ear
           - Index: 250
-            Item: C_Black_Rabbit_Ears
+            Item: C_Rabbit_Hopping_BL
           - Index: 251
             Item: C_Black_Rabbit_Hat
           - Index: 252
-            Item: C_Black_Rabbit_Headband
+            Item: C_Blrabbit_Hband
           - Index: 253
             Item: C_Black_Shiba_Inu_Hat
           - Index: 254
@@ -625,7 +625,7 @@ Body:
           - Index: 284
             Item: C_Bloody_Wing
           - Index: 285
-            Item: C_Bloom_Afro
+            Item: C_Mike_Hat
           - Index: 286
             Item: C_Blossom_Fluttering
           - Index: 287
@@ -633,11 +633,11 @@ Body:
           - Index: 288
             Item: C_BlueAngeling_Wing
           - Index: 289
-            Item: C_Blue_Brain_Hat
+            Item: Blue_Brain_Hat
           - Index: 290
             Item: C_Blue_Drooping_Kitty
           - Index: 291
-            Item: C_Blue_Eye_Shadow
+            Item: C_Blue_EyeShadow_JP
           - Index: 292
             Item: C_Blue_Fairy_Wing
           - Index: 293
@@ -649,7 +649,7 @@ Body:
           - Index: 296
             Item: C_Blue_Head_Dress
           - Index: 297
-            Item: C_Blue_Magicianhat
+            Item: C_Blue_Wizardry_Hat
           - Index: 298
             Item: C_Blue_Magpie
           - Index: 299
@@ -675,7 +675,7 @@ Body:
           - Index: 309
             Item: C_Blue_Sunbed
           - Index: 310
-            Item: C_Bluecat_Ear
+            Item: C_Baby_Cat_Ears_TW
           - Index: 311
             Item: C_Bluedragon
           - Index: 312
@@ -697,7 +697,7 @@ Body:
           - Index: 320
             Item: C_Bongun_Hat
           - Index: 321
-            Item: C_Book_File_Hat
+            Item: C_Book_of_Soyga
           - Index: 322
             Item: C_Book_Of_Magic
           - Index: 323
@@ -705,23 +705,23 @@ Body:
           - Index: 324
             Item: C_Boss_Beret
           - Index: 325
-            Item: C_Bouncing_Hair_Black
+            Item: C_Cowlick_BL
           - Index: 326
-            Item: C_Bouncing_Hair_Blue
+            Item: C_Cowlick_BU
           - Index: 327
-            Item: C_Bouncing_Hair_Crimson
+            Item: C_Cowlick_OM
           - Index: 328
-            Item: C_Bouncing_Hair_Green
+            Item: C_Cowlick_GN
           - Index: 329
-            Item: C_Bouncing_Hair_Purple
+            Item: C_Cowlick_PP
           - Index: 330
-            Item: C_Bouncing_Hair_Red
+            Item: C_Cowlick_RD
           - Index: 331
-            Item: C_Bouncing_Hair_White
+            Item: C_Cowlick_WH
           - Index: 332
-            Item: C_Bouncing_Hair_Yellow
+            Item: C_Cowlick_YL
           - Index: 333
-            Item: C_Bouquet_Cap
+            Item: C_Bouquet_Hat
           - Index: 334
             Item: C_Bouquet_Valletta
           - Index: 335
@@ -769,7 +769,7 @@ Body:
           - Index: 356
             Item: C_Braids_Wave
           - Index: 357
-            Item: C_Bread_Bag
+            Item: C_Bread_Bag2
           - Index: 358
             Item: C_Bridal_Ribbon
           - Index: 359
@@ -777,19 +777,19 @@ Body:
           - Index: 360
             Item: C_Bride_Mask
           - Index: 361
-            Item: C_Bright_Wig
+            Item: C_Shiny_Wig
           - Index: 362
             Item: C_Broken_Egg
           - Index: 363
             Item: C_Brother_Keen_Eye
           - Index: 364
-            Item: C_Brown_Beanie
+            Item: C_Gray_Fur_Hat
           - Index: 365
             Item: C_Brown_Bear_Cap
           - Index: 366
-            Item: C_Brown_Deviruchi_Cap
+            Item: C_Gray_Deviruchi_Cap
           - Index: 367
-            Item: C_Brown_Stole
+            Item: C_Brown_Stall
           - Index: 368
             Item: C_Bubble_A_Angel_H
           - Index: 369
@@ -823,7 +823,7 @@ Body:
           - Index: 383
             Item: C_Bunny_Band
           - Index: 384
-            Item: C_Bunny_Eggshell
+            Item: C_Rabbit_Ear_Eggshell
           - Index: 385
             Item: C_Bunny_Head_Dress
           - Index: 386
@@ -907,7 +907,7 @@ Body:
           - Index: 425
             Item: C_C_F_Aureola_RD
           - Index: 426
-            Item: C_C_FlutterButterfly_BL
+            Item: C_FlutterButterfly_BL
           - Index: 427
             Item: C_C_Tower_Manager_Incom
           - Index: 428
@@ -973,7 +973,7 @@ Body:
           - Index: 458
             Item: C_Cat_Donut_TW
           - Index: 459
-            Item: C_Cat_Ear_Bandana
+            Item: C_Malangdo_Pirate
           - Index: 460
             Item: C_Cat_Ear_Hat_White
           - Index: 461
@@ -981,7 +981,7 @@ Body:
           - Index: 462
             Item: C_Cat_Ear_Red_Hat_TW
           - Index: 463
-            Item: C_Cat_Ear_Witch_Hat
+            Item: C_B_EarWitchHat
           - Index: 464
             Item: C_Cat_Ears_Cape
           - Index: 465
@@ -991,7 +991,7 @@ Body:
           - Index: 467
             Item: C_Cat_Ears_Cape_Red
           - Index: 468
-            Item: C_Cat_Ears_Hat
+            Item: C_Cat_Ear_Hat
           - Index: 469
             Item: C_Cat_Ears_Punkish
           - Index: 470
@@ -1009,7 +1009,7 @@ Body:
           - Index: 476
             Item: C_Cat_Mouth
           - Index: 477
-            Item: C_Cat_Paw_Hairpin
+            Item: C_Cat_Foot_Hairpin
           - Index: 478
             Item: C_Cat_Santa_Hat
           - Index: 479
@@ -1021,11 +1021,11 @@ Body:
           - Index: 482
             Item: C_Cat_Whisper_Cloth
           - Index: 483
-            Item: C_Catharina_Von_Brad_60th
+            Item: C_CatharinaPawnBrad60
           - Index: 484
-            Item: C_Celestial_Circle
+            Item: C_Astro_Circle
           - Index: 485
-            Item: C_Celestial_Flower
+            Item: C_CelestialWoman_Flower
           - Index: 486
             Item: C_Celestial_Hat
           - Index: 487
@@ -1061,13 +1061,13 @@ Body:
           - Index: 502
             Item: C_Chasher_Ear
           - Index: 503
-            Item: C_Cheering_Whistle
+            Item: C_Cheering_Whistle_J
           - Index: 504
             Item: C_Cheesy_Snack_In_Mouth
           - Index: 505
-            Item: C_Chef_Hat
+            Item: C_Hat_Of_Cook
           - Index: 506
-            Item: C_Cheks_Bandana
+            Item: C_Cheks_Vandana
           - Index: 507
             Item: C_Cherry_Blossom_Hat
           - Index: 508
@@ -1087,13 +1087,13 @@ Body:
           - Index: 515
             Item: C_Chick_Hat_BU
           - Index: 516
-            Item: C_Chick_Hat_J
-          - Index: 517
             Item: C_Chicken_Hat
+          - Index: 517
+            Item: C_Cock_Hat1
           - Index: 518
-            Item: C_Chicken_Hat_
+            Item: C_Cock_Hat2
           - Index: 519
-            Item: C_Chicken_Hat__
+            Item: C_Cock_Hat3
           - Index: 520
             Item: C_Chilly_Breath
           - Index: 521
@@ -1135,9 +1135,9 @@ Body:
           - Index: 539
             Item: C_Classical_Ribbon
           - Index: 540
-            Item: C_Clay_Poring_Jar
+            Item: C_Clay_Poring_Jar_Jp
           - Index: 541
-            Item: C_Clergy_Nurse_Cap
+            Item: C_DVAngelNurseCap
           - Index: 542
             Item: C_Clinging_Doram_2
           - Index: 543
@@ -1159,13 +1159,13 @@ Body:
           - Index: 551
             Item: C_Clutch_Bouquet
           - Index: 552
-            Item: C_Coati_Hat
+            Item: C_Quati_Hat
           - Index: 553
-            Item: C_Coiledup_Snake
+            Item: C_Coiledup_Snake_Hat1
           - Index: 554
             Item: C_Coiledup_Snake_Hat2
           - Index: 555
-            Item: C_Colorful_Dancing_Octopus
+            Item: C_Rainbow_L_Octopus
           - Index: 556
             Item: C_Combat_Vestige
           - Index: 557
@@ -1183,7 +1183,7 @@ Body:
           - Index: 563
             Item: C_Consecrate_F_Aureola
           - Index: 564
-            Item: C_Construction_Helmet
+            Item: C_Safety_Helmet
           - Index: 565
             Item: C_Cookie_Hat
           - Index: 566
@@ -1225,13 +1225,13 @@ Body:
           - Index: 584
             Item: C_Cowboy_Hat
           - Index: 585
-            Item: C_Cowboy_Hat_
+            Item: C_Cowboy_Hat_B
           - Index: 586
             Item: C_Cowboy_Hat_J
           - Index: 587
-            Item: C_Crescent_Hairpin
+            Item: C_First_Moon_Hair_Pin
           - Index: 588
-            Item: C_Crescent_Moon_Helm
+            Item: C_Crescent_Helm
           - Index: 589
             Item: C_Crimson_Booster
           - Index: 590
@@ -1241,9 +1241,9 @@ Body:
           - Index: 592
             Item: C_Crossed_Hair_Band
           - Index: 593
-            Item: C_Crow
+            Item: C_Gossip_Raven
           - Index: 594
-            Item: C_Crow_Hat
+            Item: C_Raven_Cap
           - Index: 595
             Item: C_Crow_Tengu_Mask
           - Index: 596
@@ -1251,11 +1251,11 @@ Body:
           - Index: 597
             Item: C_Crown_Of_Deceit
           - Index: 598
-            Item: C_Crown_of_Ancient_king
+            Item: C_Kings_Crown_
           - Index: 599
-            Item: C_Crown_of_Old_King_Red
+            Item: C_Kings_Crown
           - Index: 600
-            Item: C_Crown_of_Strawberry_Prince
+            Item: C_berry_Prince_Crown
           - Index: 601
             Item: C_Crushed_Snow_Man
           - Index: 602
@@ -1263,7 +1263,7 @@ Body:
           - Index: 603
             Item: C_Cube_Mask
           - Index: 604
-            Item: C_Cupids_Pink_Wings
+            Item: C_Cupid_Wing_Pink
           - Index: 605
             Item: C_Curupira_Hat_TW
           - Index: 606
@@ -1301,13 +1301,13 @@ Body:
           - Index: 622
             Item: C_Debris_Mini
           - Index: 623
-            Item: C_Decoration_Time
+            Item: C_Time_Accessory
           - Index: 624
             Item: C_Decoration_bluerose
           - Index: 625
-            Item: C_Decorative_Geographer
+            Item: C_Geographer_J
           - Index: 626
-            Item: C_Dectective_Hat
+            Item: C_Detective_Hat
           - Index: 627
             Item: C_Deep_Angel_Hairband
           - Index: 628
@@ -1321,7 +1321,7 @@ Body:
           - Index: 632
             Item: C_Demi_Freyja_Wing
           - Index: 633
-            Item: C_Demo_Mask
+            Item: C_Ganster_Mask
           - Index: 634
             Item: C_Demon_Crown
           - Index: 635
@@ -1331,15 +1331,15 @@ Body:
           - Index: 637
             Item: C_Desert_Prince
           - Index: 638
-            Item: C_Designer_Brush
+            Item: C_Der_Meisterpinsel
           - Index: 639
             Item: C_Detective_Mag_Glass
           - Index: 640
             Item: C_Devil_Whisper
           - Index: 641
-            Item: C_Devilring_Hat
+            Item: C_Deviling_Hat
           - Index: 642
-            Item: C_Devils_Feather_Cap
+            Item: C_Adv_Dev_SchCap
           - Index: 643
             Item: C_Deviruchi_Apron
           - Index: 644
@@ -1347,7 +1347,7 @@ Body:
           - Index: 645
             Item: C_Deviruchi_Cap
           - Index: 646
-            Item: C_Deviruchi_Headphone
+            Item: C_Devi_Headphone
           - Index: 647
             Item: C_Devoted_Eyes
           - Index: 648
@@ -1373,7 +1373,7 @@ Body:
           - Index: 658
             Item: C_Disapear_Time_J
           - Index: 659
-            Item: C_Disposable_Popcorn_Hat
+            Item: C_Disposable_Popcorn
           - Index: 660
             Item: C_Divers_Goggles
           - Index: 661
@@ -1387,7 +1387,7 @@ Body:
           - Index: 665
             Item: C_Diving_Goggles
           - Index: 666
-            Item: C_Doctor_Headband
+            Item: C_Doctor_Cap
           - Index: 667
             Item: C_Dog_Officer
           - Index: 668
@@ -1395,11 +1395,11 @@ Body:
           - Index: 669
             Item: C_Dokkebi_Mask
           - Index: 670
-            Item: C_Dolor_Thanatos
+            Item: C_Dolor_Hat
           - Index: 671
-            Item: C_Dolor_Thanatos_Mask
+            Item: C_Tha_Maero_Mask_J
           - Index: 672
-            Item: C_Donut_in_Mouth
+            Item: C_Donut_In_Mouth_J
           - Index: 673
             Item: C_Doram_Headband
           - Index: 674
@@ -1407,7 +1407,7 @@ Body:
           - Index: 675
             Item: C_Double_Horn_Helm
           - Index: 676
-            Item: C_Douce_Tiara
+            Item: C_PurpleCrystal_Tiara
           - Index: 677
             Item: C_Dr_Eggman_Mask
           - Index: 678
@@ -1415,17 +1415,17 @@ Body:
           - Index: 679
             Item: C_Dragon_Arhat_Mask
           - Index: 680
-            Item: C_Dragon_Cintamani_Hat1
+            Item: C_DragonCintamani_Hat1
           - Index: 681
-            Item: C_Dragon_Cintamani_Hat2
+            Item: C_DragonCintamani_Hat2
           - Index: 682
-            Item: C_Dragon_Cintamani_Hat3
+            Item: C_DragonCintamani_Hat3
           - Index: 683
-            Item: C_Dragon_Cintamani_Hat4
+            Item: C_DragonCintamani_Hat4
           - Index: 684
             Item: C_Dragon_Green_Aura
           - Index: 685
-            Item: C_Dragon_Helm
+            Item: C_Helm_Of_Dragoon
           - Index: 686
             Item: C_Dragon_Skull
           - Index: 687
@@ -1453,19 +1453,19 @@ Body:
           - Index: 698
             Item: C_Drooping_Bunny
           - Index: 699
-            Item: C_Drooping_Cat_Yellow
+            Item: C_Yellow_Drooping_Kitty
           - Index: 700
             Item: C_Drooping_Dorasuke
           - Index: 701
-            Item: C_Drooping_Eddga
+            Item: C_King_Tiger_Doll_Hat
           - Index: 702
             Item: C_Drooping_Kitty
           - Index: 703
-            Item: C_Drooping_Kitty_Pink
+            Item: C_Pink_Drooping_Kitty
           - Index: 704
-            Item: C_Drooping_Luwmin
+            Item: C_Tare_Luwmin
           - Index: 705
-            Item: C_Drooping_Morooc_Minion
+            Item: C_Droop_Morocc_Minion
           - Index: 706
             Item: C_Drooping_Omega
           - Index: 707
@@ -1473,9 +1473,9 @@ Body:
           - Index: 708
             Item: C_Drooping_Permeter
           - Index: 709
-            Item: C_Drooping_Pope_Casual
+            Item: C_Tare_Pope_Casual
           - Index: 710
-            Item: C_Drooping_White_Cat
+            Item: C_Drooping_White_Kitty
           - Index: 711
             Item: C_Droopy_Alice_Doll
           - Index: 712
@@ -1483,7 +1483,7 @@ Body:
           - Index: 713
             Item: C_Drosera_Hairpin
           - Index: 714
-            Item: C_Duneyrr_Hat
+            Item: C_Duneyrr_Helm
           - Index: 715
             Item: C_Dwarf_Beard
           - Index: 716
@@ -1533,7 +1533,7 @@ Body:
           - Index: 738
             Item: C_Elec_Guitar_Of_Phen
           - Index: 739
-            Item: C_Electro_Two_Sides_Up
+            Item: C_Electro_Two_Side_Up
           - Index: 740
             Item: C_Elegant_Wave
           - Index: 741
@@ -1545,7 +1545,7 @@ Body:
           - Index: 744
             Item: C_Elephant_Hat
           - Index: 745
-            Item: C_Elf_Ears
+            Item: C_Mischievous_Fairy
           - Index: 746
             Item: C_Elumina_Mini
           - Index: 747
@@ -1553,7 +1553,7 @@ Body:
           - Index: 748
             Item: C_Emperor_Penguin
           - Index: 749
-            Item: C_Enchanted_Dog
+            Item: Enchanted_Dog
           - Index: 750
             Item: C_Engineer_Cap
           - Index: 751
@@ -1563,7 +1563,7 @@ Body:
           - Index: 753
             Item: C_Ep19_Rgan
           - Index: 754
-            Item: C_Eremes_Guiles_Scarf_Black
+            Item: C_Eremes_Scarf_Black
           - Index: 755
             Item: C_Eremes_Scarf
           - Index: 756
@@ -1581,7 +1581,7 @@ Body:
           - Index: 762
             Item: C_Evil_Druid_Hat_Black
           - Index: 763
-            Item: C_Evil_Eggshell
+            Item: C_Mimic_Egg_Shell
           - Index: 764
             Item: C_Evil_Marcher_Hat
           - Index: 765
@@ -1615,7 +1615,7 @@ Body:
           - Index: 779
             Item: C_Experiment_Mind
           - Index: 780
-            Item: C_Exploding_Crimson_Flame
+            Item: C_Exploding_Wave_Sca
           - Index: 781
             Item: C_Explosion_gum
           - Index: 782
@@ -1641,7 +1641,7 @@ Body:
           - Index: 792
             Item: C_Face_Crusher
           - Index: 793
-            Item: C_Faceworm_Eggshell
+            Item: C_Faceworm_Egg_Shell
           - Index: 794
             Item: C_Fairy_Feathers
           - Index: 795
@@ -1669,7 +1669,7 @@ Body:
           - Index: 806
             Item: C_Fallen_Angel_Wing
           - Index: 807
-            Item: C_Falling_Red_Foliage
+            Item: C_Maple_Which_Falls_Rd
           - Index: 808
             Item: C_Falling_Snow
           - Index: 809
@@ -1685,9 +1685,9 @@ Body:
           - Index: 814
             Item: C_Fantastic_Wig
           - Index: 815
-            Item: C_Fashionable_Glasses
+            Item: C_Fashion_Sunglass
           - Index: 816
-            Item: C_Fate_Of_Black_Hand
+            Item: C_Blackhand_Of_Fate
           - Index: 817
             Item: C_Fawn_Ear
           - Index: 818
@@ -1733,7 +1733,7 @@ Body:
           - Index: 838
             Item: C_Fire_Giant_Red
           - Index: 839
-            Item: C_Fire_Muffler
+            Item: C_Flame_Muffler
           - Index: 840
             Item: C_Firinto_Scarf
           - Index: 841
@@ -1753,23 +1753,23 @@ Body:
           - Index: 848
             Item: C_Fishbowl_Parfait_Hat
           - Index: 849
-            Item: C_Flag_Cap
+            Item: C_Taiwan_Flag_Hat
           - Index: 850
-            Item: C_Flapping_Angel_Wing
+            Item: C_Flying_Angel_J
           - Index: 851
-            Item: C_Fleece_Hat
+            Item: C_Lamb_Hat1
           - Index: 852
-            Item: C_Fleece_Hat_
+            Item: C_Lamb_Hat2
           - Index: 853
-            Item: C_Flight_Cap
+            Item: C_Flying_Helmet
           - Index: 854
             Item: C_Floating_Ball_TW
           - Index: 855
-            Item: C_Floating_Ice
+            Item: C_Luwmin_Ice
           - Index: 856
             Item: C_Floating_Parasol
           - Index: 857
-            Item: C_Floating_Stone_of_Sage
+            Item: C_Floating_Stone_Of_Int
           - Index: 858
             Item: C_Flower_Hairband
           - Index: 859
@@ -1821,13 +1821,13 @@ Body:
           - Index: 882
             Item: C_Fluffy_Semi_Long_YL
           - Index: 883
-            Item: C_Fluttering_Feathers
+            Item: C_Feather_Fluttering
           - Index: 884
             Item: C_Fluttering_Haze
           - Index: 885
             Item: C_Flying_Drone
           - Index: 886
-            Item: C_Flying_Galapago
+            Item: C_FlyingGalapago
           - Index: 887
             Item: C_Flying_Tilby
           - Index: 888
@@ -1845,7 +1845,7 @@ Body:
           - Index: 894
             Item: C_Fox_Ears_Bell_Ribbon
           - Index: 895
-            Item: C_Foxhat
+            Item: C_Fox_Hat_J
           - Index: 896
             Item: C_Foxtail
           - Index: 897
@@ -1869,23 +1869,23 @@ Body:
           - Index: 906
             Item: C_Frog_Hood
           - Index: 907
-            Item: C_Frog_King_Hat
+            Item: C_King_Frog_Hat
           - Index: 908
             Item: C_Frozen_Land_Rose
           - Index: 909
-            Item: C_Fruit_of_Love
+            Item: C_Love_Berry
           - Index: 910
-            Item: C_Full_Bloom_Cherry_Tree
+            Item: C_Full_BloomCherry_Tree
           - Index: 911
             Item: C_Full_Bloom_Hairpin
           - Index: 912
-            Item: C_Full_Blossom_Sakura_Hairpin_Blue
+            Item: C_Full_Bloom_Hp_Blue
           - Index: 913
             Item: C_Funeral_Costume
           - Index: 914
             Item: C_Fur_Hat
           - Index: 915
-            Item: C_Furious_Wave
+            Item: C_Exploding_Wave_Red
           - Index: 916
             Item: C_GCM_Hair_BG
           - Index: 917
@@ -1919,7 +1919,7 @@ Body:
           - Index: 931
             Item: C_Gambler_Seal
           - Index: 932
-            Item: C_Gang_Doogun
+            Item: C_Necromencer_Hood
           - Index: 933
             Item: C_Gang_Scarf
           - Index: 934
@@ -1935,9 +1935,9 @@ Body:
           - Index: 939
             Item: C_Gelato_Hat
           - Index: 940
-            Item: C_GeminiS58_Eyes_Blue
+            Item: C_Gemini_Eyes
           - Index: 941
-            Item: C_GeminiS58_Eyes_Red
+            Item: C_Gemini_RedEyes
           - Index: 942
             Item: C_Gemini_Crown
           - Index: 943
@@ -1957,7 +1957,7 @@ Body:
           - Index: 950
             Item: C_Ghost_Holiday
           - Index: 951
-            Item: C_Ghost_Magicians_Knit_Hat
+            Item: C_Magician_Knithat
           - Index: 952
             Item: C_Ghost_Whisper
           - Index: 953
@@ -1971,7 +1971,7 @@ Body:
           - Index: 957
             Item: C_Giant_Mad_Bunny
           - Index: 958
-            Item: C_Giant_Ribbon_Bell
+            Item: C_Backside_Ribbon_Bell
           - Index: 959
             Item: C_Giant_Shark
           - Index: 960
@@ -2001,7 +2001,7 @@ Body:
           - Index: 972
             Item: C_Gluttony_CAPOO_TW
           - Index: 973
-            Item: C_Goat_Hat
+            Item: C_Sheep_Hat
           - Index: 974
             Item: C_Goblin_Mask_01
           - Index: 975
@@ -2013,7 +2013,7 @@ Body:
           - Index: 978
             Item: C_Goblini_Mask
           - Index: 979
-            Item: C_GodsHelm
+            Item: C_Gods_Helm
           - Index: 980
             Item: C_Gods_Rabbit_Pet
           - Index: 981
@@ -2037,13 +2037,13 @@ Body:
           - Index: 990
             Item: C_Golden_Exclamation
           - Index: 991
-            Item: C_Golden_Fish_Hat
+            Item: C_GoldFish_Hat
           - Index: 992
             Item: C_Golden_Gear
           - Index: 993
-            Item: C_Golden_Majestic_Goat
+            Item: C_Gold_Magestic_Goat
           - Index: 994
-            Item: C_Golden_Poring_Hat
+            Item: C_Flower_Poring_Hat
           - Index: 995
             Item: C_Golden_Question
           - Index: 996
@@ -2091,9 +2091,9 @@ Body:
           - Index: 1017
             Item: C_Green_Foxtail
           - Index: 1018
-            Item: C_Green_Hat
+            Item: C_Woodie_Hat
           - Index: 1019
-            Item: C_Green_Onion_in_Mouth
+            Item: C_Leek_In_Mouth
           - Index: 1020
             Item: C_Green_Poring_Hairpin
           - Index: 1021
@@ -2101,7 +2101,7 @@ Body:
           - Index: 1022
             Item: C_Grisly_Soul
           - Index: 1023
-            Item: C_Group_of_Stars
+            Item: C_ManyStars_TW
           - Index: 1024
             Item: C_Gryphon_Hairband
           - Index: 1025
@@ -2163,23 +2163,23 @@ Body:
           - Index: 1053
             Item: C_Hair_Brush
           - Index: 1054
-            Item: C_Hair_Bun_Black
+            Item: C_Hair_Bun_BL
           - Index: 1055
-            Item: C_Hair_Bun_Blue
+            Item: C_Hair_Bun_BU
           - Index: 1056
-            Item: C_Hair_Bun_Crimson
+            Item: C_Hair_Bun_OM
           - Index: 1057
-            Item: C_Hair_Bun_Green
+            Item: C_Hair_Bun_GN
           - Index: 1058
-            Item: C_Hair_Bun_Purple
+            Item: C_Hair_Bun_PP
           - Index: 1059
-            Item: C_Hair_Bun_Red
+            Item: C_Hair_Bun_RD
           - Index: 1060
             Item: C_Hair_Bun_Wave
           - Index: 1061
-            Item: C_Hair_Bun_White
+            Item: C_Hair_Bun_WH
           - Index: 1062
-            Item: C_Hair_Bun_Yellow
+            Item: C_Hair_Bun_YL
           - Index: 1063
             Item: C_Hair_Of_The_Strong
           - Index: 1064
@@ -2191,7 +2191,7 @@ Body:
           - Index: 1067
             Item: C_Halloween_Candypouch
           - Index: 1068
-            Item: C_Halloween_CatShort
+            Item: C_Halloween_Cat_Short
           - Index: 1069
             Item: C_Halloween_Cat_Long
           - Index: 1070
@@ -2217,7 +2217,7 @@ Body:
           - Index: 1080
             Item: C_Happy_Lunatic_Ear
           - Index: 1081
-            Item: C_Happy_Parrot
+            Item: C_Chatty_Parrot
           - Index: 1082
             Item: C_Happy_Peace_Proof
           - Index: 1083
@@ -2243,9 +2243,9 @@ Body:
           - Index: 1093
             Item: C_Hat_of_Goggle
           - Index: 1094
-            Item: C_Hatta_Black
+            Item: C_Hattah_Black
           - Index: 1095
-            Item: C_Hawkeye
+            Item: C_Hawkeyes
           - Index: 1096
             Item: C_Headgear_Of_Queen
           - Index: 1097
@@ -2255,11 +2255,11 @@ Body:
           - Index: 1099
             Item: C_Heart_Chiffon_Rabbit
           - Index: 1100
-            Item: C_Heart_Eyebandage
+            Item: C_Heart_Eyepatch
           - Index: 1101
             Item: C_Heart_Hair_Pin
           - Index: 1102
-            Item: C_Heart_Ribbon_Hairband
+            Item: C_Heart_Ribbon_Band
           - Index: 1103
             Item: C_Heart_Stick_Choco
           - Index: 1104
@@ -2269,7 +2269,7 @@ Body:
           - Index: 1106
             Item: C_Heaven_Cage
           - Index: 1107
-            Item: C_Heavenly_Dark_Flame
+            Item: C_8Type_PurgatorialWing
           - Index: 1108
             Item: C_Heavenly_Order
           - Index: 1109
@@ -2293,7 +2293,7 @@ Body:
           - Index: 1118
             Item: C_Helm_of_Darkness
           - Index: 1119
-            Item: C_Helm_of_Thoth
+            Item: C_Thoth_Mask
           - Index: 1120
             Item: C_Helmet_Of_Siegfried_J
           - Index: 1121
@@ -2301,9 +2301,9 @@ Body:
           - Index: 1122
             Item: C_Hermose_Cap
           - Index: 1123
-            Item: C_Hexagon_Glasses
+            Item: C_Hexagon_Spectacles
           - Index: 1124
-            Item: C_Hibiscus
+            Item: C_Hibiscus_J
           - Index: 1125
             Item: C_Hill_Wind_Mask
           - Index: 1126
@@ -2311,13 +2311,13 @@ Body:
           - Index: 1127
             Item: C_Hockey_Mask
           - Index: 1128
-            Item: C_Holo_Ear
+            Item: Horo_Ears
           - Index: 1129
-            Item: C_Holy_Eggshell
+            Item: C_Holy_Egg_Hat
           - Index: 1130
             Item: C_Holy_Klobuk
           - Index: 1131
-            Item: C_Holy_Marching_Hat
+            Item: C_Holy_Marching_Hat_J
           - Index: 1132
             Item: C_Holy_Mom_Love
           - Index: 1133
@@ -2343,13 +2343,13 @@ Body:
           - Index: 1143
             Item: C_Horo_Ears_WH
           - Index: 1144
-            Item: C_Horse_Hairpin
+            Item: C_Horse_Hairpin1
           - Index: 1145
-            Item: C_Horse_Hairpin_
+            Item: C_Horse_Hairpin2
           - Index: 1146
             Item: C_Hosangto_Hat
           - Index: 1147
-            Item: C_Hot_Blood_Headband
+            Item: C_Headband_Of_Power
           - Index: 1148
             Item: C_Hot_Spring
           - Index: 1149
@@ -2359,7 +2359,7 @@ Body:
           - Index: 1151
             Item: C_Hunting_Cap_Of_Gust
           - Index: 1152
-            Item: C_Husky_Hat
+            Item: C_Puppy_Hat2
           - Index: 1153
             Item: C_HwaHoJumJung_V
           - Index: 1154
@@ -2375,7 +2375,7 @@ Body:
           - Index: 1159
             Item: C_Iceflake_Hat
           - Index: 1160
-            Item: C_Ichthys_Rosario
+            Item: C_Holy_Rosario
           - Index: 1161
             Item: C_Idun_Green_Apple
           - Index: 1162
@@ -2403,7 +2403,7 @@ Body:
           - Index: 1173
             Item: C_Indi_Feather_Band
           - Index: 1174
-            Item: C_Indian_Hairband
+            Item: C_Indian_Hair_Piece
           - Index: 1175
             Item: C_Indomitable_Crown
           - Index: 1176
@@ -2439,11 +2439,11 @@ Body:
           - Index: 1191
             Item: C_Iron_Cane
           - Index: 1192
-            Item: C_Isabella_Blue_Ears
+            Item: C_Isabella_Blue_Ear
           - Index: 1193
             Item: C_Isabella_Brown_Ear
           - Index: 1194
-            Item: C_Isabella_Red_Ears
+            Item: C_Isabella_Red_Ear
           - Index: 1195
             Item: C_JP_EV01
           - Index: 1196
@@ -2531,13 +2531,13 @@ Body:
           - Index: 1237
             Item: C_Key_To_Happiness
           - Index: 1238
-            Item: C_Khalitzburg_KN_Helm_BL
+            Item: C_Khalitzburg_Helm_BL
           - Index: 1239
             Item: C_Khalitzburg_KN_Helm_W
           - Index: 1240
-            Item: C_Khalitzburg_Knight_Helm
+            Item: C_Khalitzburg_KN_Helm
           - Index: 1241
-            Item: C_Kindergarten_Hat
+            Item: C_Preschool_Hat
           - Index: 1242
             Item: C_King_Berry
           - Index: 1243
@@ -2551,13 +2551,13 @@ Body:
           - Index: 1247
             Item: C_King_Prawn_Hat
           - Index: 1248
-            Item: C_King_Sura_Headband
+            Item: C_Shura_King_Pledge
           - Index: 1249
             Item: C_Kings_Twin_Sword
           - Index: 1250
             Item: C_Kirin_Wing
           - Index: 1251
-            Item: C_Kishu_Dog
+            Item: C_Kishu_Inu
           - Index: 1252
             Item: C_Kiss_Of_Angel
           - Index: 1253
@@ -2599,13 +2599,13 @@ Body:
           - Index: 1271
             Item: C_Lapine_Wing
           - Index: 1272
-            Item: C_Large_Hungry_Fish
+            Item: C_Starving_Fish_Hat
           - Index: 1273
-            Item: C_Large_Orc_Hero_Helm
+            Item: C_L_Orc_Hero_Helm
           - Index: 1274
             Item: C_Large_Ribbon_Muffler
           - Index: 1275
-            Item: C_Large_Ribbon_Muffler_Red
+            Item: C_L_RibbonMuff_Red
           - Index: 1276
             Item: C_Large_Sorcerer_Crown
           - Index: 1277
@@ -2615,13 +2615,13 @@ Body:
           - Index: 1279
             Item: C_Laser_of_Eagle
           - Index: 1280
-            Item: C_Laurel
+            Item: C_Emperor_Wreath_J
           - Index: 1281
-            Item: C_Laurel_Wreath
+            Item: C_Laurel_Wreath_J
           - Index: 1282
-            Item: C_Lazy_Cat
+            Item: C_White_Drooping_Kitty
           - Index: 1283
-            Item: C_Lazy_Ninetail
+            Item: C_Drooping_Nine_Tail
           - Index: 1284
             Item: C_Lazy_Raccoon
           - Index: 1285
@@ -2675,7 +2675,7 @@ Body:
           - Index: 1309
             Item: C_Little_Devil_S_Horn
           - Index: 1310
-            Item: C_Little_Devil_Wings
+            Item: C_Devil_Wing
           - Index: 1311
             Item: C_Little_Fhat
           - Index: 1312
@@ -2693,25 +2693,25 @@ Body:
           - Index: 1318
             Item: C_Lolita_Two_Side_Up
           - Index: 1319
-            Item: C_LongHair_CatEar
+            Item: C_Cat_Ear_Long
           - Index: 1320
             Item: C_Long_Octopus_Balloon
           - Index: 1321
-            Item: C_Long_Pony_Black
+            Item: C_Long_Pony_BL
           - Index: 1322
-            Item: C_Long_Pony_Blue
+            Item: C_Long_Pony_BU
           - Index: 1323
-            Item: C_Long_Pony_Crimson
+            Item: C_Long_Pony_OM
           - Index: 1324
-            Item: C_Long_Pony_Green
+            Item: C_Long_Pony_GN
           - Index: 1325
-            Item: C_Long_Pony_Purple
+            Item: C_Long_Pony_PP
           - Index: 1326
-            Item: C_Long_Pony_Red
+            Item: C_Long_Pony_RD
           - Index: 1327
-            Item: C_Long_Pony_White
+            Item: C_Long_Pony_WH
           - Index: 1328
-            Item: C_Long_Pony_Yellow
+            Item: C_Long_Pony_YL
           - Index: 1329
             Item: C_Long_Ribbon
           - Index: 1330
@@ -2739,21 +2739,21 @@ Body:
           - Index: 1341
             Item: C_Looking
           - Index: 1342
-            Item: C_Loose_Wave_Twin
+            Item: C_Loose_Wave_Twin_BL
           - Index: 1343
-            Item: C_Loose_Wave_Twin_Blue
+            Item: C_Loose_Wave_Twin_BU
           - Index: 1344
-            Item: C_Loose_Wave_Twin_Crimson
+            Item: C_Loose_Wave_Twin_OM
           - Index: 1345
-            Item: C_Loose_Wave_Twin_Green
+            Item: C_Loose_Wave_Twin_GN
           - Index: 1346
-            Item: C_Loose_Wave_Twin_Purple
+            Item: C_Loose_Wave_Twin_PP
           - Index: 1347
-            Item: C_Loose_Wave_Twin_Red
+            Item: C_Loose_Wave_Twin_RD
           - Index: 1348
-            Item: C_Loose_Wave_Twin_White
+            Item: C_Loose_Wave_Twin_WH
           - Index: 1349
-            Item: C_Loose_Wave_Twin_Yellow
+            Item: C_Loose_Wave_Twin_YL
           - Index: 1350
             Item: C_Lop_Bunny_Cloak
           - Index: 1351
@@ -2781,15 +2781,15 @@ Body:
           - Index: 1362
             Item: C_Love_Daddy_2013
           - Index: 1363
-            Item: C_Love_Feelings
+            Item: C_Love_Feeling
           - Index: 1364
-            Item: C_Love_Fragment
+            Item: C_Love_Piece
           - Index: 1365
-            Item: C_Love_Games
+            Item: C_Lovegame_Hat
           - Index: 1366
             Item: C_Love_Guard_V
           - Index: 1367
-            Item: C_Love_Rabbit_Hood
+            Item: LI_C_Love_Rabbit_Hood
           - Index: 1368
             Item: C_Lovely_Heart_Cap
           - Index: 1369
@@ -2811,7 +2811,7 @@ Body:
           - Index: 1377
             Item: C_Low_Pony_YL
           - Index: 1378
-            Item: C_Loyal_Servant_of_Devil_Morocc
+            Item: C_Morocc_Kid_Servant
           - Index: 1379
             Item: C_Lucky_Clover
           - Index: 1380
@@ -2825,7 +2825,7 @@ Body:
           - Index: 1384
             Item: C_Lunatic_Bag
           - Index: 1385
-            Item: C_Lunatic_Hanging_Ear_BL
+            Item: C_Lunatic_Ear_Black
           - Index: 1386
             Item: C_Lunatic_Hat
           - Index: 1387
@@ -2861,7 +2861,7 @@ Body:
           - Index: 1402
             Item: C_Machoman_Glasses
           - Index: 1403
-            Item: C_Mackerel_Pike
+            Item: C_Golden_Fish
           - Index: 1404
             Item: C_Mad_Hatter
           - Index: 1405
@@ -2875,9 +2875,9 @@ Body:
           - Index: 1409
             Item: C_Magic_Circle_BL
           - Index: 1410
-            Item: C_Magic_Decoy_Doll
+            Item: C_Magicdecoy_Doll
           - Index: 1411
-            Item: C_Magic_Eyes
+            Item: C_Magic_Eyes_J
           - Index: 1412
             Item: C_Magic_Heir_TW
           - Index: 1413
@@ -2895,9 +2895,9 @@ Body:
           - Index: 1419
             Item: C_Magician_Hat
           - Index: 1420
-            Item: C_Magician_Headdress
+            Item: C_Maggi_Head_Dress
           - Index: 1421
-            Item: C_Magician_White_Hat
+            Item: C_White_Wizardry_Hat
           - Index: 1422
             Item: C_Magicstone_of_Grace
           - Index: 1423
@@ -2909,11 +2909,11 @@ Body:
           - Index: 1426
             Item: C_Mainspring_Screw
           - Index: 1427
-            Item: C_Majestic_Devil_Horns
+            Item: C_Majestic_Evil_Horn
           - Index: 1428
             Item: C_Majestic_Helmet_BL
           - Index: 1429
-            Item: C_Majestihelm
+            Item: C_Majestic_Helmet
           - Index: 1430
             Item: C_Male_Poring_Balloon
           - Index: 1431
@@ -2923,9 +2923,9 @@ Body:
           - Index: 1433
             Item: C_Maneater_Flower_Hp
           - Index: 1434
-            Item: C_Mans_Medal
+            Item: C_Man_Medal
           - Index: 1435
-            Item: C_Mans_Medal_Gold
+            Item: C_Man_Medal_Gold
           - Index: 1436
             Item: C_Many_Flowers_Prayer
           - Index: 1437
@@ -2933,7 +2933,7 @@ Body:
           - Index: 1438
             Item: C_Marcher_Hat
           - Index: 1439
-            Item: C_Marin_Hat
+            Item: C_Marin_Crown
           - Index: 1440
             Item: C_Marin_Muffler
           - Index: 1441
@@ -2973,7 +2973,7 @@ Body:
           - Index: 1458
             Item: C_Mechanical_Fairy_Wing
           - Index: 1459
-            Item: C_Mechanical_Feather_Hairband
+            Item: C_Mech_Feather_Hairband
           - Index: 1460
             Item: C_Mechanical_Plant_Hat
           - Index: 1461
@@ -2993,9 +2993,9 @@ Body:
           - Index: 1468
             Item: C_Melon_Helmet
           - Index: 1469
-            Item: C_Memory_of_Lovers
+            Item: C_Memories_Of_Lovers
           - Index: 1470
-            Item: C_Mercury_Riser
+            Item: C_Mercury_Helm
           - Index: 1471
             Item: C_Merlion_Hat_MSP
           - Index: 1472
@@ -3005,9 +3005,9 @@ Body:
           - Index: 1474
             Item: C_Mermaid_Wig_Peach
           - Index: 1475
-            Item: C_Metal_Dragon_Hat
+            Item: MetalDragon_Hat
           - Index: 1476
-            Item: C_Metal_Dragon_Helm
+            Item: MetalDragon_Helm
           - Index: 1477
             Item: C_Midas_Whisper
           - Index: 1478
@@ -3057,23 +3057,23 @@ Body:
           - Index: 1500
             Item: C_Mobile_Pursuit_System
           - Index: 1501
-            Item: C_Monk_Hat
+            Item: C_Holy_Bonnet
           - Index: 1502
-            Item: C_Monkey_Coat_Hat
+            Item: C_Monkey_On_Fur_Hat
           - Index: 1503
             Item: C_Mono_Gothic_Bonnet
           - Index: 1504
             Item: C_Monochrome_Cap
           - Index: 1505
-            Item: C_Monochrome_Ribbon_Hat
+            Item: C_Monochrome_RibbonHat
           - Index: 1506
-            Item: C_Monster_Card
+            Item: C_Card_In_The_Mouth
           - Index: 1507
             Item: C_MoonStar_Accessory
           - Index: 1508
             Item: C_Moon_Eyepatch
           - Index: 1509
-            Item: C_Moon_Rabbit_Hat
+            Item: C_Spring_Rabbit_Hat
           - Index: 1510
             Item: C_Moonlight_Bell
           - Index: 1511
@@ -3101,11 +3101,11 @@ Body:
           - Index: 1522
             Item: C_Mouton_Life
           - Index: 1523
-            Item: C_Mouton_Life_B
+            Item: C_Mouton_Life_BL
           - Index: 1524
             Item: C_Muka_Sombrero
           - Index: 1525
-            Item: C_Munchs_Scream
+            Item: C_Mr_Scream
           - Index: 1526
             Item: C_Muranyasa
           - Index: 1527
@@ -3113,13 +3113,13 @@ Body:
           - Index: 1528
             Item: C_Music_Decoration
           - Index: 1529
-            Item: C_Musketeer_Hat
+            Item: C_Noble_Hat
           - Index: 1530
-            Item: C_Mystic_Eye
+            Item: C_Demons_Eye
           - Index: 1531
             Item: C_Mystical_Wing
           - Index: 1532
-            Item: C_Mythlit_Hat
+            Item: Mythlit_Hat
           - Index: 1533
             Item: C_N_Forest_Cat
           - Index: 1534
@@ -3145,7 +3145,7 @@ Body:
           - Index: 1544
             Item: C_Neko_Mimi_Kafra
           - Index: 1545
-            Item: C_Nekomimi_Cyber_Headphone
+            Item: C_CatEars_Cyber_HeadP
           - Index: 1546
             Item: C_Neon_Half_Long
           - Index: 1547
@@ -3155,11 +3155,11 @@ Body:
           - Index: 1549
             Item: C_NettyHeart_BalloonGum
           - Index: 1550
-            Item: C_New_Wave_Sunglasses
+            Item: C_New_Wave_Sunglass
           - Index: 1551
             Item: C_New_Year_Hairpin
           - Index: 1552
-            Item: C_Niffleheim_Bunny_Hat
+            Item: C_Niflheim_Bunny_Hat
           - Index: 1553
             Item: C_Nifl_Bloom
           - Index: 1554
@@ -3175,7 +3175,7 @@ Body:
           - Index: 1559
             Item: C_Ninja_Scroll
           - Index: 1560
-            Item: C_Nipper_Hairpin
+            Item: C_Forceps_Hairpin
           - Index: 1561
             Item: C_Noah_Hat
           - Index: 1562
@@ -3183,7 +3183,7 @@ Body:
           - Index: 1563
             Item: C_Noble_Mask
           - Index: 1564
-            Item: C_Noodles_Hat
+            Item: C_Slurp_Slurp_Hat
           - Index: 1565
             Item: C_Northern_Cross
           - Index: 1566
@@ -3191,9 +3191,9 @@ Body:
           - Index: 1567
             Item: C_Notation_Hairband
           - Index: 1568
-            Item: C_Note_Headphone
+            Item: C_Headset_OST
           - Index: 1569
-            Item: C_Nuns_Veil
+            Item: C_Blue_Coif
           - Index: 1570
             Item: C_Nurse_Cap
           - Index: 1571
@@ -3213,13 +3213,13 @@ Body:
           - Index: 1578
             Item: C_Ocean_Color_Long
           - Index: 1579
-            Item: C_Octopus_Hat
+            Item: C_Octopus_Hat_J
           - Index: 1580
             Item: C_Octopus_Leg_I_M_V
           - Index: 1581
             Item: C_Odin_Mask
           - Index: 1582
-            Item: C_Odium_Thanatos_Mask
+            Item: C_Thanatos_Mal_Mask
           - Index: 1583
             Item: C_Old_Pink_Poo_Hat
           - Index: 1584
@@ -3237,13 +3237,13 @@ Body:
           - Index: 1590
             Item: C_OpenAir_Headset_Red
           - Index: 1591
-            Item: C_Open_Air_Headset
+            Item: C_OpenAir_Headset
           - Index: 1592
             Item: C_Opera_Ghost_Mask
           - Index: 1593
-            Item: C_Orange_Helmet
+            Item: C_Orange_Hat
           - Index: 1594
-            Item: C_Orange_Ribbon
+            Item: C_Ribbon_Orange
           - Index: 1595
             Item: C_Orange_Tabby_Cat
           - Index: 1596
@@ -3259,7 +3259,7 @@ Body:
           - Index: 1601
             Item: C_Owlviscount_Silk_Hat
           - Index: 1602
-            Item: C_Oyster_Parakeet
+            Item: C_Crown_Parrot
           - Index: 1603
             Item: C_PGstone_Knit_Hat_BW
           - Index: 1604
@@ -3297,7 +3297,7 @@ Body:
           - Index: 1620
             Item: C_Peacock_Feather
           - Index: 1621
-            Item: C_Peco_Ears
+            Item: C_Pecopeco_Wing_Ears
           - Index: 1622
             Item: C_Pecopeco_Cap
           - Index: 1623
@@ -3331,19 +3331,19 @@ Body:
           - Index: 1637
             Item: C_Phaya_Ploeng_Suriyan
           - Index: 1638
-            Item: C_Phoenix_Crown
+            Item: C_Chinese_Crown
           - Index: 1639
             Item: C_Piamette_BowTie_Red
           - Index: 1640
             Item: C_Piamette_Bowtie
           - Index: 1641
-            Item: C_Piamette_Curls
+            Item: C_Piamette_Roll_Hair
           - Index: 1642
-            Item: C_Piamette_Curls_SV
+            Item: C_Piamette_Roll_Hair_SV
           - Index: 1643
             Item: C_Piamette_Hood
           - Index: 1644
-            Item: C_Piamette_Red_Hood
+            Item: C_Piamette_Hood_Red
           - Index: 1645
             Item: C_Picky_Egg_Shell
           - Index: 1646
@@ -3361,7 +3361,7 @@ Body:
           - Index: 1652
             Item: C_Pigeon_Hat
           - Index: 1653
-            Item: C_Piggie_Bank
+            Item: C_Pig_Moneybox
           - Index: 1654
             Item: C_Piggyback
           - Index: 1655
@@ -3381,13 +3381,13 @@ Body:
           - Index: 1662
             Item: C_Pink_Pajamas_Hat
           - Index: 1663
-            Item: C_Pink_Ribbon
+            Item: C_Ribbon_Pink
           - Index: 1664
             Item: C_Pipe_Of_Jiraiya
           - Index: 1665
             Item: C_Pirate_Dagger
           - Index: 1666
-            Item: C_Pirates_Hood
+            Item: C_Pirate_Bandana
           - Index: 1667
             Item: C_Pirates_Pride
           - Index: 1668
@@ -3409,7 +3409,7 @@ Body:
           - Index: 1676
             Item: C_Plaster
           - Index: 1677
-            Item: C_Pocketwatch_Hair_Ornament
+            Item: C_PocketWatch_Hair_Orna
           - Index: 1678
             Item: C_Poison_Spore_Hat
           - Index: 1679
@@ -3417,7 +3417,7 @@ Body:
           - Index: 1680
             Item: C_Polar_Bear_Cap
           - Index: 1681
-            Item: C_Pomelo_Helmet
+            Item: C_Yellow_Yuzu_Hat
           - Index: 1682
             Item: C_Poo_Poo_Hat
           - Index: 1683
@@ -3435,21 +3435,21 @@ Body:
           - Index: 1689
             Item: C_Poporing_Cap
           - Index: 1690
-            Item: C_Poporing_Mascot_Head
+            Item: C_Poporing_Mascot_Cos
           - Index: 1691
             Item: C_Poporing_Muffler
           - Index: 1692
-            Item: C_Popping_Popcorn_Hat
+            Item: C_Pop_Popcorn_Hat
           - Index: 1693
             Item: C_Poring_Bag
           - Index: 1694
             Item: C_Poring_Basket
           - Index: 1695
-            Item: C_Poring_Cake_Hat
+            Item: C_Poring_Cake_Cap
           - Index: 1696
             Item: C_Poring_Cream_Soda
           - Index: 1697
-            Item: C_Poring_Fedora_Hat
+            Item: C_Boss_Hat
           - Index: 1698
             Item: C_Poring_Hat
           - Index: 1699
@@ -3461,13 +3461,13 @@ Body:
           - Index: 1702
             Item: C_Poring_Muffler
           - Index: 1703
-            Item: C_Poring_Pirate_Hat
+            Item: C_Poring_Pirate
           - Index: 1704
             Item: C_Poring_Soap_Pipe
           - Index: 1705
-            Item: C_Poring_Sun_Visor
+            Item: C_HappySummer_SunVisor
           - Index: 1706
-            Item: C_Poring_Sunglasses
+            Item: C_Poring_Sunglasses_J
           - Index: 1707
             Item: C_Poring_Swim_Ring
           - Index: 1708
@@ -3503,27 +3503,27 @@ Body:
           - Index: 1723
             Item: C_Protect_Of_Crown
           - Index: 1724
-            Item: C_Pterios_Fins
+            Item: C_37_Sculpt
           - Index: 1725
             Item: C_Pumpkin_Hat
           - Index: 1726
             Item: C_Pumpkin_Head
           - Index: 1727
-            Item: C_Pumpkin_Toque
+            Item: C_Pumpkin_Cock_Hat
           - Index: 1728
             Item: C_Puppy_Hat
           - Index: 1729
             Item: C_Puppy_Hat_WH
           - Index: 1730
-            Item: C_Puppy_Headband
+            Item: C_Ear_Of_Puppy
           - Index: 1731
             Item: C_Puppy_Love
           - Index: 1732
             Item: C_Pure_Love_Muffler
           - Index: 1733
-            Item: C_Pure_White_Marching_Hat
+            Item: C_PW_Marching_Hat
           - Index: 1734
-            Item: C_Pure_White_Ribbon
+            Item: C_Ribbon_Of_Lady
           - Index: 1735
             Item: C_Put_On_Coat
           - Index: 1736
@@ -3535,7 +3535,7 @@ Body:
           - Index: 1739
             Item: C_QueenAnzRevenge
           - Index: 1740
-            Item: C_Queen_Scarabas_Helmet
+            Item: C_Q_Scaraba_Crown
           - Index: 1741
             Item: C_Queen_of_Calamity
           - Index: 1742
@@ -3605,7 +3605,7 @@ Body:
           - Index: 1774
             Item: C_ROS2024_Wing_4
           - Index: 1775
-            Item: C_RO_Celebration_Hat
+            Item: C_RoCelebrationHat
           - Index: 1776
             Item: C_RTC_Second_Best
           - Index: 1777
@@ -3615,7 +3615,7 @@ Body:
           - Index: 1779
             Item: C_RTC_Winner_Only
           - Index: 1780
-            Item: C_RWC2013_Japan_Hat
+            Item: C_RWC_2013_Hat
           - Index: 1781
             Item: C_RWC_Champ_Crown
           - Index: 1782
@@ -3635,13 +3635,13 @@ Body:
           - Index: 1789
             Item: C_Rabbit_Magic_Hat
           - Index: 1790
-            Item: C_Rabbit_Ribbon_Hat
+            Item: C_Rabbit_Ribbon
           - Index: 1791
             Item: C_Rabbit_Tail
           - Index: 1792
-            Item: C_Raccoon_Hat
+            Item: C_Smokie_Hat
           - Index: 1793
-            Item: C_Radiant_Rainbow_Wings
+            Item: C_14_RainbowWing
           - Index: 1794
             Item: C_Radio_Antenna
           - Index: 1795
@@ -3691,13 +3691,13 @@ Body:
           - Index: 1817
             Item: C_Red_Cherry_Blossom
           - Index: 1818
-            Item: C_Red_Deviruchi_Hat
+            Item: C_Red_Deviruchi_Cap
           - Index: 1819
             Item: C_Red_Dress_Hat
           - Index: 1820
             Item: C_Red_Glasses
           - Index: 1821
-            Item: C_Red_Hare_Hat
+            Item: C_Horse_King_Red
           - Index: 1822
             Item: C_Red_Hood
           - Index: 1823
@@ -3705,7 +3705,7 @@ Body:
           - Index: 1824
             Item: C_Red_Paeonia
           - Index: 1825
-            Item: C_Red_Pencil_In_Mouth
+            Item: C_Red_Pencil_Mouth
           - Index: 1826
             Item: C_Red_PhD_Hat
           - Index: 1827
@@ -3717,11 +3717,11 @@ Body:
           - Index: 1830
             Item: C_Red_Vane_Hairpin
           - Index: 1831
-            Item: C_Red_Wind_Hat
+            Item: C_Red_Wing_Hat
           - Index: 1832
             Item: C_Red_Wizardry_Hat
           - Index: 1833
-            Item: C_Red_and_White_Mochiring_Hat
+            Item: C_RW_Mochiring_Hat
           - Index: 1834
             Item: C_Reginleif_Hairband
           - Index: 1835
@@ -3733,9 +3733,9 @@ Body:
           - Index: 1838
             Item: C_Republic_Hat
           - Index: 1839
-            Item: C_Requiem_Crown_of_Light_and_Dark
+            Item: C_Bldy_Light_Dark_Crown
           - Index: 1840
-            Item: C_Resonate_Taego
+            Item: ResonateTaego_TW
           - Index: 1841
             Item: C_Rhythm_Hairband
           - Index: 1842
@@ -3749,7 +3749,7 @@ Body:
           - Index: 1846
             Item: C_Ribbon_Chef_Hat
           - Index: 1847
-            Item: C_Ribbon_Hat
+            Item: C_Hat_Of_Girl
           - Index: 1848
             Item: C_Ribbon_Magic_Hat
           - Index: 1849
@@ -3757,13 +3757,13 @@ Body:
           - Index: 1850
             Item: C_Ribbon_R_Bag
           - Index: 1851
-            Item: C_Ribbon_Red
+            Item: C_Red_Ribbon_J
           - Index: 1852
             Item: C_Ribbon_White
           - Index: 1853
             Item: C_Ribbon_Yellow
           - Index: 1854
-            Item: C_Rice_Ball_Hat
+            Item: C_Onigiri_Hat
           - Index: 1855
             Item: C_Rideword_Hat
           - Index: 1856
@@ -3771,11 +3771,11 @@ Body:
           - Index: 1857
             Item: C_Rigel_Hair
           - Index: 1858
-            Item: C_Rinzu_Helmet
+            Item: C_Bright_Fury
           - Index: 1859
             Item: C_Roast_Memory
           - Index: 1860
-            Item: C_Robin_Egg_Minihat
+            Item: C_Egg_Minihat
           - Index: 1861
             Item: C_Robo_Eye
           - Index: 1862
@@ -3783,23 +3783,23 @@ Body:
           - Index: 1863
             Item: C_Rocking_Short
           - Index: 1864
-            Item: C_Rolf_Von_Ziege_666_II
+            Item: C_Rolf_Von_Gigue_666
           - Index: 1865
-            Item: C_Roll_Twin_Black
+            Item: C_Roll_Twin_BL
           - Index: 1866
-            Item: C_Roll_Twin_Blue
+            Item: C_Roll_Twin_BU
           - Index: 1867
-            Item: C_Roll_Twin_Crimson
+            Item: C_Roll_Twin_OM
           - Index: 1868
-            Item: C_Roll_Twin_Green
+            Item: C_Roll_Twin_GN
           - Index: 1869
-            Item: C_Roll_Twin_Purple
+            Item: C_Roll_Twin_PP
           - Index: 1870
-            Item: C_Roll_Twin_Red
+            Item: C_Roll_Twin_RD
           - Index: 1871
-            Item: C_Roll_Twin_White
+            Item: C_Roll_Twin_WH
           - Index: 1872
-            Item: C_Roll_Twin_Yellow
+            Item: C_Roll_Twin_YL
           - Index: 1873
             Item: C_Romance_Rose_J
           - Index: 1874
@@ -3813,7 +3813,7 @@ Body:
           - Index: 1878
             Item: C_Rose_Corsage
           - Index: 1879
-            Item: C_Rose_Corsage_
+            Item: C_Cactus_Corsage
           - Index: 1880
             Item: C_Rose_Crispinette
           - Index: 1881
@@ -3899,7 +3899,7 @@ Body:
           - Index: 1921
             Item: C_Saint_Frill_Ribbon
           - Index: 1922
-            Item: C_Sake
+            Item: C_Japan_Winecup
           - Index: 1923
             Item: C_Sakura_Branch
           - Index: 1924
@@ -3951,7 +3951,7 @@ Body:
           - Index: 1947
             Item: C_Sausage
           - Index: 1948
-            Item: C_Savage_Babe_Hat
+            Item: C_Savage_Baby_Hat_Jp
           - Index: 1949
             Item: C_Sberry_Donut_In_Mouth
           - Index: 1950
@@ -3963,7 +3963,7 @@ Body:
           - Index: 1953
             Item: C_Scepter
           - Index: 1954
-            Item: C_Schmitz_Helm
+            Item: C_Schmidt_Helm
           - Index: 1955
             Item: C_School_Bag_BL
           - Index: 1956
@@ -3973,7 +3973,7 @@ Body:
           - Index: 1958
             Item: C_School_Bag_RD
           - Index: 1959
-            Item: C_Scooter_Hat
+            Item: C_Scooter_Hat_J
           - Index: 1960
             Item: C_Scorpio_Diadem
           - Index: 1961
@@ -3981,15 +3981,15 @@ Body:
           - Index: 1962
             Item: C_Scroll_Of_Tsunade
           - Index: 1963
-            Item: C_Scroll_of_Tengu
+            Item: C_Tengu_Scroll
           - Index: 1964
             Item: C_Scuba_Mask
           - Index: 1965
-            Item: C_Sea_Otter_Hat
+            Item: C_Sea_Otter_Cap
           - Index: 1966
-            Item: C_Seagod_Protector
+            Item: C_Guard_Of_Neptune_
           - Index: 1967
-            Item: C_Seal_Hat
+            Item: C_Otter_Hat
           - Index: 1968
             Item: C_Secret_Society_Hood
           - Index: 1969
@@ -3999,7 +3999,7 @@ Body:
           - Index: 1971
             Item: C_Sepia_Cap
           - Index: 1972
-            Item: C_Sepia_Parade_Hat
+            Item: C_Para_Team_Hat2
           - Index: 1973
             Item: C_Seppl_Hat_TW
           - Index: 1974
@@ -4045,15 +4045,15 @@ Body:
           - Index: 1994
             Item: C_ShineSantaPoring
           - Index: 1995
-            Item: C_Shining_Angel_Wings
+            Item: C_Shining_Angel_Wing
           - Index: 1996
             Item: C_Shining_Sunflower
           - Index: 1997
-            Item: C_ShortHair_CatEar
+            Item: C_Cat_Ear_Short
           - Index: 1998
             Item: C_Shovel_Hat
           - Index: 1999
-            Item: C_Show_Me_The_Zeny
+            Item: C_Gold_Shower
           - Index: 2000
             Item: C_Showy_High_Cap
           - Index: 2001
@@ -4095,7 +4095,7 @@ Body:
           - Index: 2019
             Item: C_Signon_Princ_Wave_YL
           - Index: 2020
-            Item: C_Silent_Executor
+            Item: C_Silent_Executer
           - Index: 2021
             Item: C_Silk_Hat_Of_Earth
           - Index: 2022
@@ -4111,7 +4111,7 @@ Body:
           - Index: 2027
             Item: C_Silver_Question
           - Index: 2028
-            Item: C_Silver_Sniper_Doll
+            Item: C_Silversniper_Doll
           - Index: 2029
             Item: C_Silver_Tiara
           - Index: 2030
@@ -4119,9 +4119,9 @@ Body:
           - Index: 2031
             Item: C_Sinsuncho_Hat
           - Index: 2032
-            Item: C_Siorava_Hat
+            Item: C_Eru_Rava_Hat
           - Index: 2033
-            Item: C_Sitting_Pope
+            Item: C_Pope_Sitting_Head
           - Index: 2034
             Item: C_Skia_Doll
           - Index: 2035
@@ -4129,17 +4129,17 @@ Body:
           - Index: 2036
             Item: C_Skull_Cap
           - Index: 2037
-            Item: C_Skull_Hood
+            Item: C_Skull_Jhood
           - Index: 2038
             Item: C_Sky_of_Memory
           - Index: 2039
-            Item: C_Skymet
+            Item: C_Sky_Helm
           - Index: 2040
             Item: C_Sleep_Eclipse_Family
           - Index: 2041
             Item: C_Sleep_RedSheep
           - Index: 2042
-            Item: C_Sleeper_Hat
+            Item: C_Sleepr_Hat
           - Index: 2043
             Item: C_Sleeping_Kitty_Cat
           - Index: 2044
@@ -4147,9 +4147,9 @@ Body:
           - Index: 2045
             Item: C_Small_Deviling_Hat
           - Index: 2046
-            Item: C_Small_Golden_Wings
+            Item: Little_Golden_Wing
           - Index: 2047
-            Item: C_Small_Porings_Headband
+            Item: C_Small_Poring_Band
           - Index: 2048
             Item: C_Small_ocean
           - Index: 2049
@@ -4165,13 +4165,13 @@ Body:
           - Index: 2054
             Item: C_Snake_Head
           - Index: 2055
-            Item: C_Snake_Lord_Stole
+            Item: C_Dark_Snake_Lord_Stall
           - Index: 2056
-            Item: C_Sniper_Google
+            Item: C_Sniper_Goggle
           - Index: 2057
-            Item: C_Snow_Bear_Hood
+            Item: C_Snow_Bear_Food
           - Index: 2058
-            Item: C_Snow_Flower
+            Item: C_SnowFlake_Tiara
           - Index: 2059
             Item: C_Snow_Fox_TW
           - Index: 2060
@@ -4235,7 +4235,7 @@ Body:
           - Index: 2089
             Item: C_Sparkly_Rainbow_Hair
           - Index: 2090
-            Item: C_Special_Kafra_Hat
+            Item: C_Special_Kapra_Hat
           - Index: 2091
             Item: C_Spell_Circuit
           - Index: 2092
@@ -4243,7 +4243,7 @@ Body:
           - Index: 2093
             Item: C_Spica_Mini
           - Index: 2094
-            Item: C_Spider_Seduction
+            Item: C_Spider_Temp_TW
           - Index: 2095
             Item: C_Spike_Scarf
           - Index: 2096
@@ -4271,7 +4271,7 @@ Body:
           - Index: 2107
             Item: C_Stall_Of_Bat
           - Index: 2108
-            Item: C_Star_Dust_Hairband
+            Item: C_Stardust_Hairband
           - Index: 2109
             Item: C_Star_Eyepatch
           - Index: 2110
@@ -4279,7 +4279,7 @@ Body:
           - Index: 2111
             Item: C_Star_Sparkling
           - Index: 2112
-            Item: C_Stardust
+            Item: C_Star_Dust
           - Index: 2113
             Item: C_Stardust_Hairband_BU
           - Index: 2114
@@ -4299,9 +4299,9 @@ Body:
           - Index: 2121
             Item: C_Sting_Hat
           - Index: 2122
-            Item: C_Stings_Silk_Ribbon
+            Item: C_Sting_Silk_Ribbon
           - Index: 2123
-            Item: C_Stole_Of_Dominion
+            Item: C_Stall_Of_Dominions
           - Index: 2124
             Item: C_Stop_Post
           - Index: 2125
@@ -4311,21 +4311,21 @@ Body:
           - Index: 2127
             Item: C_Straight_Long_YL
           - Index: 2128
-            Item: C_Straight_Pony_Black
+            Item: C_Straight_Pony_BL
           - Index: 2129
-            Item: C_Straight_Pony_Blue
+            Item: C_Straight_Pony_BU
           - Index: 2130
-            Item: C_Straight_Pony_Crimson
+            Item: C_Straight_Pony_OM
           - Index: 2131
-            Item: C_Straight_Pony_Green
+            Item: C_Straight_Pony_GN
           - Index: 2132
-            Item: C_Straight_Pony_Purple
+            Item: C_Straight_Pony_PP
           - Index: 2133
-            Item: C_Straight_Pony_Red
+            Item: C_Straight_Pony_RD
           - Index: 2134
-            Item: C_Straight_Pony_White
+            Item: C_Straight_Pony_WH
           - Index: 2135
-            Item: C_Straight_Pony_Yellow
+            Item: C_Straight_Pony_YL
           - Index: 2136
             Item: C_Straw_Hat
           - Index: 2137
@@ -4361,7 +4361,7 @@ Body:
           - Index: 2152
             Item: C_Summer_Sunglasses
           - Index: 2153
-            Item: C_Sunday_Hat
+            Item: C_Picnic_Hat
           - Index: 2154
             Item: C_Sunflower
           - Index: 2155
@@ -4379,11 +4379,11 @@ Body:
           - Index: 2161
             Item: C_Surf_Board_Poring
           - Index: 2162
-            Item: C_Survival_Circlet
+            Item: C_Survive_Circlet
           - Index: 2163
-            Item: C_Survive_Orb
+            Item: C_SurviveOrb
           - Index: 2164
-            Item: C_Suspicious_Bread_Bag
+            Item: C_Weird_Bread_Bag
           - Index: 2165
             Item: C_SweetChocolate_Hat
           - Index: 2166
@@ -4423,7 +4423,7 @@ Body:
           - Index: 2183
             Item: C_Tails_Mini
           - Index: 2184
-            Item: C_Taini_Hat
+            Item: C_JP_EV10
           - Index: 2185
             Item: C_Takius_Blindfold
           - Index: 2186
@@ -4439,7 +4439,7 @@ Body:
           - Index: 2191
             Item: C_Tare_Pope
           - Index: 2192
-            Item: C_Tare_W_Doll
+            Item: C_Debril_Doll_Hat
           - Index: 2193
             Item: C_Tare_Zonda
           - Index: 2194
@@ -4465,7 +4465,7 @@ Body:
           - Index: 2204
             Item: C_Thanatos_Sword
           - Index: 2205
-            Item: C_Theater_Prop
+            Item: C_Pretend_Murdered
           - Index: 2206
             Item: C_There_Is_Something
           - Index: 2207
@@ -4473,7 +4473,7 @@ Body:
           - Index: 2208
             Item: C_Thornbush_Hairband_BU
           - Index: 2209
-            Item: C_Thorny_Hairband
+            Item: C_Thornbush_Hairband
           - Index: 2210
             Item: C_Tiara
           - Index: 2211
@@ -4513,7 +4513,7 @@ Body:
           - Index: 2228
             Item: C_Traveller_Oil_Lantern
           - Index: 2229
-            Item: C_TriColor_CatCup
+            Item: C_CatCoffeeCup_TW
           - Index: 2230
             Item: C_Triangular_Roof_Hat
           - Index: 2231
@@ -4559,11 +4559,11 @@ Body:
           - Index: 2251
             Item: C_Undead_Seal_Rose
           - Index: 2252
-            Item: C_Under_Lamp
+            Item: C_Underlamp
           - Index: 2253
             Item: C_Under_Rim_Glasses
           - Index: 2254
-            Item: C_Under_Rim_Glasses_Blue
+            Item: C_Under_Rim_Glasses_Bu
           - Index: 2255
             Item: C_Under_Rim_Glasses_Red
           - Index: 2256
@@ -4573,7 +4573,7 @@ Body:
           - Index: 2258
             Item: C_Unicorn_Ornament
           - Index: 2259
-            Item: C_Unidentified_Flying_Poring
+            Item: C_Whistle
           - Index: 2260
             Item: C_VIP_Hair_2023
           - Index: 2261
@@ -4621,7 +4621,7 @@ Body:
           - Index: 2282
             Item: C_Vassalage_Necklace
           - Index: 2283
-            Item: C_Very_Cute_Doll_Hat
+            Item: C_Tare_HSchool_Doll_Hat
           - Index: 2284
             Item: C_VesperHeadGear_J
           - Index: 2285
@@ -4637,9 +4637,9 @@ Body:
           - Index: 2290
             Item: C_Viking_Helm
           - Index: 2291
-            Item: C_Violet_Halo
+            Item: Violet_Halo
           - Index: 2292
-            Item: C_Violet_Macaw
+            Item: C_Blue_Arara_Hat
           - Index: 2293
             Item: C_Violet_Starlight
           - Index: 2294
@@ -4677,13 +4677,13 @@ Body:
           - Index: 2310
             Item: C_WL_Hair_YL
           - Index: 2311
-            Item: C_W_King_Tiger_Doll_Hat
+            Item: C_White_Tiger_Hat
           - Index: 2312
             Item: C_Waggy_Nyar_Hair
           - Index: 2313
             Item: C_Wall
           - Index: 2314
-            Item: C_Waltz_of_Flowers
+            Item: C_Floral_Waltz
           - Index: 2315
             Item: C_Wanderer_Curl
           - Index: 2316
@@ -4699,7 +4699,7 @@ Body:
           - Index: 2321
             Item: C_Wanderer_Grim_Reaper
           - Index: 2322
-            Item: C_Wanderers_Sakkat
+            Item: C_Wanderer_Sakkat
           - Index: 2323
             Item: C_War_Princess_Ribbon
           - Index: 2324
@@ -4709,11 +4709,11 @@ Body:
           - Index: 2326
             Item: C_Water_Lily_Crown
           - Index: 2327
-            Item: C_Water_Spellcaster
+            Item: C_Cons_Of_Water
           - Index: 2328
             Item: C_Watermelon_Hat
           - Index: 2329
-            Item: C_Watery_Eyes
+            Item: C_Teardrop
           - Index: 2330
             Item: C_Wave_Noodle
           - Index: 2331
@@ -4723,7 +4723,7 @@ Body:
           - Index: 2333
             Item: C_Wedjat
           - Index: 2334
-            Item: C_Weird_Beard
+            Item: C_Weird_Goatee
           - Index: 2335
             Item: C_Weissbier_Hat
           - Index: 2336
@@ -4737,7 +4737,7 @@ Body:
           - Index: 2340
             Item: C_Whale_Cap
           - Index: 2341
-            Item: C_Whikebain_Ears_Gold
+            Item: C_Whikebain_Ears_TW
           - Index: 2342
             Item: C_Whisper_Mask
           - Index: 2343
@@ -4767,7 +4767,7 @@ Body:
           - Index: 2355
             Item: C_White_Lily
           - Index: 2356
-            Item: C_White_Lily_Black_Ribbon
+            Item: C_White_Lily_Balck
           - Index: 2357
             Item: C_White_Musang_Hat
           - Index: 2358
@@ -4777,7 +4777,7 @@ Body:
           - Index: 2360
             Item: C_White_Rabbit_Hair
           - Index: 2361
-            Item: C_White_Rabbit_Headband
+            Item: C_Whrabbit_Hband
           - Index: 2362
             Item: C_White_Rose_Princess
           - Index: 2363
@@ -4785,15 +4785,15 @@ Body:
           - Index: 2364
             Item: C_White_Strong_Hair
           - Index: 2365
-            Item: C_White_Student_Cap
+            Item: C_White_Boys_Hat
           - Index: 2366
             Item: C_White_Tiger_Glass
           - Index: 2367
-            Item: C_White_and_Black_Temptation
+            Item: C_White_Black_Temp
           - Index: 2368
             Item: C_Wichienmaat_Bangkaew
           - Index: 2369
-            Item: C_Wickebines_Black_Cat_Ears
+            Item: C_Ear_Of_Black_Cat
           - Index: 2370
             Item: C_Wild_Poring_Rider
           - Index: 2371
@@ -4805,7 +4805,7 @@ Body:
           - Index: 2374
             Item: C_Drama_Clockwork
           - Index: 2375
-            Item: C_Wind_Fan
+            Item: C_GodOfWinds_Fan
           - Index: 2376
             Item: C_Wind_Milestone
           - Index: 2377
@@ -4813,9 +4813,9 @@ Body:
           - Index: 2378
             Item: C_Wind_Whisper
           - Index: 2379
-            Item: C_Wind_Wings
+            Item: C_Power_Of_Thor
           - Index: 2380
-            Item: C_Windtoy_Hat
+            Item: C_Pinwheel_Cap
           - Index: 2381
             Item: C_Wing_Angels_Ears
           - Index: 2382
@@ -4877,7 +4877,7 @@ Body:
           - Index: 2410
             Item: C_Wondering_Wolf_Helm
           - Index: 2411
-            Item: C_Wood_Goblins_Nose
+            Item: C_Stretched_Nose_M
           - Index: 2412
             Item: C_Worg_In_Mouth
           - Index: 2413
@@ -4895,11 +4895,11 @@ Body:
           - Index: 2419
             Item: C_YellowKitty_HeadPhone
           - Index: 2420
-            Item: C_Yellow_Brain_Hat
+            Item: Yellow_Brain_Hat
           - Index: 2421
-            Item: C_Yellow_Doogun
+            Item: C_Yellow_Bandana
           - Index: 2422
-            Item: C_Yellow_Hunting_Cap
+            Item: C_Love_Daddy
           - Index: 2423
             Item: C_Yellow_Ribbon
           - Index: 2424
@@ -4923,19 +4923,19 @@ Body:
           - Index: 2433
             Item: C_Yoyo_Hat
           - Index: 2434
-            Item: C_Yuzu_Helmet
+            Item: C_Citron_Hat
           - Index: 2435
-            Item: C_Zaha_Doll_Hat
+            Item: C_Zaha_Doll_Hat_J
           - Index: 2436
-            Item: C_Zealotus_Doll
+            Item: C_Zherlthsh_Doll
           - Index: 2437
-            Item: C_Zealotus_Mask
+            Item: C_Zherlthsh_Mask
           - Index: 2438
             Item: C_ZoMask_Green_TW
           - Index: 2439
             Item: C_ZombieMask
           - Index: 2440
-            Item: C_Zorro_Mask
+            Item: C_Gangster_Patch
           - Index: 2441
             Item: C_bean_tteok
           - Index: 2442
@@ -4943,7 +4943,7 @@ Body:
           - Index: 2443
             Item: C_bullhead
           - Index: 2444
-            Item: C_saLUsalo_Hat
+            Item: C_saLUsalo_Cap
           - Index: 2445
             Item: C_spiding
           - Index: 2446
@@ -4961,255 +4961,255 @@ Body:
           - Index: 2452
             Item: Cons_Of_Earth
           - Index: 2453
-            Item: Costume_Alchemist_Bag
+            Item: C_Alchemist_Square_Bag
           - Index: 2454
-            Item: Costume_Angola_Intention
+            Item: C_Angola_Intention
           - Index: 2455
-            Item: Costume_BJ_Headset_A
+            Item: C_BJ_HeadsetA
           - Index: 2456
-            Item: Costume_BJ_Headset_B
+            Item: C_BJ_HeadsetB
           - Index: 2457
-            Item: Costume_BR_Twin_Ribbon
+            Item: C_Br_Twin_Ribbon
           - Index: 2458
-            Item: Costume_Baby_Panda
+            Item: C_Baby_Panda
           - Index: 2459
-            Item: Costume_Baphomet_Balloon
+            Item: C_BaphoJ_Parachute_JP
           - Index: 2460
-            Item: Costume_Bear_Balloon
+            Item: C_BearBalloon
           - Index: 2461
-            Item: Costume_Bicolor_Cat_Witch_Hat
+            Item: C_Bicolor_Cat_Witch_Hat
           - Index: 2462
-            Item: Costume_Blue_Bunny_Band
+            Item: C_Blue_Bunny_Band
           - Index: 2463
-            Item: Costume_Cat_Mask
+            Item: C_Mask_Of_Cat_J
           - Index: 2464
-            Item: Costume_Chignon_BD
+            Item: C_Back_Signon_YL
           - Index: 2465
-            Item: Costume_Chignon_BL
+            Item: C_Back_Signon_BL
           - Index: 2466
-            Item: Costume_Chignon_BU
+            Item: C_Back_Signon_BU
           - Index: 2467
-            Item: Costume_Chignon_GN
+            Item: C_Back_Signon_GN
           - Index: 2468
-            Item: Costume_Chignon_OM
+            Item: C_Back_Signon_OM
           - Index: 2469
-            Item: Costume_Chignon_PP
+            Item: C_Back_Signon_PP
           - Index: 2470
-            Item: Costume_Chignon_RB
+            Item: C_Back_Signon_RD
           - Index: 2471
-            Item: Costume_Chignon_WH
+            Item: C_Back_Signon_WH
           - Index: 2472
-            Item: Costume_Cirtrus_Ribbon
+            Item: C_CitrusRibbon
           - Index: 2473
-            Item: Costume_Desert_Wolf_Baby
+            Item: C_Desert_Wolf_B
           - Index: 2474
-            Item: Costume_Desert_Wolf_Hat
+            Item: C_B_Desert_Wolf_Hat
           - Index: 2475
-            Item: Costume_Disguise_Mantle
+            Item: C_Disguise_Mantle
           - Index: 2476
-            Item: Costume_Dokebi
+            Item: C_Bogy_Cap_TW
           - Index: 2477
-            Item: Costume_Doram_Balloon
+            Item: C_Doram_Balloon
           - Index: 2478
-            Item: Costume_Dragon_Emperor_Wings
+            Item: C_YDragon_SkyWing
           - Index: 2479
-            Item: Costume_Drooping_Boto
+            Item: C_Drooping_Boto
           - Index: 2480
-            Item: Costume_Drooping_Heinrich
+            Item: C_Drooping_Heinrich
           - Index: 2481
-            Item: Costume_Drooping_Oscar
+            Item: C_Drooping_Oscar
           - Index: 2482
-            Item: Costume_Drooping_Schmidt
+            Item: C_Drooping_Schmidt
           - Index: 2483
-            Item: Costume_Dullahan_Mask
+            Item: C_Dullahan_Mask
           - Index: 2484
-            Item: Costume_Durumagi
+            Item: Durumagi
           - Index: 2485
-            Item: Costume_Experimental_Goat_Cap
+            Item: C_Exa_Goat_Cap
           - Index: 2486
-            Item: Costume_Flame_Bird
+            Item: C_Flame_Bird
           - Index: 2487
-            Item: Costume_Flowing_Long_BD
+            Item: C_Fairy_Long_BD
           - Index: 2488
-            Item: Costume_Flowing_Long_SV
+            Item: C_Fairy_Long_SV
           - Index: 2489
-            Item: Costume_Fluffy_Semi_Long
+            Item: C_Fluffy_Semi_Long
           - Index: 2490
-            Item: Costume_Fortier_Mask
+            Item: C_Fortier_Mask
           - Index: 2491
-            Item: Costume_Fox
+            Item: C_Fox
           - Index: 2492
-            Item: Costume_Gambler_Card
+            Item: C_Heart_Card_In_Mouth
           - Index: 2493
-            Item: Costume_Garnet_Tiara
+            Item: C_Garnet_Tiara
           - Index: 2494
-            Item: Costume_Geisha_Make_Up
+            Item: C_Geisha_Make
           - Index: 2495
-            Item: Costume_Golden_Violet
+            Item: C_Golden_Violet
           - Index: 2496
-            Item: Costume_Gothic_Skull_Ribbon
+            Item: C_Gothic_Skull_Ribbon
           - Index: 2497
-            Item: Costume_Heart_Of_Cat
+            Item: C_HeartOfCat_TW
           - Index: 2498
-            Item: Costume_Indian_Headband
+            Item: C_Indian_Headband
           - Index: 2499
-            Item: Costume_Jewel_Crown
+            Item: C_Gemmed_Crown
           - Index: 2500
-            Item: Costume_Jitterbug_Cap
+            Item: C_Jitterbug_Cap
           - Index: 2501
-            Item: Costume_Karada_Meguri_Tea_Hat
+            Item: C_Karada_Meguri_Tea_Hat
           - Index: 2502
-            Item: Costume_Kururinpa_Tails
+            Item: C_Kururinpa_Hair
           - Index: 2503
-            Item: Costume_Lucky_Hat
+            Item: C_Skygirl_Flower
           - Index: 2504
-            Item: Costume_Lunatic_Family_Balloon
+            Item: C_RabbitFamilyBalloon
           - Index: 2505
-            Item: Costume_Lunatic_Muffler
+            Item: C_LunaticMuffler
           - Index: 2506
-            Item: Costume_Lunatic_On_Shoulder
+            Item: C_Luna_On_Shoulder_J
           - Index: 2507
-            Item: Costume_Magic_Circle
+            Item: C_Magic_Circle
           - Index: 2508
-            Item: Costume_Magic_Circle_Rainbow
+            Item: C_Magic_Circle_Rainbow
           - Index: 2509
-            Item: Costume_Majorous_Horns
+            Item: C_Majoruros_Horn
           - Index: 2510
-            Item: Costume_Master_Of_Flames
+            Item: C_Cons_Of_Fire
           - Index: 2511
-            Item: Costume_Master_Of_Wind
+            Item: C_Cons_Of_Wind
           - Index: 2512
-            Item: Costume_Medium_Wave_BD
+            Item: C_Medium_Wave_BD
           - Index: 2513
-            Item: Costume_Mermaid_Wig
+            Item: C_Mermaid_Wig
           - Index: 2514
-            Item: Costume_Miracle_Plant
+            Item: C_Miracle_Plant
           - Index: 2515
-            Item: Costume_Monster_Fish_Gill
+            Item: C_Monster_Fish_Gill
           - Index: 2516
-            Item: Costume_Moon_Messenger_Robe
+            Item: C_Rabbit_Winged_Robe
           - Index: 2517
-            Item: Costume_Mystical_Fruit_Hat
+            Item: C_Mystery_Fruit_Shell
           - Index: 2518
-            Item: Costume_Nine_Tail_Fox_Hair
+            Item: C_Nine_Tail_Fox_Hair
           - Index: 2519
-            Item: Costume_Nose_Glasses
+            Item: C_Nose_Glasses_J
           - Index: 2520
-            Item: Costume_Orange_Bunny_Band
+            Item: C_Orange_Bunny_Band
           - Index: 2521
-            Item: Costume_Orange_Hat
+            Item: C_Orange_Stem_Hat
           - Index: 2522
-            Item: Costume_Orange_In_Mouth
+            Item: C_Orange_In_Mouth
           - Index: 2523
-            Item: Costume_Orange_Rabbit
+            Item: C_Orange_Rabbit
           - Index: 2524
-            Item: Costume_Oxygen_Mask
+            Item: C_Oxygen_Mask
           - Index: 2525
-            Item: Costume_Peony_Hair_Ornament
+            Item: C_Peony_Hair_Ornament
           - Index: 2526
-            Item: Costume_Phantom_Masquerade
+            Item: C_Phantom_Of_Masquerade
           - Index: 2527
-            Item: Costume_Picnic_Basket
+            Item: C_Picnic_Basket
           - Index: 2528
-            Item: Costume_Pig_Mask
+            Item: C_Pig_Mask_J
           - Index: 2529
-            Item: Costume_Popcorn_Wig
+            Item: C_Popcorn_Hair
           - Index: 2530
-            Item: Costume_Popping_Poring_Aura
+            Item: C_Popping_Poring_Aura
           - Index: 2531
-            Item: Costume_Poring_Beret
+            Item: C_PoringBeret_TW
           - Index: 2532
-            Item: Costume_Poring_On_Shoulder
+            Item: C_Poring_On_Shoulder
           - Index: 2533
-            Item: Costume_Pretty_White_Bear
+            Item: C_Pretty_Bear_WH
           - Index: 2534
-            Item: Costume_Puppy_Ears_Hat
+            Item: C_Puppy_Ears_Hat_Jp
           - Index: 2535
-            Item: Costume_Rabbit_Two_Side_Up
+            Item: C_Rabbit_Two_Side_Up
           - Index: 2536
-            Item: Costume_Red_Baby_Dragon_Hat
+            Item: C_Red_Baby_Dragon
           - Index: 2537
-            Item: Costume_Red_Riding_Hood
+            Item: C_Pigtail_Red_Hood
           - Index: 2538
-            Item: Costume_Red_White_Hat
+            Item: C_Red_White_Hat
           - Index: 2539
-            Item: Costume_Reindeer_Hair_Band
+            Item: C_Rudolf_Hairband
           - Index: 2540
-            Item: Costume_Royal_Milk_Tea_Hat
+            Item: C_Royal_Milk_Tea_Hat
           - Index: 2541
-            Item: Costume_Seraphim_Feather
+            Item: C_Feather_Of_Seraphim
           - Index: 2542
-            Item: Costume_Shark_Hat
+            Item: C_Shark_Hat
           - Index: 2543
-            Item: Costume_Shih_Tzu_Hair
+            Item: C_Shih_Tzu_Long
           - Index: 2544
-            Item: Costume_Shoulder_SavageB
+            Item: C_SavageB_On_Shoulder
           - Index: 2545
-            Item: Costume_Side_Pony_BD
+            Item: C_Side_Tail_YL
           - Index: 2546
-            Item: Costume_Side_Pony_BL
+            Item: C_Side_Tail_BL
           - Index: 2547
-            Item: Costume_Side_Pony_BU
+            Item: C_Side_Tail_BU
           - Index: 2548
-            Item: Costume_Side_Pony_GN
+            Item: C_Side_Tail_GN
           - Index: 2549
-            Item: Costume_Side_Pony_OM
+            Item: C_Side_Tail_OM
           - Index: 2550
-            Item: Costume_Side_Pony_PP
+            Item: C_Side_Tail_PP
           - Index: 2551
-            Item: Costume_Side_Pony_RD
+            Item: C_Side_Tail_RD
           - Index: 2552
-            Item: Costume_Side_Pony_WH
+            Item: C_Side_Tail_WH
           - Index: 2553
-            Item: Costume_Silver_Bunny_Band
+            Item: C_Silver_Bunny_Hairband
           - Index: 2554
-            Item: Costume_Sleep_Sheep
+            Item: C_Sleep_Sheep_TW
           - Index: 2555
-            Item: Costume_Smiling_Eyes
+            Item: C_Smiling_Eyes
           - Index: 2556
-            Item: Costume_Stem_In_Mouth
+            Item: C_Tree_Of_Sprout_JP
           - Index: 2557
-            Item: Costume_Straight_Long_BD
+            Item: C_Straight_Long_GL
           - Index: 2558
-            Item: Costume_Straight_Long_BU
+            Item: C_Straight_Long_BU
           - Index: 2559
-            Item: Costume_Straight_Long_GN
+            Item: C_Straight_Long_GN
           - Index: 2560
-            Item: Costume_Straight_Long_JBL
+            Item: C_Straight_Long_JBL
           - Index: 2561
-            Item: Costume_Straight_Long_LPP
+            Item: C_Straight_Long_LPP
           - Index: 2562
-            Item: Costume_Straight_Long_OM
+            Item: C_Straight_Long_OM
           - Index: 2563
-            Item: Costume_Straight_Long_PP
+            Item: C_Straight_Long_PP
           - Index: 2564
-            Item: Costume_Straight_Long_RD
+            Item: C_Straight_Long_RD
           - Index: 2565
-            Item: Costume_Sweet_Valentine_Out
+            Item: C_Sweet_Valentine_Hat
           - Index: 2566
-            Item: Costume_Sweets_Party
+            Item: C_SnackParty
           - Index: 2567
-            Item: Costume_TW_Bulgogi
+            Item: C_Rice_Ball_Hood
           - Index: 2568
-            Item: Costume_TW_Rice_Ball
+            Item: C_Tw_Rice_Ball
           - Index: 2569
-            Item: Costume_Trident_Helmet
+            Item: C_Tatenasi_Helmet
           - Index: 2570
-            Item: Costume_Turkey_Hat
+            Item: C_Turkey_Hat
           - Index: 2571
-            Item: Costume_Twin_Cannon
+            Item: C_Twin_Canon
           - Index: 2572
-            Item: Costume_Twinkling_Red_Eyes
+            Item: C_Blinking_Eyes_RD
           - Index: 2573
-            Item: Costume_Valentine_Hat
+            Item: C_Valentine_Hat
           - Index: 2574
-            Item: Costume_Violet_Bunny_Band
+            Item: C_Violet_Bunny_Band
           - Index: 2575
-            Item: Costume_Volume_Low_Twin_SK
+            Item: C_Volume_Low_Twin_CB
           - Index: 2576
-            Item: Costume_Yawata_Seal
+            Item: C_FortunetellinSealed
           - Index: 2577
-            Item: Cupid_Wing_Skyblue
+            Item: C_Cupid_Wing_Skyblue
           - Index: 2578
             Item: Donation_Ribbon
           - Index: 2579
@@ -5219,9 +5219,9 @@ Body:
           - Index: 2581
             Item: Drooping_Kiehl
           - Index: 2582
-            Item: EXE_Backpack
+            Item: C_EXE_Backpack
           - Index: 2583
-            Item: Earmuff_Flowerform
+            Item: C_Flutter_Butterfly
           - Index: 2584
             Item: Elizabeth
           - Index: 2585
@@ -5229,25 +5229,25 @@ Body:
           - Index: 2586
             Item: Felock_Cap
           - Index: 2587
-            Item: Fine_Sun
+            Item: Clear_Sun
           - Index: 2588
             Item: Flower_Blossom
           - Index: 2589
             Item: Full_Moon
           - Index: 2590
-            Item: Gerhard_Von_Devi_Bag
+            Item: C_Gerhard_Von_Devi_Bag
           - Index: 2591
-            Item: GiantCatBag
+            Item: C_GiantCatBag_TW
           - Index: 2592
             Item: GrimReaper_Protection
           - Index: 2593
-            Item: Halloween_Poring_Bag
+            Item: C_Halloween_Poring_Bag
           - Index: 2594
             Item: Happy_Pierrot_Mask
           - Index: 2595
             Item: Happy_Summer_Ribbon
           - Index: 2596
-            Item: HeartChocoBag
+            Item: C_HeartChocoBag
           - Index: 2597
             Item: Heart_Eye_Patch1
           - Index: 2598
@@ -5255,9 +5255,9 @@ Body:
           - Index: 2599
             Item: Horse_King
           - Index: 2600
-            Item: Invisible_Manteau
+            Item: C_Invisible_Manteau
           - Index: 2601
-            Item: Light_Darkness_Wing
+            Item: C_Light_Darkness_Wing
           - Index: 2602
             Item: Lightning_Cloud
           - Index: 2603
@@ -5289,7 +5289,7 @@ Body:
           - Index: 2616
             Item: Ru_Bear_Bag
           - Index: 2617
-            Item: Santa_Backpack
+            Item: C_Santa_Backpack
           - Index: 2618
             Item: Singing_Bird
           - Index: 2619
@@ -5307,13 +5307,13 @@ Body:
           - Index: 2625
             Item: T_Valkyrie_Feather_Band
           - Index: 2626
-            Item: WingOfHeart
+            Item: C_WingOfHeart
           - Index: 2627
             Item: Wings_Of_Lucifer
           - Index: 2628
-            Item: Wings_Of_Raguel
+            Item: C_Wings_Of_Raguel
           - Index: 2629
-            Item: Wings_Of_Raphael
+            Item: C_Wings_Of_Raphael
           - Index: 2630
             Item: Wishing_Sky_Lantern
           - Index: 2631

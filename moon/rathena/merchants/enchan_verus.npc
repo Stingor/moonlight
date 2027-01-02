@@ -1076,7 +1076,7 @@ verus04,163,219,4	script	PLUTO_09#pa0829	4_SCR_AT_ROBOTS,{
 		}
 		if (countitem(6961) < 10 || countitem(OldTank) < 5) {
 			mes "[PLUTO_09]";
-			mes "I have already talked about the production equipment needs 10 " + mesitemcell(Huge_Metal_Scrap) + " and 5 " + mesitemcell(OldTank) + ", you don't have enough.";
+			mes "I have already talked about the production equipment needs 10 " + mesitemcell(LargeScrap) + " and 5 " + mesitemcell(OldTank) + ", you don't have enough.";
 			close;
 		}
 		specialeffect EF_SPELLBREAKER;

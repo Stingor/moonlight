@@ -3481,7 +3481,7 @@ verus04,202,258,4	script	Police Officer Piffs#EP15_1	4_M_SAGE_C,{
 		case 1:
 			mes "[Police Officer Piffs]";
 			if (ep15_1_mang > 9 && countitem(6754) > 9) {
-				delitem 6754,10;// Collected_Medicinal_Herbs
+				delitem 6754,10;// Collected_Herb
 				ep15_1_mang = 0;
 				completequest 5317;
 				setquest 5313;
@@ -3516,7 +3516,7 @@ verus04,202,258,4	script	Police Officer Piffs#EP15_1	4_M_SAGE_C,{
 			}
 			ep15_1_mang = 0;
 			if (countitem(6754)) {
-				delitem 6754, countitem(6754);// Collected_Medicinal_Herbs
+				delitem 6754, countitem(6754);// Collected_Herb
 				mes "[Police Officer Piffs]";
 				mes "I have taken away the herbs of your Gather the herb. So far, you have to leave first in a hurry!";
 				close;
@@ -3867,7 +3867,7 @@ verus03,103,177,5	script	Machinist Lloyd#atnd09	4_M_BOSSCAT,{
 		mes "Well, you might as well come back every day at this time.";
 		mes "You can't say no.";
 		mes "I need you.";
-		delitem 6756,10;// Cohesive_Energy
+		delitem 6756,10;// Condensed_Energy
 		changequest 7628,7629;// Tomorrow for Tomorrow's Energy
 		getexp 150000,1000000;
 		close;

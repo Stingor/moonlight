@@ -469,7 +469,7 @@ malaya,185,358,3	script	Leader Phong in Mumbaki	580,{
 				delitem 6509, 3; // Mysterious_Flower
 				delitem 6510, 3; // Elegant_Flower
 				delitem 6511, 3; // Beautiful_Flower
-				getitem 6506, 1; // Memorial_Bouquet
+				getitem 6506, 1; // Offering_Bouquet
 				set malaya_diwata, 4;
 				erasequest 7397;
 				setquest 7398;
@@ -521,7 +521,7 @@ malaya,185,358,3	script	Leader Phong in Mumbaki	580,{
 			delitem 6509, 3; // Mysterious_Flower
 			delitem 6510, 3; // Elegant_Flower
 			delitem 6511, 3; // Beautiful_Flower
-			getitem 6506, 1; // Memorial_Bouquet
+			getitem 6506, 1; // Offering_Bouquet
 			close;
 		}
 	}

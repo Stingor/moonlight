@@ -45,10 +45,10 @@ Body:
         Rate: 300
       - Item: Great_Nature
         Rate: 25
-      - Item: Singing_Pere_Card
+      - Item: SingingPere_Card
         Rate: 1
         StealProtected: true
-      - Item: Playing_Pere_Card
+      - Item: PlayingPere_Card
         Rate: 1
         StealProtected: true
   - Id: 3070
@@ -93,10 +93,10 @@ Body:
         Rate: 300
       - Item: Mistic_Frozen
         Rate: 25
-      - Item: Playing_Pere_Card
+      - Item: PlayingPere_Card
         Rate: 1
         StealProtected: true
-      - Item: Singing_Pere_Card
+      - Item: SingingPere_Card
         Rate: 1
         StealProtected: true
   - Id: 3071
@@ -141,10 +141,10 @@ Body:
         Rate: 300
       - Item: Great_Nature
         Rate: 25
-      - Item: Playing_Pere_Card
+      - Item: PlayingPere_Card
         Rate: 1
         StealProtected: true
-      - Item: Singing_Pere_Card
+      - Item: SingingPere_Card
         Rate: 1
         StealProtected: true
   - Id: 3072
@@ -189,10 +189,10 @@ Body:
         Rate: 300
       - Item: Mistic_Frozen
         Rate: 25
-      - Item: Singing_Pere_Card
+      - Item: SingingPere_Card
         Rate: 1
         StealProtected: true
-      - Item: Playing_Pere_Card
+      - Item: PlayingPere_Card
         Rate: 1
         StealProtected: true
   - Id: 3108
@@ -236,7 +236,7 @@ Body:
         Rate: 5000
       - Item: Tooth_Of_Jitterbug
         Rate: 1000
-      - Item: Jitterbug_Card
+      - Item: JitterbugCard
         Rate: 1
         StealProtected: true
   - Id: 3109
@@ -280,6 +280,6 @@ Body:
         Rate: 5000
       - Item: Tooth_Of_Jitterbug
         Rate: 1000
-      - Item: Jitterbug_Card
+      - Item: JitterbugCard
         Rate: 1
         StealProtected: true

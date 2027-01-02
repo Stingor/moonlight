@@ -79,7 +79,7 @@ Body:
     HairColor: 6
     ClothColor: 17
     HeadTop: C_Lovely_Ribbon_Hair
-    HeadMid: Costume_Smiling_Eyes
+    HeadMid: C_Smiling_Eyes
     HeadLow: C_Pool
   - Mob: JAMIEDW
     Sprite: JOB_BABY_THIEF

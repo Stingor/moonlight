@@ -35,7 +35,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Arhi_Card
+      - Item: Archi_Card
         Rate: 1
         StealProtected: true
   - Id: 2550
@@ -107,7 +107,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Geffen_Shoplifter_Card
+      - Item: Geffen_Thief_Card
         Rate: 1
         StealProtected: true
   - Id: 2552
@@ -142,7 +142,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Geffen_Bully_Card
+      - Item: Geffen_Thug_Card
         Rate: 1
         StealProtected: true
   - Id: 2553
@@ -177,7 +177,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Geffen_Gang_Member_Card
+      - Item: Geffen_Gang_Card
         Rate: 1
         StealProtected: true
   - Id: 2554
@@ -212,7 +212,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Faymont_Card
+      - Item: Pa_Monk_Card
         Rate: 1
         StealProtected: true
   - Id: 2555
@@ -352,7 +352,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Ifodes_Card
+      - Item: Hyper_Death_Card
         Rate: 1
         StealProtected: true
   - Id: 2559
@@ -387,7 +387,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Licheniyes_Card
+      - Item: Rechenier_Card
         Rate: 1
         StealProtected: true
   - Id: 2560
@@ -422,7 +422,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Odoric_Card
+      - Item: Odorico_Card
         Rate: 1
         StealProtected: true
   - Id: 2561
@@ -457,7 +457,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Ju_Card
+      - Item: Jew_Card
         Rate: 1
         StealProtected: true
   - Id: 2562
@@ -493,7 +493,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Dwigh_Card
+      - Item: Dy_Card
         Rate: 10
         StealProtected: true
   - Id: 2563
@@ -530,7 +530,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Fay_Kanavian_Card
+      - Item: Fei_Kanabian_Card
         Rate: 10
         StealProtected: true
   - Id: 2564

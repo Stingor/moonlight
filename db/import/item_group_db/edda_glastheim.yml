@@ -24,32 +24,32 @@ Body:
             Rate: 1000
             Amount: 5
           - Index: 3
-            Item: King_Schmidt_Suit
+            Item: Schmidt_Suits
             Rate: 120
             RefineMinimum: 7
             RefineMaximum: 7
           - Index: 4
-            Item: King_Schmidt_Suit
+            Item: Schmidt_Suits
             Rate: 100
             RefineMinimum: 8
             RefineMaximum: 8
           - Index: 5
-            Item: King_Schmidt_Suit
+            Item: Schmidt_Suits
             Rate: 80
             RefineMinimum: 9
             RefineMaximum: 9
           - Index: 6
-            Item: King_Schmidt_Manteau
+            Item: Schmidt_Manteau
             Rate: 120
             RefineMinimum: 7
             RefineMaximum: 7
           - Index: 7
-            Item: King_Schmidt_Manteau
+            Item: Schmidt_Manteau
             Rate: 100
             RefineMinimum: 8
             RefineMaximum: 8
           - Index: 8
-            Item: King_Schmidt_Manteau
+            Item: Schmidt_Manteau
             Rate: 80
             RefineMinimum: 9
             RefineMaximum: 9
@@ -235,22 +235,22 @@ Body:
             Rate: 500
             Amount: 7
           - Index: 4
-            Item: King_Schmidt_Suit
+            Item: Schmidt_Suits
             Rate: 150
             RefineMinimum: 9
             RefineMaximum: 9
           - Index: 5
-            Item: King_Schmidt_Suit
+            Item: Schmidt_Suits
             Rate: 150
             RefineMinimum: 10
             RefineMaximum: 10
           - Index: 6
-            Item: King_Schmidt_Manteau
+            Item: Schmidt_Manteau
             Rate: 150
             RefineMinimum: 9
             RefineMaximum: 9
           - Index: 7
-            Item: King_Schmidt_Manteau
+            Item: Schmidt_Manteau
             Rate: 150
             RefineMinimum: 10
             RefineMaximum: 10
@@ -315,22 +315,22 @@ Body:
             RefineMinimum: 10
             RefineMaximum: 10
           - Index: 20
-            Item: Schmidt_Insignia_Power
+            Item: Schmidt_Insignia_Str
             Rate: 100
           - Index: 21
-            Item: Schmidt_Insignia_Divine_Power
+            Item: Schmidt_Insignia_Int
             Rate: 100
           - Index: 22
-            Item: Schmidt_Insignia_Hundred_Lucks
+            Item: Schmidt_Insignia_Luk
             Rate: 100
           - Index: 23
-            Item: Schmidt_Insignia_Rigid_Body
+            Item: Schmidt_Insignia_Vit
             Rate: 100
           - Index: 24
-            Item: Schmidt_Insignia_Flash
+            Item: Schmidt_Insignia_Agi
             Rate: 100
           - Index: 25
-            Item: Schmidt_Insignia_Celestial
+            Item: Schmidt_Insignia_Dex
             Rate: 100
           - Index: 26
             Item: GH_Cursed_Gemstone

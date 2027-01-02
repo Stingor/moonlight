@@ -6641,7 +6641,7 @@ Body:
         Rate: 2600
       - Item: Staff_Of_Bordeaux
         Rate: 100
-      - Item: Powerful_Soul_Essence
+      - Item: Mightysoul_Essence
         Rate: 1000
         StealProtected: true
       - Item: Moonlight_Flower_Card
@@ -19639,7 +19639,7 @@ Body:
     Modes:
       Detector: true
     Drops:
-      - Item: King_Earthworm
+      - Item: Giant_Earthworm
         Rate: 200
       - Item: Little_Blacky_Ghost
         Rate: 400
@@ -24109,7 +24109,7 @@ Body:
         Rate: 200
       - Item: Bib
         Rate: 100
-      - Item: Orc_Baby_Card
+      - Item: Orc_Baby_Card_Card
         Rate: 1
         StealProtected: true
   - Id: 1687
@@ -35294,7 +35294,7 @@ Body:
         Rate: 500
       - Item: Hypnotists_Staff_
         Rate: 100
-      - Item: Ascendant_Crown
+      - Item: Ascendant_Crown_
         Rate: 1000
       - Item: Destruction_Rod
         Rate: 2
@@ -44037,7 +44037,7 @@ Body:
         Rate: 4500
       - Item: Little_Blacky_Ghost
         Rate: 400
-      - Item: King_Earthworm
+      - Item: Giant_Earthworm
         Rate: 200
       - Item: Spike
         Rate: 1
@@ -50835,9 +50835,9 @@ Body:
     Drops:
       - Item: Evil_Horn
         Rate: 2000
-      - Item: Shard_of_Gray
+      - Item: Gray_Shard
         Rate: 10000
-      - Item: Shard_of_Gray
+      - Item: Gray_Shard
         Rate: 10000
   - Id: 3038
     AegisName: HIDDEN_MOB7
@@ -51187,7 +51187,7 @@ Body:
         Rate: 1
       - Item: Steel
         Rate: 1
-      - Item: Huge_Metal_Scrap
+      - Item: LargeScrap
         Rate: 1
   - Id: 3157
     AegisName: RUIN_BELIEVER1
@@ -51247,7 +51247,7 @@ Body:
     Modes:
       CanMove: true
     Drops:
-      - Item: Token_Of_Destruction
+      - Item: Sign_Of_Destruction
         Rate: 10000
   - Id: 3159
     AegisName: ILLEGAL_PROMOTION
@@ -51571,7 +51571,7 @@ Body:
         Rate: 1000
       - Item: Yggdrasil_Dust
         Rate: 500
-      - Item: Green_Cenere_Card
+      - Item: GreenCenere_Card
         Rate: 1
         StealProtected: true
   - Id: 3248
@@ -51617,7 +51617,7 @@ Body:
         Rate: 500
       - Item: Iron_Bug
         Rate: 1500
-      - Item: Repair_Robot_Turbo_Card
+      - Item: RepairRobot_T_Card
         Rate: 1
         StealProtected: true
   - Id: 3249
@@ -51663,7 +51663,7 @@ Body:
         Rate: 500
       - Item: Iron_Bug
         Rate: 1500
-      - Item: Exploration_Rover_Turbo_Card
+      - Item: ExplorationRover_T_Card
         Rate: 1
         StealProtected: true
   - Id: 3250
@@ -51708,7 +51708,7 @@ Body:
         Rate: 1500
       - Item: Old_Steel_Plate
         Rate: 2000
-      - Item: Scrap_Robots_Card
+      - Item: Scr_MT_Robots_Card
         Rate: 1
         StealProtected: true
   - Id: 3255
@@ -52113,10 +52113,10 @@ Body:
     DamageMotion: 432
     Ai: 04
     Drops:
-      - Item: Dehumidifiers
+      - Item: Desiccant
         Rate: 2000
         StealProtected: true
-      - Item: Frozen_Wolf_Card
+      - Item: Frozenwolf_Card
         Rate: 1
         StealProtected: true
   - Id: 3443
@@ -52152,7 +52152,7 @@ Body:
       - Item: Sandpaper
         Rate: 2000
         StealProtected: true
-      - Item: Taffy_Card
+      - Item: Tappy_Card
         Rate: 1
         StealProtected: true
   - Id: 3444
@@ -52185,7 +52185,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Red_Eye
+      - Item: Red_Eyes
         Rate: 2000
         StealProtected: true
       - Item: Watcher_Card
@@ -52223,7 +52223,7 @@ Body:
     Modes:
       Detector: true
     Drops:
-      - Item: Immortal_Corps_Card
+      - Item: Immotal_Corps_Card
         Rate: 1
         StealProtected: true
   - Id: 3452
@@ -52336,7 +52336,7 @@ Body:
     DamageMotion: 300
     Ai: 04
     Drops:
-      - Item: Immortal_Corps_Card
+      - Item: Immotal_Corps_Card
         Rate: 1
         StealProtected: true
   - Id: 3488
@@ -52367,7 +52367,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Immortal_Corps_Card
+      - Item: Immotal_Corps_Card
         Rate: 1
         StealProtected: true
   - Id: 3489
@@ -52398,7 +52398,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Immortal_Corps_Card
+      - Item: Immotal_Corps_Card
         Rate: 1
         StealProtected: true
   - Id: 3490
@@ -52575,7 +52575,7 @@ Body:
         Rate: 10000
       - Item: Wing_Of_Fly
         Rate: 444
-      - Item: Wild_Hornet_Card
+      - Item: Wild_Honet_Card
         Rate: 1
         StealProtected: true
   - Id: 3499
@@ -52614,11 +52614,11 @@ Body:
         Rate: 571
       - Item: Wing_Of_Fly
         Rate: 571
-      - Item: Long_Foxtail_Staff
+      - Item: Long_Foxtail
         Rate: 416
-      - Item: Enriched_Foxtail_Staff
+      - Item: Abundantly_Foxtail
         Rate: 416
-      - Item: Sweet_Roda_Frog_Card
+      - Item: Sw_Roda_Frog_Card
         Rate: 1
         StealProtected: true
   - Id: 3500
@@ -52714,13 +52714,13 @@ Body:
     DamageMotion: 288
     Ai: 04
     Drops:
-      - Item: Dragonfly_Sitting_Foxtail_Staff
+      - Item: DragonFry_Foxtail
         Rate: 217
-      - Item: Large_Foxtail_Staff
+      - Item: BigSize_Foxtail
         Rate: 217
-      - Item: Basil
+      - Item: Dr_Life_Potion_02
         Rate: 256
-      - Item: Scout_Basilisk_Card
+      - Item: Basilisk1_Card
         Rate: 1
         StealProtected: true
   - Id: 3503
@@ -52752,7 +52752,7 @@ Body:
     DamageMotion: 504
     Ai: 04
     Drops:
-      - Item: Charge_Basilisk_Card
+      - Item: Basilisk2_Card
         Rate: 1
         StealProtected: true
   - Id: 3504
@@ -52784,7 +52784,7 @@ Body:
     DamageMotion: 504
     Ai: 04
     Drops:
-      - Item: Charge_Basilisk_Card
+      - Item: Basilisk2_Card
         Rate: 1
         StealProtected: true
   - Id: 3505
@@ -52856,7 +52856,7 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Jungle_Mandragora_Card
+      - Item: Ju_Mandragora_Card
         Rate: 10
         StealProtected: true
   - Id: 3507
@@ -52890,7 +52890,7 @@ Body:
     Modes:
       Detector: true
     Drops:
-      - Item: Fruit_Pom_Spider_Card
+      - Item: Fru_Pom_Spider_Card
         Rate: 1
         StealProtected: true
   - Id: 3508
@@ -53032,11 +53032,11 @@ Body:
         Rate: 15
       - Item: Elunium
         Rate: 8
-      - Item: Dustfire
+      - Item: Dust_Fire
         Rate: 20
       - Item: Burning_Rose
         Rate: 20
-      - Item: Avenger
+      - Item: Revenger
         Rate: 20
       - Item: Heart_Hunter_Card
         Rate: 1
@@ -53083,7 +53083,7 @@ Body:
         Rate: 3
       - Item: Dark_Rose
         Rate: 3
-      - Item: Finisher
+      - Item: Just_Finish
         Rate: 3
       - Item: Heart_Hunter_Card
         Rate: 1
@@ -53139,14 +53139,14 @@ Body:
         Rate: 500
       - Item: Yggdrasilberry
         Rate: 500
-      - Item: Sealed_Maximum_Sword
+      - Item: Sealed_Max_Sword
         Rate: 10
       - Item: Sealed_Evil_Sword
         Rate: 10
       - Item: Sealed_Magic_Sword
         Rate: 10
         StealProtected: true
-      - Item: Heart_Hunter_Evil_Card
+      - Item: Evil_Card
         Rate: 1
         StealProtected: true
   - Id: 3629

@@ -50,7 +50,7 @@ Body:
         Rate: 200
       - Item: Ruber
         Rate: 100
-      - Item: Unstable_Energy_Particle
+      - Item: Particles_Of_Energy3
         Rate: 1000
         StealProtected: true
       - Item: Seyren_Card
@@ -106,7 +106,7 @@ Body:
       - Item: Poison_Bottle
         Rate: 500
         StealProtected: true
-      - Item: Unstable_Energy_Particle
+      - Item: Particles_Of_Energy3
         Rate: 1000
         StealProtected: true
       - Item: Eremes_Card
@@ -157,7 +157,7 @@ Body:
         Rate: 1
       - Item: Carnium
         Rate: 10
-      - Item: Unstable_Energy_Particle
+      - Item: Particles_Of_Energy3
         Rate: 1000
         StealProtected: true
       - Item: Harword_Card
@@ -208,7 +208,7 @@ Body:
         Rate: 10
       - Item: Will_Of_Warrior
         Rate: 200
-      - Item: Unstable_Energy_Particle
+      - Item: Particles_Of_Energy3
         Rate: 1000
         StealProtected: true
       - Item: Magaleta_Card
@@ -259,7 +259,7 @@ Body:
         Rate: 1
       - Item: Falken_Blitz
         Rate: 200
-      - Item: Unstable_Energy_Particle
+      - Item: Particles_Of_Energy3
         Rate: 1000
         StealProtected: true
       - Item: Shecil_Card
@@ -310,7 +310,7 @@ Body:
         Rate: 1
       - Item: Goast_Chill
         Rate: 20
-      - Item: Unstable_Energy_Particle
+      - Item: Particles_Of_Energy3
         Rate: 1000
         StealProtected: true
       - Item: Katrinn_Card
@@ -717,10 +717,10 @@ Body:
         Rate: 10
       - Item: Plate_Armor_
         Rate: 1
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 1000
         StealProtected: true
-      - Item: Weak_Energy_Particle
+      - Item: Particles_Of_Energy2
         Rate: 250
         StealProtected: true
       - Item: Ygnizem_Card
@@ -769,10 +769,10 @@ Body:
         Rate: 1
       - Item: Coward_
         Rate: 10
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 1000
         StealProtected: true
-      - Item: Weak_Energy_Particle
+      - Item: Particles_Of_Energy2
         Rate: 250
         StealProtected: true
       - Item: Whikebain_Card
@@ -819,10 +819,10 @@ Body:
         Rate: 80
       - Item: Windhawk
         Rate: 10
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 1000
         StealProtected: true
-      - Item: Weak_Energy_Particle
+      - Item: Particles_Of_Energy2
         Rate: 250
         StealProtected: true
       - Item: Armaia_Card
@@ -869,10 +869,10 @@ Body:
         Rate: 10
       - Item: Spike
         Rate: 1
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 1000
         StealProtected: true
-      - Item: Weak_Energy_Particle
+      - Item: Particles_Of_Energy2
         Rate: 250
         StealProtected: true
       - Item: Erend_Card
@@ -919,10 +919,10 @@ Body:
         Rate: 30
       - Item: Shoes_
         Rate: 2
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 1000
         StealProtected: true
-      - Item: Weak_Energy_Particle
+      - Item: Particles_Of_Energy2
         Rate: 250
         StealProtected: true
       - Item: Kavac_Card
@@ -971,10 +971,10 @@ Body:
         Rate: 30
       - Item: Clip
         Rate: 1
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 1000
         StealProtected: true
-      - Item: Weak_Energy_Particle
+      - Item: Particles_Of_Energy2
         Rate: 250
         StealProtected: true
       - Item: Rawrel_Card
@@ -2147,21 +2147,21 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 500
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 500
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 500
-      - Item: C_Silent_Executor
+      - Item: C_Silent_Executer
         Rate: 50
         StealProtected: true
       - Item: C_Circlet_Of_Bone
         Rate: 50
         StealProtected: true
-      - Item: V_B_Eremes_Card
+      - Item: Real_Eremes_Card
         Rate: 10
         StealProtected: true
   - Id: 3209
@@ -2196,19 +2196,19 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 500
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 500
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 500
         StealProtected: true
       - Item: C_Mitra
         Rate: 50
         StealProtected: true
-      - Item: V_B_Magaleta_Card
+      - Item: Real_Magaleta_Card
         Rate: 10
         StealProtected: true
   - Id: 3210
@@ -2243,19 +2243,19 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 500
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 500
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 500
         StealProtected: true
       - Item: C_Magic_Stone_Hat
         Rate: 50
         StealProtected: true
-      - Item: V_B_Katrinn_Card
+      - Item: Real_Katrinn_Card
         Rate: 10
         StealProtected: true
   - Id: 3211
@@ -2290,19 +2290,19 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 500
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 500
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 500
         StealProtected: true
       - Item: C_Camouflage_RabbitHood
         Rate: 50
         StealProtected: true
-      - Item: V_B_Shecil_Card
+      - Item: Real_Shecil_Card
         Rate: 10
         StealProtected: true
   - Id: 3212
@@ -2337,13 +2337,13 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 500
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 500
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 500
       - Item: C_Driver_Band_R
         Rate: 50
@@ -2351,7 +2351,7 @@ Body:
       - Item: C_Driver_Band_Y
         Rate: 50
         StealProtected: true
-      - Item: V_B_Harword_Card
+      - Item: Real_Harword_Card
         Rate: 10
         StealProtected: true
   - Id: 3213
@@ -2386,19 +2386,19 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 500
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 500
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 500
         StealProtected: true
       - Item: C_Rune_Circlet
         Rate: 50
         StealProtected: true
-      - Item: V_B_Seyren_Card
+      - Item: Real_Seyren_Card
         Rate: 10
         StealProtected: true
   - Id: 3214
@@ -2607,21 +2607,21 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 600
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 400
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 200
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 500
-      - Item: C_Schmitz_Helm
+      - Item: C_Schmidt_Helm
         Rate: 50
       - Item: C_Protect_Of_Crown
         Rate: 50
-      - Item: V_B_Randel_Card
+      - Item: Real_Randel_Card
         Rate: 10
         StealProtected: true
   - Id: 3227
@@ -2656,21 +2656,21 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 600
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 400
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 200
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 500
       - Item: C_Midas_Whisper
         Rate: 50
       - Item: Chest_Of_Death
         Rate: 10
-      - Item: V_B_Flamel_Card
+      - Item: Real_Flamel_Card
         Rate: 10
         StealProtected: true
   - Id: 3228
@@ -2705,21 +2705,21 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 600
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 400
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 200
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 500
       - Item: C_Wind_Whisper
         Rate: 50
       - Item: Chest_Of_Death
         Rate: 10
-      - Item: V_B_Celia_Card
+      - Item: Real_Ceila_Card
         Rate: 10
         StealProtected: true
   - Id: 3229
@@ -2754,21 +2754,21 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 600
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 400
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 200
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 500
       - Item: C_Blazing_Soul
         Rate: 50
       - Item: Chest_Of_Death
         Rate: 10
-      - Item: V_B_Chen_Card
+      - Item: Real_Chen_Card
         Rate: 10
         StealProtected: true
   - Id: 3230
@@ -2803,21 +2803,21 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 600
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 400
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 200
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 500
       - Item: C_Shadow_Handicraft
         Rate: 50
       - Item: Chest_Of_Death
         Rate: 10
-      - Item: V_B_Gertie_Card
+      - Item: Real_Gertie_Card
         Rate: 10
         StealProtected: true
   - Id: 3231
@@ -2852,21 +2852,21 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 600
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 400
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 200
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 500
       - Item: C_Minstrel_Song_Hat
         Rate: 50
       - Item: Chest_Of_Death
         Rate: 10
-      - Item: V_B_Alphoccio_Card
+      - Item: Real_Alphoccio_Card
         Rate: 10
         StealProtected: true
   - Id: 3232
@@ -2901,21 +2901,21 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Fallen_Energy_Particle
+      - Item: Particles_Of_Energy5
         Rate: 1000
       - Item: Pieces_Of_Sentiment
         Rate: 600
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 400
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 200
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 500
       - Item: C_Dying_Swan
         Rate: 50
       - Item: Chest_Of_Death
         Rate: 10
-      - Item: V_B_Trentini_Card
+      - Item: Real_Trentini_Card
         Rate: 10
         StealProtected: true
   - Id: 3233

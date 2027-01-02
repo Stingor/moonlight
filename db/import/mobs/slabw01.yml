@@ -49,7 +49,7 @@ Body:
       - Item: Build_Up_Potion_SS
         Rate: 200
         StealProtected: true
-      - Item: Humanoid_Chimera_Card
+      - Item: Human_Kimera_Card
         Rate: 1
         StealProtected: true
   - Id: 3632
@@ -98,6 +98,6 @@ Body:
       - Item: Build_Up_Potion_SS
         Rate: 200
         StealProtected: true
-      - Item: Material_Chimera_Card
+      - Item: Matter_Kimera_Card
         Rate: 1
         StealProtected: true

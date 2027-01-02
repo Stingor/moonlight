@@ -2320,7 +2320,7 @@ Body:
     Title: Lowly Standards
     Drops:
       - Mob: WATCHER
-        Item: Red_Eye
+        Item: Red_Eyes
         Rate: 2000
   - Id: 5429
     Title: "[Stand by]Lowly Standards"
@@ -2329,7 +2329,7 @@ Body:
     Title: "[Repeat]Lowly Standards"
     Drops:
       - Mob: WATCHER
-        Item: Red_Eye
+        Item: Red_Eyes
         Rate: 2000
   - Id: 5431
     Title: Clean Life
@@ -2353,7 +2353,7 @@ Body:
     Title: Refreshing Prison Life
     Drops:
       - Mob: FROZENWOLF
-        Item: Dehumidifiers
+        Item: Desiccant
         Rate: 2000
   - Id: 5440
     Title: "[Stand by]Refreshing Prison Life"
@@ -2362,7 +2362,7 @@ Body:
     Title: "[Repeat]Refreshing Prison Life"
     Drops:
       - Mob: FROZENWOLF
-        Item: Dehumidifiers
+        Item: Desiccant
         Rate: 2000
   - Id: 5442
     Title: Suppressing Darkness
@@ -4247,7 +4247,7 @@ Body:
     Title: Shawn McCurdy's Weapon 3
     Drops:
       - Mob: PURPLESTONE
-        Item: Purple_Ore
+        Item: Violet_Stone
         Rate: 10000
   - Id: 7802
     Title: Hear Me Out 2
@@ -5149,13 +5149,13 @@ Body:
     Title: Collecting Ore Fragments
     Drops:
       - Mob: COWRAIDERS1
-        Item: Fragment_of_Purple_Ore
+        Item: Violet_Stone_Chip
         Rate: 5000
       - Mob: COWRAIDERS2
-        Item: Fragment_of_Purple_Ore
+        Item: Violet_Stone_Chip
         Rate: 5000
       - Mob: COYOTE
-        Item: Fragment_of_Purple_Ore
+        Item: Violet_Stone_Chip
         Rate: 5000
   - Id: 9461
     Title: Enough Ores
@@ -6264,7 +6264,7 @@ Body:
     Title: Why Should I Prepare for the Banquets?
     Drops:
       - Mob: GLASS_PLATE
-        Item: Advanced_Dish
+        Item: Luxurious_Dish
         Rate: 3000
   - Id: 11420
     Title: Why Should I Prepare for the Banquets?
@@ -6284,7 +6284,7 @@ Body:
     Title: "Banquet: Washing 15 Dishes"
     Drops:
       - Mob: GLASS_PLATE
-        Item: Advanced_Dish
+        Item: Luxurious_Dish
         Rate: 3000
   - Id: 11427
     Title: Complete Today's Dish Collecting
@@ -6319,7 +6319,7 @@ Body:
     Title: Vigilante Corp
     Drops:
       - Mob: DR_RODA_FROG
-        Item: Luxurious_Cloth
+        Item: High_Quality_Cloth
         Rate: 5000
   - Id: 11445
     Title: Vigilante Corp
@@ -8014,7 +8014,7 @@ Body:
     Title: Please Find the Token of Memory
     Drops:
       - Mob: MEDUSA
-        Item: Stone_That_Contained_Sea
+        Item: Filled_With_SeaStones
         Rate: 3000
   - Id: 14488
     Title: Please Deliver My Love
@@ -8024,7 +8024,7 @@ Body:
     Title: My Love Once More
     Drops:
       - Mob: MEDUSA
-        Item: Stone_That_Contained_Sea
+        Item: Filled_With_SeaStones
         Rate: 3000
   - Id: 14491
     Title: I Have to Turn It Down Again
@@ -8035,7 +8035,7 @@ Body:
     Title: Today I Feel
     Drops:
       - Mob: MEDUSA
-        Item: Stone_That_Contained_Sea
+        Item: Filled_With_SeaStones
         Rate: 3000
   - Id: 14494
     Title: I Have to Turn It Down Again
@@ -8109,7 +8109,7 @@ Body:
     Title: An errand out of nowhere
     Drops:
       - Mob: DR_BASILISK1
-        Item: Basilac_Clam
+        Item: Basil_Rac
         Rate: 5000
   - Id: 14541
     Title: No news is not a good news
@@ -8160,7 +8160,7 @@ Body:
     Title: Dirty Creatures
     Drops:
       - Mob: DR_BASILISK2
-        Item: Basilac_Clam
+        Item: Basil_Rac
         Rate: 5000
   - Id: 14559
     Title: Charm Effect Duration
@@ -8169,19 +8169,19 @@ Body:
     Title: New Ingredient
     Drops:
       - Mob: DR_BASILISK2
-        Item: Basilac_Clam
+        Item: Basil_Rac
         Rate: 5000
   - Id: 14561
     Title: Dirty and Filty
     Drops:
       - Mob: DR_BASILISK2
-        Item: Basilac_Clam
+        Item: Basil_Rac
         Rate: 5000
   - Id: 14562
     Title: The basic are the best
     Drops:
       - Mob: DR_BASILISK2
-        Item: Basilac_Clam
+        Item: Basil_Rac
         Rate: 5000
   - Id: 14563
     Title: Free time

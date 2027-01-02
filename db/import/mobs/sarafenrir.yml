@@ -52,7 +52,7 @@ Body:
       - Item: Fantastic_Cooking_Kits
         Rate: 1
         StealProtected: true
-      - Item: Irene_High_Elder_Card
+      - Item: Irene_Elder_Card
         Rate: 10
         StealProtected: true
   - Id: 2543

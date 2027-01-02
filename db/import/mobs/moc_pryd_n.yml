@@ -48,7 +48,7 @@ Body:
         Rate: 100
       - Item: Lemon
         Rate: 300
-      - Item: N_Minorous_Card
+      - Item: Grave_Minorous_Card
         Rate: 1
         StealProtected: true
   - Id: 2354
@@ -98,7 +98,7 @@ Body:
         Rate: 250
       - Item: Yellow_Herb
         Rate: 1000
-      - Item: N_Mummy_Card
+      - Item: Grave_Mummy_Card
         Rate: 1
         StealProtected: true
   - Id: 2355
@@ -148,7 +148,7 @@ Body:
         Rate: 200
       - Item: Armlet_Of_Obedience
         Rate: 20
-      - Item: N_Verit_Card
+      - Item: Grave_Verit_Card
         Rate: 1
         StealProtected: true
   - Id: 2356
@@ -196,7 +196,7 @@ Body:
         Rate: 2
       - Item: Elunium_Stone
         Rate: 270
-      - Item: N_Mimic_Card
+      - Item: Grave_Mimic_Card
         Rate: 1
         StealProtected: true
   - Id: 2357
@@ -276,7 +276,7 @@ Body:
         Rate: 20
       - Item: Zargon
         Rate: 2500
-      - Item: N_Arclouse_Card
+      - Item: Grave_Arclouse_Card
         Rate: 1
         StealProtected: true
   - Id: 2359
@@ -356,7 +356,7 @@ Body:
         Rate: 150
       - Item: Elunium_Stone
         Rate: 100
-      - Item: N_Ancient_Mummy_Card
+      - Item: Grave_A_Mummy_Card
         Rate: 1
         StealProtected: true
   - Id: 2361

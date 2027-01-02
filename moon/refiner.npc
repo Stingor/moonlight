@@ -602,14 +602,14 @@ gon_in,88,23,6	script	Donald::orielu_gon	4_M_04,{
 				delitem Blue_Gemstone,5;
 				delitem Red_Gemstone,5;
 				delitem Yellow_Gemstone,5;
-				getitem Guardian_Stone_Repair_Kit,1;
+				getitem S_Gstone_Repair_Kit,1;
 			}
 			else if( countitem(Steel) >= 10 && countitem(Emveretarcon) >= 10 && countitem(Wooden_Block) >= 30 && countitem(Oridecon) >= 5 ) {
 				delitem Steel,10;
 				delitem Emveretarcon,10;
 				delitem Wooden_Block,30;
 				delitem Oridecon,5;
-				getitem Baricade_Repair_Kit,1;
+				getitem S_Barricade_Repair_Kit,1;
 			}
 			break;
 		case 2:

@@ -1919,7 +1919,7 @@ paramk,130,98,3	script	Mist the Hunter#unm03	4_M_JOB_HUNTER,{
 				close;
 			}
 			if (Zeny >= .@price) {
-				if (countitem(12848) >= 1) { // Falcon_Flute
+				if (countitem(12848) >= 1) { // Falcon_Pipe
 					mes "[Mist, the Hunter]";
 					mes "As I can see you already have a Falcon Flute!";
 					mes "Don't worry, my young friend, once you've purchased the Falcon Flute you won't need to do so again";
@@ -1930,7 +1930,7 @@ paramk,130,98,3	script	Mist the Hunter#unm03	4_M_JOB_HUNTER,{
 				mes "Here, take this flute.";
 				mes "With it you can whistle for your Falcon from anywhere.";
 				Zeny -= .@price;
-				getitem(12848, 1); // Falcon_Flute
+				getitem(12848, 1); // Falcon_Pipe
 				next;
 				mes "[Mist, the Hunter]";
 				mes "Just a reminder.";

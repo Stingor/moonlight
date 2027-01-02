@@ -796,7 +796,7 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
-      - Item: Enhanced_Archer_Skeleton_Card
+      - Item: P_Archer_Skeleton_Card
         Rate: 1
         StealProtected: true
   - Id: 3446
@@ -828,7 +828,7 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
-      - Item: Enhanced_Skeleton_Card
+      - Item: P_Skeleton_Card
         Rate: 1
         StealProtected: true
   - Id: 3447
@@ -860,7 +860,7 @@ Body:
     DamageMotion: 432
     Ai: 04
     Drops:
-      - Item: Enhanced_Soldier_Skeleton_Card
+      - Item: P_Soldier_Skeleton_Card
         Rate: 1
         StealProtected: true
   - Id: 3448
@@ -892,7 +892,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Enhanced_Amdarais_Card
+      - Item: P_Amdarais_Card
         Rate: 1
         StealProtected: true
   - Id: 3449

@@ -52,17 +52,17 @@ har_in01,17,74,7	script	Contraband Processor#pa	4_DR_SOLDIER,{
 	}
 	.@equip_id = getequipid(.@part);
 	switch( .@equip_id ) {
-	case 15176:	// Vigilante_Suit
-	case 15177:	// Elemental_Robe
+	case 15176:	// Vigilante_Suits
+	case 15177:	// Robe_Of_Elemental
 	case 15178:	// Golden_Ninja_Suit
 	case 15179:	// Mine_Worker_Vest
 	case 15180:	// Hippie Clothes
 
-	case 20820:	// Elemental_Cape
+	case 20820:	// Cloak_Of_Elemental
 	case 20821:	// Golden_Scarf
 	case 20822:	// Mine_Worker_Backpack
 
-	case 28441:	// Vigilante_Badge
+	case 28441:	// Vigilante_Bedge
 	case 28442:	// Hippie_Feather
 		break;
 	case -1:
@@ -214,7 +214,7 @@ har_in01,17,74,7	script	Contraband Processor#pa	4_DR_SOLDIER,{
 		mes "I charge 2 Rock Ridge Coins for this service. Bring them to me.";
 		close;
 	}
-	delitem 25250,2;// Rock_Ridge_Coin
+	delitem 25250,2;// Coin_Of_Rr
 
 	// anti-hack
 	if (callfunc("F_IsEquipIDHack", .@part, .@equip_id) || callfunc("F_IsEquipRefineHack", .@part, .@refine) || callfunc("F_IsEquipCardHack", .@part, .@tmp_card[0], .@tmp_card[1], .@tmp_card[2], .@tmp_card[3]))
@@ -268,7 +268,7 @@ har_in01,24,69,3	script	Affable Lady#rockridge0	1_F_MERCHANT_02,{
 		mes "Pick one you like, and I'll tell you about it.";
 		mes "All the equipment is ^0000CD3,000,000 Zeny^000000 regardless of its type.";
 		.@cost = 3000000;
-		setarray .@item_id[0],20820,20821,20822; // Elemental_Cape, Golden_Scarf, Mine_Worker_Backpack
+		setarray .@item_id[0],20820,20821,20822; // Cloak_Of_Elemental, Golden_Scarf, Mine_Worker_Backpack
 		setarray .@item_name$[0], "Elemental Cape", "Golden Scarf", "Mine Worker Backpack";
 		.@s = select( "Elemental Cape", "Golden Scarf", "Mine Worker Backpack", "I have no idea what you're talking about." ) - 1;
 		break;
@@ -277,7 +277,7 @@ har_in01,24,69,3	script	Affable Lady#rockridge0	1_F_MERCHANT_02,{
 		mes "Pick one you like, and I'll tell you about it.";
 		mes "All the equipment is ^0000CD1,500,000 Zeny^000000 regardless of its type.";
 		.@cost = 1500000;
-		setarray .@item_id[0],28441,28442; // Vigilante_Badge, Hippie_Feather
+		setarray .@item_id[0],28441,28442; // Vigilante_Bedge, Hippie_Feather
 		setarray .@item_name$[0], "Vigilante Badge", "Hippie Feather";
 		.@s = select( "Vigilante Badge", "Hippie Feather", "I have no idea what you're talking about." ) - 1;
 		break;
@@ -345,17 +345,17 @@ har_in01,34,81,5	script	Howard#rr	4_M_TATIO,{
 	mes "[Howard]";
 	mes "What would you like to have?";
 	setarray .@data$[0],	// <cost>, <item ID>, <item name>
-		 24, 15176, "Vigilante Suit",   // Vigilante_Suit
-		 24, 15177, "Elemental Robe",   // Elemental_Robe
+		 24, 15176, "Vigilante Suit",   // Vigilante_Suits
+		 24, 15177, "Elemental Robe",   // Robe_Of_Elemental
 		 24, 15178, "Golden Ninja Suit",// Golden_Ninja_Suit
 		 24, 15179, "Mine Worker Vest", // Mine_Worker_Vest
-		 24, 15180, "Hippie Clothes",   // Hippie_Clothes
+		 24, 15180, "Hippie Clothes",   // Hippie_Cloth
 		150, 20834, "Drifter's Cape",   // Manteau_Of_Vagabond
-		150, 22131, "Spurred Boots",    // Spurred_Boots
-		180, 16060, "Liquor Bottle",    // Liquor_Bottle
-		300, 26107, "Elder Staff",      // Elder_Staff
-		100, 31140, "Costume Black Cowboy Hat",     // C_Cowboy_Hat_
-		100, 31141, "Costume Cactus Flower Corsage";// C_Rose_Corsage_
+		150, 22131, "Spurred Boots",    // Cowboy_Boots
+		180, 16060, "Liquor Bottle",    // Bottle
+		300, 26107, "Elder Staff",      // Staff_Of_Elder
+		100, 31140, "Costume Black Cowboy Hat",     // C_Cowboy_Hat_B
+		100, 31141, "Costume Cactus Flower Corsage";// C_Cactus_Corsage
 
 	.@size = getarraysize(.@data$);
 	for ( .@i = 0; .@i < .@size; .@i += 3 )

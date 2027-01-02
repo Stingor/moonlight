@@ -872,7 +872,7 @@ Body:
       Ammo: true
     Script: "bonus bAtkEle,Ele_Fire;\n"
   - Id: 13229
-    AegisName: Lightning_Bullet
+    AegisName: Lighting_Bullet
     Name: Lightning Bullet
     Type: Ammo
     SubType: Bullet

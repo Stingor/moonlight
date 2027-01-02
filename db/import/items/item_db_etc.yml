@@ -1816,7 +1816,7 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 7513
-    AegisName: Pocket_Watch__
+    AegisName: Pocket_Watch
     Name: Pocket Watch
     Buy: 3420
     Weight: 10
@@ -3539,7 +3539,7 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 6327
-    AegisName: Limited_High_Density_Bradium
+    AegisName: LI_HD_Bradium
     Name: (Limited)High Density Bradium
     Buy: 20
     Weight: 10
@@ -3874,17 +3874,17 @@ Body:
     Buy: 10
     Weight: 100
   - Id: 6407
-    AegisName: Sang_Stone_Fragment
+    AegisName: Life_Stone1
     Name: Raw Crystal Stone Fragment
     Buy: 10
     Weight: 10
   - Id: 6408
-    AegisName: Sang_Stone
+    AegisName: Life_Stone2
     Name: Raw Crystal Stone
     Buy: 10
     Weight: 10
   - Id: 6409
-    AegisName: Sang_Stone_Mass
+    AegisName: Life_Stone3
     Name: Raw Crystal Stone Mass
     Buy: 20
     Weight: 10
@@ -4206,7 +4206,7 @@ Body:
     AegisName: Kafra_Coin2
     Name: Kafra Coin
   - Id: 6495
-    AegisName: Para_Logro_Badge
+    AegisName: Eden_Merit_Badge
     Name: Eden Merit Badge
   - Id: 6496
     AegisName: Tikbalang_Thick_Spine
@@ -4249,7 +4249,7 @@ Body:
     AegisName: Purified_Bone
     Name: Purified Spirit Bone
   - Id: 6506
-    AegisName: Memorial_Bouquet
+    AegisName: Offering_Bouquet
     Name: Offering Bouquet
   - Id: 6507
     AegisName: Evil_Bone
@@ -4318,7 +4318,7 @@ Body:
     Buy: 3000
     Weight: 10
   - Id: 6519
-    AegisName: Collected_Samples
+    AegisName: Collected_Sample
     Name: Collected Sample
   - Id: 6520
     AegisName: Lost_Belongings
@@ -4558,13 +4558,13 @@ Body:
     Name: Skin Of Hraesvelg
     Weight: 500
   - Id: 6604
-    AegisName: Essence_Rune_Magic
+    AegisName: Essence_Of_Rune
     Name: Essence Rune Magic
   - Id: 6605
     AegisName: Muspellium
     Name: Muspellium
   - Id: 6606
-    AegisName: Cute_Cart_Coupon
+    AegisName: P_Cart_C
     Name: Cute Cart Remodel Coupon
     Weight: 10
   - Id: 6607
@@ -4650,37 +4650,37 @@ Body:
     Name: Blacksmith Blessing
     Buy: 20
   - Id: 6636
-    AegisName: Floor_Str
+    AegisName: STRStone_Top
     Name: Strength Stone(Upper)
     Buy: 10
     Weight: 100
     Script: "bonus bStr,1;\n"
   - Id: 6637
-    AegisName: Floor_Int
+    AegisName: INTStone_Top
     Name: Intelligence Stone(Upper)
     Buy: 10
     Weight: 100
     Script: "bonus bInt,1;\n"
   - Id: 6638
-    AegisName: Floor_Agi
+    AegisName: AGIStone_Top
     Name: Agility Stone(Upper)
     Buy: 10
     Weight: 100
     Script: "bonus bAgi,1;\n"
   - Id: 6639
-    AegisName: Floor_Dex
+    AegisName: DEXStone_Top
     Name: Dexterity Stone(Upper)
     Buy: 10
     Weight: 100
     Script: "bonus bDex,1;\n"
   - Id: 6640
-    AegisName: Floor_Vit
+    AegisName: VITStone_Top
     Name: Health Stone(Upper)
     Buy: 10
     Weight: 100
     Script: "bonus bVit,1;\n"
   - Id: 6641
-    AegisName: Floor_Luk
+    AegisName: LUKStone_Top
     Name: Lucky Stone(Upper)
     Buy: 10
     Weight: 100
@@ -4692,7 +4692,7 @@ Body:
     Weight: 100
     Script: "bonus2 bAddClass,Class_All,1;\n"
   - Id: 6643
-    AegisName: Floor_Matk
+    AegisName: MATKStone_Middle
     Name: Magical Stone(Middle)
     Buy: 10
     Weight: 100
@@ -4766,19 +4766,19 @@ Body:
     Name: Emerald Leaf
     Weight: 10
   - Id: 6671
-    AegisName: Geffen_Coin_Magic_Tournament
+    AegisName: Geffen_Magic_Coin
     Name: Geffen Coin Magic Tournament
     Buy: 10
   - Id: 6672
-    AegisName: Shard_of_Gray
+    AegisName: Gray_Shard
     Name: Shard of Gray
     Buy: 100000
   - Id: 6673
-    AegisName: Bossnia_Tickets
+    AegisName: Bossnia_Ticket
     Name: Bossnia Tickets
     Buy: 10
   - Id: 6674
-    AegisName: GM_Coin
+    AegisName: Daily_Coin
     Name: GM Coin
     Weight: 10
   - Id: 6681
@@ -4792,7 +4792,7 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 6683
-    AegisName: Dried_Flower
+    AegisName: Thirsty_Flower
     Name: Dried Flower
     Buy: 10
     Weight: 10
@@ -4801,7 +4801,7 @@ Body:
     Name: Token Of Hero
     Buy: 10
   - Id: 6685
-    AegisName: Morocc_Certification
+    AegisName: MoroccMerit
     Name: Morocc Certification
     Buy: 10
   - Id: 6686
@@ -4810,7 +4810,7 @@ Body:
     Buy: 10
     Weight: 2000
   - Id: 6687
-    AegisName: Rope__
+    AegisName: LongRopes
     Name: Rope
     Buy: 10
     Weight: 2000
@@ -4857,49 +4857,49 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 6697
-    AegisName: Costumes_Exchange_Coupons
+    AegisName: Costume_Exchange
     Name: Costumes Exchange Coupons
     Buy: 10
     Weight: 10
   - Id: 6698
-    AegisName: Wooden_Axe
+    AegisName: Hatchet
     Name: Wooden Axe
     Buy: 10
     Weight: 1000
   - Id: 6699
-    AegisName: Faith_Silence
+    AegisName: Silence_Of_God
     Name: Faith Silence
     Buy: 10
   - Id: 6700
-    AegisName: White_Snake_Scale
+    AegisName: White_Scale
     Name: White Snake Scale
     Buy: 10
   - Id: 6701
-    AegisName: Treasure_Dwarf
+    AegisName: Treasure_Of_Dvergr
     Name: Treasure Dwarf
     Buy: 10
   - Id: 6702
-    AegisName: Sweat_Dwarf
+    AegisName: Sweat_Of_Dvergr
     Name: Sweat Dwarf
     Buy: 10
   - Id: 6703
-    AegisName: Warrior_Tears
+    AegisName: Tear_Of_Warrior
     Name: Warrior Tears
     Buy: 10
   - Id: 6704
-    AegisName: Warrior_Anger
+    AegisName: Anger_Of_Warrior
     Name: Warrior Anger
     Buy: 10
   - Id: 6705
-    AegisName: Warrior_Certificate
+    AegisName: Medal_Of_Honor
     Name: Warrior Certificate
     Buy: 10
   - Id: 6706
-    AegisName: Guardian_Flowers
+    AegisName: Flower_Of_Guardian
     Name: Guardian Flowers
     Buy: 10
   - Id: 6707
-    AegisName: Jeremy_Beauty_Coupon
+    AegisName: J_Shop_Coupon
     Name: Jeremy Beauty Coupon
     Buy: 10
     Weight: 10
@@ -4908,11 +4908,11 @@ Body:
     Name: Mana Crystal
     Buy: 10
   - Id: 6709
-    AegisName: Crisp_Silk
+    AegisName: Crispy_silk
     Name: Crisp Silk
     Buy: 10
   - Id: 6710
-    AegisName: Tied_Snake
+    AegisName: Twisted_Snake
     Name: Tied Snake
     Buy: 10
   - Id: 6712
@@ -4937,11 +4937,11 @@ Body:
     Flags:
       DropEffect: BLUE_PILLAR
   - Id: 6722
-    AegisName: Delicious_Clam_Flesh
+    AegisName: Delicious_Clam
     Name: Delicious Clam Flesh
     Buy: 10
   - Id: 6723
-    AegisName: Delicious_Canned_Food
+    AegisName: Delicious_Can
     Name: Delicious Canned Food
     Buy: 10
   - Id: 6724
@@ -4957,7 +4957,7 @@ Body:
     Name: Desert Wolf Box
     Buy: 10
   - Id: 6727
-    AegisName: Arranged_Photo_Album
+    AegisName: Meeting_Album
     Name: Arranged Photo Album
     Buy: 10
   - Id: 6732
@@ -4965,7 +4965,7 @@ Body:
     Name: Monster Coin
     Buy: 10
   - Id: 6733
-    AegisName: Tingly_Feather
+    AegisName: Itchy_Feather
     Name: Tingly Feather
     Buy: 10
   - Id: 6734
@@ -4990,15 +4990,15 @@ Body:
     AegisName: Recipe
     Name: Recipe
   - Id: 6746
-    AegisName: Iron_Artifacts
+    AegisName: Steel_Article
     Name: Steel Artifact
     Buy: 10
   - Id: 6747
-    AegisName: Iron_Artifacts_
+    AegisName: Steel_Article_
     Name: Steel Artifact
     Buy: 10
   - Id: 6748
-    AegisName: Daily_Report_He_And_His_Team
+    AegisName: Excavator_Repoet
     Name: Daily Report He And His Team
     Buy: 10
   - Id: 6749
@@ -5006,7 +5006,7 @@ Body:
     Name: Power Control Device
     Buy: 10
   - Id: 6750
-    AegisName: Failed_Engine
+    AegisName: Wrong_Engine
     Name: Failed Engine
     Buy: 10
     Weight: 10
@@ -5021,11 +5021,11 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 6753
-    AegisName: Token_Of_Destruction
+    AegisName: Sign_Of_Destruction
     Name: Token Of Destruction
     Buy: 10
   - Id: 6754
-    AegisName: Collected_Medicinal_Herbs
+    AegisName: Collected_Herb
     Name: Collected Medicinal Herbs
     Buy: 10
   - Id: 6755
@@ -5034,11 +5034,11 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 6756
-    AegisName: Cohesive_Energy
+    AegisName: Condensed_Energy
     Name: Cohesive Energy
     Buy: 20
   - Id: 6757
-    AegisName: The_Memory_Recorder
+    AegisName: Memory_Record
     Name: The Memory Recorder
     Buy: 20
   - Id: 6762
@@ -5153,18 +5153,18 @@ Body:
     AegisName: Custom_Pan
     Name: Customized Plates
   - Id: 6795
-    AegisName: Ticket_Special_RO2
+    AegisName: Ticket_Card_RO2
     Name: Ticket Special RO2
     Buy: 10
   - Id: 6796
-    AegisName: RO2_Name_Card
+    AegisName: Name_Card_RO2
     Name: RO2 Name Card
     Buy: 10
   - Id: 6797
     AegisName: 11th_Coin
     Name: 11th Anniversary Coin
   - Id: 6803
-    AegisName: Fragments_Of_Gigan
+    AegisName: Piece_Of_Gigantes
     Name: Fragments Of Gigan
     Buy: 10
     Weight: 10
@@ -5184,32 +5184,32 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 6814
-    AegisName: Swordman_Soul
+    AegisName: Soul_Of_Swordman
     Name: Swordman Soul
     Buy: 10
     Weight: 10
   - Id: 6815
-    AegisName: Merchant_Soul
+    AegisName: Soul_Of_Merchant
     Name: Merchant Soul
     Buy: 10
     Weight: 10
   - Id: 6816
-    AegisName: Thief_Soul
+    AegisName: Soul_Of_Thief
     Name: Thief Soul
     Buy: 10
     Weight: 10
   - Id: 6817
-    AegisName: Mage_Soul
+    AegisName: Soul_Of_Magicion
     Name: Mage Soul
     Buy: 10
     Weight: 10
   - Id: 6818
-    AegisName: Archer_Soul
+    AegisName: Soul_Of_Archer
     Name: Archer Soul
     Buy: 10
     Weight: 10
   - Id: 6819
-    AegisName: Acolyte_Soul
+    AegisName: Soul_Of_Acolyte
     Name: Acolyte Soul
     Buy: 10
     Weight: 10
@@ -5221,26 +5221,26 @@ Body:
     AegisName: Solo_Troops_Badge
     Name: Single Union Badge
   - Id: 6824
-    AegisName: Experimental_Dong_Memory_Record
+    AegisName: Lab_Memory_Record
     Name: Experimental Dong Memory Record
     Buy: 10
     Weight: 10
   - Id: 6825
-    AegisName: Air_Cleaner_Box
+    AegisName: Box_Of_Aircleaner
     Name: Air Cleaner Box
     Buy: 10
     Weight: 10000
   - Id: 6826
-    AegisName: Fresh_Grapes
+    AegisName: Fresh_Grape
     Name: Fresh Grapes
     Buy: 10
     Weight: 100
   - Id: 6827
-    AegisName: Complete_Machine_Parts
+    AegisName: Normal_Parts
     Name: Complete Machine Parts
     Buy: 10
   - Id: 6828
-    AegisName: Gravity_Safety_Device
+    AegisName: Gravity_Parts
     Name: Gravity Safety Device
     Buy: 10
     Weight: 100
@@ -5253,7 +5253,7 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 6833
-    AegisName: Limited_Token_of_Ziegfried
+    AegisName: LI_Token_Of_Siegfried
     Name: (Limited) Token of Ziegfried
     Buy: 10
     Weight: 10
@@ -5268,47 +5268,47 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 6836
-    AegisName: Talisman_Of_Soul
+    AegisName: Charm_Of_Soul
     Name: Talisman Of Soul
     Buy: 10
   - Id: 6837
-    AegisName: Piece_Of_Soul_Mouse
+    AegisName: Mouse_Soul_Piece
     Name: Piece Of Soul Mouse
     Buy: 10
   - Id: 6838
-    AegisName: Secret_Orders_Of_Prophet_K
+    AegisName: Secret_Letter_K
     Name: Secret Orders Of Prophet K
     Buy: 10
   - Id: 6839
-    AegisName: Gold_Choco_Coin
+    AegisName: Gold_Chocoin
     Name: Gold Choco Coin
     Buy: 10
   - Id: 6840
-    AegisName: Silver_Choco_Coin
+    AegisName: Silver_Chocoin
     Name: Silver Choco Coin
     Buy: 10
   - Id: 6841
-    AegisName: Bronze_Choco_Coin
+    AegisName: Bronze_Chocoin
     Name: Bronze Choco Coin
     Buy: 10
   - Id: 6842
-    AegisName: Huge_Jewery
+    AegisName: Big_Jewel
     Name: Huge Jewery
     Buy: 10
   - Id: 6843
-    AegisName: Thin_Ring
+    AegisName: Grass_Ring
     Name: Thin Ring
     Buy: 10
   - Id: 6844
-    AegisName: Mild_Stone
+    AegisName: Soft_Stone
     Name: Mild Stone
     Buy: 10
   - Id: 6845
-    AegisName: That_Thing
+    AegisName: Aged_Poo
     Name: That Thing
     Buy: 10
   - Id: 6847
-    AegisName: Very_Small_Box
+    AegisName: Very_Tiny_Box
     Name: Very Small Box
     Buy: 10
   - Id: 6848
@@ -5316,35 +5316,35 @@ Body:
     Name: Light Box
     Buy: 10
   - Id: 6849
-    AegisName: Request_Complete_Certificate
+    AegisName: Request_Complete
     Name: Request Complete Certificate
     Buy: 10
   - Id: 6850
-    AegisName: Questionable_Box
+    AegisName: Suspicious_Box
     Name: Questionable Box
     Buy: 10
   - Id: 6851
-    AegisName: Questionable_Document
+    AegisName: Suspicious_Paper
     Name: Questionable Document
     Buy: 10
   - Id: 6852
-    AegisName: Super_Corrector
+    AegisName: Super_Neutralizer
     Name: Super Corrector
     Buy: 10
   - Id: 6853
-    AegisName: Thanks_Bouquet
+    AegisName: Thankful_Flowers
     Name: Thanks Bouquet
     Buy: 10
   - Id: 6854
-    AegisName: Novus_Captured
+    AegisName: Captured_Novus
     Name: Novus Captured
     Buy: 10
   - Id: 6855
-    AegisName: Tatacho_Captured
+    AegisName: Captured_Tatacho
     Name: Tatacho Captured
     Buy: 10
   - Id: 6856
-    AegisName: Manuscript_Written_By_Pigoreum
+    AegisName: Blood_Pus_Script
     Name: Manuscript Written By Pigoreum
     Buy: 10
   - Id: 6857
@@ -5352,113 +5352,113 @@ Body:
     Name: Very Hard Stone
     Buy: 10
   - Id: 6858
-    AegisName: Lude_Captured
+    AegisName: Captured_Rude
     Name: Lude Captured
     Buy: 10
   - Id: 6859
-    AegisName: Wanderer_Captured
+    AegisName: Captured_Wanderer
     Name: Wanderer Captured
     Buy: 10
   - Id: 6860
-    AegisName: Piece_Of_Soul_Cow
+    AegisName: Cow_Soul_Piece
     Name: Piece Of Soul Cow
     Buy: 10
   - Id: 6862
-    AegisName: Piece_Of_Soul_Tiger
+    AegisName: Tiger_Soul_Piece
     Name: Piece Of Soul Tiger
     Buy: 10
   - Id: 6863
-    AegisName: Strong_Piece_Of_Soul_Tiger
+    AegisName: Tiger_Soul_Piece2
     Name: Strong Piece Of Soul Tiger
     Buy: 10
   - Id: 6864
-    AegisName: Safe_to_19_Weapon_Certificate
+    AegisName: Guarantee_Weapon_19Up
     Name: Safe to 19 Weapon Certificate
     Buy: 10
   - Id: 6865
-    AegisName: Safe_to_19_Armor_Certificate
+    AegisName: Guarantee_Armor_19Up
     Name: Safe to 19 Armor Certificate
     Buy: 10
   - Id: 6866
-    AegisName: Piece_Of_Soul_Rabbit
+    AegisName: Rabbit_Soul_Piece
     Name: Piece Of Soul Rabbit
   - Id: 6867
-    AegisName: Large_Insect_Barrel
+    AegisName: InsectCollected_BigBox
     Name: Large Insect Barrel
   - Id: 6868
-    AegisName: Medium_Insect_Barrel
+    AegisName: InsectCollected_MidBox
     Name: Medium Insect Barrel
   - Id: 6869
-    AegisName: Dust
+    AegisName: Dust_14ySummerEvent
     Name: Dust
   - Id: 6870
-    AegisName: Safe_to_13_Weapon_Certificate
+    AegisName: Guarantee_Weapon_13Up
     Name: Safe to 13 Weapon Certificate
     Buy: 10
   - Id: 6871
-    AegisName: Safe_to_14_Weapon_Certificate
+    AegisName: Guarantee_Weapon_14Up
     Name: Safe to 14 Weapon Certificate
     Buy: 10
   - Id: 6872
-    AegisName: Safe_to_15_Weapon_Certificate
+    AegisName: Guarantee_Weapon_15Up
     Name: Safe to 15 Weapon Certificate
     Buy: 10
   - Id: 6873
-    AegisName: Safe_to_16_Weapon_Certificate
+    AegisName: Guarantee_Weapon_16Up
     Name: Safe to 16 Weapon Certificate
     Buy: 10
   - Id: 6874
-    AegisName: Safe_to_17_Weapon_Certificate
+    AegisName: Guarantee_Weapon_17Up
     Name: Safe to 17 Weapon Certificate
     Buy: 10
   - Id: 6875
-    AegisName: Safe_to_18_Weapon_Certificate
+    AegisName: Guarantee_Weapon_18Up
     Name: Safe to 18 Weapon Certificate
     Buy: 10
   - Id: 6876
-    AegisName: Safe_to_13_Armor_Certificate
+    AegisName: Guarantee_Armor_13Up
     Name: Safe to 13 Armor Certificate
     Buy: 10
   - Id: 6877
-    AegisName: Safe_to_14_Armor_Certificate
+    AegisName: Guarantee_Armor_14Up
     Name: Safe to 14 Armor Certificate
     Buy: 10
   - Id: 6878
-    AegisName: Safe_to_15_Armor_Certificate
+    AegisName: Guarantee_Armor_15Up
     Name: Safe to 15 Armor Certificate
     Buy: 10
   - Id: 6879
-    AegisName: Safe_to_16_Armor_Certificate
+    AegisName: Guarantee_Armor_16Up
     Name: Safe to 16 Armor Certificate
     Buy: 10
   - Id: 6880
-    AegisName: Safe_to_17_Armor_Certificate
+    AegisName: Guarantee_Armor_17Up
     Name: Safe to 17 Armor Certificate
     Buy: 10
   - Id: 6881
-    AegisName: Safe_to_18_Armor_Certificate
+    AegisName: Guarantee_Armor_18Up
     Name: Safe to 18 Armor Certificate
     Buy: 10
   - Id: 6882
-    AegisName: Advanced_Bait
+    AegisName: Bait_14ySummerEvent
     Name: Advanced Bait
     Buy: 10
   - Id: 6883
-    AegisName: Pet_Snow_Bunny_Exchange_Ticket
+    AegisName: Snow_Rabbit_Ticket
     Name: Pet Snow Bunny Exchange Ticket
     Buy: 10
     Weight: 10
   - Id: 6884
-    AegisName: Pet_Tikbalang_Exchange_Ticket
+    AegisName: Tikbalang_Ticket
     Name: Pet Tikbalang Exchange Ticket
     Buy: 10
     Weight: 10
   - Id: 6885
-    AegisName: Piece_Of_Soul_Dragon
+    AegisName: Dragon_Soul_Piece
     Name: Piece Of Soul Dragon
     Buy: 10
   - Id: 6886
-    AegisName: Strong_Piece_Of_Soul_Dragon
+    AegisName: Dragon_Soul_Piece2
     Name: Strong Piece Of Soul Dragon
     Buy: 10
   - Id: 6892
@@ -5477,11 +5477,11 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 6895
-    AegisName: Processed_Ancient_Rune
+    AegisName: TE_RuneOfAncient
     Name: Processed Ancient Rune
     Buy: 10
   - Id: 6896
-    AegisName: Processed_Mystic_Rune
+    AegisName: TE_RuneOfMystery
     Name: Processed Mystic Rune
     Buy: 10
   - Id: 6897
@@ -5505,15 +5505,15 @@ Body:
     Name: Sturgeon
     Buy: 10
   - Id: 6902
-    AegisName: King_Lobster
+    AegisName: Jumbo_Shrimp
     Name: King Lobster
     Buy: 10
   - Id: 6903
-    AegisName: King_Earthworm
+    AegisName: Giant_Earthworm
     Name: King Earthworm
     Buy: 10
   - Id: 6904
-    AegisName: Piece_Of_Soul_Snake
+    AegisName: Snake_Soul_Piece
     Name: Piece Of Soul Snake
     Buy: 10
   - Id: 6905
@@ -5521,38 +5521,38 @@ Body:
     Name: Broken Magic Stone
     Buy: 10
   - Id: 6906
-    AegisName: Limited_High_Density_Kalunium
+    AegisName: LI_HD_Carnium
     Name: (Limited)High Density Kalunium
     Buy: 20
     Weight: 10
   - Id: 6907
-    AegisName: Piece_Of_Soul_Horse
+    AegisName: Horse_Soul_Piece
     Name: Piece Of Soul Horse
     Buy: 10
   - Id: 6909
-    AegisName: Actinidia_Cat_Fruit
+    AegisName: Nyangvine_Fruit
     Name: Actinidia Cat Fruit
     Buy: 10
   - Id: 6910
-    AegisName: Limited_Purified_Oridecon
+    AegisName: LI_HD_Oridecon
     Name: (Limited) Purified Oridecon
     Buy: 10
     Weight: 10
   - Id: 6911
-    AegisName: Limited_Purified_Eluminium
+    AegisName: LI_HD_Elunium
     Name: (Limited) Purified Eluminium
     Buy: 10
     Weight: 10
   - Id: 6912
-    AegisName: Piece_Of_Soul_Sheep
+    AegisName: Lamb_Soul_Piece
     Name: Piece Of Soul Sheep
     Buy: 10
   - Id: 6913
-    AegisName: Holy_Rosary
+    AegisName: Sacred_Rosary
     Name: Holy Rosary
     Buy: 10
   - Id: 6914
-    AegisName: Black_Horn
+    AegisName: Black_Soul
     Name: Black Horn
     Buy: 10
   - Id: 6915
@@ -5560,24 +5560,24 @@ Body:
     Name: Captured Soul
     Buy: 10
   - Id: 6916
-    AegisName: Piece_Of_Soul_Monkey
+    AegisName: Monkey_Soul_Piece
     Name: Piece Of Soul Monkey
     Buy: 10
   - Id: 6917
-    AegisName: Piece_Of_Soul_Chicken
+    AegisName: Chicken_Soul_Piece
     Name: Piece Of Soul Chicken
     Buy: 10
   - Id: 6919
-    AegisName: Honor_Proof
+    AegisName: TokenOfHonor
     Name: Honor Token
     Buy: 10
   - Id: 6920
-    AegisName: Rune_Magic_Powder
+    AegisName: RuneMagicPowder
     Name: Rune Magic Powder
     Buy: 10
     Weight: 10
   - Id: 6921
-    AegisName: Dehumidifiers
+    AegisName: Desiccant
     Name: Dehumidifiers
     Buy: 10
     Weight: 10
@@ -5587,17 +5587,17 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 6923
-    AegisName: Bright_Fire_Lights
+    AegisName: Bright_Lights
     Name: Bright Fire Lights
     Buy: 10
     Weight: 10
   - Id: 6924
-    AegisName: Red_Eye
+    AegisName: Red_Eyes
     Name: Red Eye
     Buy: 10
     Weight: 10
   - Id: 6925
-    AegisName: Letter_Of_Prisoner
+    AegisName: Prisoner_Letter
     Name: Letter Of Prisoner
     Buy: 10
   - Id: 6926
@@ -5605,19 +5605,19 @@ Body:
     Name: Rune-Midgarts History Book
     Buy: 10
   - Id: 6927
-    AegisName: Stone_That_Contained_Sea
+    AegisName: Filled_With_SeaStones
     Name: Stone That Contained Sea
     Buy: 10
   - Id: 6928
-    AegisName: Poring_Scourer
+    AegisName: Poring_Loofah
     Name: Poring Scourer
     Buy: 10
   - Id: 6929
-    AegisName: Letter_With_Stamped_Seal
+    AegisName: Letters_Stamped_Seal
     Name: Letter With Stamped Seal
     Buy: 10
   - Id: 6930
-    AegisName: Samples_New_Business_Items
+    AegisName: Biz_Items_Sample
     Name: Samples New Business Items
     Buy: 10
   - Id: 6931
@@ -5625,68 +5625,68 @@ Body:
     Name: Secret Documents
     Buy: 10
   - Id: 6932
-    AegisName: Rare_Book
+    AegisName: Rare_Old_Books
     Name: Rare Book
     Buy: 10
   - Id: 6933
-    AegisName: Banquet_Invitation_Letter
+    AegisName: Banquet_Invitation
     Name: Banquet Invitation Letter
     Buy: 10
   - Id: 6934
-    AegisName: Magnificent_Dish
+    AegisName: Wonderful_Cuisine
     Name: Magnificent Dish
     Buy: 10
     Weight: 1000
   - Id: 6935
-    AegisName: Advanced_Dish
+    AegisName: Luxurious_Dish
     Name: Advanced Dish
     Buy: 10
   - Id: 6936
-    AegisName: Cold_Core
+    AegisName: Stone_Of_Chill
     Name: Cold Core
     Buy: 10
     Weight: 10
   - Id: 6937
-    AegisName: Silicone_Shell
+    AegisName: Soften_Skin
     Name: Silicone Shell
     Buy: 10
     Weight: 10
   - Id: 6938
-    AegisName: Hedgehog_Picks
+    AegisName: Porcupine_Big_Spike
     Name: Hedgehog Picks
     Buy: 10
     Weight: 10
   - Id: 6939
-    AegisName: Old_Belt
+    AegisName: Shabby_Old_Belt
     Name: Worn-Out Belt
     Buy: 10
     Weight: 10
   - Id: 6940
-    AegisName: Moving_Dark_Matter
+    AegisName: Moving_Black_Things
     Name: Moving Black Material
     Buy: 10
     Weight: 10
   - Id: 6941
-    AegisName: Fragments_Valkyrie_Power
+    AegisName: Valkyrie_Fragment
     Name: Fragments Valkyrie Power
     Buy: 10
     Weight: 10
   - Id: 6942
-    AegisName: Will_Master
+    AegisName: Will_Of_Owner
     Name: Will Master
     Buy: 10
     Weight: 10
   - Id: 6953
-    AegisName: Ramor_Refine_Ticket
+    AegisName: RamorRob_G_Ticket
     Name: Ramor Refine Ticket
     Buy: 10
     Script: "/*Refine succeed guarantee until +9 for item 2598 only*/\n"
   - Id: 6954
-    AegisName: Piece_Of_Soul_Dog
+    AegisName: Dog_Soul_Piece
     Name: Piece Of Soul Dog
     Buy: 10
   - Id: 6955
-    AegisName: Piece_Of_Soul_Pig
+    AegisName: Pig_Soul_Piece
     Name: Piece Of Soul Pig
     Buy: 10
   - Id: 6956
@@ -5694,11 +5694,11 @@ Body:
     Name: Captured Sheep
     Buy: 10
   - Id: 6957
-    AegisName: Lamb_Fleece
+    AegisName: Soft_Wool
     Name: Lamb Fleece
     Buy: 10
   - Id: 6958
-    AegisName: Lamb_Horns
+    AegisName: Lamb_Horn
     Name: Lamb Horns
     Buy: 10
   - Id: 6960
@@ -5707,7 +5707,7 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 6961
-    AegisName: Huge_Metal_Scrap
+    AegisName: LargeScrap
     Name: Huge Metal Scrap
     Buy: 10
     Weight: 1000
@@ -5717,91 +5717,91 @@ Body:
     Buy: 10
     Weight: 100
   - Id: 6965
-    AegisName: Fire_Property_Reactor_Blueprint
+    AegisName: Reactor_P_FIRE_
     Name: Fire Property Reactor Blueprint
     Weight: 10
   - Id: 6966
-    AegisName: Water_Property_Reactor_Blueprint
+    AegisName: Reactor_P_WATER_
     Name: Water Property Reactor Blueprint
     Weight: 10
   - Id: 6967
-    AegisName: Earth_Property_Reactor_Blueprint
+    AegisName: Reactor_P_GROUND_
     Name: Earth Property Reactor Blueprint
     Weight: 10
   - Id: 6968
-    AegisName: Wind_Property_Reactor_Blueprint
+    AegisName: Reactor_P_WIND_
     Name: Wind Property Reactor Blueprint
     Weight: 10
   - Id: 6969
-    AegisName: Fire_Res_Reactor_Blueprint
+    AegisName: Reactor_T_FIRE_
     Name: Fire Resistance Reactor Blueprint
     Weight: 10
   - Id: 6970
-    AegisName: Water_Res_Reactor_Blueprint
+    AegisName: Reactor_T_WATER_
     Name: Water Resistance Reactor Blueprint
     Weight: 10
   - Id: 6971
-    AegisName: Earth_Res_Reactor_Blueprint
+    AegisName: Reactor_T_GROUND_
     Name: Earth Resistance Reactor Blueprint
     Weight: 10
   - Id: 6972
-    AegisName: Wind_Res_Reactor_Blueprint
+    AegisName: Reactor_T_WIND_
     Name: Wind Resistance Reactor Blueprint
     Weight: 10
   - Id: 6973
-    AegisName: Recovery101_Reactor_Blueprint
+    AegisName: Reactor_Cure_101_
     Name: Recovery101 Reactor Blueprint
     Weight: 10
   - Id: 6974
-    AegisName: Recovery102_Reactor_Blueprint
+    AegisName: Reactor_Cure_102_
     Name: Recovery102 Reactor Blueprint
     Weight: 10
   - Id: 6975
-    AegisName: Recovery201_Reactor_Blueprint
+    AegisName: Reactor_Cure_201_
     Name: Recovery201 Reactor Blueprint
     Weight: 10
   - Id: 6976
-    AegisName: Recovery202_Reactor_Blueprint
+    AegisName: Reactor_Cure_202_
     Name: Recovery202 Reactor Blueprint
     Weight: 10
   - Id: 6977
-    AegisName: STR_Reactor_Blueprint
+    AegisName: Reactor_A_STR_
     Name: STR Reactor Blueprint
     Weight: 10
   - Id: 6978
-    AegisName: INT_Reactor_Blueprint
+    AegisName: Reactor_A_INT_
     Name: INT Reactor Blueprint
     Weight: 10
   - Id: 6979
-    AegisName: DEF_Reactor_Blueprint
+    AegisName: Reactor_A_DEF_
     Name: DEF Reactor Blueprint
     Weight: 10
   - Id: 6980
-    AegisName: PD_Reactor_Blueprint
+    AegisName: Reactor_A_AVOI_
     Name: Perfect Dodge Reactor Blueprint
     Weight: 10
   - Id: 6981
-    AegisName: ATK_Reactor_Blueprint
+    AegisName: Reactor_A_ATK_
     Name: Attack Reactor Blueprint
     Weight: 10
   - Id: 6982
-    AegisName: MATK_Reactor_Blueprint
+    AegisName: Reactor_A_MATK_
     Name: Magical Reactor Blueprint
     Weight: 10
   - Id: 6983
-    AegisName: HP_Reactor_Blueprint
+    AegisName: Reactor_A_MHP_
     Name: HP Reactor Blueprint
     Weight: 10
   - Id: 6984
-    AegisName: SP_Reactor_Blueprint
+    AegisName: Reactor_A_MSP_
     Name: SP Reactor Blueprint
     Weight: 10
   - Id: 6985
-    AegisName: Frozen_Reactor_Blueprint
+    AegisName: Reactor_A_FROZ_
     Name: Frozen Reactor Blueprint
     Weight: 10
   - Id: 6986
-    AegisName: ASPD_Reactor_Blueprint
+    AegisName: Reactor_A_ASPD_
     Name: ASPD Reactor Blueprint
     Weight: 10
   - Id: 7001
@@ -6196,7 +6196,7 @@ Body:
     Name: Free Ticket for the Cart Service
     Buy: 1
   - Id: 7062
-    AegisName: Broken_Turtle_Shell
+    AegisName: Turtle_Shell_
     Name: Broken Turtle Shell
     Buy: 280
     Weight: 10
@@ -10487,12 +10487,12 @@ Body:
     Name: TW Red Box
     Weight: 10
   - Id: 7640
-    AegisName: Butterfly_Hair_Decoration
+    AegisName: Butterfly_Hair_Clip
     Name: Butterfly Hair Decoration
     Buy: 10
     Weight: 10
   - Id: 7641
-    AegisName: Medical_Cure_Box
+    AegisName: Cure_Box
     Name: Medical Cure Box
     Buy: 10
   - Id: 7642
@@ -10505,7 +10505,7 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 7644
-    AegisName: Unsent_Letter
+    AegisName: Unsent_Mail
     Name: Unsent Letter
     Buy: 10
   - Id: 7646
@@ -10567,7 +10567,7 @@ Body:
     Name: Sour Grass
     Buy: 20
   - Id: 7671
-    AegisName: Firstaid_Kit
+    AegisName: 187_Firstaid_Kit
     Name: First Aid Kit
     Buy: 20
   - Id: 7672
@@ -10588,7 +10588,7 @@ Body:
     AegisName: Oneclick_Weapon_7UP
     Name: One Click Weapon 7UP
   - Id: 7680
-    AegisName: Oneclick_Weapon_9UP
+    AegisName: Oneclick_Weapon9UP
     Name: One Click Weapon 9UP
   - Id: 7681
     AegisName: Oneclick_Armor_7UP
@@ -10597,7 +10597,7 @@ Body:
     AegisName: Oneclick_Armor_9UP
     Name: One Click Armor 9UP
   - Id: 7690
-    AegisName: Special_Exchange_Coupons
+    AegisName: Special_Tiket
     Name: Special Exchange Coupons
     Buy: 10
   - Id: 7701
@@ -11531,7 +11531,7 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 7856
-    AegisName: Girl_Bunch_Of_Flower_
+    AegisName: GuillotineC_Pack_Item_2
     Name: Girl's Bouquet
     Buy: 20
     Weight: 50
@@ -11943,7 +11943,7 @@ Body:
     AegisName: KRATHONG_
     Name: Krathong
   - Id: 7924
-    AegisName: Gold_Paper
+    AegisName: Special_Ticket_Lv170
     Name: Gold Paper
     Buy: 20
     Weight: 10
@@ -11953,12 +11953,12 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 7926
-    AegisName: Incense
+    AegisName: Break_Box_CN
     Name: Incense
     Buy: 20
     Weight: 10
   - Id: 7927
-    AegisName: Candle_TW
+    AegisName: Old_Box_CN
     Name: Candle TW
     Buy: 20
     Weight: 10
@@ -12057,7 +12057,7 @@ Body:
     AegisName: Caskinya
     Name: Caskinya
   - Id: 7944
-    AegisName: Sealed_Box
+    AegisName: Box_Of_Seal
     Name: Sealed Box
     Buy: 10
     Weight: 10
@@ -12607,7 +12607,7 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 11056
-    AegisName: Elemental_Spirit_Guide
+    AegisName: Spiritualism_Guide
     Name: Elemental Spirit Guide
     Buy: 1000
     Weight: 10
@@ -12629,7 +12629,7 @@ Body:
     Name: Energy Crystal Book
     Weight: 10
   - Id: 11061
-    AegisName: Honor_Proof_Exchange_List
+    AegisName: EP16List
     Name: Honor Proof Exchange List
     Buy: 20
     Weight: 10
@@ -12652,13 +12652,13 @@ Body:
     AegisName: Muscles_Story_J_Box
     Name: Muscle Knights Summertime Guide Box
   - Id: 17438
-    AegisName: Three_Master_Package_II
+    AegisName: 3_Life_Potion_pack2
     Name: Three Master Package II
     Buy: 10
     Weight: 10
     Script: "/* TODO */\n"
   - Id: 17439
-    AegisName: Three_Master_Package_II10
+    AegisName: 3_Life_Potion_10pack2
     Name: Three Master Package II(10)
     Buy: 10
     Weight: 10
@@ -12672,11 +12672,11 @@ Body:
     Name: Rocker Summoning Scroll
     Buy: 10
   - Id: 22519
-    AegisName: Pc_Stop_Cancel
+    AegisName: Pc_Stop
     Name: Stops Buff
     Buy: 10
   - Id: 22520
-    AegisName: Stops_Buff_Reset
+    AegisName: Pc_Stop_Cancel
     Name: Stops Buff Reset
     Buy: 10
   - Id: 22566
@@ -12699,33 +12699,33 @@ Body:
     Name: Desert Wolf Ora Ora
     Buy: 10
   - Id: 22654
-    AegisName: Golden_Seal_Card
+    AegisName: Golden_Card
     Name: Golden Seal Card
     Buy: 20
     Weight: 50
   - Id: 22717
-    AegisName: Wanderer_Ball
+    AegisName: Ball_Wanderer
     Name: Wanderer Ball
     Buy: 10
   - Id: 22718
-    AegisName: Lude_Ball
+    AegisName: Ball_Rude
     Name: Lude Ball
     Buy: 10
   - Id: 22719
-    AegisName: Tatacho_Ball
+    AegisName: Ball_Tatacho
     Name: Tatacho Ball
     Buy: 10
   - Id: 22720
-    AegisName: Novus_Ball
+    AegisName: Ball_Novus
     Name: Novus Ball
     Buy: 10
   - Id: 22802
-    AegisName: Safe_to_6_Equipment_Certificate
+    AegisName: Guarantee6_Box
     Name: Safe to 6 Equipment Certificate
     Buy: 10
     Weight: 10
   - Id: 22814
-    AegisName: Cat_Hand_Ticket
+    AegisName: CatPaw_Ticket
     Name: Cat Hand Ticket
     Buy: 10
   - Id: 22870
@@ -12733,96 +12733,96 @@ Body:
     Name: Christmas Package
     Weight: 10
   - Id: 25043
-    AegisName: Thorny_Vine_Flute
+    AegisName: Thorn_Vines_Pipe
     Name: Thorny Vine Flute
   - Id: 25044
-    AegisName: Hard_Thorny_Vine
+    AegisName: Hard_Thorn_Vines
     Name: Hard Thorny Vine
     Weight: 10
   - Id: 25045
-    AegisName: Luxurious_Cloth
+    AegisName: High_Quality_Cloth
     Name: Luxurious Cloth
   - Id: 25046
-    AegisName: Boarding_Pass
+    AegisName: Embark_Warrant
     Name: Boarding Pass
   - Id: 25047
-    AegisName: Kahlunac
+    AegisName: Carlou_Nyac
     Name: Kahlunac
   - Id: 25048
-    AegisName: Hearty_Lunchbox
+    AegisName: Full_Lunch
     Name: Hearty Lunchbox
   - Id: 25049
-    AegisName: Basilac_Clam
+    AegisName: Basil_Rac
     Name: Basilac Clam
   - Id: 25127
-    AegisName: Silent_Energy_Particle
+    AegisName: Particles_Of_Energy1
     Name: Silent Energy Particle
     Flags:
       BuyingStore: true
   - Id: 25128
-    AegisName: Weak_Energy_Particle
+    AegisName: Particles_Of_Energy2
     Name: Weak Energy Particle
     Flags:
       BuyingStore: true
   - Id: 25129
-    AegisName: Unstable_Energy_Particle
+    AegisName: Particles_Of_Energy3
     Name: Unstable Energy Particle
     Flags:
       BuyingStore: true
   - Id: 25130
-    AegisName: Sinister_Energy_Particle
+    AegisName: Particles_Of_Energy4
     Name: Sinister Energy Particle
     Flags:
       BuyingStore: true
   - Id: 25131
-    AegisName: Fallen_Energy_Particle
+    AegisName: Particles_Of_Energy5
     Name: Fallen Energy Particle
     Flags:
       BuyingStore: true
   - Id: 25132
-    AegisName: Pumpkin_Deco
+    AegisName: Pumpkin_Decorations
     Name: Pumpkin Deco
   - Id: 25133
-    AegisName: Dried_White_Stem
+    AegisName: Dry_White_Stem
     Name: Dried White Stem
   - Id: 25142
-    AegisName: Doram_Token
+    AegisName: DoramToken
     Name: Doram Token
   - Id: 25143
     AegisName: Gift_Stuffed_Doll
     Name: Gift Stuffed Doll
   - Id: 25144
-    AegisName: Bridge_Postured_Doll
+    AegisName: Bridge_Stuffed_Doll
     Name: Bridge Postured Doll
   - Id: 25145
-    AegisName: Burnt_Spector_Doll
+    AegisName: Burned_Specter_Doll
     Name: Burnt Spector Doll
   - Id: 25146
-    AegisName: Cold_Blooded_Queen_Doll
+    AegisName: Relentless_Queen_Doll
     Name: Cold Blooded Queen Doll
   - Id: 25147
-    AegisName: Well_Eatenl_Rabbit_Doll
+    AegisName: Meal_Done_Ribbit_Doll
     Name: Well Eatenl Rabbit Doll
   - Id: 25148
-    AegisName: Cute_Starved_Demon_Doll
+    AegisName: Cute_Eat_Machine_Doll
     Name: Cute Starved Demon Doll
   - Id: 25149
-    AegisName: Doll_With_Warm_Scarf
+    AegisName: Hot_Muffler_Doll
     Name: Doll With Warm Scarf
   - Id: 25150
-    AegisName: Hugging_Alice_Pilow
+    AegisName: Alice_Hug_Pillow
     Name: Hugging Alice Pilow
   - Id: 25151
     AegisName: Rachels_Revolver
     Name: Rachel's Revolver
   - Id: 25152
-    AegisName: Cherished_Bouquet
+    AegisName: Cherish_Bouquet
     Name: Cherished Bouquet
   - Id: 25153
     AegisName: Broken_Gun_Wreck
     Name: Broken Gun Wreck
   - Id: 25154
-    AegisName: Antique_Gunpowder
+    AegisName: Antique_Powder
     Name: Antique Gunpowder
     Weight: 10
   - Id: 25155
@@ -12845,13 +12845,13 @@ Body:
     Name: Heart Hunter's Seal
     Weight: 10
   - Id: 25160
-    AegisName: Borrowed_Book
+    AegisName: Borrow_Book
     Name: Borrowed Book
   - Id: 25161
-    AegisName: Delicious_Handmade_Cookie
+    AegisName: Handmade_cookie2
     Name: Delicious Handmade Cookie
   - Id: 25162
-    AegisName: Crispy_Anchovy
+    AegisName: Anchovy_cookie
     Name: Crispy Anchovy
   - Id: 25163
     AegisName: Arms_Shop_Ad
@@ -12872,16 +12872,16 @@ Body:
     AegisName: Blessing_Star
     Name: Blessing Star
   - Id: 25180
-    AegisName: Old_Rings
+    AegisName: Old_Couple_Ring
     Name: Old Rings
   - Id: 25181
     AegisName: Wood_Rosary
     Name: Wood Rosary
   - Id: 25182
-    AegisName: Assassins_Mark_Dagger
+    AegisName: Assassin_PT_Dagger
     Name: Assassin's Mark Dagger
   - Id: 25183
-    AegisName: Decorated_Archers_Thimble
+    AegisName: Deco_Thimble_Archer
     Name: Decorated Archer's Thimble
   - Id: 25184
     AegisName: Portable_Sewingbox
@@ -12906,29 +12906,29 @@ Body:
     Name: Cheap Lubricant
     Weight: 10
   - Id: 25233
-    AegisName: Cotton_Tufts
+    AegisName: Wad_Of_Cotton
     Name: Cotton Tufts
     Weight: 10
   - Id: 25238
-    AegisName: New_Normal_Lubricant
+    AegisName: General_Lubricant_
     Name: New Normal Lubricant
   - Id: 25239
-    AegisName: New_Advanced_Lubricant
+    AegisName: High_RankLubricant_
     Name: New Advanced Lubricant
   - Id: 25246
-    AegisName: Juice_Mix_Package
+    AegisName: Juice_Package
     Name: Juice Mix Package
   - Id: 25247
-    AegisName: Purple_Ore
+    AegisName: Violet_Stone
     Name: Purple Ore
   - Id: 25248
-    AegisName: Purple_Ore_Crate
+    AegisName: Violet_Stone_Box
     Name: Purple Ore Crate
   - Id: 25249
-    AegisName: Buffalo_Bandit_Mane
+    AegisName: Mane_Of_Cow
     Name: Buffalo Bandit Mane
   - Id: 25250
-    AegisName: Rock_Ridge_Coin
+    AegisName: Coin_Of_Rr
     Name: Rock Ridge Coin
   - Id: 25256
     AegisName: HazyDream
@@ -12945,7 +12945,7 @@ Body:
     Buy: 550
     Weight: 10
   - Id: 25260
-    AegisName: Fragment_of_Purple_Ore
+    AegisName: Violet_Stone_Chip
     Name: Fragment of Purple Ore
   - Id: 25271
     AegisName: IllusionStone
@@ -12956,16 +12956,16 @@ Body:
     Name: Illusion Gemstone
     Weight: 10
   - Id: 25276
-    AegisName: Clean_Bone
+    AegisName: CleanBone
     Name: Clean Bone
     Buy: 248
     Weight: 10
   - Id: 25277
-    AegisName: Deadly_Poison_Powder
+    AegisName: DeadlyPoisonPowder
     Name: Deadly Poison Powder
     Weight: 10
   - Id: 25278
-    AegisName: Bandits_Scarf
+    AegisName: BanditsScarf
     Name: Bandit's Scarf
     Buy: 330
     Weight: 10
@@ -12975,43 +12975,43 @@ Body:
     Buy: 300
     Weight: 10
   - Id: 25280
-    AegisName: Broken_Shotgun
+    AegisName: BrokenShotgun
     Name: Broken Shotgun
     Weight: 10
   - Id: 25281
-    AegisName: Crude_Scimitar
+    AegisName: CrudeScimiter
     Name: Crude Scimitar
     Weight: 10
   - Id: 25282
-    AegisName: Worn_Revolver
+    AegisName: WornRevolver
     Name: Worn Revolver
     Weight: 10
   - Id: 25283
-    AegisName: Brown_Muffler
+    AegisName: BrownMuffler
     Name: Brown Muffler
     Buy: 420
     Weight: 10
   - Id: 25284
-    AegisName: Swamp_Bug_Shell
+    AegisName: SwampBugPeelings
     Name: Swamp Bug Shell
     Weight: 10
   - Id: 25285
-    AegisName: Brown_Rat_Tail
+    AegisName: BrownRatTail
     Name: Brown Rat Tail
     Weight: 10
   - Id: 25290
-    AegisName: Sweets_Festival_Coin
+    AegisName: Sweets_Coin
     Name: Sweets Festival Coin
   - Id: 25375
-    AegisName: Powerful_Soul_Essence
+    AegisName: Mightysoul_Essence
     Name: Powerful Soul Essence
     Buy: 10000
   - Id: 25377
-    AegisName: Luxurious_Pet_Food
+    AegisName: High_Class_Pet_food
     Name: Luxurious Pet Food
     Weight: 10
   - Id: 25464
-    AegisName: World_Moving_Rights
+    AegisName: World_Tour_Ticket
     Name: World Moving Rights
     Buy: 20
   - Id: 25669

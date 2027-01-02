@@ -577,7 +577,7 @@ Body:
       - Item: Old_Card_Album
         Rate: 2000
     Drops:
-      - Item: Pocket_Watch__
+      - Item: Pocket_Watch
         Rate: 3000
       - Item: Old_Violet_Box
         Rate: 3000
@@ -2432,7 +2432,7 @@ Body:
         Rate: 400
       - Item: Yggdrasilberry
         Rate: 3000
-      - Item: N_Amon_Ra_Card
+      - Item: Grave_Amon_Ra_Card
         Rate: 1
         StealProtected: true
   - Id: 2475
@@ -2641,7 +2641,7 @@ Body:
       - Item: Broken_Horn
         Rate: 5000
         StealProtected: true
-      - Item: Faceworm_Queen_Card
+      - Item: Faceworm_Q_Card
         Rate: 1
         StealProtected: true
   - Id: 2530
@@ -2680,7 +2680,7 @@ Body:
         Rate: 10
       - Item: ShabbyOldScroll
         Rate: 100
-      - Item: Dark_Faceworm_Card
+      - Item: Faceworm_D_Card
         Rate: 1
         StealProtected: true
   - Id: 2532
@@ -2730,7 +2730,7 @@ Body:
       - Item: Broken_Horn
         Rate: 5000
         StealProtected: true
-      - Item: Faceworm_Queen_Card
+      - Item: Faceworm_Q_Card
         Rate: 1
         StealProtected: true
   - Id: 2533
@@ -2779,7 +2779,7 @@ Body:
         Rate: 100
       - Item: Great_Nature
         Rate: 5000
-      - Item: Faceworm_Queen_Card
+      - Item: Faceworm_Q_Card
         Rate: 1
         StealProtected: true
   - Id: 2534
@@ -2828,7 +2828,7 @@ Body:
         Rate: 100
       - Item: Mistic_Frozen
         Rate: 5000
-      - Item: Faceworm_Queen_Card
+      - Item: Faceworm_Q_Card
         Rate: 1
         StealProtected: true
   - Id: 2535
@@ -2877,7 +2877,7 @@ Body:
         Rate: 100
       - Item: Rough_Wind
         Rate: 5000
-      - Item: Faceworm_Queen_Card
+      - Item: Faceworm_Q_Card
         Rate: 1
         StealProtected: true
   - Id: 2942
@@ -3013,7 +3013,7 @@ Body:
     Drops:
       - Item: Closedmind_Box
         Rate: 4000
-      - Item: Nabi_Hair_Pin
+      - Item: Butterfly_Hairpin
         Rate: 4000
       - Item: Bloody_Coin
         Rate: 4000
@@ -3023,7 +3023,7 @@ Body:
         Rate: 100
       - Item: Flower
         Rate: 10000
-      - Item: Celine_Kimi_Card
+      - Item: XM_Celine_Kimi_Card
         Rate: 1
         StealProtected: true
   - Id: 2999
@@ -3169,7 +3169,7 @@ Body:
         Rate: 400
       - Item: Pendant_Of_Chaos
         Rate: 400
-      - Item: Awaken_Pere_Card
+      - Item: Grand_Pere_Card
         Rate: 1
         StealProtected: true
   - Id: 3074
@@ -3225,9 +3225,9 @@ Body:
         Rate: 20
       - Item: Quadrille_
         Rate: 5
-      - Item: Menswear
+      - Item: Lounge_Suit
         Rate: 3
-      - Item: Time_Holder_Card
+      - Item: Timeholder_Card
         Rate: 1
         StealProtected: true
   - Id: 3124
@@ -3283,7 +3283,7 @@ Body:
         Rate: 200
       - Item: Charleston_Parts
         Rate: 5000
-      - Item: Charleston3_Card
+      - Item: Charleston_Card
         Rate: 1
         StealProtected: true
   - Id: 3181
@@ -3341,7 +3341,7 @@ Body:
       - Item: Dex_Dish07
         Rate: 3000
         StealProtected: true
-      - Item: Captain_Felock_Card
+      - Item: Felock_Card
         Rate: 1
         StealProtected: true
   - Id: 3191
@@ -3559,7 +3559,7 @@ Body:
       IgnoreRanged: true
       Mvp: true
     Drops:
-      - Item: Fragments_Of_Gigan
+      - Item: Piece_Of_Gigantes
         Rate: 10000
       - Item: Gigantes_Card
         Rate: 1
@@ -3597,14 +3597,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 5000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 5000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -3612,13 +3612,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 10000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 10000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 10000
-      - Item: V_Eremes_Card
+      - Item: GuillotineCross_Card
         Rate: 1
         StealProtected: true
   - Id: 3221
@@ -3654,14 +3654,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 5000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 5000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -3669,13 +3669,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 10000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 10000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 10000
-      - Item: V_Magaleta_Card
+      - Item: Archbishop_Card
         Rate: 1
         StealProtected: true
   - Id: 3222
@@ -3712,14 +3712,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -3727,13 +3727,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: V_Shecil_Card
+      - Item: Ranger_Card
         Rate: 1
         StealProtected: true
   - Id: 3223
@@ -3770,14 +3770,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 5000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 5000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 5000
     Drops:
-      - Item: Cursed_Crystal
+      - Item: Crystal_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -3785,13 +3785,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 10000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 10000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 10000
-      - Item: V_Howard_Card
+      - Item: Mechanic_Card
         Rate: 1
         StealProtected: true
   - Id: 3224
@@ -3828,14 +3828,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 5000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 5000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -3843,13 +3843,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 10000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 10000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 10000
-      - Item: V_Katrinn_Card
+      - Item: Warlock_Card
         Rate: 1
         StealProtected: true
   - Id: 3225
@@ -3885,14 +3885,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 5000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 5000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 5000
     Drops:
-      - Item: Cursed_Crystal
+      - Item: Crystal_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -3900,13 +3900,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 10000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 10000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 10000
-      - Item: V_Seyren_Card
+      - Item: RuneKnight_Card
         Rate: 1
         StealProtected: true
   - Id: 3240
@@ -3942,14 +3942,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 5000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 5000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 5000
     Drops:
-      - Item: Cursed_Crystal
+      - Item: Crystal_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -3957,13 +3957,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 10000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 10000
-      - Item: Swordman_Soul
+      - Item: Soul_Of_Swordman
         Rate: 10000
-      - Item: V_Randel_Card
+      - Item: RoyalGuard_Card
         Rate: 1
         StealProtected: true
   - Id: 3241
@@ -3999,14 +3999,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 5000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 5000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -4014,13 +4014,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 10000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 10000
-      - Item: Merchant_Soul
+      - Item: Soul_Of_Merchant
         Rate: 10000
-      - Item: V_Flamel_Card
+      - Item: Genetic_Card
         Rate: 1
         StealProtected: true
   - Id: 3242
@@ -4056,14 +4056,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 5000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 5000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -4071,13 +4071,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 10000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 10000
-      - Item: Mage_Soul
+      - Item: Soul_Of_Magicion
         Rate: 10000
-      - Item: V_Celia_Card
+      - Item: Sorcerer_Card
         Rate: 1
         StealProtected: true
   - Id: 3243
@@ -4113,14 +4113,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 5000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 5000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -4128,13 +4128,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 10000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 10000
-      - Item: Acolyte_Soul
+      - Item: Soul_Of_Acolyte
         Rate: 10000
-      - Item: V_Chen_Card
+      - Item: Sura_Card
         Rate: 1
         StealProtected: true
   - Id: 3244
@@ -4170,14 +4170,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 5000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 5000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -4185,13 +4185,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 10000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 10000
-      - Item: Thief_Soul
+      - Item: Soul_Of_Thief
         Rate: 10000
-      - Item: V_Gertie_Card
+      - Item: ShadowChaser_Card
         Rate: 1
         StealProtected: true
   - Id: 3245
@@ -4227,14 +4227,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -4242,13 +4242,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: V_Alphoccio_Card
+      - Item: Minstrel_Card
         Rate: 1
         StealProtected: true
   - Id: 3246
@@ -4284,14 +4284,14 @@ Body:
     Modes:
       Mvp: true
     MvpDrops:
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 5000
     Drops:
-      - Item: Cursed_Fragment
+      - Item: Pieces_Of_Grudge
         Rate: 3000
       - Item: Manteau_Of_Fallen
         Rate: 150
@@ -4299,13 +4299,13 @@ Body:
         Rate: 500
       - Item: Pieces_Of_Sentiment
         Rate: 5000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: Archer_Soul
+      - Item: Soul_Of_Archer
         Rate: 10000
-      - Item: V_Trentini_Card
+      - Item: Wanderer_Card
         Rate: 1
         StealProtected: true
   - Id: 3254
@@ -4398,9 +4398,9 @@ Body:
       - Item: White_Potion_Box
         Rate: 3000
     Drops:
-      - Item: Fragments_Valkyrie_Power
+      - Item: Valkyrie_Fragment
         Rate: 10000
-      - Item: C_Bijou_Hat
+      - Item: C_BIJOUHAT
         Rate: 10
       - Item: Berserk
         Rate: 500
@@ -4452,7 +4452,7 @@ Body:
       - Item: Yggdrasilberry
         Rate: 5000
     Drops:
-      - Item: Ultralight_Magic_Shield
+      - Item: Ultra_Light_MShield
         Rate: 10
       - Item: Treasure_Box
         Rate: 500
@@ -4523,7 +4523,7 @@ Body:
         Rate: 500
       - Item: Poison_Forged_Spear
         Rate: 10
-      - Item: Toxic_Enchanted_Chimera_Card
+      - Item: Venom_Kimera_Card
         Rate: 1
         StealProtected: true
   - Id: 3741

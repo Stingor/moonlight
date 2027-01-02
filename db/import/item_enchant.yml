@@ -1252,7 +1252,7 @@ Body:
                 Amount: 25
               - Material: Burning_Horse_Shoe
                 Amount: 150
-              - Material: Worn_Revolver
+              - Material: WornRevolver
                 Amount: 150
           - Item: Glacier_F_Orb_60
             Materials:
@@ -1272,7 +1272,7 @@ Body:
                 Amount: 25
               - Material: Snow_F_Stone3
                 Amount: 25
-              - Material: Brown_Muffler
+              - Material: BrownMuffler
                 Amount: 300
           - Item: Glacier_F_Orb_62
             Materials:
@@ -1282,7 +1282,7 @@ Body:
                 Amount: 25
               - Material: Snow_F_Stone3
                 Amount: 25
-              - Material: Broken_Shotgun
+              - Material: BrokenShotgun
                 Amount: 300
           - Item: Glacier_F_Orb_63
             Materials:
@@ -1292,7 +1292,7 @@ Body:
                 Amount: 25
               - Material: Snow_F_Stone3
                 Amount: 25
-              - Material: Bandits_Scarf
+              - Material: BanditsScarf
                 Amount: 300
           - Item: Glacier_F_Orb_64
             Materials:
@@ -3328,17 +3328,17 @@ Body:
                 Chance: 260
               - Item: Tenacity1
                 Chance: 12370
-              - Item: Ambition1Lv
+              - Item: Mettle1
                 Chance: 12370
-              - Item: Tab1Lv
+              - Item: MagicEessence1
                 Chance: 12370
-              - Item: Expect1Lv
+              - Item: Acute1
                 Chance: 12370
-              - Item: ArchLine1Lv
+              - Item: MasterArcher1
                 Chance: 12370
-              - Item: Steel1Lv
+              - Item: Adamatine1
                 Chance: 12370
-              - Item: Mercy1Lv
+              - Item: Affection1
                 Chance: 12370
         Upgrades:
           - Enchant: Tenacity1
@@ -3386,273 +3386,273 @@ Body:
             Materials:
               - Material: Spell_Of_Time
                 Amount: 40
-          - Enchant: Ambition1Lv
-            Upgrade: Ambition2Lv
+          - Enchant: Mettle1
+            Upgrade: Mettle2
             Materials:
               - Material: Spell_Of_Time
                 Amount: 4
-          - Enchant: Ambition2Lv
-            Upgrade: Ambition3Lv
+          - Enchant: Mettle2
+            Upgrade: Mettle3
             Materials:
               - Material: Spell_Of_Time
                 Amount: 6
-          - Enchant: Ambition3Lv
-            Upgrade: Ambition4Lv
+          - Enchant: Mettle3
+            Upgrade: Mettle4
             Materials:
               - Material: Spell_Of_Time
                 Amount: 8
-          - Enchant: Ambition4Lv
-            Upgrade: Ambition5Lv
+          - Enchant: Mettle4
+            Upgrade: Mettle5
             Materials:
               - Material: Spell_Of_Time
                 Amount: 10
-          - Enchant: Ambition5Lv
-            Upgrade: Ambition6Lv
+          - Enchant: Mettle5
+            Upgrade: Mettle6
             Materials:
               - Material: Spell_Of_Time
                 Amount: 12
-          - Enchant: Ambition6Lv
-            Upgrade: Ambition7Lv
+          - Enchant: Mettle6
+            Upgrade: Mettle7
             Materials:
               - Material: Spell_Of_Time
                 Amount: 16
-          - Enchant: Ambition7Lv
-            Upgrade: Ambition8Lv
+          - Enchant: Mettle7
+            Upgrade: Mettle8
             Materials:
               - Material: Spell_Of_Time
                 Amount: 20
-          - Enchant: Ambition8Lv
-            Upgrade: Ambition9Lv
+          - Enchant: Mettle8
+            Upgrade: Mettle9
             Materials:
               - Material: Spell_Of_Time
                 Amount: 28
-          - Enchant: Ambition9Lv
-            Upgrade: Ambition10Lv
+          - Enchant: Mettle9
+            Upgrade: Mettle10
             Materials:
               - Material: Spell_Of_Time
                 Amount: 40
-          - Enchant: Tab1Lv
-            Upgrade: Tab2Lv
+          - Enchant: MagicEessence1
+            Upgrade: MagicEessence2
             Materials:
               - Material: Spell_Of_Time
                 Amount: 4
-          - Enchant: Tab2Lv
-            Upgrade: Tab3Lv
+          - Enchant: MagicEessence2
+            Upgrade: MagicEessence3
             Materials:
               - Material: Spell_Of_Time
                 Amount: 6
-          - Enchant: Tab3Lv
-            Upgrade: Tab4Lv
+          - Enchant: MagicEessence3
+            Upgrade: MagicEessence4
             Materials:
               - Material: Spell_Of_Time
                 Amount: 8
-          - Enchant: Tab4Lv
-            Upgrade: Tab5Lv
+          - Enchant: MagicEessence4
+            Upgrade: MagicEessence5
             Materials:
               - Material: Spell_Of_Time
                 Amount: 10
-          - Enchant: Tab5Lv
-            Upgrade: Tab6Lv
+          - Enchant: MagicEessence5
+            Upgrade: MagicEessence6
             Materials:
               - Material: Spell_Of_Time
                 Amount: 12
-          - Enchant: Tab6Lv
-            Upgrade: Tab7Lv
+          - Enchant: MagicEessence6
+            Upgrade: MagicEessence7
             Materials:
               - Material: Spell_Of_Time
                 Amount: 16
-          - Enchant: Tab7Lv
-            Upgrade: Tab8Lv
+          - Enchant: MagicEessence7
+            Upgrade: MagicEessence8
             Materials:
               - Material: Spell_Of_Time
                 Amount: 20
-          - Enchant: Tab8Lv
-            Upgrade: Tab9Lv
+          - Enchant: MagicEessence8
+            Upgrade: MagicEessence9
             Materials:
               - Material: Spell_Of_Time
                 Amount: 28
-          - Enchant: Tab9Lv
-            Upgrade: Tab10Lv
+          - Enchant: MagicEessence9
+            Upgrade: MagicEessence10
             Materials:
               - Material: Spell_Of_Time
                 Amount: 40
-          - Enchant: Expect1Lv
-            Upgrade: Expect2Lv
+          - Enchant: Acute1
+            Upgrade: Acute2
             Materials:
               - Material: Spell_Of_Time
                 Amount: 4
-          - Enchant: Expect2Lv
-            Upgrade: Expect3Lv
+          - Enchant: Acute2
+            Upgrade: Acute3
             Materials:
               - Material: Spell_Of_Time
                 Amount: 6
-          - Enchant: Expect3Lv
-            Upgrade: Expect4Lv
+          - Enchant: Acute3
+            Upgrade: Acute4
             Materials:
               - Material: Spell_Of_Time
                 Amount: 8
-          - Enchant: Expect4Lv
-            Upgrade: Expect5Lv
+          - Enchant: Acute4
+            Upgrade: Acute5
             Materials:
               - Material: Spell_Of_Time
                 Amount: 10
-          - Enchant: Expect5Lv
-            Upgrade: Expect6Lv
+          - Enchant: Acute5
+            Upgrade: Acute6
             Materials:
               - Material: Spell_Of_Time
                 Amount: 12
-          - Enchant: Expect6Lv
-            Upgrade: Expect7Lv
+          - Enchant: Acute6
+            Upgrade: Acute7
             Materials:
               - Material: Spell_Of_Time
                 Amount: 16
-          - Enchant: Expect7Lv
-            Upgrade: Expect8Lv
+          - Enchant: Acute7
+            Upgrade: Acute8
             Materials:
               - Material: Spell_Of_Time
                 Amount: 20
-          - Enchant: Expect8Lv
-            Upgrade: Expect9Lv
+          - Enchant: Acute8
+            Upgrade: Acute9
             Materials:
               - Material: Spell_Of_Time
                 Amount: 28
-          - Enchant: Expect9Lv
-            Upgrade: Expect10Lv
+          - Enchant: Acute9
+            Upgrade: Acute10
             Materials:
               - Material: Spell_Of_Time
                 Amount: 40
-          - Enchant: ArchLine1Lv
-            Upgrade: ArchLine2Lv
+          - Enchant: MasterArcher1
+            Upgrade: MasterArcher2
             Materials:
               - Material: Spell_Of_Time
                 Amount: 4
-          - Enchant: ArchLine2Lv
-            Upgrade: ArchLine3Lv
+          - Enchant: MasterArcher2
+            Upgrade: MasterArcher3
             Materials:
               - Material: Spell_Of_Time
                 Amount: 6
-          - Enchant: ArchLine3Lv
-            Upgrade: ArchLine4Lv
+          - Enchant: MasterArcher3
+            Upgrade: MasterArcher4
             Materials:
               - Material: Spell_Of_Time
                 Amount: 8
-          - Enchant: ArchLine4Lv
-            Upgrade: ArchLine5Lv
+          - Enchant: MasterArcher4
+            Upgrade: MasterArcher5
             Materials:
               - Material: Spell_Of_Time
                 Amount: 10
-          - Enchant: ArchLine5Lv
-            Upgrade: ArchLine6Lv
+          - Enchant: MasterArcher5
+            Upgrade: MasterArcher6
             Materials:
               - Material: Spell_Of_Time
                 Amount: 12
-          - Enchant: ArchLine6Lv
-            Upgrade: ArchLine7Lv
+          - Enchant: MasterArcher6
+            Upgrade: MasterArcher7
             Materials:
               - Material: Spell_Of_Time
                 Amount: 16
-          - Enchant: ArchLine7Lv
-            Upgrade: ArchLine8Lv
+          - Enchant: MasterArcher7
+            Upgrade: MasterArcher8
             Materials:
               - Material: Spell_Of_Time
                 Amount: 20
-          - Enchant: ArchLine8Lv
-            Upgrade: ArchLine9Lv
+          - Enchant: MasterArcher8
+            Upgrade: MasterArcher9
             Materials:
               - Material: Spell_Of_Time
                 Amount: 28
-          - Enchant: ArchLine9Lv
-            Upgrade: ArchLine10Lv
+          - Enchant: MasterArcher9
+            Upgrade: MasterArcher10
             Materials:
               - Material: Spell_Of_Time
                 Amount: 40
-          - Enchant: Steel1Lv
-            Upgrade: Steel2Lv
+          - Enchant: Adamatine1
+            Upgrade: Adamatine2
             Materials:
               - Material: Spell_Of_Time
                 Amount: 4
-          - Enchant: Steel2Lv
-            Upgrade: Steel3Lv
+          - Enchant: Adamatine2
+            Upgrade: Adamatine3
             Materials:
               - Material: Spell_Of_Time
                 Amount: 6
-          - Enchant: Steel3Lv
-            Upgrade: Steel4Lv
+          - Enchant: Adamatine3
+            Upgrade: Adamatine4
             Materials:
               - Material: Spell_Of_Time
                 Amount: 8
-          - Enchant: Steel4Lv
-            Upgrade: Steel5Lv
+          - Enchant: Adamatine4
+            Upgrade: Adamatine5
             Materials:
               - Material: Spell_Of_Time
                 Amount: 10
-          - Enchant: Steel5Lv
-            Upgrade: Steel6Lv
+          - Enchant: Adamatine5
+            Upgrade: Adamatine6
             Materials:
               - Material: Spell_Of_Time
                 Amount: 12
-          - Enchant: Steel6Lv
-            Upgrade: Steel7Lv
+          - Enchant: Adamatine6
+            Upgrade: Adamatine7
             Materials:
               - Material: Spell_Of_Time
                 Amount: 16
-          - Enchant: Steel7Lv
-            Upgrade: Steel8Lv
+          - Enchant: Adamatine7
+            Upgrade: Adamatine8
             Materials:
               - Material: Spell_Of_Time
                 Amount: 20
-          - Enchant: Steel8Lv
-            Upgrade: Steel9Lv
+          - Enchant: Adamatine8
+            Upgrade: Adamatine9
             Materials:
               - Material: Spell_Of_Time
                 Amount: 28
-          - Enchant: Steel9Lv
-            Upgrade: Steel10Lv
+          - Enchant: Adamatine9
+            Upgrade: Adamatine10
             Materials:
               - Material: Spell_Of_Time
                 Amount: 40
-          - Enchant: Mercy1Lv
-            Upgrade: Mercy2Lv
+          - Enchant: Affection1
+            Upgrade: Affection2
             Materials:
               - Material: Spell_Of_Time
                 Amount: 4
-          - Enchant: Mercy2Lv
-            Upgrade: Mercy3Lv
+          - Enchant: Affection2
+            Upgrade: Affection3
             Materials:
               - Material: Spell_Of_Time
                 Amount: 6
-          - Enchant: Mercy3Lv
-            Upgrade: Mercy4Lv
+          - Enchant: Affection3
+            Upgrade: Affection4
             Materials:
               - Material: Spell_Of_Time
                 Amount: 8
-          - Enchant: Mercy4Lv
-            Upgrade: Mercy5Lv
+          - Enchant: Affection4
+            Upgrade: Affection5
             Materials:
               - Material: Spell_Of_Time
                 Amount: 10
-          - Enchant: Mercy5Lv
-            Upgrade: Mercy6Lv
+          - Enchant: Affection5
+            Upgrade: Affection6
             Materials:
               - Material: Spell_Of_Time
                 Amount: 12
-          - Enchant: Mercy6Lv
-            Upgrade: Mercy7Lv
+          - Enchant: Affection6
+            Upgrade: Affection7
             Materials:
               - Material: Spell_Of_Time
                 Amount: 16
-          - Enchant: Mercy7Lv
-            Upgrade: Mercy8Lv
+          - Enchant: Affection7
+            Upgrade: Affection8
             Materials:
               - Material: Spell_Of_Time
                 Amount: 20
-          - Enchant: Mercy8Lv
-            Upgrade: Mercy9Lv
+          - Enchant: Affection8
+            Upgrade: Affection9
             Materials:
               - Material: Spell_Of_Time
                 Amount: 28
-          - Enchant: Mercy9Lv
-            Upgrade: Mercy10Lv
+          - Enchant: Affection9
+            Upgrade: Affection10
             Materials:
               - Material: Spell_Of_Time
                 Amount: 40

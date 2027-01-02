@@ -439,7 +439,7 @@ Body:
     Type: Petegg
     Buy: 20
   - Id: 9071
-    AegisName: Grand_Peco_Peco_Egg
+    AegisName: Grand_Peco_Egg
     Name: Grand Peco Peco Egg
     Type: Petegg
     Buy: 20
@@ -499,12 +499,12 @@ Body:
     Type: Petegg
     Buy: 20
   - Id: 9089
-    AegisName: Am_Mut_Egg
+    AegisName: Ammut_Egg
     Name: Am Mut Egg
     Type: Petegg
     Buy: 20
   - Id: 9090
-    AegisName: Little_Isis_Egg
+    AegisName: Littleisis_Egg
     Name: Little Isis Egg
     Type: Petegg
     Buy: 20
@@ -524,7 +524,7 @@ Body:
     Type: Petegg
     Buy: 20
   - Id: 9094
-    AegisName: Dr_Lunatic_Egg
+    AegisName: Leaf_Lunatic_Egg
     Name: Leaf Lunatic Egg
     Type: Petegg
     Buy: 20
@@ -539,12 +539,12 @@ Body:
     Type: Petegg
     Buy: 20
   - Id: 9097
-    AegisName: Diabolic_2_Egg
+    AegisName: Diabolic_Egg2
     Name: Diabolic Egg
     Type: Petegg
     Buy: 20
   - Id: 9098
-    AegisName: Fire_Deleter_Egg
+    AegisName: Red_Deleter_Egg2
     Name: Fire Deleter Egg
     Type: Petegg
     Buy: 20
@@ -569,7 +569,7 @@ Body:
     Type: Petegg
     Buy: 20
   - Id: 9103
-    AegisName: Willow_Egg
+    AegisName: Wilow_Egg
     Name: Willow Egg
     Type: Petegg
     Buy: 20
@@ -594,12 +594,12 @@ Body:
     Type: Petegg
     Buy: 20
   - Id: 9108
-    AegisName: Xm_Teddy_Bear_Egg
+    AegisName: Xm_Teddybear_Egg
     Name: Xmas Teddy Bear Egg
     Type: Petegg
     Buy: 20
   - Id: 9109
-    AegisName: Sweet_Drops_Egg
+    AegisName: Sweets_Drops_Egg
     Name: Sweet Drops Egg
     Type: Petegg
     Buy: 20
@@ -624,17 +624,17 @@ Body:
     Type: Petegg
     Buy: 20
   - Id: 9115
-    AegisName: Bacsojin2_Egg_
+    AegisName: Bacsojin_Egg2
     Name: Bacsojin Egg
     Type: Petegg
     Buy: 20
   - Id: 9116
-    AegisName: Rigid_Nightmare_Terror_Egg
+    AegisName: Nightmare_TerrorH_EGG
     Name: Rigid Nightmare Terror Egg
     Type: Petegg
     Buy: 20
   - Id: 9117
-    AegisName: Contaminated_Wanderer_Egg
+    AegisName: Wanderer_H_EGG
     Name: Contaminated Wanderer Egg
     Type: Petegg
     Buy: 20
@@ -654,7 +654,7 @@ Body:
     Type: Petegg
     Buy: 20
   - Id: 9121
-    AegisName: Orc_Hero_Egg_
+    AegisName: Ork_Hero_EGG
     Name: Orc Hero Egg
     Type: Petegg
     Buy: 20
@@ -889,12 +889,12 @@ Body:
     Type: Petarmor
     Buy: 20000
   - Id: 10040
-    AegisName: Red_Bell_Necklace
+    AegisName: Red_Chorker_Bell
     Name: Red Bell Necklace
     Type: Petarmor
     Buy: 20000
   - Id: 10041
-    AegisName: Shiny_Star_Button
+    AegisName: Twinkle_Star_Button
     Name: Shiny Star Button
     Type: Petarmor
     Buy: 20000

@@ -100,7 +100,7 @@ Body:
         Rate: 150
       - Item: Explosive_Powder
         Rate: 400
-      - Item: Huge_Metal_Scrap
+      - Item: LargeScrap
         Rate: 50
       - Item: OldTank
         Rate: 50
@@ -138,13 +138,13 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Failed_Engine
+      - Item: Wrong_Engine
         Rate: 500
       - Item: Steel
         Rate: 350
       - Item: Old_Steel_Plate
         Rate: 500
-      - Item: Huge_Metal_Scrap
+      - Item: LargeScrap
         Rate: 50
       - Item: OldTank
         Rate: 50
@@ -182,7 +182,7 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Failed_Engine
+      - Item: Wrong_Engine
         Rate: 400
       - Item: Steel
         Rate: 250

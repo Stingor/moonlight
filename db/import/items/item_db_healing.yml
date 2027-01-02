@@ -89,7 +89,7 @@ Header:
 
 Body:
   - Id: 500
-    AegisName: Choko_Gangjeong
+    AegisName: Warnut_Chocoball
     Name: Choko Gangjeong
     Type: Healing
     Weight: 10
@@ -1381,7 +1381,7 @@ Body:
     Weight: 150
     Script: "itemheal rand(325,405),0;\n"
   - Id: 11566
-    AegisName: Yellow_Potion_
+    AegisName: Yellow_Potion_B
     Name: Yellow Potion
     Type: Healing
     Buy: 10
@@ -1408,14 +1408,14 @@ Body:
     Weight: 100
     Script: "itemheal rand(105,145),0;\n"
   - Id: 11570
-    AegisName: Red_Potion_
+    AegisName: Red_Potion_B
     Name: Red Potion
     Type: Healing
     Buy: 10
     Weight: 70
     Script: "itemheal rand(45,65),0;\n"
   - Id: 11571
-    AegisName: Green_Potion_
+    AegisName: Green_Potion_B
     Name: Green Potion
     Type: Healing
     Buy: 10
@@ -1436,7 +1436,7 @@ Body:
     Weight: 50
     Script: "itemheal rand(325,405),0;\n"
   - Id: 11574
-    AegisName: Yellow_Slim_Potion_
+    AegisName: Yellow_Slim_Potion_B
     Name: Yellow Slim Potion
     Type: Healing
     Buy: 10
@@ -1513,7 +1513,7 @@ Body:
     Weight: 20
     Script: "itemheal 1,1;\n"
   - Id: 11588
-    AegisName: Fresh_Strawberries
+    AegisName: Strawberry_
     Name: Fresh Strawberries
     Type: Healing
     Buy: 10
@@ -1586,21 +1586,21 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 11600
-    AegisName: Shining_Holy_Water
+    AegisName: ShiningHolyWater
     Name: Shining Holy Water
     Type: Healing
     Buy: 10
     Weight: 15
     Script: "if(strcharinfo(3)==\"prt_q\") { bonus_script \"{ bonus2 bSubSize,Size_All,10; }\",600; sc_end SC_SILENCE; sc_end SC_POISON; sc_end SC_CURSE; heal 1000,0; }\n"
   - Id: 11601
-    AegisName: Delicious_Anchovy
+    AegisName: Tasty_Anchovy
     Name: Delicious Anchovy
     Type: Healing
     Buy: 20
     Weight: 30
     Script: "itemheal rand(30,46),0;\n"
   - Id: 11602
-    AegisName: Catnip_Fruit
+    AegisName: Nepeta_Cataria
     Name: Catnip Fruit
     Type: Healing
     Buy: 15
@@ -2822,31 +2822,31 @@ Body:
     Weight: 10
     Script: "sc_start SC_LUKFOOD,1200000,5; percentheal 5,2;\n"
   - Id: 14672
-    AegisName: Steel_Fighter_Scroll_Lv20
+    AegisName: StealFighter_20Lv
     Name: Steel Fighter Scroll (Lv20)
     Type: Healing
     Buy: 20
     Weight: 10
   - Id: 14673
-    AegisName: Steel_Fighter_Scroll_Lv25
+    AegisName: StealFighter_25Lv
     Name: Steel Fighter Scroll (Lv25)
     Type: Healing
     Buy: 20
     Weight: 10
   - Id: 22555
-    AegisName: Gourmet_Chocolate
+    AegisName: HQ_Chocolate
     Name: Gourmet Chocolate
     Type: Healing
     Buy: 10
     Weight: 10
   - Id: 22556
-    AegisName: Luxury_Chocolate
+    AegisName: LuxuryChocolate
     Name: Luxury Chocolate
     Type: Healing
     Buy: 10
     Weight: 10
   - Id: 22557
-    AegisName: Masterpieces_of_Artisan_Chocolate
+    AegisName: ArtisanChocolate
     Name: Masterpieces of Artisan Chocolate
     Type: Healing
     Buy: 10
@@ -2866,21 +2866,21 @@ Body:
     Type: Healing
     Script: "percentheal 100,0;\n"
   - Id: 22657
-    AegisName: Honey_Songpyun_
+    AegisName: Honey_Rice_Cake_
     Name: Honey Songpyun
     Type: Healing
     Buy: 20
     Weight: 200
     Script: "percentheal 20,0;\n"
   - Id: 22658
-    AegisName: Cow_Steamed_Ribs
+    AegisName: BraisedShortRibs
     Name: Cow Steamed Ribs
     Type: Healing
     Buy: 20
     Weight: 100
     Script: "bonus_script \"{ bonus bVariableCastrate,5; bonus bUseSPrate,-3; }\",180;\n"
   - Id: 22659
-    AegisName: Pig_Steamed_Ribs
+    AegisName: BraisedSpareribs
     Name: Pig Steamed Ribs
     Type: Healing
     Buy: 20
@@ -2893,95 +2893,95 @@ Body:
     Weight: 50
     Script: "percentheal 5,5;\n"
   - Id: 22691
-    AegisName: Record_Fragment1
+    AegisName: Piece_Of_Record1
     Name: Record Fragment
     Type: Healing
     Script: "warp \"un_bk_q\",98,143;\n"
   - Id: 22692
-    AegisName: Record_Fragment2
+    AegisName: Piece_Of_Record2
     Name: Record Fragment
     Type: Healing
     Script: "warp \"un_bk_q\",45,276;\n"
   - Id: 22693
-    AegisName: Record_Fragment3
+    AegisName: Piece_Of_Record3
     Name: Record Fragment
     Type: Healing
     Script: "warp \"un_bk_q\",217,346;\n"
   - Id: 22694
-    AegisName: Record_Fragment4
+    AegisName: Piece_Of_Record4
     Name: Record Fragment
     Type: Healing
     Script: "warp \"un_bk_q\",273,235;\n"
   - Id: 22695
-    AegisName: Record_Fragment5
+    AegisName: Piece_Of_Record5
     Name: Record Fragment
     Type: Healing
     Script: "warp \"un_bk_q\",275,290;\n"
   - Id: 22770
-    AegisName: Shark_Skewer
+    AegisName: Shark_Skewered
     Name: Shark Skewer
     Type: Healing
     Buy: 10
     Weight: 10
     Script: "/*No Info*/\n"
   - Id: 22771
-    AegisName: Bluefin_Tuna_Skewer
+    AegisName: Tuna_Skewered
     Name: Bluefin Tuna Skewer
     Type: Healing
     Buy: 10
     Weight: 10
     Script: "sc_start SC_INCATKRATE,5000,30;\n"
   - Id: 22772
-    AegisName: Sea_Bream_Skewer
+    AegisName: Snapper_Skwered
     Name: Sea Bream Skewer
     Type: Healing
     Buy: 10
     Weight: 10
     Script: "sc_start SC_INCMATKRATE,5000,30;\n"
   - Id: 22773
-    AegisName: Piranha_Skewer
+    AegisName: Piranha_Skewered
     Name: Piranha Skewer
     Type: Healing
     Buy: 10
     Weight: 10
     Script: "sc_start SC_ASPDPOTION0,5000,5;\n"
   - Id: 22774
-    AegisName: Salmon_Skewer
+    AegisName: Salmon_Skewered
     Name: Salmon Skewer
     Type: Healing
     Buy: 10
     Weight: 10
     Script: "sc_start SC_SPEEDUP0,5000,25;\n"
   - Id: 22775
-    AegisName: Eels_Skewer
+    AegisName: Eel_Skewered
     Name: Eels Skewer
     Type: Healing
     Buy: 10
     Weight: 10
     Script: "sc_start SC_DEF_RATE,5000,30;\n"
   - Id: 22776
-    AegisName: Carp_Skewer
+    AegisName: Carp_Skewered
     Name: Carp Skewer
     Type: Healing
     Buy: 10
     Weight: 10
     Script: "sc_start SC_MDEF_RATE,5000,30;\n"
   - Id: 22984
-    AegisName: Kahluna_Milk
+    AegisName: Dr_Life_Potion_01
     Name: Kahluna Milk
     Type: Healing
     Buy: 6
     Weight: 10
     Script: "sc_start SC_DORAM_BUF_01, 180000, 0;\n"
   - Id: 22985
-    AegisName: Basil
+    AegisName: Dr_Life_Potion_02
     Name: Basil
     Type: Healing
     Buy: 10
     Weight: 10
     Script: "sc_start SC_DORAM_BUF_02, 180000, 0;\n"
   - Id: 23042
-    AegisName: S_Seed_Of_Yggdrasil
+    AegisName: Seed_Of_Yggdrasil_
     Name: "[NotForSale]Yggdrasil Seed"
     Type: Healing
     Weight: 300

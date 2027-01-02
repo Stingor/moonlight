@@ -265,6 +265,6 @@ Body:
       - Item: Sticky_Mucus
         Rate: 1500
         StealProtected: true
-      - Item: Faceworm_Larva_Card
+      - Item: Faceworm_L_Card
         Rate: 1
         StealProtected: true

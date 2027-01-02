@@ -482,8 +482,8 @@ S_Enchant:
 				4862, 600,	// MHP2
 				4867, 440,	// MHP3
 				4868, 100,	// MHP4
-				4992, 10,	// HPAbsorb1_Supplement_Reactor
-				4993, 10,	// SPAbsorb1_Supplement_Reactor
+				4992, 10,	// HPdrain1
+				4993, 10,	// SPdrain1
 				29208, 10,	// SP_Absorption_2
 				29210, 10;	// HP_Absorption_23
 			break;

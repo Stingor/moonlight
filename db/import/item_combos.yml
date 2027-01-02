@@ -185,26 +185,26 @@ Body:
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"KN_BRANDISHSPEAR",10*.@r; bonus2 bSkillAtk,"KN_PIERCE",5*.@r;
   - Combos:
       - Combo:
-          - Howard_Memory
+          - Harword_Memory
           - Golden_Wrench
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"MC_MAMMONITE",7*.@r; bonus2 bSkillAtk,"MC_CARTREVOLUTION",5*.@r;
   - Combos:
       - Combo:
-          - Howard_Memory
+          - Harword_Memory
           - Engine_Pilebuncker
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"WS_CARTTERMINATION",7*.@r; 
   - Combos:
       - Combo:
-          - Howard_Memory
+          - Harword_Memory
           - Maxi_Spanner
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"MC_MAMMONITE",7*.@r; bonus2 bSubSize,Size_All,5*.@r;
   - Combos:
       - Combo:
           - Eremes_Memory
-          - Ripper_Cross
+          - Reaper_Cross
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"AS_GRIMTOOTH",7*.@r; bonus2 bSkillAtk,"ASC_METEORASSAULT",5*.@r;
   - Combos:
@@ -228,55 +228,55 @@ Body:
       .@a = (getequiprefinerycnt(EQI_HAND_R)+getequiprefinerycnt(EQI_HAND_L))/5; bonus2 bSkillAtk,"ASC_BREAKER",10*.@a; bonus2 bSkillAtk,"ASC_METEORASSAULT",10*.@a; bonus2 bSkillAtk,"ASC_BREAKER",5*.@a;
   - Combos:
       - Combo:
-          - Catherine_Memory
+          - Katrinn_Memory
           - Staff_of_Miracle
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"MG_SOULSTRIKE",10*.@r; bonus2 bSkillAtk,"HW_NAPALMVULCAN",10*.@r; 
   - Combos:
       - Combo:
-          - Catherine_Memory
+          - Katrinn_Memory
           - Gravitation_Staff
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"HW_GRAVITATION",10*.@r; bonus2 bSkillAtk,"MG_SOULSTRIKE",5*.@r;
   - Combos:
       - Combo:
-          - Catherine_Memory
+          - Katrinn_Memory
           - Crimson_Rose_Stick
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"WZ_FIREPILLAR",7*.@r; bonus2 bSkillAtk,"WZ_METEOR",5*.@r;
   - Combos:
       - Combo:
-          - Margaretha_Memory
+          - Magaleta_Memory
           - Lucis_Flail
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"AL_HOLYLIGHT",10*.@r; bonus2 bAddRace,RC_Undead,5*.@r;
   - Combos:
       - Combo:
-          - Margaretha_Memory
+          - Magaleta_Memory
           - Adorare_Staff
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bMagicAtkEle,Ele_Holy,5*.@r; bonus2 bSkillAtk,"PR_MAGNUS",5*.@r;
   - Combos:
       - Combo:
-          - Margaretha_Memory
-          - Penitentia
+          - Magaleta_Memory
+          - Ponitendtia
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)3; bonus2 bSkillAtk,"PR_MAGNUS",10*.@r; bonus2 bSkillAtk,"AL_HOLYLIGHT",5*.@r;
   - Combos:
       - Combo:
-          - Cecil_Memory
+          - Shecil_Memory
           - Sharp_Star_Bow
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus bCritAtkRate,5*.@r; bonus2 bSkillAtk,"SN_SHARPSHOOTING",7*.@r;
   - Combos:
       - Combo:
-          - Cecil_Memory
+          - Shecil_Memory
           - Aiming_Bow
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"SN_SHARPSHOOTING",7*.@r; bonus2 bSkillUseSPrate,"SN_SHARPSHOOTING",2*.@r;
   - Combos:
       - Combo:
-          - Cecil_Memory
+          - Shecil_Memory
           - Falken_Shooter
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus bDelayrate,max(-25,-75*.@r); bonus2 bSkillUseSPrate,"AC_SHOWER",2*.@r;
@@ -289,7 +289,7 @@ Body:
   - Combos:
       - Combo:
           - Randel_Memory
-          - Fortridge
+          - Fortrage
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"KN_BRANDISHSPEAR",10*.@r; bonus2 bSkillAtk,"PA_SHIELDCHAIN",5*.@r;
   - Combos:
@@ -319,7 +319,7 @@ Body:
   - Combos:
       - Combo:
           - Gertie_Memory
-          - Rapid_Fire
+          - Rapid_Fire_C_Bow
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"AC_DOUBLE",7*.@r; bonus bLongAtkRate,2*.@r;
   - Combos:
@@ -349,54 +349,54 @@ Body:
   - Combos:
       - Combo:
           - Celia_Memory
-          - Boltijin
+          - Boltigin
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"WZ_EARTHSPIKE",10*.@r; bonus2 bSkillAtk,"WZ_HEAVENDRIVE",7*.@r;
   - Combos:
       - Combo:
           - Chen_Memory
-          - Bright_Pendulum
+          - Bright_Mace
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",10*.@r; bonus2 bSkillAtk,"MO_INVESTIGATE",10*.@r; bonus2 bSkillAtk,"MO_BODYRELOCATION",5*.@r; bonus2 bSkillAtk,"MO_CHAINCOMBO",5*.@r;
   - Combos:
       - Combo:
           - Chen_Memory
-          - Raging_Dragon_Fist
+          - Combo_Fist
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"MO_CHAINCOMBO",10*.@r; bonus2 bSkillAtk,"MO_COMBOFINISH",10*.@r; bonus2 bSkillAtk,"CH_CHAINCRUSH",7*.@r;
   - Combos:
       - Combo:
           - Chen_Memory
-          - Dedicated_Bandage
+          - Asura_Bandage
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",7*.@r; bonus bLongAtkRate,2*.@r;
   - Combos:
       - Combo:
-          - Trentini_Memory
+          - Tren_Memory
           - Wind_Gale
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillUseSPrate,"AC_SHOWER",2*.@r; bonus bLongAtkRate,2*.@r;
   - Combos:
       - Combo:
-          - Trentini_Memory
+          - Tren_Memory
           - Heart_Whip
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bMagicAtkEle,Ele_Neutral,5*.@r; bonus2 bSkillAtk,"DC_THROWARROW",5*.@r;
   - Combos:
       - Combo:
-          - Trentini_Memory
+          - Tren_Memory
           - Scarlet_Ribbon
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillAtk,"CG_ARROWVULCAN",5*.@r; bonus bLongAtkRate,2*.@r;
   - Combos:
       - Combo:
-          - Alphoccio_Memory
+          - Alpho_Memory
           - Wind_Gale
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bSkillUseSPrate,"AC_SHOWER",2*.@r; bonus bLongAtkRate,2*.@r;
   - Combos:
       - Combo:
-          - Alphoccio_Memory
+          - Alpho_Memory
           - Black_Circle
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3; bonus2 bMagicAtkEle,Ele_Neutral,5*.@r; bonus2 bSkillAtk,"DC_THROWARROW",5*.@r;
@@ -692,7 +692,7 @@ Body:
   - Combos:
       - Combo:
           - Sword_Stick
-          - Menswear
+          - Lounge_Suit
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R); bonus bDelayrate,-10-min(.@r,10);
   - Combos:
@@ -858,7 +858,7 @@ Body:
   - Combos:
       - Combo:
           - Hippie_Guitar
-          - Hippie_Clothes
+          - Hippie_Cloth
           - Hippie_Feather
     Script: |
       bonus bBaseAtk,30; bonus bAspd,1; bonus bCritAtkRate,20;
@@ -960,7 +960,7 @@ Body:
   - Combos:
       - Combo:
           - Memorize_Book
-          - Pocket_Watch
+          - Pocket_Watch__
           - Cyclops_Visor
     Script: |
       bonus bHPrecovRate,15; bonus bSPrecovRate,15; bonus bMatkRate,7;
@@ -997,7 +997,7 @@ Body:
   - Combos:
       - Combo:
           - Memorize_Book_
-          - Pocket_Watch
+          - Pocket_Watch__
           - One_Eyed_Glass_
     Script: |
       bonus bHPrecovRate,15; bonus bSPrecovRate,15; bonus bMatkRate,7;
@@ -1596,19 +1596,19 @@ Body:
   - Combos:
       - Combo:
           - Cape_Of_Ancient_Lord
-          - Flattery_Robe
+          - Robe_Of_Flattery
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR); bonus bMaxSPrate,10+.@r; bonus bFlee,10+.@r;
   - Combos:
       - Combo:
           - Cape_Of_Ancient_Lord
-          - Fictitious_Robe
+          - Agenda_Robe
     Script: |
       bonus bVariableCastrate,-(2*getequiprefinerycnt(EQI_ARMOR)); bonus bNoCastCancel;
   - Combos:
       - Combo:
           - Clack_Of_Servival
-          - Flattery_Robe
+          - Robe_Of_Flattery
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR); bonus bMaxHPrate,10+.@r; bonus bMatkRate,2+.@r;
   - Combos:
@@ -1630,38 +1630,38 @@ Body:
   - Combos:
       - Combo:
           - Morriganes_Manteau
-          - Invective_Robe
+          - Robe_Of_Vituperation
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR); bonus2 bIgnoreDefRaceRate,RC_DemiHuman,15; bonus2 bIgnoreDefRaceRate,RC_Demon,15; bonus2 bIgnoreDefRaceRate,RC_Undead,15; bonus bLuk,3+.@r; bonus bCritical,10+.@r;
   - Combos:
       - Combo:
           - Morriganes_Manteau
-          - Consultative_Robe
+          - Consultation_Robe
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR); bonus bDefEle,Ele_Ghost; bonus bAgi,.@r; bonus bFlee,(2*.@r);
   - Combos:
       - Combo:
           - Valkyrie_Manteau
           - Deviling_Card
-          - Consultative_Robe
+          - Consultation_Robe
     Script: |
       bonus2 bSubEle,Ele_Neutral,-50; bonus2 bSubEle,Ele_Water,50; bonus2 bSubEle,Ele_Earth,50; bonus2 bSubEle,Ele_Fire,50; bonus2 bSubEle,Ele_Wind,50; bonus2 bSubEle,Ele_Poison,50; bonus2 bSubEle,Ele_Holy,50; bonus2 bSubEle,Ele_Dark,50; bonus2 bSubEle,Ele_Ghost,50; bonus2 bSubEle,Ele_Undead,50;
   - Combos:
       - Combo:
           - Valkyrie_Manteau
-          - Invective_Robe
+          - Robe_Of_Vituperation
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR); bonus2 bIgnoreDefRaceRate,RC_DemiHuman,15; bonus2 bIgnoreDefRaceRate,RC_Demon,15; bonus2 bIgnoreDefRaceRate,RC_Undead,15; bonus bMaxHPrate,10+.@r; bonus2 bAddClass,Class_All,2+.@r;
   - Combos:
       - Combo:
           - Valkyrie_Manteau
-          - Consultative_Robe
+          - Consultation_Robe
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR); .@val = 10; bonus bVit,(5+.@r); bonus bLuk,.@r; bonus2 bSubEle,Ele_Fire,10; bonus2 bSubEle,Ele_Dark,10; if (.@r >= 10) { .@val += 10; } bonus2 bSubEle,Ele_Neutral,.@val;
   - Combos:
       - Combo:
           - Cape_Of_Ancient_Lord_
-          - Fictitious_Robe
+          - Agenda_Robe
     Script: |
       bonus bVariableCastrate,-(2*getequiprefinerycnt(EQI_ARMOR)); bonus bNoCastCancel;
   - Combos:
@@ -2205,13 +2205,13 @@ Body:
   - Combos:
       - Combo:
           - Strawberry_Decoration
-          - Berry_Hat_Decoration
+          - D_Strawberry_Hat
     Script: |
       bonus bMaxHPrate,15; bonus2 bSubEle,Ele_Fire,10; bonus bLongAtkRate,30;
   - Combos:
       - Combo:
           - Strawberry_Decoration
-          - Berry_Hat_Decoration_
+          - D_Strawberry_Hat_
     Script: |
       bonus bMaxHPrate,15; bonus2 bSubEle,Ele_Fire,10; bonus bLongAtkRate,30;
   - Combos:
@@ -2222,80 +2222,80 @@ Body:
       bonus bBaseAtk,50; bonus bMatk,50; bonus bAspd,1;
   - Combos:
       - Combo:
-          - Greed_Brooch
+          - Brooch_Greed
           - Succubus_Card
     Script: |
       bonus bVit,-3; bonus bHPrecovRate,-20; bonus bMaxHP,1000;
   - Combos:
       - Combo:
-          - Greed_Brooch
+          - Brooch_Greed
           - Succubus_Card
           - Incubus_Card
     Script: |
       bonus bVit,-3; bonus bHPrecovRate,-20; bonus bMaxHP,1000; bonus bInt,-3; bonus bSPrecovRate,-20; bonus bMaxSP,150;
   - Combos:
       - Combo:
-          - Greed_Brooch
+          - Brooch_Greed
           - Incubus_Card
     Script: |
       bonus bInt,-3; bonus bSPrecovRate,-20; bonus bMaxSP,150;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Gajomart_Card
     Script: |
       bonus2 bSubRace,RC_Plant,-10; bonus2 bExpAddRace,RC_Plant,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Gullinbursti_Card
     Script: |
       bonus2 bSubRace,RC_Fish,-10; bonus2 bExpAddRace,RC_Fish,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Mini_Demon_Card
     Script: |
       bonus2 bSubRace,RC_Brute,-10; bonus2 bExpAddRace,RC_Brute,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Skeleton_General_Card
     Script: |
       bonus2 bSubRace,RC_Insect,-10; bonus2 bExpAddRace,RC_Insect,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Cookie_XMAS_Card
     Script: |
       bonus2 bSubRace,RC_Angel,-10; bonus2 bExpAddRace,RC_Angel,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Iron_Fist_Card
     Script: |
       bonus2 bSubRace,RC_Formless,-10; bonus2 bExpAddRace,RC_Formless,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Am_Mut_Card
     Script: |
       bonus2 bSubRace,RC_DemiHuman,-10; bonus2 bSubRace,RC_Player_Human,-10; bonus2 bExpAddRace,RC_DemiHuman,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Ancient_Worm_Card
     Script: |
       bonus2 bSubRace,RC_Demon,-10; bonus2 bExpAddRace,RC_Demon,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Explosion_Card
     Script: |
       bonus2 bSubRace,RC_Dragon,-10; bonus2 bExpAddRace,RC_Dragon,5;
   - Combos:
       - Combo:
-          - Glove_Save_Rimnil
+          - Limnil_Glove
           - Zombie_Prisoner_Card
     Script: |
       bonus2 bSubRace,RC_Undead,-10; bonus2 bExpAddRace,RC_Undead,5;
@@ -2333,7 +2333,7 @@ Body:
   - Combos:
       - Combo:
           - RWC_Gold_Brooch
-          - RWC_Brooch
+          - RWC_Silver_Brooch
     Script: |
       bonus2 bAddClass,Class_All,10; bonus bMatkRate,10;
   - Combos:
@@ -2369,7 +2369,7 @@ Body:
   - Combos:
       - Combo:
           - Farmiliar_Card
-          - Corrupt_Life_Card
+          - LivingDeath_Card
     Script: |
       bonus bBaseAtk,15; bonus2 bAddEle,Ele_Dark,20;
   - Combos:
@@ -2381,7 +2381,7 @@ Body:
   - Combos:
       - Combo:
           - Desert_Wolf_Babe_Card
-          - Corrupt_Life_Card
+          - LivingDeath_Card
     Script: |
       bonus bInt,3; bonus bMaxSP,100; bonus bMatkRate,5;
   - Combos:
@@ -2429,7 +2429,7 @@ Body:
   - Combos:
       - Combo:
           - Horn_Card
-          - Rectangular_Large_Sleeve
+          - Imuke_Upper_Shield
     Script: |
       bonus bLongAtkDef,-35;
   - Combos:
@@ -2441,19 +2441,19 @@ Body:
   - Combos:
       - Combo:
           - Orc_Warrior_Card
-          - Corrupt_Life_Card
+          - LivingDeath_Card
     Script: |
       bonus2 bSubRace,RC_DemiHuman,15; bonus2 bSubRace,RC_Player_Human,15;
   - Combos:
       - Combo:
           - Megalodon_Card
-          - Corrupt_Life_Card
+          - LivingDeath_Card
     Script: |
       bonus bDef,20;
   - Combos:
       - Combo:
           - Orc_Zombie_Card
-          - Corrupt_Life_Card
+          - LivingDeath_Card
     Script: |
       bonus bHit,15; bonus bFlee,15; bonus bCritAtkRate,15;
   - Combos:
@@ -2471,7 +2471,7 @@ Body:
   - Combos:
       - Combo:
           - Phen_Card
-          - Corrupt_Life_Card
+          - LivingDeath_Card
     Script: |
       bonus bVariableCastrate,-25;
   - Combos:
@@ -2483,7 +2483,7 @@ Body:
   - Combos:
       - Combo:
           - Desert_Wolf_Card
-          - Corrupt_Life_Card
+          - LivingDeath_Card
     Script: |
       bonus2 bAddSize,Size_Medium,15; bonus2 bAddSize,Size_Large,15;
   - Combos:
@@ -2526,7 +2526,7 @@ Body:
   - Combos:
       - Combo:
           - Verit_Card
-          - Corrupt_Life_Card
+          - LivingDeath_Card
     Script: |
       bonus bMaxHPrate,4; bonus bMaxSPrate,4;
   - Combos:
@@ -2803,8 +2803,8 @@ Body:
       bonus5 bAutoSpell,"MG_COLDBOLT",5,10+(getequiprefinerycnt(EQI_HAND_R)*10),BF_NORMAL|BF_WEAPON,1; /* Confirm: Success rate */
   - Combos:
       - Combo:
-          - Orc_Baby_Card
-          - Corrupt_Life_Card
+          - Orc_Baby_Card_Card
+          - LivingDeath_Card
     Script: |
       bonus2 bSubEle,Ele_Neutral,5; bonus bFlee,5;
   - Combos:
@@ -2864,7 +2864,7 @@ Body:
   - Combos:
       - Combo:
           - Sarah_Card
-          - Irene_High_Elder_Card
+          - Irene_Elder_Card
     Script: |
       bonus bAtk,100; autobonus "{}",30,6000,BF_WEAPON,"{ active_transform 3190,6000; }";
   - Combos:
@@ -2882,7 +2882,7 @@ Body:
   - Combos:
       - Combo:
           - Arc_Elder_Card
-          - Nightmare_Timer_Keeper_Card
+          - Time_Keeper_Card
     Script: |
       bonus3 bAutoSpell,"NPC_WIDECURSE",2,2; bonus2 bSubEle,Ele_Neutral,5;
   - Combos:
@@ -2893,7 +2893,7 @@ Body:
       bonus5 bAutoSpell,"WZ_VERMILION",1,1,BF_WEAPON,0;
   - Combos:
       - Combo:
-          - Enhanced_Amdarais_Card
+          - P_Amdarais_Card
           - Bijou_Card
     Script: |
       bonus2 bResEff,Eff_Burning,10000;
@@ -2923,103 +2923,103 @@ Body:
       bonus2 bAddClass,Class_All,10; bonus bMatkRate,10;
   - Combos:
       - Combo:
-          - N_Arclouse_Card
-          - N_Mimic_Card
+          - Grave_Arclouse_Card
+          - Grave_Mimic_Card
     Script: |
       bonus2 bSubRace,RC_Brute,5; bonus2 bSubRace,RC_Undead,5; bonus2 bIgnoreMdefRaceRate,RC_Brute,50; bonus2 bIgnoreMdefRaceRate,RC_Undead,50;
   - Combos:
       - Combo:
-          - N_Arclouse_Card
-          - N_Minorous_Card
+          - Grave_Arclouse_Card
+          - Grave_Minorous_Card
     Script: |
       bonus2 bSubRace,RC_Brute,5; bonus2 bSubRace,RC_Undead,5; bonus2 bIgnoreDefRaceRate,RC_Brute,50; bonus2 bIgnoreDefRaceRate,RC_Undead,50;
   - Combos:
       - Combo:
-          - N_Mummy_Card
-          - N_Ancient_Mummy_Card
+          - Grave_Mummy_Card
+          - Grave_A_Mummy_Card
     Script: |
       /* Unofficial chance */ bonus3 bAutoSpellWhenHit,"NPC_WIDESLEEP",2,10; bonus2 bSubEle,Ele_Neutral,5;
   - Combos:
       - Combo:
-          - V_Celia_Card
-          - V_B_Celia_Card
+          - Sorcerer_Card
+          - Real_Ceila_Card
     Script: |
       autobonus "{ bonus bMatk,100; }",30,6000,BF_MAGIC,"{ active_transform 3242,6000; }";
   - Combos:
       - Combo:
-          - V_Chen_Card
-          - V_B_Chen_Card
+          - Sura_Card
+          - Real_Chen_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3243,6000; }";
   - Combos:
       - Combo:
-          - V_Alphoccio_Card
-          - V_B_Alphoccio_Card
+          - Minstrel_Card
+          - Real_Alphoccio_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3245,6000; }";
   - Combos:
       - Combo:
-          - V_Eremes_Card
-          - V_B_Eremes_Card
+          - GuillotineCross_Card
+          - Real_Eremes_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3220,6000; }";
   - Combos:
       - Combo:
-          - V_Magaleta_Card
-          - V_B_Magaleta_Card
+          - Archbishop_Card
+          - Real_Magaleta_Card
     Script: |
       autobonus "{ bonus bMatk,100; }",30,6000,BF_MAGIC,"{ active_transform 3221,6000; }";
   - Combos:
       - Combo:
-          - V_Shecil_Card
-          - V_B_Shecil_Card
+          - Ranger_Card
+          - Real_Shecil_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3222,6000; }";
   - Combos:
       - Combo:
-          - V_Howard_Card
-          - V_B_Harword_Card
+          - Mechanic_Card
+          - Real_Harword_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3223,6000; }";
   - Combos:
       - Combo:
-          - V_Katrinn_Card
-          - V_B_Katrinn_Card
+          - Warlock_Card
+          - Real_Katrinn_Card
     Script: |
       autobonus "{ bonus bMatk,100; }",30,6000,BF_MAGIC,"{ active_transform 3224,6000; }";
   - Combos:
       - Combo:
-          - V_Seyren_Card
-          - V_B_Seyren_Card
+          - RuneKnight_Card
+          - Real_Seyren_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3225,6000; }";
   - Combos:
       - Combo:
-          - V_Randel_Card
-          - V_B_Randel_Card
+          - RoyalGuard_Card
+          - Real_Randel_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3240,6000; }";
   - Combos:
       - Combo:
-          - V_Flamel_Card
-          - V_B_Flamel_Card
+          - Genetic_Card
+          - Real_Flamel_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3241,6000; }";
   - Combos:
       - Combo:
-          - V_Gertie_Card
-          - V_B_Gertie_Card
+          - ShadowChaser_Card
+          - Real_Gertie_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3244,6000; }";
   - Combos:
       - Combo:
-          - V_Trentini_Card
-          - V_B_Trentini_Card
+          - Wanderer_Card
+          - Real_Trentini_Card
     Script: |
       autobonus "{ bonus bAtk,100; }",30,6000,BF_WEAPON,"{ active_transform 3246,6000; }";
   - Combos:
       - Combo:
-          - Charleston3_Card
+          - Charleston_Card
           - Kick_Step_Card
     Script: |
       bonus bNoZeny;
@@ -3031,73 +3031,73 @@ Body:
       bonus bNoZeny;
   - Combos:
       - Combo:
-          - Gemini
+          - Z_Stone_1
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus bDelayrate,-1 - ( .@r > 9 ) ? 1 : 0; }
   - Combos:
       - Combo:
-          - Sagittarius
+          - Z_Stone_2
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus bLongAtkRate,2 + ( .@r > 9 ) ? 1 : 0; }
   - Combos:
       - Combo:
-          - Aquarius
+          - Z_Stone_3
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus bUseSPrate,-2 - ( .@r > 9 ) ? 1 : 0; }
   - Combos:
       - Combo:
-          - Aries
+          - Z_Stone_4
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus bMatk,10 + ( .@r > 9 ) ? 10 : 0; }
   - Combos:
       - Combo:
-          - Cancer
+          - Z_Stone_5
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus bAtk,2 + ( .@r > 9 ) ? 5 : 0; }
   - Combos:
       - Combo:
-          - Taurus
+          - Z_Stone_6
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus bAtk,4 + ( .@r > 9 ) ? 2 : 0; bonus bHit,3 + ( .@r > 9 ) ? 1 : 0; }
   - Combos:
       - Combo:
-          - Capricorn
+          - Z_Stone_7
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus2 bMagicAddRace,RC_All,1 + ( .@r > 9 ) ? 1 : 0; }
   - Combos:
       - Combo:
-          - Pisces
+          - Z_Stone_8
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus bVariableCastrate,-1 - ( .@r > 9 ) ? 1 : 0; }
   - Combos:
       - Combo:
-          - Scorpio
+          - Z_Stone_9
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus2 bAddRace,RC_All,1 + ( .@r > 9 ) ? 1 : 0; }
   - Combos:
       - Combo:
-          - Leo
+          - Z_Stone_10
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ bonus bAspdRate,1 + ( .@r > 9 ) ? 1 : 0; }
   - Combos:
       - Combo:
-          - Virgo
+          - Z_Stone_11
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ setarray .@skills$, "AL_HEAL", "PR_SANCTUARY", "AM_POTIONPITCHER"; for( .@i = 0; .@i < getarraysize(.@skills$); .@i++ ){ bonus2 bSkillHeal,.@skills$[.@i],2 + ( .@r > 9 ) ? 2 : 0; } }
   - Combos:
       - Combo:
-          - Libra
+          - Z_Stone_12
           - Loki_Nidhogg_Hat
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if( .@r >= 7 ){ setarray .@skills$, "AL_HEAL", "PR_SANCTUARY", "AM_POTIONPITCHER"; for( .@i = 0; .@i < getarraysize(.@skills$); .@i++ ){ bonus2 bSkillHeal2,.@skills$[.@i],2 + ( .@r > 9 ) ? 2 : 0; } /* TODO: Depending on some recovery items HP recovery amount + 1% or if refine >= 9 + 2% */ }
@@ -3236,7 +3236,7 @@ Body:
   - Combos:
       - Combo:
           - Gambler_Seal
-          - Gambler_Card
+          - Heart_Card_In_Mouth
     Script: |
       .@aspd = 1; .@crit_dmg = 2 + 2 * (readparam(bDex) / 10); .@sub_demi = 2; .@luk = readparam(bLuk); if (.@luk > 107) { .@aspd += 1; .@crit_dmg += 2; .@sub_demi += 2; } if (.@luk > 119) { .@aspd += 2; .@crit_dmg += 4; .@sub_demi += 4; bonus bSplashRange,1; } bonus bAspd,.@aspd; bonus bCritAtkRate,.@crit_dmg; bonus2 bSubRace,RC_DemiHuman,.@sub_demi; bonus2 bSubSkill,"NPC_CRITICALSLASH",100;
   - Combos:
@@ -3266,12 +3266,12 @@ Body:
   - Combos:
       - Combo:
           - AP_Ammo
-          - Dustfire
+          - Dust_Fire
     Script: |
       bonus bLongAtkRate,30;
   - Combos:
       - Combo:
-          - Huuma_Shuriken_of_Dancing_Petals
+          - Huuma_Hundred_Petal
           - Golden_Ninja_Suit
           - Golden_Scarf
     Script: |
@@ -3376,36 +3376,36 @@ Body:
       bonus bMaxHPrate,25; bonus bMaxSPrate,25; bonus bSpeedAddRate,40; if (getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getallrefine() >= 60) { bonus bMaxHPrate,5; bonus bMaxSPrate,5; }
   - Combos:
       - Combo:
-          - Female_Poring_Balloon
-          - Private_Doram_Manteau
-          - Private_Doram_Shoes
+          - Doram_Only_Suit
+          - Doram_Only_Cape
+          - Doram_Only_Shoes
     Script: |
       bonus bMaxHP,2000; bonus bNoCastCancel; bonus bVariableCastrate,(-15-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES)))/5;
   - Combos:
       - Combo:
-          - Female_Poring_Balloon
-          - Private_Doram_Manteau
-          - Private_Doram_Shoes
-          - Fresh_Grass_Necklace
-          - Lesser_Rabbit_Talisman
+          - Doram_Only_Suit
+          - Doram_Only_Cape
+          - Doram_Only_Shoes
+          - Fresh_G_Necklace
+          - LowRabbitCharm
     Script: |
       bonus bMaxHPrate,20; bonus bMaxSPrate,3; 
   - Combos:
       - Combo:
-          - Female_Poring_Balloon
-          - Private_Doram_Manteau
-          - Private_Doram_Shoes
-          - Cute_Grass_Necklace
-          - Lesser_Mackerel_Talisman
+          - Doram_Only_Suit
+          - Doram_Only_Cape
+          - Doram_Only_Shoes
+          - Pretty_G_Necklace
+          - LowSaurelCharm
     Script: |
       bonus bMaxHPrate,15; bonus bMaxSPrate,5; bonus bHealPower,10; skill "AL_HEAL",5,1;
   - Combos:
       - Combo:
-          - Female_Poring_Balloon
-          - Private_Doram_Manteau
-          - Private_Doram_Shoes
-          - Charm_Grass_Necklace
-          - Lesser_Leaf_Talisman
+          - Doram_Only_Suit
+          - Doram_Only_Cape
+          - Doram_Only_Shoes
+          - Charm_G_Necklace
+          - LowLeafCharm
     Script: |
       bonus bMaxHPrate,10; bonus bMaxSPrate,10; 
   - Combos:
@@ -3416,63 +3416,63 @@ Body:
       bonus bFlee2,6; bonus bDelayrate,-10 - (BaseLevel > 129 ? 10 : 0);
   - Combos:
       - Combo:
-          - Blue_Bellflower_Hat
-          - Luxury_Doram_Manteau
-          - Luxury_Doram_Shoes
+          - Doram_High_Suit
+          - Doram_High_Cape
+          - Doram_High_Shoes
     Script: |
       bonus bMaxHP,3000; bonus bNoCastCancel; bonus bVariableCastrate,(-20-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES)))/5;
   - Combos:
       - Combo:
-          - Blue_Bellflower_Hat
-          - Luxury_Doram_Manteau
-          - Luxury_Doram_Shoes
-          - Fresh_Grass_Necklace
-          - Intermediate_Rabbit_Talisman
+          - Doram_High_Suit
+          - Doram_High_Cape
+          - Doram_High_Shoes
+          - Fresh_G_Necklace
+          - MiddleRabbitCharm
     Script: |
       bonus bMaxHPrate,25; bonus bMaxSPrate,6; 
   - Combos:
       - Combo:
-          - Blue_Bellflower_Hat
-          - Luxury_Doram_Manteau
-          - Luxury_Doram_Shoes
-          - Cute_Grass_Necklace
-          - Intermediate_Mackerel_Talisman
+          - Doram_High_Suit
+          - Doram_High_Cape
+          - Doram_High_Shoes
+          - Pretty_G_Necklace
+          - MiddleSaurelCharm
     Script: |
       bonus bMaxHPrate,20; bonus bMaxSPrate,10; bonus bHealPower,20; skill "AL_HEAL",7,1;
   - Combos:
       - Combo:
-          - Blue_Bellflower_Hat
-          - Luxury_Doram_Manteau
-          - Luxury_Doram_Shoes
-          - Charm_Grass_Necklace
-          - Intermediate_Leaf_Talisman
+          - Doram_High_Suit
+          - Doram_High_Cape
+          - Doram_High_Shoes
+          - Charm_G_Necklace
+          - MiddleLeafCharm
     Script: |
       bonus bMaxHPrate,15; bonus bMaxSPrate,15; 
   - Combos:
       - Combo:
-          - Aegir_Armor
-          - Aegir_Helm
+          - Egir_Armor_K
+          - Egir_Helm_K
     Script: |
       bonus2 bSubRace,RC_Fish,(10+getequiprefinerycnt(EQI_ARMOR));
   - Combos:
       - Combo:
-          - Aegir_Armor
-          - Aegir_Helm
-          - Aegir_Cloak
-          - Aegir_Shoes
+          - Egir_Armor_K
+          - Egir_Helm_K
+          - Egir_Manteau_K
+          - Egir_Shoes_K
     Script: |
       bonus bMaxHP,1000; bonus bMaxSP,100; bonus2 bExpAddRace,RC_Fish,20; bonus2 bMagicAddRace,RC_Fish,50; bonus2 bSubEle,Ele_Water,50;
   - Combos:
       - Combo:
-          - Rift_Ancient_Armor
-          - Rift_Ancient_Decoration
+          - Armor_Of_Goddess
+          - Accessories_Of_Goddess
     Script: |
       bonus bMaxSP,100; bonus bNoCastCancel;
   - Combos:
       - Combo:
-          - Rift_Ancient_Armor
-          - Rift_Manteau
-          - Rift_Shoes
+          - Armor_Of_Goddess
+          - ManteauOfCracks
+          - Shoes_Of_Cracks
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES); bonus bMaxHP,1000; bonus bHealPower,min(5+.@r,30); bonus bHealPower2,min(5+.@r,30);
   - Combos:
@@ -3495,50 +3495,50 @@ Body:
       .@r = getequiprefinerycnt(EQI_HEAD_TOP); if (.@r >= 9 ) { bonus2 bHPDrainRate,-60,-8; bonus2 bSPDrainRate,-20,-4; } else if (.@r >= 8 ) { bonus2 bHPDrainRate,-50,-5; bonus2 bSPDrainRate,-10,-2; } else if (.@r >= 7 ) { bonus2 bHPDrainRate,-30,-5; bonus2 bSPDrainRate,-10,-2; } else if (.@r >= 5 ) { bonus2 bHPDrainRate,-10,-3; bonus2 bSPDrainRate,-10,-1; } else { bonus2 bHPDrainRate,-10,-1; bonus2 bSPDrainRate,-10,-1; }
   - Combos:
       - Combo:
-          - Elegant_Doram_Suit
-          - Elegant_Doram_Manteau
-          - Elegant_Doram_Shoes
+          - Doram_Ele_Suit
+          - Doram_Ele_Cape
+          - Doram_Ele_Shoes
     Script: |
       bonus bMaxHP,4000; bonus bNoCastCancel; bonus bVariableCastrate,(-25-(getequiprefinerycnt(EQI_ARMOR)+getequiprefinerycnt(EQI_GARMENT)+getequiprefinerycnt(EQI_SHOES)))/5;
   - Combos:
       - Combo:
-          - Elegant_Doram_Suit
-          - Elegant_Doram_Manteau
-          - Elegant_Doram_Shoes
-          - Fresh_Grass_Necklace
-          - Greater_Rabbit_Talisman
+          - Doram_Ele_Suit
+          - Doram_Ele_Cape
+          - Doram_Ele_Shoes
+          - Fresh_G_Necklace
+          - HigherRabbitCharm
     Script: |
       bonus bMaxHPrate,30; bonus bMaxSPrate,9; 
   - Combos:
       - Combo:
-          - Elegant_Doram_Suit
-          - Elegant_Doram_Manteau
-          - Elegant_Doram_Shoes
-          - Cute_Grass_Necklace
-          - Greater_Mackerel_Talisman
+          - Doram_Ele_Suit
+          - Doram_Ele_Cape
+          - Doram_Ele_Shoes
+          - Pretty_G_Necklace
+          - HigherSaurelCharm
     Script: |
       bonus bMaxHPrate,25; bonus bMaxSPrate,15; bonus bHealPower,30; skill "AL_HEAL",9,1;
   - Combos:
       - Combo:
-          - Elegant_Doram_Suit
-          - Elegant_Doram_Manteau
-          - Elegant_Doram_Shoes
-          - Charm_Grass_Necklace
-          - Greater_Leaf_Talisman
+          - Doram_Ele_Suit
+          - Doram_Ele_Cape
+          - Doram_Ele_Shoes
+          - Charm_G_Necklace
+          - HigherLeafCharm
     Script: |
       bonus bMaxHPrate,20; bonus bMaxSPrate,20; 
   - Combos:
       - Combo:
-          - Vigilante_Suit
+          - Vigilante_Suits
           - Vigilante_Bow
-          - Vigilante_Badge
+          - Vigilante_Bedge
     Script: |
       bonus2 bSkillAtk,"AC_DOUBLE",50; bonus2 bSkillUseSP,"AC_DOUBLE",10;
   - Combos:
       - Combo:
-          - Elemental_Robe
-          - Elemental_Cape
-          - Elemental_Origin
+          - Robe_Of_Elemental
+          - Cloak_Of_Elemental
+          - Origin_Of_Elemental
     Script: |
       bonus5 bAutoSpell,"MG_FIREBALL",max(5,getskilllv("MG_FIREBALL")),50,BF_MAGIC,1; autobonus3 "{ bonus bMatk,50; }",1000,60000,"PF_DOUBLECASTING","{ specialeffect2 EF_ENCHANCE; }";
   - Combos:
@@ -3557,137 +3557,137 @@ Body:
       bonus2 bAddClass,Class_All,5; bonus bAspdRate,10; bonus bCritAtkRate,10;
   - Combos:
       - Combo:
-          - Hippie_Clothes
+          - Hippie_Cloth
           - Hippie_Rope
           - Hippie_Feather
     Script: |
       bonus bBaseAtk,30; bonus bAspd,1; bonus bCritAtkRate,20;
   - Combos:
       - Combo:
-          - Para_Team_Uniform100
-          - Para_Team_Str_Ring100
-          - Para_Team_Str_Necklace100
+          - Para_Team_Armor100
+          - Para_Team_Ring100A
+          - Para_Team_Necklace100A
     Script: |
       bonus bAtk,20; bonus2 bSubEle,Ele_All,2; bonus2 bSubEle,Ele_Neutral,-2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform100
-          - Para_Team_Magic_Ring100
-          - Para_Team_Magic_Necklace100
+          - Para_Team_Armor100
+          - Para_Team_Ring100B
+          - Para_Team_Necklace100B
     Script: |
       bonus bMatk,20; bonus2 bSubEle,Ele_All,2; bonus2 bSubEle,Ele_Neutral,-2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform100
-          - Para_Team_Agi_Ring100
-          - Para_Team_Agi_Necklace100
+          - Para_Team_Armor100
+          - Para_Team_Ring100C
+          - Para_Team_Necklace100C
     Script: |
       bonus bAtk,20; bonus2 bSubEle,Ele_All,2; bonus2 bSubEle,Ele_Neutral,-2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform115
-          - Para_Team_Str_Ring115
-          - Para_Team_Str_Necklace115
+          - Para_Team_Armor115
+          - Para_Team_Ring115A
+          - Para_Team_Necklace115A
     Script: |
       bonus bAtk,40; bonus2 bSubEle,Ele_All,4; bonus2 bSubEle,Ele_Neutral,-4;
   - Combos:
       - Combo:
-          - Para_Team_Uniform115
-          - Para_Team_Magic_Ring115
-          - Para_Team_Magic_Necklace115
+          - Para_Team_Armor115
+          - Para_Team_Ring115B
+          - Para_Team_Necklace115B
     Script: |
       bonus bMatk,40; bonus2 bSubEle,Ele_All,4; bonus2 bSubEle,Ele_Neutral,-4;
   - Combos:
       - Combo:
-          - Para_Team_Uniform115
-          - Para_Team_Agi_Ring115
-          - Para_Team_Agi_Necklace115
+          - Para_Team_Armor115
+          - Para_Team_Ring115C
+          - Para_Team_Necklace115C
     Script: |
       bonus bAtk,40; bonus2 bSubEle,Ele_All,4; bonus2 bSubEle,Ele_Neutral,-4;
   - Combos:
       - Combo:
-          - Para_Team_Uniform130
-          - Para_Team_Str_Ring130
-          - Para_Team_Str_Necklace130
+          - Para_Team_Armor130
+          - Para_Team_Ring130A
+          - Para_Team_Necklace130A
     Script: |
       bonus bAtk,40; bonus2 bSubEle,Ele_All,4; bonus2 bSubEle,Ele_Neutral,-4; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform130
-          - Para_Team_Magic_Ring130
-          - Para_Team_Magic_Necklace130
+          - Para_Team_Armor130
+          - Para_Team_Ring130B
+          - Para_Team_Necklace130B
     Script: |
       bonus bMatk,40; bonus2 bSubEle,Ele_All,4; bonus2 bSubEle,Ele_Neutral,-4; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform130
-          - Para_Team_Agi_Ring130
-          - Para_Team_Agi_Necklace130
+          - Para_Team_Armor130
+          - Para_Team_Ring130C
+          - Para_Team_Necklace130C
     Script: |
       bonus bAtk,40; bonus2 bSubEle,Ele_All,4; bonus2 bSubEle,Ele_Neutral,-4; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform145
-          - Para_Team_Str_Ring145
-          - Para_Team_Str_Necklace145
+          - Para_Team_Armor145
+          - Para_Team_Ring145A
+          - Para_Team_Necklace145A
     Script: |
       bonus bAtk,50; bonus2 bSubEle,Ele_All,5; bonus2 bSubEle,Ele_Neutral,-5; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform145
-          - Para_Team_Magic_Ring145
-          - Para_Team_Magic_Necklace145
+          - Para_Team_Armor145
+          - Para_Team_Ring145B
+          - Para_Team_Necklace145B
     Script: |
       bonus bMatk,50; bonus2 bSubEle,Ele_All,5; bonus2 bSubEle,Ele_Neutral,-5; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform145
-          - Para_Team_Agi_Ring145
-          - Para_Team_Agi_Necklace145
+          - Para_Team_Armor145
+          - Para_Team_Ring145C
+          - Para_Team_Necklace145C
     Script: |
       bonus bAtk,50; bonus2 bSubEle,Ele_All,5; bonus2 bSubEle,Ele_Neutral,-5; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
-          - Para_Team_Uniform160
-          - Para_Team_Str_Ring160
-          - Para_Team_Str_Necklace160
+          - Para_Team_Armor160
+          - Para_Team_Ring160A
+          - Para_Team_Necklace160A
     Script: |
       bonus bAtk,50; bonus2 bSubEle,Ele_All,5; bonus2 bSubEle,Ele_Neutral,-5; bonus2 bExpAddClass,Class_All,2; bonus bNoCastCancel;
   - Combos:
       - Combo:
-          - Para_Team_Uniform160
-          - Para_Team_Magic_Ring160
-          - Para_Team_Magic_Necklace160
+          - Para_Team_Armor160
+          - Para_Team_Ring160B
+          - Para_Team_Necklace160B
     Script: |
       bonus bMatk,50; bonus2 bSubEle,Ele_All,5; bonus2 bSubEle,Ele_Neutral,-5; bonus2 bExpAddClass,Class_All,2; bonus bNoCastCancel;
   - Combos:
       - Combo:
-          - Para_Team_Uniform160
-          - Para_Team_Agi_Ring160
-          - Para_Team_Agi_Necklace160
+          - Para_Team_Armor160
+          - Para_Team_Ring160C
+          - Para_Team_Necklace160C
     Script: |
       bonus bAtk,50; bonus2 bSubEle,Ele_All,5; bonus2 bSubEle,Ele_Neutral,-5; bonus2 bExpAddClass,Class_All,2; bonus bNoCastCancel;
   - Combos:
       - Combo:
-          - Kafra_Uniform
-          - Band_Of_Kafra_
+          - Kafra_Suit
+          - Kafra_Employee_Band
     Script: |
       bonus2 bExpAddClass,Class_All,5; bonus2 bDropAddClass,Class_All,5;
   - Combos:
       - Combo:
-          - Einherjar_Armor
+          - Einherial_Armor
           - Evil_Druid_Card
     Script: |
       if (getequiprefinerycnt(EQI_ARMOR) >= 9) bonus2 bResEff,Eff_Curse,10000;
   - Combos:
       - Combo:
-          - Einherjar_Armor
+          - Einherial_Armor
           - Manteau_Of_Fallen
     Script: |
       .@r = getequiprefinerycnt(EQI_GARMENT); bonus bBaseAtk,3*.@r; if (.@r >= 7) bonus bBaseAtk,5*(readparam(bStr)/10); if (.@r >= 8) bonus bBaseAtk,7*(readparam(bStr)/10);
   - Combos:
       - Combo:
-          - Einherjar_Armor
+          - Einherial_Armor
           - Manteau_Of_Fallen_
     Script: |
       .@r = getequiprefinerycnt(EQI_GARMENT); bonus bBaseAtk,3*.@r; if (.@r >= 7) bonus bBaseAtk,5*(readparam(bStr)/10); if (.@r >= 8) bonus bBaseAtk,7*(readparam(bStr)/10);
@@ -3780,8 +3780,8 @@ Body:
       bonus bMatkRate,5;
   - Combos:
       - Combo:
-          - King_Schmidt_Suit
-          - King_Schmidt_Manteau
+          - Schmidt_Suits
+          - Schmidt_Manteau
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_GARMENT); bonus bMaxHPrate,5; bonus bMaxSPrate,5; if(.@r >= 16){ bonus bDelayrate,-15; }
   - Combos:
@@ -3917,7 +3917,7 @@ Body:
   - Combos:
       - Combo:
           - Imperial_Feather
-          - Royal_Guard_Necklace
+          - Royalguard_Necklace
     Script: |
       .@atk = 40; .@aspd = 3; .@dmg = 2; .@agi = readparam(bAgi); if (.@agi > 107) { .@atk += 60; .@aspd += 5; .@dmg += 2; } if (.@agi > 119) { .@atk += 80; .@aspd += 7; .@dmg += 4; } bonus bBaseAtk,.@atk; bonus bAspdRate,.@aspd; bonus2 bSubRace,RC_Player_Human,.@dmg; bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Silence,10000;
   - Combos:
@@ -3996,32 +3996,32 @@ Body:
       bonus bSpeedRate,10; bonus bBaseAtk,50; bonus bMatk,50; if(getequiprefinerycnt(EQI_HEAD_TOP)>=9){ bonus bMaxHPrate,10; bonus bMaxSPrate,50; }
   - Combos:
       - Combo:
-          - Aegir_Helm
-          - Aegir_Cloak
+          - Egir_Helm_K
+          - Egir_Manteau_K
     Script: |
       .@r = getequiprefinerycnt(EQI_GARMENT); bonus2 bSPGainRace,RC_Fish,10; bonus3 bAddMonsterDropItem,544,RC_Fish,(5+.@r); bonus3 bAddMonsterDropItem,551,RC_Fish,(5+.@r); bonus2 bAddItemHealRate,544,5*(1+.@r); bonus2 bAddItemHealRate,551,5*(1+.@r);
   - Combos:
       - Combo:
-          - Aegir_Helm
-          - Aegir_Shoes
+          - Egir_Helm_K
+          - Egir_Shoes_K
     Script: |
       bonus2 bCriticalAddRace,RC_Fish,(10+getequiprefinerycnt(EQI_SHOES));
   - Combos:
       - Combo:
-          - 12_Anniversary_Crown_Of_Saint
-          - 12_Anniversary_Elf_Ears
+          - 12th_Crown
+          - 12th_ElvenEars
     Script: |
       .@r = getequiprefinerycnt(EQI_HEAD_TOP)+getequiprefinerycnt(EQI_HEAD_MID); if((.@r==7)||(.@r==8)){ bonus bCritical,12; bonus bHit,12; } if(.@r>=9){ bonus bMaxHP,1200; bonus bMaxSP,120; }
   - Combos:
       - Combo:
-          - Poring_Sunglasses_
-          - Angel_Poring_Boots
+          - Poring_Sunglasses_K
+          - AngelPoring_Boots
     Script: |
       bonus2 bDropAddRace,RC_All,5; bonus2 bExpAddRace,RC_All,5; if(getallrefine() >= 24) { bonus bVariableCast,-400; }
   - Combos:
       - Combo:
-          - Poring_Sunglasses__
-          - Angel_Poring_Boots
+          - Poring_Sunglasses_K_
+          - AngelPoring_Boots
     Script: |
       bonus2 bDropAddRace,RC_All,4; bonus2 bExpAddRace,RC_All,4; if(getallrefine() >= 24) { bonus bVariableCast,-400; }
   - Combos:
@@ -4137,73 +4137,73 @@ Body:
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Str_Boots
+          - Modify_Str_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Int_Boots
+          - Modify_Int_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Agi_Boots
+          - Modify_Agi_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Vit_Boots
+          - Modify_Vit_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Dex_Boots
+          - Modify_Dex_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Luk_Boots
+          - Modify_Luk_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Str_Boots_
+          - Modify_Str_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Int_Boots_
+          - Modify_Int_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Agi_Boots_
+          - Modify_Agi_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Vit_Boots_
+          - Modify_Vit_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Dex_Boots_
+          - Modify_Dex_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin
-          - Modified_Luk_Boots_
+          - Modify_Luk_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
@@ -4281,73 +4281,73 @@ Body:
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Str_Boots
+          - Modify_Str_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Int_Boots
+          - Modify_Int_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Agi_Boots
+          - Modify_Agi_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Vit_Boots
+          - Modify_Vit_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Dex_Boots
+          - Modify_Dex_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Luk_Boots
+          - Modify_Luk_Boots
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Str_Boots_
+          - Modify_Str_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Int_Boots_
+          - Modify_Int_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Agi_Boots_
+          - Modify_Agi_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Vit_Boots_
+          - Modify_Vit_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Dex_Boots_
+          - Modify_Dex_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
       - Combo:
           - FaceWorm_Skin_
-          - Modified_Luk_Boots_
+          - Modify_Luk_Boots_
     Script: |
       bonus bMaxHPRate,15; bonus bMaxSPRate,5;
   - Combos:
@@ -4376,7 +4376,7 @@ Body:
       bonus2 bSubEle,Ele_All,50; bonus2 bSubEle,Ele_Neutral,-50;
   - Combos:
       - Combo:
-          - Oxygen_Bottle
+          - Oxygen_Bomb_K
           - Scuba_Mask
     Script: |
       bonus bAspd,1; bonus bNoCastCancel;
@@ -4467,106 +4467,106 @@ Body:
   - Combos:
       - Combo:
           - Para_Team_Boots100
-          - Para_Team_Str_Ring100
-          - Para_Team_Str_Necklace100
+          - Para_Team_Ring100A
+          - Para_Team_Necklace100A
     Script: |
       bonus bAspdRate,4; bonus bHit,4;
   - Combos:
       - Combo:
           - Para_Team_Boots100
-          - Para_Team_Magic_Ring100
-          - Para_Team_Magic_Necklace100
+          - Para_Team_Ring100B
+          - Para_Team_Necklace100B
     Script: |
       bonus bVariableCastrate,-3; bonus bDelayrate,-3;
   - Combos:
       - Combo:
           - Para_Team_Boots100
-          - Para_Team_Agi_Ring100
-          - Para_Team_Agi_Necklace100
+          - Para_Team_Ring100C
+          - Para_Team_Necklace100C
     Script: |
       bonus bAspdRate,4; bonus bHit,4;
   - Combos:
       - Combo:
           - Para_Team_Boots115
-          - Para_Team_Str_Ring115
-          - Para_Team_Str_Necklace115
+          - Para_Team_Ring115A
+          - Para_Team_Necklace115A
     Script: |
       bonus bAspdRate,8; bonus bHit,8;
   - Combos:
       - Combo:
           - Para_Team_Boots115
-          - Para_Team_Magic_Ring115
-          - Para_Team_Magic_Necklace115
+          - Para_Team_Ring115B
+          - Para_Team_Necklace115B
     Script: |
       bonus bVariableCastrate,-6; bonus bDelayrate,-6;
   - Combos:
       - Combo:
           - Para_Team_Boots115
-          - Para_Team_Agi_Ring115
-          - Para_Team_Agi_Necklace115
+          - Para_Team_Ring115C
+          - Para_Team_Necklace115C
     Script: |
       bonus bAspdRate,8; bonus bHit,8;
   - Combos:
       - Combo:
           - Para_Team_Boots130
-          - Para_Team_Str_Ring130
-          - Para_Team_Str_Necklace130
+          - Para_Team_Ring130A
+          - Para_Team_Necklace130A
     Script: |
       bonus bAspdRate,8; bonus bHit,8; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
           - Para_Team_Boots130
-          - Para_Team_Magic_Ring130
-          - Para_Team_Magic_Necklace130
+          - Para_Team_Ring130B
+          - Para_Team_Necklace130B
     Script: |
       bonus bVariableCastrate,-6; bonus bDelayrate,-6; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
           - Para_Team_Boots130
-          - Para_Team_Agi_Ring130
-          - Para_Team_Agi_Necklace130
+          - Para_Team_Ring130C
+          - Para_Team_Necklace130C
     Script: |
       bonus bAspdRate,8; bonus bHit,8; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
           - Para_Team_Boots145
-          - Para_Team_Str_Ring145
-          - Para_Team_Str_Necklace145
+          - Para_Team_Ring145A
+          - Para_Team_Necklace145A
     Script: |
       bonus bAspdRate,10; bonus bHit,10; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
           - Para_Team_Boots145
-          - Para_Team_Magic_Ring145
-          - Para_Team_Magic_Necklace145
+          - Para_Team_Ring145B
+          - Para_Team_Necklace145B
     Script: |
       bonus bVariableCastrate,-6; bonus bDelayrate,-6; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
           - Para_Team_Boots145
-          - Para_Team_Agi_Ring145
-          - Para_Team_Agi_Necklace145
+          - Para_Team_Ring145C
+          - Para_Team_Necklace145C
     Script: |
       bonus bAspdRate,10; bonus bHit,10; bonus2 bExpAddClass,Class_All,2;
   - Combos:
       - Combo:
           - Para_Team_Boots160
-          - Para_Team_Str_Ring160
-          - Para_Team_Str_Necklace160
+          - Para_Team_Ring160A
+          - Para_Team_Necklace160A
     Script: |
       bonus bAspdRate,10; bonus bHit,10; bonus2 bExpAddClass,Class_All,2; bonus bSpeedAddRate,25;
   - Combos:
       - Combo:
           - Para_Team_Boots160
-          - Para_Team_Magic_Ring160
-          - Para_Team_Magic_Necklace160
+          - Para_Team_Ring160B
+          - Para_Team_Necklace160B
     Script: |
       bonus bVariableCastrate,-8; bonus bDelayrate,-8; bonus2 bExpAddClass,Class_All,2; bonus bSpeedAddRate,25;
   - Combos:
       - Combo:
           - Para_Team_Boots160
-          - Para_Team_Agi_Ring160
-          - Para_Team_Agi_Necklace160
+          - Para_Team_Ring160C
+          - Para_Team_Necklace160C
     Script: |
       bonus bAspdRate,10; bonus bHit,10; bonus2 bExpAddClass,Class_All,2; bonus bSpeedAddRate,25;
   - Combos:
@@ -4584,13 +4584,13 @@ Body:
   - Combos:
       - Combo:
           - Ancient_Hero_Boots
-          - Huuma_Shuriken_Clearness
+          - Humma_Clear
     Script: |
       autobonus "{ bonus bStr,20; bonus bLongAtkRate,10; }",20,7000,BF_WEAPON; /* unknown rate */
   - Combos:
       - Combo:
           - Ancient_Hero_Boots
-          - Meowmeow_Foxtail
+          - MeawFoxtail
     Script: |
       autobonus "{ bonus bLuk,20; bonus bMatkRate,15; bonus2 bAddClass,Class_All,15; }",20,7000,BF_MAGIC|BF_WEAPON; /* unknown rate */
   - Combos:
@@ -4602,26 +4602,26 @@ Body:
   - Combos:
       - Combo:
           - Ancient_Hero_Boots
-          - Demon_Slayer_Shot
+          - Demon_S_Shot
     Script: |
       autobonus "{ bonus bDex,20; bonus bLongAtkRate,10; }",20,7000,BF_WEAPON; /* unknown rate */
   - Combos:
       - Combo:
           - Ancient_Hero_Boots
-          - Golden_Lord_Launcher
+          - Golden_L_Launcher
     Script: |
       autobonus "{ bonus bDex,20; bonus bLongAtkRate,10; }",20,7000,BF_WEAPON; /* unknown rate */
   - Combos:
       - Combo:
           - Ancient_Hero_Boots
-          - The_Black
+          - The_Black_Gatling
     Script: |
       autobonus "{ bonus bDex,20; bonus bLongAtkRate,10; }",20,7000,BF_WEAPON; /* unknown rate */
   - Combos:
       - Combo:
           - Ancient_Hero_Boots
-          - Surudoi_Kaze
-          - Kiri_no_Tsuyu
+          - Sharp_Wind_Sword
+          - Fog_Dew_Sword
     Script: |
       autobonus "{ bonus bStr,20; bonus2 bAddClass,Class_All,10; }",20,7000,BF_WEAPON; /* unknown rate */
   - Combos:
@@ -4644,8 +4644,8 @@ Body:
       bonus bNoZeny;
   - Combos:
       - Combo:
-          - Repair_Robot_Turbo_Card
-          - Exploration_Rover_Turbo_Card
+          - RepairRobot_T_Card
+          - ExplorationRover_T_Card
     Script: |
       bonus bCritAtkRate,10;
   - Combos:
@@ -4692,15 +4692,15 @@ Body:
       bonus bMatk,30;
   - Combos:
       - Combo:
-          - Playing_Pere_Card
-          - Singing_Pere_Card
+          - PlayingPere_Card
+          - SingingPere_Card
     Script: |
       bonus2 bSkillAtk,"BA_MUSICALSTRIKE",50; 
   - Combos:
       - Combo:
-          - Playing_Pere_Card
-          - Singing_Pere_Card
-          - Jitterbug_Card
+          - PlayingPere_Card
+          - SingingPere_Card
+          - JitterbugCard
     Script: |
       autobonus "{ heal 2000,0; bonus2 bAddEle,Ele_Neutral,200; bonus2 bMagicAddEle,Ele_Neutral,200; }",20,6000,BF_WEAPON|BF_MAGIC,"{ active_transform 3073,6000; }";
   - Combos:
@@ -4729,74 +4729,74 @@ Body:
       bonus bCritical,2; bonus bCritAtkRate,2;
   - Combos:
       - Combo:
-          - Humanoid_Chimera_Card
-          - Material_Chimera_Card
+          - Human_Kimera_Card
+          - Matter_Kimera_Card
     Script: |
       bonus bDelayrate,-3;
   - Combos:
       - Combo:
           - Faceworm_Card
-          - Dark_Faceworm_Card
+          - Faceworm_D_Card
     Script: |
       bonus bDelayrate,-3; bonus bVit,2; bonus bInt,2; bonus bAgi,2; bonus bDex,2;
   - Combos:
       - Combo:
           - Faceworm_Egg_Card
-          - Faceworm_Larva_Card
+          - Faceworm_L_Card
     Script: |
       bonus2 bSubEle,Ele_Neutral,5; bonus2 bMagicAddEle,Ele_Fire,10;
   - Combos:
       - Combo:
-          - Shotgun_Buffalo_Bandit_Card
-          - Revolver_Buffalo_Bandit_Card
+          - Cowraiders1_Card
+          - Cowraiders2_Card
     Script: |
       bonus bStr,3; bonus2 bAddClass,Class_All,3;
   - Combos:
       - Combo:
-          - Shotgun_Buffalo_Bandit_Card
-          - Scimitar_Buffalo_Bandit_Card
+          - Cowraiders1_Card
+          - Cowraiders3_Card
     Script: |
       bonus2 bAddSize,Size_Small,15; bonus2 bMagicAddSize,Size_Small,15;
   - Combos:
       - Combo:
-          - Shotgun_Buffalo_Bandit_Card
-          - Elite_Shotgun_Buffalo_Bandit_Card
+          - Cowraiders1_Card
+          - E_Cowraiders1_Card
     Script: |
       bonus2 bSkillAtk,"GS_SPREADATTACK",50;
   - Combos:
       - Combo:
-          - Revolver_Buffalo_Bandit_Card
-          - Elite_Revolver_Buffalo_Bandit_Card
+          - Cowraiders2_Card
+          - E_Cowraiders2_Card
     Script: |
       bonus2 bSkillAtk,"GS_RAPIDSHOWER",50;
   - Combos:
       - Combo:
-          - Scimitar_Buffalo_Bandit_Card
-          - Elite_Scimitar_Buffalo_Bandit_Card
+          - Cowraiders3_Card
+          - E_Cowraiders3_Card
     Script: |
       bonus2 bAddSize,Size_Small,10; bonus2 bMagicAddSize,Size_Small,10;
   - Combos:
       - Combo:
-          - Nihil_M_Heine_Card
-          - Spica_Nerius_Card
+          - S_Nihil_Card
+          - S_Spica_Card
     Script: |
       bonus2 bMagicAddSize,Size_Small,5; bonus2 bMagicAddRace,RC_Brute,5;
   - Combos:
       - Combo:
-          - Nihil_M_Heine_Card
-          - Kronecker_G_Heine_Card
+          - S_Nihil_Card
+          - S_Kronecker_Card
     Script: |
       bonus bDelayrate,-3;
   - Combos:
       - Combo:
-          - Agnes_Lugenburg_Card
-          - Jurgen_Wigner_Card
+          - S_Agnes_Card
+          - S_Jurgen_Card
     Script: |
       bonus2 bAddSize,Size_Small,5; bonus2 bAddRace,RC_Brute,5;
   - Combos:
       - Combo:
-          - Agnes_Lugenburg_Card
-          - Skia_Nerius_Card
+          - S_Agnes_Card
+          - S_Skia_Card
     Script: |
       bonus2 bAddClass,Class_All,5;
   - Combos:
@@ -4855,8 +4855,8 @@ Body:
       skill "AS_CLOAKING",1;
   - Combos:
       - Combo:
-          - Proof_of_Glory
-          - Diamond_Shield
+          - BadgeOfProntera__J
+          - ShieldOfGuardsman_J
     Script: |
       bonus bFlee2,10;
   - Combos:
@@ -4873,8 +4873,8 @@ Body:
       .@r = getequiprefinerycnt(EQI_HAND_R); bonus bAspdRate,8; bonus bCritAtkRate,(5*(.@r/2)); if (.@r >= 9) { bonus bCritical,15; if (getallrefine() >= 22) { bonus bBaseAtk,100; } }
   - Combos:
       - Combo:
-          - Surudoi_Kaze
-          - Kiri_no_Tsuyu
+          - Sharp_Wind_Sword
+          - Fog_Dew_Sword
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R) + getequiprefinerycnt(EQI_HAND_L); bonus bBaseAtk,10*(.@r/3); bonus2 bAddClass,Class_All,2*(.@r/5); if (.@r >= 14) { .@val = 25; if (.@r >= 16) { bonus bDelayrate,-10; if (.@r >= 18) { .@lvl = max(getskilllv("KG_KAGEHUMI"),getskilllv("NJ_ZENYNAGE")); skill "KG_KAGEHUMI",.@lvl; skill "NJ_ZENYNAGE",.@lvl; if (.@r >= 20) { .@val += 25; } } } bonus2 bSkillAtk,"NJ_ISSEN",.@val; }
   - Combos:
@@ -4891,7 +4891,7 @@ Body:
       bonus bSpeedRate,25;
   - Combos:
       - Combo:
-          - Shield_Of_Water
+          - BIgShield_Of_Water
           - Shining_Trapezohedron
     Script: |
       bonus bDelayrate,-10;
@@ -4903,44 +4903,44 @@ Body:
       bonus bUseSPrate,-10; bonus bMaxSPrate,10;
   - Combos:
       - Combo:
-          - Schmidt_Insignia_Power
-          - King_Schmidt_Suit
-          - King_Schmidt_Manteau
+          - Schmidt_Insignia_Str
+          - Schmidt_Suits
+          - Schmidt_Manteau
     Script: |
       bonus bBaseAtk,25; bonus bHit,10;
   - Combos:
       - Combo:
-          - Schmidt_Insignia_Divine_Power
-          - King_Schmidt_Suit
-          - King_Schmidt_Manteau
+          - Schmidt_Insignia_Int
+          - Schmidt_Suits
+          - Schmidt_Manteau
     Script: |
       bonus bMatk,25; bonus bVariableCastrate,-8;
   - Combos:
       - Combo:
-          - Schmidt_Insignia_Hundred_Lucks
-          - King_Schmidt_Suit
-          - King_Schmidt_Manteau
+          - Schmidt_Insignia_Luk
+          - Schmidt_Suits
+          - Schmidt_Manteau
     Script: |
       bonus bCritAtkRate,7; bonus2 bAddClass,Class_All,5;
   - Combos:
       - Combo:
-          - Schmidt_Insignia_Rigid_Body
-          - King_Schmidt_Suit
-          - King_Schmidt_Manteau
+          - Schmidt_Insignia_Vit
+          - Schmidt_Suits
+          - Schmidt_Manteau
     Script: |
       bonus bMaxHPrate,5; bonus bDelayrate,-5;
   - Combos:
       - Combo:
-          - Schmidt_Insignia_Flash
-          - King_Schmidt_Suit
-          - King_Schmidt_Manteau
+          - Schmidt_Insignia_Agi
+          - Schmidt_Suits
+          - Schmidt_Manteau
     Script: |
       bonus bAspdRate,3; bonus bCritical,7;
   - Combos:
       - Combo:
-          - Schmidt_Insignia_Celestial
-          - King_Schmidt_Suit
-          - King_Schmidt_Manteau
+          - Schmidt_Insignia_Dex
+          - Schmidt_Suits
+          - Schmidt_Manteau
     Script: |
       bonus bLongAtkRate,7; bonus bAspd,1;
   - Combos:
@@ -4951,9 +4951,9 @@ Body:
       bonus bVariableCastrate,-10; bonus bMatkRate,10;
   - Combos:
       - Combo:
-          - Guardian_Knight_Axe
-          - King_Schmidt_Suit
-          - King_Schmidt_Manteau
+          - G_Knight_Axe
+          - Schmidt_Suits
+          - Schmidt_Manteau
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R) + getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_GARMENT); bonus bBaseAtk,30; autobonus "{ bonus bLongAtkRate,10; }",10,10000,BF_WEAPON; if(.@r >= 30){ bonus2 bAddRace,RC_Undead,20; bonus2 bAddRace,RC_Angel,20; }
   - Combos:
@@ -4964,350 +4964,350 @@ Body:
       bonus4 bAutoSpellOnSkill,"MG_COLDBOLT","MG_FIREBOLT",3,1000; bonus4 bAutoSpellOnSkill,"MG_FIREBOLT","MG_LIGHTNINGBOLT",3,1000; bonus4 bAutoSpellOnSkill,"MG_LIGHTNINGBOLT","WZ_EARTHSPIKE",3,1000;
   - Combos:
       - Combo:
-          - Racing_Cap_MC
-          - Racing_MC_1
+          - Racing_C_Mecha
+          - Racing_E_Mecha1
     Script: |
       autobonus3 "{ bonus bCritical,5; }",1000,60000,"BS_ADRENALINE";
   - Combos:
       - Combo:
-          - Racing_Cap_MC
-          - Racing_MC_2
+          - Racing_C_Mecha
+          - Racing_E_Mecha2
     Script: |
       autobonus3 "{ bonus bCritical,10; }",1000,60000,"BS_ADRENALINE"; autobonus "{ bonus2 bAddSize,Size_All,10; }",20,5000,BF_WEAPON;
   - Combos:
       - Combo:
-          - Racing_Cap_MC
-          - Racing_MC_3
+          - Racing_C_Mecha
+          - Racing_E_Mecha3
     Script: |
       autobonus3 "{ bonus bCritical,20; bonus bCritAtkRate,10; }",1000,60000,"BS_ADRENALINE"; autobonus "{ bonus2 bAddSize,Size_All,20; }",50,10000,BF_WEAPON;
   - Combos:
       - Combo:
-          - Racing_Cap_GN
-          - Racing_GN_1
+          - Racing_C_Gene
+          - Racing_E_Gene1
     Script: |
       autobonus3 "{ bonus2 bAddSize,Size_All,5; }",1000,60000,"WS_CARTBOOST";
   - Combos:
       - Combo:
-          - Racing_Cap_GN
-          - Racing_GN_2
+          - Racing_C_Gene
+          - Racing_E_Gene2
     Script: |
       autobonus3 "{ bonus2 bAddSize,Size_All,7; }",1000,60000,"WS_CARTBOOST"; bonus bDelayrate,-5;
   - Combos:
       - Combo:
-          - Racing_Cap_GN
-          - Racing_GN_3
+          - Racing_C_Gene
+          - Racing_E_Gene3
     Script: |
       autobonus3 "{ bonus bBaseAtk,40; bonus2 bAddSize,Size_All,15; }",1000,60000,"WS_CARTBOOST"; bonus bDelayrate,-25;
   - Combos:
       - Combo:
-          - Racing_Cap_GC
-          - Racing_GC_1
+          - Racing_C_Cross
+          - Racing_E_Cross1
     Script: |
       autobonus3 "{ bonus bBaseAtk,20; }",1000,60000,"ASC_EDP";
   - Combos:
       - Combo:
-          - Racing_Cap_GC
-          - Racing_GC_2
+          - Racing_C_Cross
+          - Racing_E_Cross2
     Script: |
       autobonus3 "{ bonus bBaseAtk,30; }",1000,60000,"ASC_EDP"; bonus2 bAddSize,Size_All,5;
   - Combos:
       - Combo:
-          - Racing_Cap_GC
-          - Racing_GC_3
+          - Racing_C_Cross
+          - Racing_E_Cross3
     Script: |
       autobonus3 "{ bonus bBaseAtk,50; bonus bCritical,10; }",1000,60000,"ASC_EDP"; bonus2 bAddSize,Size_All,10;
   - Combos:
       - Combo:
-          - Racing_Cap_SC
-          - Racing_SC_1
+          - Racing_C_Chaser
+          - Racing_E_Chaser1
     Script: |
       autobonus3 "{ bonus bCritical,5; }",1000,60000,"RG_INTIMIDATE";
   - Combos:
       - Combo:
-          - Racing_Cap_SC
-          - Racing_SC_2
+          - Racing_C_Chaser
+          - Racing_E_Chaser2
     Script: |
       autobonus3 "{ bonus bCritical,10; }",1000,60000,"RG_INTIMIDATE"; bonus2 bMagicAtkEle,Ele_Water,5; bonus2 bMagicAtkEle,Ele_Fire,5; bonus2 bMagicAtkEle,Ele_Wind,5; bonus2 bMagicAtkEle,Ele_Earth,5;
   - Combos:
       - Combo:
-          - Racing_Cap_SC
-          - Racing_SC_3
+          - Racing_C_Chaser
+          - Racing_E_Chaser3
     Script: |
       autobonus3 "{ bonus bCritical,20; bonus bMatk,30; }",1000,60000,"RG_INTIMIDATE"; bonus2 bMagicAtkEle,Ele_Water,15; bonus2 bMagicAtkEle,Ele_Fire,15; bonus2 bMagicAtkEle,Ele_Wind,15; bonus2 bMagicAtkEle,Ele_Earth,15;
   - Combos:
       - Combo:
-          - Racing_Cap_WL
+          - Racing_C_Warlock
           - Destruction_Rod
     Script: |
       bonus2 bVariableCastrate,"HW_MAGICPOWER",10;
   - Combos:
       - Combo:
-          - Racing_Cap_WL
-          - Racing_WL_1
+          - Racing_C_Warlock
+          - Racing_E_Warlock1
     Script: |
       bonus bDelayrate,-5;
   - Combos:
       - Combo:
-          - Racing_Cap_WL
-          - Racing_WL_2
+          - Racing_C_Warlock
+          - Racing_E_Warlock2
     Script: |
       bonus bDelayrate,-15; bonus2 bSkillAtk,"WZ_FROSTNOVA",30;
   - Combos:
       - Combo:
-          - Racing_Cap_WL
-          - Racing_WL_3
+          - Racing_C_Warlock
+          - Racing_E_Warlock3
     Script: |
       bonus bDelayrate,-25; bonus2 bSkillAtk,"WZ_FROSTNOVA",60;
   - Combos:
       - Combo:
-          - Racing_Cap_SO
-          - Racing_SO_1
+          - Racing_C_Sorcer
+          - Racing_E_Sorcer1
     Script: |
       bonus3 bAutoSpell,"WZ_FROSTNOVA",1,50; /* Unknow Autospell Rates */
   - Combos:
       - Combo:
-          - Racing_Cap_SO
-          - Racing_SO_2
+          - Racing_C_Sorcer
+          - Racing_E_Sorcer2
     Script: |
       bonus3 bAutoSpell,"WZ_FROSTNOVA",4,50; autobonus3 "{ bonus2 bSkillAtk,\"MG_FIREBOLT\",30; bonus2 bSkillAtk,\"MG_COLDBOLT\",30; bonus2 bSkillAtk,\"MG_LIGHTNINGBOLT\",30; }",1000,60000,"PF_DOUBLECASTING"; /* Unknow Autospell Rates */
   - Combos:
       - Combo:
-          - Racing_Cap_SO
-          - Racing_SO_3
+          - Racing_C_Sorcer
+          - Racing_E_Sorcer3
     Script: |
       bonus3 bAutoSpell,"WZ_FROSTNOVA",7,50; autobonus3 "{ bonus2 bSkillAtk,\"MG_FIREBOLT\",60; bonus2 bSkillAtk,\"MG_COLDBOLT\",60; bonus2 bSkillAtk,\"MG_LIGHTNINGBOLT\",60; }",1000,60000,"PF_DOUBLECASTING"; /* Unknow Autospell Rates */
   - Combos:
       - Combo:
-          - Racing_Cap_RK
-          - Racing_RK_1
+          - Racing_C_Rune
+          - Racing_E_Rune1
     Script: |
       autobonus3 "{ bonus2 bAddSize,Size_All,5; }",1000,60000,"KN_TWOHANDQUICKEN";
   - Combos:
       - Combo:
-          - Racing_Cap_RK
-          - Racing_RK_2
+          - Racing_C_Rune
+          - Racing_E_Rune2
     Script: |
       autobonus3 "{ bonus2 bAddSize,Size_All,7; }",1000,60000,"KN_TWOHANDQUICKEN"; autobonus "{ bonus bNoSizeFix; }",50,3000,BF_WEAPON;
   - Combos:
       - Combo:
-          - Racing_Cap_RK
-          - Racing_RK_3
+          - Racing_C_Rune
+          - Racing_E_Rune3
     Script: |
       autobonus3 "{ bonus bBaseAtk,40; bonus2 bAddSize,Size_All,15; }",1000,60000,"KN_TWOHANDQUICKEN"; autobonus "{ bonus bNoSizeFix; }",50,5000,BF_WEAPON;
   - Combos:
       - Combo:
-          - Racing_Cap_RG
-          - Racing_RG_1
+          - Racing_C_Royal
+          - Racing_E_Royal1
     Script: |
       bonus bDelayrate,-3;
   - Combos:
       - Combo:
-          - Racing_Cap_RG
-          - Racing_RG_2
+          - Racing_C_Royal
+          - Racing_E_Royal2
     Script: |
       autobonus3 "{ bonus2 bSkillAtk,\"CR_SHIELDCHARGE\",20; }",1000,60000,"CR_SHIELDBOOMERANG"; bonus bDelayrate,-5;
   - Combos:
       - Combo:
-          - Racing_Cap_RG
-          - Racing_RG_3
+          - Racing_C_Royal
+          - Racing_E_Royal3
     Script: |
       autobonus3 "{ bonus2 bSkillAtk,\"CR_SHIELDCHARGE\",60; }",1000,60000,"CR_SHIELDBOOMERANG"; bonus bDelayrate,-8;
   - Combos:
       - Combo:
-          - Racing_Cap_AB
-          - Racing_AB_1
+          - Racing_C_Bishop
+          - Racing_E_Bishop1
     Script: |
       bonus2 bSkillAtk,"PR_MAGNUS",20;
   - Combos:
       - Combo:
-          - Racing_Cap_AB
-          - Racing_AB_2
+          - Racing_C_Bishop
+          - Racing_E_Bishop2
     Script: |
       bonus2 bSkillAtk,"PR_MAGNUS",30; autobonus "{ bonus bNoGemStone; }",10,3000,BF_WEAPON;
   - Combos:
       - Combo:
-          - Racing_Cap_AB
-          - Racing_AB_3
+          - Racing_C_Bishop
+          - Racing_E_Bishop3
     Script: |
       bonus2 bSkillAtk,"PR_MAGNUS",60; autobonus "{ bonus bNoGemStone; }",30,5000,BF_WEAPON;
   - Combos:
       - Combo:
-          - Racing_Cap_SR
-          - Racing_SR_1
+          - Racing_C_Sura
+          - Racing_E_Sura1
     Script: |
       bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",20;
   - Combos:
       - Combo:
-          - Racing_Cap_SR
-          - Racing_SR_2
+          - Racing_C_Sura
+          - Racing_E_Sura2
     Script: |
       bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",30; bonus4 bAutoSpellOnSkill,"MO_FINGEROFFENSIVE","CH_SOULCOLLECT",1,20; /*unknow rate*/
   - Combos:
       - Combo:
-          - Racing_Cap_SR
-          - Racing_SR_3
+          - Racing_C_Sura
+          - Racing_E_Sura3
     Script: |
       bonus2 bSkillAtk,"MO_FINGEROFFENSIVE",60; bonus4 bAutoSpellOnSkill,"MO_FINGEROFFENSIVE","CH_SOULCOLLECT",1,50; /*unknow rate*/
   - Combos:
       - Combo:
-          - Racing_Cap_RA
-          - Racing_RA_1
+          - Racing_C_Ranger
+          - Racing_E_Ranger1
     Script: |
       autobonus3 "{ bonus bLongAtkRate,2; }",1000,60000,"HT_FALCON";
   - Combos:
       - Combo:
-          - Racing_Cap_RA
-          - Racing_RA_2
+          - Racing_C_Ranger
+          - Racing_E_Ranger2
     Script: |
       autobonus3 "{ bonus bLongAtkRate,4; }",1000,60000,"HT_FALCON"; bonus bDelayrate,-3;
   - Combos:
       - Combo:
-          - Racing_Cap_RA
-          - Racing_RA_3
+          - Racing_C_Ranger
+          - Racing_E_Ranger3
     Script: |
       autobonus3 "{ bonus bLongAtkRate,7; }",1000,60000,"HT_FALCON"; bonus bDelayrate,-8;
   - Combos:
       - Combo:
-          - Racing_Cap_MI
-          - Racing_WM_1
+          - Racing_C_Mins
+          - Racing_E_Wand_Min1
     Script: |
       bonus bBaseAtk,20;
   - Combos:
       - Combo:
-          - Racing_Cap_MI
-          - Racing_WM_2
+          - Racing_C_Mins
+          - Racing_E_Wand_Min2
     Script: |
       bonus bBaseAtk,30; autobonus3 "{ bonus2 bIgnoreDefClassRate,Class_Normal,25; }",1000,60000,"BA_WHISTLE";
   - Combos:
       - Combo:
-          - Racing_Cap_MI
-          - Racing_WM_3
+          - Racing_C_Mins
+          - Racing_E_Wand_Min3
     Script: |
       bonus bBaseAtk,40; autobonus3 "{ bonus2 bIgnoreDefClassRate,Class_Normal,50; }",1000,60000,"BA_WHISTLE";
   - Combos:
       - Combo:
-          - Racing_Cap_WA
-          - Racing_WM_1
+          - Racing_C_Wander
+          - Racing_E_Wand_Min1
     Script: |
       bonus bBaseAtk,20;
   - Combos:
       - Combo:
-          - Racing_Cap_WA
-          - Racing_WM_2
+          - Racing_C_Wander
+          - Racing_E_Wand_Min2
     Script: |
       bonus bBaseAtk,30; autobonus3 "{ bonus2 bIgnoreDefClassRate,Class_Normal,25; }",1000,60000,"DC_SERVICEFORYOU";
   - Combos:
       - Combo:
-          - Racing_Cap_WA
-          - Racing_WM_3
+          - Racing_C_Wander
+          - Racing_E_Wand_Min3
     Script: |
       bonus bBaseAtk,40; autobonus3 "{ bonus2 bIgnoreDefClassRate,Class_Normal,50; }",1000,60000,"DC_SERVICEFORYOU";
   - Combos:
       - Combo:
-          - Racing_Cap_GS
-          - Racing_GS_1
+          - Racing_C_Gunner
+          - Racing_E_Gunner1
     Script: |
       autobonus3 "{ bonus2 bSkillAtk,\"GS_FULLBUSTER\",20; }",1000,60000,"GS_SPREADATTACK";
   - Combos:
       - Combo:
-          - Racing_Cap_GS
-          - Racing_GS_2
+          - Racing_C_Gunner
+          - Racing_E_Gunner2
     Script: |
       autobonus3 "{ bonus2 bSkillAtk,\"GS_FULLBUSTER\",40; }",1000,60000,"GS_SPREADATTACK"; bonus bDelayrate,-5;
   - Combos:
       - Combo:
-          - Racing_Cap_GS
-          - Racing_GS_3
+          - Racing_C_Gunner
+          - Racing_E_Gunner3
     Script: |
       autobonus3 "{ bonus2 bSkillAtk,\"GS_FULLBUSTER\",60; }",1000,60000,"GS_SPREADATTACK"; bonus bDelayrate,-8;
   - Combos:
       - Combo:
-          - Racing_Cap_NJ
-          - Racing_NJ_1
+          - Racing_C_Ninja
+          - Racing_E_Ninja1
     Script: |
       bonus bBaseAtk,10; bonus bMatk,10; if (getskilllv("NJ_NEN") == 5) bonus bVariableCastrate,-3; autobonus3 "{ bonus bCritAtkRate,5; }",1000,60000,"KG_KAGEMUSYA";
   - Combos:
       - Combo:
-          - Racing_Cap_NJ
-          - Racing_NJ_2
+          - Racing_C_Ninja
+          - Racing_E_Ninja2
     Script: |
       bonus bBaseAtk,15; bonus bMatk,15; if (getskilllv("NJ_NEN") == 5) bonus bVariableCastrate,-7; autobonus3 "{ bonus bCritAtkRate,10; }",1000,60000,"KG_KAGEMUSYA"; autobonus "{ bonus bNoSizeFix; }",30,3000,BF_WEAPON;
   - Combos:
       - Combo:
-          - Racing_Cap_NJ
-          - Racing_NJ_3
+          - Racing_C_Ninja
+          - Racing_E_Ninja3
     Script: |
       bonus bBaseAtk,20; bonus bMatk,20; if (getskilllv("NJ_NEN") == 5) bonus bVariableCastrate,-15; autobonus3 "{ bonus bCritAtkRate,30; }",1000,60000,"KG_KAGEMUSYA"; autobonus "{ bonus bNoSizeFix; }",50,5000,BF_WEAPON;
   - Combos:
       - Combo:
-          - Racing_Cap_SN
-          - Racing_SN_1
+          - Racing_C_Super
+          - Racing_E_Super1
     Script: |
       bonus bMaxHP,500; bonus bBaseAtk,10;
   - Combos:
       - Combo:
-          - Racing_Cap_SN
-          - Racing_SN_2
+          - Racing_C_Super
+          - Racing_E_Super2
     Script: |
       bonus bMaxHP,1000; bonus bBaseAtk,20; skill "WS_CARTBOOST",1; autobonus3 "{ bonus bBaseAtk,30; }",1000,60000,"WS_CARTBOOST";
   - Combos:
       - Combo:
-          - Racing_Cap_SN
-          - Racing_SN_3
+          - Racing_C_Super
+          - Racing_E_Super3
     Script: |
       bonus bMaxHP,1500; bonus bBaseAtk,40; skill "WS_CARTBOOST",1; autobonus3 "{ bonus bBaseAtk,50; }",1000,120000,"WS_CARTBOOST";
   - Combos:
       - Combo:
-          - Racing_Cap_SU
-          - Racing_SU_1
+          - Racing_C_Doram
+          - Racing_E_Doram1
     Script: |
       
   - Combos:
       - Combo:
-          - Racing_Cap_SU
-          - Racing_SU_2
+          - Racing_C_Doram
+          - Racing_E_Doram2
     Script: |
       bonus bVariableCast,-200;
   - Combos:
       - Combo:
-          - Racing_Cap_SU
-          - Racing_SU_3
+          - Racing_C_Doram
+          - Racing_E_Doram3
     Script: |
       bonus bVariableCast,-500;
   - Combos:
       - Combo:
-          - Racing_Cap_SG
-          - Racing_SG_1
+          - Racing_C_Star
+          - Racing_E_Star1
     Script: |
       bonus2 bSkillAtk,"TK_STORMKICK",10; bonus2 bSkillAtk,"TK_COUNTER",10; bonus2 bSkillAtk,"TK_TURNKICK",10;
   - Combos:
       - Combo:
-          - Racing_Cap_SG
-          - Racing_SG_2
+          - Racing_C_Star
+          - Racing_E_Star2
     Script: |
       bonus2 bSkillAtk,"TK_STORMKICK",20; bonus2 bSkillAtk,"TK_COUNTER",20; bonus2 bSkillAtk,"TK_TURNKICK",20; 
   - Combos:
       - Combo:
-          - Racing_Cap_SG
-          - Racing_SG_3
+          - Racing_C_Star
+          - Racing_E_Star3
     Script: |
       bonus2 bSkillAtk,"TK_STORMKICK",30; bonus2 bSkillAtk,"TK_COUNTER",30; bonus2 bSkillAtk,"TK_TURNKICK",30; 
   - Combos:
       - Combo:
-          - Racing_Cap_SL
-          - Racing_SL_1
+          - Racing_C_Soul
+          - Racing_E_Soul1
     Script: |
       bonus2 bSkillAtk,"SL_STUN",10; bonus2 bSkillAtk,"SL_SMA",10; bonus2 bSkillAtk,"SL_STIN",10;
   - Combos:
       - Combo:
-          - Racing_Cap_SL
-          - Racing_SL_2
+          - Racing_C_Soul
+          - Racing_E_Soul2
     Script: |
       bonus2 bSkillAtk,"SL_STUN",20; bonus2 bSkillAtk,"SL_SMA",20; bonus2 bSkillAtk,"SL_STIN",20; bonus bDelayrate,-25;
   - Combos:
       - Combo:
-          - Racing_Cap_SL
-          - Racing_SL_3
+          - Racing_C_Soul
+          - Racing_E_Soul3
     Script: |
       bonus2 bSkillAtk,"SL_STUN",40; bonus2 bSkillAtk,"SL_SMA",40; bonus2 bSkillAtk,"SL_STIN",40; bonus bDelayrate,-25;
   - Combos:
@@ -8076,11 +8076,11 @@ Body:
       - Combo:
           - Principles_Of_Magic
           - Librarian_Glove
-          - Pocket_Watch
+          - Pocket_Watch__
       - Combo:
           - Ancient_Magic
           - Librarian_Glove
-          - Pocket_Watch
+          - Pocket_Watch__
     Script: |
       bonus bInt,5;
       bonus bMaxHP,700;
@@ -8155,28 +8155,28 @@ Body:
       bonus bLongAtkRate,50;
   - Combos:
       - Combo:
-          - Elemental_Crown_
+          - Elemental_Crown_K
           - Burning_Bow
       - Combo:
-          - Elemental_Crown_
+          - Elemental_Crown_K
           - Frozen_Bow
       - Combo:
-          - Elemental_Crown_
+          - Elemental_Crown_K
           - Earth_Bow
       - Combo:
-          - Elemental_Crown_
+          - Elemental_Crown_K
           - Gust_Bow
       - Combo:
-          - Elemental_Crown__
+          - Elemental_Crown_K_
           - Burning_Bow
       - Combo:
-          - Elemental_Crown__
+          - Elemental_Crown_K_
           - Frozen_Bow
       - Combo:
-          - Elemental_Crown__
+          - Elemental_Crown_K_
           - Earth_Bow
       - Combo:
-          - Elemental_Crown__
+          - Elemental_Crown_K_
           - Gust_Bow
     Script: |
       bonus bLongAtkRate,45;
@@ -8204,7 +8204,7 @@ Body:
       - Combo:
           - Memorize_Book
           - One_Eyed_Glass
-          - Pocket_Watch
+          - Pocket_Watch__
       - Combo:
           - Memorize_Book
           - One_Eyed_Glass_
@@ -8212,11 +8212,11 @@ Body:
       - Combo:
           - Memorize_Book
           - One_Eyed_Glass_
-          - Pocket_Watch
+          - Pocket_Watch__
       - Combo:
           - Memorize_Book_
           - One_Eyed_Glass
-          - Pocket_Watch
+          - Pocket_Watch__
       - Combo:
           - Memorize_Book_
           - One_Eyed_Glass_
@@ -8335,7 +8335,7 @@ Body:
       bonus bCritical,getequiprefinerycnt(EQI_SHOES)/2;
   - Combos:
       - Combo:
-          - Fictitious_Robe
+          - Agenda_Robe
           - Clack_Of_Servival
     Script: |
       bonus5 bAutoSpell,"AL_HEAL",1,(10*getequiprefinerycnt(EQI_ARMOR)),BF_MAGIC,0;
@@ -8374,13 +8374,13 @@ Body:
   - Combos:
       - Combo:
           - Polluted_Ray_A_Card
-          - Enhanced_Archer_Skeleton_Card
+          - P_Archer_Skeleton_Card
     Script: |
       bonus bLongAtkRate,5;
   - Combos:
       - Combo:
           - Flame_Ghost_Card
-          - Fruit_Pom_Spider_Card
+          - Fru_Pom_Spider_Card
     Script: |
       bonus2 bMagicAddEle,Ele_Fire,8;
   # Combos amont manquants, lot 3/7 (port_combos.py, controle 8 d'audit_episode)
@@ -8432,7 +8432,7 @@ Body:
       bonus bDelayrate,-4;
   - Combos:
       - Combo:
-          - Alphoccio_Memory
+          - Alpho_Memory
           - Antique_Cello
     Script: |
       .@r= getequiprefinerycnt(EQI_HAND_R)/3;
@@ -8611,20 +8611,20 @@ Body:
   - Combos:
       - Combo:
           - Destruction_Rod_M
-          - Racing_Cap_WL
+          - Racing_C_Warlock
     Script: |
       bonus2 bVariableCastrate,"HW_MAGICPOWER",50;
   - Combos:
       - Combo:
-          - Scuba_Mask_
-          - Oxygen_Bottle
+          - Scuba_Mask_K
+          - Oxygen_Bomb_K
     Script: |
       bonus bAspd,1;
       bonus bNoCastCancel;
   - Combos:
       - Combo:
           - Ancient_Hero_Boots
-          - Avenger
+          - Revenger
     Script: |
       autobonus "{ bonus bStr,20; bonus2 bAddClass,Class_All,15; }",30,7000;
   - Combos:
@@ -8635,10 +8635,10 @@ Body:
       bonus bMatk,30;
   - Combos:
       - Combo:
-          - Hunting_Knife
+          - Matagi_Swordaxe
           - Sharp2
       - Combo:
-          - Hunting_Knife
+          - Matagi_Swordaxe
           - Sharp1
     Script: |
       bonus bHit,15;
@@ -8750,7 +8750,7 @@ Body:
   - Combos:
       - Combo:
           - Venenum3_Card
-          - Scimitar_Buffalo_Bandit_Card
+          - Cowraiders3_Card
           - Aries_Card
     Script: |
       bonus2 bSkillAtk,"RG_BACKSTAP",20;
@@ -8844,7 +8844,7 @@ Body:
   - Combos:
       - Combo:
           - Plasma_R2_Card
-          - Enhanced_Archer_Skeleton_Card
+          - P_Archer_Skeleton_Card
           - Papila_Cae_Card
     Script: |
       bonus2 bSkillAtk,"AC_SHOWER",20;
@@ -9017,11 +9017,11 @@ Body:
       bonus bShortWeaponDamageReturn,(getequiprefinerycnt(EQI_HEAD_TOP)/2);
   - Combos:
       - Combo:
-          - Surfer_Swimsuit
+          - Supper_Swimsuit_K
           - Scuba_Mask
       - Combo:
-          - Scuba_Mask_
-          - Surfer_Swimsuit
+          - Scuba_Mask_K
+          - Supper_Swimsuit_K
     Script: |
       bonus bVariableCastrate,-10;
       bonus bFlee2,10;
@@ -9043,7 +9043,7 @@ Body:
       bonus2 bMagicAddEle,Ele_Undead,getequiprefinerycnt(EQI_HAND_L);
   - Combos:
       - Combo:
-          - Little_Feather_Hat
+          - Little_Fhat
           - Falken_Blitz
     Script: |
       if (getequiprefinerycnt(EQI_HAND_R) >= 10)
@@ -9241,7 +9241,7 @@ Body:
   - Combos:
       - Combo:
           - Incisive_Arrow
-          - Little_Feather_Hat
+          - Little_Fhat
     Script: |
       .@r = getequiprefinerycnt(EQI_HAND_R);
       bonus bCritAtkRate,5;
@@ -9269,8 +9269,8 @@ Body:
       bonus3 bAutoSpell,"WZ_STORMGUST",5,30;
   - Combos:
       - Combo:
-          - Boss_Brownie_Manteau
-          - Tare_Brownie
+          - Boss_Domovoi_Cape
+          - Tare_Domovoi
     Script: |
       bonus bMaxHPrate,3;
       bonus2 bSubRace,RC_DemiHuman,10;
@@ -9279,21 +9279,21 @@ Body:
           - Memorize_Book
           - One_Eyed_Glass
           - Pocket_Watch_
-          - Pocket_Watch
+          - Pocket_Watch__
       - Combo:
           - Memorize_Book_
           - One_Eyed_Glass
           - Pocket_Watch_
-          - Pocket_Watch
+          - Pocket_Watch__
       - Combo:
           - Memorize_Book
           - Pocket_Watch_
-          - Pocket_Watch
+          - Pocket_Watch__
           - One_Eyed_Glass_
       - Combo:
           - Memorize_Book_
           - Pocket_Watch_
-          - Pocket_Watch
+          - Pocket_Watch__
           - One_Eyed_Glass_
     Script: |
       bonus bMatkRate,-7;
@@ -9302,16 +9302,16 @@ Body:
   - Combos:
       - Combo:
           - Cape_Of_Ancient_Lord_
-          - Flattery_Robe
+          - Robe_Of_Flattery
     Script: |
       .@r = getequiprefinerycnt(EQI_ARMOR);
       bonus bMaxSPrate,10+.@r;
       bonus bFlee,10+.@r;
   - Combos:
       - Combo:
-          - Surfer_Swimsuit
-          - Scuba_Mask_
-          - Oxygen_Bottle
+          - Supper_Swimsuit_K
+          - Scuba_Mask_K
+          - Oxygen_Bomb_K
     Script: |
       bonus bAspdRate,10;
       bonus2 bCriticalAddRace,RC_Fish,50;
@@ -9566,7 +9566,7 @@ Body:
           - Temporal_Str_Boots_
       - Combo:
           - Overwhelm_Str_Armor
-          - Modified_Str_Boots_
+          - Modify_Str_Boots_
     Script: |
       bonus2 bAddClass,Class_All,10;
       .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
@@ -9580,7 +9580,7 @@ Body:
           - Temporal_Int_Boots_
       - Combo:
           - Overwhelm_Int_Armor
-          - Modified_Int_Boots_
+          - Modify_Int_Boots_
     Script: |
       bonus bMatkRate,10;
       .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
@@ -9594,7 +9594,7 @@ Body:
           - Temporal_Luk_Boots_
       - Combo:
           - Overwhelm_Luk_Armor
-          - Modified_Luk_Boots_
+          - Modify_Luk_Boots_
     Script: |
       bonus bCritAtkRate,10;
       .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
@@ -9608,7 +9608,7 @@ Body:
           - Temporal_Vit_Boots_
       - Combo:
           - Overwhelm_Vit_Armor
-          - Modified_Vit_Boots_
+          - Modify_Vit_Boots_
     Script: |
       bonus bMaxHPrate,10;
       .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
@@ -9622,7 +9622,7 @@ Body:
           - Temporal_Agi_Boots_
       - Combo:
           - Overwhelm_Agi_Armor
-          - Modified_Agi_Boots_
+          - Modify_Agi_Boots_
     Script: |
       bonus bAspd,1;
       .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
@@ -9636,7 +9636,7 @@ Body:
           - Temporal_Dex_Boots_
       - Combo:
           - Overwhelm_Dex_Armor
-          - Modified_Dex_Boots_
+          - Modify_Dex_Boots_
     Script: |
       bonus bLongAtkRate,5;
       .@r = getequiprefinerycnt(EQI_ARMOR) + getequiprefinerycnt(EQI_SHOES);
@@ -9650,7 +9650,7 @@ Body:
           - Temporal_Str_Boots_
       - Combo:
           - Temporal_M_Str
-          - Modified_Str_Boots_
+          - Modify_Str_Boots_
     Script: |
       bonus bBaseAtk,50;
       if (getequiprefinerycnt(EQI_SHOES) >= 10) {
@@ -9665,7 +9665,7 @@ Body:
           - Temporal_Agi_Boots_
       - Combo:
           - Temporal_M_Agi
-          - Modified_Agi_Boots_
+          - Modify_Agi_Boots_
     Script: |
       bonus bCritAtkRate,7;
       if (getequiprefinerycnt(EQI_SHOES) >= 10) {
@@ -9680,7 +9680,7 @@ Body:
           - Temporal_Vit_Boots_
       - Combo:
           - Temporal_M_Vit
-          - Modified_Vit_Boots_
+          - Modify_Vit_Boots_
     Script: |
       bonus bDelayrate,-5;
       if (getequiprefinerycnt(EQI_SHOES) >= 10) {
@@ -9695,7 +9695,7 @@ Body:
           - Temporal_Int_Boots_
       - Combo:
           - Temporal_M_Int
-          - Modified_Int_Boots_
+          - Modify_Int_Boots_
     Script: |
       bonus bMatk,50;
       if (getequiprefinerycnt(EQI_SHOES) >= 10) {
@@ -9710,7 +9710,7 @@ Body:
           - Temporal_Dex_Boots_
       - Combo:
           - Temporal_M_Dex
-          - Modified_Dex_Boots_
+          - Modify_Dex_Boots_
     Script: |
       bonus bLongAtkRate,7;
       if (getequiprefinerycnt(EQI_SHOES) >= 10) {
@@ -9725,7 +9725,7 @@ Body:
           - Temporal_Luk_Boots_
       - Combo:
           - Temporal_M_Luk
-          - Modified_Luk_Boots_
+          - Modify_Luk_Boots_
     Script: |
       bonus bAspd,1;
       if (getequiprefinerycnt(EQI_SHOES) >= 10) {
@@ -9814,7 +9814,7 @@ Body:
       bonus bLongAtkRate,10;
   - Combos:
       - Combo:
-          - Capricorn_Crown
+          - Capricon_Crown
           - Capricon_JP
     Script: |
       bonus bDex,8;

@@ -1173,7 +1173,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Sword_AD
         ChangeRefine: -5
@@ -1182,7 +1182,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_TSword_AD
         ChangeRefine: -5
@@ -1191,7 +1191,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Hammer_AD
         ChangeRefine: -5
@@ -1200,7 +1200,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Dagger_AD
         ChangeRefine: -5
@@ -1209,7 +1209,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Rod_AD
         ChangeRefine: -5
@@ -1218,7 +1218,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Whip_AD
         ChangeRefine: -5
@@ -1227,7 +1227,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Violin_AD
         ChangeRefine: -5
@@ -1236,7 +1236,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Staff_AD
         ChangeRefine: -5
@@ -1245,7 +1245,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Spear_AD
         ChangeRefine: -5
@@ -1254,7 +1254,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Katar_AD
         ChangeRefine: -5
@@ -1263,7 +1263,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Axe_AD
         ChangeRefine: -5
@@ -1272,7 +1272,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Bow_AD
         ChangeRefine: -5
@@ -1281,7 +1281,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_1
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 100
         ResultItem: Thanos_Knuckle_AD
         ChangeRefine: -5
@@ -1292,7 +1292,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Sword_AD
         ChangeRefine: -1
@@ -1301,7 +1301,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_TSword_AD
         ChangeRefine: -1
@@ -1310,7 +1310,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Hammer_AD
         ChangeRefine: -1
@@ -1319,7 +1319,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Dagger_AD
         ChangeRefine: -1
@@ -1328,7 +1328,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Rod_AD
         ChangeRefine: -1
@@ -1337,7 +1337,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Whip_AD
         ChangeRefine: -1
@@ -1346,7 +1346,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Violin_AD
         ChangeRefine: -1
@@ -1355,7 +1355,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Staff_AD
         ChangeRefine: -1
@@ -1364,7 +1364,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Spear_AD
         ChangeRefine: -1
@@ -1373,7 +1373,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Katar_AD
         ChangeRefine: -1
@@ -1382,7 +1382,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Axe_AD
         ChangeRefine: -1
@@ -1391,7 +1391,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Bow_AD
         ChangeRefine: -1
@@ -1400,7 +1400,7 @@ Body:
         Materials:
           - Material: Weapon_Stone_2
             Amount: 100
-          - Material: Shard_of_Gray
+          - Material: Gray_Shard
             Amount: 300
         ResultItem: Thanos_Knuckle_AD
         ChangeRefine: -1

@@ -749,7 +749,7 @@ Body:
             Item: Pieces_Of_Sentiment
             Rate: 1
           - Index: 21
-            Item: Cursed_Fragment
+            Item: Pieces_Of_Grudge
             Rate: 1
           - Index: 22
             Item: Old_Blue_Box
@@ -3754,7 +3754,7 @@ Body:
             Item: Burnt_Parts
             Rate: 1
           - Index: 976
-            Item: Pocket_Watch__
+            Item: Pocket_Watch
             Rate: 1
           - Index: 977
             Item: Ice_Heart
@@ -9522,7 +9522,7 @@ Body:
             Item: Burnt_Parts
             Rate: 1
           - Index: 879
-            Item: Pocket_Watch__
+            Item: Pocket_Watch
             Rate: 1
           - Index: 880
             Item: Ice_Heart
@@ -10304,7 +10304,7 @@ Body:
             Item: Harve
             Rate: 10
           - Index: 5
-            Item: Fortridge
+            Item: Fortrage
             Rate: 10
           - Index: 6
             Item: Golden_Wrench
@@ -10331,7 +10331,7 @@ Body:
             Item: Repent_Slasher
             Rate: 10
           - Index: 14
-            Item: Ripper_Cross
+            Item: Reaper_Cross
             Rate: 10
           - Index: 15
             Item: Agudo_Filo
@@ -10352,7 +10352,7 @@ Body:
             Item: Gravitation_Staff
             Rate: 10
           - Index: 21
-            Item: Boltijin
+            Item: Boltigin
             Rate: 10
           - Index: 22
             Item: Psychic_Spear_Rod
@@ -10361,7 +10361,7 @@ Body:
             Item: Dust_Grave
             Rate: 10
           - Index: 24
-            Item: Penitentia
+            Item: Ponitendtia
             Rate: 10
           - Index: 25
             Item: Adorare_Staff
@@ -10370,13 +10370,13 @@ Body:
             Item: Lucis_Flail
             Rate: 10
           - Index: 27
-            Item: Raging_Dragon_Fist
+            Item: Combo_Fist
             Rate: 10
           - Index: 28
-            Item: Dedicated_Bandage
+            Item: Asura_Bandage
             Rate: 10
           - Index: 29
-            Item: Bright_Pendulum
+            Item: Bright_Mace
             Rate: 10
           - Index: 30
             Item: Sharp_Star_Bow
@@ -10403,7 +10403,7 @@ Body:
             Item: Scarlet_Ribbon
             Rate: 10
           - Index: 38
-            Item: Rapid_Fire
+            Item: Rapid_Fire_C_Bow
             Rate: 10
   - Group: BIO_DOCU_BOX
     SubGroups:
@@ -10446,22 +10446,22 @@ Body:
         Algorithm: Random
         List:
           - Index: 0
-            Item: Swordman_Soul
+            Item: Soul_Of_Swordman
             Rate: 120
           - Index: 1
-            Item: Merchant_Soul
+            Item: Soul_Of_Merchant
             Rate: 120
           - Index: 2
-            Item: Thief_Soul
+            Item: Soul_Of_Thief
             Rate: 120
           - Index: 3
-            Item: Mage_Soul
+            Item: Soul_Of_Magicion
             Rate: 120
           - Index: 4
-            Item: Acolyte_Soul
+            Item: Soul_Of_Acolyte
             Rate: 120
           - Index: 5
-            Item: Archer_Soul
+            Item: Soul_Of_Archer
             Rate: 120
           - Index: 6
             Item: Pieces_Of_Sentiment
@@ -10470,7 +10470,7 @@ Body:
             Item: Particles_Of_Energy
             Rate: 100
           - Index: 8
-            Item: Cursed_Fragment
+            Item: Pieces_Of_Grudge
             Rate: 60
 
   # Mysterious Blue Box (22901) - porte depuis db/re, AegisName locaux
@@ -10479,88 +10479,88 @@ Body:
       - SubGroup: 1
         List:
           - Index: 0
-            Item: Honor_Proof
+            Item: TokenOfHonor
             Rate: 1600
             Amount: 8
           - Index: 1
-            Item: Honor_Proof
+            Item: TokenOfHonor
             Rate: 1400
             Amount: 16
           - Index: 2
-            Item: Honor_Proof
+            Item: TokenOfHonor
             Rate: 300
             Amount: 55
           - Index: 3
-            Item: Parchment_City
+            Item: DowntownMap
             Rate: 1000
             Amount: 2
           - Index: 4
-            Item: City_Map
+            Item: DowntownMap_
             Rate: 10
           - Index: 5
-            Item: Shining_Holy_Water
+            Item: ShiningHolyWater
             Rate: 360
             Amount: 2
           - Index: 6
-            Item: Shining_Holy_Water_
+            Item: ShiningHolyWater_
             Rate: 10
           - Index: 7
-            Item: Prontera_Medal
+            Item: BadgeOfProntera
             Rate: 1000
             Amount: 3
           - Index: 8
-            Item: Prontera_Badge
+            Item: BadgeOfProntera_
             Rate: 40
           - Index: 9
-            Item: Prison_Key
+            Item: KeysPrison
             Rate: 510
           - Index: 10
-            Item: Prontera_Time_Crystal
+            Item: P_Temporal_Crystal
             Rate: 510
           - Index: 11
             Item: ShieldOfGuardsman
             Rate: 1
           - Index: 12
-            Item: Cold_Core
+            Item: Stone_Of_Chill
             Rate: 500
             Amount: 3
           - Index: 13
-            Item: Silicone_Shell
+            Item: Soften_Skin
             Rate: 500
             Amount: 3
           - Index: 14
-            Item: Hedgehog_Picks
+            Item: Porcupine_Big_Spike
             Rate: 500
             Amount: 3
           - Index: 15
-            Item: Old_Belt
+            Item: Shabby_Old_Belt
             Rate: 500
             Amount: 3
           - Index: 16
-            Item: Moving_Dark_Matter
+            Item: Moving_Black_Things
             Rate: 500
             Amount: 3
           - Index: 17
-            Item: Fragments_Valkyrie_Power
+            Item: Valkyrie_Fragment
             Rate: 254
           - Index: 18
-            Item: Will_Master
+            Item: Will_Of_Owner
             Rate: 500
             Amount: 3
           - Index: 19
-            Item: Flattery_Robe
+            Item: Robe_Of_Flattery
             Rate: 1
           - Index: 20
-            Item: Invective_Robe
+            Item: Robe_Of_Vituperation
             Rate: 1
           - Index: 21
             Item: Spoon
             Rate: 1
           - Index: 22
-            Item: C_Decoration_Time
+            Item: C_Time_Accessory
             Rate: 1
           - Index: 23
-            Item: C_Fate_Of_Black_Hand
+            Item: C_Blackhand_Of_Fate
             Rate: 1
   - Group: FRUIT_BASKET
     SubGroups:

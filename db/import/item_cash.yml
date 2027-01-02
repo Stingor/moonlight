@@ -44,13 +44,13 @@ Body:
       - Item: Convex_Mirror_Box  # Id: 12912
       - Item: Buy_Market_Permit  # Id: 6377
         Price: 5
-      - Item: Battle_Manual_X2  # Id: 14533
+      - Item: Battle_Manual100  # Id: 14533
         Price: 3
       - Item: Bubble_Gum  # Id: 12210
         Price: 5
       - Item: Max_Weight_Up_Scroll  # Id: 7776
         Price: 5
-      - Item: Battle_Manual_X4  # Id: 14545
+      - Item: Battle_Manual_X3  # Id: 14545
       - Item: Comp_Bubble_Gum  # Id: 12264
         Price: 15
       - Item: C_Wing_Of_Fly  # Id: 12887
@@ -60,7 +60,7 @@ Body:
         Price: 10
   - Tab: Other
     Items:
-      - Item: Costume_Festival_Box  # Id: 14628
+      - Item: C_Festival_Ticket  # Id: 14628
         Price: 1
       - Item: Boarding_Halter  # Id: 12622
         Price: 10
@@ -71,14 +71,14 @@ Body:
       - Item: Symbol_Of_Sun  # Id: 7086
   - Tab: Hot
     Items:
-      - Item: C_Little_Devil_Wings  # Id: 20502 | ViewID = 12
-      - Item: C_Cupids_Pink_Wings  # Id: 20504 | ViewID = 14
+      - Item: C_Devil_Wing  # Id: 20502 | ViewID = 12
+      - Item: C_Cupid_Wing_Pink  # Id: 20504 | ViewID = 14
       - Item: C_Poring_Bag  # Id: 20507 | ViewID = 16
       - Item: C_Archangel_Wing  # Id: 20500 | ViewID = 1
       - Item: C_Wings_of_Uriel  # Id: 20509 | ViewID = 17
       - Item: C_SwordWing  # Id: 20510 | ViewID = 19
       - Item: C_Blue_Fairy_Wing  # Id: 20511 | ViewID = 21
-      - Item: C_Bag_of_Adventurer_j  # Id: 20512 | ViewID = 2
+      - Item: C_Bravery_Bag  # Id: 20512 | ViewID = 2
       - Item: C_Thanatos_Sword  # Id: 20514 | ViewID = 23
       - Item: C_Wings_of_Michael  # Id: 20516 | ViewID = 24
       - Item: Brilliant_Golden_Wings  # Id: 20727 | ViewID = 5
@@ -88,39 +88,39 @@ Body:
       - Item: C_GreatDevilWing  # Id: 20762 | ViewID = 10
       - Item: C_Amistr_Bag  # Id: 20763 | ViewID = 4
       - Item: C_Fallen_Angel_Wing  # Id: 20764 | ViewID = 3
-      - Item: C_Giant_Ribbon_Bell  # Id: 20546 | ViewID = 46
-      - Item: C_Fluttering_Feathers  # Id: 20457
-      - Item: C_Waltz_of_Flowers  # Id: 20487
-      - Item: Cupid_Wing_Skyblue  # Id: 20505 | ViewID = 15
-      - Item: Costume_Magic_Circle  # Id: 20515
-      - Item: GiantCatBag  # Id: 20517 | ViewID = 25
-      - Item: C_Full_Bloom_Cherry_Tree  # Id: 20519
+      - Item: C_Backside_Ribbon_Bell  # Id: 20546 | ViewID = 46
+      - Item: C_Feather_Fluttering  # Id: 20457
+      - Item: C_Floral_Waltz  # Id: 20487
+      - Item: C_Cupid_Wing_Skyblue  # Id: 20505 | ViewID = 15
+      - Item: C_Magic_Circle  # Id: 20515
+      - Item: C_GiantCatBag_TW  # Id: 20517 | ViewID = 25
+      - Item: C_Full_BloomCherry_Tree  # Id: 20519
       - Item: C_Bloody_Wing  # Id: 20525 | ViewID = 33
       - Item: C_BlueAngeling_Wing  # Id: 20526 | ViewID = 34
       - Item: C_PinkButterfly_Wing  # Id: 20527 | ViewID = 35
       - Item: C_GoldButterfly_Wing  # Id: 20528 | ViewID = 36
       - Item: C_Wings_of_Gabriel  # Id: 20530 | ViewID = 37
-      - Item: Halloween_Poring_Bag  # Id: 20543 | ViewID = 44
-      - Item: HeartChocoBag  # Id: 20570 | ViewID = 47
-      - Item: WingOfHeart  # Id: 20572 | ViewID = 50
+      - Item: C_Halloween_Poring_Bag  # Id: 20543 | ViewID = 44
+      - Item: C_HeartChocoBag  # Id: 20570 | ViewID = 47
+      - Item: C_WingOfHeart  # Id: 20572 | ViewID = 50
       - Item: C_School_Bag_RD  # Id: 20574 | ViewID = 51
       - Item: C_Cat_Fork  # Id: 20576 | ViewID = 53
-      - Item: Balloon_Wing  # Id: 20577 | ViewID = 54
-      - Item: Wings_Of_Raguel  # Id: 20578 | ViewID = 56
-      - Item: Wings_Of_Raphael  # Id: 20579 | ViewID = 57
+      - Item: C_Balloon_Wing  # Id: 20577 | ViewID = 54
+      - Item: C_Wings_Of_Raguel  # Id: 20578 | ViewID = 56
+      - Item: C_Wings_Of_Raphael  # Id: 20579 | ViewID = 57
       - Item: C_T_Bear_Bag  # Id: 20582 | ViewID = 60
-      - Item: Light_Darkness_Wing  # Id: 20587 | ViewID = 20
+      - Item: C_Light_Darkness_Wing  # Id: 20587 | ViewID = 20
       - Item: C_Nifl_Bloom  # Id: 20588 | ViewID = 65
       - Item: Angel_Feather  # Id: 20826 | ViewID = 18
-      - Item: Bag_Of_Antonio  # Id: 20842 | ViewID = 13
-      - Item: C_Violet_Halo  # Id: 20940 | ViewID = 39
+      - Item: Bag_Of_Antonio_Melee  # Id: 20842 | ViewID = 13
+      - Item: Violet_Halo  # Id: 20940 | ViewID = 39
       - Item: Chrismas_Tree  # Id: 20955 | ViewID = 45
-      - Item: C_Furious_Wave  # Id: 31056
-      - Item: C_Show_Me_The_Zeny  # Id: 31091
+      - Item: C_Exploding_Wave_Red  # Id: 31056
+      - Item: C_Gold_Shower  # Id: 31091
       - Item: MechanicWing  # Id: 29999 | ViewID = 11
-      - Item: EXE_Backpack  # Id: 20513 | ViewID = 22
-      - Item: BlackCatBag  # Id: 20521 | ViewID = 26
-      - Item: Gerhard_Von_Devi_Bag  # Id: 20518 | ViewID = 27
+      - Item: C_EXE_Backpack  # Id: 20513 | ViewID = 22
+      - Item: C_BlackCatBag_TW  # Id: 20521 | ViewID = 26
+      - Item: C_Gerhard_Von_Devi_Bag  # Id: 20518 | ViewID = 27
       - Item: AngelRibbonWing  # Id: 29998 | ViewID = 42
       - Item: C_Valkyrie_Wing  # Id: 20571 | ViewID = 48
       - Item: C_School_Bag_BL  # Id: 20575 | ViewID = 52
@@ -131,7 +131,7 @@ Body:
       - Item: C_Gimmick_One_Feather  # Id: 20589 | ViewID = 66
       - Item: C_Evil_Druid_Cross  # Id: 20590 | ViewID = 67
       - Item: C_Sakura_Fes_TW  # Id: 29995 | ViewID = 69
-      - Item: Santa_Backpack  # Id: 20592 | ViewID = 70
+      - Item: C_Santa_Backpack  # Id: 20592 | ViewID = 70
       - Item: C_Ice_Wing  # Id: 20593 | ViewID = 71
       - Item: C_Evil_Scythe  # Id: 20597 | ViewID = 79
       - Item: C_BlackBear_Back_TW  # Id: 20596 | ViewID = 81
@@ -146,45 +146,45 @@ Body:
       - Item: C_Celines_Ribbon  # Id: 20232 | ViewID = 967
       - Item: C_Crimson_Booster  # Id: 20319 | ViewID = 1355
       - Item: C_Sword_Master_Crown  # Id: 20036 | ViewID = 981
-      - Item: C_Dragon_Cintamani_Hat4  # Id: 20089 | ViewID = 1248
-      - Item: C_Dragon_Cintamani_Hat1  # Id: 20086 | ViewID = 1245
-      - Item: C_Dragon_Cintamani_Hat3  # Id: 20088 | ViewID = 1247
-      - Item: C_Dragon_Cintamani_Hat2  # Id: 20087 | ViewID = 1246
+      - Item: C_DragonCintamani_Hat4  # Id: 20089 | ViewID = 1248
+      - Item: C_DragonCintamani_Hat1  # Id: 20086 | ViewID = 1245
+      - Item: C_DragonCintamani_Hat3  # Id: 20088 | ViewID = 1247
+      - Item: C_DragonCintamani_Hat2  # Id: 20087 | ViewID = 1246
       - Item: C_Maple_Which_Falls  # Id: 20154 | ViewID = 1275
-      - Item: C_Flying_Galapago  # Id: 20349 | ViewID = 1358
-      - Item: Costume_Fox  # Id: 31614 | ViewID = 1812
+      - Item: C_FlyingGalapago  # Id: 20349 | ViewID = 1358
+      - Item: C_Fox  # Id: 31614 | ViewID = 1812
       - Item: C_Gryphon_Wing_Ears  # Id: 20270 | ViewID = 1328
       - Item: C_Hill_Wind_Mask  # Id: 20300 | ViewID = 1342
       - Item: C_Ljosalfar  # Id: 20099 | ViewID = 1239
-      - Item: C_Loyal_Servant_of_Devil_Morocc  # Id: 20430 | ViewID = 1440
-      - Item: Costume_Lunatic_Muffler  # Id: 31693 | ViewID = 1732
-      - Item: C_Mechanical_Feather_Hairband  # Id: 20380 | ViewID = 1405
+      - Item: C_Morocc_Kid_Servant  # Id: 20430 | ViewID = 1440
+      - Item: C_LunaticMuffler  # Id: 31693 | ViewID = 1732
+      - Item: C_Mech_Feather_Hairband  # Id: 20380 | ViewID = 1405
       - Item: C_Mermaid_Longing  # Id: 20209
-      - Item: C_Metal_Dragon_Helm  # Id: 20081 | ViewID = 1242
+      - Item: MetalDragon_Helm  # Id: 20081 | ViewID = 1242
       - Item: C_Music_Decoration  # Id: 19871 | ViewID = 1074
-      - Item: C_Mythlit_Hat  # Id: 20083 | ViewID = 1244
+      - Item: Mythlit_Hat  # Id: 20083 | ViewID = 1244
       - Item: C_Panda_Rabbit  # Id: 31512 | ViewID = 1754
-      - Item: C_Pocketwatch_Hair_Ornament  # Id: 20379 | ViewID = 1404
+      - Item: C_PocketWatch_Hair_Orna  # Id: 20379 | ViewID = 1404
       - Item: C_Pretty_Bear  # Id: 31027 | ViewID = 1480
       - Item: C_Roast_Memory  # Id: 31172 | ViewID = 1576
       - Item: C_Clover_Silkhat  # Id: 20085 | ViewID = 735
       - Item: C_Steampunk_Hat  # Id: 20381 | ViewID = 1406
-      - Item: C_Enchanted_Dog  # Id: 31455 | ViewID = 1718
+      - Item: Enchanted_Dog  # Id: 31455 | ViewID = 1718
       - Item: C_Sweet_Bonnet  # Id: 19661 | ViewID = 938
       - Item: C_Subject_Aura  # Id: 20132 | ViewID = 1267
       - Item: C_Warm_Cat_Muffler  # Id: 31300 | ViewID = 1657
-      - Item: C_Water_Spellcaster  # Id: 20448 | ViewID = 1451
+      - Item: C_Cons_Of_Water  # Id: 20448 | ViewID = 1451
       - Item: C_White_Cat  # Id: 31452 | ViewID = 1715
       - Item: C_White_Cat_Hood  # Id: 19823 | ViewID = 1052
-      - Item: C_Kishu_Dog  # Id: 31600 | ViewID = 1804
+      - Item: C_Kishu_Inu  # Id: 31600 | ViewID = 1804
       - Item: C_White_Rabbit  # Id: 31299 | ViewID = 1656
-      - Item: C_12_Anniversary_Crown_Of_Saint  # Id: 20135 | ViewID = 1117
-      - Item: C_Love_Feelings  # Id: 31454 | ViewID = 1717
-      - Item: Costume_Sleep_Sheep  # Id: 31616 | ViewID = 1814
-      - Item: Costume_Master_Of_Flames  # Id: 31719 | ViewID = 1890
-      - Item: Costume_Sweets_Party  # Id: 31731 | ViewID = 1896
-      - Item: Costume_Baby_Panda  # Id: 31798 | ViewID = 1922
-      - Item: Costume_Master_Of_Wind  # Id: 31803 | ViewID = 1924
+      - Item: C12th_Crown  # Id: 20135 | ViewID = 1117
+      - Item: C_Love_Feeling  # Id: 31454 | ViewID = 1717
+      - Item: C_Sleep_Sheep_TW  # Id: 31616 | ViewID = 1814
+      - Item: C_Cons_Of_Fire  # Id: 31719 | ViewID = 1890
+      - Item: C_SnackParty  # Id: 31731 | ViewID = 1896
+      - Item: C_Baby_Panda  # Id: 31798 | ViewID = 1922
+      - Item: C_Cons_Of_Wind  # Id: 31803 | ViewID = 1924
       - Item: C_Sprout_Hat  # Id: 19569 | ViewID = 758
         Price: 5
       - Item: Donation_Ribbon  # Id: 19523 | ViewID = 244
@@ -221,7 +221,7 @@ Body:
         Price: 5
       - Item: C_Boys_Cap  # Id: 19545 | ViewID = 102
         Price: 5
-      - Item: C_Adventurers_Hat  # Id: 19581 | ViewID = 891
+      - Item: C_Brabery_Hat  # Id: 19581 | ViewID = 891
         Price: 5
       - Item: C_Cowboy_Hat  # Id: 19582 | ViewID = 411
         Price: 5
@@ -233,11 +233,11 @@ Body:
         Price: 5
       - Item: C_Pirate_Dagger  # Id: 19584 | ViewID = 327
         Price: 5
-      - Item: C_Red_Wind_Hat  # Id: 19579 | ViewID = 613
+      - Item: C_Red_Wing_Hat  # Id: 19579 | ViewID = 613
         Price: 5
-      - Item: C_Ribbon_Red  # Id: 19591 | ViewID = 246
+      - Item: C_Red_Ribbon_J  # Id: 19591 | ViewID = 246
         Price: 5
-      - Item: C_Laurel_Wreath  # Id: 19593 | ViewID = 237
+      - Item: C_Laurel_Wreath_J  # Id: 19593 | ViewID = 237
         Price: 5
       - Item: C_Invisible_Cap  # Id: 19602
         Price: 5
@@ -249,29 +249,29 @@ Body:
         Price: 5
       - Item: C_Red_Glasses  # Id: 19609 | ViewID = 316
         Price: 5
-      - Item: C_Peco_Ears  # Id: 19611 | ViewID = 366
+      - Item: C_Pecopeco_Wing_Ears  # Id: 19611 | ViewID = 366
         Price: 5
-      - Item: C_Note_Headphone  # Id: 19612 | ViewID = 220
+      - Item: C_Headset_OST  # Id: 19612 | ViewID = 220
         Price: 5
       - Item: C_Super_Novice_Hat  # Id: 19614 | ViewID = 193
         Price: 5
       - Item: C_Loki_Mask  # Id: 19615 | ViewID = 346
         Price: 5
-      - Item: C_Wickebines_Black_Cat_Ears  # Id: 19616 | ViewID = 368
+      - Item: C_Ear_Of_Black_Cat  # Id: 19616 | ViewID = 368
         Price: 5
-      - Item: C_Puppy_Headband  # Id: 19617 | ViewID = 199
+      - Item: C_Ear_Of_Puppy  # Id: 19617 | ViewID = 199
         Price: 5
       - Item: C_Mask_Of_Fox  # Id: 19618 | ViewID = 153
         Price: 5
       - Item: C_Corsair  # Id: 19619 | ViewID = 105
         Price: 5
-      - Item: C_Dectective_Hat  # Id: 19620 | ViewID = 189
+      - Item: C_Detective_Hat  # Id: 19620 | ViewID = 189
         Price: 5
       - Item: C_Ear_Of_Devils_Wing  # Id: 19621 | ViewID = 152
         Price: 5
-      - Item: C_Crescent_Hairpin  # Id: 19622 | ViewID = 132
+      - Item: C_First_Moon_Hair_Pin  # Id: 19622 | ViewID = 132
         Price: 5
-      - Item: C_Bijofnil_Wings  # Id: 19623 | ViewID = 477
+      - Item: C_Bizofnil_Wing_Deco  # Id: 19623 | ViewID = 477
         Price: 5
       - Item: C_Round_Eyes  # Id: 19624 | ViewID = 185
         Price: 5
@@ -303,13 +303,13 @@ Body:
         Price: 5
       - Item: C_Takius_Blindfold  # Id: 19644 | ViewID = 184
         Price: 5
-      - Item: C_Phoenix_Crown  # Id: 19645 | ViewID = 221
+      - Item: C_Chinese_Crown  # Id: 19645 | ViewID = 221
         Price: 5
       - Item: C_Ramen_Hat  # Id: 19646 | ViewID = 320
         Price: 5
-      - Item: C_Red_Deviruchi_Hat  # Id: 19647 | ViewID = 271
+      - Item: C_Red_Deviruchi_Cap  # Id: 19647 | ViewID = 271
         Price: 5
-      - Item: C_Autumn_Leaves  # Id: 19648 | ViewID = 241
+      - Item: C_Fallen_Leaves  # Id: 19648 | ViewID = 241
         Price: 5
       - Item: C_White_Baby_Cat_Ears  # Id: 19649 | ViewID = 926
         Price: 5
@@ -331,7 +331,7 @@ Body:
         Price: 5
       - Item: C_Vacation_Hat  # Id: 19658 | ViewID = 315
         Price: 5
-      - Item: C_Brown_Beanie  # Id: 19659 | ViewID = 279
+      - Item: C_Gray_Fur_Hat  # Id: 19659 | ViewID = 279
         Price: 5
       - Item: C_Coppola  # Id: 19660 | ViewID = 252
         Price: 5
@@ -373,7 +373,7 @@ Body:
         Price: 10
       - Item: C_Hahoe_Mask  # Id: 19554 | ViewID = 230
         Price: 10
-      - Item: C_Crescent_Moon_Helm  # Id: 19555 | ViewID = 213
+      - Item: C_Crescent_Helm  # Id: 19555 | ViewID = 213
         Price: 10
       - Item: C_Dragon_Arhat_Mask  # Id: 19563 | ViewID = 545
         Price: 10
@@ -381,13 +381,13 @@ Body:
         Price: 10
       - Item: C_Chung_Hairband  # Id: 19565 | ViewID = 583
         Price: 10
-      - Item: C_Mercury_Riser  # Id: 19570 | ViewID = 759
+      - Item: C_Mercury_Helm  # Id: 19570 | ViewID = 759
         Price: 10
       - Item: C_White_Musang_Hat  # Id: 19571 | ViewID = 770
         Price: 10
-      - Item: C_Hatta_Black  # Id: 19567 | ViewID = 676
+      - Item: C_Hattah_Black  # Id: 19567 | ViewID = 676
         Price: 10
-      - Item: C_Zorro_Mask  # Id: 19583 | ViewID = 50
+      - Item: C_Gangster_Patch  # Id: 19583 | ViewID = 50
         Price: 10
       - Item: C_Feather_Beret  # Id: 19585 | ViewID = 224
         Price: 10
@@ -397,7 +397,7 @@ Body:
         Price: 10
       - Item: C_Twin_Ribbon_J  # Id: 19590 | ViewID = 239
         Price: 10
-      - Item: C_Hibiscus  # Id: 19592 | ViewID = 210
+      - Item: C_Hibiscus_J  # Id: 19592 | ViewID = 210
         Price: 10
       - Item: C_Ninja_Scroll  # Id: 19606 | ViewID = 370
         Price: 10
@@ -405,14 +405,14 @@ Body:
         Price: 10
       - Item: C_Moonlight_Flower_Hat  # Id: 19642 | ViewID = 268
         Price: 10
-      - Item: C_Poring_Cake_Hat  # Id: 19665 | ViewID = 417
+      - Item: C_Poring_Cake_Cap  # Id: 19665 | ViewID = 417
         Price: 10
-      - Item: C_Dragon_Helm  # Id: 19667 | ViewID = 464
+      - Item: C_Helm_Of_Dragoon  # Id: 19667 | ViewID = 464
         Price: 10
       - Item: C_Whisper_Mask  # Id: 19610 | ViewID = 321
         Price: 10
       - Item: Chicken_Beak  # Id: 19513 | ViewID = 699
-      - Item: C_GeminiS58_Eyes_Blue  # Id: 19158 | ViewID = 1456
+      - Item: C_Gemini_Eyes  # Id: 19158 | ViewID = 1456
       - Item: C_Classical_Fhat  # Id: 5980 | ViewID = 1381
       - Item: Singing_Bird  # Id: 19516 | ViewID = 702
       - Item: Cocks_Comb  # Id: 19517 | ViewID = 703
@@ -422,8 +422,8 @@ Body:
       - Item: C_Frog_Cap  # Id: 19548 | ViewID = 448
       - Item: C_Magestic_Goat  # Id: 19549 | ViewID = 41
       - Item: C_Kabuki_Mask  # Id: 19556 | ViewID = 214
-      - Item: C_Ascension_Black_Dragon  # Id: 19575 | ViewID = 863
-      - Item: C_Poring_Fedora_Hat  # Id: 19631 | ViewID = 919
+      - Item: C_Rising_Black_Dragon  # Id: 19575 | ViewID = 863
+      - Item: C_Boss_Hat  # Id: 19631 | ViewID = 919
       - Item: C_Campus_Festival  # Id: 19664 | ViewID = 721
       - Item: C_Love_Chick_Hat  # Id: 19607 | ViewID = 500
       - Item: C_Chick_Hat  # Id: 19608 | ViewID = 311
@@ -434,9 +434,9 @@ Body:
       - Item: Rain_Cloud  # Id: 19520 | ViewID = 705
       - Item: Full_Moon  # Id: 19538 | ViewID = 780
       - Item: Oliver_Wolf_Hood  # Id: 19543 | ViewID = 849
-      - Item: C_Crow_Hat  # Id: 19558 | ViewID = 524
-      - Item: C_Baby_Dragon_Hat  # Id: 19559 | ViewID = 525
-      - Item: C_Coati_Hat  # Id: 19560 | ViewID = 527
+      - Item: C_Raven_Cap  # Id: 19558 | ViewID = 524
+      - Item: C_B_Dragon_Hat  # Id: 19559 | ViewID = 525
+      - Item: C_Quati_Hat  # Id: 19560 | ViewID = 527
       - Item: C_Tucan_Hat  # Id: 19561 | ViewID = 528
       - Item: C_Jaguar_Hat  # Id: 19562 | ViewID = 530
       - Item: C_Samurai_Mask  # Id: 19566 | ViewID = 644
@@ -444,10 +444,10 @@ Body:
       - Item: C_Lord_of_Death  # Id: 19574 | ViewID = 742
       - Item: 10th_Anni_Poring_Hat  # Id: 19577 | ViewID = 874
       - Item: C_Fallen_Angel_Lost_J  # Id: 19589 | ViewID = 907
-      - Item: C_Decorative_Geographer  # Id: 19594 | ViewID = 238
+      - Item: C_Geographer_J  # Id: 19594 | ViewID = 238
       - Item: C_Dress_Hat_J  # Id: 19595 | ViewID = 265
-      - Item: C_Flapping_Angel_Wing  # Id: 19596 | ViewID = 264
-      - Item: C_Magic_Eyes  # Id: 19597 | ViewID = 209
+      - Item: C_Flying_Angel_J  # Id: 19596 | ViewID = 264
+      - Item: C_Magic_Eyes_J  # Id: 19597 | ViewID = 209
       - Item: C_Wondering_Wolf_Helm  # Id: 19598 | ViewID = 490
       - Item: Wishing_Sky_Lantern  # Id: 19663 | ViewID = 947
       - Item: C_King_Poring_Hat  # Id: 19587 | ViewID = 905
@@ -458,16 +458,16 @@ Body:
       - Item: Drooping_Kiehl  # Id: 19600 | ViewID = 909
       - Item: Drooping_Aliot  # Id: 19601 | ViewID = 910
       - Item: C_Spirit_Of_Chung_E  # Id: 18743 | ViewID = 882
-      - Item: Fine_Sun  # Id: 19507 | ViewID = 654
-      - Item: Earmuff_Flowerform  # Id: 5914 | ViewID = 1378
+      - Item: Clear_Sun  # Id: 19507 | ViewID = 654
+      - Item: C_Flutter_Butterfly  # Id: 5914 | ViewID = 1378
       - Item: C_Angel_Fluttering  # Id: 5979 | ViewID = 1380
       - Item: C_Will_O_Wisp  # Id: 18741 | ViewID = 880
       - Item: C_MoonStar_Accessory  # Id: 18742 | ViewID = 881
       - Item: C_World_Star  # Id: 18744 | ViewID = 883
-      - Item: C_Resonate_Taego  # Id: 19433 | ViewID = 1823
+      - Item: ResonateTaego_TW  # Id: 19433 | ViewID = 1823
       - Item: C_Southern_Cross  # Id: 19670 | ViewID = 601
         Price: 5
-      - Item: C_Piggie_Bank  # Id: 19671 | ViewID = 603
+      - Item: C_Pig_Moneybox  # Id: 19671 | ViewID = 603
         Price: 10
       - Item: C_Rainbow_Poring_Hat  # Id: 19676 | ViewID = 900
       - Item: C_Soulless_Wing  # Id: 19677 | ViewID = 301
@@ -509,7 +509,7 @@ Body:
         Price: 5
       - Item: C_Alice_Doll  # Id: 19716 | ViewID = 208
         Price: 10
-      - Item: C_Pink_Ribbon  # Id: 19717 | ViewID = 245
+      - Item: C_Ribbon_Pink  # Id: 19717 | ViewID = 245
         Price: 5
       - Item: C_Gothic_Head_Dress  # Id: 19718 | ViewID = 978
         Price: 5
@@ -523,11 +523,11 @@ Body:
         Price: 5
       - Item: C_Sacred_Torch_Coronet  # Id: 19723 | ViewID = 431
       - Item: C_Deprotai_Doll_Hat  # Id: 19724 | ViewID = 354
-      - Item: C_Bread_Bag  # Id: 19725 | ViewID = 412
+      - Item: C_Bread_Bag2  # Id: 19725 | ViewID = 412
         Price: 10
       - Item: C_Scarlet_Rose  # Id: 19726 | ViewID = 534
         Price: 10
-      - Item: C_Devilring_Hat  # Id: 19727 | ViewID = 298
+      - Item: C_Deviling_Hat  # Id: 19727 | ViewID = 298
       - Item: C_Tare_Zonda  # Id: 19728 | ViewID = 985
       - Item: C_Neko_Mimi_Kafra  # Id: 19729 | ViewID = 392
         Price: 5
@@ -546,14 +546,14 @@ Body:
         Price: 5
       - Item: C_Sleeping_Kitty_Cat  # Id: 19739 | ViewID = 838
         Price: 10
-      - Item: C_Majestic_Devil_Horns  # Id: 19741 | ViewID = 562
+      - Item: C_Majestic_Evil_Horn  # Id: 19741 | ViewID = 562
         Price: 5
-      - Item: C_Small_Golden_Wings  # Id: 19742 | ViewID = 724
+      - Item: Little_Golden_Wing  # Id: 19742 | ViewID = 724
         Price: 5
-      - Item: C_Anubis_Helm  # Id: 19743 | ViewID = 485
+      - Item: C_Anubis_Helm_J  # Id: 19743 | ViewID = 485
       - Item: C_Black_Tail_Ribbon  # Id: 19744 | ViewID = 642
         Price: 5
-      - Item: C_Holy_Marching_Hat  # Id: 19745 | ViewID = 587
+      - Item: C_Holy_Marching_Hat_J  # Id: 19745 | ViewID = 587
         Price: 10
       - Item: C_Cap_Of_Blindness  # Id: 19746 | ViewID = 326
         Price: 10
@@ -577,7 +577,7 @@ Body:
         Price: 5
       - Item: C_Water_Lily_Crown  # Id: 19757 | ViewID = 312
         Price: 5
-      - Item: C_Frog_King_Hat  # Id: 19758 | ViewID = 522
+      - Item: C_King_Frog_Hat  # Id: 19758 | ViewID = 522
         Price: 10
       - Item: C_Umbrella_Hat  # Id: 19759 | ViewID = 338
         Price: 5
@@ -587,7 +587,7 @@ Body:
         Price: 10
       - Item: C_Happy_Peace_Proof  # Id: 19762 | ViewID = 994
       - Item: C_Leaf_Cat_Hat  # Id: 19763 | ViewID = 539
-      - Item: C_Monster_Card  # Id: 19764 | ViewID = 526
+      - Item: C_Card_In_The_Mouth  # Id: 19764 | ViewID = 526
         Price: 10
       - Item: C_Wing_Angels_Ears  # Id: 19765 | ViewID = 158
         Price: 5
@@ -595,17 +595,17 @@ Body:
         Price: 5
       - Item: C_Sakura_Coronet  # Id: 19768 | ViewID = 645
         Price: 5
-      - Item: C_Elf_Ears  # Id: 19769 | ViewID = 405
+      - Item: C_Mischievous_Fairy  # Id: 19769 | ViewID = 405
         Price: 5
-      - Item: C_Sake  # Id: 19770 | ViewID = 557
+      - Item: C_Japan_Winecup  # Id: 19770 | ViewID = 557
         Price: 10
       - Item: C_Butterfly_Hairpin  # Id: 19771 | ViewID = 723
         Price: 10
       - Item: C_Honeybee_Hat  # Id: 19772 | ViewID = 709
         Price: 10
-      - Item: C_Angeling_Pin  # Id: 19773 | ViewID = 222
+      - Item: C_Angeling_Hairpin  # Id: 19773 | ViewID = 222
         Price: 5
-      - Item: C_Laurel  # Id: 19774 | ViewID = 261
+      - Item: C_Emperor_Wreath_J  # Id: 19774 | ViewID = 261
         Price: 5
       - Item: C_Marvelous_Wig  # Id: 19775 | ViewID = 307
         Price: 5
@@ -628,7 +628,7 @@ Body:
         Price: 5
       - Item: C_Devoted_Eyes  # Id: 19787 | ViewID = 1021
         Price: 10
-      - Item: C_Heart_Eyebandage  # Id: 19788 | ViewID = 779
+      - Item: C_Heart_Eyepatch  # Id: 19788 | ViewID = 779
         Price: 10
       - Item: C_Sweet_Gents  # Id: 19789 | ViewID = 29
         Price: 5
@@ -651,37 +651,37 @@ Body:
         Price: 5
       - Item: C_Carnation_Hairband  # Id: 19800 | ViewID = 878
         Price: 10
-      - Item: C_Foxhat  # Id: 19801 | ViewID = 403
+      - Item: C_Fox_Hat_J  # Id: 19801 | ViewID = 403
         Price: 10
-      - Item: C_Lazy_Ninetail  # Id: 19802 | ViewID = 296
-      - Item: C_Windtoy_Hat  # Id: 19803 | ViewID = 456
+      - Item: C_Drooping_Nine_Tail  # Id: 19802 | ViewID = 296
+      - Item: C_Pinwheel_Cap  # Id: 19803 | ViewID = 456
         Price: 10
       - Item: C_Red_Vane_Hairpin  # Id: 19804 | ViewID = 1044
         Price: 10
       - Item: C_Taboo_Curse_Scroll  # Id: 19805 | ViewID = 1045
       - Item: C_Full_Bloom_Hairpin  # Id: 19806 | ViewID = 1046
         Price: 10
-      - Item: C_Majestihelm  # Id: 19807 | ViewID = 1047
+      - Item: C_Majestic_Helmet  # Id: 19807 | ViewID = 1047
         Price: 10
       - Item: C_Ifrit_Ear  # Id: 19810 | ViewID = 422
-      - Item: C_Beer_Hat  # Id: 19811 | ViewID = 418
-      - Item: C_Big_Hibiscus  # Id: 19812 | ViewID = 333
+      - Item: C_Beer_Cap  # Id: 19811 | ViewID = 418
+      - Item: C_Large_Hibiscus  # Id: 19812 | ViewID = 333
         Price: 10
       - Item: C_Icecream_Hat  # Id: 19813 | ViewID = 488
         Price: 10
-      - Item: C_Bright_Wig  # Id: 19814 | ViewID = 306
+      - Item: C_Shiny_Wig  # Id: 19814 | ViewID = 306
         Price: 10
       - Item: C_Lolita_Ten_Gallon_Hat  # Id: 19815 | ViewID = 1048
         Price: 10
       - Item: C_Pecopeco_Cap  # Id: 19816 | ViewID = 1049
         Price: 10
       - Item: C_Ifrits_Breath  # Id: 19817 | ViewID = 1050
-      - Item: C_Drooping_Morooc_Minion  # Id: 19818 | ViewID = 600
-      - Item: C_Gang_Doogun  # Id: 19819 | ViewID = 491
+      - Item: C_Droop_Morocc_Minion  # Id: 19818 | ViewID = 600
+      - Item: C_Necromencer_Hood  # Id: 19819 | ViewID = 491
         Price: 5
       - Item: C_Hyegun_Hat  # Id: 19821 | ViewID = 375
         Price: 5
-      - Item: C_Yellow_Doogun  # Id: 19822 | ViewID = 309
+      - Item: C_Yellow_Bandana  # Id: 19822 | ViewID = 309
         Price: 5
       - Item: C_Evil_Druid_Hat  # Id: 19824 | ViewID = 1053
         Price: 10
@@ -705,7 +705,7 @@ Body:
         Price: 10
       - Item: C_L_Magestic_Goat  # Id: 19836 | ViewID = 380
         Price: 10
-      - Item: C_Asara_Fairy  # Id: 19837 | ViewID = 492
+      - Item: C_Asara_Fairy_Hat  # Id: 19837 | ViewID = 492
         Price: 10
       - Item: C_Vanilmirth_Hat  # Id: 19839 | ViewID = 317
       - Item: C_Dragonhelm_Copper  # Id: 19841 | ViewID = 454
@@ -796,13 +796,13 @@ Body:
       - Item: C_Hunting_Cap_Of_Gust  # Id: 19935 | ViewID = 1076
       - Item: C_Knit_Cap_Of_Water  # Id: 19936 | ViewID = 1077
       - Item: C_Silk_Hat_Of_Earth  # Id: 19937 | ViewID = 1078
-      - Item: C_Love_Rabbit_Hood  # Id: 19938 | ViewID = 549
+      - Item: LI_C_Love_Rabbit_Hood  # Id: 19938 | ViewID = 549
         Price: 5
       - Item: C_Antler  # Id: 19939 | ViewID = 71
         Price: 5
       - Item: C_Ear_Mufs  # Id: 19941 | ViewID = 70
         Price: 5
-      - Item: C_RWC2013_Japan_Hat  # Id: 19949 | ViewID = 1136
+      - Item: C_RWC_2013_Hat  # Id: 19949 | ViewID = 1136
         Price: 10
       - Item: C_Bubble_Gum_in_Mouth  # Id: 19952 | ViewID = 572
         Price: 5
@@ -812,7 +812,7 @@ Body:
       - Item: C_Mini_Tree_J  # Id: 19955 | ViewID = 727
       - Item: C_Soldier_Hat  # Id: 19956 | ViewID = 420
         Price: 5
-      - Item: C_Scooter_Hat  # Id: 19957 | ViewID = 588
+      - Item: C_Scooter_Hat_J  # Id: 19957 | ViewID = 588
         Price: 5
       - Item: C_Choir_Hat  # Id: 19958 | ViewID = 1137
         Price: 5
@@ -870,7 +870,7 @@ Body:
       - Item: C_Galanthus_Guard  # Id: 19991 | ViewID = 1158
         Price: 5
       - Item: C_Chilly_Breath  # Id: 19992 | ViewID = 885
-      - Item: C_saLUsalo_Hat  # Id: 19994 | ViewID = 1171
+      - Item: C_saLUsalo_Cap  # Id: 19994 | ViewID = 1171
       - Item: Horse_King  # Id: 19996 | ViewID = 1189
       - Item: C_Bomb_Hat  # Id: 19997 | ViewID = 1191
       - Item: C_Dragon_Turtle_Hat  # Id: 19998 | ViewID = 1192
@@ -895,7 +895,7 @@ Body:
       - Item: C_Lightning_Speed  # Id: 20011 | ViewID = 1199
       - Item: C_Double_Horn_Helm  # Id: 20012 | ViewID = 1200
         Price: 10
-      - Item: C_Chef_Hat  # Id: 20013 | ViewID = 111
+      - Item: C_Hat_Of_Cook  # Id: 20013 | ViewID = 111
         Price: 10
       - Item: Lincoln_Hat  # Id: 20014 | ViewID = 1204
       - Item: Lincoln_Beard  # Id: 20015 | ViewID = 1205
@@ -903,25 +903,25 @@ Body:
         Price: 10
       - Item: C_Marionette_Doll  # Id: 20017 | ViewID = 212
         Price: 10
-      - Item: C_Holo_Ear  # Id: 20018 | ViewID = 1208
+      - Item: Horo_Ears  # Id: 20018 | ViewID = 1208
         Price: 10
       - Item: Beret_Of_Artist  # Id: 20019 | ViewID = 1209
         Price: 5
-      - Item: C_Zaha_Doll_Hat  # Id: 20020 | ViewID = 461
+      - Item: C_Zaha_Doll_Hat_J  # Id: 20020 | ViewID = 461
         Price: 10
-      - Item: C_Heart_Ribbon_Hairband  # Id: 20021 | ViewID = 708
+      - Item: C_Heart_Ribbon_Band  # Id: 20021 | ViewID = 708
         Price: 10
-      - Item: C_Love_Fragment  # Id: 20022 | ViewID = 734
+      - Item: C_Love_Piece  # Id: 20022 | ViewID = 734
         Price: 10
       - Item: C_Red_Beret  # Id: 20023 | ViewID = 559
         Price: 10
-      - Item: C_Orange_Ribbon  # Id: 20024 | ViewID = 247
+      - Item: C_Ribbon_Orange  # Id: 20024 | ViewID = 247
         Price: 5
       - Item: C_Cow_Hat1  # Id: 20025 | ViewID = 1211
       - Item: C_Cow_Hat2  # Id: 20026 | ViewID = 1212
       - Item: C_Cow_Hat3  # Id: 20027 | ViewID = 1213
       - Item: C_Cow_Hat4  # Id: 20028 | ViewID = 1214
-      - Item: C_Donut_in_Mouth  # Id: 20029 | ViewID = 569
+      - Item: C_Donut_In_Mouth_J  # Id: 20029 | ViewID = 569
       - Item: C_Choco_Donut_in_Mouth  # Id: 20030 | ViewID = 653
       - Item: C_Bunny_Head_Dress  # Id: 20031 | ViewID = 1215
         Price: 10
@@ -933,7 +933,7 @@ Body:
       - Item: C_Miracle_Blue_Rose  # Id: 20035 | ViewID = 1064
       - Item: C_Owlduke_Silk_Hat  # Id: 20037 | ViewID = 982
         Price: 10
-      - Item: C_Alphonse_Helmet  # Id: 20038 | ViewID = 1207
+      - Item: Alphonse_Helmet  # Id: 20038 | ViewID = 1207
         Price: 10
       - Item: C_Earth_Goddess_Flower  # Id: 20041 | ViewID = 864
         Price: 10
@@ -957,8 +957,8 @@ Body:
         Price: 5
       - Item: C_Stop_Post  # Id: 20051 | ViewID = 59
         Price: 5
-      - Item: C_AFK_Hat  # Id: 20052 | ViewID = 471
-      - Item: C_W_King_Tiger_Doll_Hat  # Id: 20053 | ViewID = 973
+      - Item: C_Notice_Board  # Id: 20052 | ViewID = 471
+      - Item: C_White_Tiger_Hat  # Id: 20053 | ViewID = 973
       - Item: C_Baby_Pacifier  # Id: 20054 | ViewID = 191
         Price: 5
       - Item: C_Ghost_Bandana  # Id: 20055 | ViewID = 61
@@ -967,23 +967,23 @@ Body:
         Price: 5
       - Item: C_Feather_Bonnet  # Id: 20057 | ViewID = 104
         Price: 5
-      - Item: C_Hot_Blood_Headband  # Id: 20058 | ViewID = 154
+      - Item: C_Headband_Of_Power  # Id: 20058 | ViewID = 154
         Price: 10
       - Item: C_Welding_Mask  # Id: 20059 | ViewID = 79
         Price: 5
-      - Item: C_Construction_Helmet  # Id: 20060 | ViewID = 95
+      - Item: C_Safety_Helmet  # Id: 20060 | ViewID = 95
         Price: 5
-      - Item: C_Demo_Mask  # Id: 20061 | ViewID = 52
+      - Item: C_Ganster_Mask  # Id: 20061 | ViewID = 52
         Price: 5
-      - Item: C_Angel_Stair  # Id: 20062
-      - Item: C_Yellow_Brain_Hat  # Id: 20063 | ViewID = 1228
-      - Item: C_Blue_Brain_Hat  # Id: 20064 | ViewID = 1229
+      - Item: C_Angel_Stairs  # Id: 20062
+      - Item: Yellow_Brain_Hat  # Id: 20063 | ViewID = 1228
+      - Item: Blue_Brain_Hat  # Id: 20064 | ViewID = 1229
       - Item: C_Hairband_Of_Grandpeco  # Id: 20065 | ViewID = 473
         Price: 10
       - Item: C_Pecopeco_Hairband  # Id: 20066 | ViewID = 314
         Price: 10
-      - Item: C_White_Rabbit_Headband  # Id: 20067 | ViewID = 719
-      - Item: C_Black_Rabbit_Headband  # Id: 20068 | ViewID = 718
+      - Item: C_Whrabbit_Hband  # Id: 20067 | ViewID = 719
+      - Item: C_Blrabbit_Hband  # Id: 20068 | ViewID = 718
       - Item: C_Gryphon_Hairband  # Id: 20069 | ViewID = 1233
       - Item: C_Alpaca_Hood  # Id: 20070 | ViewID = 1234
       - Item: C_Worg_In_Mouth  # Id: 20071 | ViewID = 1235
@@ -1000,7 +1000,7 @@ Body:
       - Item: C_Love_Daddy_2013  # Id: 20079 | ViewID = 1104
       - Item: C_Shamans_Hair_Orna  # Id: 20080 | ViewID = 476
         Price: 10
-      - Item: C_Metal_Dragon_Hat  # Id: 20082 | ViewID = 1243
+      - Item: MetalDragon_Hat  # Id: 20082 | ViewID = 1243
       - Item: C_Clover_Coronet  # Id: 20084 | ViewID = 325
         Price: 10
       - Item: C_Egg_Shell  # Id: 20090 | ViewID = 101
@@ -1034,7 +1034,7 @@ Body:
         Price: 10
       - Item: C_Jolly_Roger  # Id: 20109 | ViewID = 962
         Price: 5
-      - Item: C_Coiledup_Snake  # Id: 20110 | ViewID = 1258
+      - Item: C_Coiledup_Snake_Hat1  # Id: 20110 | ViewID = 1258
       - Item: C_Coiledup_Snake_Hat2  # Id: 20111 | ViewID = 1259
       - Item: C_Aqua_Ten_Gallon_Hat  # Id: 20112 | ViewID = 1256
         Price: 10
@@ -1062,9 +1062,9 @@ Body:
         Price: 5
       - Item: C_Mini_Glasses  # Id: 20125 | ViewID = 47
         Price: 5
-      - Item: C_Odium_Thanatos_Mask  # Id: 20126 | ViewID = 667
+      - Item: C_Thanatos_Mal_Mask  # Id: 20126 | ViewID = 667
         Price: 10
-      - Item: C_Abysmal_Knight_Helm  # Id: 20127 | ViewID = 371
+      - Item: C_Helm_Of_Abyss  # Id: 20127 | ViewID = 371
         Price: 5
       - Item: C_Remover_Hat  # Id: 20128 | ViewID = 655
         Price: 5
@@ -1077,15 +1077,15 @@ Body:
         Price: 10
       - Item: C_Helm_Of_Abyss_White  # Id: 20134 | ViewID = 1269
         Price: 5
-      - Item: C_12_Anniversary_Elf_Ears  # Id: 20136 | ViewID = 875
+      - Item: C12th_ElvenEars  # Id: 20136 | ViewID = 875
         Price: 5
       - Item: C_Bomb_Wick  # Id: 20137 | ViewID = 66
         Price: 5
-      - Item: C_Sea_Otter_Hat  # Id: 20138 | ViewID = 162
+      - Item: C_Sea_Otter_Cap  # Id: 20138 | ViewID = 162
         Price: 10
-      - Item: C_Horse_Hairpin  # Id: 20139 | ViewID = 1271
+      - Item: C_Horse_Hairpin1  # Id: 20139 | ViewID = 1271
         Price: 10
-      - Item: C_Horse_Hairpin_  # Id: 20140 | ViewID = 1272
+      - Item: C_Horse_Hairpin2  # Id: 20140 | ViewID = 1272
         Price: 10
       - Item: C_Observer  # Id: 20141 | ViewID = 337
         Price: 10
@@ -1098,11 +1098,11 @@ Body:
       - Item: C_Angel_Spirit  # Id: 20146 | ViewID = 394
         Price: 10
       - Item: C_Bell_Pigeon  # Id: 20147 | ViewID = 1034
-      - Item: C_Musketeer_Hat  # Id: 20148 | ViewID = 466
+      - Item: C_Noble_Hat  # Id: 20148 | ViewID = 466
         Price: 10
-      - Item: C_Hexagon_Glasses  # Id: 20149 | ViewID = 822
+      - Item: C_Hexagon_Spectacles  # Id: 20149 | ViewID = 822
         Price: 10
-      - Item: C_Wind_Fan  # Id: 20150 | ViewID = 1051
+      - Item: C_GodOfWinds_Fan  # Id: 20150 | ViewID = 1051
         Price: 10
       - Item: C_Poison_Spore_Hat  # Id: 20151 | ViewID = 899
       - Item: C_Straw_Rice_Bag  # Id: 20152 | ViewID = 1273
@@ -1119,19 +1119,19 @@ Body:
         Price: 5
       - Item: C_Prontera_Army_Cap  # Id: 20161 | ViewID = 48
         Price: 5
-      - Item: C_Fleece_Hat  # Id: 20162 | ViewID = 1277
-      - Item: C_Fleece_Hat_  # Id: 20163 | ViewID = 1278
-      - Item: C_Duneyrr_Hat  # Id: 20164 | ViewID = 639
+      - Item: C_Lamb_Hat1  # Id: 20162 | ViewID = 1277
+      - Item: C_Lamb_Hat2  # Id: 20163 | ViewID = 1278
+      - Item: C_Duneyrr_Helm  # Id: 20164 | ViewID = 639
       - Item: C_Tendrilion_Hat  # Id: 20165 | ViewID = 658
       - Item: C_Hockey_Mask  # Id: 20166 | ViewID = 336
         Price: 10
-      - Item: C_Deviruchi_Headphone  # Id: 20167 | ViewID = 805
+      - Item: C_Devi_Headphone  # Id: 20167 | ViewID = 805
         Price: 10
-      - Item: C_Skull_Hood  # Id: 20168 | ViewID = 598
+      - Item: C_Skull_Jhood  # Id: 20168 | ViewID = 598
         Price: 10
       - Item: C_Long_Tongue  # Id: 20169 | ViewID = 773
         Price: 10
-      - Item: C_Brown_Deviruchi_Cap  # Id: 20170 | ViewID = 273
+      - Item: C_Gray_Deviruchi_Cap  # Id: 20170 | ViewID = 273
         Price: 10
       - Item: C_Sepia_Cap  # Id: 20171 | ViewID = 1280
         Price: 10
@@ -1145,7 +1145,7 @@ Body:
       - Item: C_Drooping_Dorasuke  # Id: 20177 | ViewID = 1290
       - Item: C_Puppy_Love  # Id: 20178 | ViewID = 94
         Price: 10
-      - Item: C_Monkey_Coat_Hat  # Id: 20179 | ViewID = 858
+      - Item: C_Monkey_On_Fur_Hat  # Id: 20179 | ViewID = 858
       - Item: C_Westren_Grace  # Id: 20180 | ViewID = 32
         Price: 5
       - Item: C_Mistic_Rose  # Id: 20181 | ViewID = 198
@@ -1155,7 +1155,7 @@ Body:
       - Item: C_There_Is_Something  # Id: 20183 | ViewID = 1091
       - Item: C_Party_Hat  # Id: 20184 | ViewID = 144
         Price: 5
-      - Item: C_Fashionable_Glasses  # Id: 20185 | ViewID = 131
+      - Item: C_Fashion_Sunglass  # Id: 20185 | ViewID = 131
         Price: 5
       - Item: C_Magni_Cap  # Id: 20186 | ViewID = 250
         Price: 5
@@ -1165,7 +1165,7 @@ Body:
         Price: 5
       - Item: C_Goibne_Helmet  # Id: 20189 | ViewID = 258
         Price: 5
-      - Item: C_Chick_Hat_J  # Id: 20190 | ViewID = 432
+      - Item: C_Chicken_Hat  # Id: 20190 | ViewID = 432
       - Item: C_Black_Cat_Ears_Beret  # Id: 20191 | ViewID = 1071
         Price: 10
       - Item: C_Green_Foxtail  # Id: 20192 | ViewID = 1058
@@ -1190,13 +1190,13 @@ Body:
         Price: 10
       - Item: C_Fancy_Flower  # Id: 20205 | ViewID = 4
         Price: 5
-      - Item: C_Chicken_Hat  # Id: 20206 | ViewID = 1296
+      - Item: C_Cock_Hat1  # Id: 20206 | ViewID = 1296
       - Item: C_Stripe_Band  # Id: 20207 | ViewID = 133
         Price: 5
       - Item: C_Necktie  # Id: 20208 | ViewID = 443
         Price: 10
-      - Item: C_Chicken_Hat_  # Id: 20210 | ViewID = 1297
-      - Item: C_Chicken_Hat__  # Id: 20211 | ViewID = 1298
+      - Item: C_Cock_Hat2  # Id: 20210 | ViewID = 1297
+      - Item: C_Cock_Hat3  # Id: 20211 | ViewID = 1298
       - Item: C_Loki_Nidhogg_Hat  # Id: 20212 | ViewID = 1304
       - Item: C_Evil_Marcher_Hat_J  # Id: 20214 | ViewID = 1002
         Price: 10
@@ -1222,7 +1222,7 @@ Body:
         Price: 5
       - Item: C_Hair_Brush  # Id: 20226 | ViewID = 445
         Price: 5
-      - Item: C_Husky_Hat  # Id: 20227 | ViewID = 1016
+      - Item: C_Puppy_Hat2  # Id: 20227 | ViewID = 1016
         Price: 5
       - Item: C_Mask_Of_Bankrupt  # Id: 20230 | ViewID = 936
         Price: 10
@@ -1241,12 +1241,12 @@ Body:
       - Item: C_Snownow_Hat  # Id: 20242 | ViewID = 1313
       - Item: C_Choco_Mint_Bonnet  # Id: 20243 | ViewID = 1314
         Price: 10
-      - Item: C_Zealotus_Mask  # Id: 20244 | ViewID = 200
+      - Item: C_Zherlthsh_Mask  # Id: 20244 | ViewID = 200
         Price: 5
-      - Item: C_Cat_Paw_Hairpin  # Id: 20245 | ViewID = 447
+      - Item: C_Cat_Foot_Hairpin  # Id: 20245 | ViewID = 447
         Price: 5
-      - Item: C_Decoration_Time  # Id: 20246 | ViewID = 1309
-      - Item: C_Fate_Of_Black_Hand  # Id: 20247 | ViewID = 1310
+      - Item: C_Time_Accessory  # Id: 20246 | ViewID = 1309
+      - Item: C_Blackhand_Of_Fate  # Id: 20247 | ViewID = 1310
       - Item: C_Black_Strong_Hair  # Id: 20248 | ViewID = 1315
       - Item: C_Red_Strong_Hair  # Id: 20249 | ViewID = 1316
       - Item: C_Rose_Cascade  # Id: 20251 | ViewID = 920
@@ -1266,7 +1266,7 @@ Body:
         Price: 10
       - Item: C_Pink_Clover  # Id: 20259 | ViewID = 1322
         Price: 5
-      - Item: C_Stardust  # Id: 20260 | ViewID = 81
+      - Item: C_Star_Dust  # Id: 20260 | ViewID = 81
         Price: 10
       - Item: C_Fox_Ears_Bell_Ribbon  # Id: 20262 | ViewID = 1070
         Price: 10
@@ -1289,15 +1289,15 @@ Body:
         Price: 10
       - Item: C_Balloon_Hat  # Id: 20277 | ViewID = 385
         Price: 10
-      - Item: C_Mans_Medal  # Id: 20278 | ViewID = 775
+      - Item: C_Man_Medal  # Id: 20278 | ViewID = 775
         Price: 10
-      - Item: C_Cheering_Whistle  # Id: 20279 | ViewID = 952
+      - Item: C_Cheering_Whistle_J  # Id: 20279 | ViewID = 952
         Price: 10
       - Item: C_Pencil_In_Mouth  # Id: 20280 | ViewID = 555
         Price: 10
-      - Item: C_Kindergarten_Hat  # Id: 20281 | ViewID = 977
+      - Item: C_Preschool_Hat  # Id: 20281 | ViewID = 977
         Price: 10
-      - Item: C_White_Student_Cap  # Id: 20282 | ViewID = 877
+      - Item: C_White_Boys_Hat  # Id: 20282 | ViewID = 877
         Price: 10
       - Item: C_Over_Protector  # Id: 20283 | ViewID = 1329
         Price: 10
@@ -1305,16 +1305,16 @@ Body:
         Price: 10
       - Item: C_Under_Rim_Glasses_Red  # Id: 20286 | ViewID = 1332
         Price: 10
-      - Item: C_Mans_Medal_Gold  # Id: 20287 | ViewID = 1333
+      - Item: C_Man_Medal_Gold  # Id: 20287 | ViewID = 1333
         Price: 10
-      - Item: C_Bijou_Hat  # Id: 20288 | ViewID = 1334
+      - Item: C_BIJOUHAT  # Id: 20288 | ViewID = 1334
         Price: 10
-      - Item: C_Helm_of_Thoth  # Id: 20291 | ViewID = 860
+      - Item: C_Thoth_Mask  # Id: 20291 | ViewID = 860
         Price: 10
-      - Item: C_Sleeper_Hat  # Id: 20293 | ViewID = 590
-      - Item: C_Savage_Babe_Hat  # Id: 20294 | ViewID = 553
+      - Item: C_Sleepr_Hat  # Id: 20293 | ViewID = 590
+      - Item: C_Savage_Baby_Hat_Jp  # Id: 20294 | ViewID = 553
         Price: 10
-      - Item: C_Poring_Sunglasses  # Id: 20295 | ViewID = 954
+      - Item: C_Poring_Sunglasses_J  # Id: 20295 | ViewID = 954
         Price: 10
       - Item: C_Yoyo_Hat  # Id: 20296 | ViewID = 391
         Price: 10
@@ -1330,30 +1330,30 @@ Body:
         Price: 10
       - Item: C_Mandragora_Cap  # Id: 20303 | ViewID = 402
         Price: 10
-      - Item: C_Raccoon_Hat  # Id: 20304 | ViewID = 118
+      - Item: C_Smokie_Hat  # Id: 20304 | ViewID = 118
         Price: 10
-      - Item: C_Beginner_Cap  # Id: 20307 | ViewID = 1348
+      - Item: C_BeginnerMark  # Id: 20307 | ViewID = 1348
         Price: 10
       - Item: C_Magical_Booster  # Id: 20311 | ViewID = 873
         Price: 10
-      - Item: C_Barons_Evil_Eye  # Id: 20312 | ViewID = 989
+      - Item: C_Baron_Evil_Eye  # Id: 20312 | ViewID = 989
         Price: 10
       - Item: C_CD_in_Mouth  # Id: 20313 | ViewID = 815
         Price: 10
-      - Item: C_New_Wave_Sunglasses  # Id: 20314 | ViewID = 856
+      - Item: C_New_Wave_Sunglass  # Id: 20314 | ViewID = 856
         Price: 10
       - Item: C_Analyze_Eye  # Id: 20315 | ViewID = 1351
         Price: 10
       - Item: C_Seraph_Wing_Helm  # Id: 20316 | ViewID = 1352
-      - Item: C_Nekomimi_Cyber_Headphone  # Id: 20317 | ViewID = 1353
+      - Item: C_CatEars_Cyber_HeadP  # Id: 20317 | ViewID = 1353
         Price: 10
       - Item: C_Charleston_Antenna  # Id: 20318 | ViewID = 1354
         Price: 10
       - Item: C_Red_Bandana  # Id: 20320 | ViewID = 62
         Price: 10
-      - Item: C_Pterios_Fins  # Id: 20321 | ViewID = 1009
+      - Item: C_37_Sculpt  # Id: 20321 | ViewID = 1009
         Price: 10
-      - Item: C_Seal_Hat  # Id: 20322 | ViewID = 540
+      - Item: C_Otter_Hat  # Id: 20322 | ViewID = 540
         Price: 10
       - Item: C_Pigeon_Hat  # Id: 20324 | ViewID = 1362
       - Item: C_Little_Aquarium  # Id: 20325 | ViewID = 1363
@@ -1361,118 +1361,118 @@ Body:
         Price: 10
       - Item: C_Marine_Cap  # Id: 20327 | ViewID = 1365
         Price: 10
-      - Item: C_Mackerel_Pike  # Id: 20328 | ViewID = 1081
+      - Item: C_Golden_Fish  # Id: 20328 | ViewID = 1081
         Price: 10
-      - Item: C_Very_Cute_Doll_Hat  # Id: 20329 | ViewID = 1084
+      - Item: C_Tare_HSchool_Doll_Hat  # Id: 20329 | ViewID = 1084
       - Item: C_Sombrero  # Id: 20330 | ViewID = 151
         Price: 10
       - Item: C_Desert_Prince  # Id: 20331 | ViewID = 567
         Price: 10
-      - Item: C_Pure_White_Ribbon  # Id: 20332 | ViewID = 1175
+      - Item: C_Ribbon_Of_Lady  # Id: 20332 | ViewID = 1175
         Price: 10
       - Item: C_Family_Hat  # Id: 20333 | ViewID = 650
         Price: 10
       - Item: C_Joystick_Hat  # Id: 20334 | ViewID = 1305
-      - Item: C_Watery_Eyes  # Id: 20335 | ViewID = 828
+      - Item: C_Teardrop  # Id: 20335 | ViewID = 828
         Price: 10
-      - Item: C_Colorful_Dancing_Octopus  # Id: 20338 | ViewID = 1007
+      - Item: C_Rainbow_L_Octopus  # Id: 20338 | ViewID = 1007
       - Item: C_Flower_Summer_Hat  # Id: 20339 | ViewID = 1369
         Price: 10
-      - Item: C_Straight_Pony_Black  # Id: 20340 | ViewID = 1371
+      - Item: C_Straight_Pony_BL  # Id: 20340 | ViewID = 1371
         Price: 10
-      - Item: C_Bouncing_Hair_Black  # Id: 20341 | ViewID = 1372
+      - Item: C_Cowlick_BL  # Id: 20341 | ViewID = 1372
         Price: 10
-      - Item: C_Loose_Wave_Twin  # Id: 20342 | ViewID = 1373
+      - Item: C_Loose_Wave_Twin_BL  # Id: 20342 | ViewID = 1373
         Price: 10
-      - Item: C_Seagod_Protector  # Id: 20345 | ViewID = 960
+      - Item: C_Guard_Of_Neptune_  # Id: 20345 | ViewID = 960
         Price: 10
       - Item: C_Drooping_Permeter  # Id: 20346 | ViewID = 694
-      - Item: C_Poring_Pirate_Hat  # Id: 20347 | ViewID = 726
+      - Item: C_Poring_Pirate  # Id: 20347 | ViewID = 726
         Price: 10
-      - Item: C_Sunday_Hat  # Id: 20348 | ViewID = 117
+      - Item: C_Picnic_Hat  # Id: 20348 | ViewID = 117
         Price: 10
-      - Item: C_Bouncing_Hair_Yellow  # Id: 20350 | ViewID = 1382
+      - Item: C_Cowlick_YL  # Id: 20350 | ViewID = 1382
         Price: 10
-      - Item: C_Bouncing_Hair_Green  # Id: 20351 | ViewID = 1383
+      - Item: C_Cowlick_GN  # Id: 20351 | ViewID = 1383
         Price: 10
-      - Item: C_Bouncing_Hair_Purple  # Id: 20352 | ViewID = 1384
+      - Item: C_Cowlick_PP  # Id: 20352 | ViewID = 1384
         Price: 10
-      - Item: C_Bouncing_Hair_Red  # Id: 20353 | ViewID = 1385
+      - Item: C_Cowlick_RD  # Id: 20353 | ViewID = 1385
         Price: 10
-      - Item: C_Bouncing_Hair_Crimson  # Id: 20354 | ViewID = 1386
+      - Item: C_Cowlick_OM  # Id: 20354 | ViewID = 1386
         Price: 10
-      - Item: C_Bouncing_Hair_Blue  # Id: 20355 | ViewID = 1387
+      - Item: C_Cowlick_BU  # Id: 20355 | ViewID = 1387
         Price: 10
-      - Item: C_Bouncing_Hair_White  # Id: 20356 | ViewID = 1388
+      - Item: C_Cowlick_WH  # Id: 20356 | ViewID = 1388
         Price: 10
-      - Item: C_Straight_Pony_Yellow  # Id: 20357 | ViewID = 1389
+      - Item: C_Straight_Pony_YL  # Id: 20357 | ViewID = 1389
         Price: 10
-      - Item: C_Straight_Pony_Green  # Id: 20358 | ViewID = 1390
+      - Item: C_Straight_Pony_GN  # Id: 20358 | ViewID = 1390
         Price: 10
-      - Item: C_Straight_Pony_Purple  # Id: 20359 | ViewID = 1391
+      - Item: C_Straight_Pony_PP  # Id: 20359 | ViewID = 1391
         Price: 10
-      - Item: C_Straight_Pony_Red  # Id: 20360 | ViewID = 1392
+      - Item: C_Straight_Pony_RD  # Id: 20360 | ViewID = 1392
         Price: 10
-      - Item: C_Straight_Pony_Crimson  # Id: 20361 | ViewID = 1393
+      - Item: C_Straight_Pony_OM  # Id: 20361 | ViewID = 1393
         Price: 10
-      - Item: C_Straight_Pony_Blue  # Id: 20362 | ViewID = 1394
+      - Item: C_Straight_Pony_BU  # Id: 20362 | ViewID = 1394
         Price: 10
-      - Item: C_Straight_Pony_White  # Id: 20363 | ViewID = 1395
+      - Item: C_Straight_Pony_WH  # Id: 20363 | ViewID = 1395
         Price: 10
-      - Item: C_Loose_Wave_Twin_Yellow  # Id: 20364 | ViewID = 1396
+      - Item: C_Loose_Wave_Twin_YL  # Id: 20364 | ViewID = 1396
         Price: 10
-      - Item: C_Loose_Wave_Twin_Green  # Id: 20365 | ViewID = 1397
+      - Item: C_Loose_Wave_Twin_GN  # Id: 20365 | ViewID = 1397
         Price: 10
-      - Item: C_Loose_Wave_Twin_Purple  # Id: 20366 | ViewID = 1398
+      - Item: C_Loose_Wave_Twin_PP  # Id: 20366 | ViewID = 1398
         Price: 10
-      - Item: C_Loose_Wave_Twin_Red  # Id: 20367 | ViewID = 1399
+      - Item: C_Loose_Wave_Twin_RD  # Id: 20367 | ViewID = 1399
         Price: 10
-      - Item: C_Loose_Wave_Twin_Crimson  # Id: 20368 | ViewID = 1400
+      - Item: C_Loose_Wave_Twin_OM  # Id: 20368 | ViewID = 1400
         Price: 10
-      - Item: C_Loose_Wave_Twin_Blue  # Id: 20369 | ViewID = 1401
+      - Item: C_Loose_Wave_Twin_BU  # Id: 20369 | ViewID = 1401
         Price: 10
-      - Item: C_Loose_Wave_Twin_White  # Id: 20370 | ViewID = 1402
+      - Item: C_Loose_Wave_Twin_WH  # Id: 20370 | ViewID = 1402
         Price: 10
-      - Item: C_Special_Kafra_Hat  # Id: 20371 | ViewID = 581
-      - Item: C_Ribbon_Hat  # Id: 20372 | ViewID = 956
+      - Item: C_Special_Kapra_Hat  # Id: 20371 | ViewID = 581
+      - Item: C_Hat_Of_Girl  # Id: 20372 | ViewID = 956
         Price: 10
       - Item: C_Watermelon_Hat  # Id: 20373 | ViewID = 690
       - Item: C_Mechanical_Plant_Hat  # Id: 20374 | ViewID = 1069
       - Item: C_Ignis_Cap  # Id: 20375 | ViewID = 803
         Price: 10
-      - Item: C_Memory_of_Lovers  # Id: 20376 | ViewID = 1072
+      - Item: C_Memories_Of_Lovers  # Id: 20376 | ViewID = 1072
         Price: 10
-      - Item: C_Flight_Cap  # Id: 20377 | ViewID = 820
+      - Item: C_Flying_Helmet  # Id: 20377 | ViewID = 820
         Price: 10
-      - Item: C_Skymet  # Id: 20378 | ViewID = 868
+      - Item: C_Sky_Helm  # Id: 20378 | ViewID = 868
         Price: 10
-      - Item: C_Silver_Sniper_Doll  # Id: 20382 | ViewID = 1407
-      - Item: C_Magic_Decoy_Doll  # Id: 20383 | ViewID = 1408
-      - Item: C_Douce_Tiara  # Id: 20384 | ViewID = 1410
+      - Item: C_Silversniper_Doll  # Id: 20382 | ViewID = 1407
+      - Item: C_Magicdecoy_Doll  # Id: 20383 | ViewID = 1408
+      - Item: C_PurpleCrystal_Tiara  # Id: 20384 | ViewID = 1410
         Price: 10
       - Item: C_Victory_Wing_Helm  # Id: 20386 | ViewID = 677
-      - Item: C_Silent_Executor  # Id: 20391 | ViewID = 632
+      - Item: C_Silent_Executer  # Id: 20391 | ViewID = 632
         Price: 10
-      - Item: C_Sniper_Google  # Id: 20392 | ViewID = 625
+      - Item: C_Sniper_Goggle  # Id: 20392 | ViewID = 625
         Price: 5
-      - Item: C_Schmitz_Helm  # Id: 20393 | ViewID = 634
+      - Item: C_Schmidt_Helm  # Id: 20393 | ViewID = 634
         Price: 10
-      - Item: C_Pumpkin_Toque  # Id: 20394 | ViewID = 1411
-      - Item: C_Green_Hat  # Id: 20396 | ViewID = 939
+      - Item: C_Pumpkin_Cock_Hat  # Id: 20394 | ViewID = 1411
+      - Item: C_Woodie_Hat  # Id: 20396 | ViewID = 939
       - Item: C_Jakk  # Id: 20397 | ViewID = 1415
-      - Item: C_Niffleheim_Bunny_Hat  # Id: 20398 | ViewID = 1285
+      - Item: C_Niflheim_Bunny_Hat  # Id: 20398 | ViewID = 1285
       - Item: C_Crow_Tengu_Mask  # Id: 20399 | ViewID = 1287
-      - Item: C_Ichthys_Rosario  # Id: 20400 | ViewID = 1028
+      - Item: C_Holy_Rosario  # Id: 20400 | ViewID = 1028
         Price: 10
-      - Item: C_Angel_Guidance  # Id: 20401 | ViewID = 1188
+      - Item: C_Angel_Spirit_Guides  # Id: 20401 | ViewID = 1188
       - Item: C_Holy_Klobuk  # Id: 20402 | ViewID = 895
-      - Item: C_Dolor_Thanatos  # Id: 20403 | ViewID = 547
+      - Item: C_Dolor_Hat  # Id: 20403 | ViewID = 547
       - Item: C_Eremes_Scarf  # Id: 20405 | ViewID = 1416
         Price: 10
       - Item: C_Commandments_Of_Chain  # Id: 20406 | ViewID = 1417
         Price: 10
       - Item: C_Subject_Aura_Red  # Id: 20407 | ViewID = 1418
-      - Item: C_Requiem_Crown_of_Light_and_Dark  # Id: 20408 | ViewID = 1419
+      - Item: C_Bldy_Light_Dark_Crown  # Id: 20408 | ViewID = 1419
       - Item: C_1Grade_Balloon  # Id: 20416 | ViewID = 1426
       - Item: C_2Grade_Balloon  # Id: 20417 | ViewID = 1427
       - Item: C_3Grade_Balloon  # Id: 20418 | ViewID = 1428
@@ -1488,43 +1488,43 @@ Body:
       - Item: C_13Grade_Balloon  # Id: 20428 | ViewID = 1438
       - Item: C_Piamette_Bowtie  # Id: 20429 | ViewID = 1439
         Price: 10
-      - Item: C_Magician_Headdress  # Id: 20431 | ViewID = 1441
-      - Item: C_Khalitzburg_Knight_Helm  # Id: 20432 | ViewID = 1442
+      - Item: C_Maggi_Head_Dress  # Id: 20431 | ViewID = 1441
+      - Item: C_Khalitzburg_KN_Helm  # Id: 20432 | ViewID = 1442
         Price: 10
       - Item: C_Louise_Red_Hat  # Id: 20433 | ViewID = 1443
         Price: 10
       - Item: C_Camellia_Hair_Pin  # Id: 20435 | ViewID = 1203
-      - Item: C_Angelring_Furhat  # Id: 20436 | ViewID = 953
+      - Item: C_Angeling_KnitCap  # Id: 20436 | ViewID = 953
       - Item: C_Sakura_Hairband  # Id: 20437 | ViewID = 949
         Price: 10
       - Item: C_Abacus_In_Mouth  # Id: 20438 | ViewID = 825
         Price: 10
       - Item: C_Tone_of_Gold  # Id: 20440 | ViewID = 1447
         Price: 10
-      - Item: C_Large_Ribbon_Muffler_Red  # Id: 20441 | ViewID = 1448
-      - Item: C_Red_and_White_Mochiring_Hat  # Id: 20442 | ViewID = 1449
+      - Item: C_L_RibbonMuff_Red  # Id: 20441 | ViewID = 1448
+      - Item: C_RW_Mochiring_Hat  # Id: 20442 | ViewID = 1449
         Price: 10
-      - Item: C_Bunny_Eggshell  # Id: 20446 | ViewID = 1339
+      - Item: C_Rabbit_Ear_Eggshell  # Id: 20446 | ViewID = 1339
         Price: 10
-      - Item: C_Small_Porings_Headband  # Id: 20447 | ViewID = 955
-      - Item: C_White_and_Black_Temptation  # Id: 20449 | ViewID = 1452
+      - Item: C_Small_Poring_Band  # Id: 20447 | ViewID = 955
+      - Item: C_White_Black_Temp  # Id: 20449 | ViewID = 1452
       - Item: C_Gram_Peony  # Id: 20450 | ViewID = 1453
       - Item: C_Sky_of_Memory  # Id: 20451 | ViewID = 1454
-      - Item: C_Crown_of_Strawberry_Prince  # Id: 20452 | ViewID = 1455
+      - Item: C_berry_Prince_Crown  # Id: 20452 | ViewID = 1455
       - Item: C_Republic_Hat  # Id: 20455 | ViewID = 1458
         Price: 10
       - Item: C_Combat_Vestige  # Id: 20456 | ViewID = 1460
         Price: 10
       - Item: C_Wild_Poring_Rider  # Id: 20458 | ViewID = 1422
       - Item: C_Valhalla_Idol  # Id: 20459 | ViewID = 1423
-      - Item: C_Thorny_Hairband  # Id: 20460 | ViewID = 921
-      - Item: C_93_Style_Bloody_Wings  # Id: 20461 | ViewID = 1037
+      - Item: C_Thornbush_Hairband  # Id: 20460 | ViewID = 921
+      - Item: C_93_BloodyWing  # Id: 20461 | ViewID = 1037
         Price: 10
       - Item: C_Cat_Ears_Cape  # Id: 20462 | ViewID = 1464
         Price: 10
       - Item: C_Two_Tone_Beret  # Id: 20463 | ViewID = 1465
         Price: 10
-      - Item: C_Monochrome_Ribbon_Hat  # Id: 20464 | ViewID = 1466
+      - Item: C_Monochrome_RibbonHat  # Id: 20464 | ViewID = 1466
         Price: 10
       - Item: C_Glasses_Without_Lens  # Id: 20465 | ViewID = 1467
         Price: 10
@@ -1533,37 +1533,37 @@ Body:
       - Item: C_Elemental_Crown  # Id: 20467 | ViewID = 1219
       - Item: C_Youinone_Mask  # Id: 20468 | ViewID = 1462
       - Item: C_SweetChocolate_Hat  # Id: 20470 | ViewID = 1469
-      - Item: C_Full_Blossom_Sakura_Hairpin_Blue  # Id: 20490 | ViewID = 1476
+      - Item: C_Full_Bloom_Hp_Blue  # Id: 20490 | ViewID = 1476
         Price: 10
       - Item: C_Laser_of_Eagle  # Id: 20491 | ViewID = 1424
         Price: 10
-      - Item: C_Unidentified_Flying_Poring  # Id: 20492 | ViewID = 1017
+      - Item: C_Whistle  # Id: 20492 | ViewID = 1017
       - Item: C_Black_Shiba_Inu_Hat  # Id: 20496 | ViewID = 894
         Price: 10
       - Item: C_Umbala_Spirit  # Id: 20497 | ViewID = 675
         Price: 10
       - Item: C_Elephant_Hat  # Id: 20498 | ViewID = 215
         Price: 10
-      - Item: C_Cat_Ears_Hat  # Id: 20499 | ViewID = 1479
-      - Item: Invisible_Manteau  # Id: 20506
+      - Item: C_Cat_Ear_Hat  # Id: 20499 | ViewID = 1479
+      - Item: C_Invisible_Manteau  # Id: 20506
         Price: 1
       - Item: C_Poster_Girl_Hat  # Id: 20508 | ViewID = 1446
       - Item: C_Blessings_Of_Soul  # Id: 20522
-      - Item: C_Shining_Angel_Wings  # Id: 20524
+      - Item: C_Shining_Angel_Wing  # Id: 20524
       - Item: C_Digital_Space  # Id: 20535
-      - Item: Costume_Magic_Circle_Rainbow  # Id: 20538
+      - Item: C_Magic_Circle_Rainbow  # Id: 20538
       - Item: C_Ghost_Effect  # Id: 20547
-      - Item: Costume_Popping_Poring_Aura  # Id: 20548
+      - Item: C_Popping_Poring_Aura  # Id: 20548
       - Item: GrimReaper_Protection  # Id: 20798 | ViewID = 1450
       - Item: C_Black_Cat_Hood  # Id: 31028 | ViewID = 1481
       - Item: C_Pig_Nose  # Id: 31029 | ViewID = 1482
         Price: 10
       - Item: C_Tiger_Face  # Id: 31030 | ViewID = 483
         Price: 10
-      - Item: C_Drooping_Pope_Casual  # Id: 31031 | ViewID = 1483
-      - Item: C_Drooping_Luwmin  # Id: 31032 | ViewID = 1484
-      - Item: C_Believers_Mask  # Id: 31033 | ViewID = 1485
-      - Item: C_Pirates_Hood  # Id: 31034 | ViewID = 592
+      - Item: C_Tare_Pope_Casual  # Id: 31031 | ViewID = 1483
+      - Item: C_Tare_Luwmin  # Id: 31032 | ViewID = 1484
+      - Item: C_BelieversCap  # Id: 31033 | ViewID = 1485
+      - Item: C_Pirate_Bandana  # Id: 31034 | ViewID = 592
         Price: 5
       - Item: C_Bankruptcy_Of_Heart  # Id: 31035 | ViewID = 107
         Price: 10
@@ -1571,19 +1571,19 @@ Body:
         Price: 10
       - Item: C_Beret  # Id: 31037 | ViewID = 226
         Price: 5
-      - Item: C_Cheks_Bandana  # Id: 31038 | ViewID = 1174
+      - Item: C_Cheks_Vandana  # Id: 31038 | ViewID = 1174
         Price: 10
-      - Item: C_Crown_of_Old_King_Red  # Id: 31039 | ViewID = 1491
+      - Item: C_Kings_Crown  # Id: 31039 | ViewID = 1491
         Price: 10
       - Item: C_Magical_Feather  # Id: 31040 | ViewID = 1279
         Price: 10
       - Item: C_Cat_Lace_Hairband  # Id: 31041 | ViewID = 816
         Price: 10
-      - Item: C_Survival_Circlet  # Id: 31042 | ViewID = 1220
+      - Item: C_Survive_Circlet  # Id: 31042 | ViewID = 1220
         Price: 10
       - Item: C_Ribbon_White  # Id: 31043 | ViewID = 248
         Price: 10
-      - Item: C_Drooping_Kitty_Pink  # Id: 31044 | ViewID = 276
+      - Item: C_Pink_Drooping_Kitty  # Id: 31044 | ViewID = 276
         Price: 10
       - Item: C_Blue_Rear_Ribbon  # Id: 31045 | ViewID = 1492
         Price: 10
@@ -1591,20 +1591,20 @@ Body:
         Price: 10
       - Item: C_First_Love_Cheek  # Id: 31047 | ViewID = 1494
         Price: 5
-      - Item: C_White_Lily_Black_Ribbon  # Id: 31048 | ViewID = 1495
+      - Item: C_White_Lily_Balck  # Id: 31048 | ViewID = 1495
         Price: 10
-      - Item: C_Marin_Hat  # Id: 31049 | ViewID = 948
+      - Item: C_Marin_Crown  # Id: 31049 | ViewID = 948
         Price: 10
-      - Item: C_Golden_Poring_Hat  # Id: 31050 | ViewID = 1236
-      - Item: C_Poring_Sun_Visor  # Id: 31051 | ViewID = 1496
+      - Item: C_Flower_Poring_Hat  # Id: 31050 | ViewID = 1236
+      - Item: C_HappySummer_SunVisor  # Id: 31051 | ViewID = 1496
         Price: 10
       - Item: C_Alchemist_Mask  # Id: 31052 | ViewID = 1497
         Price: 10
-      - Item: C_Drooping_Eddga  # Id: 31053 | ViewID = 495
+      - Item: C_King_Tiger_Doll_Hat  # Id: 31053 | ViewID = 495
       - Item: C_Sting_Hat  # Id: 31054 | ViewID = 504
       - Item: C_Poring_Soap_Pipe  # Id: 31055 | ViewID = 1499
         Price: 10
-      - Item: C_Eremes_Guiles_Scarf_Black  # Id: 31057 | ViewID = 1501
+      - Item: C_Eremes_Scarf_Black  # Id: 31057 | ViewID = 1501
         Price: 10
       - Item: C_Gelato_Hat  # Id: 31058 | ViewID = 777
         Price: 10
@@ -1612,65 +1612,65 @@ Body:
         Price: 10
       - Item: C_Starfish_Headband  # Id: 31060 | ViewID = 793
         Price: 10
-      - Item: C_Nipper_Hairpin  # Id: 31061 | ViewID = 470
+      - Item: C_Forceps_Hairpin  # Id: 31061 | ViewID = 470
         Price: 10
       - Item: C_Eleanor_Wig  # Id: 31062 | ViewID = 1502
-      - Item: C_Hair_Bun_Blue  # Id: 31063 | ViewID = 1503
+      - Item: C_Hair_Bun_BU  # Id: 31063 | ViewID = 1503
         Price: 10
-      - Item: C_Hair_Bun_Red  # Id: 31064 | ViewID = 1504
+      - Item: C_Hair_Bun_RD  # Id: 31064 | ViewID = 1504
         Price: 10
-      - Item: C_Hair_Bun_Yellow  # Id: 31065 | ViewID = 1505
+      - Item: C_Hair_Bun_YL  # Id: 31065 | ViewID = 1505
         Price: 10
-      - Item: C_Hair_Bun_Green  # Id: 31066 | ViewID = 1506
+      - Item: C_Hair_Bun_GN  # Id: 31066 | ViewID = 1506
         Price: 10
-      - Item: C_Hair_Bun_Black  # Id: 31067 | ViewID = 1507
+      - Item: C_Hair_Bun_BL  # Id: 31067 | ViewID = 1507
         Price: 10
-      - Item: C_Hair_Bun_White  # Id: 31068 | ViewID = 1508
+      - Item: C_Hair_Bun_WH  # Id: 31068 | ViewID = 1508
         Price: 10
-      - Item: C_Hair_Bun_Crimson  # Id: 31069 | ViewID = 1509
+      - Item: C_Hair_Bun_OM  # Id: 31069 | ViewID = 1509
         Price: 10
-      - Item: C_Hair_Bun_Purple  # Id: 31070 | ViewID = 1510
+      - Item: C_Hair_Bun_PP  # Id: 31070 | ViewID = 1510
         Price: 10
-      - Item: C_Roll_Twin_Blue  # Id: 31071 | ViewID = 1511
+      - Item: C_Roll_Twin_BU  # Id: 31071 | ViewID = 1511
         Price: 10
-      - Item: C_Roll_Twin_Red  # Id: 31072 | ViewID = 1512
+      - Item: C_Roll_Twin_RD  # Id: 31072 | ViewID = 1512
         Price: 10
-      - Item: C_Roll_Twin_Yellow  # Id: 31073 | ViewID = 1513
+      - Item: C_Roll_Twin_YL  # Id: 31073 | ViewID = 1513
         Price: 10
-      - Item: C_Roll_Twin_Green  # Id: 31074 | ViewID = 1514
+      - Item: C_Roll_Twin_GN  # Id: 31074 | ViewID = 1514
         Price: 10
-      - Item: C_Roll_Twin_Black  # Id: 31075 | ViewID = 1515
+      - Item: C_Roll_Twin_BL  # Id: 31075 | ViewID = 1515
         Price: 10
-      - Item: C_Roll_Twin_White  # Id: 31076 | ViewID = 1516
+      - Item: C_Roll_Twin_WH  # Id: 31076 | ViewID = 1516
         Price: 10
-      - Item: C_Roll_Twin_Crimson  # Id: 31077 | ViewID = 1517
+      - Item: C_Roll_Twin_OM  # Id: 31077 | ViewID = 1517
         Price: 10
-      - Item: C_Roll_Twin_Purple  # Id: 31078 | ViewID = 1518
+      - Item: C_Roll_Twin_PP  # Id: 31078 | ViewID = 1518
         Price: 10
-      - Item: C_Long_Pony_Blue  # Id: 31079 | ViewID = 1519
+      - Item: C_Long_Pony_BU  # Id: 31079 | ViewID = 1519
         Price: 10
-      - Item: C_Long_Pony_Red  # Id: 31080 | ViewID = 1520
+      - Item: C_Long_Pony_RD  # Id: 31080 | ViewID = 1520
         Price: 10
-      - Item: C_Long_Pony_Yellow  # Id: 31081 | ViewID = 1521
+      - Item: C_Long_Pony_YL  # Id: 31081 | ViewID = 1521
         Price: 10
-      - Item: C_Long_Pony_Green  # Id: 31082 | ViewID = 1522
+      - Item: C_Long_Pony_GN  # Id: 31082 | ViewID = 1522
         Price: 10
-      - Item: C_Long_Pony_Black  # Id: 31083 | ViewID = 1523
+      - Item: C_Long_Pony_BL  # Id: 31083 | ViewID = 1523
         Price: 10
-      - Item: C_Long_Pony_White  # Id: 31084 | ViewID = 1524
+      - Item: C_Long_Pony_WH  # Id: 31084 | ViewID = 1524
         Price: 10
-      - Item: C_Long_Pony_Crimson  # Id: 31085 | ViewID = 1525
+      - Item: C_Long_Pony_OM  # Id: 31085 | ViewID = 1525
         Price: 10
-      - Item: C_Long_Pony_Purple  # Id: 31086 | ViewID = 1526
+      - Item: C_Long_Pony_PP  # Id: 31086 | ViewID = 1526
         Price: 10
       - Item: C_Dwarf_Beard  # Id: 31087 | ViewID = 1349
         Price: 10
       - Item: C_Mad_Hatter  # Id: 31088 | ViewID = 1421
         Price: 10
-      - Item: C_Exploding_Crimson_Flame  # Id: 31089 | ViewID = 1500
-      - Item: C_Angelring_Hat  # Id: 31090 | ViewID = 348
-      - Item: C_Rabbit_Ribbon_Hat  # Id: 31092 | ViewID = 845
-      - Item: C_Under_Lamp  # Id: 31093 | ViewID = 1531
+      - Item: C_Exploding_Wave_Sca  # Id: 31089 | ViewID = 1500
+      - Item: C_Angeling_Wanna_Fly  # Id: 31090 | ViewID = 348
+      - Item: C_Rabbit_Ribbon  # Id: 31092 | ViewID = 845
+      - Item: C_Underlamp  # Id: 31093 | ViewID = 1531
       - Item: C_Dice_Hat  # Id: 31094 | ViewID = 494
       - Item: C_JP_EV01  # Id: 31095 | ViewID = 1532
       - Item: C_JP_EV02  # Id: 31096 | ViewID = 1533
@@ -1681,16 +1681,16 @@ Body:
       - Item: C_JP_EV07  # Id: 31101 | ViewID = 1538
       - Item: C_JP_EV08  # Id: 31102 | ViewID = 1539
       - Item: C_JP_EV09  # Id: 31103 | ViewID = 1540
-      - Item: C_Taini_Hat  # Id: 31104 | ViewID = 722
-      - Item: C_RO_Celebration_Hat  # Id: 31105 | ViewID = 1541
-      - Item: C_Doctor_Headband  # Id: 31113 | ViewID = 60
+      - Item: C_JP_EV10  # Id: 31104 | ViewID = 722
+      - Item: C_RoCelebrationHat  # Id: 31105 | ViewID = 1541
+      - Item: C_Doctor_Cap  # Id: 31113 | ViewID = 60
         Price: 5
-      - Item: C_Theater_Prop  # Id: 31114 | ViewID = 80
+      - Item: C_Pretend_Murdered  # Id: 31114 | ViewID = 80
         Price: 5
       - Item: C_Hoplite_Helmet  # Id: 31117 | ViewID = 660
         Price: 10
       - Item: C_Assassin_Skull_Mask  # Id: 31118 | ViewID = 984
-      - Item: C_Blue_Magicianhat  # Id: 31119 | ViewID = 285
+      - Item: C_Blue_Wizardry_Hat  # Id: 31119 | ViewID = 285
         Price: 10
       - Item: C_Vampire_Familiar  # Id: 31120 | ViewID = 1548
       - Item: C_Stall_Of_Bat  # Id: 31121 | ViewID = 1549
@@ -1702,38 +1702,38 @@ Body:
         Price: 10
       - Item: C_QueenAnzRevenge  # Id: 31125 | ViewID = 1360
       - Item: C_Nestea_Hat  # Id: 31126 | ViewID = 756
-      - Item: C_Flag_Cap  # Id: 31127 | ViewID = 482
+      - Item: C_Taiwan_Flag_Hat  # Id: 31127 | ViewID = 482
         Price: 10
       - Item: C_Bride_Mask  # Id: 31128 | ViewID = 223
-      - Item: C_Munchs_Scream  # Id: 31129 | ViewID = 75
+      - Item: C_Mr_Scream  # Id: 31129 | ViewID = 75
         Price: 10
-      - Item: C_Indian_Hairband  # Id: 31130 | ViewID = 96
+      - Item: C_Indian_Hair_Piece  # Id: 31130 | ViewID = 96
         Price: 5
-      - Item: C_Monk_Hat  # Id: 31131 | ViewID = 35
+      - Item: C_Holy_Bonnet  # Id: 31131 | ViewID = 35
         Price: 5
       - Item: C_Christmas_Wreath  # Id: 31132 | ViewID = 1554
       - Item: C_Gambler_Seal  # Id: 31133 | ViewID = 1202
         Price: 10
-      - Item: C_Happy_Parrot  # Id: 31134 | ViewID = 1116
+      - Item: C_Chatty_Parrot  # Id: 31134 | ViewID = 1116
         Price: 10
       - Item: C_Clock_Casket  # Id: 31136 | ViewID = 1555
         Price: 10
       - Item: C_Blue_Rose_Ornament  # Id: 31137 | ViewID = 1556
         Price: 10
-      - Item: C_Piamette_Red_Hood  # Id: 31138 | ViewID = 1557
+      - Item: C_Piamette_Hood_Red  # Id: 31138 | ViewID = 1557
       - Item: C_White_Rabbit_Ear  # Id: 31139 | ViewID = 1558
         Price: 10
-      - Item: C_Cowboy_Hat_  # Id: 31140 | ViewID = 1569
+      - Item: C_Cowboy_Hat_B  # Id: 31140 | ViewID = 1569
         Price: 10
-      - Item: C_Rose_Corsage_  # Id: 31141 | ViewID = 1570
+      - Item: C_Cactus_Corsage  # Id: 31141 | ViewID = 1570
         Price: 10
       - Item: C_Indi_Feather_Band  # Id: 31144 | ViewID = 809
         Price: 10
-      - Item: C_AliceFriesinger_Hat_69  # Id: 31145 | ViewID = 1249
+      - Item: C_AliceFriesinger_Hat69  # Id: 31145 | ViewID = 1249
       - Item: C_KarduiEar  # Id: 31146 | ViewID = 1357
         Price: 10
       - Item: C_Tare_Domovoi  # Id: 31147 | ViewID = 781
-      - Item: C_Tare_W_Doll  # Id: 31148 | ViewID = 359
+      - Item: C_Debril_Doll_Hat  # Id: 31148 | ViewID = 359
       - Item: C_Nydhog_Wig  # Id: 31149 | ViewID = 1563
       - Item: C_Shalosh_Head_Dress  # Id: 31150 | ViewID = 1564
         Price: 10
@@ -1751,35 +1751,35 @@ Body:
         Price: 10
       - Item: C_Shaving_Foam  # Id: 31162 | ViewID = 1129
         Price: 10
-      - Item: C_Goat_Hat  # Id: 31163 | ViewID = 205
+      - Item: C_Sheep_Hat  # Id: 31163 | ViewID = 205
         Price: 5
-      - Item: C_Brown_Stole  # Id: 31164 | ViewID = 1572
+      - Item: C_Brown_Stall  # Id: 31164 | ViewID = 1572
         Price: 10
       - Item: C_Piggyback  # Id: 31165 | ViewID = 1574
       - Item: C_Teddy_Bear_Hood  # Id: 31166 | ViewID = 1571
-      - Item: C_Lunatic_Hanging_Ear_BL  # Id: 31167 | ViewID = 1575
+      - Item: C_Lunatic_Ear_Black  # Id: 31167 | ViewID = 1575
         Price: 10
-      - Item: C_Mouton_Life_B  # Id: 31168 | ViewID = 1573
+      - Item: C_Mouton_Life_BL  # Id: 31168 | ViewID = 1573
         Price: 10
       - Item: C_Hat_Of_Outlaw  # Id: 31169 | ViewID = 486
         Price: 10
-      - Item: C_Wind_Wings  # Id: 31170 | ViewID = 493
+      - Item: C_Power_Of_Thor  # Id: 31170 | ViewID = 493
         Price: 10
-      - Item: C_Oyster_Parakeet  # Id: 31173 | ViewID = 419
-      - Item: C_Suspicious_Bread_Bag  # Id: 31174 | ViewID = 429
+      - Item: C_Crown_Parrot  # Id: 31173 | ViewID = 419
+      - Item: C_Weird_Bread_Bag  # Id: 31174 | ViewID = 429
       - Item: C_Strawberry_Hat  # Id: 31175 | ViewID = 755
       - Item: C_Looking  # Id: 31176 | ViewID = 1577
       - Item: C_Tail_Hat  # Id: 31177 | ViewID = 1578
-      - Item: C_Fire_Muffler  # Id: 31178 | ViewID = 1579
+      - Item: C_Flame_Muffler  # Id: 31178 | ViewID = 1579
       - Item: C_Wolf_Masquerade  # Id: 31179 | ViewID = 1580
-      - Item: C_King_Sura_Headband  # Id: 31180 | ViewID = 1581
+      - Item: C_Shura_King_Pledge  # Id: 31180 | ViewID = 1581
       - Item: C_Necklace_Rosary  # Id: 31181 | ViewID = 1471
         Price: 10
       - Item: C_Side_Cap  # Id: 31182 | ViewID = 529
         Price: 10
       - Item: C_Fallen_Angel_Blessing  # Id: 31183 | ViewID = 1250
         Price: 10
-      - Item: C_Hawkeye  # Id: 31184 | ViewID = 609
+      - Item: C_Hawkeyes  # Id: 31184 | ViewID = 609
         Price: 10
       - Item: C_Engineer_Cap  # Id: 31185 | ViewID = 608
         Price: 10
@@ -1787,8 +1787,8 @@ Body:
       - Item: C_Mono_Gothic_Bonnet  # Id: 31188 | ViewID = 1584
       - Item: C_Cat_Ears_Cape_Red  # Id: 31189 | ViewID = 1591
       - Item: C_Angel_Mini_Silk_Hat_B  # Id: 31190 | ViewID = 1586
-      - Item: C_Whikebain_Ears_Gold  # Id: 31191 | ViewID = 1588
-      - Item: C_Bluecat_Ear  # Id: 31192 | ViewID = 1589
+      - Item: C_Whikebain_Ears_TW  # Id: 31191 | ViewID = 1588
+      - Item: C_Baby_Cat_Ears_TW  # Id: 31192 | ViewID = 1589
       - Item: C_Tare_Ahat  # Id: 31193 | ViewID = 1590
       - Item: C_Spinning_Propeller  # Id: 31194 | ViewID = 270
         Price: 10
@@ -1796,15 +1796,15 @@ Body:
       - Item: C_JP_EV12  # Id: 31196 | ViewID = 1596
       - Item: C_Egg_Crispinette  # Id: 31197 | ViewID = 1598
         Price: 10
-      - Item: C_Octopus_Hat  # Id: 31198 | ViewID = 538
-      - Item: C_Weird_Beard  # Id: 31199 | ViewID = 21
+      - Item: C_Octopus_Hat_J  # Id: 31198 | ViewID = 538
+      - Item: C_Weird_Goatee  # Id: 31199 | ViewID = 21
         Price: 10
       - Item: C_Wrapping_Ribbon  # Id: 31200 | ViewID = 1599
       - Item: C_Royal_Rabbit_Crown  # Id: 31201 | ViewID = 1600
       - Item: C_Dog_Officer  # Id: 31202 | ViewID = 1601
       - Item: C_Charcoal_Stove  # Id: 31203 | ViewID = 1602
-      - Item: C_Drooping_White_Cat  # Id: 31204 | ViewID = 378
-      - Item: C_Large_Orc_Hero_Helm  # Id: 31205 | ViewID = 381
+      - Item: C_Drooping_White_Kitty  # Id: 31204 | ViewID = 378
+      - Item: C_L_Orc_Hero_Helm  # Id: 31205 | ViewID = 381
       - Item: C_Dokkebi_Mask  # Id: 31207 | ViewID = 689
       - Item: C_Straight_Long_YL  # Id: 31208 | ViewID = 1603
         Price: 10
@@ -1859,65 +1859,65 @@ Body:
       - Item: C_Long_Twin_PP  # Id: 31233 | ViewID = 1628
         Price: 10
       - Item: C_Hippo_Hat  # Id: 31247 | ViewID = 859
-      - Item: C_Isabella_Red_Ears  # Id: 31248 | ViewID = 1030
+      - Item: C_Isabella_Red_Ear  # Id: 31248 | ViewID = 1030
       - Item: C_Rabbit_Hopping  # Id: 31249 | ViewID = 1635
       - Item: C_Wonderful_Beast_Ear  # Id: 31250 | ViewID = 1636
         Price: 10
       - Item: C_Cat_Mouth  # Id: 31251 | ViewID = 1637
         Price: 10
       - Item: C_Cat_Ear_Hat_White  # Id: 31252 | ViewID = 1638
-      - Item: C_Rinzu_Helmet  # Id: 31253 | ViewID = 548
-      - Item: C_Red_Hare_Hat  # Id: 31254 | ViewID = 1631
+      - Item: C_Bright_Fury  # Id: 31253 | ViewID = 548
+      - Item: C_Horse_King_Red  # Id: 31254 | ViewID = 1631
       - Item: C_Observer_J  # Id: 31260 | ViewID = 1639
         Price: 10
       - Item: C_Soda_in_Mouth  # Id: 31261 | ViewID = 1643
         Price: 10
-      - Item: C_Disposable_Popcorn_Hat  # Id: 31263 | ViewID = 415
-      - Item: C_Angels_Feather_Cap  # Id: 31290 | ViewID = 929
-      - Item: C_Devils_Feather_Cap  # Id: 31291 | ViewID = 930
+      - Item: C_Disposable_Popcorn  # Id: 31263 | ViewID = 415
+      - Item: C_Adv_Ang_SchCap  # Id: 31290 | ViewID = 929
+      - Item: C_Adv_Dev_SchCap  # Id: 31291 | ViewID = 930
       - Item: C_Strawberry_in_Mouth  # Id: 31296 | ViewID = 861
         Price: 10
-      - Item: C_Fruit_of_Love  # Id: 31297 | ViewID = 140
+      - Item: C_Love_Berry  # Id: 31297 | ViewID = 140
         Price: 10
-      - Item: C_Sepia_Parade_Hat  # Id: 31298 | ViewID = 682
+      - Item: C_Para_Team_Hat2  # Id: 31298 | ViewID = 682
         Price: 10
       - Item: C_Blinking_Eyes  # Id: 31301 | ViewID = 1658
         Price: 10
       - Item: C_Black_Magenta_Ribbon  # Id: 31302 | ViewID = 1659
         Price: 10
-      - Item: C_Violet_Macaw  # Id: 31307 | ViewID = 656
+      - Item: C_Blue_Arara_Hat  # Id: 31307 | ViewID = 656
       - Item: C_Protect_Feathers  # Id: 31308 | ViewID = 1232
         Price: 10
-      - Item: C_Pure_White_Marching_Hat  # Id: 31309 | ViewID = 1470
-      - Item: C_666_Black_Elven_Ears  # Id: 31310 | ViewID = 498
+      - Item: C_PW_Marching_Hat  # Id: 31309 | ViewID = 1470
+      - Item: C_666_DevilEar  # Id: 31310 | ViewID = 498
         Price: 10
-      - Item: C_Dolor_Thanatos_Mask  # Id: 31311 | ViewID = 666
+      - Item: C_Tha_Maero_Mask_J  # Id: 31311 | ViewID = 666
       - Item: C_Hades_Helm  # Id: 31312 | ViewID = 523
       - Item: C_FallenAngelWingEar  # Id: 31313 | ViewID = 1662
       - Item: C_Ghost_Holiday  # Id: 31314 | ViewID = 1663
       - Item: C_Stall_Of_Angel  # Id: 31315 | ViewID = 1664
-      - Item: C_C_FlutterButterfly_BL  # Id: 31316 | ViewID = 1665
+      - Item: C_FlutterButterfly_BL  # Id: 31316 | ViewID = 1665
       - Item: C_Gerhard_Von_Devi  # Id: 31318 | ViewID = 1092
       - Item: C_Shining_Sunflower  # Id: 31321 | ViewID = 681
       - Item: C_Candy_Hat  # Id: 31322 | ViewID = 853
-      - Item: C_Yellow_Hunting_Cap  # Id: 31323 | ViewID = 484
-      - Item: C_Queen_Scarabas_Helmet  # Id: 31325 | ViewID = 1231
-      - Item: C_Rolf_Von_Ziege_666_II  # Id: 31326 | ViewID = 946
-      - Item: C_Wood_Goblins_Nose  # Id: 31327 | ViewID = 737
-      - Item: C_Faceworm_Eggshell  # Id: 31328 | ViewID = 1356
+      - Item: C_Love_Daddy  # Id: 31323 | ViewID = 484
+      - Item: C_Q_Scaraba_Crown  # Id: 31325 | ViewID = 1231
+      - Item: C_Rolf_Von_Gigue_666  # Id: 31326 | ViewID = 946
+      - Item: C_Stretched_Nose_M  # Id: 31327 | ViewID = 737
+      - Item: C_Faceworm_Egg_Shell  # Id: 31328 | ViewID = 1356
       - Item: C_Alice_Wig  # Id: 31329 | ViewID = 1673
       - Item: C_Fallen_Angel_Valletta  # Id: 31330 | ViewID = 1674
       - Item: C_Chung_E_Shinyon_Cap  # Id: 31331 | ViewID = 1675
-      - Item: C_Khalitzburg_KN_Helm_BL  # Id: 31332 | ViewID = 1676
+      - Item: C_Khalitzburg_Helm_BL  # Id: 31332 | ViewID = 1676
       - Item: C_Harvest_Festa_Hat  # Id: 31368 | ViewID = 1677
-      - Item: C_Crown_of_Ancient_king  # Id: 31373 | ViewID = 1412
+      - Item: C_Kings_Crown_  # Id: 31373 | ViewID = 1412
       - Item: C_Explosion_gum  # Id: 31374 | ViewID = 1414
         Price: 10
-      - Item: C_Mystic_Eye  # Id: 31375 | ViewID = 1490
+      - Item: C_Demons_Eye  # Id: 31375 | ViewID = 1490
         Price: 10
-      - Item: C_Catharina_Von_Brad_60th  # Id: 31378 | ViewID = 1527
+      - Item: C_CatharinaPawnBrad60  # Id: 31378 | ViewID = 1527
       - Item: C_Drama_Clockwork  # Id: 31379 | ViewID = 1335
-      - Item: C_Crow  # Id: 31380 | ViewID = 1035
+      - Item: C_Gossip_Raven  # Id: 31380 | ViewID = 1035
       - Item: C_Diabolic_Lapel  # Id: 31381 | ViewID = 1681
         Price: 10
       - Item: C_Cat_Ears_Punkish  # Id: 31382 | ViewID = 1682
@@ -1925,24 +1925,24 @@ Body:
       - Item: C_False_Ears  # Id: 31384 | ViewID = 1684
         Price: 10
       - Item: C_Gothic_Pumpkin_Head  # Id: 31385 | ViewID = 1685
-      - Item: C_Survive_Orb  # Id: 31386 | ViewID = 1488
+      - Item: C_SurviveOrb  # Id: 31386 | ViewID = 1488
       - Item: C_Jjakk  # Id: 31387 | ViewID = 1687
       - Item: C_White_Bird_Rose  # Id: 31389 | ViewID = 1688
       - Item: C_Let_It_Snow  # Id: 31390 | ViewID = 1690
-      - Item: C_Floating_Stone_of_Sage  # Id: 31391 | ViewID = 1230
+      - Item: C_Floating_Stone_Of_Int  # Id: 31391 | ViewID = 1230
       - Item: C_Radio_Antenna  # Id: 31392 | ViewID = 347
       - Item: C_Vajra  # Id: 31393 | ViewID = 983
         Price: 10
-      - Item: C_Magician_White_Hat  # Id: 31394 | ViewID = 283
+      - Item: C_White_Wizardry_Hat  # Id: 31394 | ViewID = 283
       - Item: C_Book_Of_Magic  # Id: 31395 | ViewID = 1691
       - Item: C_Sorcerer_Hood  # Id: 31396 | ViewID = 1692
-      - Item: C_Sitting_Pope  # Id: 31397 | ViewID = 1553
+      - Item: C_Pope_Sitting_Head  # Id: 31397 | ViewID = 1553
       - Item: C_Blinking_Thin_Eyes  # Id: 31398 | ViewID = 1693
         Price: 10
       - Item: C_Darkness_Veil  # Id: 31399 | ViewID = 1694
       - Item: C_Ribbon  # Id: 31400 | ViewID = 17
         Price: 5
-      - Item: C_Nuns_Veil  # Id: 31401 | ViewID = 176
+      - Item: C_Blue_Coif  # Id: 31401 | ViewID = 176
         Price: 5
       - Item: C_Idun_Green_Apple  # Id: 31402 | ViewID = 1698
         Price: 10
@@ -1953,7 +1953,7 @@ Body:
       - Item: C_Alice_Wig_PK  # Id: 31407 | ViewID = 1703
       - Item: C_Barrel_Helm  # Id: 31409 | ViewID = 1498
         Price: 10
-      - Item: C_GodsHelm  # Id: 31410 | ViewID = 1678
+      - Item: C_Gods_Helm  # Id: 31410 | ViewID = 1678
         Price: 10
       - Item: C_Leo_Diadem  # Id: 31411 | ViewID = 566
         Price: 10
@@ -1963,25 +1963,25 @@ Body:
         Price: 10
       - Item: C_Cancer_Diadem  # Id: 31414 | ViewID = 560
         Price: 10
-      - Item: C_Wanderers_Sakkat  # Id: 31415 | ViewID = 558
+      - Item: C_Wanderer_Sakkat  # Id: 31415 | ViewID = 558
         Price: 10
-      - Item: C_Rice_Ball_Hat  # Id: 31417 | ViewID = 556
+      - Item: C_Onigiri_Hat  # Id: 31417 | ViewID = 556
         Price: 10
-      - Item: C_Green_Onion_in_Mouth  # Id: 31418 | ViewID = 824
+      - Item: C_Leek_In_Mouth  # Id: 31418 | ViewID = 824
         Price: 10
-      - Item: C_Floating_Ice  # Id: 31432 | ViewID = 1562
-      - Item: C_Celestial_Circle  # Id: 31433 | ViewID = 1073
-      - Item: C_Ghost_Magicians_Knit_Hat  # Id: 31435 | ViewID = 854
-      - Item: C_Lazy_Cat  # Id: 31436 | ViewID = 274
+      - Item: C_Luwmin_Ice  # Id: 31432 | ViewID = 1562
+      - Item: C_Astro_Circle  # Id: 31433 | ViewID = 1073
+      - Item: C_Magician_Knithat  # Id: 31435 | ViewID = 854
+      - Item: C_White_Drooping_Kitty  # Id: 31436 | ViewID = 274
       - Item: C_Fluffy_Angel_Cape  # Id: 31438 | ViewID = 1706
         Price: 10
       - Item: C_Fluffy_Heart_Earmuffs  # Id: 31439 | ViewID = 1707
         Price: 10
-      - Item: C_Snow_Bear_Hood  # Id: 31440 | ViewID = 1708
+      - Item: C_Snow_Bear_Food  # Id: 31440 | ViewID = 1708
       - Item: C_Penguin_Cap_BU  # Id: 31441 | ViewID = 1709
       - Item: C_Toy_Syringe  # Id: 31446 | ViewID = 842
         Price: 10
-      - Item: C_Stings_Silk_Ribbon  # Id: 31448 | ViewID = 1457
+      - Item: C_Sting_Silk_Ribbon  # Id: 31448 | ViewID = 1457
         Price: 10
       - Item: C_Blue_Rose_Eyepatch  # Id: 31449 | ViewID = 1712
         Price: 10
@@ -1992,14 +1992,14 @@ Body:
         Price: 10
       - Item: C_Blessing_Sky_Lantern  # Id: 31460 | ViewID = 1720
       - Item: C_Flying_Drone  # Id: 31463 | ViewID = 1561
-      - Item: C_Bloom_Afro  # Id: 31464 | ViewID = 837
-      - Item: C_Robin_Egg_Minihat  # Id: 31465 | ViewID = 1722
-      - Item: C_Holy_Eggshell  # Id: 31466 | ViewID = 537
-      - Item: C_Evil_Eggshell  # Id: 31467 | ViewID = 999
+      - Item: C_Mike_Hat  # Id: 31464 | ViewID = 837
+      - Item: C_Egg_Minihat  # Id: 31465 | ViewID = 1722
+      - Item: C_Holy_Egg_Hat  # Id: 31466 | ViewID = 537
+      - Item: C_Mimic_Egg_Shell  # Id: 31467 | ViewID = 999
       - Item: C_Stripe_Hat  # Id: 31468 | ViewID = 1728
-      - Item: C_Scroll_of_Tengu  # Id: 31470 | ViewID = 1445
+      - Item: C_Tengu_Scroll  # Id: 31470 | ViewID = 1445
         Price: 10
-      - Item: C_Celestial_Flower  # Id: 31471 | ViewID = 438
+      - Item: C_CelestialWoman_Flower  # Id: 31471 | ViewID = 438
         Price: 10
       - Item: C_Fairy_Feathers  # Id: 31472 | ViewID = 1723
         Price: 10
@@ -2009,14 +2009,14 @@ Body:
       - Item: C_Black_Fox_Ear_Ribbon  # Id: 31475 | ViewID = 1726
       - Item: C_Cherry_Blossom_Hat_YL  # Id: 31476 | ViewID = 1727
         Price: 10
-      - Item: C_Group_of_Stars  # Id: 31479 | ViewID = 1729
-      - Item: C_TriColor_CatCup  # Id: 31481 | ViewID = 1731
+      - Item: C_ManyStars_TW  # Id: 31479 | ViewID = 1729
+      - Item: C_CatCoffeeCup_TW  # Id: 31481 | ViewID = 1731
       - Item: C_Divers_Goggles  # Id: 31486 | ViewID = 10
         Price: 10
       - Item: C_Eye_Bandage  # Id: 31487 | ViewID = 13
         Price: 10
       - Item: C_MVP  # Id: 31488 | ViewID = 1738
-      - Item: C_Bouquet_Cap  # Id: 31489 | ViewID = 1739
+      - Item: C_Bouquet_Hat  # Id: 31489 | ViewID = 1739
       - Item: C_Poring_Muffler  # Id: 31490 | ViewID = 1740
       - Item: C_Orange_Tabby_Cat  # Id: 31491 | ViewID = 1741
       - Item: C_Cat_Ears_Cape_Brown  # Id: 31492 | ViewID = 1742
@@ -2024,48 +2024,48 @@ Body:
       - Item: C_Volume_Low_Twin_WH  # Id: 31493 | ViewID = 1743
       - Item: C_Yggdrasil_Crown  # Id: 31496 | ViewID = 746
       - Item: C_Elephangel_TH  # Id: 31498 | ViewID = 1745
-      - Item: C_Large_Hungry_Fish  # Id: 31504 | ViewID = 844
+      - Item: C_Starving_Fish_Hat  # Id: 31504 | ViewID = 844
       - Item: C_Falcon_Mask  # Id: 31505 | ViewID = 782
-      - Item: C_Cat_Ear_Bandana  # Id: 31506 | ViewID = 1587
-      - Item: C_Drooping_Cat_Yellow  # Id: 31507 | ViewID = 278
-      - Item: C_Isabella_Blue_Ears  # Id: 31508 | ViewID = 1032
+      - Item: C_Malangdo_Pirate  # Id: 31506 | ViewID = 1587
+      - Item: C_Yellow_Drooping_Kitty  # Id: 31507 | ViewID = 278
+      - Item: C_Isabella_Blue_Ear  # Id: 31508 | ViewID = 1032
       - Item: C_Fawn_Ear  # Id: 31509 | ViewID = 1751
-      - Item: C_ShortHair_CatEar  # Id: 31510 | ViewID = 1752
-      - Item: C_LongHair_CatEar  # Id: 31511 | ViewID = 1753
-      - Item: C_Black_Rabbit_Ears  # Id: 31513 | ViewID = 1755
+      - Item: C_Cat_Ear_Short  # Id: 31510 | ViewID = 1752
+      - Item: C_Cat_Ear_Long  # Id: 31511 | ViewID = 1753
+      - Item: C_Rabbit_Hopping_BL  # Id: 31513 | ViewID = 1755
       - Item: C_Mini_Melon  # Id: 31516 | ViewID = 1758
-      - Item: C_Popping_Popcorn_Hat  # Id: 31518 | ViewID = 1763
-      - Item: C_Noodles_Hat  # Id: 31519 | ViewID = 1764
-      - Item: C_Yuzu_Helmet  # Id: 31521 | ViewID = 791
-      - Item: C_Orange_Helmet  # Id: 31522 | ViewID = 841
-      - Item: C_Pomelo_Helmet  # Id: 31523 | ViewID = 924
+      - Item: C_Pop_Popcorn_Hat  # Id: 31518 | ViewID = 1763
+      - Item: C_Slurp_Slurp_Hat  # Id: 31519 | ViewID = 1764
+      - Item: C_Citron_Hat  # Id: 31521 | ViewID = 791
+      - Item: C_Orange_Hat  # Id: 31522 | ViewID = 841
+      - Item: C_Yellow_Yuzu_Hat  # Id: 31523 | ViewID = 924
       - Item: C_Shaman_Hat  # Id: 31526 | ViewID = 596
-      - Item: C_Radiant_Rainbow_Wings  # Id: 31527 | ViewID = 1186
-      - Item: C_Star_Dust_Hairband  # Id: 31528 | ViewID = 831
+      - Item: C_14_RainbowWing  # Id: 31527 | ViewID = 1186
+      - Item: C_Stardust_Hairband  # Id: 31528 | ViewID = 831
       - Item: C_Happy_Rabbit_Ribbon  # Id: 31529 | ViewID = 1769
       - Item: C_Lovely_Heart_Cap  # Id: 31531 | ViewID = 1770
       - Item: C_Warm_Cat_Muffler_BL  # Id: 31533 | ViewID = 1771
-      - Item: C_GeminiS58_Eyes_Red  # Id: 31540 | ViewID = 1654
+      - Item: C_Gemini_RedEyes  # Id: 31540 | ViewID = 1654
       - Item: C_Drosera_Hairpin  # Id: 31541 | ViewID = 850
-      - Item: C_Clay_Poring_Jar  # Id: 31542 | ViewID = 1634
-      - Item: C_Siorava_Hat  # Id: 31543 | ViewID = 1774
-      - Item: C_Piamette_Curls  # Id: 31544 | ViewID = 1775
+      - Item: C_Clay_Poring_Jar_Jp  # Id: 31542 | ViewID = 1634
+      - Item: C_Eru_Rava_Hat  # Id: 31543 | ViewID = 1774
+      - Item: C_Piamette_Roll_Hair  # Id: 31544 | ViewID = 1775
       - Item: C_Eremes_Scarf_BU  # Id: 31545 | ViewID = 1776
       - Item: C_Clock_Casket_RD  # Id: 31546 | ViewID = 1777
-      - Item: C_Poporing_Mascot_Head  # Id: 31547 | ViewID = 1778
+      - Item: C_Poporing_Mascot_Cos  # Id: 31547 | ViewID = 1778
       - Item: C_Royalguard_Necklace  # Id: 31559 | ViewID = 1629
         Price: 10
-      - Item: C_Clergy_Nurse_Cap  # Id: 31560 | ViewID = 1359
-      - Item: C_Heavenly_Dark_Flame  # Id: 31561 | ViewID = 1008
-      - Item: C_Zealotus_Doll
-      - Item: C_Blue_Eye_Shadow  # Id: 31563 | ViewID = 1020
+      - Item: C_DVAngelNurseCap  # Id: 31560 | ViewID = 1359
+      - Item: C_8Type_PurgatorialWing  # Id: 31561 | ViewID = 1008
+      - Item: C_Zherlthsh_Doll
+      - Item: C_Blue_EyeShadow_JP  # Id: 31563 | ViewID = 1020
         Price: 10
       - Item: C_Variant_Veil  # Id: 31564 | ViewID = 1785
       - Item: C_Princess_Ribbon_Crown  # Id: 31565 | ViewID = 1786
-      - Item: C_Stole_Of_Dominion  # Id: 31566 | ViewID = 1784
+      - Item: C_Stall_Of_Dominions  # Id: 31566 | ViewID = 1784
       - Item: C_Sheep_Horn  # Id: 31567 | ViewID = 1783
         Price: 10
-      - Item: C_Open_Air_Headset  # Id: 31569 | ViewID = 1655
+      - Item: C_OpenAir_Headset  # Id: 31569 | ViewID = 1655
         Price: 10
       - Item: C_Cyclops_Visor  # Id: 31570 | ViewID = 207
         Price: 10
@@ -2074,191 +2074,191 @@ Body:
       - Item: C_Mecha_Cat_Ears  # Id: 31573 | ViewID = 1789
       - Item: C_Cyber_Income  # Id: 31574 | ViewID = 1790
         Price: 10
-      - Item: C_Electro_Two_Sides_Up  # Id: 31575 | ViewID = 1791
-      - Item: C_Moon_Rabbit_Hat  # Id: 31576 | ViewID = 455
-      - Item: C_Love_Games  # Id: 31579 | ViewID = 1306
-      - Item: C_Autumn_Flavor  # Id: 31580 | ViewID = 1792
+      - Item: C_Electro_Two_Side_Up  # Id: 31575 | ViewID = 1791
+      - Item: C_Spring_Rabbit_Hat  # Id: 31576 | ViewID = 455
+      - Item: C_Lovegame_Hat  # Id: 31579 | ViewID = 1306
+      - Item: C_Autumnal_Flavor  # Id: 31580 | ViewID = 1792
       - Item: C_Poporing_Muffler  # Id: 31586 | ViewID = 1797
         Price: 10
-      - Item: C_Snow_Flower  # Id: 31588 | ViewID = 1799
-      - Item: C_Golden_Majestic_Goat  # Id: 31589 | ViewID = 1800
-      - Item: C_Designer_Brush  # Id: 31590 | ViewID = 1291
+      - Item: C_SnowFlake_Tiara  # Id: 31588 | ViewID = 1799
+      - Item: C_Gold_Magestic_Goat  # Id: 31589 | ViewID = 1800
+      - Item: C_Der_Meisterpinsel  # Id: 31590 | ViewID = 1291
         Price: 10
       - Item: C_Yellow_Scarf  # Id: 31593 | ViewID = 1170
-      - Item: C_Red_Pencil_In_Mouth  # Id: 31594 | ViewID = 931
-      - Item: C_Book_File_Hat  # Id: 31595 | ViewID = 423
-      - Item: C_Spider_Seduction  # Id: 31596 | ViewID = 1711
-      - Item: C_Golden_Fish_Hat  # Id: 31597 | ViewID = 1645
+      - Item: C_Red_Pencil_Mouth  # Id: 31594 | ViewID = 931
+      - Item: C_Book_of_Soyga  # Id: 31595 | ViewID = 423
+      - Item: C_Spider_Temp_TW  # Id: 31596 | ViewID = 1711
+      - Item: C_GoldFish_Hat  # Id: 31597 | ViewID = 1645
       - Item: C_Forest_Guide  # Id: 31598 | ViewID = 1802
       - Item: C_Medium_Wave  # Id: 31599 | ViewID = 1803
-      - Item: C_Under_Rim_Glasses_Blue  # Id: 31601 | ViewID = 1805
+      - Item: C_Under_Rim_Glasses_Bu  # Id: 31601 | ViewID = 1805
         Price: 10
       - Item: C_Autumn_Headband  # Id: 31606 | ViewID = 1119
-      - Item: C_Cat_Ear_Witch_Hat  # Id: 31607 | ViewID = 1808
+      - Item: C_B_EarWitchHat  # Id: 31607 | ViewID = 1808
       - Item: C_Magicstone_of_Grace  # Id: 31608 | ViewID = 1420
       - Item: C_Noble_Mask  # Id: 31609 | ViewID = 1409
       - Item: C_Yellow_Wizardry_Hat  # Id: 31610 | ViewID = 286
-      - Item: C_Snake_Lord_Stole  # Id: 31611 | ViewID = 1810
+      - Item: C_Dark_Snake_Lord_Stall  # Id: 31611 | ViewID = 1810
       - Item: C_Large_Sorcerer_Crown  # Id: 31612 | ViewID = 1811
-      - Item: Costume_Geisha_Make_Up  # Id: 31615 | ViewID = 1813
+      - Item: C_Geisha_Make  # Id: 31615 | ViewID = 1813
         Price: 10
-      - Item: Costume_Heart_Of_Cat  # Id: 31624 | ViewID = 1822
-      - Item: Costume_Dokebi  # Id: 31628 | ViewID = 430
-      - Item: Costume_Baphomet_Balloon  # Id: 31630 | ViewID = 1746
-      - Item: Costume_Drooping_Schmidt  # Id: 31631 | ViewID = 1859
-      - Item: Costume_Drooping_Oscar  # Id: 31632 | ViewID = 1860
-      - Item: Costume_Drooping_Heinrich  # Id: 31633 | ViewID = 1861
-      - Item: Costume_Reindeer_Hair_Band  # Id: 31634 | ViewID = 836
-      - Item: Costume_Flowing_Long_BD  # Id: 31635 | ViewID = 1832
+      - Item: C_HeartOfCat_TW  # Id: 31624 | ViewID = 1822
+      - Item: C_Bogy_Cap_TW  # Id: 31628 | ViewID = 430
+      - Item: C_BaphoJ_Parachute_JP  # Id: 31630 | ViewID = 1746
+      - Item: C_Drooping_Schmidt  # Id: 31631 | ViewID = 1859
+      - Item: C_Drooping_Oscar  # Id: 31632 | ViewID = 1860
+      - Item: C_Drooping_Heinrich  # Id: 31633 | ViewID = 1861
+      - Item: C_Rudolf_Hairband  # Id: 31634 | ViewID = 836
+      - Item: C_Fairy_Long_BD  # Id: 31635 | ViewID = 1832
         Price: 10
-      - Item: Costume_Flowing_Long_SV  # Id: 31636 | ViewID = 1833
+      - Item: C_Fairy_Long_SV  # Id: 31636 | ViewID = 1833
         Price: 10
-      - Item: Costume_Straight_Long_BU  # Id: 31637 | ViewID = 1834
+      - Item: C_Straight_Long_BU  # Id: 31637 | ViewID = 1834
         Price: 10
-      - Item: Costume_Straight_Long_RD  # Id: 31638 | ViewID = 1835
+      - Item: C_Straight_Long_RD  # Id: 31638 | ViewID = 1835
         Price: 10
-      - Item: Costume_Straight_Long_BD  # Id: 31639 | ViewID = 1836
+      - Item: C_Straight_Long_GL  # Id: 31639 | ViewID = 1836
         Price: 10
-      - Item: Costume_Straight_Long_GN  # Id: 31640 | ViewID = 1837
+      - Item: C_Straight_Long_GN  # Id: 31640 | ViewID = 1837
         Price: 10
-      - Item: Costume_Straight_Long_JBL  # Id: 31641 | ViewID = 1838
+      - Item: C_Straight_Long_JBL  # Id: 31641 | ViewID = 1838
         Price: 10
-      - Item: Costume_Straight_Long_LPP  # Id: 31642 | ViewID = 1839
+      - Item: C_Straight_Long_LPP  # Id: 31642 | ViewID = 1839
         Price: 10
-      - Item: Costume_Straight_Long_OM  # Id: 31643 | ViewID = 1840
+      - Item: C_Straight_Long_OM  # Id: 31643 | ViewID = 1840
         Price: 10
-      - Item: Costume_Straight_Long_PP  # Id: 31644 | ViewID = 1841
+      - Item: C_Straight_Long_PP  # Id: 31644 | ViewID = 1841
         Price: 10
-      - Item: Costume_Side_Pony_BU  # Id: 31645 | ViewID = 1842
+      - Item: C_Side_Tail_BU  # Id: 31645 | ViewID = 1842
         Price: 10
-      - Item: Costume_Side_Pony_RD  # Id: 31646 | ViewID = 1843
+      - Item: C_Side_Tail_RD  # Id: 31646 | ViewID = 1843
         Price: 10
-      - Item: Costume_Side_Pony_BD  # Id: 31647 | ViewID = 1844
+      - Item: C_Side_Tail_YL  # Id: 31647 | ViewID = 1844
         Price: 10
-      - Item: Costume_Side_Pony_GN  # Id: 31648 | ViewID = 1845
+      - Item: C_Side_Tail_GN  # Id: 31648 | ViewID = 1845
         Price: 10
-      - Item: Costume_Side_Pony_BL  # Id: 31649 | ViewID = 1846
+      - Item: C_Side_Tail_BL  # Id: 31649 | ViewID = 1846
         Price: 10
-      - Item: Costume_Side_Pony_WH  # Id: 31650 | ViewID = 1847
+      - Item: C_Side_Tail_WH  # Id: 31650 | ViewID = 1847
         Price: 10
-      - Item: Costume_Side_Pony_OM  # Id: 31651 | ViewID = 1848
+      - Item: C_Side_Tail_OM  # Id: 31651 | ViewID = 1848
         Price: 10
-      - Item: Costume_Side_Pony_PP  # Id: 31652 | ViewID = 1849
+      - Item: C_Side_Tail_PP  # Id: 31652 | ViewID = 1849
         Price: 10
-      - Item: Costume_Chignon_BU  # Id: 31653 | ViewID = 1850
+      - Item: C_Back_Signon_BU  # Id: 31653 | ViewID = 1850
         Price: 10
-      - Item: Costume_Chignon_RB  # Id: 31654 | ViewID = 1851
+      - Item: C_Back_Signon_RD  # Id: 31654 | ViewID = 1851
         Price: 10
-      - Item: Costume_Chignon_BD  # Id: 31655 | ViewID = 1852
+      - Item: C_Back_Signon_YL  # Id: 31655 | ViewID = 1852
         Price: 10
-      - Item: Costume_Chignon_GN  # Id: 31656 | ViewID = 1853
+      - Item: C_Back_Signon_GN  # Id: 31656 | ViewID = 1853
         Price: 10
-      - Item: Costume_Chignon_BL  # Id: 31657 | ViewID = 1854
+      - Item: C_Back_Signon_BL  # Id: 31657 | ViewID = 1854
         Price: 10
-      - Item: Costume_Chignon_WH  # Id: 31658 | ViewID = 1855
+      - Item: C_Back_Signon_WH  # Id: 31658 | ViewID = 1855
         Price: 10
-      - Item: Costume_Chignon_OM  # Id: 31659 | ViewID = 1856
+      - Item: C_Back_Signon_OM  # Id: 31659 | ViewID = 1856
         Price: 10
-      - Item: Costume_Chignon_PP  # Id: 31660 | ViewID = 1857
+      - Item: C_Back_Signon_PP  # Id: 31660 | ViewID = 1857
         Price: 10
-      - Item: Costume_Desert_Wolf_Hat  # Id: 31664 | ViewID = 783
-      - Item: Costume_Poring_Beret  # Id: 31667 | ViewID = 1825
-      - Item: Costume_Majorous_Horns  # Id: 31668 | ViewID = 888
+      - Item: C_B_Desert_Wolf_Hat  # Id: 31664 | ViewID = 783
+      - Item: C_PoringBeret_TW  # Id: 31667 | ViewID = 1825
+      - Item: C_Majoruros_Horn  # Id: 31668 | ViewID = 888
       - Item: C_Miyabi_Long_Hair  # Id: 31670 | ViewID = 1864
-      - Item: Costume_Twin_Cannon  # Id: 31671 | ViewID = 1865
-      - Item: Costume_Mermaid_Wig  # Id: 31672 | ViewID = 1866
-      - Item: Costume_Picnic_Basket  # Id: 31673 | ViewID = 1867
-      - Item: Costume_Jitterbug_Cap  # Id: 31674 | ViewID = 1868
-      - Item: Costume_Orange_Hat  # Id: 31675 | ViewID = 620
-      - Item: Costume_Orange_In_Mouth  # Id: 31676 | ViewID = 814
+      - Item: C_Twin_Canon  # Id: 31671 | ViewID = 1865
+      - Item: C_Mermaid_Wig  # Id: 31672 | ViewID = 1866
+      - Item: C_Picnic_Basket  # Id: 31673 | ViewID = 1867
+      - Item: C_Jitterbug_Cap  # Id: 31674 | ViewID = 1868
+      - Item: C_Orange_Stem_Hat  # Id: 31675 | ViewID = 620
+      - Item: C_Orange_In_Mouth  # Id: 31676 | ViewID = 814
         Price: 10
-      - Item: Costume_Kururinpa_Tails  # Id: 31684 | ViewID = 1873
-      - Item: Costume_Fluffy_Semi_Long  # Id: 31685 | ViewID = 1874
-      - Item: Costume_Desert_Wolf_Baby  # Id: 31686 | ViewID = 1875
-      - Item: Costume_Alchemist_Bag  # Id: 31687 | ViewID = 18760
-      - Item: Costume_Poring_On_Shoulder  # Id: 31688 | ViewID = 1877
-      - Item: Costume_Flame_Bird  # Id: 31690 | ViewID = 832
-      - Item: Costume_Dragon_Emperor_Wings  # Id: 31692 | ViewID = 1413
+      - Item: C_Kururinpa_Hair  # Id: 31684 | ViewID = 1873
+      - Item: C_Fluffy_Semi_Long  # Id: 31685 | ViewID = 1874
+      - Item: C_Desert_Wolf_B  # Id: 31686 | ViewID = 1875
+      - Item: C_Alchemist_Square_Bag  # Id: 31687 | ViewID = 18760
+      - Item: C_Poring_On_Shoulder  # Id: 31688 | ViewID = 1877
+      - Item: C_Flame_Bird  # Id: 31690 | ViewID = 832
+      - Item: C_YDragon_SkyWing  # Id: 31692 | ViewID = 1413
         Price: 10
-      - Item: Costume_Stem_In_Mouth  # Id: 31695 | ViewID = 848
+      - Item: C_Tree_Of_Sprout_JP  # Id: 31695 | ViewID = 848
         Price: 10
-      - Item: Costume_Shark_Hat  # Id: 31696 | ViewID = 503
-      - Item: Costume_Red_Riding_Hood  # Id: 31698 | ViewID = 1879
-      - Item: Costume_Smiling_Eyes  # Id: 31699 | ViewID = 1880
+      - Item: C_Shark_Hat  # Id: 31696 | ViewID = 503
+      - Item: C_Pigtail_Red_Hood  # Id: 31698 | ViewID = 1879
+      - Item: C_Smiling_Eyes  # Id: 31699 | ViewID = 1880
         Price: 10
-      - Item: Costume_Valentine_Hat  # Id: 31703 | ViewID = 397
-      - Item: Costume_Sweet_Valentine_Out  # Id: 31704 | ViewID = 865
-      - Item: Costume_Red_White_Hat  # Id: 31705 | ViewID = 469
-      - Item: Costume_Trident_Helmet  # Id: 31706 | ViewID = 810
-      - Item: Costume_Nine_Tail_Fox_Hair  # Id: 31707 | ViewID = 1884
-      - Item: Costume_Gothic_Skull_Ribbon  # Id: 31708 | ViewID = 1885
-      - Item: Costume_Golden_Violet  # Id: 31709 | ViewID = 1886
-      - Item: Costume_Lucky_Hat  # Id: 31710 | ViewID = 740
-      - Item: Costume_Jewel_Crown  # Id: 31711 | ViewID = 88
+      - Item: C_Valentine_Hat  # Id: 31703 | ViewID = 397
+      - Item: C_Sweet_Valentine_Hat  # Id: 31704 | ViewID = 865
+      - Item: C_Red_White_Hat  # Id: 31705 | ViewID = 469
+      - Item: C_Tatenasi_Helmet  # Id: 31706 | ViewID = 810
+      - Item: C_Nine_Tail_Fox_Hair  # Id: 31707 | ViewID = 1884
+      - Item: C_Gothic_Skull_Ribbon  # Id: 31708 | ViewID = 1885
+      - Item: C_Golden_Violet  # Id: 31709 | ViewID = 1886
+      - Item: C_Skygirl_Flower  # Id: 31710 | ViewID = 740
+      - Item: C_Gemmed_Crown  # Id: 31711 | ViewID = 88
         Price: 5
-      - Item: Costume_Oxygen_Mask  # Id: 31712 | ViewID = 90
+      - Item: C_Oxygen_Mask  # Id: 31712 | ViewID = 90
         Price: 5
-      - Item: Costume_Mystical_Fruit_Hat  # Id: 31713 | ViewID = 134
+      - Item: C_Mystery_Fruit_Shell  # Id: 31713 | ViewID = 134
         Price: 5
-      - Item: Costume_Indian_Headband  # Id: 31714 | ViewID = 155
+      - Item: C_Indian_Headband  # Id: 31714 | ViewID = 155
         Price: 5
-      - Item: Costume_Orange_Rabbit  # Id: 31715 | ViewID = 1887
-      - Item: Costume_Twinkling_Red_Eyes  # Id: 31716 | ViewID = 1888
+      - Item: C_Orange_Rabbit  # Id: 31715 | ViewID = 1887
+      - Item: C_Blinking_Eyes_RD  # Id: 31716 | ViewID = 1888
         Price: 10
-      - Item: Costume_Medium_Wave_BD  # Id: 31717 | ViewID = 1889
-      - Item: Costume_TW_Rice_Ball  # Id: 31723 | ViewID = 892
-      - Item: Costume_TW_Bulgogi  # Id: 31724 | ViewID = 1773
-      - Item: Costume_Miracle_Plant  # Id: 31729 | ViewID = 1893
-      - Item: Costume_Volume_Low_Twin_SK  # Id: 31730 | ViewID = 1894
-      - Item: Costume_Bear_Balloon  # Id: 31732 | ViewID = 1734
-      - Item: Costume_Phantom_Masquerade  # Id: 31733 | ViewID = 1899
-      - Item: Costume_Cirtrus_Ribbon  # Id: 31734 | ViewID = 1900
-      - Item: Costume_Yawata_Seal  # Id: 31735 | ViewID = 1901
+      - Item: C_Medium_Wave_BD  # Id: 31717 | ViewID = 1889
+      - Item: C_Tw_Rice_Ball  # Id: 31723 | ViewID = 892
+      - Item: C_Rice_Ball_Hood  # Id: 31724 | ViewID = 1773
+      - Item: C_Miracle_Plant  # Id: 31729 | ViewID = 1893
+      - Item: C_Volume_Low_Twin_CB  # Id: 31730 | ViewID = 1894
+      - Item: C_BearBalloon  # Id: 31732 | ViewID = 1734
+      - Item: C_Phantom_Of_Masquerade  # Id: 31733 | ViewID = 1899
+      - Item: C_CitrusRibbon  # Id: 31734 | ViewID = 1900
+      - Item: C_FortunetellinSealed  # Id: 31735 | ViewID = 1901
         Price: 10
-      - Item: Costume_Popcorn_Wig  # Id: 31736 | ViewID = 1895
-      - Item: Costume_Gambler_Card  # Id: 31762 | ViewID = 1679
+      - Item: C_Popcorn_Hair  # Id: 31736 | ViewID = 1895
+      - Item: C_Heart_Card_In_Mouth  # Id: 31762 | ViewID = 1679
         Price: 10
-      - Item: Costume_Fortier_Mask  # Id: 31763 | ViewID = 876
-      - Item: Costume_Garnet_Tiara  # Id: 31765 | ViewID = 1906
-      - Item: Costume_Peony_Hair_Ornament  # Id: 31766 | ViewID = 1907
-      - Item: Costume_Orange_Bunny_Band  # Id: 31769 | ViewID = 751
-      - Item: Costume_Violet_Bunny_Band  # Id: 31770 | ViewID = 752
-      - Item: Costume_Blue_Bunny_Band  # Id: 31771 | ViewID = 753
-      - Item: Costume_Silver_Bunny_Band  # Id: 31772 | ViewID = 754
-      - Item: Costume_Doram_Balloon  # Id: 31783 | ViewID = 1595
-      - Item: Costume_Experimental_Goat_Cap  # Id: 31784 | ViewID = 1768
-      - Item: Costume_Monster_Fish_Gill  # Id: 31785 | ViewID = 1218
+      - Item: C_Fortier_Mask  # Id: 31763 | ViewID = 876
+      - Item: C_Garnet_Tiara  # Id: 31765 | ViewID = 1906
+      - Item: C_Peony_Hair_Ornament  # Id: 31766 | ViewID = 1907
+      - Item: C_Orange_Bunny_Band  # Id: 31769 | ViewID = 751
+      - Item: C_Violet_Bunny_Band  # Id: 31770 | ViewID = 752
+      - Item: C_Blue_Bunny_Band  # Id: 31771 | ViewID = 753
+      - Item: C_Silver_Bunny_Hairband  # Id: 31772 | ViewID = 754
+      - Item: C_Doram_Balloon  # Id: 31783 | ViewID = 1595
+      - Item: C_Exa_Goat_Cap  # Id: 31784 | ViewID = 1768
+      - Item: C_Monster_Fish_Gill  # Id: 31785 | ViewID = 1218
         Price: 10
-      - Item: Costume_Red_Baby_Dragon_Hat  # Id: 31786 | ViewID = 1463
-      - Item: Costume_Shoulder_SavageB  # Id: 31787 | ViewID = 1915
-      - Item: C_Piamette_Curls_SV  # Id: 31788 | ViewID = 1916
-      - Item: Costume_Turkey_Hat  # Id: 31789 | ViewID = 1932
-      - Item: Costume_Pig_Mask  # Id: 31791 | ViewID = 1869
-      - Item: Costume_Seraphim_Feather  # Id: 31793 | ViewID = 1704
+      - Item: C_Red_Baby_Dragon  # Id: 31786 | ViewID = 1463
+      - Item: C_SavageB_On_Shoulder  # Id: 31787 | ViewID = 1915
+      - Item: C_Piamette_Roll_Hair_SV  # Id: 31788 | ViewID = 1916
+      - Item: C_Turkey_Hat  # Id: 31789 | ViewID = 1932
+      - Item: C_Pig_Mask_J  # Id: 31791 | ViewID = 1869
+      - Item: C_Feather_Of_Seraphim  # Id: 31793 | ViewID = 1704
         Price: 10
-      - Item: Costume_Puppy_Ears_Hat  # Id: 31794 | ViewID = 827
-      - Item: Costume_Drooping_Boto  # Id: 31796 | ViewID = 657
-      - Item: Costume_Shih_Tzu_Hair  # Id: 31797 | ViewID = 1921
-      - Item: Costume_Pretty_White_Bear  # Id: 31799 | ViewID = 1923
-      - Item: Costume_BR_Twin_Ribbon  # Id: 31800 | ViewID = 575
-      - Item: Costume_Karada_Meguri_Tea_Hat  # Id: 31801 | ViewID = 427
-      - Item: Costume_Royal_Milk_Tea_Hat  # Id: 31802 | ViewID = 428
-      - Item: Costume_Lunatic_On_Shoulder  # Id: 31813 | ViewID = 1881
-      - Item: Costume_Lunatic_Family_Balloon  # Id: 31814 | ViewID = 1809
-      - Item: Costume_Angola_Intention  # Id: 31815 | ViewID = 1925
-      - Item: Costume_Moon_Messenger_Robe  # Id: 31816 | ViewID = 1926
-      - Item: Costume_Rabbit_Two_Side_Up  # Id: 31817 | ViewID = 1927
-      - Item: Costume_Dullahan_Mask  # Id: 31819 | ViewID = 1931
-      - Item: Costume_Nose_Glasses  # Id: 31823 | ViewID = 1933
+      - Item: C_Puppy_Ears_Hat_Jp  # Id: 31794 | ViewID = 827
+      - Item: C_Drooping_Boto  # Id: 31796 | ViewID = 657
+      - Item: C_Shih_Tzu_Long  # Id: 31797 | ViewID = 1921
+      - Item: C_Pretty_Bear_WH  # Id: 31799 | ViewID = 1923
+      - Item: C_Br_Twin_Ribbon  # Id: 31800 | ViewID = 575
+      - Item: C_Karada_Meguri_Tea_Hat  # Id: 31801 | ViewID = 427
+      - Item: C_Royal_Milk_Tea_Hat  # Id: 31802 | ViewID = 428
+      - Item: C_Luna_On_Shoulder_J  # Id: 31813 | ViewID = 1881
+      - Item: C_RabbitFamilyBalloon  # Id: 31814 | ViewID = 1809
+      - Item: C_Angola_Intention  # Id: 31815 | ViewID = 1925
+      - Item: C_Rabbit_Winged_Robe  # Id: 31816 | ViewID = 1926
+      - Item: C_Rabbit_Two_Side_Up  # Id: 31817 | ViewID = 1927
+      - Item: C_Dullahan_Mask  # Id: 31819 | ViewID = 1931
+      - Item: C_Nose_Glasses_J  # Id: 31823 | ViewID = 1933
         Price: 10
-      - Item: Costume_Cat_Mask  # Id: 31824 | ViewID = 1934
-      - Item: Costume_Durumagi  # Id: 31827 | ViewID = 1936
-      - Item: Costume_Disguise_Mantle  # Id: 31831 | ViewID = 1937
-      - Item: Costume_Bicolor_Cat_Witch_Hat  # Id: 31832 | ViewID = 1938
-      - Item: C_Halloween_CatShort  # Id: 31833 | ViewID = 1939
+      - Item: C_Mask_Of_Cat_J  # Id: 31824 | ViewID = 1934
+      - Item: Durumagi  # Id: 31827 | ViewID = 1936
+      - Item: C_Disguise_Mantle  # Id: 31831 | ViewID = 1937
+      - Item: C_Bicolor_Cat_Witch_Hat  # Id: 31832 | ViewID = 1938
+      - Item: C_Halloween_Cat_Short  # Id: 31833 | ViewID = 1939
       - Item: C_Halloween_Cat_Long  # Id: 31834 | ViewID = 1940
-      - Item: Costume_BJ_Headset_A  # Id: 31840 | ViewID = 1942
-      - Item: Costume_BJ_Headset_B  # Id: 31841 | ViewID = 1943
+      - Item: C_BJ_HeadsetA  # Id: 31840 | ViewID = 1942
+      - Item: C_BJ_HeadsetB  # Id: 31841 | ViewID = 1943
       - Item: C_Valkyrie_Circlet  # Id: 5909 | ViewID = 940
       - Item: C_Imperial_Feather  # Id: 5911 | ViewID = 935
       - Item: C_Minions_Of_Devil  # Id: 5912 | ViewID = 1036
@@ -2597,7 +2597,7 @@ Body:
       - Item: C_Jeje_Cap  # Id: 31821 | ViewID = 1011
       - Item: C_Tongue_Charm_J  # Id: 31825 | ViewID = 801
         Price: 10
-      - Item: C_Falling_Red_Foliage  # Id: 20537
+      - Item: C_Maple_Which_Falls_Rd  # Id: 20537
       - Item: C_Love_China_CN  # Id: 31829 | ViewID = 424
       - Item: C_DragonKnight_Eyepatch  # Id: 31830 | ViewID = 1227
         Price: 10
@@ -3643,7 +3643,7 @@ Body:
       - Item: C_Domovoi_RU  # Id: 15919 | ViewID = 2172
       - Item: C_711_Headphone  # Id: 19933 | ViewID = 1131
       - Item: C_Orc_Hero_Helm  # Id: 20385 | ViewID = 178
-      - Item: C_New_Year_Shine  # Id: 20439 | HatEffect = 20
+      - Item: C_Glow_Of_New_Year  # Id: 20439 | HatEffect = 20
       # - Item: C_2018_RTC_Cape_TW  # Id: 20523 | ViewID = 28 -- retiré : même dessin que 31917 Glory Flag (Red), gardé à sa place
       # - Item: C_PinkButterfly_Wing_T  # Id: 20533 | ViewID = 38 -- retiré : doublon de 20527, même sprite C_PinkButterfly_Wing et même ordre de dessin
       # - Item: C_CherryFesRibbon_TW  # Id: 20539 | ViewID = 40 -- affiche des ailes pas un ribbon, de plus pas de ressources client
@@ -3688,26 +3688,26 @@ Body:
       - Item: C_Kings_Crown_Purple  # Id: 31293 | ViewID = 1651
       - Item: C_Jirant_Circlet_Red  # Id: 31294 | ViewID = 1652
       - Item: C_15th_Anniversary_Wing  # Id: 31317 | ViewID = 1660
-      - Item: C_Ancient_Dragon_Coronet_Purple  # Id: 31376 | ViewID = 1680
+      - Item: C_Jirant_Circlet  # Id: 31376 | ViewID = 1680
       - Item: C_Baby_Leopard_Cat  # Id: 31456 | ViewID = 1719
       - Item: C_JP_EV13  # Id: 31484 | ViewID = 1736
       - Item: C_JP_EV14  # Id: 31485 | ViewID = 1737
       # - Item: C_Lolita_Two_Side_Up_  # Id: 31495 | ViewID = 1910 -- retiré : doublon de 31450, même sprite _Lolita_Two_Side_Up ; la vue 1910 n'en change que l'ordre de dessin parmi les coiffes
       # - Item: C_Aches_Love_Cobra_TH  # Id: 31502 | ViewID = 1749 -- ne s'affiche pas : coiffe 1749 : fichiers _Aches_Love_Cobra absents
       - Item: C_JP_EV15  # Id: 31517 | ViewID = 1762
-      - Item: C_Bento_Hat  # Id: 31524 | ViewID = 1766
+      - Item: C_Lunch_box  # Id: 31524 | ViewID = 1766
       - Item: C_Return_TW_2th_Hat  # Id: 31537 | ViewID = 1772
-      - Item: C_Jirant_Circlet  # Id: 31582 | ViewID = 1644
+      - Item: C_Jirant_Circlet_  # Id: 31582 | ViewID = 1644
       # - Item: C_ROEXE2_TH  # Id: 31592 | ViewID = 1801 -- ne s'affiche pas : coiffe 1801 : fichiers _C_Morning_Poring absents
       # - Item: C_Midgarts_Glory  # Id: 31602 | ViewID = 1807 -- ne s'affiche pas : coiffe 1807 : fichiers _C_Midgarts_Glory absents
       # - Item: C_Fairy_Long_SVK  # Id: 31680 | ViewID = 1912 -- retiré : doublon de 31636, même sprite _C_Fairy_Long_SV ; la vue 1912 n'en change que l'ordre de dessin parmi les coiffes
       # - Item: C_Fairy_Long_BDK  # Id: 31681 | ViewID = 1911 -- retiré : doublon de 31635, même sprite _C_Fairy_Long_BD ; la vue 1911 n'en change que l'ordre de dessin parmi les coiffes
-      # - Item: Costume_Bird_Nest  # Id: 31697 | ViewID = 201 - s'affiche mais les ressource client ne sont pas bonne, image de collection affiche un requin
-      - Item: Costume_Moon_Cat_Hat  # Id: 31702 | ViewID = 1308
+      # - Item: C_Bird_Nest  # Id: 31697 | ViewID = 201 - s'affiche mais les ressource client ne sont pas bonne, image de collection affiche un requin
+      - Item: C_Moon_Cat_Fighter  # Id: 31702 | ViewID = 1308
       - Item: C_TW_3rd_Balloon  # Id: 31767 | ViewID = 1909
       - Item: C_2019RTC_CeleAura_TW  # Id: 31768 | ViewID = 1908 | HatEffect = 124
       - Item: C_Solo_Play_Box1  # Id: 31782 | ViewID = 449
-      - Item: Costume_Sunglass_Bear_Cap  # Id: 31826 | ViewID = 1935
+      - Item: C_Sunglass_Bear_Cap_J  # Id: 31826 | ViewID = 1935
       - Item: C_Surpentarius_Crown  # Id: 31891 | ViewID = 1765
       - Item: C_711_Knit_Hat  # Id: 31909 | ViewID = 1130
       - Item: C_Diabolus_Wing  # Id: 31949 | ViewID = 680

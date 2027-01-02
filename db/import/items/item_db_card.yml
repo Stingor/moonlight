@@ -4309,7 +4309,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "bonus bDex,2; bonus2 bIgnoreMdefClassRate,Class_Boss,30;\n"
   - Id: 4375
-    AegisName: Orc_Baby_Card
+    AegisName: Orc_Baby_Card_Card
     Name: Orc Baby Card
     Type: Card
     Buy: 20
@@ -5118,7 +5118,7 @@ Body:
       BuyingStore: true
     Script: "bonus2 bSubDefEle,Ele_Wind,20; bonus2 bAddEle,Ele_Wind,5;\n"
   - Id: 4446
-    AegisName: Enhanced_Skeleton_Card
+    AegisName: P_Skeleton_Card
     Name: Enhanced Skeleton Card
     Type: Card
     Buy: 20
@@ -6685,7 +6685,7 @@ Body:
       Armor: true
     Script: "bonus bAbsorbDmgMaxHP,100;\n"
   - Id: 4625
-    AegisName: Time_Holder_Card
+    AegisName: Timeholder_Card
     Name: Time Holder Card
     Type: Card
     Buy: 10
@@ -6730,7 +6730,7 @@ Body:
       Garment: true
     Script: "bonus2 bSubEle,Ele_Neutral,15; bonus2 bMagicAtkEle,Ele_Earth,getrefine()*3;\n"
   - Id: 4630
-    AegisName: Nightmare_Timer_Keeper_Card
+    AegisName: Time_Keeper_Card
     Name: Nightmare Timer Keeper Card
     Type: Card
     Buy: 10
@@ -6757,7 +6757,7 @@ Body:
       Both_Accessory: true
     Script: "bonus5 bAutoSpell,\"SA_VIOLENTGALE\",(getskilllv(\"SA_VIOLENTGALE\")==5?5:1),1,BF_WEAPON,0;\n"
   - Id: 4633
-    AegisName: Enhanced_Archer_Skeleton_Card
+    AegisName: P_Archer_Skeleton_Card
     Name: Enhanced Archer Skeleton Card
     Type: Card
     Buy: 20
@@ -6766,7 +6766,7 @@ Body:
       Right_Hand: true
     Script: "bonus bLongAtkRate,(BaseLevel>=100?12:10);\n"
   - Id: 4634
-    AegisName: Enhanced_Soldier_Skeleton_Card
+    AegisName: P_Soldier_Skeleton_Card
     Name: Enhanced Soldier Skeleton Card
     Type: Card
     Buy: 20
@@ -6775,7 +6775,7 @@ Body:
       Right_Hand: true
     Script: "if (BaseLevel<100) { bonus bCritical,9; } else { bonus bCritical,10; bonus bCritAtkRate,5; }\n"
   - Id: 4635
-    AegisName: Enhanced_Amdarais_Card
+    AegisName: P_Amdarais_Card
     Name: Enhanced Amdarais Card
     Type: Card
     Buy: 20
@@ -6795,7 +6795,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "bonus2 bResEff,Eff_Freeze,10000; bonus2 bAddClass,Class_All,10; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",10; bonus bMatkRate,10;\n"
   - Id: 4637
-    AegisName: Immortal_Corps_Card
+    AegisName: Immotal_Corps_Card
     Name: Immortal Corps Card
     Type: Card
     Buy: 20
@@ -6814,7 +6814,7 @@ Body:
       Armor: true
     Script: "bonus bBaseAtk,30; bonus bSPDrainValue,-5;\n"
   - Id: 4639
-    AegisName: Taffy_Card
+    AegisName: Tappy_Card
     Name: Taffy Card
     Type: Card
     Buy: 20
@@ -6823,7 +6823,7 @@ Body:
       Both_Accessory: true
     Script: "bonus2 bAddClass,Class_All,1;\n"
   - Id: 4640
-    AegisName: Frozen_Wolf_Card
+    AegisName: Frozenwolf_Card
     Name: Frozen Wolf Card
     Type: Card
     Buy: 20
@@ -6933,7 +6933,7 @@ Body:
       Armor: true
     Script: "bonus bMaxHP,10000; bonus bAgi,-10;\n"
   - Id: 4652
-    AegisName: N_Amon_Ra_Card
+    AegisName: Grave_Amon_Ra_Card
     Name: Nightmare Amon Ra Card
     Type: Card
     Buy: 20
@@ -6942,7 +6942,7 @@ Body:
       Armor: true
     Script: "bonus2 bMagicAddRace,RC_Demon,50; bonus2 bMagicAddRace,RC_Undead,50; bonus2 bMagicAddEle,Ele_Dark,50; bonus2 bMagicAddEle,Ele_Undead,50;\n"
   - Id: 4653
-    AegisName: N_Arclouse_Card
+    AegisName: Grave_Arclouse_Card
     Name: Nightmare Arclouse Card
     Type: Card
     Buy: 20
@@ -6951,7 +6951,7 @@ Body:
       Left_Hand: true
     Script: "bonus2 bSubRace,RC_Brute,20; bonus2 bSubRace,RC_Undead,20;\n"
   - Id: 4654
-    AegisName: N_Mimic_Card
+    AegisName: Grave_Mimic_Card
     Name: Nightmare Mimic Card
     Type: Card
     Buy: 20
@@ -6960,7 +6960,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bMagicAddRace,RC_Brute,5; bonus2 bMagicAddRace,RC_Undead,5;\n"
   - Id: 4655
-    AegisName: N_Minorous_Card
+    AegisName: Grave_Minorous_Card
     Name: Nightmare Minorous Card
     Type: Card
     Buy: 20
@@ -6969,7 +6969,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bAddRace,RC_Brute,10; bonus2 bAddRace,RC_Undead,10;\n"
   - Id: 4656
-    AegisName: N_Mummy_Card
+    AegisName: Grave_Mummy_Card
     Name: Nightmare Mummy Card
     Type: Card
     Buy: 20
@@ -6978,7 +6978,7 @@ Body:
       Shoes: true
     Script: "/* Unofficial chance */ bonus3 bAutoSpellWhenHit,\"NPC_WIDESLEEP\",2,10;\n"
   - Id: 4657
-    AegisName: N_Ancient_Mummy_Card
+    AegisName: Grave_A_Mummy_Card
     Name: Nightmare Ancient Mummy Card
     Type: Card
     Buy: 20
@@ -6987,7 +6987,7 @@ Body:
       Garment: true
     Script: "bonus2 bSubEle,Ele_Neutral,15; bonus2 bMagicAtkEle,Ele_Fire,getrefine()*3;\n"
   - Id: 4658
-    AegisName: N_Verit_Card
+    AegisName: Grave_Verit_Card
     Name: Nightmare Verit Card
     Type: Card
     Buy: 20
@@ -7005,7 +7005,7 @@ Body:
       Armor: true
     Script: "bonus bLuk,2; bonus bMaxHP,50;\n"
   - Id: 4660
-    AegisName: Scout_Basilisk_Card
+    AegisName: Basilisk1_Card
     Name: Scout Basilisk Card
     Type: Card
     Buy: 20
@@ -7014,7 +7014,7 @@ Body:
       Left_Hand: true
     Script: "bonus2 bSubSize,Size_Small,5; bonus2 bSubSize,Size_Medium,5;\n"
   - Id: 4661
-    AegisName: Charge_Basilisk_Card
+    AegisName: Basilisk2_Card
     Name: Charge Basilisk Card
     Type: Card
     Buy: 20
@@ -7050,7 +7050,7 @@ Body:
       Armor: true
     Script: "bonus bLuk,1; bonus bMaxHP,100;\n"
   - Id: 4665
-    AegisName: Wild_Hornet_Card
+    AegisName: Wild_Honet_Card
     Name: Wild Hornet Card
     Type: Card
     Buy: 20
@@ -7059,7 +7059,7 @@ Body:
       Right_Hand: true
     Script: "bonus bAtk,5;\n"
   - Id: 4666
-    AegisName: Sweet_Roda_Frog_Card
+    AegisName: Sw_Roda_Frog_Card
     Name: Sweet Roda Frog Card
     Type: Card
     Buy: 20
@@ -7088,7 +7088,7 @@ Body:
       Head_Top: true
     Script: "bonus bVit,1; bonus bInt,1;\n"
   - Id: 4669
-    AegisName: Jungle_Mandragora_Card
+    AegisName: Ju_Mandragora_Card
     Name: Jungle Mandragora Card
     Type: Card
     Buy: 20
@@ -7097,7 +7097,7 @@ Body:
       Right_Hand: true
     Script: ".@r = getrefine(); bonus2 bAddEle,Ele_Wind,((.@r>=9)?7:((.@r>=7)?5:3));\n"
   - Id: 4670
-    AegisName: Fruit_Pom_Spider_Card
+    AegisName: Fru_Pom_Spider_Card
     Name: Fruit Pom Spider Card
     Type: Card
     Buy: 20
@@ -7106,7 +7106,7 @@ Body:
       Right_Hand: true
     Script: ".@r = getrefine(); bonus2 bAddEle,Ele_Fire,((.@r>=9)?7:((.@r>=7)?5:3));\n"
   - Id: 4671
-    AegisName: V_Celia_Card
+    AegisName: Sorcerer_Card
     Name: Sorcerer Celia Card
     Type: Card
     Buy: 20
@@ -7118,7 +7118,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Sage){ bonus bMaxHPrate,10; bonus bMatkRate,10; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4672
-    AegisName: V_Chen_Card
+    AegisName: Sura_Card
     Name: Sura Chen Card
     Type: Card
     Buy: 20
@@ -7130,7 +7130,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Monk){ bonus bMaxHPrate,10; bonus2 bAddClass,Class_All,10; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4673
-    AegisName: V_Alphoccio_Card
+    AegisName: Minstrel_Card
     Name: Minstel Alphoccio Card
     Type: Card
     Buy: 20
@@ -7142,7 +7142,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Bard){ bonus bMaxHPrate,15; bonus bMaxSPrate,10; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4674
-    AegisName: V_Eremes_Card
+    AegisName: GuillotineCross_Card
     Name: Guillotine Cross Eremes Card
     Type: Card
     Buy: 20
@@ -7154,7 +7154,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Assassin){ bonus bFlee2,10; bonus2 bAddClass,Class_All,15; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",15; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4675
-    AegisName: V_Magaleta_Card
+    AegisName: Archbishop_Card
     Name: Arch Bishop Magaleta Card
     Type: Card
     Buy: 20
@@ -7166,7 +7166,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Priest){ bonus bMaxHPrate,10; bonus bHealPower,10; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4676
-    AegisName: V_Shecil_Card
+    AegisName: Ranger_Card
     Name: Ranger Cecil Card
     Type: Card
     Buy: 20
@@ -7178,7 +7178,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Hunter){ bonus bCritical,20; bonus bLongAtkRate,15; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4677
-    AegisName: V_Howard_Card
+    AegisName: Mechanic_Card
     Name: Mechanic Howard Card
     Type: Card
     Buy: 20
@@ -7190,7 +7190,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Blacksmith){ bonus bHit,20; bonus2 bAddClass,Class_All,15; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4678
-    AegisName: V_Katrinn_Card
+    AegisName: Warlock_Card
     Name: Warlock Kathryne Card
     Type: Card
     Buy: 20
@@ -7202,7 +7202,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Wizard){ bonus bMdef,20; bonus bMatkRate,15; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4679
-    AegisName: V_Seyren_Card
+    AegisName: RuneKnight_Card
     Name: Rune Knight Seyren Card
     Type: Card
     Buy: 20
@@ -7214,7 +7214,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Knight){ bonus bAspd,2; bonus2 bAddClass,Class_All,15; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4680
-    AegisName: V_Randel_Card
+    AegisName: RoyalGuard_Card
     Name: Royal Guard Randel Card
     Type: Card
     Buy: 20
@@ -7226,7 +7226,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Crusader){ bonus bDef,10; bonus2 bAddClass,Class_All,10; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4681
-    AegisName: V_Flamel_Card
+    AegisName: Genetic_Card
     Name: Genetic Flamel Card
     Type: Card
     Buy: 20
@@ -7238,7 +7238,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Alchemist){ bonus bFlee,20; bonus2 bAddClass,Class_All,15; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4682
-    AegisName: V_Gertie_Card
+    AegisName: ShadowChaser_Card
     Name: Shadow Chaser Gertie Card
     Type: Card
     Buy: 20
@@ -7250,7 +7250,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Rogue){ bonus2 bAddClass,Class_All,5; bonus bMatkRate,15; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4683
-    AegisName: V_Trentini_Card
+    AegisName: Wanderer_Card
     Name: Wanderer Trentini Card
     Type: Card
     Buy: 20
@@ -7262,7 +7262,7 @@ Body:
       DropEffect: RED_PILLAR
     Script: "if(BaseJob == Job_Dancer){ bonus bMaxHPrate,10; bonus bMaxSPrate,15; } if(BaseLevel>174) bonus bAllStats,10; if(getrefine()>9) bonus bAllStats,10;\n"
   - Id: 4684
-    AegisName: V_B_Eremes_Card
+    AegisName: Real_Eremes_Card
     Name: True Eremes Guile Card
     Type: Card
     Buy: 20
@@ -7273,7 +7273,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=10; if(getequipweaponlv(-1) == 4) .@b += 10; bonus2 bSkillAtk,\"ASC_BREAKER\",10+.@b;\n"
   - Id: 4685
-    AegisName: V_B_Magaleta_Card
+    AegisName: Real_Magaleta_Card
     Name: True Margaretha Sorin Card
     Type: Card
     Buy: 20
@@ -7284,7 +7284,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"AL_HOLYLIGHT\",20+.@b;\n"
   - Id: 4686
-    AegisName: V_B_Katrinn_Card
+    AegisName: Real_Katrinn_Card
     Name: True Kathryne Keyron Card
     Type: Card
     Buy: 20
@@ -7295,7 +7295,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"WZ_SIGHTRASHER\",20+.@b;\n"
   - Id: 4687
-    AegisName: V_B_Shecil_Card
+    AegisName: Real_Shecil_Card
     Name: True Cecil Damon Card
     Type: Card
     Buy: 20
@@ -7306,7 +7306,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"SN_FALCONASSAULT\",20+.@b;\n"
   - Id: 4688
-    AegisName: V_B_Harword_Card
+    AegisName: Real_Harword_Card
     Name: True Howard Alt-Eisen Card
     Type: Card
     Buy: 20
@@ -7317,7 +7317,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"MC_CARTREVOLUTION\",20+.@b;\n"
   - Id: 4689
-    AegisName: V_B_Seyren_Card
+    AegisName: Real_Seyren_Card
     Name: True Seyren Windsor Card
     Type: Card
     Buy: 20
@@ -7328,7 +7328,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"KN_SPEARBOOMERANG\",20+.@b;\n"
   - Id: 4690
-    AegisName: V_B_Randel_Card
+    AegisName: Real_Randel_Card
     Name: True Randel Lawrence Card
     Type: Card
     Buy: 20
@@ -7339,7 +7339,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"CR_SHIELDBOOMERANG\",20+.@b;\n"
   - Id: 4691
-    AegisName: V_B_Flamel_Card
+    AegisName: Real_Flamel_Card
     Name: True Flamel Emure Card
     Type: Card
     Buy: 20
@@ -7350,7 +7350,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"AM_DEMONSTRATION\",20+.@b;\n"
   - Id: 4692
-    AegisName: V_B_Celia_Card
+    AegisName: Real_Ceila_Card
     Name: True Celia Alde Card
     Type: Card
     Buy: 20
@@ -7361,7 +7361,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"MG_FIREBALL\",20+.@b;\n"
   - Id: 4693
-    AegisName: V_B_Chen_Card
+    AegisName: Real_Chen_Card
     Name: True Chen Liu Card
     Type: Card
     Buy: 20
@@ -7372,7 +7372,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"CH_PALMSTRIKE\",20+.@b;\n"
   - Id: 4694
-    AegisName: V_B_Gertie_Card
+    AegisName: Real_Gertie_Card
     Name: True Gertie Card
     Type: Card
     Buy: 20
@@ -7383,7 +7383,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"RG_BACKSTAP\",20+.@b;\n"
   - Id: 4695
-    AegisName: V_B_Trentini_Card
+    AegisName: Real_Trentini_Card
     Name: True Trentini Card
     Type: Card
     Buy: 20
@@ -7394,7 +7394,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"DC_THROWARROW\",20+.@b;\n"
   - Id: 4696
-    AegisName: V_B_Alphoccio_Card
+    AegisName: Real_Alphoccio_Card
     Name: True Alphoccio Card
     Type: Card
     Buy: 20
@@ -7405,7 +7405,7 @@ Body:
       BuyingStore: true
     Script: "if(getrefine() > 9) .@b+=20; if(getequipweaponlv(-1) == 4) .@b += 20; bonus2 bSkillAtk,\"BA_DISSONANCE\",20+.@b;\n"
   - Id: 4697
-    AegisName: Charleston3_Card
+    AegisName: Charleston_Card
     Name: Charleston3 Card
     Type: Card
     Buy: 20
@@ -7432,7 +7432,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bSkillAtk,\"WS_CARTTERMINATION\",20+((getrefine()>=10)*20);\n"
   - Id: 22875
-    AegisName: Sealed_Beelzebub_Card
+    AegisName: Sealed_Berz_Card_
     Name: Sealed Beelzebub Card
     Type: Card
     Buy: 20
@@ -7461,7 +7461,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bSkillAtk,\"MC_CARTREVOLUTION\",10+((getrefine()>=10)*20);\n"
   - Id: 27014
-    AegisName: Green_Cenere_Card
+    AegisName: GreenCenere_Card
     Name: Green Cenere Card
     Type: Card
     Buy: 20
@@ -7470,7 +7470,7 @@ Body:
       Shoes: true
     Script: "bonus bMaxHPrate,2; autobonus2 \"{ bonus2 bHPRegenRate,1000,1000; }\",30,5000;\n"
   - Id: 27015
-    AegisName: Repair_Robot_Turbo_Card
+    AegisName: RepairRobot_T_Card
     Name: Repair Robot Turbo Card
     Type: Card
     Buy: 20
@@ -7481,7 +7481,7 @@ Body:
       Head_Top: true
     Script: "bonus bHPrecovRate,25; bonus bSPrecovRate,25; .@r = getrefine(); bonus bHPGainValue,30+((.@r>=7)*10); bonus bSPGainValue,3+((.@r>=7)*3);\n"
   - Id: 27016
-    AegisName: Exploration_Rover_Turbo_Card
+    AegisName: ExplorationRover_T_Card
     Name: Exploration Rover Turbo Card
     Type: Card
     Buy: 20
@@ -7490,7 +7490,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bCriticalAddRace,RC_Formless,30;\n"
   - Id: 27017
-    AegisName: Scrap_Robots_Card
+    AegisName: Scr_MT_Robots_Card
     Name: Scrap Robots Card
     Type: Card
     Buy: 20
@@ -7546,7 +7546,7 @@ Body:
       Both_Accessory: true
     Script: "bonus2 bVariableCastRate,\"MG_FIREBALL\",-50; bonus2 bSkillAtk,\"MG_FIREBALL\",100;\n"
   - Id: 27027
-    AegisName: Fire_Sandman_Card
+    AegisName: Fire_Sand_Man_Card
     Name: Fire Sandman Card
     Type: Card
     Buy: 20
@@ -7705,7 +7705,7 @@ Body:
       Both_Accessory: true
     Script: "skill \"HW_NAPALMVULCAN\",4;\n"
   - Id: 27106
-    AegisName: Awaken_Pere_Card
+    AegisName: Grand_Pere_Card
     Name: Awaken Pere Card
     Type: Card
     Buy: 20
@@ -7714,7 +7714,7 @@ Body:
       Armor: true
     Script: "if (BaseJob == Job_Bard || BaseJob == Job_Dancer) { bonus bMatk,(15*getrefine()); }\n"
   - Id: 27107
-    AegisName: Playing_Pere_Card
+    AegisName: PlayingPere_Card
     Name: Playing Pere Card
     Type: Card
     Buy: 20
@@ -7723,7 +7723,7 @@ Body:
       Both_Accessory: true
     Script: "bonus2 bAddEle,Ele_Neutral,20;\n"
   - Id: 27108
-    AegisName: Singing_Pere_Card
+    AegisName: SingingPere_Card
     Name: Singing Pere Card
     Type: Card
     Buy: 20
@@ -7732,7 +7732,7 @@ Body:
       Both_Accessory: true
     Script: "bonus2 bMagicAddEle,Ele_Neutral,20;\n"
   - Id: 27109
-    AegisName: Jitterbug_Card
+    AegisName: JitterbugCard
     Name: Jitterbug Card
     Type: Card
     Buy: 20
@@ -7869,7 +7869,7 @@ Body:
       Right_Hand: true
     Script: ".@val = 3; .@r = getrefine(); if (.@r>=7) { .@val += 5; } if (.@r>=9) { .@val += 7; } bonus2 bMagicAddEle,Ele_Water,.@val;\n"
   - Id: 27123
-    AegisName: Tucan_Card
+    AegisName: Toucan_Card
     Name: Toucan Card
     Type: Card
     Buy: 20
@@ -7909,7 +7909,7 @@ Body:
       Armor: true
     Script: "bonus2 bAddEle,Ele_Wind,40; bonus2 bAddEle,Ele_Earth,40; bonus2 bAddRace,RC_Brute,40; bonus2 bAddRace,RC_Insect,40;\n"
   - Id: 27147
-    AegisName: Humanoid_Chimera_Card
+    AegisName: Human_Kimera_Card
     Name: Humanoid Chimera Card
     Type: Card
     Buy: 20
@@ -7918,7 +7918,7 @@ Body:
       Both_Accessory: true
     Script: "bonus bHit,(BaseLevel >= 90 ? 15 : 5);\n"
   - Id: 27148
-    AegisName: Material_Chimera_Card
+    AegisName: Matter_Kimera_Card
     Name: Material Chimera Card
     Type: Card
     Buy: 20
@@ -7936,7 +7936,7 @@ Body:
       Right_Hand: true
     Script: ".@type = getiteminfo(getequipid(EQI_COMPOUND_ON),11); .@r = getrefine(); if(.@type == 17 || .@type == 18 || .@type == 21){ bonus bLongAtkRate,5+.@r+(.@r >= 10 ? 5 : 0); }\n"
   - Id: 27150
-    AegisName: Toxic_Enchanted_Chimera_Card
+    AegisName: Venom_Kimera_Card
     Name: Toxic Enchanted Chimera Card
     Type: Card
     Buy: 20
@@ -7945,7 +7945,7 @@ Body:
       Shoes: true
     Script: "bonus bMaxHP,1000; bonus bMaxSP,200; if(getrefine() >= 10){ bonus bMaxHPrate,15; bonus bMaxSPrate,15; }\n"
   - Id: 27151
-    AegisName: Heart_Hunter_Evil_Card
+    AegisName: Evil_Card
     Name: Heart Hunter Evil Card
     Type: Card
     Buy: 20
@@ -8030,7 +8030,7 @@ Body:
       Both_Accessory: true
     Script: "bonus bAgi,-1; bonus bDex,-1; bonus bAspdRate,3;\n"
   - Id: 27164
-    AegisName: Faceworm_Queen_Card
+    AegisName: Faceworm_Q_Card
     Name: Faceworm Queen Card
     Type: Card
     Buy: 20
@@ -8039,7 +8039,7 @@ Body:
       Shoes: true
     Script: "bonus bMaxHPrate,-10; .@r = getrefine(); bonus bCritical,15 + .@r; bonus bCritAtkRate,.@r;\n"
   - Id: 27165
-    AegisName: Dark_Faceworm_Card
+    AegisName: Faceworm_D_Card
     Name: Dark Faceworm Card
     Type: Card
     Buy: 20
@@ -8057,7 +8057,7 @@ Body:
       Shoes: true
     Script: "bonus2 bSubEle,Ele_Fire,2; if(getrefine()>=7){ bonus2 bSubEle,Ele_Fire,1; } if(getrefine()>=9){ bonus2 bSubEle,Ele_Fire,2; }\n"
   - Id: 27167
-    AegisName: Faceworm_Larva_Card
+    AegisName: Faceworm_L_Card
     Name: Faceworm Larva Card
     Type: Card
     Buy: 20
@@ -8066,7 +8066,7 @@ Body:
       Garment: true
     Script: "bonus2 bSubEle,Ele_Neutral,15; bonus2 bMagicAtkEle,Ele_Water,getrefine()*3;\n"
   - Id: 27168
-    AegisName: Irene_High_Elder_Card
+    AegisName: Irene_Elder_Card
     Name: Irene High Elder Card
     Type: Card
     Buy: 20
@@ -8084,7 +8084,7 @@ Body:
       Right_Hand: true
     Script: ".@atk = 5; if(getiteminfo(getequipid(EQI_HAND_R),11) == W_SPEAR && getrefine() >= 10){ .@atk += 20; if(getallrefine() >= 28){ .@atk += 20; } } bonus bAtk,.@atk; bonus bMatk,.@atk;\n"
   - Id: 27170
-    AegisName: Shotgun_Buffalo_Bandit_Card
+    AegisName: Cowraiders1_Card
     Name: Shotgun Buffalo Bandit Card
     Type: Card
     Buy: 20
@@ -8093,7 +8093,7 @@ Body:
       Both_Accessory: true
     Script: "bonus bAgi,7; bonus bHit,7;\n"
   - Id: 27171
-    AegisName: Revolver_Buffalo_Bandit_Card
+    AegisName: Cowraiders2_Card
     Name: Revolver Buffalo Bandit Card
     Type: Card
     Buy: 20
@@ -8102,7 +8102,7 @@ Body:
       Both_Accessory: true
     Script: "bonus bStr,4; bonus2 bAddClass,Class_All,4;  if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",4;\n"
   - Id: 27172
-    AegisName: Scimitar_Buffalo_Bandit_Card
+    AegisName: Cowraiders3_Card
     Name: Scimitar Buffalo Bandit Card
     Type: Card
     Buy: 20
@@ -8111,7 +8111,7 @@ Body:
       Right_Hand: true
     Script: ".@bonus = 5; .@type = getiteminfo(getequipid(EQI_COMPOUND_ON),11); if (.@type == W_DAGGER) { if (getrefine()>=10) { .@bonus += 20; } if (getallrefine()>=28) { .@bonus += 20; } } bonus bBaseAtk,.@bonus; bonus bMatk,.@bonus;\n"
   - Id: 27173
-    AegisName: Elite_Shotgun_Buffalo_Bandit_Card
+    AegisName: E_Cowraiders1_Card
     Name: Elite Shotgun Buffalo Bandit Card
     Type: Card
     Buy: 20
@@ -8120,7 +8120,7 @@ Body:
       Right_Hand: true
     Script: ".@bonus = 10; if (getrefine()>=10) { .@bonus += 20; } if (getallrefine()>=28) { .@bonus += 20; } bonus2 bSkillAtk,\"GS_SPREADATTACK\",.@bonus;\n"
   - Id: 27174
-    AegisName: Elite_Revolver_Buffalo_Bandit_Card
+    AegisName: E_Cowraiders2_Card
     Name: Elite Revolver Buffalo Bandit Card
     Type: Card
     Buy: 20
@@ -8129,7 +8129,7 @@ Body:
       Right_Hand: true
     Script: ".@bonus = 10; if (getrefine()>=10) { .@bonus += 20; } if (getallrefine()>=28) { .@bonus += 20; } bonus2 bSkillAtk,\"GS_RAPIDSHOWER\",.@bonus;\n"
   - Id: 27175
-    AegisName: Elite_Scimitar_Buffalo_Bandit_Card
+    AegisName: E_Cowraiders3_Card
     Name: Elite Scimitar Buffalo Bandit Card
     Type: Card
     Buy: 20
@@ -8138,7 +8138,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bAddSize,Size_Small,10; bonus2 bMagicAddSize,Size_Small,10;\n"
   - Id: 27176
-    AegisName: Brown_Rat_Card
+    AegisName: Rr_Cramp_Card
     Name: Brown Rat Card
     Type: Card
     Buy: 20
@@ -8147,7 +8147,7 @@ Body:
       Garment: true
     Script: ".@str = readparam(bStr); .@bonus = 3*(.@str/10); if (.@str>=120) { .@bonus += 40; } bonus bBaseAtk,.@bonus; bonus bAspdRate,(.@str/10);\n"
   - Id: 27177
-    AegisName: Marsh_Arclouse_Card
+    AegisName: Rr_Arclouse_Card
     Name: Marsh Arclouse Card
     Type: Card
     Buy: 20
@@ -8194,7 +8194,7 @@ Body:
       Right_Hand: true
     Script: ".@r = getrefine(); bonus bLongAtkRate,1 + .@r/2; bonus bCritical,.@r/2;\n"
   - Id: 27182
-    AegisName: Captain_Felock_Card
+    AegisName: Felock_Card
     Name: Captain Felock Card
     Type: Card
     Buy: 20
@@ -8221,7 +8221,7 @@ Body:
       Right_Hand: true
     Script: "bonus bAtk,20; bonus2 bAddRace,RC_Demon,30; bonus2 bAddRace,RC_Undead,30;\n"
   - Id: 27196
-    AegisName: Nihil_M_Heine_Card
+    AegisName: S_Nihil_Card
     Name: Nihil M. Heine Card
     Type: Card
     Buy: 20
@@ -8230,7 +8230,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bMagicAddSize,Size_Small,15;\n"
   - Id: 27197
-    AegisName: Agnes_Lugenburg_Card
+    AegisName: S_Agnes_Card
     Name: Agnes Lugenburg Card
     Type: Card
     Buy: 20
@@ -8239,7 +8239,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bAddSize,Size_Small,15;\n"
   - Id: 27198
-    AegisName: Jurgen_Wigner_Card
+    AegisName: S_Jurgen_Card
     Name: Jurgen Wigner Card
     Type: Card
     Buy: 20
@@ -8248,7 +8248,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bAddRace,RC_Brute,15;\n"
   - Id: 27199
-    AegisName: Spica_Nerius_Card
+    AegisName: S_Spica_Card
     Name: Spica Nerius Card
     Type: Card
     Buy: 20
@@ -8257,7 +8257,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bMagicAddRace,RC_Brute,15;\n"
   - Id: 27249
-    AegisName: Arhi_Card
+    AegisName: Archi_Card
     Name: Arhi Card
     Type: Card
     Buy: 20
@@ -8275,7 +8275,7 @@ Body:
       Shoes: true
     Script: "bonus bMatkRate,3; bonus2 bMagicAtkEle,Ele_Neutral,5; bonus2 bMagicAtkEle,Ele_Earth,5;\n"
   - Id: 27251
-    AegisName: Geffen_Gang_Member_Card
+    AegisName: Geffen_Gang_Card
     Name: Geffen Gang Member Card
     Type: Card
     Buy: 20
@@ -8284,7 +8284,7 @@ Body:
       Shoes: true
     Script: "bonus bCritAtkRate,3; bonus bAspdRate,5;\n"
   - Id: 27252
-    AegisName: Geffen_Bully_Card
+    AegisName: Geffen_Thug_Card
     Name: Geffen Bully Card
     Type: Card
     Buy: 20
@@ -8293,7 +8293,7 @@ Body:
       Shoes: true
     Script: "bonus bCritAtkRate,5; bonus bAspdRate,3;\n"
   - Id: 27253
-    AegisName: Geffen_Shoplifter_Card
+    AegisName: Geffen_Thief_Card
     Name: Geffen Shoplifter Card
     Type: Card
     Buy: 20
@@ -8302,7 +8302,7 @@ Body:
       Shoes: true
     Script: "bonus bMatkRate,3; bonus2 bMagicAtkEle,Ele_Fire,5; bonus2 bMagicAtkEle,Ele_Holy,5;\n"
   - Id: 27254
-    AegisName: Faymont_Card
+    AegisName: Pa_Monk_Card
     Name: Faymont Card
     Type: Card
     Buy: 20
@@ -8338,7 +8338,7 @@ Body:
       Shoes: true
     Script: "bonus bCastrate,3; bonus bLongAtkRate,5; bonus2 bSkillAtk,\"NJ_HUUJIN\",5; bonus2 bSkillAtk,\"NJ_HYOUSENSOU\",5; bonus2 bSkillAtk,\"NJ_KOUENKA\",5;\n"
   - Id: 27258
-    AegisName: Ifodes_Card
+    AegisName: Hyper_Death_Card
     Name: Ifodes Card
     Type: Card
     Buy: 20
@@ -8347,7 +8347,7 @@ Body:
       Shoes: true
     Script: "bonus2 bAddClass,Class_All,3; bonus bAspdRate,5;\n"
   - Id: 27259
-    AegisName: Licheniyes_Card
+    AegisName: Rechenier_Card
     Name: Licheniyes Card
     Type: Card
     Buy: 20
@@ -8356,7 +8356,7 @@ Body:
       Shoes: true
     Script: "bonus bMatkRate,3; bonus2 bMagicAtkEle,Ele_Holy,5; bonus bHealPower,5;\n"
   - Id: 27260
-    AegisName: Odoric_Card
+    AegisName: Odorico_Card
     Name: Odoric Card
     Type: Card
     Buy: 20
@@ -8365,7 +8365,7 @@ Body:
       Shoes: true
     Script: "bonus bAspdRate,3; bonus bLongAtkRate,5;\n"
   - Id: 27261
-    AegisName: Ju_Card
+    AegisName: Jew_Card
     Name: Ju Card
     Type: Card
     Buy: 20
@@ -8374,7 +8374,7 @@ Body:
       Right_Hand: true
     Script: ".@rate = 10 + (getiteminfo(getequipid(EQI_HAND_R),11) == W_BOOK ? 20 : 0) + (getallrefine() >= 28 ? 20 : 0); bonus2 bSkillAtk,\"MG_FIREBOLT\",.@rate; bonus2 bSkillAtk,\"MG_COLDBOLT\",.@rate; bonus2 bSkillAtk,\"MG_LIGHTNINGBOLT\",.@rate;\n"
   - Id: 27262
-    AegisName: Dwigh_Card
+    AegisName: Dy_Card
     Name: Dwigh Card
     Type: Card
     Buy: 20
@@ -8383,7 +8383,7 @@ Body:
       Both_Accessory: true
     Script: "bonus2 bMagicAtkEle,Ele_Dark,20; bonus2 bMagicAtkEle,Ele_Neutral,20;\n"
   - Id: 27263
-    AegisName: Fay_Kanavian_Card
+    AegisName: Fei_Kanabian_Card
     Name: Fay Kanavian Card
     Type: Card
     Buy: 20
@@ -8740,7 +8740,7 @@ Body:
       Armor: true
     Script: "bonus bBaseAtk,100; bonus bAspdRate,25; bonus bMaxHPrate,-20;\n"
   - Id: 27327
-    AegisName: Grim_Reaper_Ankou_Card
+    AegisName: ReaperAnkou_Card
     Name: Grim Reaper Ankou Card
     Type: Card
     Buy: 20
@@ -8751,7 +8751,7 @@ Body:
       Head_Top: true
     Script: ".@r = getrefine(); bonus3 bAutoSpellWhenHit,\"NPC_WIDECURSE\",3,(1+.@r); autobonus2 \"{ bonus2 bAddClass,Class_All,25; bonus bMatkRate,25; }\",(1+.@r),10000,BF_WEAPON|BF_MAGIC; autobonus3 \"{ }\",1000,5000,\"NV_FIRSTAID\",\"{ active_transform 3029,5000; }\"; /* unknown rates */\n"
   - Id: 27328
-    AegisName: Corrupt_Life_Card
+    AegisName: LivingDeath_Card
     Name: Corrupt Life Card
     Type: Card
     Buy: 20
@@ -8770,7 +8770,7 @@ Body:
     Locations:
       Both_Accessory: true
   - Id: 27331
-    AegisName: Kronecker_G_Heine_Card
+    AegisName: S_Kronecker_Card
     Name: Kronecker G. Heine Card
     Type: Card
     Buy: 20
@@ -8787,7 +8787,7 @@ Body:
     Locations:
       Both_Accessory: true
   - Id: 27333
-    AegisName: Skia_Nerius_Card
+    AegisName: S_Skia_Card
     Name: Skia Nerius Card
     Type: Card
     Buy: 20
@@ -8953,7 +8953,7 @@ Body:
       Armor: true
     Script: "bonus2 bSubRace,RC_Undead,10;\n"
   - Id: 31007
-    AegisName: LoVA_Realization_Hades_Card
+    AegisName: LoVA_R_Hades_Card
     Name: LoVA Realization Hades Card
     Type: Card
     Buy: 20
@@ -8971,7 +8971,7 @@ Body:
       Shoes: true
     Script: "bonus2 bHPRegenRate,BaseLevel,10000; if(getrefine()>=7) { bonus bAtk,6*(readparam(bStr)/60); bonus bMaxHPrate,readparam(bStr)/60; }\n"
   - Id: 31009
-    AegisName: LoVA_Realization_Lulu_Card
+    AegisName: LoVA_R_Lulu_Card
     Name: LoVA Realization Lulu Card
     Type: Card
     Buy: 20
@@ -8989,7 +8989,7 @@ Body:
       Shoes: true
     Script: "bonus2 bSPRegenRate,BaseLevel/6,10000; if(getrefine()>=7) { bonus bMatk,6*(readparam(bInt)/30); bonus bMaxSPrate,readparam(bInt)/30; }\n"
   - Id: 31011
-    AegisName: LoVA_Realization_Kima_Card
+    AegisName: LoVA_R_Kima_Card
     Name: LoVA Realization Kima Card
     Type: Card
     Buy: 20
@@ -9007,7 +9007,7 @@ Body:
       Right_Hand: true
     Script: "bonus2 bSkillAtk,\"KN_BOWLINGBASH\",5; if(getrefine()>=7) { bonus bDelayrate,-1; }\n"
   - Id: 31013
-    AegisName: LoVA_Realization_Bahamut_Card
+    AegisName: LoVA_R_Bahamut_Card
     Name: LoVA Realization Bahamut Card
     Type: Card
     Buy: 20
@@ -9025,7 +9025,7 @@ Body:
       Garment: true
     Script: "bonus bMdef,7; bonus bMaxHPrate,6; if(getrefine()>=7) { bonus2 bSkillAtk,\"HW_GRAVITATION\",9; }\n"
   - Id: 31015
-    AegisName: LoVA_Realization_Ragnarok_Card
+    AegisName: LoVA_R_Ragnarok_Card
     Name: LoVA Realization Ragnarok Card
     Type: Card
     Buy: 20
@@ -9034,7 +9034,7 @@ Body:
       Garment: true
     Script: "bonus bMdef,10; bonus bMaxHPrate,10; if(getrefine()>=7) { bonus2 bSkillAtk,\"HW_GRAVITATION\",769; }\n"
   - Id: 31016
-    AegisName: Decorated_Evil_Tree_Card
+    AegisName: XM_Tree_Card
     Name: Decorated Evil Tree Card
     Type: Card
     Buy: 20
@@ -9043,7 +9043,7 @@ Body:
       Armor: true
     Script: "bonus bMaxHP,1000; bonus bMaxSP,150; bonus bFlee,-25;\n"
   - Id: 31017
-    AegisName: Vicious_Cookie_Card
+    AegisName: XM_Cookie_Card
     Name: Vicious Cookie Card
     Type: Card
     Buy: 20
@@ -9052,7 +9052,7 @@ Body:
       Shoes: true
     Script: ".@r = getrefine(); bonus2 bAddClass,Class_All,1+.@r; bonus bMatkRate,1+.@r; bonus bMaxHPrate,-(2+(.@r*2));\n"
   - Id: 31018
-    AegisName: Evil_Dwelling_Box_Card
+    AegisName: XM_Mystcase_Card
     Name: Evil Dwelling Box Card
     Type: Card
     Buy: 20
@@ -9061,7 +9061,7 @@ Body:
       Right_Hand: true
     Script: "bonus bMaxHP,-1225; bonus3 bAddEff,Eff_Curse,5000,ATF_MAGIC;\n"
   - Id: 31019
-    AegisName: Creepy_Demon_Card
+    AegisName: XM_Lude_Card
     Name: Creepy Demon Card
     Type: Card
     Buy: 20
@@ -9070,7 +9070,7 @@ Body:
       Both_Accessory: true
     Script: "bonus bMaxHPrate,-13; bonus3 bAddEffWhenHit,Eff_Curse,4000,ATF_MAGIC;\n"
   - Id: 31020
-    AegisName: Malicious_Baby_Ghost_Card
+    AegisName: XM_Hylozoist_Card
     Name: Malicious Baby Ghost Card
     Type: Card
     Buy: 20
@@ -9079,7 +9079,7 @@ Body:
       Both_Accessory: true
     Script: "bonus bMaxHPrate,-13; bonus3 bAddEffWhenHit,Eff_Curse,4000,ATF_WEAPON;\n"
   - Id: 31021
-    AegisName: Dancing_Marionette_Card
+    AegisName: XM_Marionette_Card
     Name: Dancing Marionette Card
     Type: Card
     Buy: 20
@@ -9088,7 +9088,7 @@ Body:
       Right_Hand: true
     Script: "bonus bAspdRate,10; bonus2 bAddClass,Class_All,-3;\n"
   - Id: 31022
-    AegisName: Abandoned_Teddy_Bear_Card
+    AegisName: XM_Teddy_Bear_Card
     Name: Abandoned Teddy Bear Card
     Type: Card
     Buy: 20
@@ -9097,7 +9097,7 @@ Body:
       Shoes: true
     Script: "bonus bMaxSPRate,20; bonus2 bAddEff2,Eff_Curse,20;\n"
   - Id: 31023
-    AegisName: Celine_Kimi_Card
+    AegisName: XM_Celine_Kimi_Card
     Name: Celine Kimi Card
     Type: Card
     Buy: 20

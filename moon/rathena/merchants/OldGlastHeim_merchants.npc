@@ -39,12 +39,12 @@ glast_01,210,273,5	script	Hugin's butler#pa0829	1_F_04,{
 		case 3:
 		if( Class == Job_Gunslinger || Class == Job_Ninja || Class == Job_Soul_Linker || Class == Job_Star_Gladiator ) 
 			setarray .@equip_type[0],
-				Modified_Str_Boots,
-				Modified_Int_Boots,
-				Modified_Agi_Boots,
-				Modified_Vit_Boots,
-				Modified_Dex_Boots,
-				Modified_Luk_Boots;
+				Modify_Str_Boots,
+				Modify_Int_Boots,
+				Modify_Agi_Boots,
+				Modify_Vit_Boots,
+				Modify_Dex_Boots,
+				Modify_Luk_Boots;
 		else 
 			setarray .@equip_type[0],
 				Temporal_Str_Boots,
@@ -161,12 +161,12 @@ glast_01,212,273,4	script	Hugin's magic master#pa0829	1_F_01,{
 	case Temporal_Dex_Boots:
 	case Temporal_Luk_Boots:
 
-	case Modified_Str_Boots:
-	case Modified_Int_Boots:
-	case Modified_Agi_Boots:
-	case Modified_Vit_Boots:
-	case Modified_Dex_Boots:
-	case Modified_Luk_Boots:
+	case Modify_Str_Boots:
+	case Modify_Int_Boots:
+	case Modify_Agi_Boots:
+	case Modify_Vit_Boots:
+	case Modify_Dex_Boots:
+	case Modify_Luk_Boots:
 		.@equip_name$ = getequipname(EQI_SHOES);
 		setarray .@card[0],
 			getequipcardid(EQI_SHOES,0),
@@ -294,12 +294,12 @@ glast_01,210,270,0	script	Hugin's Craftsman#pa0829	4_F_JOB_BLACKSMITH,{
 	case Temporal_DEX_Boots:	callsub( S_Slot,Temporal_DEX_Boots_ );
 	case Temporal_LUK_Boots:	callsub( S_Slot,Temporal_LUK_Boots_ );
 
-	case Modified_STR_Boots:	callsub( S_Slot,Modified_STR_Boots_ );
-	case Modified_INT_Boots:	callsub( S_Slot,Modified_INT_Boots_ );
-	case Modified_AGI_Boots:	callsub( S_Slot,Modified_AGI_Boots_ );
-	case Modified_VIT_Boots:	callsub( S_Slot,Modified_VIT_Boots_ );
-	case Modified_DEX_Boots:	callsub( S_Slot,Modified_DEX_Boots_ );
-	case Modified_LUK_Boots:	callsub( S_Slot,Modified_LUK_Boots_ );
+	case Modify_Str_Boots:	callsub( S_Slot,Modify_Str_Boots_ );
+	case Modify_Int_Boots:	callsub( S_Slot,Modify_Int_Boots_ );
+	case Modify_Agi_Boots:	callsub( S_Slot,Modify_Agi_Boots_ );
+	case Modify_Vit_Boots:	callsub( S_Slot,Modify_Vit_Boots_ );
+	case Modify_Dex_Boots:	callsub( S_Slot,Modify_Dex_Boots_ );
+	case Modify_Luk_Boots:	callsub( S_Slot,Modify_Luk_Boots_ );
 	default:
 		mes "[Hugin's Craftsman]";
 		mes "This is not it! We need ^0000FFAdvanced Temporal Boots^000000 items! The item ^0000FFwith a stat effect and without a slot^000000!";
@@ -393,12 +393,12 @@ glast_01,184,283,4	script	Dark magic master#pa082	1_F_01,{
 	case Temporal_Int_Boots_:
 	case Temporal_Agi_Boots_:
 	case Temporal_Luk_Boots_:
-	case Modified_Str_Boots_:
-	case Modified_Int_Boots_:
-	case Modified_Agi_Boots_:
-	case Modified_Vit_Boots_:
-	case Modified_Dex_Boots_:
-	case Modified_Luk_Boots_:
+	case Modify_Str_Boots_:
+	case Modify_Int_Boots_:
+	case Modify_Agi_Boots_:
+	case Modify_Vit_Boots_:
+	case Modify_Dex_Boots_:
+	case Modify_Luk_Boots_:
 		break;
 	case -1:
 		mes "[Dark magic master]";

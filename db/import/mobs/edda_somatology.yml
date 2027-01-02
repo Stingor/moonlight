@@ -79,7 +79,7 @@ Body:
     Modes:
       Assist: true
     Drops:
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 100
   - Id: 20538
     AegisName: MD_ED_EREND
@@ -111,7 +111,7 @@ Body:
     Modes:
       Assist: true
     Drops:
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 100
   - Id: 20539
     AegisName: MD_ED_ARMAIA
@@ -143,7 +143,7 @@ Body:
     Modes:
       Assist: true
     Drops:
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 100
   - Id: 20540
     AegisName: MD_ED_EREMES
@@ -175,7 +175,7 @@ Body:
     Modes:
       Assist: true
     Drops:
-      - Item: Silent_Energy_Particle
+      - Item: Particles_Of_Energy1
         Rate: 100
   - Id: 20541
     AegisName: MD_ED_LGTHIGHGUARD

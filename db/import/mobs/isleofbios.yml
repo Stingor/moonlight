@@ -49,7 +49,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3011
@@ -98,7 +98,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3012
@@ -147,7 +147,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3013
@@ -196,7 +196,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3014
@@ -245,7 +245,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3015
@@ -294,7 +294,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3016
@@ -343,7 +343,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3017
@@ -392,7 +392,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3018
@@ -441,7 +441,7 @@ Body:
         Rate: 20
       - Item: Fruit_Of_Mastela
         Rate: 20
-      - Item: Corrupt_Life_Card
+      - Item: LivingDeath_Card
         Rate: 1
         StealProtected: true
   - Id: 3029
@@ -495,6 +495,6 @@ Body:
         Rate: 10000
       - Item: Fruit_Of_Mastela
         Rate: 200
-      - Item: Grim_Reaper_Ankou_Card
+      - Item: ReaperAnkou_Card
         Rate: 1
         StealProtected: true

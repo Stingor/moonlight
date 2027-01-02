@@ -41,7 +41,7 @@ Body:
       - Item: Vigilante_Bow
         Rate: 50
         StealProtected: true
-      - Item: Shotgun_Buffalo_Bandit_Card
+      - Item: Cowraiders1_Card
         Rate: 1
         StealProtected: true
   - Id: 3737
@@ -74,7 +74,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Bandits_Scarf
+      - Item: BanditsScarf
         Rate: 2500
       - Item: Brigan
         Rate: 1000
@@ -83,10 +83,10 @@ Body:
       - Item: Monokage
         Rate: 50
         StealProtected: true
-      - Item: Huuma_Shuriken_of_Dancing_Petals
+      - Item: Huuma_Hundred_Petal
         Rate: 50
         StealProtected: true
-      - Item: Revolver_Buffalo_Bandit_Card
+      - Item: Cowraiders2_Card
         Rate: 1
         StealProtected: true
   - Id: 3738
@@ -119,17 +119,17 @@ Body:
     DamageMotion: 360
     Ai: 04
     Drops:
-      - Item: Brown_Muffler
+      - Item: BrownMuffler
         Rate: 2500
       - Item: Brigan
         Rate: 1000
       - Item: Well_Baked_Cookie
         Rate: 200
         StealProtected: true
-      - Item: Elemental_Origin
+      - Item: Origin_Of_Elemental
         Rate: 50
         StealProtected: true
-      - Item: Scimitar_Buffalo_Bandit_Card
+      - Item: Cowraiders3_Card
         Rate: 1
         StealProtected: true
   - Id: 3739
@@ -166,7 +166,7 @@ Body:
       ChangeTargetMelee: true
       ChangeTargetChase: true
     Drops:
-      - Item: Clean_Bone
+      - Item: CleanBone
         Rate: 2500
       - Item: Rotten_Meat
         Rate: 1500
@@ -208,7 +208,7 @@ Body:
     AttackMotion: 650
     Ai: 04
     Drops:
-      - Item: Deadly_Poison_Powder
+      - Item: DeadlyPoisonPowder
         Rate: 2500
       - Item: Mould_Powder
         Rate: 1500
@@ -360,7 +360,7 @@ Body:
     DamageMotion: 660
     Ai: 04
     Drops:
-      - Item: Broken_Shotgun
+      - Item: BrokenShotgun
         Rate: 2500
       - Item: Brigan
         Rate: 2000
@@ -372,7 +372,7 @@ Body:
       - Item: Hippie_Rope
         Rate: 50
         StealProtected: true
-      - Item: Elite_Shotgun_Buffalo_Bandit_Card
+      - Item: E_Cowraiders1_Card
         Rate: 1
         StealProtected: true
   - Id: 3748
@@ -405,17 +405,17 @@ Body:
     DamageMotion: 600
     Ai: 04
     Drops:
-      - Item: Worn_Revolver
+      - Item: WornRevolver
         Rate: 3000
       - Item: Brigan
         Rate: 2000
-      - Item: Huuma_Shuriken_of_Dancing_Petals
+      - Item: Huuma_Hundred_Petal
         Rate: 250
         StealProtected: true
       - Item: Monokage
         Rate: 100
         StealProtected: true
-      - Item: Elite_Revolver_Buffalo_Bandit_Card
+      - Item: E_Cowraiders2_Card
         Rate: 1
         StealProtected: true
   - Id: 3749
@@ -448,11 +448,11 @@ Body:
     DamageMotion: 500
     Ai: 04
     Drops:
-      - Item: Crude_Scimitar
+      - Item: CrudeScimiter
         Rate: 3000
       - Item: Brigan
         Rate: 2000
-      - Item: Elemental_Origin
+      - Item: Origin_Of_Elemental
         Rate: 150
       - Item: Steak
         Rate: 30
@@ -462,7 +462,7 @@ Body:
       - Item: Mine_Worker_Pickax
         Rate: 10
         StealProtected: true
-      - Item: Elite_Scimitar_Buffalo_Bandit_Card
+      - Item: E_Cowraiders3_Card
         Rate: 1
         StealProtected: true
   - Id: 3787
@@ -497,7 +497,7 @@ Body:
     Modes:
       Detector: true
     Drops:
-      - Item: Swamp_Bug_Shell
+      - Item: SwampBugPeelings
         Rate: 2500
       - Item: Sticky_Mucus
         Rate: 1500
@@ -507,7 +507,7 @@ Body:
       - Item: Hippie_Guitar
         Rate: 50
         StealProtected: true
-      - Item: Marsh_Arclouse_Card
+      - Item: Rr_Arclouse_Card
         Rate: 1
         StealProtected: true
   - Id: 3788
@@ -540,7 +540,7 @@ Body:
     AttackMotion: 500
     Ai: 04
     Drops:
-      - Item: Brown_Rat_Tail
+      - Item: BrownRatTail
         Rate: 3000
       - Item: Meat
         Rate: 500
@@ -550,6 +550,6 @@ Body:
       - Item: Hippie_Rope
         Rate: 10
         StealProtected: true
-      - Item: Brown_Rat_Card
+      - Item: Rr_Cramp_Card
         Rate: 1
         StealProtected: true

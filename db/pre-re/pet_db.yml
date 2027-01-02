@@ -112,7 +112,7 @@ Body:
             Amount: 1
       - Target: SWEETS_DROPS
         ItemRequirements:
-          - Item: Sweets_Festival_Coin
+          - Item: Sweets_Coin
             Amount: 500
           - Item: Candy
             Amount: 50
@@ -1276,7 +1276,7 @@ Body:
         bonus bHPrecovRate,50;
       }
   - Mob: NINE_TAIL
-    TameItem: Sap_Liquid
+    TameItem: Sap_Jelly
     EggItem: Nine_Tail_Egg
     FoodItem: Suspicious_Bottle
     Fullness: 4
@@ -1295,7 +1295,7 @@ Body:
     Evolution:
       - Target: CAT_O_NINE_TAIL
         ItemRequirements:
-          - Item: Sap_Liquid
+          - Item: Sap_Jelly
             Amount: 3
           - Item: Fox_Tail
             Amount: 999
@@ -1304,7 +1304,7 @@ Body:
           - Item: Nine_Tail_Card
             Amount: 1
   - Mob: GREMLIN
-    TameItem: Unprocessed_Parts
+    TameItem: Airship_Part
     EggItem: Gremlin_Egg
     FoodItem: Cheap_Lubricant
     Fullness: 4
@@ -1323,7 +1323,7 @@ Body:
     Evolution:
       - Target: HODREMLIN
         ItemRequirements:
-          - Item: Unprocessed_Parts
+          - Item: Airship_Part
             Amount: 3
           - Item: Damp_Darkness
             Amount: 50
@@ -1332,7 +1332,7 @@ Body:
           - Item: Hodremlin_Card
             Amount: 1
   - Mob: MUMMY
-    TameItem: Elixir_Bandages
+    TameItem: Elixir_Bandage
     EggItem: Mummy_Egg
     FoodItem: Mementos
     Fullness: 7
@@ -1349,7 +1349,7 @@ Body:
     Evolution:
       - Target: ANCIENT_MUMMY
         ItemRequirements:
-          - Item: Elixir_Bandages
+          - Item: Elixir_Bandage
             Amount: 3
           - Item: Rune_Of_Darkness
             Amount: 200
@@ -1358,9 +1358,9 @@ Body:
           - Item: Ancient_Mummy_Card
             Amount: 1
   - Mob: TEDDY_BEAR
-    TameItem: Small_Needle_Kit
+    TameItem: Little_Dall_Needle
     EggItem: Teddy_Bear_Egg
-    FoodItem: Cotton_Tufts
+    FoodItem: Wad_Of_Cotton
     Fullness: 3
     IntimacyFed: 50
     CaptureRate: 2000
@@ -1375,7 +1375,7 @@ Body:
     Evolution:
       - Target: XM_TEDDY_BEAR
         ItemRequirements:
-          - Item: Small_Needle_Kit
+          - Item: Little_Dall_Needle
             Amount: 3
           - Item: Cursed_Seal
             Amount: 300
@@ -1497,7 +1497,7 @@ Body:
       }
   - Mob: MOONLIGHT
     EggItem: Moonlight_Egg
-    FoodItem: Luxurious_Pet_Food
+    FoodItem: High_Class_Pet_food
     Fullness: 1
     HungryDelay: 120
     IntimacyFed: 15
@@ -1573,11 +1573,11 @@ Body:
 #    Evolution:
 #      - Target: ORK_HERO2
 #        ItemRequirements:
-#          - Item: Powerful_Soul_Essence
+#          - Item: Mightysoul_Essence
 #            Amount: 30
 #          - Item: Orc_Warrior_Card
 #            Amount: 10
-#          - Item: Orc_Baby_Card
+#          - Item: Orc_Baby_Card_Card
 #            Amount: 10
 #          - Item: Voucher_Of_Orcish_Hero
 #            Amount: 10
@@ -1631,7 +1631,7 @@ Body:
         bonus bHit,4;
       }
   - Mob: AM_MUT
-    EggItem: Am_Mut_Egg
+    EggItem: Ammut_Egg
     FoodItem: Pet_Food
     Fullness: 2
     HungryDelay: 120
@@ -1681,7 +1681,7 @@ Body:
     Evolution:
       - Target: MOONLIGHT
         ItemRequirements:
-          - Item: Powerful_Soul_Essence
+          - Item: Mightysoul_Essence
             Amount: 30
           - Item: Nine_Tail_Card
             Amount: 10
@@ -1690,7 +1690,7 @@ Body:
           - Item: Munak_Card
             Amount: 10
   - Mob: GRAND_PECO
-    EggItem: Grand_Peco_Peco_Egg
+    EggItem: Grand_Peco_Egg
     FoodItem: Pet_Food
     Fullness: 2
     HungryDelay: 120
@@ -1766,7 +1766,7 @@ Body:
         bonus bHit,1;
       }
   - Mob: XM_TEDDY_BEAR
-    EggItem: Xm_Teddy_Bear_Egg
+    EggItem: Xm_Teddybear_Egg
     FoodItem: Pet_Food
     Fullness: 2
     HungryDelay: 120
@@ -1814,7 +1814,7 @@ Body:
         bonus bAtk,3;
       }
   - Mob: DR_LUNATIC
-    EggItem: Dr_Lunatic_Egg
+    EggItem: Leaf_Lunatic_Egg
     FoodItem: Pet_Food
     Fullness: 2
     HungryDelay: 120
@@ -1843,7 +1843,7 @@ Body:
         bonus bAtk,2;
       }
   - Mob: LITTLE_ISIS
-    EggItem: Little_Isis_Egg
+    EggItem: Littleisis_Egg
     FoodItem: Pet_Food
     Fullness: 2
     HungryDelay: 120
@@ -1864,7 +1864,7 @@ Body:
         bonus2 bAddClass,Class_All,1;
       }
   - Mob: DIABOLIC2
-    EggItem: Diabolic_2_Egg
+    EggItem: Diabolic_Egg2
     FoodItem: Pet_Food
     Fullness: 2
     HungryDelay: 120
@@ -1897,7 +1897,7 @@ Body:
         bonus bMatkRate,1;
       }
   - Mob: DELETER_2
-    EggItem: Fire_Deleter_Egg
+    EggItem: Red_Deleter_Egg2
     FoodItem: Pet_Food
     Fullness: 2
     HungryDelay: 120
@@ -1921,7 +1921,7 @@ Body:
         bonus bAspdRate,1;
       }
   - Mob: SWEETS_DROPS
-    EggItem: Sweet_Drops_Egg
+    EggItem: Sweets_Drops_Egg
     FoodItem: Candy
     Fullness: 2
     HungryDelay: 120
@@ -1936,7 +1936,7 @@ Body:
         bonus2 bExpAddClass,Class_All,1;
       }
 #  - Mob: NIGHTMARE_TERROR_H
-#    EggItem: Rigid_Nightmare_Terror_Egg
+#    EggItem: Nightmare_TerrorH_EGG
 #    FoodItem: Pet_Food
 #    Fullness: 2
 #    HungryDelay: 120
@@ -1961,7 +1961,7 @@ Body:
 #        bonus bInt,1;
 #      }
 #  - Mob: WANDER_MAN_H
-#    EggItem: Contaminated_Wanderer_Egg
+#    EggItem: Wanderer_H_EGG
 #    FoodItem: Pet_Food
 #    Fullness: 2
 #    HungryDelay: 120
@@ -2058,8 +2058,8 @@ Body:
         bonus bMdef,4;
       }
 #  - Mob: BACSOJIN2
-#    EggItem: Bacsojin2_Egg_
-#    FoodItem: Luxurious_Pet_Food
+#    EggItem: Bacsojin_Egg2
+#    FoodItem: High_Class_Pet_food
 #    Fullness: 7
 #    IntimacyFed: 10
 #    CaptureRate: 50
@@ -2081,8 +2081,8 @@ Body:
 #        bonus bMaxSPRate,2;
 #      }
 #  - Mob: ORK_HERO2
-#    EggItem: Orc_Hero_Egg_
-#    FoodItem: Luxurious_Pet_Food
+#    EggItem: Ork_Hero_EGG
+#    FoodItem: High_Class_Pet_food
 #    Fullness: 2
 #    HungryDelay: 120
 #    IntimacyFed: 15

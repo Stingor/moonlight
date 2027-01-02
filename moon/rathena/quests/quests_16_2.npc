@@ -618,7 +618,7 @@ prt_cas_q,18,37,5	script	Skia Nerius#ep162_01	4_EP16_SKIA,{
 		mes "[Kronecker]";
 		mes "You can continue to enjoy everything you did as a guest. We have agreed on it.";
 		mes "As you always have shown us honest faith.";
-		getitem Honor_Proof,10;
+		getitem TokenOfHonor,10;
 		getexp 500000,500000;
 		completequest 7741;// Let's return
 		terra_gloria_main = 24;
@@ -3874,7 +3874,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 		mes "Lebedev guys baked it...";
 		mes "Then, I have no choice but to taste it. Give it to me.";
 		next;
-		if (countitem(Delicious_Handmade_Cookie) < 1) {
+		if (countitem(Handmade_cookie2) < 1) {
 			mes "[USU commander Elena]";
 			mes "...Why are you empty-handed? Where is the cookie?";
 			close3;
@@ -3884,7 +3884,7 @@ rebel_in,70,78,3	script	Elena Volkova#16.2rm	4_F_ELENA,{
 		mes "It smells good.";
 		mes "Seems like they gave a great effort. Tell them thanks.";
 		completequest 16031;// Service: Cookies delivery
-		delitem Delicious_Handmade_Cookie,1;
+		delitem Handmade_cookie2,1;
 		close3;
 	}
 
@@ -4837,7 +4837,7 @@ OnInit:
 	questinfo( QTYPE_QUEST, QMARK_NONE, "terra_gloria_main > 16 && (lebedev_quest_16_2 == 0 || lebedev_quest_16_2 == 5 || lebedev_quest_16_2 == 8 || lebedev_quest_16_2 == 10)" );
 
 	// twins daily quest : "Service: Cookies delivery"
-	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16031) == 1 && countitem(Delicious_Handmade_Cookie) > 0" );
+	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16031) == 1 && countitem(Handmade_cookie2) > 0" );
 	end;
 }
 
@@ -9083,18 +9083,18 @@ rebel_in,91,67,3	script	Ericsson Adler#16.2rm	4_MAL_CAPTAIN,{
 		mes "(......Cookies...?)";
 		erasequest 16016;// Borrowing wisdom of the experts
 		setquest 16033;// Bring dessert and listen the story
-		getitem Delicious_Handmade_Cookie,1;
+		getitem Handmade_cookie2,1;
 		lebedev_quest_16_2 = 7;
 		questinfo_refresh();
 		close;
 	}
-	if (lebedev_quest_16_2 == 7 && countitem(Delicious_Handmade_Cookie) < 1) {
+	if (lebedev_quest_16_2 == 7 && countitem(Handmade_cookie2) < 1) {
 		mes "[Detached Force commander Ericsson]";
 		mes "You're back! Don't be so nervous. They are good kids. Go speak to them.";
 		next;
 		mes "[Detached Force commander Ericsson]";
 		mes "Don't preach at them too much. If they have problems, listen to them. Make sure you give them cookies.";
-		getitem Delicious_Handmade_Cookie,1;
+		getitem Handmade_cookie2,1;
 		close;
 	}
 	// twins daily quest
@@ -9103,7 +9103,7 @@ rebel_in,91,67,3	script	Ericsson Adler#16.2rm	4_MAL_CAPTAIN,{
 		mes "Cookies? Lebedev twins made them?";
 		mes "Then I have no choice but to eat them. Give them to me.";
 		next;
-		if (countitem(Delicious_Handmade_Cookie) < 1) {
+		if (countitem(Handmade_cookie2) < 1) {
 			mes "[Detached Force commander Ericsson]";
 			mes "You said there were cookies. Where are they?";
 			close;
@@ -9114,7 +9114,7 @@ rebel_in,91,67,3	script	Ericsson Adler#16.2rm	4_MAL_CAPTAIN,{
 		mes "[Detached Force commander Ericsson]";
 		mes "Hmm, good! Tell them thanks.";
 		completequest 16030;// Service: Cookies delivery
-		delitem Delicious_Handmade_Cookie,1;
+		delitem Handmade_cookie2,1;
 		close;
 	}
 
@@ -9289,7 +9289,7 @@ OnInit:
 	end;
 
 	// twins daily quest : "Service: Cookies delivery"
-	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16030) == 1 && countitem(Delicious_Handmade_Cookie) > 0" );
+	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16030) == 1 && countitem(Handmade_cookie2) > 0" );
 	end;
 }
 
@@ -9332,7 +9332,7 @@ einbroch,167,160,3	script	Flower Girl#16.2rm	1_M_SIZ,{
 		mes "[Flower Girl]";
 		mes "Here, this bouquet is beautiful.";
 		delitem Smooth_Paper,3;
-		getitem Cherished_Bouquet,1;
+		getitem Cherish_Bouquet,1;
 		if (isbegin_quest(16046) == 1) {
 			erasequest 16046;// DIY obtaining bouquet materials
 			setquest 16047;// Quiet memorial ceremony
@@ -9344,7 +9344,7 @@ einbroch,167,160,3	script	Flower Girl#16.2rm	1_M_SIZ,{
 		close;
 	}
 	if (isbegin_quest(16047) == 1 || isbegin_quest(16052) == 1) {
-		if (countitem(Cherished_Bouquet) < 1) {
+		if (countitem(Cherish_Bouquet) < 1) {
 			mes "[Flower Girl]";
 			mes "Hello, welcome back. Which flower do you need?";
 			next;
@@ -9368,7 +9368,7 @@ einbroch,167,160,3	script	Flower Girl#16.2rm	1_M_SIZ,{
 			mes "[Flower Girl]";
 			mes "Here, this bouquet is beautiful.";
 			delitem Smooth_Paper,3;
-			getitem Cherished_Bouquet,1;
+			getitem Cherish_Bouquet,1;
 			close;
 		}
 		mes "[Flower Girl]";
@@ -9403,7 +9403,7 @@ OnInit:
 
 einbroch,162,153,3	script	Huge Tree#16.2rm	4_BULLETIN_BOARD2,{
 	if (isbegin_quest(16047) == 1) {
-		if (countitem(Cherished_Bouquet) < 1) {
+		if (countitem(Cherish_Bouquet) < 1) {
 			mes "You searched through your back.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
@@ -9451,7 +9451,7 @@ einbroch,162,153,3	script	Huge Tree#16.2rm	4_BULLETIN_BOARD2,{
 			mes "Irene will thank you. Bye...";
 			erasequest 16047;// Quiet memorial ceremony
 			setquest 16048;// Traces of old story
-			delitem Cherished_Bouquet,1;
+			delitem Cherish_Bouquet,1;
 			close;
 		}
 		mes "[" + strcharinfo(0) + "]";
@@ -9529,11 +9529,11 @@ einbroch,162,153,3	script	Huge Tree#16.2rm	4_BULLETIN_BOARD2,{
 		mes "Thank you. If you don't mind, please stop by my house occasionally and talk to this old woman...";
 		erasequest 16047;// Quiet memorial ceremony
 		setquest 16048;// Traces of old story
-		delitem Cherished_Bouquet,1;
+		delitem Cherish_Bouquet,1;
 		close;
 	}
 	if (isbegin_quest(16052) == 1) {
-		if (countitem(Cherished_Bouquet) < 1) {
+		if (countitem(Cherish_Bouquet) < 1) {
 			mes "You searched through your back.";
 			next;
 			mes "[" + strcharinfo(0) + "]";
@@ -9553,7 +9553,7 @@ einbroch,162,153,3	script	Huge Tree#16.2rm	4_BULLETIN_BOARD2,{
 		mes "Just then, you met grandma Lucy near the tree and said hello to her.";
 		erasequest 16052;// Quiet memorial ceremony
 		setquest 16053;// Ongoing old story
-		delitem Cherished_Bouquet,1;
+		delitem Cherish_Bouquet,1;
 		close;
 	}
 	mes "[Huge Tree]";
@@ -9562,8 +9562,8 @@ einbroch,162,153,3	script	Huge Tree#16.2rm	4_BULLETIN_BOARD2,{
 	close;
 
 OnInit:
-	questinfo( QTYPE_QUEST,QMARK_YELLOW, " isbegin_quest(16047) == 1 && countitem(Cherished_Bouquet) > 0 " );
-	questinfo( QTYPE_QUEST,QMARK_YELLOW, " isbegin_quest(16052) == 1 && countitem(Cherished_Bouquet) > 0 " );
+	questinfo( QTYPE_QUEST,QMARK_YELLOW, " isbegin_quest(16047) == 1 && countitem(Cherish_Bouquet) > 0 " );
+	questinfo( QTYPE_QUEST,QMARK_YELLOW, " isbegin_quest(16052) == 1 && countitem(Cherish_Bouquet) > 0 " );
 	end;
 }
 
@@ -9637,7 +9637,7 @@ rebel_in,19,48,5	script	Mason Bender#16.2rm	4_M_KHMAN,{
 		mes "No, no. I don't have any prejudice against them any more.";
 		mes "Please give it to me. Let me judge it with my talented taste!";
 		next;
-		if (countitem(Delicious_Handmade_Cookie) < 1) {
+		if (countitem(Handmade_cookie2) < 1) {
 			mes "[Mason Bender]";
 			mes "Why aren't you giving me the cookie?";
 			next;
@@ -9656,7 +9656,7 @@ rebel_in,19,48,5	script	Mason Bender#16.2rm	4_M_KHMAN,{
 		mes "[Mason Bender]";
 		mes "I can see how much effort they gave to make them. It's delicious.";
 		completequest 16028;// Service: Cookies delivery
-		delitem Delicious_Handmade_Cookie,1;
+		delitem Handmade_cookie2,1;
 		close;
 	}
 
@@ -9938,7 +9938,7 @@ OnInit:
 	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16014) == 1" );
 
 	// twins daily quest : "Service: Cookies delivery"
-	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16028) == 1 && countitem(Delicious_Handmade_Cookie) > 0" );
+	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16028) == 1 && countitem(Handmade_cookie2) > 0" );
 	end;
 }
 
@@ -10128,7 +10128,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 		mes "Hey, I'm just kidding. Don't look at me like that.";
 		mes "They seem to have found their former character. That's good. You did a great job.";
 		next;
-		if (countitem(Delicious_Handmade_Cookie) < 1) {
+		if (countitem(Handmade_cookie2) < 1) {
 			mes "[Milo River]";
 			mes "...By the way, where are the cookies?";
 			mes "You don't have anything for me? What a shame! Well~ I like cookies too~";
@@ -10138,7 +10138,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 		mes "So don't look at me like that!!";
 		mes "Just give me the cookies!";
 		completequest 16027;// Service: Cookies delivery
-		delitem Delicious_Handmade_Cookie,1;
+		delitem Handmade_cookie2,1;
 		close;
 	}
 
@@ -10331,11 +10331,11 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 				mes "[Milo River]";
 				mes "Thank you! I will give you enough Anchovy cookies.";
 				mes "They are for cats. Give them to Charity and bring back the rest of them. Make sure you don't eat them.";
-				getitem Crispy_Anchovy,1;
+				getitem Anchovy_cookie,1;
 				setquest 16041;// Investigation: Capture strolling cat operation
 				close;
 			case 1:
-				if (countitem(Crispy_Anchovy) < 1) {
+				if (countitem(Anchovy_cookie) < 1) {
 					mes "[Milo River]";
 					mes "Oops? You've come back in empty hands. Where are your Anchovy cookies? Have you run out of them already?";
 					next;
@@ -10349,7 +10349,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 					next;
 					mes "[Milo River]";
 					mes "Anyway, I'll give you the Anchovy cookies again. Please keep them safe. This time, you return with Charity and Anchovy cookies!";
-					getitem Crispy_Anchovy,1;
+					getitem Anchovy_cookie,1;
 					close;
 				}
 				mes "[Milo River]";
@@ -10387,11 +10387,11 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 					mes "[Milo River]";
 					mes "Use the Anchovy cookies to find Charity and bring the rest of them!";
 					mes "Make sure you don't eat them. Got it?";
-					getitem Crispy_Anchovy,1;
+					getitem Anchovy_cookie,1;
 					setquest 16043;// Investigation: Capture someone's craving operation
 					close;
 				case 1:
-					if (countitem(Crispy_Anchovy) < 1) {
+					if (countitem(Anchovy_cookie) < 1) {
 						mes "[Milo River]";
 						mes "Oops? You've come back in empty hands. Where are your Anchovy cookies? Have you run out of them already?";
 						next;
@@ -10405,7 +10405,7 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 						next;
 						mes "[Milo River]";
 						mes "Anyway, I'll give you the Anchovy cookies again. Please keep them safe. This time, you return with Charity and Anchovy cookies!";
-						getitem Crispy_Anchovy,1;
+						getitem Anchovy_cookie,1;
 						close;
 					}
 					mes "[Milo River]";
@@ -10495,8 +10495,8 @@ rebel_in,108,27,3	script	Milo River#16.2rm	4_M_GUNSLINGER2,{
 			}
 			cloakonnpcself( "Morana Rudel#16.2rm" );
 			cloakonnpcself( "Nice Looking Gun#16.2rm" );
-			if (countitem(Crispy_Anchovy) > 0)
-				delitem Crispy_Anchovy, 1;
+			if (countitem(Anchovy_cookie) > 0)
+				delitem Anchovy_cookie, 1;
 			erasequest 16044;// In charge of Charity
 			setquest 16042;// Charity temporarily stays
 			getexp 100000,100000;
@@ -10559,7 +10559,7 @@ OnInit:
 	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16013) == 1" );
 
 	// twins daily quest : "Service: Cookies delivery"
-	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16027) == 1 && countitem(Delicious_Handmade_Cookie) > 0" );
+	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16027) == 1 && countitem(Handmade_cookie2) > 0" );
 	end;
 }
 
@@ -10571,7 +10571,7 @@ rebel_in,106,25,3	duplicate(dummy_cloaked_npc)	Charity#16.2rm	4_CAT
 // Milo - Cat
 einbech,34,209,3	script	Empty bench#16.2rm2	HIDDEN_NPC,{
 	if (isbegin_quest(16041) == 1 || isbegin_quest(16043) == 1) {
-		if (countitem(Crispy_Anchovy) < 1) {
+		if (countitem(Anchovy_cookie) < 1) {
 			mes "No more Anchovy cookie. Let's go back to Milo and get some more.";
 			close;
 		}
@@ -10638,7 +10638,7 @@ rebel_in,90,51,5	script	Rachel Smith#16.2rm	4_F_GUNSLINGER2,{
 		mes "Cookies? Where did you get them? Aha... Made by Lebedev kids?";
 		mes "Well. Thank you!";
 		next;
-		if (countitem(Delicious_Handmade_Cookie) < 1) {
+		if (countitem(Handmade_cookie2) < 1) {
 			mes "[Rachel Smith]";
 			mes "Hmm? Where is the cookie?";
 			close;
@@ -10647,7 +10647,7 @@ rebel_in,90,51,5	script	Rachel Smith#16.2rm	4_F_GUNSLINGER2,{
 		mes "[Rachel Smith]";
 		mes "Smells nice... I will ask them the recipe later.";
 		completequest 16029;// Service: Cookies delivery
-		delitem Delicious_Handmade_Cookie,1;
+		delitem Handmade_cookie2,1;
 		close;
 	}
 
@@ -10886,7 +10886,7 @@ OnInit:
 	questinfo( QTYPE_QUEST, QMARK_NONE, (.@terra_main$ + " && ((checkquest(16037,PLAYTIME) == -1 && (" + .@has_item$ + ")) || checkquest(16037,PLAYTIME) == 2)") );
 
 	// twins daily quest : "Service: Cookies delivery"
-	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16029) == 1 && countitem(Delicious_Handmade_Cookie) > 0" );
+	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16029) == 1 && countitem(Handmade_cookie2) > 0" );
 	end;
 }
 
@@ -11141,8 +11141,8 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 			mes "[Hogar]";
 			mes "You are taking off your gear.";
 			close;
-		case Fictitious_Robe:
-		case Consultative_Robe:
+		case Agenda_Robe:
+		case Consultation_Robe:
 			break;
 		default:
 			mes "[Hogar]";
@@ -11162,24 +11162,24 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 
 		// unknown rates
 		setarray .@enhance[0],
-			Rune_of_Strength_Lv_1,
-			Rune_of_Agility_Lv_1,
-			Rune_of_Vitality_Lv_1,
-			Rune_of_Intellect_Lv_1,
-			Rune_of_Dexterity_Lv_1,
-			Rune_of_Luck_Lv_1,
-			Rune_of_Strength_Lv_2,
-			Rune_of_Agility_Lv_2,
-			Rune_of_Vitality_Lv_2,
-			Rune_of_Intellect_Lv_2,
-			Rune_of_Dexterity_Lv_2,
-			Rune_of_Luck_Lv_2,
-			Rune_of_Strength_Lv_3,
-			Rune_of_Agility_Lv_3,
-			Rune_of_Vitality_Lv_3,
-			Rune_of_Intellect_Lv_3,
-			Rune_of_Dexterity_Lv_3,
-			Rune_of_Luck_Lv_3;
+			Neev_STR_1,
+			Neev_AGI_1,
+			Neev_VIT_1,
+			Neev_INT_1,
+			Neev_DEX_1,
+			Neev_LUK_1,
+			Neev_STR_2,
+			Neev_AGI_2,
+			Neev_VIT_2,
+			Neev_INT_2,
+			Neev_DEX_2,
+			Neev_LUK_2,
+			Neev_STR_3,
+			Neev_AGI_3,
+			Neev_VIT_3,
+			Neev_INT_3,
+			Neev_DEX_3,
+			Neev_LUK_3;
 		.@size = getarraysize(.@enhance);
 
 		if (.@card[3] == 0)
@@ -11215,8 +11215,8 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 			mes "[Hogar]";
 			mes "I forgot to tell you something. I only upgrade accessories equipped on the left slot. Equip it on your left slot first and then let me upgrade it.";
 			close;
-		case Mercenary_Ring_Type_A:
-		case Mercenary_Ring_Type_B:
+		case Mercenary_Ring_A:
+		case Mercenary_Ring_B:
 			break;
 		default:
 			mes "[Hogar]";
@@ -11284,8 +11284,8 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 			mes "[Hogar]";
 			mes "You are taking off your gear.";
 			close;
-		case Fictitious_Robe:
-		case Consultative_Robe:
+		case Agenda_Robe:
+		case Consultation_Robe:
 			break;
 		default:
 			mes "[Hogar]";
@@ -11341,8 +11341,8 @@ rebel_in,90,40,5	script	Hogar#pa0829	4_M_MASKMAN,{
 			mes "[Hogar]";
 			mes "I forgot to tell you something. I only initialize accessories equipped on the left slot. Equip it on your left slot first and then let me initialize it.";
 			close;
-		case Mercenary_Ring_Type_A:
-		case Mercenary_Ring_Type_B:
+		case Mercenary_Ring_A:
+		case Mercenary_Ring_B:
 			break;
 		default:
 			mes "[Hogar]";
@@ -11511,12 +11511,12 @@ rebel_in,74,67,5	script	Strasse#rebel_in	4_M_TATIO,{
 	next;
 
 	setarray .@item[0],
-		Fictitious_Robe, 1000,
-		Consultative_Robe, 1000,
+		Agenda_Robe, 1000,
+		Consultation_Robe, 1000,
 		C_Combat_Vestige, 1500,
 		Republic_Hat, 2500,
-		Mercenary_Ring_Type_A, 1500,
-		Mercenary_Ring_Type_B, 1500;
+		Mercenary_Ring_A, 1500,
+		Mercenary_Ring_B, 1500;
 
 	.@s = (select( "Agenda Robe", "Consultation Robe", "Costume Combat Vestige", "Hat of Republic", "Mercenary Ring A type", "Mercenary Ring B type" ) - 1) * 2;
 	mes "[Strasse]";
@@ -13854,7 +13854,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		close;
 	}
 	if (lebedev_quest_16_2 == 7) {
-		if (countitem(Delicious_Handmade_Cookie) < 1) {
+		if (countitem(Handmade_cookie2) < 1) {
 			mes "[Jana Levedeva]";
 			mes "You're here again?";
 			next;
@@ -13979,7 +13979,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "[" + strcharinfo(0) + "]";
 		mes "(You heard their story. Let's go to ^0000CDElena Volkova^000000 and tell her.)";
 		lebedev_quest_16_2 = 8;
-		delitem Delicious_Handmade_Cookie,1;
+		delitem Handmade_cookie2,1;
 		erasequest 16033;// Bring dessert and listen the story
 		setquest 16017;// Twin's sincere confession
 		close;
@@ -14157,14 +14157,14 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			mes "To Milo, Mason and Rachel.";
 			mes "And to commander Adler and commander Elena as well, please.";
 			mes "Make sure you tell them we made these.";
-			if (checkweight(Delicious_Handmade_Cookie,5) == 0) {
+			if (checkweight(Handmade_cookie2,5) == 0) {
 				next;
 				mes "[Jana Levedeva]";
 				mes "You don't have enough space in your bag.";
 				mes "Please make some space. We don't want the cookies to get broken.";
 				close;
 			}
-			getitem Delicious_Handmade_Cookie,5;
+			getitem Handmade_cookie2,5;
 			setquest 16027;// Service: Cookies delivery
 			setquest 16028;// Service: Cookies delivery
 			setquest 16029;// Service: Cookies delivery
@@ -14191,7 +14191,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "If you tell the book name to the librarian, he/she will hand it you.";
 		close;
 	case 16024:
-		if (countitem(Borrowed_Book) < 1) {
+		if (countitem(Borrow_Book) < 1) {
 			mes "[Jana Levedeva]";
 			mes "Oh, you're back? Please give the book!";
 			mes "The book... You don't have it? Don't tell me you lost it.";
@@ -14212,7 +14212,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 		mes "(Hmm, she's not mentioning about returning it.)";
 		erasequest 16024;// Service: Loaned book delivery
 		setquest 16020;// Daily babysitting
-		delitem Borrowed_Book,1;
+		delitem Borrow_Book,1;
 		getexp 200000,200000;
 		getitem Swz_Honor_Token,3;
 		close;
@@ -14263,7 +14263,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 			mes "[Jana Levedeva]";
 			mes "Please bring them to the five people I mentioned.";
 			mes "They are Milo, Mason, Rachel, commander Ericsson and commander Elena.";
-			if (countitem(Delicious_Handmade_Cookie) < 1) {
+			if (countitem(Handmade_cookie2) < 1) {
 				next;
 				mes "[Jana Levedeva]";
 				mes "Oh, did you eat all those cookies?";
@@ -14273,7 +14273,7 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 				mes "[Jana Levedeva]";
 				mes "We will give you some more. Make sure you bring them to those five people please.";
 				mes "Glutton " + strcharinfo(0) + " Older " + .@genre$ + " we will make you more cookies for you next time!";
-				getitem Delicious_Handmade_Cookie, .@cookie;
+				getitem Handmade_cookie2, .@cookie;
 			}
 			close;
 		}
@@ -14296,14 +14296,14 @@ rebel_in,109,54,3	script	Jana Levedeva#16.2rm	4_F_ANYA,{
 OnInit:
 	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16012) == 1" );
 	questinfo( QTYPE_QUEST, QMARK_NONE, "lebedev_quest_16_2 == 4" );
-	questinfo( QTYPE_QUEST, QMARK_NONE, "lebedev_quest_16_2 == 7 && countitem(Delicious_Handmade_Cookie) > 0" );
+	questinfo( QTYPE_QUEST, QMARK_NONE, "lebedev_quest_16_2 == 7 && countitem(Handmade_cookie2) > 0" );
 	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16018) == 1" );
 
 	// daily
 	questinfo( QTYPE_QUEST, QMARK_NONE, "checkquest(16020,PLAYTIME) == 2" );
 	questinfo( QTYPE_QUEST, QMARK_NONE, "lebedev_quest_16_2 > 10 && checkquest(16020,PLAYTIME) == -1 && isbegin_quest(16021) == 0 && isbegin_quest(16023) == 0 && isbegin_quest(16024) == 0 && isbegin_quest(16025) == 0 && isbegin_quest(16026) == 0 && isbegin_quest(16027) == 0" );
 	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16027) == 2 && isbegin_quest(16028) == 2 && isbegin_quest(16029) == 2 && isbegin_quest(16030) == 2 && isbegin_quest(16031) == 2" );
-	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16024) == 1 && countitem(Borrowed_Book) > 0" );
+	questinfo( QTYPE_QUEST, QMARK_NONE, "isbegin_quest(16024) == 1 && countitem(Borrow_Book) > 0" );
 	questinfo( QTYPE_QUEST, QMARK_NONE, "checkquest(16025,HUNTING) == 2 && countitem(Gun_Powder) > 0" );
 	questinfo( QTYPE_QUEST, QMARK_NONE, "checkquest(16026,HUNTING) == 2 && countitem(Explosive_Powder) > 0" );
 	end;
@@ -14324,7 +14324,7 @@ prt_in,165,89,1	script	Librarian in charge of juveniles 	1_F_LIBRARYGIRL,{
 		mes "For juvenile books, only designated rental service is available.";
 		close;
 	}
-	if (isbegin_quest(16024) == 1 && countitem(Borrowed_Book) < 1) {
+	if (isbegin_quest(16024) == 1 && countitem(Borrow_Book) < 1) {
 		mes "[Librarian in charge of juveniles]";
 		mes "Have you lost the book you borrowed?";
 		mes "Yes... We accept your report of a loss.";
@@ -14384,7 +14384,7 @@ prt_in,165,89,1	script	Librarian in charge of juveniles 	1_F_LIBRARYGIRL,{
 	mes "Yes. Here it is. Please abide by the deadline.";
 	erasequest .@quest_id[.@i];
 	setquest 16024;// Service: Loaned book delivery
-	getitem Borrowed_Book,1;
+	getitem Borrow_Book,1;
 	close;
 }
 
@@ -14392,7 +14392,7 @@ prt_in,165,89,1	script	Librarian in charge of juveniles 	1_F_LIBRARYGIRL,{
 prt_in,177,26,6	script	Knight Windsor#ep162	4_M_JOB_KNIGHT1,{
 	switch( isbegin_quest(7746) ) {
 	case 0:
-		if (countitem(Old_Rings) < 1)
+		if (countitem(Old_Couple_Ring) < 1)
 			break;
 		mes "[Benedict Windsor]";
 		mes "What is it?";
@@ -14430,7 +14430,7 @@ prt_in,177,26,6	script	Knight Windsor#ep162	4_M_JOB_KNIGHT1,{
 		mes "[Benedict Windsor]";
 		mes "... Thanks.";
 		mes "...";
-		delitem Old_Rings,1;
+		delitem Old_Couple_Ring,1;
 		setquest 7746;// A pair of old rings
 		completequest 7746;// A pair of old rings
 		getexp 100000,100000;
@@ -14539,7 +14539,7 @@ prt_monk,93,254,3	script	Sister Margaret#ep162	1_F_PRIEST,{
 yuno_in01,163,31,3	script	Blacksmith Cleaver#ep16	4_TOWER_17,{
 	switch( isbegin_quest(7749) ) {
 	case 0:
-		if (countitem(Decorated_Archers_Thimble) < 1) {
+		if (countitem(Deco_Thimble_Archer) < 1) {
 			mes "[Cleaver]";
 			mes "You can smelt your gears over there.";
 			mes "I don't take requests for personal production or smelting.";
@@ -14588,7 +14588,7 @@ yuno_in01,163,31,3	script	Blacksmith Cleaver#ep16	4_TOWER_17,{
 		mes "Thank you ... for coming all the way here.";
 		mes "I have to delay my work for a while.";
 		mes "....";
-		delitem Decorated_Archers_Thimble,1;
+		delitem Deco_Thimble_Archer,1;
 		setquest 7749;// Bow Thimble Decoration
 		completequest 7749;// Bow Thimble Decoration
 		getexp 100000,100000;
@@ -14610,7 +14610,7 @@ yuno_in01,163,31,3	script	Blacksmith Cleaver#ep16	4_TOWER_17,{
 que_job01,89,91,1	script	Guile Marovitz#ep162	1_M_JOBTESTER,{
 	switch( isbegin_quest(7750) ) {
 	case 0:
-		if (countitem(Assassins_Mark_Dagger) < 1) {
+		if (countitem(Assassin_PT_Dagger) < 1) {
 			mes "[Guile Marovitz]";
 			mes "... If you want to become an Assassin, go east of the desert.";
 			close;
@@ -14638,7 +14638,7 @@ que_job01,89,91,1	script	Guile Marovitz#ep162	1_M_JOBTESTER,{
 		mes "[Guile Marovitz]";
 		mes "I will take him ... well.";
 		mes "Thank you.";
-		delitem Assassins_Mark_Dagger,1;
+		delitem Assassin_PT_Dagger,1;
 		setquest 7750;// Assassin Dagger with Glyph
 		erasequest 7750;// Assassin Dagger with Glyph
 		getexp 100000,100000;

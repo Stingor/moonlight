@@ -29,14 +29,14 @@ Body:
       Rock_Step_Card: true
       Kick_Step_Card: true
       KickAndKick_Card: true
-      Green_Cenere_Card: true
-      Repair_Robot_Turbo_Card: true
-      Exploration_Rover_Turbo_Card: true
-      Scrap_Robots_Card: true
+      GreenCenere_Card: true
+      RepairRobot_T_Card: true
+      ExplorationRover_T_Card: true
+      Scr_MT_Robots_Card: true
       GC109_Card: true
       DR815_Card: true
       Fire_Condor_Card: true
-      Fire_Sandman_Card: true
+      Fire_Sand_Man_Card: true
       Fire_Frilldora_Card: true
       Fire_Golem_Card: true
       Fulbuk_Card: true
@@ -51,9 +51,9 @@ Body:
       MattDrainliar_Card: true
       LivingDead_Card: true
       Bomi_Card: true
-      Playing_Pere_Card: true
-      Singing_Pere_Card: true
-      Jitterbug_Card: true
+      PlayingPere_Card: true
+      SingingPere_Card: true
+      JitterbugCard: true
       AngerGazeti_Card: true
       AngerSnowier_Card: true
       AngerIceTitan_Card: true
@@ -65,11 +65,11 @@ Body:
       Iara_Card: true
       Piranha_Card: true
       Curupira_Card: true
-      Tucan_Card: true
+      Toucan_Card: true
       Jaguar_Card: true
       Headless_Mule_Card: true
-      Humanoid_Chimera_Card: true
-      Material_Chimera_Card: true
+      Human_Kimera_Card: true
+      Matter_Kimera_Card: true
       Heart_Hunter_Card: true
       Wood_Goblin_Card: true
       Les_Card: true
@@ -77,38 +77,38 @@ Body:
       Vavayaga_Card: true
       Mavka_Card: true
       Faceworm_Card: true
-      Dark_Faceworm_Card: true
+      Faceworm_D_Card: true
       Faceworm_Egg_Card: true
-      Faceworm_Larva_Card: true
-      Irene_High_Elder_Card: true
+      Faceworm_L_Card: true
+      Irene_Elder_Card: true
       Payon_Soldier_Card: true
-      Shotgun_Buffalo_Bandit_Card: true
-      Revolver_Buffalo_Bandit_Card: true
-      Scimitar_Buffalo_Bandit_Card: true
-      Elite_Shotgun_Buffalo_Bandit_Card: true
-      Elite_Revolver_Buffalo_Bandit_Card: true
-      Elite_Scimitar_Buffalo_Bandit_Card: true
-      Brown_Rat_Card: true
-      Marsh_Arclouse_Card: true
+      Cowraiders1_Card: true
+      Cowraiders2_Card: true
+      Cowraiders3_Card: true
+      E_Cowraiders1_Card: true
+      E_Cowraiders2_Card: true
+      E_Cowraiders3_Card: true
+      Rr_Cramp_Card: true
+      Rr_Arclouse_Card: true
       Gaster_Card: true
       Coyote_Card: true
       Gigantes_Card: true
       Knight_Sakray_Card: true
-      Arhi_Card: true
+      Archi_Card: true
       Dio_Anemos_Card: true
-      Geffen_Gang_Member_Card: true
-      Geffen_Bully_Card: true
-      Geffen_Shoplifter_Card: true
-      Faymont_Card: true
+      Geffen_Gang_Card: true
+      Geffen_Thug_Card: true
+      Geffen_Thief_Card: true
+      Pa_Monk_Card: true
       Ordre_Card: true
       Blut_Hase_Card: true
       Kuro_Akuma_Card: true
-      Ifodes_Card: true
-      Licheniyes_Card: true
-      Odoric_Card: true
-      Ju_Card: true
-      Dwigh_Card: true
-      Fay_Kanavian_Card: true
+      Hyper_Death_Card: true
+      Rechenier_Card: true
+      Odorico_Card: true
+      Jew_Card: true
+      Dy_Card: true
+      Fei_Kanabian_Card: true
       Evil_Shadow_Card: true
       Fragment_Of_Soul_Card: true
       Ancient_Trijoint_Card: true
@@ -134,7 +134,7 @@ Body:
       Shnaim_Card: true
       Brinaranea_Card: true
       Muspellskoll_Card: true
-      Corrupt_Life_Card: true
+      LivingDeath_Card: true
       Chaos_Ba_Jr_Card: true
       Chaos_S_Winder_Card: true
       Chaos_H_Fly_Card: true
@@ -159,13 +159,13 @@ Body:
       C_White_Knight_Card: true
       C_Khaliz_Knight_Card: true
       C_Cursed_Butler: true
-      Decorated_Evil_Tree_Card: true
-      Vicious_Cookie_Card: true
-      Evil_Dwelling_Box_Card: true
-      Creepy_Demon_Card: true
-      Malicious_Baby_Ghost_Card: true
-      Dancing_Marionette_Card: true
-      Abandoned_Teddy_Bear_Card: true
+      XM_Tree_Card: true
+      XM_Cookie_Card: true
+      XM_Mystcase_Card: true
+      XM_Lude_Card: true
+      XM_Hylozoist_Card: true
+      XM_Marionette_Card: true
+      XM_Teddy_Bear_Card: true
       As_Bdy_Knight_Card: true
       As_Wind_Ghost_Card: true
       Poisonous_Card: true
@@ -441,44 +441,44 @@ Body:
       CorruptionRoot_Card: true
       CorruptionRootH_Card: true
       Sarah_Card: true
-      Time_Holder_Card: true
+      Timeholder_Card: true
       Bijou_Card: true
       IFN_Osiris_Card: true
       IFN_Eddga_Card: true
       IFN_Phreeoni_Card: true
       IFN_OrcHero_Card: true
       IFN_Tao_Gunka_Card: true
-      N_Amon_Ra_Card: true
+      Grave_Amon_Ra_Card: true
       Big_Eggring_Card: true
-      V_Celia_Card: true
-      V_Chen_Card: true
-      V_Alphoccio_Card: true
-      V_Eremes_Card: true
-      V_Magaleta_Card: true
-      V_Shecil_Card: true
-      V_Howard_Card: true
-      V_Katrinn_Card: true
-      V_Seyren_Card: true
-      V_Randel_Card: true
-      V_Flamel_Card: true
-      V_Gertie_Card: true
-      V_Trentini_Card: true
-      Charleston3_Card: true
+      Sorcerer_Card: true
+      Sura_Card: true
+      Minstrel_Card: true
+      GuillotineCross_Card: true
+      Archbishop_Card: true
+      Ranger_Card: true
+      Mechanic_Card: true
+      Warlock_Card: true
+      RuneKnight_Card: true
+      RoyalGuard_Card: true
+      Genetic_Card: true
+      ShadowChaser_Card: true
+      Wanderer_Card: true
+      Charleston_Card: true
       T_W_O_Card: true
       Lich_Lord_Card: true
       AngerMoonlight_Card: true
       Ill_Dracula_Card: true
-      Awaken_Pere_Card: true
+      Grand_Pere_Card: true
       AwakenKtullanux_Card: true
       OminousTurtleG_Card: true
       Boitata_Card: true
-      Toxic_Enchanted_Chimera_Card: true
-      Heart_Hunter_Evil_Card: true
+      Venom_Kimera_Card: true
+      Evil_Card: true
       Cutie_Card: true
       Gopinich_Card: true
-      Faceworm_Queen_Card: true
+      Faceworm_Q_Card: true
       Mechaspider_Card: true
-      Captain_Felock_Card: true
+      Felock_Card: true
       Evil_Fanatics_Card: true
       Shining_T_Bear_Card: true
       Ancient_Tao_Gunka_Card: true
@@ -488,7 +488,7 @@ Body:
       R48_85_Bestia_Card: true
       DespairGodMorocc_Card: true
       MinionOfMorocc_Card: true
-      Grim_Reaper_Ankou_Card: true
+      ReaperAnkou_Card: true
       Schmidt_Card: true
       Chaos_Baphomet_Card: true
       Firm_Muspell_Card: true
@@ -496,7 +496,7 @@ Body:
       Polluted_Dark_L_Card: true
       C_Himel_Card: true
       C_Amdarais_Card: true
-      Celine_Kimi_Card: true
+      XM_Celine_Kimi_Card: true
       As_Ragged_Golem_Card: true
       Jungoliant_Card: true
       Reginleif_Card: true
@@ -887,7 +887,7 @@ Body:
       Dimik_Card: true
       Archdam_Card: true
       Chung_E_Card: true
-      Orc_Baby_Card: true
+      Orc_Baby_Card_Card: true
       Green_Iguana_Card: true
       Acidus_Card: true
       Acidus__Card: true
@@ -948,7 +948,7 @@ Body:
       Aqua_Elemental_Card: true
       Draco_Card: true
       Luciola_Vespa_Card: true
-      Enhanced_Skeleton_Card: true
+      P_Skeleton_Card: true
       Centipede_Card: true
       Cornus_Card: true
       Dark_Shadow_Card: true
@@ -1034,63 +1034,63 @@ Body:
       Big_Bell_Card: true
       Neo_Punk_Card: true
       Arc_Elder_Card: true
-      Nightmare_Timer_Keeper_Card: true
+      Time_Keeper_Card: true
       Owl_Viscount_Card: true
       Owl_Marquees_Card: true
-      Enhanced_Archer_Skeleton_Card: true
-      Enhanced_Soldier_Skeleton_Card: true
-      Enhanced_Amdarais_Card: true
-      Immortal_Corps_Card: true
+      P_Archer_Skeleton_Card: true
+      P_Soldier_Skeleton_Card: true
+      P_Amdarais_Card: true
+      Immotal_Corps_Card: true
       Watcher_Card: true
-      Taffy_Card: true
-      Frozen_Wolf_Card: true
+      Tappy_Card: true
+      Frozenwolf_Card: true
       Zombie_Guard_Card: true
       IFN_Toad_Card: true
       IFN_V_Wolf_Card: true
       IFN_Vocal_Card: true
       IFN_Eclipse_Card: true
       IFN_Chimera_Card: true
-      N_Arclouse_Card: true
-      N_Mimic_Card: true
-      N_Minorous_Card: true
-      N_Mummy_Card: true
-      N_Ancient_Mummy_Card: true
-      N_Verit_Card: true
+      Grave_Arclouse_Card: true
+      Grave_Mimic_Card: true
+      Grave_Minorous_Card: true
+      Grave_Mummy_Card: true
+      Grave_A_Mummy_Card: true
+      Grave_Verit_Card: true
       Eggring_Card: true
-      Scout_Basilisk_Card: true
-      Charge_Basilisk_Card: true
+      Basilisk1_Card: true
+      Basilisk2_Card: true
       Leaf_Lunatic_Card: true
       Grass_Fabre_Card: true
-      Wild_Hornet_Card: true
-      Sweet_Roda_Frog_Card: true
+      Wild_Honet_Card: true
+      Sw_Roda_Frog_Card: true
       Hunter_Wolf_Card: true
       Trance_Spore_Card: true
-      Jungle_Mandragora_Card: true
-      Fruit_Pom_Spider_Card: true
-      V_B_Eremes_Card: true
-      V_B_Magaleta_Card: true
-      V_B_Katrinn_Card: true
-      V_B_Shecil_Card: true
-      V_B_Harword_Card: true
-      V_B_Seyren_Card: true
-      V_B_Randel_Card: true
-      V_B_Flamel_Card: true
-      V_B_Celia_Card: true
-      V_B_Chen_Card: true
-      V_B_Gertie_Card: true
-      V_B_Trentini_Card: true
-      V_B_Alphoccio_Card: true
+      Ju_Mandragora_Card: true
+      Fru_Pom_Spider_Card: true
+      Real_Eremes_Card: true
+      Real_Magaleta_Card: true
+      Real_Katrinn_Card: true
+      Real_Shecil_Card: true
+      Real_Harword_Card: true
+      Real_Seyren_Card: true
+      Real_Randel_Card: true
+      Real_Flamel_Card: true
+      Real_Ceila_Card: true
+      Real_Chen_Card: true
+      Real_Gertie_Card: true
+      Real_Trentini_Card: true
+      Real_Alphoccio_Card: true
       Airship_Raid_Card: true
-      Nihil_M_Heine_Card: true
-      Agnes_Lugenburg_Card: true
-      Jurgen_Wigner_Card: true
-      Spica_Nerius_Card: true
+      S_Nihil_Card: true
+      S_Agnes_Card: true
+      S_Jurgen_Card: true
+      S_Spica_Card: true
       Colorful_T_Bear_Card: true
       Pitman_Worker_Card: true
       Sinister_Obsidian_Card: true
       E_EA1L_Card: true
-      Kronecker_G_Heine_Card: true
-      Skia_Nerius_Card: true
+      S_Kronecker_Card: true
+      S_Skia_Card: true
       Frozen_Gargoyle_Card: true
       Polluted_Sting_Card: true
       Ice_Ghost_Card: true

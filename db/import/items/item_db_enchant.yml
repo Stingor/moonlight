@@ -1915,553 +1915,553 @@ Body:
     Weight: 10
     Script: "autobonus \"{ bonus bLuk,50; bonus2 bMagicAtkEle,Ele_All,10; bonus2 bHPLossRate,300,1000; }\",20,10000,BF_MAGIC; /* unknown rate */\n"
   - Id: 29000 # Verified
-    AegisName: Rune_of_Intellect_Lv_1
+    AegisName: Neev_INT_1
     Name: Rune of Intellect Lv 1
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bInt,5; } if (getallrefine()>=20) { bonus bMatkRate,5; }\n"
   - Id: 29001 # Verified
-    AegisName: Rune_of_Intellect_Lv_2
+    AegisName: Neev_INT_2
     Name: Rune of Intellect Lv 2
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bInt,6; } if (getallrefine()>=22) { bonus bInt,1; bonus bMatkRate,7; }\n"
   - Id: 29002 # Verified
-    AegisName: Rune_of_Intellect_Lv_3
+    AegisName: Neev_INT_3
     Name: Rune of Intellect Lv 3
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bInt,7; } if (getallrefine()>=24) { bonus bInt,1; bonus bMatkRate,8; } if (getallrefine()>=26) { bonus bInt,1; bonus bMatkRate,2; }\n"
   - Id: 29003 # Verified
-    AegisName: Rune_of_Dexterity_Lv_1
+    AegisName: Neev_DEX_1
     Name: Rune of Dexterity Lv 1
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bDex,5; } if (getallrefine()>=20) { bonus bLongAtkRate,5; }\n"
   - Id: 29004 # Verified
-    AegisName: Rune_of_Dexterity_Lv_2
+    AegisName: Neev_DEX_2
     Name: Rune of Dexterity Lv 2
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bDex,6; } if (getallrefine()>=22) { bonus bDex,1; bonus bLongAtkRate,7; }\n"
   - Id: 29005 # Verified
-    AegisName: Rune_of_Dexterity_Lv_3
+    AegisName: Neev_DEX_3
     Name: Rune of Dexterity Lv 3
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bDex,7; } if (getallrefine()>=24) { bonus bDex,1; bonus bLongAtkRate,8; } if (getallrefine()>=26) { bonus bDex,1; bonus bLongAtkRate,2; }\n"
   - Id: 29006 # Verified
-    AegisName: Rune_of_Luck_Lv_1
+    AegisName: Neev_LUK_1
     Name: Rune of Luck Lv 1
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bLuk,5; } if (getallrefine()>=20) { bonus bCritAtkRate,5; }\n"
   - Id: 29007 # Verified
-    AegisName: Rune_of_Luck_Lv_2
+    AegisName: Neev_LUK_2
     Name: Rune of Luck Lv 2
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bLuk,6; } if (getallrefine()>=22) { bonus bLuk,1; bonus bCritAtkRate,7; }\n"
   - Id: 29008 # Verified
-    AegisName: Rune_of_Luck_Lv_3
+    AegisName: Neev_LUK_3
     Name: Rune of Luck Lv 3
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bLuk,7; } if (getallrefine()>=24) { bonus bLuk,1; bonus bCritAtkRate,8; } if (getallrefine()>=26) { bonus bLuk,1; bonus bCritAtkRate,6; }\n"
   - Id: 29009 # Verified
-    AegisName: Rune_of_Vitality_Lv_1
+    AegisName: Neev_VIT_1
     Name: Rune of Vitality Lv 1
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bVit,5; } if (getallrefine()>=20) { bonus bMaxHPrate,5; }\n"
   - Id: 29010 # Verified
-    AegisName: Rune_of_Vitality_Lv_2
+    AegisName: Neev_VIT_2
     Name: Rune of Vitality Lv 2
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bVit,6; } if (getallrefine()>=22) { bonus bVit,1; bonus bMaxHPrate,7; }\n"
   - Id: 29011 # Verified
-    AegisName: Rune_of_Vitality_Lv_3
+    AegisName: Neev_VIT_3
     Name: Rune of Vitality Lv 3
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bVit,7; } if (getallrefine()>=24) { bonus bVit,1; bonus bMaxHPrate,8; } if (getallrefine()>=26) { bonus bVit,1; bonus bMaxHPrate,2; }\n"
   - Id: 29061
-    AegisName: Ambition1Lv
+    AegisName: Mettle1
     Name: Mettle Lv. 1
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,3; bonus bHit,3; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",3;\n"
   - Id: 29062
-    AegisName: Ambition2Lv
+    AegisName: Mettle2
     Name: Mettle Lv. 2
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,6; bonus bHit,6; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",6;\n"
   - Id: 29063
-    AegisName: Ambition3Lv
+    AegisName: Mettle3
     Name: Mettle Lv. 3
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,9; bonus bHit,9; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",9;\n"
   - Id: 29064
-    AegisName: Ambition4Lv
+    AegisName: Mettle4
     Name: Mettle Lv. 4
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,12; bonus bHit,12; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",12;\n"
   - Id: 29065
-    AegisName: Ambition5Lv
+    AegisName: Mettle5
     Name: Mettle Lv. 5
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,15; bonus bHit,15; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",15;\n"
   - Id: 29066
-    AegisName: Ambition6Lv
+    AegisName: Mettle6
     Name: Mettle Lv. 6
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,18; bonus bHit,18; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",18;\n"
   - Id: 29067
-    AegisName: Ambition7Lv
+    AegisName: Mettle7
     Name: Mettle Lv. 7
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,21; bonus bHit,21; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",21;\n"
   - Id: 29068
-    AegisName: Ambition8Lv
+    AegisName: Mettle8
     Name: Mettle Lv. 8
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,24; bonus bHit,24; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",24;\n"
   - Id: 29069
-    AegisName: Ambition9Lv
+    AegisName: Mettle9
     Name: Mettle Lv. 9
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,27; bonus bHit,27; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",27;\n"
   - Id: 29070
-    AegisName: Ambition10Lv
+    AegisName: Mettle10
     Name: Mettle Lv. 10
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus2 bAddClass,Class_All,33; bonus bHit,30; if (Class == Job_Assassin_Cross) bonus2 bSkillAtk,\"ASC_BREAKER\",33;\n"
   - Id: 29071
-    AegisName: Tab1Lv
+    AegisName: MagicEessence1
     Name: Magic Essence Lv. 1
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,3; bonus bVariableCast,-100;\n"
   - Id: 29072
-    AegisName: Tab2Lv
+    AegisName: MagicEessence2
     Name: Magic Essence Lv. 2
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,6; bonus bVariableCast,-200;\n"
   - Id: 29073
-    AegisName: Tab3Lv
+    AegisName: MagicEessence3
     Name: Magic Essence Lv. 3
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,9; bonus bVariableCast,-300;\n"
   - Id: 29074
-    AegisName: Tab4Lv
+    AegisName: MagicEessence4
     Name: Magic Essence Lv. 4
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,12; bonus bVariableCast,-400;\n"
   - Id: 29075
-    AegisName: Tab5Lv
+    AegisName: MagicEessence5
     Name: Magic Essence Lv. 5
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,15; bonus bVariableCast,-500;\n"
   - Id: 29076
-    AegisName: Tab6Lv
+    AegisName: MagicEessence6
     Name: Magic Essence Lv. 6
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,18; bonus bVariableCast,-600;\n"
   - Id: 29077
-    AegisName: Tab7Lv
+    AegisName: MagicEessence7
     Name: Magic Essence Lv. 7
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,21; bonus bVariableCast,-700;\n"
   - Id: 29078
-    AegisName: Tab8Lv
+    AegisName: MagicEessence8
     Name: Magic Essence Lv. 8
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,24; bonus bVariableCast,-800;\n"
   - Id: 29079
-    AegisName: Tab9Lv
+    AegisName: MagicEessence9
     Name: Magic Essence Lv. 9
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,27; bonus bVariableCast,-900;\n"
   - Id: 29080
-    AegisName: Tab10Lv
+    AegisName: MagicEessence10
     Name: Magic Essence Lv. 10
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatkRate,33; bonus bVariableCast,-1000;\n"
   - Id: 29081
-    AegisName: Expect1Lv
+    AegisName: Acute1
     Name: Acute Lv. 1
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,10; bonus bCritical,3;\n"
   - Id: 29082
-    AegisName: Expect2Lv
+    AegisName: Acute2
     Name: Acute Lv. 2
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,20; bonus bCritical,6;\n"
   - Id: 29083
-    AegisName: Expect3Lv
+    AegisName: Acute3
     Name: Acute Lv. 3
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,30; bonus bCritical,9;\n"
   - Id: 29084
-    AegisName: Expect4Lv
+    AegisName: Acute4
     Name: Acute Lv. 4
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,40; bonus bCritical,12;\n"
   - Id: 29085
-    AegisName: Expect5Lv
+    AegisName: Acute5
     Name: Acute Lv. 5
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,50; bonus bCritical,15;\n"
   - Id: 29086
-    AegisName: Expect6Lv
+    AegisName: Acute6
     Name: Acute Lv. 6
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,60; bonus bCritical,18;\n"
   - Id: 29087
-    AegisName: Expect7Lv
+    AegisName: Acute7
     Name: Acute Lv. 7
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,70; bonus bCritical,21;\n"
   - Id: 29088
-    AegisName: Expect8Lv
+    AegisName: Acute8
     Name: Acute Lv. 8
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,80; bonus bCritical,24;\n"
   - Id: 29089
-    AegisName: Expect9Lv
+    AegisName: Acute9
     Name: Acute Lv. 9
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,90; bonus bCritical,27;\n"
   - Id: 29090
-    AegisName: Expect10Lv
+    AegisName: Acute10
     Name: Acute Lv. 10
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bCritAtkRate,110; bonus bCritical,30;\n"
   - Id: 29091
-    AegisName: ArchLine1Lv
+    AegisName: MasterArcher1
     Name: Master Archer Lv. 1
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,4; bonus bAspdRate,1;\n"
   - Id: 29092
-    AegisName: ArchLine2Lv
+    AegisName: MasterArcher2
     Name: Master Archer Lv. 2
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,8; bonus bAspdRate,2;\n"
   - Id: 29093
-    AegisName: ArchLine3Lv
+    AegisName: MasterArcher3
     Name: Master Archer Lv. 3
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,12; bonus bAspdRate,3;\n"
   - Id: 29094
-    AegisName: ArchLine4Lv
+    AegisName: MasterArcher4
     Name: Master Archer Lv. 4
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,16; bonus bAspdRate,4;\n"
   - Id: 29095
-    AegisName: ArchLine5Lv
+    AegisName: MasterArcher5
     Name: Master Archer Lv. 5
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,20; bonus bAspdRate,5;\n"
   - Id: 29096
-    AegisName: ArchLine6Lv
+    AegisName: MasterArcher6
     Name: Master Archer Lv. 6
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,24; bonus bAspdRate,6;\n"
   - Id: 29097
-    AegisName: ArchLine7Lv
+    AegisName: MasterArcher7
     Name: Master Archer Lv. 7
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,28; bonus bAspdRate,7;\n"
   - Id: 29098
-    AegisName: ArchLine8Lv
+    AegisName: MasterArcher8
     Name: Master Archer Lv. 8
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,32; bonus bAspdRate,8;\n"
   - Id: 29099
-    AegisName: ArchLine9Lv
+    AegisName: MasterArcher9
     Name: Master Archer Lv. 9
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,36; bonus bAspdRate,9;\n"
   - Id: 29100
-    AegisName: ArchLine10Lv
+    AegisName: MasterArcher10
     Name: Master Archer Lv. 10
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,44; bonus bAspdRate,10;\n"
   - Id: 29101
-    AegisName: Steel1Lv
+    AegisName: Adamatine1
     Name: Adamantine Lv. 1
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,5; bonus bDef,1;\n"
   - Id: 29102
-    AegisName: Steel2Lv
+    AegisName: Adamatine2
     Name: Adamantine Lv. 2
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,10; bonus bDef,3;\n"
   - Id: 29103
-    AegisName: Steel3Lv
+    AegisName: Adamatine3
     Name: Adamantine Lv. 3
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,15; bonus bDef,4;\n"
   - Id: 29104
-    AegisName: Steel4Lv
+    AegisName: Adamatine4
     Name: Adamantine Lv. 4
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,20; bonus bDef,6;\n"
   - Id: 29105
-    AegisName: Steel5Lv
+    AegisName: Adamatine5
     Name: Adamantine Lv. 5
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,25; bonus bDef,7;\n"
   - Id: 29106
-    AegisName: Steel6Lv
+    AegisName: Adamatine6
     Name: Adamantine Lv. 6
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,30; bonus bDef,9;\n"
   - Id: 29107
-    AegisName: Steel7Lv
+    AegisName: Adamatine7
     Name: Adamantine Lv. 7
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,35; bonus bDef,10;\n"
   - Id: 29108
-    AegisName: Steel8Lv
+    AegisName: Adamatine8
     Name: Adamantine Lv. 8
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,40; bonus bDef,12;\n"
   - Id: 29109
-    AegisName: Steel9Lv
+    AegisName: Adamatine9
     Name: Adamantine Lv. 9
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,45; bonus bDef,13;\n"
   - Id: 29110
-    AegisName: Steel10Lv
+    AegisName: Adamatine10
     Name: Adamantine Lv. 10
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMaxHPrate,55; bonus bDef,15;\n"
   - Id: 29111
-    AegisName: Mercy1Lv
+    AegisName: Affection1
     Name: Affection Lv. 1
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,5; bonus bMdef,3;\n"
   - Id: 29112
-    AegisName: Mercy2Lv
+    AegisName: Affection2
     Name: Affection Lv. 2
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,10; bonus bMdef,6;\n"
   - Id: 29113
-    AegisName: Mercy3Lv
+    AegisName: Affection3
     Name: Affection Lv. 3
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,15; bonus bMdef,9;\n"
   - Id: 29114
-    AegisName: Mercy4Lv
+    AegisName: Affection4
     Name: Affection Lv. 4
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,20; bonus bMdef,12;\n"
   - Id: 29115
-    AegisName: Mercy5Lv
+    AegisName: Affection5
     Name: Affection Lv. 5
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,25; bonus bMdef,15;\n"
   - Id: 29116
-    AegisName: Mercy6Lv
+    AegisName: Affection6
     Name: Affection Lv. 6
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,30; bonus bMdef,18;\n"
   - Id: 29117
-    AegisName: Mercy7Lv
+    AegisName: Affection7
     Name: Affection Lv. 7
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,35; bonus bMdef,21;\n"
   - Id: 29118
-    AegisName: Mercy8Lv
+    AegisName: Affection8
     Name: Affection Lv. 8
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,40; bonus bMdef,24;\n"
   - Id: 29119
-    AegisName: Mercy9Lv
+    AegisName: Affection9
     Name: Affection Lv. 9
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,45; bonus bMdef,27;\n"
   - Id: 29120
-    AegisName: Mercy10Lv
+    AegisName: Affection10
     Name: Affection Lv. 10
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bHealPower,55; bonus bMdef,30;\n"
   - Id: 29121
-    AegisName: Goddess_of_Justice_A
+    AegisName: JusticeOfGoddess_A
     Name: Goddess of Justice A
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bAtk,20; bonus bHit,2; bonus bMaxHP,300;\n"
   - Id: 29122
-    AegisName: Goddess_of_Justice_S
+    AegisName: JusticeOfGoddess_S
     Name: Goddess of Justice S
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bAtk,40; bonus bHit,4; bonus bMaxHP,600;\n"
   - Id: 29123
-    AegisName: Goddess_of_Mercy_A
+    AegisName: LoveOfGoddess_A
     Name: Goddess of Mercy A
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatk,20; bonus bHealPower,4; bonus bMaxSP,20;\n"
   - Id: 29124
-    AegisName: Goddess_of_Mercy_S
+    AegisName: LoveOfGoddess_S
     Name: Goddess of Mercy S
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bMatk,40; bonus bHealPower,8; bonus bMaxSP,40;\n"
   - Id: 29125
-    AegisName: Goddess_of_Insight_A
+    AegisName: InsightOfGoddess_A
     Name: Goddess of Insight A
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,5; bonus bCritical,5;\n"
   - Id: 29126
-    AegisName: Goddess_of_Insight_S
+    AegisName: InsightOfGoddess_S
     Name: Goddess of Insight S
     Type: Card
     SubType: Enchant
     Buy: 10
     Script: "bonus bLongAtkRate,10; bonus bCritical,10;\n"
   - Id: 29146
-    AegisName: Item_Appraisal
+    AegisName: Identify
     Name: Item Appraisal
     Type: Card
     SubType: Enchant
@@ -2475,325 +2475,325 @@ Body:
     Buy: 10
     Script: "skill \"ALL_RESURRECTION\",1;\n"
   - Id: 29310
-    AegisName: Racing_RK_1
+    AegisName: Racing_E_Rune1
     Name: Racing(Rune Knight) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29311
-    AegisName: Racing_RK_2
+    AegisName: Racing_E_Rune2
     Name: Racing(Rune Knight) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29312
-    AegisName: Racing_RK_3
+    AegisName: Racing_E_Rune3
     Name: Racing(Rune Knight) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29313
-    AegisName: Racing_RG_1
+    AegisName: Racing_E_Royal1
     Name: Racing(Royal Guard) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29314
-    AegisName: Racing_RG_2
+    AegisName: Racing_E_Royal2
     Name: Racing(Royal Guard) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29315
-    AegisName: Racing_RG_3
+    AegisName: Racing_E_Royal3
     Name: Racing(Royal Guard) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29316
-    AegisName: Racing_MC_1
+    AegisName: Racing_E_Mecha1
     Name: Racing(Mechanic) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29317
-    AegisName: Racing_MC_2
+    AegisName: Racing_E_Mecha2
     Name: Racing(Mechanic) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29318
-    AegisName: Racing_MC_3
+    AegisName: Racing_E_Mecha3
     Name: Racing(Mechanic) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29319
-    AegisName: Racing_GN_1
+    AegisName: Racing_E_Gene1
     Name: Racing(Geneticist) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29320
-    AegisName: Racing_GN_2
+    AegisName: Racing_E_Gene2
     Name: Racing(Geneticist) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29321
-    AegisName: Racing_GN_3
+    AegisName: Racing_E_Gene3
     Name: Racing(Geneticist) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29322
-    AegisName: Racing_GC_1
+    AegisName: Racing_E_Cross1
     Name: Racing(Guillotine Cross) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29323
-    AegisName: Racing_GC_2
+    AegisName: Racing_E_Cross2
     Name: Racing(Guillotine Cross) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29324
-    AegisName: Racing_GC_3
+    AegisName: Racing_E_Cross3
     Name: Racing(Guillotine Cross) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29325
-    AegisName: Racing_SC_1
+    AegisName: Racing_E_Chaser1
     Name: Racing(Shadow Chaser) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29326
-    AegisName: Racing_SC_2
+    AegisName: Racing_E_Chaser2
     Name: Racing(Shadow Chaser) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29327
-    AegisName: Racing_SC_3
+    AegisName: Racing_E_Chaser3
     Name: Racing(Shadow Chaser) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29328
-    AegisName: Racing_WL_1
+    AegisName: Racing_E_Warlock1
     Name: Racing(Warlock) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29329
-    AegisName: Racing_WL_2
+    AegisName: Racing_E_Warlock2
     Name: Racing(Warlock) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29330
-    AegisName: Racing_WL_3
+    AegisName: Racing_E_Warlock3
     Name: Racing(Warlock) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29331
-    AegisName: Racing_SO_1
+    AegisName: Racing_E_Sorcer1
     Name: Racing(Sorcerer) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29332
-    AegisName: Racing_SO_2
+    AegisName: Racing_E_Sorcer2
     Name: Racing(Sorcerer) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29333
-    AegisName: Racing_SO_3
+    AegisName: Racing_E_Sorcer3
     Name: Racing(Sorcerer) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29334
-    AegisName: Racing_AB_1
+    AegisName: Racing_E_Bishop1
     Name: Racing(Archbishop) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29335
-    AegisName: Racing_AB_2
+    AegisName: Racing_E_Bishop2
     Name: Racing(Archbishop) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29336
-    AegisName: Racing_AB_3
+    AegisName: Racing_E_Bishop3
     Name: Racing(Archbishop) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29337
-    AegisName: Racing_SR_1
+    AegisName: Racing_E_Sura1
     Name: Racing(Sura) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29338
-    AegisName: Racing_SR_2
+    AegisName: Racing_E_Sura2
     Name: Racing(Sura) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29339
-    AegisName: Racing_SR_3
+    AegisName: Racing_E_Sura3
     Name: Racing(Sura) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29340
-    AegisName: Racing_RA_1
+    AegisName: Racing_E_Ranger1
     Name: Racing(Ranger) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29341
-    AegisName: Racing_RA_2
+    AegisName: Racing_E_Ranger2
     Name: Racing(Ranger) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29342
-    AegisName: Racing_RA_3
+    AegisName: Racing_E_Ranger3
     Name: Racing(Ranger) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29343
-    AegisName: Racing_WM_1
+    AegisName: Racing_E_Wand_Min1
     Name: Racing(Wanderers & Minstrel) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29344
-    AegisName: Racing_WM_2
+    AegisName: Racing_E_Wand_Min2
     Name: Racing(Wanderers & Minstrel) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29345
-    AegisName: Racing_WM_3
+    AegisName: Racing_E_Wand_Min3
     Name: Racing(Wanderers & Minstrel) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29346
-    AegisName: Racing_GS_1
+    AegisName: Racing_E_Gunner1
     Name: Racing(Gunslinger) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29347
-    AegisName: Racing_GS_2
+    AegisName: Racing_E_Gunner2
     Name: Racing(Gunslinger) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29348
-    AegisName: Racing_GS_3
+    AegisName: Racing_E_Gunner3
     Name: Racing(Gunslinger) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29349
-    AegisName: Racing_NJ_1
+    AegisName: Racing_E_Ninja1
     Name: Racing(Ninja)1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29350
-    AegisName: Racing_NJ_2
+    AegisName: Racing_E_Ninja2
     Name: Racing(Ninja)2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29351
-    AegisName: Racing_NJ_3
+    AegisName: Racing_E_Ninja3
     Name: Racing(Ninja)3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29352
-    AegisName: Racing_SN_1
+    AegisName: Racing_E_Super1
     Name: Racing(Super Novice) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29353
-    AegisName: Racing_SN_2
+    AegisName: Racing_E_Super2
     Name: Racing(Super Novice) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29354
-    AegisName: Racing_SN_3
+    AegisName: Racing_E_Super3
     Name: Racing(Super Novice) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29355
-    AegisName: Racing_SU_1
+    AegisName: Racing_E_Doram1
     Name: Racing(Summoner) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29356
-    AegisName: Racing_SU_2
+    AegisName: Racing_E_Doram2
     Name: Racing(Summoner) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29357
-    AegisName: Racing_SU_3
+    AegisName: Racing_E_Doram3
     Name: Racing(Summoner) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29579
-    AegisName: Racing_SG_1
+    AegisName: Racing_E_Star1
     Name: Racing (Star Gladiator) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29580
-    AegisName: Racing_SG_2
+    AegisName: Racing_E_Star2
     Name: Racing (Star Gladiator) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29581
-    AegisName: Racing_SG_3
+    AegisName: Racing_E_Star3
     Name: Racing (Star Gladiator) 3Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29582
-    AegisName: Racing_SL_1
+    AegisName: Racing_E_Soul1
     Name: Racing (Soul Linker) 1Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29583
-    AegisName: Racing_SL_2
+    AegisName: Racing_E_Soul2
     Name: Racing (Soul Linker) 2Lv
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29584
-    AegisName: Racing_SL_3
+    AegisName: Racing_E_Soul3
     Name: Racing (Soul Linker) 3Lv
     Type: Card
     SubType: Enchant
@@ -2805,7 +2805,7 @@ Body:
     SubType: Enchant
     Buy: 20
   - Id: 29595
-    AegisName: Howard_Memory
+    AegisName: Harword_Memory
     Name: Howard's Memory
     Type: Card
     SubType: Enchant
@@ -2817,19 +2817,19 @@ Body:
     SubType: Enchant
     Buy: 20
   - Id: 29598
-    AegisName: Catherine_Memory
+    AegisName: Katrinn_Memory
     Name: Catherine's Memory
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29599
-    AegisName: Margaretha_Memory
+    AegisName: Magaleta_Memory
     Name: Margaretha's Memory
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29600
-    AegisName: Cecil_Memory
+    AegisName: Shecil_Memory
     Name: Cecil's Memory
     Type: Card
     SubType: Enchant
@@ -2865,13 +2865,13 @@ Body:
     SubType: Enchant
     Buy: 20
   - Id: 29606
-    AegisName: Trentini_Memory
+    AegisName: Tren_Memory
     Name: Trentini's Memory
     Type: Card
     SubType: Enchant
     Buy: 20
   - Id: 29607
-    AegisName: Alphoccio_Memory
+    AegisName: Alpho_Memory
     Name: Alphoccio's Memory
     Type: Card
     SubType: Enchant
@@ -3242,300 +3242,300 @@ Body:
       Both_Accessory: true
     Script: "bonus bLuk,4; bonus bCritical,4; bonus bDex,-4;\n"
   - Id: 4951
-    AegisName: Darkness_Drop
+    AegisName: A_Drop_Of_Dark_
     Name: Darkness Drop
     Type: Card
     SubType: Enchant
     Script: "bonus2 bAddEle,Ele_Dark,2; bonus2 bMagicAtkEle,Ele_Dark,2; bonus2 bSubEle,Ele_Dark,1;\n"
   - Id: 4952
-    AegisName: Fire_Drop
+    AegisName: A_Drop_Of_Fire_
     Name: Fire Drop
     Type: Card
     SubType: Enchant
     Script: "bonus2 bAddEle,Ele_Fire,2; bonus2 bMagicAtkEle,Ele_Fire,2; bonus2 bSubEle,Ele_Fire,1;\n"
   - Id: 4953
-    AegisName: Water_Drop
+    AegisName: A_Drop_Of_Water_
     Name: Water Drop
     Type: Card
     SubType: Enchant
     Script: "bonus2 bAddEle,Ele_Water,2; bonus2 bMagicAtkEle,Ele_Water,2; bonus2 bSubEle,Ele_Water,1;\n"
   - Id: 4954
-    AegisName: Earth_Drop
+    AegisName: A_Drop_Of_Tree_
     Name: Earth Drop
     Type: Card
     SubType: Enchant
     Script: "bonus2 bAddEle,Ele_Earth,2; bonus2 bMagicAtkEle,Ele_Earth,2; bonus2 bSubEle,Ele_Earth,1;\n"
   - Id: 4955
-    AegisName: Holy_Drop
+    AegisName: A_Drop_Of_Light_
     Name: Holy Drop
     Type: Card
     SubType: Enchant
     Script: "bonus2 bAddEle,Ele_Holy,2; bonus2 bMagicAtkEle,Ele_Holy,2; bonus2 bSubEle,Ele_Holy,1;\n"
   - Id: 4956
-    AegisName: Recovery_Drop
+    AegisName: A_Drop_Of_Heal_
     Name: Recovery Drop
     Type: Card
     SubType: Enchant
     Script: "setarray .@skills$, \"AL_HEAL\", \"PR_SANCTUARY\", \"AM_POTIONPITCHER\"; for( .@i = 0; .@i < getarraysize(.@skills$); .@i++ ){ bonus2 bSkillHeal,.@skills$[.@i],2; bonus2 bSkillHeal2,.@skills$[.@i],2; } /* TODO: Depending on some recovery items HP recovery amount + 2% */\n"
   - Id: 4957
-    AegisName: Famitsus_Power
+    AegisName: CollaboPower
     Name: Famitsu's Power
     Type: Card
     SubType: Enchant
     Script: "bonus bMaxHP,832;\n"
   - Id: 4958
-    AegisName: Gemini
+    AegisName: Z_Stone_1
     Name: Gemini
     Type: Card
     SubType: Enchant
     Script: "bonus bDelayrate,-1;\n"
   - Id: 4959
-    AegisName: Sagittarius
+    AegisName: Z_Stone_2
     Name: Sagittarius
     Type: Card
     SubType: Enchant
     Script: "bonus bLongAtkRate,1;\n"
   - Id: 4960
-    AegisName: Aquarius
+    AegisName: Z_Stone_3
     Name: Aquarius
     Type: Card
     SubType: Enchant
     Script: "bonus bUseSPrate,-2;\n"
   - Id: 4961
-    AegisName: Aries
+    AegisName: Z_Stone_4
     Name: Aries
     Type: Card
     SubType: Enchant
     Script: "bonus bMatk,10;\n"
   - Id: 4962
-    AegisName: Cancer
+    AegisName: Z_Stone_5
     Name: Cancer
     Type: Card
     SubType: Enchant
     Script: "bonus bAtk,3;\n"
   - Id: 4963
-    AegisName: Taurus
+    AegisName: Z_Stone_6
     Name: Taurus
     Type: Card
     SubType: Enchant
     Script: "bonus bAtk,4; bonus bHit,1;\n"
   - Id: 4964
-    AegisName: Capricorn
+    AegisName: Z_Stone_7
     Name: Capricorn
     Type: Card
     SubType: Enchant
     Script: "bonus2 bMagicAddRace,RC_All,3;\n"
   - Id: 4965
-    AegisName: Pisces
+    AegisName: Z_Stone_8
     Name: Pisces
     Type: Card
     SubType: Enchant
     Script: "bonus bVariableCastrate,-2;\n"
   - Id: 4966
-    AegisName: Scorpio
+    AegisName: Z_Stone_9
     Name: Scorpio
     Type: Card
     SubType: Enchant
     Script: "bonus2 bAddRace,RC_All,1;\n"
   - Id: 4967
-    AegisName: Leo
+    AegisName: Z_Stone_10
     Name: Leo
     Type: Card
     SubType: Enchant
     Script: "bonus bAspdRate,3;\n"
   - Id: 4968
-    AegisName: Virgo
+    AegisName: Z_Stone_11
     Name: Virgo
     Type: Card
     SubType: Enchant
     Script: "setarray .@skills$, \"AL_HEAL\", \"PR_SANCTUARY\", \"AM_POTIONPITCHER\"; for( .@i = 0; .@i < getarraysize(.@skills$); .@i++ ){ bonus2 bSkillHeal,.@skills$[.@i],1; }\n"
   - Id: 4969
-    AegisName: Libra
+    AegisName: Z_Stone_12
     Name: Libra
     Type: Card
     SubType: Enchant
     Script: "setarray .@skills$, \"AL_HEAL\", \"PR_SANCTUARY\", \"AM_POTIONPITCHER\"; for( .@i = 0; .@i < getarraysize(.@skills$); .@i++ ){ bonus2 bSkillHeal2,.@skills$[.@i],1; } /* TODO: Depending on some recovery items HP recovery amount + 1% */\n"
   - Id: 4970
-    AegisName: Fire_Property_Reactor
+    AegisName: Reactor_P_FIRE
     Name: Fire Property Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bDefEle,Ele_Fire;\n"
   - Id: 4971
-    AegisName: Water_Property_Reactor
+    AegisName: Reactor_P_WATER
     Name: Water Property Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bDefEle,Ele_Water;\n"
   - Id: 4972
-    AegisName: Earth_Property_Reactor
+    AegisName: Reactor_P_GROUND
     Name: Earth Property Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bDefEle,Ele_Earth;\n"
   - Id: 4973
-    AegisName: Wind_Property_Reactor
+    AegisName: Reactor_P_WIND
     Name: Wind Property Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bDefEle,Ele_Wind;\n"
   - Id: 4974
-    AegisName: Fire_Resistance_Reactor
+    AegisName: Reactor_T_FIRE
     Name: Fire Resistance Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus2 bSubEle,Ele_Fire,25; bonus2 bSubEle,Ele_Water,-25;\n"
   - Id: 4975
-    AegisName: Water_Resistance_Reactor
+    AegisName: Reactor_T_WATER
     Name: Water Resistance Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus2 bSubEle,Ele_Water,25; bonus2 bSubEle,Ele_Wind,-25;\n"
   - Id: 4976
-    AegisName: Earth_Resistance_Reactor
+    AegisName: Reactor_T_GROUND
     Name: Earth Resistance Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus2 bSubEle,Ele_Earth,25; bonus2 bSubEle,Ele_Fire,-25;\n"
   - Id: 4977
-    AegisName: Wind_Resistance_Reactor
+    AegisName: Reactor_T_WIND
     Name: Wind Resistance Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus2 bSubEle,Ele_Wind,25; bonus2 bSubEle,Ele_Earth,-25;\n"
   - Id: 4978
-    AegisName: Recovery_Reactor_101
+    AegisName: Reactor_Cure_101
     Name: Recovery Reactor 101
     Type: Card
     SubType: Enchant
     Script: "if (getrefine()>=7) bonus2 bHPRegenRate,100,5000; else bonus2 bHPRegenRate,50,5000;\n"
   - Id: 4979
-    AegisName: Recovery_Reactor_102
+    AegisName: Reactor_Cure_102
     Name: Recovery Reactor 102
     Type: Card
     SubType: Enchant
     Script: "if (getrefine()>=7) bonus2 bSPRegenRate,5,5000; else bonus2 bHPRegenRate,3,5000;\n"
   - Id: 4980
-    AegisName: Recovery_Reactor_201
+    AegisName: Reactor_Cure_201
     Name: Recovery Reactor 201
     Type: Card
     SubType: Enchant
     Script: "if (getrefine()>=7) bonus bHPrecovRate,100; else bonus bHPrecovRate,50;\n"
   - Id: 4981
-    AegisName: Recovery_Reactor_202
+    AegisName: Reactor_Cure_202
     Name: Recovery Reactor 202
     Type: Card
     SubType: Enchant
     Script: "if (getrefine()>=7) bonus bSPrecovRate,100; else bonus bSPrecovRate,50;\n"
   - Id: 4982
-    AegisName: STR_Supplement_Reactor
+    AegisName: Reactor_A_STR
     Name: STR Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "if (getrefine()>=7) { .@bonus = 10; } bonus bBaseAtk,.@bonus + 5*(readparam(bStr)/10);\n"
   - Id: 4983
-    AegisName: INT_Supplement_Reactor
+    AegisName: Reactor_A_INT
     Name: INT Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "if (getrefine()>=7) { .@bonus = 10; } bonus bMatk,.@bonus + 5*(readparam(bInt)/10);\n"
   - Id: 4984
-    AegisName: DEF_Supplement_Reactor
+    AegisName: Reactor_A_DEF
     Name: DEF SupplementReactor
     Type: Card
     SubType: Enchant
     Script: "bonus bDef,10;\n"
   - Id: 4985
-    AegisName: PD_Supplement_Reactor
+    AegisName: Reactor_A_AVOI
     Name: PD Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bFlee2,3;\n"
   - Id: 4986
-    AegisName: Attack_Supplement_Reactor
+    AegisName: Reactor_A_ATK
     Name: Attack Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bBaseAtk,20;\n"
   - Id: 4987
-    AegisName: Magic_Supplement_Reactor
+    AegisName: Reactor_A_MATK
     Name: Magic Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bMatk,20;\n"
   - Id: 4988
-    AegisName: HP_Supplement_Reactor
+    AegisName: Reactor_A_MHP
     Name: HP Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bMaxHPrate,5;\n"
   - Id: 4989
-    AegisName: SP_Supplement_Reactor
+    AegisName: Reactor_A_MSP
     Name: SP Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bMaxSPrate,3;\n"
   - Id: 4990
-    AegisName: Frozen_Supplement_Reactor
+    AegisName: Reactor_A_FROZ
     Name: Frozen Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus2 bResEff,Eff_Freeze,10000;\n"
   - Id: 4991
-    AegisName: ASPD_Supplement_Reactor
+    AegisName: Reactor_A_ASPD
     Name: ASPD Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus bAspd,1;\n"
   - Id: 4992
-    AegisName: HPAbsorb1_Supplement_Reactor
+    AegisName: HPdrain1
     Name: HP Absorb Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus2 bHPDrainRate,10,1;\n"
   - Id: 4993
-    AegisName: SPAbsorb1_Supplement_Reactor
+    AegisName: SPdrain1
     Name: SP Absorb Supplement Reactor
     Type: Card
     SubType: Enchant
     Script: "bonus2 bSPDrainRate,10,1;\n"
   - Id: 4994
-    AegisName: Rune_of_Strength_Lv_1
+    AegisName: Neev_STR_1
     Name: Rune of Strength Lv 1
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bStr,5; } if (getallrefine()>=20) { bonus2 bAddClass,Class_All,5; }\n"
   - Id: 4995
-    AegisName: Rune_of_Strength_Lv_2
+    AegisName: Neev_STR_2
     Name: Rune of Strength Lv 2
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bStr,6; } if (getallrefine()>=22) { bonus bStr,1; bonus2 bAddClass,Class_All,7; }\n"
   - Id: 4996
-    AegisName: Rune_of_Strength_Lv_3
+    AegisName: Neev_STR_3
     Name: Rune of Strength_Lv 3
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bStr,7; } if (getallrefine()>=24) { bonus bStr,1; bonus2 bAddClass,Class_All,8; } if (getallrefine()>=26) { bonus bStr,1; bonus2 bAddClass,Class_All,2; }\n"
   - Id: 4997
-    AegisName: Rune_of_Agility_Lv_1
+    AegisName: Neev_AGI_1
     Name: Rune of Agility Lv 1
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bAgi,5; } if (getallrefine()>=20) { bonus bFlee2,5; }\n"
   - Id: 4998
-    AegisName: Rune_of_Agility_Lv_2
+    AegisName: Neev_AGI_2
     Name: Rune of Agility Lv 2
     Type: Card
     SubType: Enchant
     Buy: 20
     Script: "if (getrefine()>=7) { bonus bAgi,6; } if (getallrefine()>=22) { bonus bAgi,1; bonus bFlee2,7; }\n"
   - Id: 4999
-    AegisName: Rune_of_Agility_Lv_3
+    AegisName: Neev_AGI_3
     Name: Rune of Agility Lv 3
     Type: Card
     SubType: Enchant
@@ -3550,7 +3550,7 @@ Body:
     Weight: 100
     Script: "bonus bCritical,1;\n"
   - Id: 6717
-    AegisName: MHPStone_Middle
+    AegisName: MaxHP_Stone
     Name: Fitness Stone(Middle)
     Type: Card
     SubType: Enchant
@@ -3558,7 +3558,7 @@ Body:
     Weight: 100
     Script: "bonus bMaxHP,50;\n"
   - Id: 6718
-    AegisName: MSPStone_Bottom
+    AegisName: MaxSP_Stone
     Name: Magical Stone(Lower)
     Type: Card
     SubType: Enchant
@@ -3655,7 +3655,7 @@ Body:
     Weight: 100
     Script: "bonus bMatkRate,1;\n"
   - Id: 6945
-    AegisName: Floor_Str2
+    AegisName: STRStone_Middle
     Name: Strength Stone(Middle)
     Type: Card
     SubType: Enchant
@@ -3663,7 +3663,7 @@ Body:
     Weight: 100
     Script: "bonus bStr,1;\n"
   - Id: 6946
-    AegisName: Floor_Int2
+    AegisName: INTStone_Middle
     Name: Intelligence Stone(Middle)
     Type: Card
     SubType: Enchant
@@ -3671,7 +3671,7 @@ Body:
     Weight: 100
     Script: "bonus bInt,1;\n"
   - Id: 6947
-    AegisName: Floor_Agi2
+    AegisName: AGIStone_Middle
     Name: Agility Stone(Middle)
     Type: Card
     SubType: Enchant
@@ -3679,7 +3679,7 @@ Body:
     Weight: 100
     Script: "bonus bAgi,1;\n"
   - Id: 6948
-    AegisName: Floor_Dex2
+    AegisName: DEXStone_Middle
     Name: Dexterity Stone(Middle)
     Type: Card
     SubType: Enchant
@@ -3687,7 +3687,7 @@ Body:
     Weight: 100
     Script: "bonus bDex,1;\n"
   - Id: 6949
-    AegisName: Floor_Vit2
+    AegisName: VITStone_Middle
     Name: Vitality Stone(Middle)
     Type: Card
     SubType: Enchant
@@ -3695,7 +3695,7 @@ Body:
     Weight: 100
     Script: "bonus bVit,1;\n"
   - Id: 6950
-    AegisName: Floor_Luk2
+    AegisName: LUKStone_Middle
     Name: Lucky Stone(Middle)
     Type: Card
     SubType: Enchant

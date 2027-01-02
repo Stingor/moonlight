@@ -69,7 +69,7 @@ Body:
             Item: Mechaspider_Card
             Rate: 1
           - Index: 5
-            Item: Grim_Reaper_Ankou_Card
+            Item: ReaperAnkou_Card
             Rate: 1
           - Index: 6
             Item: Tao_Gunka_Card
@@ -84,49 +84,49 @@ Body:
             Item: Randgris_Card
             Rate: 1
           - Index: 10
-            Item: V_Eremes_Card
+            Item: GuillotineCross_Card
             Rate: 1
           - Index: 11
-            Item: V_Magaleta_Card
+            Item: Archbishop_Card
             Rate: 1
           - Index: 12
-            Item: V_Shecil_Card
+            Item: Ranger_Card
             Rate: 1
           - Index: 13
-            Item: V_Howard_Card
+            Item: Mechanic_Card
             Rate: 1
           - Index: 14
-            Item: V_Katrinn_Card
+            Item: Warlock_Card
             Rate: 1
           - Index: 15
-            Item: V_Seyren_Card
+            Item: RuneKnight_Card
             Rate: 1
           - Index: 16
-            Item: V_Randel_Card
+            Item: RoyalGuard_Card
             Rate: 1
           - Index: 17
             Item: Bangungot_Card
             Rate: 1
           - Index: 18
-            Item: V_Flamel_Card
+            Item: Genetic_Card
             Rate: 1
           - Index: 19
-            Item: V_Celia_Card
+            Item: Sorcerer_Card
             Rate: 1
           - Index: 20
-            Item: V_Chen_Card
+            Item: Sura_Card
             Rate: 1
           - Index: 21
-            Item: V_Gertie_Card
+            Item: ShadowChaser_Card
             Rate: 1
           - Index: 22
-            Item: V_Alphoccio_Card
+            Item: Minstrel_Card
             Rate: 1
           - Index: 23
-            Item: V_Trentini_Card
+            Item: Wanderer_Card
             Rate: 1
           - Index: 24
-            Item: Celine_Kimi_Card
+            Item: XM_Celine_Kimi_Card
             Rate: 1
           - Index: 25
             Item: Mutant_Coelacanth_Card
@@ -150,7 +150,7 @@ Body:
             Item: The_One_Card
             Rate: 1
           - Index: 32
-            Item: Time_Holder_Card
+            Item: Timeholder_Card
             Rate: 1
           - Index: 33
             Item: Pitaya_Boss_Card
@@ -183,7 +183,7 @@ Body:
             Item: Gold_Q_Scaraba_Card
             Rate: 1
           - Index: 43
-            Item: Faceworm_Queen_Card
+            Item: Faceworm_Q_Card
             Rate: 1
           - Index: 44
             Item: Evil_Fanatics_Card
@@ -192,34 +192,34 @@ Body:
             Item: MinionOfMorocc_Card
             Rate: 1
           - Index: 46
-            Item: Awaken_Pere_Card
+            Item: Grand_Pere_Card
             Rate: 1
           - Index: 47
-            Item: Captain_Felock_Card
+            Item: Felock_Card
             Rate: 1
           - Index: 48
             Item: Gigantes_Card
             Rate: 1
           - Index: 49
-            Item: Charleston3_Card
+            Item: Charleston_Card
             Rate: 1
           - Index: 51
-            Item: Arhi_Card
+            Item: Archi_Card
             Rate: 1
           - Index: 52
             Item: Dio_Anemos_Card
             Rate: 1
           - Index: 53
-            Item: Geffen_Shoplifter_Card
+            Item: Geffen_Thief_Card
             Rate: 1
           - Index: 54
-            Item: Geffen_Bully_Card
+            Item: Geffen_Thug_Card
             Rate: 1
           - Index: 55
-            Item: Geffen_Gang_Member_Card
+            Item: Geffen_Gang_Card
             Rate: 1
           - Index: 56
-            Item: Faymont_Card
+            Item: Pa_Monk_Card
             Rate: 1
           - Index: 57
             Item: Ordre_Card
@@ -231,19 +231,19 @@ Body:
             Item: Kuro_Akuma_Card
             Rate: 1
           - Index: 60
-            Item: Ifodes_Card
+            Item: Hyper_Death_Card
             Rate: 1
           - Index: 61
-            Item: Licheniyes_Card
+            Item: Rechenier_Card
             Rate: 1
           - Index: 62
-            Item: Odoric_Card
+            Item: Odorico_Card
             Rate: 1
           - Index: 63
-            Item: Ju_Card
+            Item: Jew_Card
             Rate: 1
           - Index: 64
-            Item: Dwigh_Card
+            Item: Dy_Card
             Rate: 1
           - Index: 65
             Item: Fenrir_Card
@@ -258,7 +258,7 @@ Body:
             Item: Giant_Octopus_Card
             Rate: 1
           - Index: 69
-            Item: Irene_High_Elder_Card
+            Item: Irene_Elder_Card
             Rate: 1
           - Index: 70
             Item: Big_Eggring_Card
@@ -372,7 +372,7 @@ Body:
             Item: Pharaoh_Card
             Rate: 10
           - Index: 107
-            Item: Toxic_Enchanted_Chimera_Card
+            Item: Venom_Kimera_Card
             Rate: 10
           - Index: 108
             Item: Dracula_Card
@@ -456,43 +456,43 @@ Body:
             Item: Skeggiold_Card
             Rate: 30
           - Index: 136
-            Item: V_B_Eremes_Card
+            Item: Real_Eremes_Card
             Rate: 30
           - Index: 137
-            Item: V_B_Magaleta_Card
+            Item: Real_Magaleta_Card
             Rate: 30
           - Index: 138
-            Item: V_B_Katrinn_Card
+            Item: Real_Katrinn_Card
             Rate: 30
           - Index: 139
-            Item: V_B_Shecil_Card
+            Item: Real_Shecil_Card
             Rate: 30
           - Index: 140
-            Item: V_B_Harword_Card
+            Item: Real_Harword_Card
             Rate: 30
           - Index: 141
-            Item: V_B_Seyren_Card
+            Item: Real_Seyren_Card
             Rate: 30
           - Index: 142
-            Item: V_B_Randel_Card
+            Item: Real_Randel_Card
             Rate: 30
           - Index: 143
-            Item: V_B_Flamel_Card
+            Item: Real_Flamel_Card
             Rate: 30
           - Index: 144
-            Item: V_B_Celia_Card
+            Item: Real_Ceila_Card
             Rate: 30
           - Index: 145
-            Item: V_B_Chen_Card
+            Item: Real_Chen_Card
             Rate: 30
           - Index: 146
-            Item: V_B_Gertie_Card
+            Item: Real_Gertie_Card
             Rate: 30
           - Index: 147
-            Item: V_B_Alphoccio_Card
+            Item: Real_Alphoccio_Card
             Rate: 30
           - Index: 148
-            Item: V_B_Trentini_Card
+            Item: Real_Trentini_Card
             Rate: 30
           - Index: 149
             Item: Lora_Card
@@ -519,7 +519,7 @@ Body:
             Item: UndeadKnightF_Card
             Rate: 30
           - Index: 157
-            Item: Dark_Faceworm_Card
+            Item: Faceworm_D_Card
             Rate: 30
           - Index: 158
             Item: Mini_Octopus_Card
@@ -606,7 +606,7 @@ Body:
             Item: Magic_Card_Album
             Rate: 80
           - Index: 186
-            Item: Jitterbug_Card
+            Item: JitterbugCard
             Rate: 80
           - Index: 187
             Item: Antonio_Card
@@ -618,13 +618,13 @@ Body:
             Item: Boitata_Card
             Rate: 1
           - Index: 190
-            Item: Fay_Kanavian_Card
+            Item: Fei_Kanabian_Card
             Rate: 1
           - Index: 191
             Item: Nidhogg_Shadow_Card
             Rate: 1
           - Index: 192
-            Item: N_Amon_Ra_Card
+            Item: Grave_Amon_Ra_Card
             Rate: 1
           - Index: 193
             Item: Sarah_Card
@@ -684,7 +684,7 @@ Body:
             Item: Dark_Priest_Card
             Rate: 80
           - Index: 212
-            Item: Jungle_Mandragora_Card
+            Item: Ju_Mandragora_Card
             Rate: 80
           - Index: 213
             Item: Step_Card
@@ -699,7 +699,7 @@ Body:
             Item: KickAndKick_Card
             Rate: 80
           - Index: 217
-            Item: Heart_Hunter_Evil_Card
+            Item: Evil_Card
             Rate: 1
           - Index: 218
             Item: Cutie_Card
@@ -792,7 +792,7 @@ Body:
             Item: Upd_Byorgue_Card
             Rate: 1
           - Index: 248
-            Item: Enhanced_Amdarais_Card
+            Item: P_Amdarais_Card
             Rate: 1
           - Index: 249
             Item: Shining_T_Bear_Card

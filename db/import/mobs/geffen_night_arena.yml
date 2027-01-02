@@ -34,7 +34,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Arhi_Card
+      - Item: Archi_Card
         Rate: 1
         StealProtected: true
   - Id: 20857
@@ -98,7 +98,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Geffen_Shoplifter_Card
+      - Item: Geffen_Thief_Card
         Rate: 1
         StealProtected: true
   - Id: 20859
@@ -130,7 +130,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Geffen_Bully_Card
+      - Item: Geffen_Thug_Card
         Rate: 1
         StealProtected: true
   - Id: 20860
@@ -162,7 +162,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Geffen_Gang_Member_Card
+      - Item: Geffen_Gang_Card
         Rate: 1
         StealProtected: true
   - Id: 20861
@@ -194,7 +194,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Faymont_Card
+      - Item: Pa_Monk_Card
         Rate: 1
         StealProtected: true
   - Id: 20862
@@ -322,7 +322,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Ifodes_Card
+      - Item: Hyper_Death_Card
         Rate: 1
         StealProtected: true
   - Id: 20866
@@ -354,7 +354,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Licheniyes_Card
+      - Item: Rechenier_Card
         Rate: 1
         StealProtected: true
   - Id: 20867
@@ -386,7 +386,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Odoric_Card
+      - Item: Odorico_Card
         Rate: 1
         StealProtected: true
   - Id: 20868
@@ -418,7 +418,7 @@ Body:
     DamageMotion: 480
     Ai: 04
     Drops:
-      - Item: Ju_Card
+      - Item: Jew_Card
         Rate: 1
         StealProtected: true
   - Id: 20869
@@ -451,7 +451,7 @@ Body:
     Ai: 04
     Class: Boss
     Drops:
-      - Item: Dwigh_Card
+      - Item: Dy_Card
         Rate: 1
         StealProtected: true
   - Id: 20870
@@ -484,7 +484,7 @@ Body:
     Ai: 04
     Class: Boss
     Drops:
-      - Item: Fay_Kanavian_Card
+      - Item: Fei_Kanabian_Card
         Rate: 1
         StealProtected: true
   - Id: 20871

@@ -398,7 +398,7 @@ Body:
         Rate: 50
       - Item: Spiderweb
         Rate: 5000
-      - Item: Blue_Flame_Cane
+      - Item: Staff_Of_Blue_Flame
         Rate: 100
 #       RandomOptionGroup: AGM1
       - Item: Polluted_Spi_Q_Card

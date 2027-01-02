@@ -49,7 +49,7 @@ Body:
         Rate: 20
       - Item: Elder_Branch
         Rate: 200
-      - Item: Decorated_Evil_Tree_Card
+      - Item: XM_Tree_Card
         Rate: 1
         StealProtected: true
   - Id: 2989
@@ -92,7 +92,7 @@ Body:
         Rate: 500
       - Item: Candy_Striper
         Rate: 500
-      - Item: Vicious_Cookie_Card
+      - Item: XM_Cookie_Card
         Rate: 1
         StealProtected: true
   - Id: 2990
@@ -162,9 +162,9 @@ Body:
         Rate: 100
       - Item: Bloody_Letter
         Rate: 50
-      - Item: Unsent_Letter
+      - Item: Unsent_Mail
         Rate: 50
-      - Item: Evil_Dwelling_Box_Card
+      - Item: XM_Mystcase_Card
         Rate: 1
         StealProtected: true
   - Id: 2992
@@ -215,7 +215,7 @@ Body:
         Rate: 1000
       - Item: Bloody_Coin
         Rate: 1000
-      - Item: Creepy_Demon_Card
+      - Item: XM_Lude_Card
         Rate: 1
         StealProtected: true
   - Id: 2993
@@ -262,7 +262,7 @@ Body:
         Rate: 1000
       - Item: Water_Of_Darkness
         Rate: 500
-      - Item: Malicious_Baby_Ghost_Card
+      - Item: XM_Hylozoist_Card
         Rate: 1
         StealProtected: true
   - Id: 2994
@@ -309,7 +309,7 @@ Body:
         Rate: 1000
       - Item: Damp_Darkness
         Rate: 100
-      - Item: Dancing_Marionette_Card
+      - Item: XM_Marionette_Card
         Rate: 1
         StealProtected: true
   - Id: 2995
@@ -354,7 +354,7 @@ Body:
         Rate: 1000
       - Item: Runstone_Rare
         Rate: 100
-      - Item: Abandoned_Teddy_Bear_Card
+      - Item: XM_Teddy_Bear_Card
         Rate: 1
         StealProtected: true
   - Id: 2997
@@ -386,5 +386,5 @@ Body:
     Ai: 21
     Class: Boss
     Drops:
-      - Item: Dried_Flower
+      - Item: Thirsty_Flower
         Rate: 10000

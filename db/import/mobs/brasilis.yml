@@ -224,7 +224,7 @@ Body:
         Rate: 100
       - Item: Flower_Ring
         Rate: 200
-      - Item: Tucan_Card
+      - Item: Toucan_Card
         Rate: 1
         StealProtected: true
   - Id: 2074

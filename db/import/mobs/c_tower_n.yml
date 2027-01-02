@@ -139,7 +139,7 @@ Body:
         Rate: 1000
       - Item: Key_Of_Twisted_Time
         Rate: 1000
-      - Item: Nightmare_Timer_Keeper_Card
+      - Item: Time_Keeper_Card
         Rate: 1
         StealProtected: true
   - Id: 2919
@@ -273,11 +273,11 @@ Body:
         Rate: 1
       - Item: Crystal_Mirror
         Rate: 1
-      - Item: Pocket_Watch
+      - Item: Pocket_Watch__
         Rate: 2
       - Item: Quadrille_
         Rate: 1
-      - Item: Menswear
+      - Item: Lounge_Suit
         Rate: 1
       - Item: Owl_Viscount_Card
         Rate: 10
@@ -349,7 +349,7 @@ Body:
         Rate: 1
       - Item: Staff_Of_Soul
         Rate: 1
-      - Item: Menswear
+      - Item: Lounge_Suit
         Rate: 3
       - Item: Sword_Stick
         Rate: 1

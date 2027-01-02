@@ -847,7 +847,7 @@ Body:
     Name: Clothing Dye Coupon
     Type: Usable
   - Id: 6047
-    AegisName: Clothing_Dye_Coupon_II
+    AegisName: Clothing_Dye_Coupon2
     Name: Clothing Dye Coupon II
     Type: Usable
   - Id: 7037
@@ -3098,7 +3098,7 @@ Body:
       BuyingStore: true
     Script: "itemskill \"MC_LOUD\",1;\n"
   - Id: 12352
-    AegisName: Dun_Tele_Scroll3
+    AegisName: Dun_Tele_Scroll3_fr
     Name: Dungeon Teleport Scroll 3
     Type: Usable
     Weight: 10
@@ -5790,7 +5790,7 @@ Body:
     Type: Usable
     Weight: 10
   - Id: 12848
-    AegisName: Falcon_Flute
+    AegisName: Falcon_Pipe
     Name: Falcon Flute
     Type: Delayconsume
     Weight: 10
@@ -5809,7 +5809,7 @@ Body:
     Weight: 200
     Script: "percentheal 50,50; skilleffect \"HP_ASSUMPTIO\",0; sc_start SC_ASSUMPTIO,100000,5;\n"
   - Id: 12863
-    AegisName: Treasure_Chest_Summoned_II
+    AegisName: Treasure_Box_Scroll2
     Name: Treasure Chest Summoned II
     Type: Usable
     Buy: 10
@@ -5876,13 +5876,13 @@ Body:
     Weight: 10
     Script: "specialeffect2 EF_BASH3D; sc_start SC_2011RWC_SCROLL,1800000,10;\n"
   - Id: 12884
-    AegisName: Infinite_Concentration_Potion
+    AegisName: Infinite_Center_Potion
     Name: Infinite Concentration Potion
     Type: Delayconsume
     Buy: 10
     Script: "sc_start SC_ASPDPOTION0,1800000,4;\n"
   - Id: 12885
-    AegisName: Infinite_Awakening_Potion
+    AegisName: Ifn_Awakening_Potion
     Name: Infinite Awakening Potion
     Type: Delayconsume
     Buy: 10
@@ -5947,7 +5947,7 @@ Body:
     Buy: 10
     Weight: 200
   - Id: 12895
-    AegisName: Weapon_Box_Knuckle
+    AegisName: Weapon_Box_Fist
     Name: Weapon Box(Knuckle)
     Type: Usable
     Buy: 10
@@ -5971,7 +5971,7 @@ Body:
     Buy: 10
     Weight: 200
   - Id: 12899
-    AegisName: Weapon_Box_Staff
+    AegisName: Weapon_Box_Wand
     Name: Weapon Box(Staff)
     Type: Usable
     Buy: 10
@@ -6122,7 +6122,7 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 13709
-    AegisName: BRO_Package_1
+    AegisName: BRO_Package1
     Name: BRO Package Box
     Type: Usable
     Buy: 20
@@ -6196,13 +6196,13 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 14291
-    AegisName: Cloth_Dye_Coupon3_Box
+    AegisName: FCloth_Dye_Coupon_Box
     Name: Clothing Dye Coupon Box
     Type: Usable
     Weight: 10
     Script: "getitem 6046,1;\n"
   - Id: 14292
-    AegisName: Cloth_Dye_Coupon4_Box
+    AegisName: FCloth_Dye_Coupon_Box2
     Name: Clothing Dye Coupon Box II
     Type: Usable
     Weight: 10
@@ -6214,13 +6214,13 @@ Body:
     Weight: 10
     Script: "getitem 6050,1;\n"
   - Id: 14294
-    AegisName: Mercenary_Contract_Box5
+    AegisName: Mercenary_Contract_5Box
     Name: Mercenary Contract Box 5ea
     Type: Usable
     Weight: 10
     Script: "getitem 6050,5;\n"
   - Id: 14295
-    AegisName: Mercenary_Contract_Box10
+    AegisName: Mercenary_Con_10Box
     Name: Mercenary Contract Box 10ea
     Type: Usable
     Weight: 10
@@ -6245,13 +6245,13 @@ Body:
     Weight: 10
     Script: "sc_start SC_LIFEINSURANCE,3600000,0;\n"
   - Id: 14505
-    AegisName: Dungeon_1_hour_Ticket
+    AegisName: Dun_1HR_Voucher
     Name: Dungeon 1 Hour Ticket
     Type: Usable
     Buy: 20
     Script: "warp \"1@sthb\",0,0; /*No map+coord info*/\n"
   - Id: 14506
-    AegisName: Dungeon_Ticket
+    AegisName: Dun_Voucher
     Name: Dungeon Ticket
     Type: Usable
     Buy: 20
@@ -6443,7 +6443,7 @@ Body:
       NoAuction: true
     Script: "sc_start SC_EXPBOOST,1800000,25;\n"
   - Id: 14533
-    AegisName: Battle_Manual_X2
+    AegisName: Battle_Manual100
     Name: Field Manual +100%
     Type: Usable
     Buy: 2
@@ -6529,7 +6529,7 @@ Body:
     Weight: 10
     Script: "specialeffect2 EF_SPELLBREAKER; sc_start SC_MDEF_RATE,180000,3;\n"
   - Id: 14545
-    AegisName: Battle_Manual_X4
+    AegisName: Battle_Manual_X3
     Name: Field Manual +300%
     Type: Usable
     Weight: 10
@@ -6847,20 +6847,20 @@ Body:
     Weight: 10
     Script: "sc_start SC_FOOD_LUK_CASH,1800000,15; sc_start SC_CRIFOOD,600000,rand(11,33);\n"
   - Id: 14627
-    AegisName: Christmas_Scroll
+    AegisName: Xmax_Egg_Kr
     Name: Christmas Scroll
     Type: Usable
     Buy: 10
     Weight: 10
   - Id: 14628
-    AegisName: Costume_Festival_Box
+    AegisName: C_Festival_Ticket
     Name: Costume Festival Box
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 22538,3;getitem 22625,3;getitem 12260,3;\n"
   - Id: 14629
-    AegisName: Costume_Enchantment_Stone_Box
+    AegisName: Enchant_Stone_Box
     Name: Costume Enchantment Stone Box
     Type: Usable
     Buy: 10
@@ -6880,20 +6880,20 @@ Body:
     Weight: 10
     Script: "/* getitem callfunc(\"F_Rand\",Sealed ifrit card, 9 weapons smelting ticket, Armor 9 smelting ticket, costume Noah's hats, costumes Enchantment Stone Box); */\n"
   - Id: 14718
-    AegisName: Scroll_Turtle_General_Sealed
+    AegisName: Sealed_TurtleG_Scroll
     Name: Scroll Turtle General Sealed
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "/*TODO: Confirm the rates*/ getitem callfunc(\"F_Rand\",6228,6232,19751,14695),1;\n"
   - Id: 14723
-    AegisName: Limited_Neuralizer_I
+    AegisName: LI_Neuralizer
     Name: (Limited)Neuralizer I
     Type: Delayconsume
     Buy: 2
     Script: "callfunc \"F_CashReset\";\n"
   - Id: 14724
-    AegisName: Limited_Neuralizer_II
+    AegisName: LI_Neuralizer2
     Name: (Limited)Neuralizer II
     Type: Delayconsume
     Buy: 2
@@ -6909,7 +6909,7 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 16254
-    AegisName: Energizing_Potion_Box
+    AegisName: Acti_Potion_Box
     Name: Energizing Potion Box
     Type: Usable
     Buy: 20
@@ -6943,14 +6943,14 @@ Body:
     Weight: 10
     Script: "getitem 6225,10;\n"
   - Id: 16264
-    AegisName: HD_Bradium_10_Box2
+    AegisName: F_HD_Bradium_Box10
     Name: HD Bradium 10 Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 6226,10;\n"
   - Id: 16265
-    AegisName: HD_Carnium_10_Box2
+    AegisName: F_HD_Carnium_Box10
     Name: HD Carnium 10 Box
     Type: Usable
     Buy: 20
@@ -6999,35 +6999,35 @@ Body:
     Weight: 10
     Script: "getitem 6241,10;\n"
   - Id: 16418
-    AegisName: Giant_Fly_Wing_Box_500
+    AegisName: F_Giant_Fly_Wing_Box500
     Name: Giant Fly Wing Box 500
     Type: Usable
     Buy: 20
     Weight: 1
     Script: "getitem 12212,500;\n"
   - Id: 16421
-    AegisName: Written_Oath_Of_Marriage_Box
+    AegisName: F_Marriage_Covenant_Box
     Name: Written Oath Of Marriage Box
     Type: Usable
     Buy: 20
     Weight: 1
     Script: "getitem 6026,1;\n"
   - Id: 16481
-    AegisName: Small_Life_Potion_Box_10
+    AegisName: E_S_Life_Potion_Box
     Name: Small Life Potion Box (10)
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 12516,10;\n"
   - Id: 16483
-    AegisName: Abrasive_Box_10
+    AegisName: E_Abrasive_Box10
     Name: Abrasive Box (10)
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 12514,10;\n"
   - Id: 16554
-    AegisName: Elven_Sunglasses_Box
+    AegisName: E_Elven_Sunglass_Box
     Name: Elven Sunglasses Box
     Type: Usable
     Buy: 20
@@ -7041,7 +7041,7 @@ Body:
     Weight: 10
     Script: "/*getgroupitem(IG_Pr_Reset_Stone_Box);*/ getitem 6320,1;\n"
   - Id: 16556
-    AegisName: FPremium_Reset_Stone_Box
+    AegisName: FPr_Reset_Stone_Box
     Name: Reset Stone Box
     Type: Usable
     Buy: 20
@@ -7053,7 +7053,7 @@ Body:
     Type: Usable
     Weight: 10
   - Id: 16569
-    AegisName: Summer_Scroll
+    AegisName: Summber_Scroll
     Name: Summer Scroll
     Type: Usable
     Buy: 20
@@ -7072,14 +7072,14 @@ Body:
     Weight: 1
     Script: "getitem callfunc(\"F_Rand\",5336,5337,5338,5346,5339,5474),1;\n"
   - Id: 16589
-    AegisName: Thoughtful_Hat_Box_
+    AegisName: F_Thoughtful_Hat_Box
     Name: Thoughtful Hat Box
     Type: Usable
     Buy: 20
     Weight: 1
     Script: "getitem callfunc(\"F_Rand\",5336,5337,5338,5346,5339,5474),1;\n"
   - Id: 16590
-    AegisName: Thoughtful_Hat_Box__
+    AegisName: E_Thoughtful_Hat_Box
     Name: Thoughtful Hat Box
     Type: Usable
     Buy: 20
@@ -7123,7 +7123,7 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 16670
-    AegisName: Field_Manual_Box_A
+    AegisName: Battle_Manual_Box_A
     Name: Field Manual Box A
     Type: Usable
     Buy: 20
@@ -7137,25 +7137,25 @@ Body:
     Weight: 10
     Script: "getitem callfunc(\"F_Rand\",5546,5550,5570,5582,5588,5598,5662,5676,5739,5744,5513,5515),1;\n"
   - Id: 16677
-    AegisName: Universal_Catalog_Gold_Box10
+    AegisName: Vending_Scroll2_Box10
     Name: Universal Catalog Gold 10 Box
     Type: Usable
     Weight: 10
     Script: "getitem 12581,10;\n"
   - Id: 16678
-    AegisName: Universal_Catalog_Gold_Box50
+    AegisName: Vending_Scroll2_Box50
     Name: Universal Catalog Gold 50 Box
     Type: Usable
     Weight: 10
     Script: "getitem 12581,50;\n"
   - Id: 16679
-    AegisName: Universal_Catalog_Gold_Box10_
+    AegisName: F_Vending_Scroll2_Box10
     Name: Universal Catalog Gold 10 Box
     Type: Usable
     Weight: 10
     Script: "getitem 12581,10;\n"
   - Id: 16680
-    AegisName: Universal_Catalog_Gold_Box50_
+    AegisName: F_Vending_Scroll2_Box50
     Name: Universal Catalog Gold 50 Box
     Type: Usable
     Weight: 10
@@ -7179,13 +7179,13 @@ Body:
     Buy: 20
     Script: "getitem 601,100;\n"
   - Id: 16691
-    AegisName: Scorpius_Scroll
+    AegisName: Scorpio_Scroll
     Name: Scorpius Scroll
     Type: Usable
     Buy: 20
     Weight: 10
   - Id: 16692
-    AegisName: Alice_Hat_Box
+    AegisName: FAlice_Hat_Box
     Name: Alice Hat Box
     Type: Usable
     Buy: 20
@@ -7199,7 +7199,7 @@ Body:
     Weight: 10
     Script: "getitem 5142,1;\n"
   - Id: 16694
-    AegisName: Crescent_Helm_Box_
+    AegisName: FCrescent_Helm_Box
     Name: Crescent Helm Box
     Type: Usable
     Buy: 20
@@ -7213,7 +7213,7 @@ Body:
     Weight: 10
     Script: "getitem 5292,1;\n"
   - Id: 16696
-    AegisName: Dragon_Skull_Box_
+    AegisName: FDragon_Skull_Box
     Name: Dragon Skull Box
     Type: Usable
     Buy: 20
@@ -7227,56 +7227,56 @@ Body:
     Weight: 10
     Script: "getitem 5290,1;\n"
   - Id: 16698
-    AegisName: Drooping_Bunny_Box_
+    AegisName: FDrooping_Bunny_Box
     Name: Drooping Bunny Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5290,1;\n"
   - Id: 16699
-    AegisName: Evolved_Blue_Fish_Box
+    AegisName: Fish_On_Head_Box
     Name: Evolved Blue Fish Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5222,1;\n"
   - Id: 16701
-    AegisName: Evolved_Pair_of_Red_Ribbon_Box
+    AegisName: Pair_Ribbon_Box
     Name: Evolved Pair of Red Ribbon Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5221,1;\n"
   - Id: 16702
-    AegisName: Evolved_Pair_of_Red_Ribbon_Box_
+    AegisName: FPair_Ribbon_Box
     Name: Evolved Pair of Red Ribbon Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5221,1;\n"
   - Id: 16703
-    AegisName: Evolved_Pipe_Box
+    AegisName: Smoking_Pipe_Box
     Name: Evolved Pipe Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5220,1;\n"
   - Id: 16704
-    AegisName: Evolved_Pipe_Box_
+    AegisName: FSmoking_Pipe_Box
     Name: Evolved Pipe Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5220,1;\n"
   - Id: 16705
-    AegisName: Hibiscus_Box
+    AegisName: Hibiscus_Bpx
     Name: Hibiscus Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5139,1;\n"
   - Id: 16706
-    AegisName: Hibiscus_Box_
+    AegisName: F_Hibiscus_Bpx
     Name: Hibiscus Box
     Type: Usable
     Buy: 20
@@ -7290,7 +7290,7 @@ Body:
     Weight: 10
     Script: "getitem 5335,1;\n"
   - Id: 16708
-    AegisName: Jumping_Poring_Box_
+    AegisName: FJumping_Poring_Box
     Name: Jumping Poring Box
     Type: Usable
     Buy: 20
@@ -7304,7 +7304,7 @@ Body:
     Weight: 10
     Script: "getitem 5291,1;\n"
   - Id: 16710
-    AegisName: Kettle_Hat_Box_
+    AegisName: FKettle_Hat_Box
     Name: Kettle Hat Box
     Type: Usable
     Buy: 20
@@ -7318,35 +7318,35 @@ Body:
     Weight: 10
     Script: "getitem 5138,1;\n"
   - Id: 16712
-    AegisName: Magic_Eyes_Box_
+    AegisName: FMagic_Eyes_Box
     Name: Magic Eyes Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5138,1;\n"
   - Id: 16713
-    AegisName: Mini_Propeller_Box
+    AegisName: Propeller_Box
     Name: Mini Propeller Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5226,1;\n"
   - Id: 16714
-    AegisName: Mini_Propeller_Box_
+    AegisName: F_Propeller_Box
     Name: Mini Propeller Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5226,1;\n"
   - Id: 16715
-    AegisName: Puppy_Hat_Box
+    AegisName: Dog_Hat_Box
     Name: Puppy Hat Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5182,1;\n"
   - Id: 16716
-    AegisName: Puppy_Hat_Box_
+    AegisName: F_Dog_Hat_Box
     Name: Puppy Hat Box
     Type: Usable
     Buy: 20
@@ -7360,21 +7360,21 @@ Body:
     Weight: 10
     Script: "getitem 5133,1;\n"
   - Id: 16718
-    AegisName: Sheep_Hat_Box_
+    AegisName: FSheep_Hat_Box
     Name: Sheep Hat Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5133,1;\n"
   - Id: 16719
-    AegisName: Tiger_Mask_Box_
+    AegisName: FTiger_Mask_Box
     Name: Tiger Mask Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5098,1;\n"
   - Id: 16720
-    AegisName: Tiger_Mask_Box__
+    AegisName: Vacation_Hat_Box
     Name: Tiger Mask Box
     Type: Usable
     Buy: 20
@@ -7388,7 +7388,7 @@ Body:
     Weight: 10
     Script: "getitem 5285,1;\n"
   - Id: 16723
-    AegisName: Vane_Hairpin_Box_
+    AegisName: FVane_Hairpin_Box
     Name: Vane Hairpin Box
     Type: Usable
     Buy: 20
@@ -7402,7 +7402,7 @@ Body:
     Weight: 10
     Script: "getitem 5289,1;\n"
   - Id: 16725
-    AegisName: Vanilmirth_Hat_Box_
+    AegisName: FVanilmirth_Hat_Box
     Name: Vanilmirth Hat Box
     Type: Usable
     Buy: 20
@@ -7416,63 +7416,63 @@ Body:
     Weight: 10
     Script: "getitem 5284,1;\n"
   - Id: 16727
-    AegisName: Water_Lily_Crown_Box_
+    AegisName: FWater_Lily_Crown_Box
     Name: Water Lily Crown Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5284,1;\n"
   - Id: 16728
-    AegisName: Pink_Beanie_Hat_Box
+    AegisName: Pink_Fur_Hat_Box
     Name: Pink Beanie Hat Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5237,1;\n"
   - Id: 16729
-    AegisName: Pink_Beanie_Hat_Box_
+    AegisName: F_Pink_Fur_Hat_Box
     Name: Pink Beanie Hat Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5237,1;\n"
   - Id: 16730
-    AegisName: Green_Ribbon_Box
+    AegisName: Ribbon_Green_Box
     Name: Green Ribbon Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5193,1;\n"
   - Id: 16731
-    AegisName: Green_Ribbon_Box_
+    AegisName: F_Ribbon_Green_Box
     Name: Green Ribbon Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5193,1;\n"
   - Id: 16732
-    AegisName: Gray_Deviruchi_Hat_Box
+    AegisName: Wh_Deviruchi_Cap_Box
     Name: Gray Deviruchi Hat Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5229,1;\n"
   - Id: 16733
-    AegisName: Gray_Deviruchi_Hat_Box_
+    AegisName: F_Wh_Deviruchi_Cap_Box
     Name: Gray Deviruchi Hat Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5229,1;\n"
   - Id: 16734
-    AegisName: Blue_Drooping_Cat_Box
+    AegisName: Blu_Drooping_Kitty_Box
     Name: Blue Drooping Cat Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5233,1;\n"
   - Id: 16735
-    AegisName: Blue_Drooping_Cat_Box_
+    AegisName: FBlu_Drooping_Kitty_Box
     Name: Blue Drooping Cat Box
     Type: Usable
     Buy: 20
@@ -7486,21 +7486,21 @@ Body:
     Weight: 10
     Script: "getitem 5276,1;\n"
   - Id: 16737
-    AegisName: Fantastic_Wig_Box_
+    AegisName: F_Fantastic_Wig_Box
     Name: Fantastic Wig Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5276,1;\n"
   - Id: 16738
-    AegisName: Yellow_Mage_Hat_Box
+    AegisName: Yellow_Wizard_Hat_Box
     Name: Yellow Mage Hat Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 5242,1;\n"
   - Id: 16739
-    AegisName: Yellow_Mage_Hat_Box_
+    AegisName: F_Yellow_Wizard_Hat_Box
     Name: Yellow Mage Hat Box
     Type: Usable
     Buy: 20
@@ -7661,13 +7661,13 @@ Body:
     Weight: 10
     Script: "/*getgroupitem(IG_Silvervine_Fruit_Box40);*/ getitem 6417,40; getitem 12636,120;\n"
   - Id: 16776
-    AegisName: Universal_Catalog_Gold_Box10__
+    AegisName: C_Vending_Scroll2_Box10
     Name: Universal Catalog Gold 10 Box
     Type: Usable
     Weight: 10
     Script: "getitem 12581,10;\n"
   - Id: 16777
-    AegisName: Universal_Catalog_Gold_Box50__
+    AegisName: C_Vending_Scroll2_Box50
     Name: Universal Catalog Gold 50 Box
     Type: Usable
     Weight: 10
@@ -7890,14 +7890,14 @@ Body:
     Buy: 20
     Weight: 10
   - Id: 17231
-    AegisName: Refinement_Ore_Box
+    AegisName: Refine_Ore_Box3
     Name: Refinement Ore Box
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 7619,1; getitem 7620,1;\n"
   - Id: 17232
-    AegisName: Refinement_Box_7
+    AegisName: Guarantee7_Box
     Name: Refinement box(7)
     Type: Usable
     Buy: 10
@@ -7911,70 +7911,70 @@ Body:
     Weight: 10
     Script: "getitem 5766,1;\n"
   - Id: 17244
-    AegisName: Event_Almighty_Box
+    AegisName: Almighty_Box2
     Name: Event Almighty Box
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 12883,10;\n"
   - Id: 17246
-    AegisName: HD_Elunium_Box_30
+    AegisName: HD_Elunium_Box30
     Name: HD Elunium Box(30)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 6241,30;\n"
   - Id: 17247
-    AegisName: HD_Oridecon_Box_30
+    AegisName: HD_Oridecon_Box30
     Name: HD Oridecon Box(30)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 6240,30;\n"
   - Id: 17394
-    AegisName: Event_Old_Headgear_Box
+    AegisName: Old_Hat_Box_
     Name: Event Old Headgear Box
     Type: Usable
     Buy: 20
     Weight: 50
     Script: "/* TODO */\n"
   - Id: 17442
-    AegisName: Emperium_G_Box
+    AegisName: LI_Empelium_Box
     Name: Emperium G Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 6444,1;\n"
   - Id: 17449
-    AegisName: Cookies_Bar_Set
+    AegisName: Biscuit_Stick_Set
     Name: Set Bar Cookies
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "for (.@i = 14616; .@i <= 14621; .@i++) getitem .@i,1;\n"
   - Id: 17468
-    AegisName: Neuralizer_II_Box_3
+    AegisName: LI_Neuralizer_3Box
     Name: Neuralizer II Box (3)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 14724,3;\n"
   - Id: 17469
-    AegisName: Neuralizer_I_Box
+    AegisName: LI_Neuralizer_1Box
     Name: Neuralizer I Box
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 14723,1;\n"
   - Id: 17501
-    AegisName: Support_Package_IV
+    AegisName: Vigorgra_Package_v4
     Name: Support Package IV
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 12208,2; getitem 12210,2; getitem 12883,2; getitem 14600,2; /*getitem Mysterious Water of Life,6;*/ if(!rand(100)) getitem 22823,1;\n"
   - Id: 17502
-    AegisName: Support_Package_IV_10
+    AegisName: Vigorgra_Package_Set_V4
     Name: Support Package IV(10)
     Type: Usable
     Buy: 10
@@ -8002,21 +8002,21 @@ Body:
     Weight: 10
     Script: "getitem 6909,40;\n"
   - Id: 17512
-    AegisName: Limited_Purified_Eluminium_Box_30
+    AegisName: LI_HD_Elunium_Box30
     Name: (Limited) Purified Eluminium Box(30)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 6911,30; getitem 6635,1;\n"
   - Id: 17513
-    AegisName: Limited_Purified_Oridecon_Box_30
+    AegisName: LI_HD_Oridecon_Box30
     Name: (Limited) Purified Oridecon Box(30)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "getitem 6910,30; getitem 6635,1;\n"
   - Id: 17520
-    AegisName: Limited_Edition_Manual_Box
+    AegisName: Limit_Manual_Box
     Name: Limited Edition Manual Box
     Type: Usable
     Buy: 10
@@ -8030,35 +8030,35 @@ Body:
     Weight: 10
     Script: "getitem 6909,200; getitem 12636,rand(1,5); /*TODO: Fix the 12636 amount*/\n"
   - Id: 17547
-    AegisName: Limited_2015_Neuralizer_Box
+    AegisName: 2015LI_NeuralizerBox
     Name: (Limited)2015 Neuralizer Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 22894,1;\n"
   - Id: 17548
-    AegisName: Limited_2015_Status_Initialization_Volume_Box
+    AegisName: 2015LI_S_R_C_Box
     Name: (Limited)2015 Status Initialization Volume Box
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 22895,1;\n"
   - Id: 17549
-    AegisName: Limited_High_Density_Bradium_Box_30
+    AegisName: LI_HD_BradiumBox30
     Name: (Limited)High Density Bradium Box(30)
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 6327,30;\n"
   - Id: 17550
-    AegisName: Limited_High_Density_Kalunium_Box_30
+    AegisName: LI_HD_CarniumBox30
     Name: (Limited)High Density Kalunium Box(30)
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "getitem 6906,30;\n"
   - Id: 17569
-    AegisName: Dungeon_1_hour_Ticket_Box
+    AegisName: Dun_Voucher_Box1
     Name: Dungeon 1 Hour Ticket Box
     Type: Usable
     Buy: 20
@@ -8092,7 +8092,7 @@ Body:
     Script: |
       warp "moc_para01",171,115;
   - Id: 22510
-    AegisName: King_Wolf_Scroll
+    AegisName: WolfKing_Scroll
     Name: King Wolf Scroll
     Type: Usable
     Buy: 10
@@ -8106,7 +8106,7 @@ Body:
     Weight: 10
     Script: "bonus_script \"{ bonus bMatk,25; bonus bVariableCastrate,-10; }\",300,1025;\n"
   - Id: 22513
-    AegisName: King_of_Gift_Box
+    AegisName: Kings_Gift
     Name: King of Gift Box
     Type: Usable
     Buy: 10
@@ -8184,14 +8184,14 @@ Body:
     Weight: 150
     Script: "sc_start SC_ASPDPOTION1,1800000,6;\n"
   - Id: 22545
-    AegisName: Speed_Potion
+    AegisName: Speed_Up_Potion_B
     Name: Speed Potion
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "sc_start SC_SPEEDUP1,5000,50;\n"
   - Id: 22546
-    AegisName: Slow_Potion
+    AegisName: Slow_Down_Potion_B
     Name: Slow Potion
     Type: Usable
     Buy: 10
@@ -8204,13 +8204,13 @@ Body:
     Buy: 10
     Weight: 100
   - Id: 22548
-    AegisName: Wed_Cursed
+    AegisName: Water_Of_Darkness_B
     Name: Wed Cursed
     Type: Usable
     Buy: 10
     Weight: 30
   - Id: 22549
-    AegisName: Poison_Bottle_
+    AegisName: Poison_Bottle_B
     Name: Poison Bottle
     Type: Usable
     Buy: 10
@@ -8279,7 +8279,7 @@ Body:
     Buy: 10
     Weight: 10
   - Id: 22610
-    AegisName: New_Beginnings_Box
+    AegisName: Beginning_Box
     Name: New Beginnings Box
     Type: Usable
     Buy: 10
@@ -8293,14 +8293,14 @@ Body:
     Weight: 10
     Script: "/* TODO */\n"
   - Id: 22612
-    AegisName: Corrupt_Reagents
+    AegisName: Decomposition_Potion
     Name: Corrupt Reagents
     Type: Delayconsume
     Buy: 10
     Weight: 50
     Script: "/* TODO */\n"
   - Id: 22613
-    AegisName: Contaminated_Reagents
+    AegisName: Polluted_Potion
     Name: Contaminated Reagents
     Type: Delayconsume
     Buy: 10
@@ -8336,7 +8336,7 @@ Body:
     Weight: 100
     Script: "sc_start SC_OKTOBERFEST,600000,0;\n"
   - Id: 22627
-    AegisName: February_Gift_Box
+    AegisName: FebruaryGiftBox_
     Name: February Gift Box
     Type: Usable
     Weight: 100
@@ -8356,14 +8356,14 @@ Body:
     Weight: 10
     Script: "getitem callfunc(\"F_Rand\",603,6230,6234/*,Angeling Balloon*/),1;\n"
   - Id: 22652
-    AegisName: Briliant_Hat_Box
+    AegisName: Brilliant_Hat_Box
     Name: Brilliant Hat Box
     Type: Usable
     Buy: 10
     Weight: 200
     Script: "/* TODO */\n"
   - Id: 22653
-    AegisName: Wet_Card_Album
+    AegisName: Wet_CardAlbum
     Name: Wet Card Album
     Type: Usable
     Buy: 10000
@@ -8377,28 +8377,28 @@ Body:
     Weight: 10
     Script: ".@r = rand(1,3); if(.@r==1){ specialeffect2 EF_DEVIL; warp \"niflheim\",193,186; }else if(.@r==2){ heal -500,-1000; sc_start SC_STUN,3000,0; }else{ specialeffect2 EF_DEVIL; warp \"niflheim\",347,255; }\n"
   - Id: 22671
-    AegisName: March_Gift_Box
+    AegisName: MarchGiftBox_
     Name: March Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "/*2 Lucky Eggs*/\n"
   - Id: 22674
-    AegisName: June_Gift_Box
+    AegisName: JuneGiftBox_
     Name: June Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "/*1 Potion Box*/\n"
   - Id: 22675
-    AegisName: Mysterious_Scroll
+    AegisName: Mystery_Scroll
     Name: Mysterious Scroll
     Type: Usable
     Buy: 20
     Weight: 10
     Script: "sc_start SC_INTFOOD,3600000,30;\n"
   - Id: 22676
-    AegisName: Hangul_Day_Event_Box
+    AegisName: HangulDay_Box
     Name: Hangul Day Event Box
     Type: Usable
     Buy: 20
@@ -8432,37 +8432,37 @@ Body:
     Weight: 30
     Script: "bonus_script \"bonus bFlee,100;\",5,9; sc_start SC_BLIND,5000,0,10000,0;\n"
   - Id: 22702
-    AegisName: STR_Soul_Potion
+    AegisName: Minus_Str
     Name: STR Reduction Potion
     Type: Delayconsume
     Buy: 10
     Script: "callfunc \"F_CashReduceStat\",bStr,-1,22702;\n"
   - Id: 22703
-    AegisName: AGI_Soul_Potion
+    AegisName: Minus_Agi
     Name: STR Reduction Potion
     Type: Delayconsume
     Buy: 10
     Script: "callfunc \"F_CashReduceStat\",bAgi,-1,22703;\n"
   - Id: 22704
-    AegisName: VIT_Soul_Potion
+    AegisName: Minus_Vit
     Name: STR Reduction Potion
     Type: Delayconsume
     Buy: 10
     Script: "callfunc \"F_CashReduceStat\",bVit,-1,22704;\n"
   - Id: 22705
-    AegisName: INT_Soul_Potion
+    AegisName: Minus_Int
     Name: STR Reduction Potion
     Type: Delayconsume
     Buy: 10
     Script: "callfunc \"F_CashReduceStat\",bInt,-1,22705;\n"
   - Id: 22706
-    AegisName: DEX_Soul_Potion
+    AegisName: Minus_Dex
     Name: STR Reduction Potion
     Type: Delayconsume
     Buy: 10
     Script: "callfunc \"F_CashReduceStat\",bDex,-1,22706;\n"
   - Id: 22707
-    AegisName: LUK_Soul_Potion
+    AegisName: Minus_Luk
     Name: STR Reduction Potion
     Type: Delayconsume
     Buy: 10
@@ -8475,7 +8475,7 @@ Body:
     Weight: 100
     Script: "/*No clue the random item yet*/\n"
   - Id: 22736
-    AegisName: July_Gift_Box
+    AegisName: JulyGiftBox_
     Name: July Gift Box
     Type: Usable
     Buy: 10
@@ -8573,14 +8573,14 @@ Body:
     Weight: 250
     Script: "getitem 13220,500;\n"
   - Id: 22750
-    AegisName: Trans_Scroll_Horn_Scaraba
+    AegisName: Trans_Scroll_Sca
     Name: Transformation Scroll(Horn Scaraba)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "transform 2161,1200000,SC_MTF_ASPD2,2,10;\n"
   - Id: 22751
-    AegisName: Trans_Scroll_Wanderer
+    AegisName: Trans_Scroll_Wander
     Name: Transformation Scroll(Wanderer)
     Type: Usable
     Buy: 10
@@ -8594,81 +8594,81 @@ Body:
     Weight: 10
     Script: "transform 1778,1200000,SC_MTF_RANGEATK2,30;\n"
   - Id: 22753
-    AegisName: Trans_Scroll_Kobold_Archer
+    AegisName: Trans_Scroll_Karcher
     Name: Transformation Scroll(Kobold Archer)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "transform 1282,1200000,SC_MTF_RANGEATK2,30;\n"
   - Id: 22754
-    AegisName: Trans_Scroll_Necromancer
+    AegisName: Trans_Scroll_Necro
     Name: Transformation Scroll(Necromancer)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "transform 1870,1200000,SC_MTF_RANGEATK2,30;\n"
   - Id: 22755
-    AegisName: Trans_Scroll_Wind_Ghost
+    AegisName: Trans_Scroll_Wghost
     Name: Transformation Scroll(Wind Ghost)
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "transform 1263,1200000,SC_MTF_MATK2,50;\n"
   - Id: 22756
-    AegisName: August_Gift_Box
+    AegisName: AugustGiftBox_
     Name: August Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "getitem 12246,1;\n"
   - Id: 22760
-    AegisName: Argiope_Transportin
+    AegisName: Argiope_CaptureBox
     Name: Argiope Transportin
     Type: Usable
     Buy: 10
     Script: "/*No Info*/\n"
   - Id: 22761
-    AegisName: Luciola_Vespa_Transportin
+    AegisName: LuciolaVespa_CaptureBox
     Name: Luciola Vespa Transportin
     Type: Usable
     Buy: 10
     Script: "/*No Info*/\n"
   - Id: 22762
-    AegisName: Centipede_Transportin
+    AegisName: Centipede_CaptureBox
     Name: Centipede Transportin
     Type: Usable
     Buy: 10
     Script: "/*No Info*/\n"
   - Id: 22781
-    AegisName: PC_Bang_Normal_Box
+    AegisName: PC_NomalBox
     Name: PC Bang Normal Box
     Type: Usable
     Buy: 10
     Weight: 200
     Script: "getitem 547,20; /*No Info*/\n"
   - Id: 22782
-    AegisName: PC_Bang_Wooden_Box
+    AegisName: PC_WoodenBox
     Name: PC Bang Wooden Box
     Type: Usable
     Buy: 10
     Weight: 200
     Script: "getitem 547,30; /*No Info*/\n"
   - Id: 22783
-    AegisName: PC_Bang_Golden_Box
+    AegisName: PC_GoldenBox
     Name: PC Bang Golden Box
     Type: Usable
     Buy: 10
     Weight: 200
     Script: "getitem 547,1; getitem 985,10; /*No Info*/\n"
   - Id: 22784
-    AegisName: PC_Bang_Platinum_Box
+    AegisName: PC_PlatinumBox
     Name: PC Bang Platinum Box
     Type: Usable
     Buy: 10
     Weight: 200
     Script: "getitem 547,1; getitem 12017,10; getitem 678,12; /*No Info*/\n"
   - Id: 22808
-    AegisName: Special_Gift_Box
+    AegisName: NoviceBox
     Name: Special Gift Box
     Type: Usable
     Buy: 10
@@ -8684,13 +8684,13 @@ Body:
     Weight: 10
     Script: "getitem callfunc(\"F_Rand\",24180,24181,24182,24183,24184,24185),1;\n"
   - Id: 22822
-    AegisName: Summer_Vacation_Costumes
+    AegisName: SW_Wear2014
     Name: Summer Vacation Costumes
     Type: Usable
     Weight: 100
     Script: "sc_start SC_DRESSUP,600000,1;\n"
   - Id: 22823
-    AegisName: Sealed_Sniper_Scroll
+    AegisName: Sealed_B_Shecil_Scroll
     Name: Sealed Sniper Scroll
     Type: Usable
     Buy: 10
@@ -8719,28 +8719,28 @@ Body:
     Gender: Female
     Script: "/*No Info*/\n"
   - Id: 22829
-    AegisName: Sealed_Card_Album
+    AegisName: Sealed_Card
     Name: Sealed Card Album
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "getitem callfunc(\"F_Rand\",4488,4497,4486,4480,4485,4539,4487,4494,4538,4489,4490,4482,4503,4483,4491),1;\n"
   - Id: 22837
-    AegisName: Integer_Time
+    AegisName: Essence_Of_Time
     Name: Integer Time
     Type: Usable
     Buy: 10
     Weight: 50
     Script: "getitem 673,5;\n"
   - Id: 22843
-    AegisName: Superstar_Snack
+    AegisName: superstar_cake
     Name: Superstar Snack
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "bonus_script \"{ bonus bAtk2,50; bonus bMatk,50; }\",300;\n"
   - Id: 22844
-    AegisName: Sealed_Dracula_Card_Album
+    AegisName: Sealed_Dracula_Album
     Name: Sealed Dracula Card Album
     Type: Usable
     Buy: 10
@@ -8750,7 +8750,7 @@ Body:
     Gender: Female
     Script: "/*No Info*/\n"
   - Id: 22845
-    AegisName: Sealed_Fortune_Egg
+    AegisName: Sealed_Mysterious_Egg
     Name: Sealed Fortune Egg
     Type: Usable
     Buy: 10
@@ -8764,77 +8764,77 @@ Body:
     Weight: 10
     Script: "bonus_script \"{ bonus2 bSPDrainRate,50,5; }\",300;\n"
   - Id: 22847
-    AegisName: Prontera_Medal
+    AegisName: BadgeOfProntera
     Name: Prontera Medal
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "warp \"prontera\",159,192; /*No coord info*/\n"
   - Id: 22848
-    AegisName: Prison_Key
+    AegisName: KeysPrison
     Name: Prison Key
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "warp \"prt_prison\",0,0; /*No coord info*/\n"
   - Id: 22849
-    AegisName: Prontera_Time_Crystal
+    AegisName: P_Temporal_Crystal
     Name: Prontera Time Crystal
     Type: Usable
     Buy: 10
     Weight: 10
     Script: "warp \"prt_q\",155,27;\n"
   - Id: 22851
-    AegisName: February_Gift_Box_
+    AegisName: FebruaryGiftBox
     Name: February Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "getitem 12105,2;\n"
   - Id: 22852
-    AegisName: March_Gift_Box_
+    AegisName: MarchGiftBox
     Name: March Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "/*2 Lucky Eggs*/\n"
   - Id: 22855
-    AegisName: June_Gift_Box_
+    AegisName: JuneGiftBox
     Name: June Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "/*1 Potion Box*/\n"
   - Id: 22856
-    AegisName: July_Gift_Box_
+    AegisName: JulyGiftBox
     Name: July Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "getitem 20212,1;\n"
   - Id: 22857
-    AegisName: August_Gift_Box_
+    AegisName: AugustGiftBox
     Name: August Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "getitem 12246,1;\n"
   - Id: 22858
-    AegisName: September_Gift_Box
+    AegisName: SeptemberGiftBox
     Name: September Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "/*2 Lucky Eggs*/\n"
   - Id: 22859
-    AegisName: October_Gift_Box
+    AegisName: OctoberGiftBox
     Name: October Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "getitem 12529,5;\n"
   - Id: 22861
-    AegisName: December_Gift_Box
+    AegisName: DecemberGiftBox
     Name: December Gift Box
     Type: Usable
     Buy: 10
@@ -8848,7 +8848,7 @@ Body:
     Weight: 10
     Script: "getitem callfunc(\"F_Rand\",6908,6943,6944,6945,6946,6947,6948,6949,6950,6951),1;\n"
   - Id: 22869
-    AegisName: Lucky_Roulette_Tickets
+    AegisName: LuckyRouletteTickets
     Name: Lucky Roulette Ticket
     Type: Usable
     Buy: 10
@@ -8856,14 +8856,14 @@ Body:
     EquipLevelMin: 50
     Script: "RouletteBronze++;\n"
   - Id: 22874
-    AegisName: Sealed_Beelzebub_Card_Album
+    AegisName: Sealed_Berz_Album
     Name: Sealed Beelzebub Card Album
     Type: Usable
     Buy: 10
     Weight: 50
     Script: "/*No Info*/\n"
   - Id: 22876
-    AegisName: Old_Money_Pocket
+    AegisName: Shabby_Purse
     Name: Old Money Pocket
     Type: Usable
     Buy: 5000
@@ -8882,21 +8882,21 @@ Body:
     Buy: 10
     Script: "percentheal 10,10;\n"
   - Id: 22883
-    AegisName: September_Gift_Box_
+    AegisName: SeptemberGiftBox_
     Name: September Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "/*2 Lucky Eggs*/\n"
   - Id: 22884
-    AegisName: October_Gift_Box_
+    AegisName: OctoberGiftBox_
     Name: October Gift Box
     Type: Usable
     Buy: 10
     Weight: 100
     Script: "getitem 12529,5;\n"
   - Id: 22886
-    AegisName: December_Gift_Box_
+    AegisName: DecemberGiftBox_
     Name: December Gift Box
     Type: Usable
     Buy: 10
@@ -8917,31 +8917,31 @@ Body:
     Weight: 10
     Script: "/*Get a random Shadow Equip (No info which one)*/\n"
   - Id: 22894
-    AegisName: Limited_2015_Neuralizer
+    AegisName: 2015LI_Neuralizer
     Name: (Limited)2015 Neuralizer
     Type: Usable
     Buy: 20
     Script: "callfunc \"F_CashReset\";\n"
   - Id: 22895
-    AegisName: Limited_2015_Status_Initialization_Volume
+    AegisName: 2015LI_R_S_C
     Name: (Limited)2015 Status Initialization Volume
     Type: Usable
     Buy: 20
     Script: "/*Works like item 6320, can reset up to 3x within 1 hour*/\n"
   - Id: 22896
-    AegisName: Limited_Old_Status_Initialization_Volume
+    AegisName: 2015LI_R_S_C_
     Name: (Limited)Old Status Initialization Volume
     Type: Usable
     Buy: 20
     Script: "/*Works like item 6320, can reset up to 3x within 1 hour*/\n"
   - Id: 22899
-    AegisName: Parchment_City
+    AegisName: DowntownMap
     Name: Parchment City
     Type: Usable
     Buy: 20
     Script: "itemskill \"AL_INCAGI\",1; heal -15,0;\n"
   - Id: 22901
-    AegisName: Question_Old_Blue_Box
+    AegisName: BlueboxOfQuestions
     Name: Mysterious Blue Box
     Type: Usable
     Buy: 20
@@ -8949,7 +8949,7 @@ Body:
       Container: true
     Script: "getgroupitem(IG_BLUEBOXOFQUESTIONS);\n"
   - Id: 22979
-    AegisName: C_Battle_Gum_2
+    AegisName: Comp_Battle_Bubble
     Name: "[Sale] Battle Manual and Bubble Gum"
     Type: Usable
   - Id: 22980
@@ -8960,13 +8960,13 @@ Body:
     Script: |
       warp "cmd_fild07",83,270;
   - Id: 23012
-    AegisName: S_Small_Mana_Potion
+    AegisName: Comp_Small_Mana_Potion
     Name: "[Sale] Small Mana Potion"
     Type: Usable
     Weight: 10
     Script: "bonus_script \"bonus2 bRegenPercentSP,5,5000;\",600,9; /* fix me: unknown flag and specialeffect ; disabled when LK_BERSERK */\n"
   - Id: 23016
-    AegisName: Cursed_Fragment
+    AegisName: Pieces_Of_Grudge
     Name: Cursed Fragment
     Type: Usable
     Buy: 1000
@@ -8976,17 +8976,17 @@ Body:
       DropEffect: BLUE_PILLAR
     Script: "callfunc(\"F_Cursed_Fragment\");\n"
   - Id: 23038
-    AegisName: S_Slim_White_Box
+    AegisName: White_Slim_Potion_Box_
     Name: "[Sale] Slim White Potion Box"
     Type: Usable
     Script: "getitem 11573,200;\n"
   - Id: 23043
-    AegisName: S_Seed_Of_Yggdrasil_Box
+    AegisName: Yggdrasil_Seed_Box_
     Name: "[Sale] Yggdrasil Seed Box"
     Type: Usable
     Script: "getitem 23042,30;\n"
   - Id: 23046
-    AegisName: S_Mystic_Powder
+    AegisName: Comp_Mystic_Powder
     Name: "[Sale] Mystic Powder"
     Type: Usable
     Script: "bonus_script \"{ bonus bFlee,20; bonus bLuk,10; }\",300,9; /* fix me: unknown flag and specialeffect */\n"
@@ -8997,7 +8997,7 @@ Body:
     Weight: 10
     Script: "sc_start SC_FLEEFOOD,300000,30; sc_start SC_HITFOOD,300000,30; sc_start SC_ATKPOTION,300000,20; sc_start SC_MATKPOTION,300000,20;\n"
   - Id: 23048
-    AegisName: S_Resilience_Potion
+    AegisName: Comp_Regenerate_Potion
     Name: "[Sale] Resilience Enhancement Potion"
     Type: Usable
     Weight: 10
@@ -9024,7 +9024,7 @@ Body:
     Weight: 10
     Script: "if (strcharinfo(3) == \"slabw01\") { bonus_script \"{ bonus bVariableCastrate,-80; }\",10; }\n"
   - Id: 23080
-    AegisName: Cursed_Crystal
+    AegisName: Crystal_Of_Grudge
     Name: Cursed Crystal
     Type: Usable
     Buy: 1
@@ -9073,26 +9073,26 @@ Body:
     Weight: 250
     Script: "getitem 13232,500;\n"
   - Id: 23177
-    AegisName: Kafra_Card_
+    AegisName: Comp_Kafra_Card
     Name: Kafra Card
     Type: Usable
     Buy: 2
     Weight: 10
     Script: "callfunc \"F_CashStore\";\n"
   - Id: 23187
-    AegisName: Sap_Liquid
+    AegisName: Sap_Jelly
     Name: Sap Liquid
     Type: Usable
     Buy: 20000
     Script: "pet;\n"
   - Id: 23188
-    AegisName: Unprocessed_Parts
+    AegisName: Airship_Part
     Name: Unprocessed Parts
     Type: Usable
     Buy: 20000
     Script: "pet;\n"
   - Id: 23189
-    AegisName: Small_Needle_Kit
+    AegisName: Little_Dall_Needle
     Name: Small Needle Kit
     Type: Usable
     Buy: 20000
@@ -9126,7 +9126,7 @@ Body:
     Weight: 10
     Script: "itemskill \"WL_SIENNAEXECRATE\",5,true;\n"
   - Id: 23256
-    AegisName: Elixir_Bandages
+    AegisName: Elixir_Bandage
     Name: Elixir Bandages
     Type: Usable
     Buy: 20000
@@ -9142,27 +9142,27 @@ Body:
     EquipLevelMin: 100
     Script: "setmadogear 1;\n"
   - Id: 23280
-    AegisName: N_Fly_Wing_
+    AegisName: N_Fly_Wing2
     Name: Novice Fly Wing
     Type: Delayconsume
     Buy: 10
     EquipLevelMax: 98
     Script: "itemskill \"AL_TELEPORT\",1;\n"
   - Id: 23288
-    AegisName: Compressed_Wing_Of_Fly
+    AegisName: Cps_Fly_Wing
     Name: Compressed Fly Wing
     Type: Delayconsume
     Buy: 1000
     Weight: 10
     Script: "itemskill \"AL_TELEPORT\",1;\n"
   - Id: 23307
-    AegisName: S_Shining_Def_Scroll
+    AegisName: Comp_M_DEFScroll
     Name: "[Sale] Shining Defense Scroll"
     Type: Usable
     Weight: 10
     Script: "bonus_script \"{ bonus bDef,50; bonus bMdef,20; }\",600; /* fix me: unknown flag and specialeffect */\n"
   - Id: 23340
-    AegisName: S_Megaphone
+    AegisName: Comp_Megaphone
     Name: "[Sale] Megaphone"
     Type: Usable
     Weight: 10

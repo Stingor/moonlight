@@ -4683,7 +4683,7 @@ Body:
     Refineable: true
     Script: "bonus bStr,8; bonus bInt,8;\n"
   - Id: 1324
-    AegisName: War_Axe_
+    AegisName: War_Axe_S
     Name: War Axe [3]
     Type: Weapon
     SubType: 1hAxe
@@ -4737,7 +4737,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bUnbreakableWeapon; bonus2 bAddClass,Class_all,5; bonus bBaseAtk,4*.@r; if (getallrefine() >= 22) .@val = 35; else if (.@r>=9) .@val = 20; bonus2 bSkillAtk,\"MC_CARTREVOLUTION\",.@val; bonus2 bSkillAtk,\"MC_MAMMONITE\",.@val;\n"
   - Id: 1336
-    AegisName: Guardian_Knight_Axe
+    AegisName: G_Knight_Axe
     Name: Guardian Knight Axe
     Type: Weapon
     SubType: 1hAxe
@@ -6354,7 +6354,7 @@ Body:
     Refineable: true
     Script: "bonus bStr,8; bonus bAgi,8;\n"
   - Id: 1443
-    AegisName: Crimson_Spear
+    AegisName: Scarlet_Spear
     Name: Crimson Spear [2]
     Type: Weapon
     SubType: 1hSpear
@@ -6373,7 +6373,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bBaseAtk,((min(150,BaseLevel)/10)*5)+(.@r<=15?pow(.@r,2):225);\n"
   - Id: 1446
-    AegisName: Requiem_Spear
+    AegisName: Thanos_Spear_J
     Name: Requiem Spear
     Type: Weapon
     SubType: 1hSpear
@@ -7221,7 +7221,7 @@ Body:
     Script: "bonus bMatk,50; bonus bInt,6; bonus bVit,6; bonus bLuk,-6; bonus2 bHPDrainRate,50,5; bonus2 bSPDrainRate,10,5; bonus2 bHPLossRate,100,10000;\n"
     UnEquipScript: "heal -1000,0;\n"
   - Id: 1497
-    AegisName: Hell_Fire_
+    AegisName: Hell_Fire_S
     Name: Hellfire [3]
     Type: Weapon
     SubType: 2hSpear
@@ -7240,7 +7240,7 @@ Body:
     Refineable: true
     Script: "bonus bAtkEle,Ele_Fire; bonus3 bAutoSpell,\"MG_FIREBALL\",5,100; bonus bStr,3;\n"
   - Id: 1498
-    AegisName: Crimson_Lance
+    AegisName: Scarlet_Lance
     Name: Crimson Lance [2]
     Type: Weapon
     SubType: 2hSpear
@@ -7259,7 +7259,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bBaseAtk,((min(150,BaseLevel)/10)*5)+(.@r<=15?pow(.@r,2):225);\n"
   - Id: 1499
-    AegisName: Requiem_Lance
+    AegisName: Thanos_Long_Spear_J
     Name: Requiem Lance
     Type: Weapon
     SubType: 2hSpear
@@ -10529,7 +10529,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,30; .@r = getrefine(); bonus bMatk,30*(.@r/3); if(.@r>=6) bonus2 bMagicAddClass,Class_All,(.@r>=9?10:5); if(.@r>=9) bonus4 bAutoSpell,\"HW_MAGICPOWER\",1,10,0;\n"
   - Id: 1671
-    AegisName: Devil_Won_Staff
+    AegisName: Staff_Of_Evil_Slayer
     Name: Evil Slayer Vanquisher Staff [1]
     Type: Weapon
     SubType: Staff
@@ -10726,7 +10726,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,70; .@r = getrefine(); bonus bInt,4; bonus bMatk,((min(150,BaseLevel)/10)*5)+(.@r<=15?pow(.@r,2):225); bonus bUnbreakableWeapon;\n"
   - Id: 1681
-    AegisName: Short_Foxtail_Staff
+    AegisName: Newbie_Foxtail
     Name: Short Foxtail Staff
     Type: Weapon
     SubType: Staff
@@ -10755,7 +10755,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,130; .@r = getrefine(); bonus2 bSkillAtk,\"WZ_FIREPILLAR\",(getskilllv(\"WZ_FIREPILLAR\") >= 5 ? 100 : 0) + (.@r*10); bonus2 bIgnoreMdefRaceRate,RC_All,5; autobonus \"{ bonus2 bVariableCastrate,\\\"WZ_FIREPILLAR\\\",-30; }\",.@r*20,5000,BF_MAGIC,\"{ specialeffect2 EF_SPELLBREAKER; }\";\n"
   - Id: 1683
-    AegisName: Enriched_Foxtail_Staff
+    AegisName: Abundantly_Foxtail
     Name: Enriched Foxtail Staff [1]
     Type: Weapon
     SubType: Staff
@@ -10771,7 +10771,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,70; bonus bMaxSP,50;\n"
   - Id: 1684
-    AegisName: Long_Foxtail_Staff
+    AegisName: Long_Foxtail
     Name: Long Foxtail Staff [1]
     Type: Weapon
     SubType: Staff
@@ -10787,7 +10787,7 @@ Body:
     Refineable: true
     Script: "bonus bLongAtkRate,5; bonus bMaxHP,200;\n"
   - Id: 1685
-    AegisName: Dragonfly_Sitting_Foxtail_Staff
+    AegisName: DragonFry_Foxtail
     Name: Dragonfly Sitting Foxtail Staff [1]
     Type: Weapon
     SubType: Staff
@@ -10803,7 +10803,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,100; bonus bInt,1; bonus bMaxHP,100; bonus bMaxSP,150;\n"
   - Id: 1686
-    AegisName: Large_Foxtail_Staff
+    AegisName: BigSize_Foxtail
     Name: Large Foxtail Staff [1]
     Type: Weapon
     SubType: Staff
@@ -10819,7 +10819,7 @@ Body:
     Refineable: true
     Script: "bonus bLongAtkRate,8; bonus bDex,1; bonus bMaxHP,200; bonus bMaxSP,100;\n"
   - Id: 1687
-    AegisName: Beginner_Foxtail_Staff
+    AegisName: Beginner_FoxTail
     Name: Beginner Foxtail Staff [1]
     Type: Weapon
     SubType: Staff
@@ -10835,7 +10835,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,15; bonus bMaxHP,100;\n"
   - Id: 1690
-    AegisName: Mysterious_Foxtail_Staff
+    AegisName: Amazing_Foxtail
     Name: Mysterious Foxtail Staff [3]
     Type: Weapon
     SubType: Staff
@@ -10851,7 +10851,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,180; .@r = getrefine(); bonus bMaxSP,10*(.@r/3)+50; bonus bMatk,10*(.@r/3);\n"
   - Id: 1691
-    AegisName: Strange_God_Foxtail_Staff
+    AegisName: Strange_Foxtail
     Name: Strange God Foxtail Staff [2]
     Type: Weapon
     SubType: Staff
@@ -10867,7 +10867,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,240; bonus bMaxSP,100; .@r = getrefine(); bonus bMatkRate,2*(.@r/3); bonus bMaxSPrate,.@r/3; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bMatk,240*((20*.@r)+40)/100; }\n"
   - Id: 1692
-    AegisName: Magical_Foxtail_Staff
+    AegisName: Magical_Foxtail
     Name: Magical Foxtail Staff [2]
     Type: Weapon
     SubType: Staff
@@ -10883,7 +10883,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,260; bonus bMaxSP,100; .@r = getrefine(); bonus bMatkRate,2*(.@r/3); bonus bMaxSPrate,.@r/3; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bMatk,260*((20*.@r)+40)/100; }\n"
   - Id: 1693
-    AegisName: Magical_Yellow_Foxtail_Staff
+    AegisName: Magical_Y_Foxtail
     Name: Magical Yellow Foxtail Staff [1]
     Type: Weapon
     SubType: Staff
@@ -10899,7 +10899,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,280; .@r = getrefine(); bonus bMatkRate,3*(.@r/2); if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; bonus bMatk,280*((20*.@r)+40)/100; }\n"
   - Id: 1694
-    AegisName: Foxtail_Model
+    AegisName: Model_Foxtail
     Name: Foxtail Model [3]
     Type: Weapon
     SubType: Staff
@@ -10915,7 +10915,7 @@ Body:
     Refineable: true
     Script: "bonus bLongAtkRate,8; bonus bMaxHP,100; .@r = getrefine(); bonus bDex,(.@r/3)*2; bonus bMaxSP,(.@r/3)*10;\n"
   - Id: 1695
-    AegisName: Delicate_Foxtail_Model
+    AegisName: Detail_Model_Foxtail
     Name: Delicate Foxtail Model [2]
     Type: Weapon
     SubType: Staff
@@ -10931,7 +10931,7 @@ Body:
     Refineable: true
     Script: "bonus bLongAtkRate,8; bonus bMaxHP,200; .@r = getrefine(); bonus bDex,(.@r/3)*3; bonus bMaxSP,(.@r/3)*15; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; }\n"
   - Id: 1696
-    AegisName: Exquisite_Foxtail_Model
+    AegisName: Ex_Model_Foxtail
     Name: Exquisite Foxtail Model [2]
     Type: Weapon
     SubType: Staff
@@ -10947,7 +10947,7 @@ Body:
     Refineable: true
     Script: "bonus bLongAtkRate,8; bonus bMaxHPrate,5; .@r = getrefine(); bonus bDex,(.@r/2)*3; bonus bMaxSP,(.@r/2)*15; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; }\n"
   - Id: 1697
-    AegisName: Exquisite_Yellow_Foxtail_Model
+    AegisName: Ex_Y_Model_Foxtail
     Name: Exquisite Yellow Foxtail Model [1]
     Type: Weapon
     SubType: Staff
@@ -10963,7 +10963,7 @@ Body:
     Refineable: true
     Script: "bonus bLongAtkRate,9; bonus bMaxHPrate,7; .@r = getrefine(); bonus bLongAtkRate,.@r/2; bonus bMaxSP,(.@r/2)*20; if(.@r>=7){ .@r = min(.@r,10)-7; bonus bWeaponAtkRate,(20*.@r)+40; }\n"
   - Id: 1698
-    AegisName: Requiem_Arc_Wand
+    AegisName: Thanos_Staff_J
     Name: Requiem Arc Wand
     Type: Weapon
     SubType: Staff
@@ -10977,7 +10977,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,145; .@r = getrefine(); .@b = 40; if(.@r>=5){ .@b += (.@r-5)*15+20; } bonus2 bMagicAddRace2,RC2_BioLab,.@b;\n"
   - Id: 1699
-    AegisName: Paradise_Foxtail_Staff_I
+    AegisName: P_Foxtail1
     Name: Eden Group Foxtail I
     Type: Weapon
     SubType: Staff
@@ -12513,7 +12513,7 @@ Body:
     Refineable: true
     Script: "bonus bStr,2; bonus bAgi,1; bonus2 bAddRace,RC_DemiHuman,30; bonus2 bAddRace,RC_PLAYER_HUMAN,30; bonus2 bIgnoreDefRaceRate,RC_DemiHuman,10; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,10; bonus4 bAutoSpell,\"CH_SOULCOLLECT\",1,5,0; bonus bUnbreakableWeapon;\n"
   - Id: 1839
-    AegisName: Crimson_Knuckles
+    AegisName: Scarlet_Knuckle
     Name: Crimson Knuckles [2]
     Type: Weapon
     SubType: Knuckle
@@ -12531,7 +12531,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bBaseAtk,((min(150,BaseLevel)/10)*5)+(.@r<=15?pow(.@r,2):225); bonus bUnbreakableWeapon;\n"
   - Id: 1840
-    AegisName: Requiem_Knuckle
+    AegisName: Thanos_Knuckle_J
     Name: Requiem Knuckle
     Type: Weapon
     SubType: Knuckle
@@ -12600,7 +12600,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus2 bAddClass,Class_All,3; if (.@r >= 7) { bonus bAspdRate,7; if (.@r >= 9) { bonus2 bSkillAtk,\"MO_EXTREMITYFIST\",15; if (getallrefine() >= 22) { bonus2 bAddSize,Size_Medium,20; bonus2 bAddSize,Size_Large,20; } } }\n"
   - Id: 1865
-    AegisName: Raging_Dragon_Fist
+    AegisName: Combo_Fist
     Name: Raging Dragon Fist
     Type: Weapon
     SubType: Knuckle
@@ -12617,7 +12617,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bBaseAtk,4*.@r; bonus2 bSkillAtk,\"MO_CHAINCOMBO\",30; if (.@r >= 9) { bonus2 bSkillAtk,\"MO_COMBOFINISH\",50; bonus2 bSkillAtk,\"CH_CHAINCRUSH\",50; } if (getallrefine() >= 22) bonus2 bSkillAtk,\"CH_CHAINCRUSH\",30;\n"
   - Id: 1866
-    AegisName: Dedicated_Bandage
+    AegisName: Asura_Bandage
     Name: Dedicated Bandage
     Type: Weapon
     SubType: Knuckle
@@ -13280,7 +13280,7 @@ Body:
     Refineable: true
     Script: "bonus bDex,8; bonus bVit,8;\n"
   - Id: 1938
-    AegisName: Infinity_Violin
+    AegisName: Viollin_Of_Infinite
     Name: Infinity Violin [1]
     Type: Weapon
     SubType: Musical
@@ -13297,7 +13297,7 @@ Body:
     EquipLevelMin: 100
     Refineable: true
   - Id: 1939
-    AegisName: Crimson_Violin
+    AegisName: Scarlet_Viollin
     Name: Crimson Violin [2]
     Type: Weapon
     SubType: Musical
@@ -13333,7 +13333,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bDex,.@r; bonus bInt,.@r; .@per = ((.@r > 9) ? 40 : ((.@r > 7) ? 20 : ((.@r > 5) ? 10 : 0))); bonus2 bSkillAtk,\"BA_MUSICALSTRIKE\",.@per; bonus2 bVariableCastrate,\"BA_MUSICALSTRIKE\",-.@per;\n"
   - Id: 1941
-    AegisName: Unity_Violin
+    AegisName: Union_Viollin
     Name: Unity Violin [1]
     Type: Weapon
     SubType: Musical
@@ -13350,7 +13350,7 @@ Body:
     Refineable: true
     Script: "bonus bBaseAtk,pow(getrefine(),2)*125/100;\n"
   - Id: 1942
-    AegisName: Requiem_Violin
+    AegisName: Thanos_Violin_J
     Name: Requiem Violin
     Type: Weapon
     SubType: Musical
@@ -14114,7 +14114,7 @@ Body:
     Refineable: true
     Script: "bonus bDex,8; bonus bVit,8;\n"
   - Id: 1994
-    AegisName: Infinity_Whip
+    AegisName: Whip_Of_Infinite
     Name: Infinity Whip [1]
     Type: Weapon
     SubType: Whip
@@ -14131,7 +14131,7 @@ Body:
     EquipLevelMin: 100
     Refineable: true
   - Id: 1995
-    AegisName: Crimson_Whip
+    AegisName: Scarlet_Wire
     Name: Crimson Whip [2]
     Type: Weapon
     SubType: Whip
@@ -14169,7 +14169,7 @@ Body:
       DropEffect: PURPLE_PILLAR
     Script: "bonus bMatk,50; bonus bAtk,pow(min(getrefine(),10),2)*9/4; bonus bMatk,pow(min(getrefine(),10),2)*9/4/2;\n"
   - Id: 1997
-    AegisName: Unity_Whip
+    AegisName: Union_Wire
     Name: Unity Whip [1]
     Type: Weapon
     SubType: Whip
@@ -14722,7 +14722,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,135+pow(getrefine(),2)*125/100;\n"
   - Id: 2032
-    AegisName: Requiem_Wizardry_Staff
+    AegisName: Thanos_Rod_J
     Name: Requiem Wizardry Staff
     Type: Weapon
     SubType: Staff
@@ -14761,7 +14761,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,250; .@val = min(getrefine(),10)/2; bonus bInt,(6+.@val); bonus bDex,(2+.@val);\n"
   - Id: 2049
-    AegisName: Blue_Flame_Cane
+    AegisName: Staff_Of_Blue_Flame
     Name: Blue Flame Cane
     Type: Weapon
     SubType: 2hStaff
@@ -14999,7 +14999,7 @@ Body:
     Refineable: true
     Script: "bonus bDef,5;\n"
   - Id: 13005
-    AegisName: Angelwing_Short_Sword
+    AegisName: Counter_Dagger_IL_J
     Name: Angelic Wing Dagger [1]
     Type: Weapon
     SubType: Dagger
@@ -16641,7 +16641,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,25;\n"
   - Id: 13088
-    AegisName: Greater_Lease
+    AegisName: Krishnagar
     Name: Greater Lease [1]
     Type: Weapon
     SubType: Dagger
@@ -16785,7 +16785,7 @@ Body:
     Script: "bonus bMatk,130; bonus bInt,6; bonus bVit,6; bonus bLuk,-6; bonus2 bHPDrainRate,50,5; bonus2 bSPDrainRate,10,5; bonus2 bHPLossRate,100,10000;\n"
     UnEquipScript: "heal -1000,0;\n"
   - Id: 13094
-    AegisName: Devil_Pierced_Dagger
+    AegisName: Dagger_Of_Evil_Slayer
     Name: Evil Slayer Stabber Dagger [1]
     Type: Weapon
     SubType: Dagger
@@ -17285,7 +17285,7 @@ Body:
     Refineable: true
     Script: "bonus bBaseAtk,getrefine(); bonus bLongAtkRate,1; if (BaseLevel >= 20 && BaseLevel <= 120) { bonus bBaseAtk,3*(BaseLevel/10); }\n"
   - Id: 13126
-    AegisName: Infinity_Pistol
+    AegisName: Gun_Of_Infinite
     Name: Infinity Pistol [1]
     Type: Weapon
     SubType: Revolver
@@ -17300,7 +17300,7 @@ Body:
     WeaponLevel: 4
     EquipLevelMin: 100
   - Id: 13127
-    AegisName: Crimson_Revolver
+    AegisName: Scarlet_Revolver
     Name: Crimson Revolver [2]
     Type: Weapon
     SubType: Revolver
@@ -17336,7 +17336,7 @@ Body:
       DropEffect: PURPLE_PILLAR
     Script: "bonus bAtk,pow(min(getrefine(),10),2)*9/4;\n"
   - Id: 13129
-    AegisName: Unity_Revolver
+    AegisName: Union_Revolver
     Name: Unity Revolver [1]
     Type: Weapon
     SubType: Revolver
@@ -18427,7 +18427,7 @@ Body:
     Refineable: true
     Script: "bonus bStr,2; bonus bDex,1; bonus2 bAddRace,RC_DemiHuman,40; bonus2 bAddRace,RC_PLAYER_HUMAN,40; autobonus \"{ bonus2 bSkillAtk,\\\"NJ_HUUMA\\\",100; bonus2 bSkillAtk,\\\"NJ_ISSEN\\\",100; }\",50,10000,BF_WEAPON,\"{ specialeffect2 EF_POTION_BERSERK; }\"; bonus bUnbreakableWeapon;\n"
   - Id: 13322
-    AegisName: Huuma_Metal_Shuriken
+    AegisName: Metal_Huuma_Shuriken
     Name: Huuma Metal Shuriken [1]
     Type: Weapon
     SubType: Huuma
@@ -18442,7 +18442,7 @@ Body:
     Refineable: true
     Script: "bonus bUnbreakableWeapon; .@r = getrefine(); bonus bBaseAtk,.@r*5; bonus bMatk,.@r*3; if(.@r>=2) bonus bNearAtkDef,1*.@r/2; if (BaseLevel >= 20 && BaseLevel <= 120) bonus bBaseAtk,3*.@r/10;\n"
   - Id: 13323
-    AegisName: Infinity_Shuriken
+    AegisName: Huuma_Of_Infinite
     Name: Infinity Shuriken [1]
     Type: Weapon
     SubType: Huuma
@@ -18459,7 +18459,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,40;\n"
   - Id: 13327
-    AegisName: Crimson_Huuma_Shuriken
+    AegisName: Scarlet_Huuma
     Name: Crimson Huuma Shuriken [2]
     Type: Weapon
     SubType: Huuma
@@ -18495,7 +18495,7 @@ Body:
       DropEffect: PURPLE_PILLAR
     Script: "bonus bAtk,pow(min(getrefine(),10),2)*9/4; bonus bMatk,50+pow(min(getrefine(),10),2)*9/4/2; bonus bUnbreakableWeapon;\n"
   - Id: 13329
-    AegisName: Unity_Huuma_Shuriken
+    AegisName: Union_Huuma
     Name: Unity Huuma Shuriken [1]
     Type: Weapon
     SubType: Huuma
@@ -18511,7 +18511,7 @@ Body:
     Refineable: true
     Script: "bonus bBaseAtk,pow(getrefine(),2)*125/100;\n"
   - Id: 13332
-    AegisName: Huuma_Shuriken_of_Dancing_Petals
+    AegisName: Huuma_Hundred_Petal
     Name: Huuma Shuriken of Dancing Petals [2]
     Type: Weapon
     SubType: Huuma
@@ -18562,7 +18562,7 @@ Body:
     Refineable: true
     Script: "bonus bDex,2; bonus2 bSkillAtk,\"NJ_KUNAI\",(9*getrefine());\n"
   - Id: 13345
-    AegisName: Huuma_Shuriken_Clearness
+    AegisName: Humma_Clear
     Name: Huuma Shuriken Clearness [2]
     Type: Weapon
     SubType: Huuma
@@ -19365,7 +19365,7 @@ Body:
     Refineable: true
     Script: "bonus bAtkEle,Ele_Dark;\n"
   - Id: 13450
-    AegisName: Saber__
+    AegisName: LI_Saber
     Name: Saber [2]
     Type: Weapon
     Weight: 1000
@@ -19421,7 +19421,7 @@ Body:
     Refineable: true
     Script: "bonus bStr,8; bonus bAgi,8;\n"
   - Id: 13454
-    AegisName: Crimson_Saber
+    AegisName: Scarlet_Saber
     Name: Crimson Saber [2]
     Type: Weapon
     SubType: 1hSword
@@ -19477,7 +19477,7 @@ Body:
       DropEffect: PURPLE_PILLAR
     Script: "bonus bAtk,pow(min(getrefine(),10),2)*9/4;\n"
   - Id: 13456
-    AegisName: Unity_Sword
+    AegisName: Union_Sword
     Name: Unity Sword [1]
     Type: Weapon
     SubType: 1hSword
@@ -19503,7 +19503,7 @@ Body:
     Refineable: true
     Script: "bonus bBaseAtk,pow(getrefine(),2)*125/100;\n"
   - Id: 13457
-    AegisName: Unity_Dagger
+    AegisName: Union_Dagger
     Name: Unity Dagger [1]
     Type: Weapon
     SubType: Dagger
@@ -19591,7 +19591,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); .@def = -50; .@mdef = -10; bonus3 bAutoSpell,\"WZ_FROSTNOVA\",5,100; if (.@r >= 7) { .@crit = 30; .@mdef += 10; if (.@r >= 10) { bonus bAspd,1; .@crit += 20; .@def += 50; } bonus bCritical,.@crit; } bonus bDef,.@def; bonus bMdef,.@mdef;\n"
   - Id: 13462
-    AegisName: Sealed_Maximum_Sword
+    AegisName: Sealed_Max_Sword
     Name: Sealed Maximum Sword [2]
     Type: Weapon
     SubType: 1hSword
@@ -20432,7 +20432,7 @@ Body:
     Refineable: true
     Script: "bonus bVit,8; bonus bInt,8;\n"
   - Id: 16038
-    AegisName: Infinity_Mace
+    AegisName: Mace_Of_Infinite
     Name: Infinity Mace [1]
     Type: Weapon
     SubType: Mace
@@ -20481,7 +20481,7 @@ Body:
     Refineable: true
     Script: "bonus bAspd,10; bonus2 bAddEff,Eff_Curse,1000;\n"
   - Id: 16040
-    AegisName: Crimson_Mace
+    AegisName: Scarlet_Mace
     Name: Crimson Mace [2]
     Type: Weapon
     SubType: Mace
@@ -20555,7 +20555,7 @@ Body:
     Refineable: true
     Script: "bonus bBaseAtk,10*getskilllv(\"BS_WEAPONRESEARCH\"); bonus bBaseAtk,30*getskilllv(\"MO_IRONHAND\"); .@s = getskilllv(\"AM_AXEMASTERY\"); bonus bBaseAtk,7*.@s; bonus bHit,5*.@s; bonus bBaseAtk,10*getrefine(); if (getskilllv(\"MC_PUSHCART\") > 9) skill \"MC_CARTREVOLUTION\",1; if (getskilllv(\"SM_SWORD\") > 0) skill \"KN_BOWLINGBASH\",1; .@str = readparam(bStr); if (.@str > 119) bonus bUseSPrate,-30; else if (.@str > 107) bonus bUseSPrate,-20;\n"
   - Id: 16048
-    AegisName: Unity_Mace
+    AegisName: Union_Mace
     Name: Unity Mace [1]
     Type: Weapon
     SubType: Mace
@@ -20608,7 +20608,7 @@ Body:
     Refineable: true
     Script: "if ((eaclass()&EAJ_BASEMASK) == EAJ_NOVICE) { bonus bUseSPrate,-5; .@r = getrefine(); bonus bVit,.@r; bonus bMaxHP,200; bonus bFlee2,1; bonus bAspdRate,1; bonus bVariableCast,.@r/2; } else if ((eaclass()&EAJ_BASEMASK) == EAJ_SWORDMAN) { bonus bVit,getrefine(); bonus bMaxHP,500; bonus bMaxSP,100; } else if ((eaclass()&EAJL_2) == EAJ_PRIEST) { bonus bBaseAtk,50; bonus bMatk,100; bonus bAspdRate,getrefine(); } else if ((eaclass()&EAJL_2) == EAJ_MONK) { bonus bMaxSP,200; bonus bUseSPrate,-5; bonus bFlee2,getrefine(); } else if ((eaclass()&EAJ_BASEMASK) == EAJ_MERCHANT) { bonus bBaseAtk,100; bonus bHit,10; bonus bVariableCast,getrefine()/2; }\n"
   - Id: 16060
-    AegisName: Liquor_Bottle
+    AegisName: Bottle
     Name: Liquor Bottle [3]
     Type: Weapon
     SubType: Mace
@@ -20797,7 +20797,7 @@ Body:
       if (getallrefine() >= 22) bonus3 bAutoSpell,"AL_HOLYLIGHT",max(2,getskilllv("AL_HOLYLIGHT")),50;
       /* Unknow Rates */
   - Id: 16096
-    AegisName: Bright_Pendulum
+    AegisName: Bright_Mace
     Name: Bright Pendulum
     Type: Weapon
     SubType: Mace
@@ -21272,7 +21272,7 @@ Body:
     Refineable: true
     Script: "bonus bAgi,8; bonus bDex,8;\n"
   - Id: 18128
-    AegisName: Infinity_Bow
+    AegisName: Bow_Of_Infinite
     Name: Infinity Bow [1]
     Type: Weapon
     SubType: Bow
@@ -21289,7 +21289,7 @@ Body:
     EquipLevelMin: 100
     Refineable: true
   - Id: 18130
-    AegisName: Crimson_Bow
+    AegisName: Scarlet_Bow
     Name: Crimson Bow [2]
     Type: Weapon
     SubType: Bow
@@ -21310,7 +21310,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bBaseAtk,((min(150,BaseLevel)/10)*5)+(.@r<=15?pow(.@r,2):225);\n"
   - Id: 18132
-    AegisName: Unity_Bow
+    AegisName: Union_Bow
     Name: Unity Bow [2]
     Type: Weapon
     SubType: Bow
@@ -21516,7 +21516,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,135; .@r = getrefine(); .@dmg = 5; if (.@r >= 7) { bonus bAspdRate,7; if (.@r >= 9) { bonus2 bSkillAtk,\"AC_DOUBLE\",15; if (getallrefine() >= 22) { .@dmg += 10; } } } bonus2 bWeaponDamageRate,W_BOW,.@dmg;\n"
   - Id: 18184
-    AegisName: Rapid_Fire
+    AegisName: Rapid_Fire_C_Bow
     Name: Rapid Fire
     Type: Weapon
     SubType: Bow
@@ -21745,7 +21745,7 @@ Body:
     Refineable: true
     Script: "bonus bStr,20;\n"
   - Id: 21008
-    AegisName: Small_Karasuma
+    AegisName: Kogarasu_Maru
     Name: Small Karasuma [2]
     Type: Weapon
     SubType: 2hSword
@@ -22041,7 +22041,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); .@val = 3*(.@r/2); bonus2 bAddEle,Ele_Dark,(20+.@val); bonus2 bAddRace,RC_Demon,(20+.@val); bonus2 bAddRace,RC_Undead,(20+.@val); bonus2 bSubRace,RC_Demon,(10+.@val); bonus2 bSubEle,Ele_Undead,(10+.@val); bonus2 bSubEle,Ele_Dark,(10+.@val); bonus bHPGainValue,50; bonus bSPGainValue,(.@r/2); bonus2 bAddEff2,Eff_Confusion,1000;\n"
   - Id: 26100
-    AegisName: Paradise_Foxtail_Staff_II
+    AegisName: P_Foxtail2
     Name: Eden Group Foxtail Staff II
     Type: Weapon
     SubType: Staff
@@ -22061,7 +22061,7 @@ Body:
       NoAuction: true
     Script: "bonus bMatk,165; bonus bDex,4; bonus bInt,4; bonus bLongAtkRate,6;\n"
   - Id: 26101
-    AegisName: Paradise_Foxtail_Staff_III
+    AegisName: P_Foxtail3
     Name: Eden Group Foxtail Staff III
     Type: Weapon
     SubType: Staff
@@ -22081,7 +22081,7 @@ Body:
       NoAuction: true
     Script: "bonus bMatk,195; bonus bDex,5; bonus bInt,5; bonus bLongAtkRate,7;\n"
   - Id: 26107
-    AegisName: Elder_Staff
+    AegisName: Staff_Of_Elder
     Name: Elder Staff [3]
     Type: Weapon
     SubType: Staff
@@ -22173,7 +22173,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,175; .@r = getrefine(); bonus bUnbreakableWeapon; bonus2 bMagicAddEle,Ele_Neutral,5; bonus2 bMagicAddEle,Ele_Earth,5; if (.@r >= 7) { bonus bVariableCastrate,-7; if (.@r >= 9) { autobonus \"{ bonus2 bMagicAtkEle,Ele_Fire,30; }\",5,10000,BF_MAGIC; /* unknown rate */ if (getallrefine() >= 22) { bonus bDelayrate,-10; } } }\n"
   - Id: 26155
-    AegisName: Meowmeow_Foxtail
+    AegisName: MeawFoxtail
     Name: Meowmeow Foxtail [2]
     Type: Weapon
     SubType: Staff
@@ -22240,7 +22240,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bMatk,180; if (getallrefine() >= 22) .@val = 50; else if (.@r >= 9) .@val = 30; bonus2 bSkillAtk,\"MG_COLDBOLT\",.@val; bonus2 bSkillAtk,\"WZ_EARTHSPIKE\",.@val; bonus bMatk,4*.@r; bonus bUnbreakableWeapon; bonus2 bMagicAtkEle,Ele_Water,5; bonus2 bMagicAtkEle,Ele_Earth,5;\n"
   - Id: 26161
-    AegisName: Penitentia
+    AegisName: Ponitendtia
     Name: Penitentia
     Type: Weapon
     SubType: Staff
@@ -22395,7 +22395,7 @@ Body:
     Refineable: true
     Script: "bonus bAgi,8; bonus bStr,8;\n"
   - Id: 28007
-    AegisName: Crimson_Katar
+    AegisName: Scarlet_Katar
     Name: Crimson Katar [2]
     Type: Weapon
     SubType: Katar
@@ -22448,7 +22448,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus2 bAddClass,Class_All,(.@r/2); bonus bAspdRate,.@r; bonus bUnbreakableWeapon;\n"
   - Id: 28011
-    AegisName: Unity_Katar
+    AegisName: Union_Katar
     Name: Unity Katar [1]
     Type: Weapon
     SubType: Katar
@@ -22525,7 +22525,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus2 bAddClass,Class_All,3; if (.@r >= 7) { bonus bAspdRate,7; if (.@r >= 9) { bonus2 bSkillAtk,\"ASC_METEORASSAULT\",15; if (getallrefine() >= 22) { bonus2 bAddSize,Size_Small,20; bonus2 bAddSize,Size_Medium,20; } } }\n"
   - Id: 28042
-    AegisName: Ripper_Cross
+    AegisName: Reaper_Cross
     Name: Ripper Cross
     Type: Weapon
     SubType: Katar
@@ -22651,7 +22651,7 @@ Body:
     Refineable: true
     Script: "bonus bStr,8; bonus bVit,8;\n"
   - Id: 28105
-    AegisName: Infinity_Axe
+    AegisName: Axe_Of_Infinite
     Name: Infinity Axe [1]
     Type: Weapon
     SubType: 2hAxe
@@ -22800,7 +22800,7 @@ Body:
       }
       if (getallrefine() >= 22) bonus2 bSkillAtk,"MC_MAMMONITE",15;
   - Id: 28200
-    AegisName: END_OF_HORIZO
+    AegisName: END_OF_HORIZON
     Name: End Of The Horizon [1]
     Type: Weapon
     SubType: Grenade
@@ -22879,7 +22879,7 @@ Body:
     Refineable: true
     Script: "bonus bDex,2; bonus bSplashRange,1; bonus2 bAddRace,RC_DemiHuman,30; bonus2 bAddRace,RC_PLAYER_HUMAN,30; bonus2 bIgnoreDefRaceRate,RC_DemiHuman,10; bonus2 bIgnoreDefRaceRate,RC_PLAYER_HUMAN,10; autobonus \"{ bonus bBaseAtk,80; bonus2 bHPLossRate,100,1000; }\",30,6000,BF_WEAPON,\"{ specialeffect2 EF_BASH3D; }\"; bonus bUnbreakableWeapon;\n"
   - Id: 28223
-    AegisName: Finisher
+    AegisName: Just_Finish
     Name: Finisher [2]
     Type: Weapon
     SubType: Rifle
@@ -22896,7 +22896,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bLongAtkRate,15; if (.@r >= 7) { bonus2 bSkillAtk,\"GS_TRACKING\",30; bonus2 bSkillAtk,\"GS_PIERCINGSHOT\",30; if (.@r >= 9) { bonus bDelayrate,-5; } }\n"
   - Id: 28224
-    AegisName: Dustfire
+    AegisName: Dust_Fire
     Name: Dustfire [2]
     Type: Weapon
     SubType: Shotgun
@@ -22930,7 +22930,7 @@ Body:
     Refineable: true
     Script: "bonus bLongAtkRate,15; if (.@r >= 7) { bonus bLongAtkRate,30; if (.@r >= 9) { bonus bDelayrate,-5; } }\n"
   - Id: 28226
-    AegisName: Avenger
+    AegisName: Revenger
     Name: Avenger [2]
     Type: Weapon
     SubType: Grenade
@@ -23087,7 +23087,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bMatk,210+10*(.@r/3); bonus bAspdRate,3*(.@r/3); if (.@r >= 7) { bonus bAspd,1; bonus bMatkRate,5; if (.@r >= 9) { .@chance = 1; /* unknown rate*/ if (getallrefine() >= 22) { .@chance += 1; } bonus5 bAutoSpell,\"MG_SOULSTRIKE\",10,.@chance,BF_LONG,1; } }\n"
   - Id: 28256
-    AegisName: Demon_Slayer_Shot
+    AegisName: Demon_S_Shot
     Name: Demon Slayer Shot [2]
     Type: Weapon
     SubType: Shotgun
@@ -23104,7 +23104,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus bSplashRange,1; bonus bLongAtkRate,3*(.@r/2); bonus bMaxSPrate,2*(.@r/3); if (.@r >= 7) { bonus2 bAddClass,Class_Boss,10; if (.@r >= 9) { autobonus3 \"{ bonus bBaseAtk,50; bonus bLongAtkRate,10; }\",1000,90000,\"GS_ADJUSTMENT\"; if (getallrefine() >= 22) { bonus2 bAddRace,RC_Undead,15; bonus2 bAddRace,RC_Demon,15; } } }\n"
   - Id: 28257
-    AegisName: Golden_Lord_Launcher
+    AegisName: Golden_L_Launcher
     Name: Golden Lord Launcher [2]
     Type: Weapon
     SubType: Grenade
@@ -23122,7 +23122,7 @@ Body:
     Script: |
       .@r = getrefine(); bonus bLongAtkRate,3*(.@r/2); bonus bBaseAtk,15*(.@r/3); if (.@r >= 7) { .@val = 15; if (.@r >= 9) { bonus bDelayrate,-5; if (getallrefine() >= 22) { .@val += 15; } } bonus2 bSkillAtk,"GS_SPREADATTACK",.@val; }
   - Id: 28258
-    AegisName: The_Black
+    AegisName: The_Black_Gatling
     Name: The Black [2]
     Type: Weapon
     SubType: Gatling
@@ -23203,7 +23203,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,170; bonus bInt,2; bonus bDex,2; .@b = readparam(bInt); bonus2 bSkillAtk,\"PR_MAGNUS\",30+min(.@b,120);\n"
   - Id: 28604
-    AegisName: Crimson_Bible
+    AegisName: Scarlet_Bible
     Name: Crimson Bible [2]
     Type: Weapon
     SubType: Book
@@ -23242,7 +23242,7 @@ Body:
       DropEffect: PURPLE_PILLAR
     Script: "bonus bAtk,pow(min(getrefine(),10),2)*9/4; bonus bMatk,pow(min(getrefine(),10),2)*9/4; bonus bUnbreakableWeapon;\n"
   - Id: 28606
-    AegisName: Unity_Bible
+    AegisName: Union_Bible
     Name: Unity Bible [1]
     Type: Weapon
     SubType: Book
@@ -23260,7 +23260,7 @@ Body:
     Refineable: true
     Script: "bonus bBaseAtk,pow(getrefine(),2)*125/100;\n"
   - Id: 28608
-    AegisName: Elemental_Origin
+    AegisName: Origin_Of_Elemental
     Name: Elemental Origin [2]
     Type: Weapon
     SubType: Book
@@ -23334,7 +23334,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus2 bAddClass,Class_All,3; if (.@r >= 7) { bonus bAspdRate,7; if (.@r >= 9) { bonus2 bAddSize,Size_Small,20; bonus2 bAddSize,Size_Medium,20; if (getallrefine() >= 22) { bonus bCritAtkRate,20; } } }\n"
   - Id: 28633
-    AegisName: Boltijin
+    AegisName: Boltigin
     Name: Boltijin
     Type: Weapon
     SubType: Book
@@ -23402,7 +23402,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,150;\n"
   - Id: 28703
-    AegisName: Infinity_Dagger
+    AegisName: Dagger_Of_Infinite
     Name: Infinity Dagger [1]
     Type: Weapon
     SubType: Dagger
@@ -23437,7 +23437,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,100;\n"
   - Id: 28705
-    AegisName: Crimson_Dagger
+    AegisName: Scarlet_Dagger
     Name: Crimson Dagger [2]
     Type: Weapon
     SubType: Dagger
@@ -23629,7 +23629,7 @@ Body:
     Refineable: true
     Script: "bonus bMatk,170; bonus bAtkEle,Ele_Fire; bonus bInt,5; .@r = getrefine(); bonus bMatkRate,(.@r/2); if (.@r >= 7) { bonus2 bMagicAtkEle,Ele_Fire,10; if (.@r >= 9) { bonus2 bSkillAtk,\"MG_FIREBOLT\",40; bonus2 bSkillAtk,\"MG_FIREBALL\",40; if (getallrefine() >= 22) { bonus2 bSkillAtk,\"WZ_METEOR\",30; } } }\n"
   - Id: 28763
-    AegisName: Surudoi_Kaze
+    AegisName: Sharp_Wind_Sword
     Name: Surudoi Kaze [2]
     Type: Weapon
     SubType: Dagger
@@ -23645,7 +23645,7 @@ Body:
     EquipLevelMin: 100
     Refineable: true
   - Id: 28764
-    AegisName: Kiri_no_Tsuyu
+    AegisName: Fog_Dew_Sword
     Name: Kiri no Tsuyu [2]
     Type: Weapon
     SubType: Dagger
@@ -23764,7 +23764,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus2 bSkillAtk,\"PA_SHIELDCHAIN\",10; if(.@r > 6){ bonus2 bSkillAtk,\"KN_BRANDISHSPEAR\",10 + (.@r > 8 ? 15 : 0); } if(getallrefine() >= 24){ bonus bDelayrate,-15; }\n"
   - Id: 32014
-    AegisName: Brute_Spear
+    AegisName: Blut_Spear
     Name: Brute Spear
     Type: Weapon
     SubType: 1hSpear
@@ -23831,7 +23831,7 @@ Body:
     Refineable: true
     Script: ".@r = getrefine(); bonus2 bSkillAtk,\"PA_SHIELDCHAIN\",40; bonus bLongAtkRate,.@r; if (.@r>=9) bonus2 bSkillAtk,\"CR_SHIELDCHARGE\",30; if (getallrefine() >= 22) { bonus2 bSkillAtk,\"PA_SHIELDCHAIN\",20; bonus2 bSkillAtk,\"CR_SHIELDCHARGE\",20; }\n"
   - Id: 32025
-    AegisName: Fortridge
+    AegisName: Fortrage
     Name: Fortridge
     Type: Weapon
     SubType: 1hSpear
