@@ -5002,8 +5002,8 @@ Body:
     Name: Daily Report He And His Team
     Buy: 10
   - Id: 6749
-    AegisName: Operation_Control_Device
-    Name: Operation Control Device
+    AegisName: Power_Control_Device
+    Name: Power Control Device
     Buy: 10
   - Id: 6750
     AegisName: Failed_Engine

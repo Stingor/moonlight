@@ -180,7 +180,7 @@ moc_para01,133,170,4	script	Commander Arquien#e152a1	4_F_EDEN_MASTER,{
 	if (ep15_1_atnad == 3) {
 		cutin "Arquien_n_atnad04.bmp",2;
 		mes "[Nile]";
-		mes "Rahim is waiting in the next room.";
+		mes "<NAVI>Rahim Aures<INFO>moc_para01,172,164,2,101,0</INFO></NAVI> is waiting in the next room.";
 		mes "He is the one who started this work first so get the details from him.";
 		close3;
 	}
@@ -335,6 +335,10 @@ moc_para01,133,170,4	script	Commander Arquien#e152a1	4_F_EDEN_MASTER,{
 	mes "I'm not going there myself because of curiosity.";
 	mes "I am a busy person myself.";
 	close3;
+
+OnInit:
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "isbegin_quest(7607) == 1 && ep15_1_atnad == 1" );
+	end;
 }
 
 lhz_in01,277,234,3	script	Rekenber Guard#e152i01	4_M_LGTGUARD,{

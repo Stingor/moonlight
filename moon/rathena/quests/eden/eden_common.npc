@@ -211,6 +211,10 @@ moc_para01,27,35,5	script	Secretary Lime Evenor	4_F_EDEN_OFFICER,{
 		}
 	}
 	close;
+
+OnInit:
+	questinfo( QTYPE_QUEST2, QMARK_YELLOW, "!countitem(Para_Team_Mark_)" );
+	end;
 }
 
 -	script	Eden Teleport Officer#0::eto	-1,{

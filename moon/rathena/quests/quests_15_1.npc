@@ -94,7 +94,7 @@ alberta,119,65,3	duplicate(spokesperson)	Phantasmagorika Spokesperson#alb	4_F_ZO
 moc_para01,31,14,0	script	#atnevt01	HIDDEN_WARP_NPC,1,1,{
 	end;
 OnTouch:
-	if (countitem(6219) < 1 && countitem(22508) < 1)	// Para_Team_Mark, Para_Team_Mark_
+	if (countitem(Para_Team_Mark) < 1 && countitem(Para_Team_Mark_) < 1)
 		end;
 	if (ep15_1_atnad == 0 && BaseLevel > 139) {
 		cutin "laime_evenor01.bmp",2;
@@ -128,12 +128,8 @@ OnTouch:
 }
 
 moc_para01,38,175,5	script	Secretary Lime Evenor#evtat01	4_F_EDEN_OFFICER,{
-	if (checkweight(1301,3) == 0) {
-		mes "- You are carrying too many items to proceed with the quest. -";
-		close;
-	}
 	mes "[Secretary Lime Evenor]";
-	if (countitem(6219) < 1 && countitem(22508) < 1) {
+	if (countitem(Para_Team_Mark) < 1 && countitem(Para_Team_Mark_) < 1) {
 		cutin "laime_evenor01.bmp",2;
 		mes "You need to Join the Eden Group first.";
 		close3;
@@ -174,7 +170,7 @@ moc_para01,38,175,5	script	Secretary Lime Evenor#evtat01	4_F_EDEN_OFFICER,{
 	case 1:
 	case 2:
 		cutin "laime_evenor03.bmp",2;
-		mes "The Captain is waiting for you.";
+		mes "The <NAVI>Commander Arquien<INFO>moc_para01,133,170,2,101,0</INFO></NAVI> is waiting for you.";
 		mes "Her office is to the far left from here.";
 		mes "I'll see you again later.";
 		close3;
@@ -1221,7 +1217,7 @@ verus04,141,193,5	script	Archaeologist Aures#atnd09	4_M_OLDSCHOLAR,{
 	end;
 
 OnInit:
-	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(7619) == 0" );
+	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(7619) == 0 && ep15_1_atnad != 6 && ep15_1_atnad != 7" );
 	questinfo( QTYPE_QUEST, QMARK_YELLOW, "isbegin_quest(7617) == 0 && (checkquest(7618,PLAYTIME) == -1 || checkquest(7618,PLAYTIME) == 2) && (checkquest(7616,PLAYTIME) == 0 || checkquest(7616,PLAYTIME) == 1) && (checkquest(7629,PLAYTIME) == 0 || checkquest(7629,PLAYTIME) == 1)" );
 	end;
 }
@@ -1315,8 +1311,8 @@ verus04,144,193,3	script	Ian Atnad#ep152	4_M_IAN,{
 		mes "There is an essential device to make the machines run.";
 		next;
 		mes "[Ian Atnad]";
-		mes "For now, there is something temporarily called the ^4d4dffOperation Control Device^000000 because it is still under investigation.";
-		mes "Investigate the machine and collect 20 of the Operation Control Devices.";
+		mes "For now, there is something temporarily called the ^4d4dffPower Control Device^000000 because it is still under investigation.";
+		mes "Investigate the machine and collect 20 of the Power Control Devices.";
 		next;
 		mes "[Ian Atnad]";
 		mes "I will see how well you work.";
@@ -1324,9 +1320,9 @@ verus04,144,193,3	script	Ian Atnad#ep152	4_M_IAN,{
 		ep15_1_atnad = 7;
 		close3;
 	case 7:
-		if (countitem(6749) < 20) {// Power_Control_Device
+		if (countitem(Power_Control_Device) < 20) {
 			cutin "verus_ian01.bmp",2;
-			mes "20 Power Control Devices.";
+			mes "20 " + mesitemcell(Power_Control_Device) + ".";
 			mes "Should be no problem for one who is recommended by that supposedly great person, should it?";
 			mes "Hm.";
 			close3;
@@ -1360,7 +1356,7 @@ verus04,144,193,3	script	Ian Atnad#ep152	4_M_IAN,{
 		next;
 		mes "[Aures]";
 		mes "I will write the report soon so I will ask for you help then as well.";
-		delitem 6749, countitem(6749);// Power_Control_Device
+		delitem Power_Control_Device, countitem(Power_Control_Device);
 		erasequest 7615;// Core Collection
 		setquest 7619;// Assisting the Excavation Team
 		getexp 750000,500000;
@@ -2004,7 +2000,7 @@ S_Daily:
 			mes "You're distracting me.";
 			return;
 		}
-		if (countitem(6749) < 20) {// Power_Control_Device
+		if (countitem(Power_Control_Device) < 20) {
 			mes "It's always the same.";
 			mes "It's ^4d4dff20 Power Control Devices^000000.";
 			mes "Since we're already here, I want to do this right so try not to mess up.";
@@ -2018,7 +2014,7 @@ S_Daily:
 		mes "[Ian Atnad]";
 		mes "......This time I will use it well without breaking it.";
 		mes "Let's slowly get into restoration as well.";
-		delitem 6749, countitem(6749);// Power_Control_Device
+		delitem Power_Control_Device, countitem(Power_Control_Device);
 		erasequest 7615;// Core Collection
 		setquest 7616;// Core Collection - Down
 		getexp 1500000,1000000;
